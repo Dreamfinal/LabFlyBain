@@ -1,0 +1,12 @@
+{
+  "development_ticker_count": 7263,
+  "output": "data\\interim\\fnspid-news.sqlite3",
+  "schema_version": 1,
+  "source": "data\\raw\\fnspid\\nasdaq_exteral_data.csv",
+  "stats": {
+    "rows_bad_timestamp": 0,
+    "rows_kept": 3081255,
+    "rows_missing_key": 105343,
+    "rows_seen": 15549299
+  }
+}

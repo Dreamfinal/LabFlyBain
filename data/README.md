@@ -1,10 +1,14 @@
 # Data Area
 
-Raw proprietary or licensed data must not be committed by default.
+Raw and generated large datasets are local-only by default.
 
-Planned structure:
-- `data/raw/` — local-only source material (gitignored).
-- processed benchmark inputs may be committed only if licensing/privacy permits.
-- every benchmark dataset must have provenance, time range, schema version, label method, and train/dev/holdout split recorded.
+Structure:
+- `data/raw/` — immutable acquired source artifacts (gitignored), including FNSPID and SEC files;
+- `data/cache/` — temporary acquisition/schema probes (gitignored);
+- `data/interim/` — normalized local stores such as the FNSPID metadata SQLite database (gitignored);
+- `data/processed/` — generated feature-stream partitions (gitignored);
+- experiment manifests/hashes live under `experiments/LAB-001-market-loom/manifests/` and are commit candidates.
 
-No dataset has been selected yet.
+The frozen source for LAB-001 is FNSPID `Stock_news/nasdaq_exteral_data.csv` at Hugging Face commit `fcd1056`, verified against the SHA-256 in `PROTOCOL.md`.
+
+Raw article bodies are never detector inputs and are not copied into the normalized SQLite store.

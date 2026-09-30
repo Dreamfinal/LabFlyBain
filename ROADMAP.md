@@ -279,12 +279,12 @@ Must lock:
 - dev/tuning/holdout split;
 - numeric go/no-go criteria.
 
-**Status:** completed; protocol locked on 2026-10-01.
+**Status:** redesign reopened on 2026-10-01 after the locked v1.0 news source failed its required instrumentation check; S10 is current again.
 
 ### S20 — EXPERIMENT_LOCKED
 Protocol is frozen. Build data/harness exactly to the protocol.
 
-**Current project state: S20.**
+**Status:** v1.0 entered S20, but its FNSPID instrumentation failed the protocol redesign rule before benchmark work; the project returned to S10.
 
 ### S30 — DATA_READY
 Dataset, labels, temporal ordering, and split integrity are validated.

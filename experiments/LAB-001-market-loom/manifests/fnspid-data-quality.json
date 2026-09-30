@@ -1,0 +1,86 @@
+{
+  "columns": [
+    "source_row",
+    "headline_id",
+    "ts_utc",
+    "ticker",
+    "title",
+    "url",
+    "publisher"
+  ],
+  "database": "data\\interim\\fnspid-news.sqlite3",
+  "schema_version": 1,
+  "split_time_quality": {
+    "development": {
+      "blank_publisher_rows": 446857,
+      "distinct_hhmmss_values": 17051,
+      "midnight_exact_rows": 1606781,
+      "rows": 1646893
+    },
+    "holdout": {
+      "blank_publisher_rows": 1234471,
+      "distinct_hhmmss_values": 80,
+      "midnight_exact_rows": 1207848,
+      "rows": 1234471
+    },
+    "tuning": {
+      "blank_publisher_rows": 181623,
+      "distinct_hhmmss_values": 1,
+      "midnight_exact_rows": 181623,
+      "rows": 181623
+    }
+  },
+  "summary": {
+    "blank_publisher_rows": 1869002,
+    "development_tickers_ge_500_articles": 889,
+    "distinct_tickers": 7618,
+    "max_ts_utc": "2023-12-31T00:00:00+00:00",
+    "min_ts_utc": "2017-12-18T00:00:00+00:00",
+    "rows": 3081255,
+    "rows_outside_frozen_window": 0
+  },
+  "year_time_quality": [
+    {
+      "blank_publisher_rows": 175114,
+      "distinct_hhmmss_values": 2913,
+      "midnight_exact_rows": 649244,
+      "rows": 654639,
+      "year": "2018"
+    },
+    {
+      "blank_publisher_rows": 121468,
+      "distinct_hhmmss_values": 4406,
+      "midnight_exact_rows": 634097,
+      "rows": 640422,
+      "year": "2019"
+    },
+    {
+      "blank_publisher_rows": 150275,
+      "distinct_hhmmss_values": 11967,
+      "midnight_exact_rows": 323440,
+      "rows": 351832,
+      "year": "2020"
+    },
+    {
+      "blank_publisher_rows": 181623,
+      "distinct_hhmmss_values": 1,
+      "midnight_exact_rows": 181623,
+      "rows": 181623,
+      "year": "2021"
+    },
+    {
+      "blank_publisher_rows": 280354,
+      "distinct_hhmmss_values": 1,
+      "midnight_exact_rows": 280354,
+      "rows": 280354,
+      "year": "2022"
+    },
+    {
+      "blank_publisher_rows": 954117,
+      "distinct_hhmmss_values": 80,
+      "midnight_exact_rows": 927494,
+      "rows": 954117,
+      "year": "2023"
+    }
+  ]
+}

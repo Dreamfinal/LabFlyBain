@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "experiment_id": "LAB-001-market-loom",
+  "protocol_version": "1.0",
+  "fnspid": {
+    "dataset": "FNSPID",
+    "commit": "fcd1056",
+    "path": "Stock_news/nasdaq_exteral_data.csv",
+    "url": "https://huggingface.co/datasets/Zihan1004/FNSPID/resolve/fcd1056/Stock_news/nasdaq_exteral_data.csv",
+    "expected_sha256": "1a7a3eb8e6b97ec19f286f2cfca3371542bddb272ab1eb8f36e33ad98fa5c4da",
+    "required_columns": [
+      "Date",
+      "Article_title",
+      "Stock_symbol",
+      "Url",
+      "Publisher"
+    ]
+  },
+  "sec": {
+    "ticker_exchange_url": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "submissions_url_template": "https://data.sec.gov/submissions/CIK{cik10}.json",
+    "historical_submissions_url_template": "https://data.sec.gov/submissions/{filename}",
+    "submission_text_url_template": "https://www.sec.gov/Archives/edgar/data/{cik_int}/{accession_nodash}/{accession}.txt",
+    "max_requests_per_second": 8.0
+  },
+  "universe": {
+    "issuer_count": 100,
+    "development_article_minimum": 500,
+    "target_event_minimum_through_2021": 12,
+    "rank_tiebreak": "ticker_ascending",
+    "sec_entity_type": "operating"
+  },
+  "splits": {
+    "warmup_start_utc": "2017-12-18T00:00:00Z",
+    "development": [
+      "2018-01-01T00:00:00Z",
+      "2021-01-01T00:00:00Z"
+    ],
+    "tuning": [
+      "2021-01-01T00:00:00Z",
+      "2022-01-01T00:00:00Z"
+    ],
+    "holdout": [
+      "2022-01-01T00:00:00Z",
+      "2024-01-01T00:00:00Z"
+    ]
+  },
+  "events": {
+    "qualifying_items": [
+      "1.01",
+      "1.02",
+      "1.03",
+      "2.01",
+      "2.02",
+      "2.03",
+      "2.04",
+      "2.05",
+      "2.06",
+      "3.01",
+      "3.03",
+      "4.01",
+      "4.02",
+      "5.01",
+      "5.02"
+    ],
+    "merge_hours": 6,
+    "on_time_minutes": [
+      -30,
+      60
+    ],
+    "gray_minutes": [
+      -120,
+      120
+    ]
+  },
+  "stream": {
+    "decision_cadence_minutes": 5,
+    "history_days_for_rate_z": 14,
+    "headline_cluster_lookback_hours": 24,
+    "headline_jaccard_threshold": 0.8,
+    "alert_cooldown_minutes": 60
+  },
+  "implementation_clarifications": {
+    "tick_window": "(t-window,t]",
+    "current_bin_assignment": "ceil publication timestamp to the next 5-minute UTC boundary; exact boundaries stay on that boundary",
+    "previous_15m_count": "three immediately preceding non-overlapping 5-minute bins, excluding the current bin",
+    "rate_z_formula": "(x - median_prior_14d) / max(1.482602218505602 * MAD_prior_14d, 1.0)",
+    "headline_punctuation": "preserve Unicode letters/digits; replace punctuation with spaces except apostrophes strictly inside alphanumeric tokens; ticker letters are preserved while ticker punctuation is removed",
+    "headline_id_policy": "timestamp-prefixed stable ID so lexical order is publication time then source-row order",
+    "publisher_entropy_normalization": "Shannon entropy divided by ln(number_of_nonmissing_publishers), with 0 for fewer than two nonmissing publishers",
+    "missing_publisher": "missing/blank publisher values are excluded from unique-publisher and publisher-entropy counts",
+    "short_headline_cluster_degenerate": "if both token-3-gram sets are empty, cluster only when normalized headline strings are exactly equal",
+    "novelty_reference": "clusters in trailing 15m are novel iff not observed in the 24h immediately preceding that 15m window",
+    "event_merge": "anchor-based: merge a later filing only when acceptance_time - earliest_anchor <= 6h",
+    "sec_acceptance_timezone": "parse complete-submission ACCEPTANCE-DATETIME using U.S. Eastern DST rules and convert to UTC",
+    "ticker_alias_policy": "exact uppercase ticker first; dot/hyphen alias only when it resolves to one CIK; ambiguous mappings are excluded",
+    "operating_company_rule": "require SEC submissions top-level entityType == operating; missing or other entity types are excluded"
+  }
+}

@@ -19,9 +19,11 @@ venv/
 .DS_Store
 Thumbs.db
 
-# Local large/raw data and caches
+# Local large/raw/intermediate data and caches
 data/raw/
 data/cache/
+data/interim/
+data/processed/
 .cache/
 artifacts/local/
 

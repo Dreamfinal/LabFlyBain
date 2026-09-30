@@ -2,10 +2,10 @@
 schema_version: 1
 lab: LabFlyBain
 active_experiment: LAB-001-market-loom
-state_id: S20
-state: EXPERIMENT_LOCKED
-status: ready_for_acquisition
-last_updated: 2026-10-01T01:35:20+07:00
+state_id: S10
+state: LAB_READY
+status: redesign_required
+last_updated: 2026-10-01T02:51:20+07:00
 repo: Dreamfinal/LabFlyBain
 local_path: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 ---
@@ -14,46 +14,45 @@ local_path: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 
 ## Objective now
 
-Build the reproducible LAB-001 acquisition/normalization harness exactly to the locked protocol. Do **not** run or report benchmark results yet.
+Redesign the LAB-001 news-data/provenance plan after the locked v1.0 FNSPID source failed the required intraday timestamp/source-identity instrumentation check. Preserve v1.0 for audit, but do **not** continue benchmark construction from it.
 
 ## Completed
 
 - Lab infrastructure, cross-session state machine, handoff rules, decision log, journal, and roadmap are established.
-- LAB-001 is scoped to structured temporal emerging-event / looming detection for investment news.
-- `experiments/LAB-001-market-loom/PROTOCOL.md` v1.0 is locked.
-- Primary news stream selected and pinned: FNSPID `Stock_news/nasdaq_exteral_data.csv`, Hugging Face commit `fcd1056`, published SHA-256 `1a7a3eb8e6b97ec19f286f2cfca3371542bddb272ab1eb8f36e33ad98fa5c4da`.
-- Ground truth selected: qualifying SEC EDGAR Form 8-K events anchored to `ACCEPTANCE-DATETIME`.
-- Deterministic 100-issuer selection rule and chronological splits are frozen: 2018-2020 development, 2021 tuning, 2022-2023 holdout.
-- Frozen causal detector input: 5-minute stream with 12 structured features; no company identity, article body, price/return, or future data.
-- Competitors frozen: Code-CUSUM, Code-HGB/Code-Strong, GPT-5.6 Luna, connectome-constrained LPLC2→GF Fly-Bio, separately labeled Fly-inspired path, Code→LLM, and Fly→LLM.
-- Cost–Time–Quality metrics, leakage rules, 3-point recall non-inferiority margin, minimum quality floor, numeric continuation gates, hybrid business gate, and kill rule are frozen.
-- S10 exit gate is satisfied; state transitioned to S20 — EXPERIMENT_LOCKED.
+- LAB-001 v1.0 was locked at S20 with FNSPID + SEC EDGAR, deterministic issuer selection, chronological splits, 5-minute causal stream, 12-feature schema, competitors, metrics, leakage rules, and continuation/kill thresholds.
+- The pinned FNSPID artifact was downloaded to ignored local storage and SHA-256 verified against the frozen value.
+- Full-window FNSPID normalization scanned 15,549,299 source rows and retained 3,081,255 rows in the warmup-through-holdout window.
+- Reusable acquisition/normalization, SEC, event, universe, feature-stream, split, manifest, and audit scaffolding was implemented.
+- The integrity suite currently passes 29 tests.
+- Data-quality audit found the frozen v1.0 source cannot support the required 5-minute causal stream across the frozen splits: 2021 and 2022 are midnight-only, most other retained rows are also midnight-stamped, and publisher is blank for all retained 2021-2023 rows.
+- Decision D-012 triggered the protocol redesign rule before any benchmark, training, tuning, or holdout performance inspection.
+- State returned from S20 — EXPERIMENT_LOCKED to S10 — LAB_READY.
 
 ## Current constraints / risks
 
-- FNSPID raw data has not yet been downloaded or locally schema-validated.
-- SEC target-event manifest and ticker↔CIK mapping have not yet been built.
-- No machine-readable feature schema or split manifest has yet been generated.
-- FlyWire v783 LPLC2/GF topology/relative-edge manifest has not yet been exported.
-- No fly implementation has been installed.
+- LAB-001 v1.0 is preserved for audit but is invalid for benchmark execution.
+- Do not continue the v1.0 SEC/universe/feature benchmark or transition to S30.
+- A replacement source or defensible source subset must empirically demonstrate real intraday publication timestamps and usable source/publisher identity across all proposed chronological periods before it is pinned.
+- Any dataset, split, feature, cadence, or source-definition change is material and requires a new protocol version before returning to S20.
+- Automated SEC acquisition remains paused. If SEC remains in the redesign, the harness requires a real declared `SEC_USER_AGENT` contact email and must not invent one.
 - No Code/LLM/Fly model has been trained, tuned, or benchmarked.
-- No performance, latency, quality, or cost claim exists yet.
-- SEC 8-K targets cover a narrow material-corporate-event subset, so protocol terminology uses "non-target alert" rather than assuming every unmatched alert is useless.
+- No performance, latency, quality, or cost claim exists.
 
 ## Exact next action
 
-Implement the S20 acquisition/normalization harness:
-1. fetch and SHA-256 verify the pinned FNSPID source under ignored `data/raw/`;
-2. acquire SEC submissions and 8-K acceptance metadata;
-3. build/freeze ticker↔CIK, issuer-universe, source, and event manifests;
-4. implement the frozen 12-feature schema and chronological split builder;
-5. add integrity tests for causal ordering, event merging, leakage prevention, and holdout isolation;
-6. transition to S30 only when the reproducible dataset/schema is available and validated.
+At S10, redesign the LAB-001 data/provenance plan before any further benchmark construction:
+
+1. identify candidate news source(s), or a defensible source subset, with real intraday publication timestamps and publisher/source identity across all proposed development/tuning/holdout periods;
+2. probe a small sample first and publish a time-resolution/source-completeness audit before pinning any full replacement source;
+3. decide whether the 5-minute cadence, publisher features, chronological periods, and source definition remain viable;
+4. record any material dataset/split/feature/cadence changes in a new protocol version;
+5. re-lock to S20 only after the replacement instrumentation is empirically shown to support the causal stream.
 
 ## Read next
 
-- `experiments/LAB-001-market-loom/PROTOCOL.md`
-- `journal/2026-10-01-protocol-lock.md`
+- `journal/2026-10-01-s20-fnspid-validation-redesign-trigger.md`
+- `DECISIONS.md` (especially D-011 and D-012)
+- `experiments/LAB-001-market-loom/PROTOCOL.md` (v1.0, audit reference only)
+- `experiments/LAB-001-market-loom/manifests/fnspid-data-quality.json`
 - `ROADMAP.md`
 - `STATE_MACHINE.md`
-- `DECISIONS.md`

@@ -1,0 +1,19 @@
+{
+  "artifacts": [
+    {
+      "byte_size": 23232979597,
+      "expected_sha256": "1a7a3eb8e6b97ec19f286f2cfca3371542bddb272ab1eb8f36e33ad98fa5c4da",
+      "local_path": "data/raw/fnspid/nasdaq_exteral_data.csv",
+      "response_etag": "\"cccdf2f3312e575d78ae94f799379cb85c03557374c6778cd7b7fd3d55102a2b\"",
+      "sha256": "1a7a3eb8e6b97ec19f286f2cfca3371542bddb272ab1eb8f36e33ad98fa5c4da",
+      "url": "https://huggingface.co/datasets/Zihan1004/FNSPID/resolve/fcd1056/Stock_news/nasdaq_exteral_data.csv",
+      "verified": true
+    }
+  ],
+  "schema_version": 1,
+  "source_identity": {
+    "commit": "fcd1056",
+    "dataset": "FNSPID",
+    "source_path": "Stock_news/nasdaq_exteral_data.csv"
+  }
+}

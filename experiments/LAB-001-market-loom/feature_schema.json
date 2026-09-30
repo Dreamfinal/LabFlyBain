@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "cadence_minutes": 5,
+  "entity_identity": "stable pseudonymous entity_id only",
+  "forbidden_model_fields": ["ticker", "cik", "company_name", "article_body", "headline_text", "price", "return", "sector", "future_data"],
+  "features": [
+    {"position": 1, "name": "mentions_5m", "dtype": "float64", "causal_window": "trailing 5m"},
+    {"position": 2, "name": "mentions_15m", "dtype": "float64", "causal_window": "trailing 15m"},
+    {"position": 3, "name": "mentions_60m", "dtype": "float64", "causal_window": "trailing 60m"},
+    {"position": 4, "name": "rate_z_5m", "dtype": "float64", "causal_window": "current 5m vs prior 14 calendar days"},
+    {"position": 5, "name": "growth_5_vs_prev15", "dtype": "float64", "causal_window": "current 5m vs immediately preceding non-overlapping 15m"},
+    {"position": 6, "name": "acceleration", "dtype": "float64", "causal_window": "current growth minus prior 5m-tick growth"},
+    {"position": 7, "name": "unique_publishers_15m", "dtype": "float64", "causal_window": "trailing 15m"},
+    {"position": 8, "name": "publisher_entropy_60m", "dtype": "float64", "causal_window": "trailing 60m"},
+    {"position": 9, "name": "unique_clusters_15m", "dtype": "float64", "causal_window": "trailing 15m"},
+    {"position": 10, "name": "duplicate_ratio_15m", "dtype": "float64", "causal_window": "trailing 15m"},
+    {"position": 11, "name": "novelty_ratio_15m", "dtype": "float64", "causal_window": "trailing 15m against preceding 24h"},
+    {"position": 12, "name": "silence_fraction_24h", "dtype": "float64", "causal_window": "time since most recent visible article, clipped at 1440m"}
+  ]
+}

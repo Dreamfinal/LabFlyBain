@@ -1,30 +1,45 @@
 # LAB-001 — Market Loom Detector
 
-**Status:** protocol locked in `PROTOCOL.md`; experiment not yet run.
+**Status:** S10 — LAB_READY (redesign required). Protocol v1.0 is preserved for audit, but its FNSPID instrumentation failed the redesign rule before any benchmark was run.
 
 ## Purpose
 
-Test whether a fly biological circuit or fly-inspired mechanism can detect rapidly emerging market-relevant events in noisy temporal signals at a useful Cost–Time–Quality tradeoff.
+Test whether a connectome-constrained fly looming circuit can act as a cheap pre-reasoning detector for rapidly emerging investment-news events, compared fairly with strong classical code and LLM routing paths.
 
-## Planned competitors
+The business target is the newsroom Cost–Time–Quality frontier for a pipeline intended to scale toward ~2,000 investment-news articles/day.
 
-1. Strong classical code / change-detection baseline.
-2. LLM baseline.
-3. Fly/connectome path.
-4. Hybrid Fly → LLM path.
+## Frozen contract
 
-## Candidate input family
+- `PROTOCOL.md` — human-readable frozen experimental contract v1.0.
+- `frozen_config.json` — machine-readable S20 acquisition/split/event settings plus deterministic implementation clarifications.
+- `feature_schema.json` — exact ordered 12-feature model-input schema.
 
-Structured temporal features such as mention rate, acceleration, independent-source growth, cross-source spread, repetition/noise, and novelty.
+Material changes to the protocol still require the state-machine reset documented in `PROTOCOL.md`.
 
-Raw text semantics are intentionally not the primary fly input in this first lab.
+## S20 harness
 
-## Business question
+Implementation is in `src/labflybain/`. It supports:
 
-Can a cheap pre-reasoning detector preserve useful-event recall and detection speed while reducing the amount of expensive LLM reasoning required for a newsroom targeting ~2,000 investment-news stories/day?
+```
+PYTHONPATH=src python -m labflybain.cli verify-config
+PYTHONPATH=src python -m labflybain.cli acquire-fnspid
+PYTHONPATH=src python -m labflybain.cli ingest-news
+PYTHONPATH=src python -m labflybain.cli check-sec
+PYTHONPATH=src python -m labflybain.cli acquire-sec-map
+PYTHONPATH=src python -m labflybain.cli build-universe
+PYTHONPATH=src python -m labflybain.cli build-features
+```
 
-## Frozen protocol
+On Windows `cmd`, use `set PYTHONPATH=src&& ...`.
 
-The experimental contract is `PROTOCOL.md` (v1.0, locked 2026-10-01). It freezes the FNSPID + SEC EDGAR data/provenance plan, qualifying 8-K target definition, 12-feature causal input schema, Code/LLM/Fly/Hybrid competitors, Cost–Time–Quality metrics, chronological splits, leakage rules, and numeric continuation/kill criteria.
+SEC automated access requires a compliant `SEC_USER_AGENT` containing the organization/requester identity and contact email. The harness refuses to invent or omit that contact.
 
-Current state is S20 — EXPERIMENT_LOCKED. The next work is reproducible acquisition/harness construction only; no benchmark result exists yet.
+## State boundary
+
+Current state is S10 — LAB_READY.
+
+Allowed now: research replacement data sources, inventory/probe candidate instrumentation, audit timestamp/source completeness, and redesign the protocol.
+
+Not allowed now: continuing the v1.0 benchmark construction toward S30, model tuning/training, holdout performance inspection, Code/LLM/Fly benchmarking, or performance/cost claims.
+
+The reusable v1.0 harness under `src/labflybain/` remains an implementation asset, not evidence that the v1.0 protocol is viable.

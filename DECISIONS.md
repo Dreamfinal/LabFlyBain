@@ -51,3 +51,13 @@ Append only. Record durable choices that affect interpretation, comparability, a
 **Date:** 2026-10-01
 **Decision:** Lock `experiments/LAB-001-market-loom/PROTOCOL.md` v1.0 and advance the lab from S10 to S20.
 **Reason:** The protocol now freezes the hypothesis, data/provenance plan, labels, 12-feature causal schema, competitors, leakage rules, splits, metrics, non-inferiority margin, numeric continuation gates, and kill rule required by the S10 exit gate.
+
+## D-011 — S20 deterministic harness semantics
+**Date:** 2026-10-01
+**Decision:** Freeze the machine-readable S20 implementation clarifications in `experiments/LAB-001-market-loom/frozen_config.json` and `IMPLEMENTATION_SPEC.md`, including causal bin boundaries, finite zero-MAD handling, missing-publisher treatment, short-headline clustering, earliest-anchor event merging, SEC acceptance-time normalization, and conservative ticker aliasing.
+**Reason:** The locked protocol defines the scientific features and labels but leaves several degenerate implementation cases unstated. Fixing them before data-ready/model work prevents cross-session drift and post-result choices without changing the frozen target, split, competitor, metric, or continuation definitions.
+
+## D-012 — LAB-001 v1.0 redesign trigger
+**Date:** 2026-10-01
+**Decision:** Trigger `PROTOCOL.md` section 15.5 and return LAB-001 from S20 to S10 before any benchmark work. Do not continue constructing the v1.0 SEC/universe/feature benchmark until the news-data instrumentation is redesigned and re-locked.
+**Reason:** The pinned FNSPID artifact was acquired and SHA-256 verified, then full-window normalization showed that the frozen 5-minute causal stream is not supported across the chronological splits: all 181,623 tuning rows in 2021 and all 280,354 rows in 2022 are timestamped exactly 00:00:00 UTC; most development/holdout rows are likewise at midnight, and publisher is blank for every 2021-2023 normalized row. This is a data/instrumentation defect discovered before benchmarking, exactly matching the protocol redesign rule.
