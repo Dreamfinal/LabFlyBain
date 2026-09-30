@@ -5,9 +5,9 @@ active_experiment: LAB-001-market-loom
 state_id: S10
 state: LAB_READY
 status: ready_for_protocol_lock
-last_updated: 2026-10-01T00:33:29+07:00
+last_updated: 2026-10-01T00:47:00+07:00
 repo: Dreamfinal/LabFlyBain
-local_path: C:\Users\Topkisser\Documents\AI_Workspace\LabFlyBain
+local_path: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 ---
 
 # Current State
@@ -18,7 +18,8 @@ Prepare and lock the LAB-001 experimental protocol. Do **not** run or report exp
 
 ## Completed
 
-- Empty private GitHub repository verified and cloned locally.
+- Empty private GitHub repository verified and cloned locally under `AI_Workspace\Projects\LabFlyBain`.
+- Repository was relocated from the workspace root to the organized `Projects` directory and Serena was re-activated at the new path.
 - Cross-session state-machine workflow established.
 - Lab charter, handoff rules, decision log, journal, and experiment placeholder created.
 - LAB-001 candidate scoped to emerging-event / looming detection for investment news.
@@ -37,4 +38,5 @@ Design and freeze LAB-001 protocol: input schema, dataset/labels, comparison sys
 ## Read next
 
 - `journal/2026-10-01-bootstrap.md`
+- `journal/2026-10-01-relocation.md`
 - `experiments/LAB-001-market-loom/README.md`

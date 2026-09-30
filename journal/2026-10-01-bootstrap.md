@@ -7,7 +7,7 @@ Create a durable laboratory workspace before any experiment is run, because mult
 ## Evidence / environment
 
 - Repository: `Dreamfinal/LabFlyBain` (private; initially empty).
-- Local clone: `C:\Users\Topkisser\Documents\AI_Workspace\LabFlyBain`.
+- Local clone: `C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain`.
 - Host: Windows.
 - Python observed on host: 3.13.13.
 - Git remote: GitHub repository above.
