@@ -323,12 +323,12 @@ Canonical repository:
 - Local: `C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain`
 
 Current state:
-- **S20 — EXPERIMENT_LOCKED**
-- LAB-001 protocol v1.0 is locked;
-- FNSPID + SEC EDGAR data/provenance plan selected, but raw data has not yet been acquired/validated;
-- no FlyBrain implementation installed;
-- no benchmark run;
-- no performance/cost claim exists yet.
+- **S10 — LAB_READY / redesign_required**;
+- LAB-001 protocol v1.0 is preserved for audit but is invalid for benchmark execution after the FNSPID instrumentation failure;
+- GDELT is the strongest surviving replacement-source candidate, but it is not pinned yet;
+- five-minute publication-time semantics are unsupported for the full GDELT candidate stream; 15-minute GDELT observation time is the viable causal-clock candidate while issuer association is validated;
+- no Code/LLM/Fly model has been trained, tuned, or benchmarked;
+- no performance, latency, quality, or cost claim exists yet.
 
 The exact next action is always authoritative in `current_state.md`.
 

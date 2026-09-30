@@ -3,7 +3,8 @@
   "experiment_id": "LAB-001-market-loom",
   "state": "S10",
   "status": "candidate_probe_only",
-  "generated_at": "2026-10-01T02:57:10+07:00",
+  "generated_at": "2026-10-01T06:33:22+07:00",
+  "followup_probe_manifest": "experiments/LAB-001-market-loom/manifests/gdelt-instrumentation-probe.json",
   "candidates": [
     {
       "id": "yahoo-commoncrawl-financial-news-dataset",
@@ -71,7 +72,7 @@
           "v2organizations_nonblank": 1560
         }
       ],
-      "preliminary_assessment": "survives source-diversity and licensing probe; requires explicit redesign of cadence/time semantics unless finer publication-time metadata is validated"
+      "preliminary_assessment": "follow-up confirms domain-level source identity and rejects five-minute publication-time as the primary GDELT clock; fifteen-minute observation-time semantics remain viable, but organization-to-issuer association still needs validation and GDELT is not pinned"
     }
   ]
 }

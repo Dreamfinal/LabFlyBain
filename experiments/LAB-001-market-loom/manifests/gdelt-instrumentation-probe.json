@@ -1,0 +1,686 @@
+{
+  "schema_version": 1,
+  "experiment_id": "LAB-001-market-loom",
+  "state": "S10",
+  "status": "candidate_probe_only",
+  "generated_at": "2026-10-01T06:33:22+07:00",
+  "not_a_benchmark": true,
+  "probe_scope": {
+    "gkg_sampling_rule": "Three representative UTC days (2018-01-02, 2021-06-15, 2023-06-15), eight 3-hour anchors/day; use first available GKG 15-minute file within the anchor hour.",
+    "issuer_selection_rule": "Top 10 FNSPID development-period tickers by article count; SEC ticker/CIK/name verified against SEC company_tickers_exchange.json on 2026-10-01.",
+    "sec_mapping_source": "https://www.sec.gov/files/company_tickers_exchange.json",
+    "gkg_base": "https://data.gdeltproject.org/gdeltv2/",
+    "gemg_base": "https://data.gdeltproject.org/gdeltv3/gemg/",
+    "gal_base": "https://data.gdeltproject.org/gdeltv3/gal/"
+  },
+  "gkg": {
+    "files": 24,
+    "rows": 46057,
+    "source_nonblank": 46057,
+    "source_nonblank_fraction": 1.0,
+    "organizations_nonblank": 34022,
+    "organizations_nonblank_fraction": 0.7386933582300194,
+    "distinct_sources_per_batch": {
+      "min": 274,
+      "median": 453.5,
+      "max": 844
+    },
+    "precise_pub": 24292,
+    "precise_pub_fraction": 0.527433397746271,
+    "precise_after_observation_gt5m": 954,
+    "precise_after_observation_gt5m_fraction_of_precise": 0.03927218837477359,
+    "precise_lag_buckets_minutes": {
+      "future_gt5m": 954,
+      "future_le5m": 122,
+      "lag_0_15m": 173,
+      "lag_15_60m": 6089,
+      "lag_1_24h": 15928,
+      "lag_1_7d": 494,
+      "lag_gt7d": 532
+    },
+    "year_summary": {
+      "2018": {
+        "rows": 17525,
+        "source_nonblank": 17525,
+        "organizations_nonblank": 13024,
+        "precise_pub": 10411,
+        "precise_after_observation_gt5m": 406,
+        "source_nonblank_fraction": 1.0,
+        "organizations_nonblank_fraction": 0.743166904422254,
+        "precise_pub_fraction": 0.5940656205420828,
+        "precise_after_observation_gt5m_fraction_of_precise": 0.03899721448467967
+      },
+      "2021": {
+        "rows": 12339,
+        "source_nonblank": 12339,
+        "organizations_nonblank": 9136,
+        "precise_pub": 5899,
+        "precise_after_observation_gt5m": 329,
+        "source_nonblank_fraction": 1.0,
+        "organizations_nonblank_fraction": 0.7404165653618607,
+        "precise_pub_fraction": 0.47807764000324177,
+        "precise_after_observation_gt5m_fraction_of_precise": 0.05577216477369046
+      },
+      "2023": {
+        "rows": 16193,
+        "source_nonblank": 16193,
+        "organizations_nonblank": 11862,
+        "precise_pub": 7982,
+        "precise_after_observation_gt5m": 219,
+        "source_nonblank_fraction": 1.0,
+        "organizations_nonblank_fraction": 0.7325387513122954,
+        "precise_pub_fraction": 0.49292904341382077,
+        "precise_after_observation_gt5m_fraction_of_precise": 0.02743673264845903
+      }
+    },
+    "samples": [
+      {
+        "stamp": "20180102000000",
+        "sha256": "8a23cee734307e27f18724e9ee15eb24aa89ff967a75e6b617bc28a022c4b9c7",
+        "rows": 1358,
+        "source_nonblank": 1358,
+        "organizations_nonblank": 1030,
+        "precise_pub": 801,
+        "precise_after_observation_gt5m": 4,
+        "distinct_sources": 454
+      },
+      {
+        "stamp": "20180102030000",
+        "sha256": "60daf80d8ce6612fb458f5b0a8021a66dd01ac2ba64527e5315ff8985f6918d1",
+        "rows": 1393,
+        "source_nonblank": 1393,
+        "organizations_nonblank": 1060,
+        "precise_pub": 788,
+        "precise_after_observation_gt5m": 76,
+        "distinct_sources": 401
+      },
+      {
+        "stamp": "20180102060000",
+        "sha256": "d5427b257d65cafe937d83191c2b1c724475a68c9b0114c5e5a4b81bacd7ef90",
+        "rows": 1540,
+        "source_nonblank": 1540,
+        "organizations_nonblank": 1172,
+        "precise_pub": 880,
+        "precise_after_observation_gt5m": 63,
+        "distinct_sources": 422
+      },
+      {
+        "stamp": "20180102091500",
+        "sha256": "d7ea3e7d0dab7bb2d091fe46208172ec7c96eedbfe684bbe1b99db5d421060d2",
+        "rows": 1903,
+        "source_nonblank": 1903,
+        "organizations_nonblank": 1378,
+        "precise_pub": 1000,
+        "precise_after_observation_gt5m": 71,
+        "distinct_sources": 532
+      },
+      {
+        "stamp": "20180102121500",
+        "sha256": "f59a1531a5deb9a51fbb97cf36c053fca00874c7c82c1e0517e7e548aaf9a8fc",
+        "rows": 2063,
+        "source_nonblank": 2063,
+        "organizations_nonblank": 1538,
+        "precise_pub": 1216,
+        "precise_after_observation_gt5m": 77,
+        "distinct_sources": 610
+      },
+      {
+        "stamp": "20180102150000",
+        "sha256": "c476decb13f6c34a708f8bb70787952b05242f9dae244eee706682aa721ae81b",
+        "rows": 2481,
+        "source_nonblank": 2481,
+        "organizations_nonblank": 1798,
+        "precise_pub": 1467,
+        "precise_after_observation_gt5m": 49,
+        "distinct_sources": 664
+      },
+      {
+        "stamp": "20180102180000",
+        "sha256": "8f1dd6d9b0dd4ef47731239e231e10cb33d1cfa66668cc44291463fc1b8f0b14",
+        "rows": 3583,
+        "source_nonblank": 3583,
+        "organizations_nonblank": 2619,
+        "precise_pub": 2226,
+        "precise_after_observation_gt5m": 48,
+        "distinct_sources": 844
+      },
+      {
+        "stamp": "20180102210000",
+        "sha256": "be8a6b2c0d5686bfaf4554b1b49627f23745984ac1ec48b8a567ff10756500cc",
+        "rows": 3204,
+        "source_nonblank": 3204,
+        "organizations_nonblank": 2429,
+        "precise_pub": 2033,
+        "precise_after_observation_gt5m": 18,
+        "distinct_sources": 717
+      },
+      {
+        "stamp": "20210615000000",
+        "sha256": "06da35cbb5e9df6f0820033460f663c7f390a9f4d6cd92eaca04cd83ad08f303",
+        "rows": 1549,
+        "source_nonblank": 1549,
+        "organizations_nonblank": 1130,
+        "precise_pub": 807,
+        "precise_after_observation_gt5m": 33,
+        "distinct_sources": 435
+      },
+      {
+        "stamp": "20210615030000",
+        "sha256": "7a1f0843df0574febb9911e11d02b0552ebec47b1d296067b7996e7c9c49ee96",
+        "rows": 928,
+        "source_nonblank": 928,
+        "organizations_nonblank": 673,
+        "precise_pub": 422,
+        "precise_after_observation_gt5m": 5,
+        "distinct_sources": 275
+      },
+      {
+        "stamp": "20210615060000",
+        "sha256": "97dd826dd0e343831f5586aaa367d646fe16850c5ad9517558f8cb674166b3f1",
+        "rows": 1057,
+        "source_nonblank": 1057,
+        "organizations_nonblank": 775,
+        "precise_pub": 491,
+        "precise_after_observation_gt5m": 43,
+        "distinct_sources": 274
+      },
+      {
+        "stamp": "20210615090000",
+        "sha256": "9af50a4eb30f158bc94b63f7162787c3035b5a6babc0e9cace64a09096212758",
+        "rows": 1238,
+        "source_nonblank": 1238,
+        "organizations_nonblank": 923,
+        "precise_pub": 542,
+        "precise_after_observation_gt5m": 49,
+        "distinct_sources": 361
+      },
+      {
+        "stamp": "20210615120000",
+        "sha256": "fb07ac03da019131082fd993ff2f0df7139b6f464f55342ef789c48e22388d37",
+        "rows": 1532,
+        "source_nonblank": 1532,
+        "organizations_nonblank": 1178,
+        "precise_pub": 665,
+        "precise_after_observation_gt5m": 78,
+        "distinct_sources": 411
+      },
+      {
+        "stamp": "20210615150000",
+        "sha256": "ecf704671a366a9ad37dd053ea22b8d5279989ac735ce830ffcd580c623afc74",
+        "rows": 1798,
+        "source_nonblank": 1798,
+        "organizations_nonblank": 1326,
+        "precise_pub": 931,
+        "precise_after_observation_gt5m": 60,
+        "distinct_sources": 490
+      },
+      {
+        "stamp": "20210615180000",
+        "sha256": "353889f4293a3da000a384191d3b1c88eaa2db3d3ffbdc2087c8beac816ac920",
+        "rows": 2510,
+        "source_nonblank": 2510,
+        "organizations_nonblank": 1854,
+        "precise_pub": 1134,
+        "precise_after_observation_gt5m": 38,
+        "distinct_sources": 504
+      },
+      {
+        "stamp": "20210615210000",
+        "sha256": "9d4096f1f60b1fab4f30eff8c7a141649f4dd2f4076c6397d72572cc9495d9db",
+        "rows": 1727,
+        "source_nonblank": 1727,
+        "organizations_nonblank": 1277,
+        "precise_pub": 907,
+        "precise_after_observation_gt5m": 23,
+        "distinct_sources": 453
+      },
+      {
+        "stamp": "20230615000000",
+        "sha256": "8a006734c05e8c576a397fe301ef71e0a0f4d96e42d53eafb329fa8cf338408e",
+        "rows": 2047,
+        "source_nonblank": 2047,
+        "organizations_nonblank": 1465,
+        "precise_pub": 995,
+        "precise_after_observation_gt5m": 6,
+        "distinct_sources": 428
+      },
+      {
+        "stamp": "20230615030000",
+        "sha256": "34aaa4cb0b2d5c7e75e7150868141c17032e5d7c895b317c1541adf84e204840",
+        "rows": 1462,
+        "source_nonblank": 1462,
+        "organizations_nonblank": 1080,
+        "precise_pub": 732,
+        "precise_after_observation_gt5m": 23,
+        "distinct_sources": 346
+      },
+      {
+        "stamp": "20230615060000",
+        "sha256": "f741e5d7b0b285d06b2e1f755473e62a7a49a0ad7457cedf1b8ef7e429fee218",
+        "rows": 1193,
+        "source_nonblank": 1193,
+        "organizations_nonblank": 894,
+        "precise_pub": 610,
+        "precise_after_observation_gt5m": 11,
+        "distinct_sources": 355
+      },
+      {
+        "stamp": "20230615090000",
+        "sha256": "8ae4f30939efac1da7d5d3e76149126dd02cec875649af6abab2d69d2c9cd92e",
+        "rows": 1498,
+        "source_nonblank": 1498,
+        "organizations_nonblank": 1054,
+        "precise_pub": 708,
+        "precise_after_observation_gt5m": 34,
+        "distinct_sources": 400
+      },
+      {
+        "stamp": "20230615120000",
+        "sha256": "bf99a395a0dbd3751357287c77545711619d1e964690afe3c897e3a7c643d073",
+        "rows": 2235,
+        "source_nonblank": 2235,
+        "organizations_nonblank": 1560,
+        "precise_pub": 992,
+        "precise_after_observation_gt5m": 52,
+        "distinct_sources": 457
+      },
+      {
+        "stamp": "20230615150000",
+        "sha256": "628c9feaa61efc9052ce844ff8c7d0ed757a30085583ff222e3051b0eb275b4b",
+        "rows": 2536,
+        "source_nonblank": 2536,
+        "organizations_nonblank": 1885,
+        "precise_pub": 1313,
+        "precise_after_observation_gt5m": 33,
+        "distinct_sources": 585
+      },
+      {
+        "stamp": "20230615180000",
+        "sha256": "eebc08e9b25a840884d5ad9219570130762150795ccc34506399b80312d5269c",
+        "rows": 2738,
+        "source_nonblank": 2738,
+        "organizations_nonblank": 2045,
+        "precise_pub": 1357,
+        "precise_after_observation_gt5m": 34,
+        "distinct_sources": 543
+      },
+      {
+        "stamp": "20230615210000",
+        "sha256": "556e5592cfa914cd98d7a8c691fcea407aebe1bd759928eb2e35083797e3c9e6",
+        "rows": 2484,
+        "source_nonblank": 2484,
+        "organizations_nonblank": 1879,
+        "precise_pub": 1275,
+        "precise_after_observation_gt5m": 26,
+        "distinct_sources": 540
+      }
+    ]
+  },
+  "issuer_mapping": {
+    "top10_fnspid_rank": [
+      [
+        "INTC",
+        6407
+      ],
+      [
+        "GILD",
+        5247
+      ],
+      [
+        "GOOG",
+        4269
+      ],
+      [
+        "BABA",
+        4249
+      ],
+      [
+        "BA",
+        4055
+      ],
+      [
+        "DIS",
+        3911
+      ],
+      [
+        "T",
+        3669
+      ],
+      [
+        "WMT",
+        3490
+      ],
+      [
+        "FDX",
+        3408
+      ],
+      [
+        "MU",
+        3284
+      ]
+    ],
+    "alias_policy": "Pinned conservative legal-name/brand aliases; exact normalized organization-surface match only; no ticker substring matching.",
+    "alias_collisions_within_probe_set": {},
+    "org_mapped_articles": 1260,
+    "surface_evidence_articles": 311,
+    "surface_without_org": 60,
+    "observable_surface_to_org_miss_rate": 0.19292604501607716,
+    "org_mapped_without_title_or_url_surface": 1009,
+    "multi_issuer_articles": 47,
+    "per_issuer": {
+      "INTC": {
+        "cik": "0000050863",
+        "sec_name": "INTEL CORP",
+        "aliases": [
+          "intel",
+          "intel corp",
+          "intel corporation"
+        ],
+        "org_mapped_articles": 63,
+        "surface_evidence_articles": 29,
+        "surface_without_org": 12,
+        "observable_surface_to_org_miss_rate": 0.41379310344827586,
+        "org_mapped_without_title_or_url_surface": 46,
+        "observed_surface_forms": [
+          [
+            "Intel",
+            235
+          ],
+          [
+            "Intel Corp",
+            11
+          ],
+          [
+            "Intel Corporation",
+            2
+          ]
+        ]
+      },
+      "GILD": {
+        "cik": "0000882095",
+        "sec_name": "GILEAD SCIENCES, INC.",
+        "aliases": [
+          "gilead",
+          "gilead sciences",
+          "gilead sciences inc"
+        ],
+        "org_mapped_articles": 13,
+        "surface_evidence_articles": 2,
+        "surface_without_org": 1,
+        "observable_surface_to_org_miss_rate": 0.5,
+        "org_mapped_without_title_or_url_surface": 12,
+        "observed_surface_forms": [
+          [
+            "Gilead Sciences",
+            36
+          ],
+          [
+            "Gilead Sciences Inc",
+            2
+          ]
+        ]
+      },
+      "GOOG": {
+        "cik": "0001652044",
+        "sec_name": "Alphabet Inc.",
+        "aliases": [
+          "alphabet",
+          "alphabet inc",
+          "google"
+        ],
+        "org_mapped_articles": 541,
+        "surface_evidence_articles": 116,
+        "surface_without_org": 21,
+        "observable_surface_to_org_miss_rate": 0.1810344827586207,
+        "org_mapped_without_title_or_url_surface": 446,
+        "observed_surface_forms": [
+          [
+            "Google",
+            1887
+          ],
+          [
+            "Alphabet Inc",
+            18
+          ]
+        ]
+      },
+      "BABA": {
+        "cik": "0001577552",
+        "sec_name": "Alibaba Group Holding Ltd",
+        "aliases": [
+          "alibaba",
+          "alibaba group",
+          "alibaba group holding",
+          "alibaba group holding ltd"
+        ],
+        "org_mapped_articles": 9,
+        "surface_evidence_articles": 9,
+        "surface_without_org": 5,
+        "observable_surface_to_org_miss_rate": 0.5555555555555556,
+        "org_mapped_without_title_or_url_surface": 5,
+        "observed_surface_forms": [
+          [
+            "Alibaba Group",
+            20
+          ],
+          [
+            "Alibaba Group Holding",
+            6
+          ],
+          [
+            "Alibaba Group Holding Ltd",
+            4
+          ]
+        ]
+      },
+      "BA": {
+        "cik": "0000012927",
+        "sec_name": "BOEING CO",
+        "aliases": [
+          "boeing",
+          "boeing co",
+          "the boeing company"
+        ],
+        "org_mapped_articles": 170,
+        "surface_evidence_articles": 45,
+        "surface_without_org": 3,
+        "observable_surface_to_org_miss_rate": 0.06666666666666667,
+        "org_mapped_without_title_or_url_surface": 128,
+        "observed_surface_forms": [
+          [
+            "Boeing",
+            401
+          ]
+        ]
+      },
+      "DIS": {
+        "cik": "0001744489",
+        "sec_name": "Walt Disney Co",
+        "aliases": [
+          "disney",
+          "walt disney",
+          "walt disney co",
+          "the walt disney company"
+        ],
+        "org_mapped_articles": 307,
+        "surface_evidence_articles": 78,
+        "surface_without_org": 11,
+        "observable_surface_to_org_miss_rate": 0.14102564102564102,
+        "org_mapped_without_title_or_url_surface": 240,
+        "observed_surface_forms": [
+          [
+            "Disney",
+            966
+          ],
+          [
+            "Walt Disney",
+            50
+          ],
+          [
+            "Walt Disney Co",
+            14
+          ]
+        ]
+      },
+      "T": {
+        "cik": "0000732717",
+        "sec_name": "AT&T INC.",
+        "aliases": [
+          "at&t",
+          "at&t inc"
+        ],
+        "org_mapped_articles": 0,
+        "surface_evidence_articles": 5,
+        "surface_without_org": 5,
+        "observable_surface_to_org_miss_rate": 1.0,
+        "org_mapped_without_title_or_url_surface": 0,
+        "observed_surface_forms": []
+      },
+      "WMT": {
+        "cik": "0000104169",
+        "sec_name": "Walmart Inc.",
+        "aliases": [
+          "walmart",
+          "walmart inc"
+        ],
+        "org_mapped_articles": 129,
+        "surface_evidence_articles": 17,
+        "surface_without_org": 1,
+        "observable_surface_to_org_miss_rate": 0.058823529411764705,
+        "org_mapped_without_title_or_url_surface": 113,
+        "observed_surface_forms": [
+          [
+            "Walmart",
+            205
+          ],
+          [
+            "Walmart Inc",
+            2
+          ]
+        ]
+      },
+      "FDX": {
+        "cik": "0001048911",
+        "sec_name": "FEDEX CORP",
+        "aliases": [
+          "fedex",
+          "fedex corp",
+          "fedex corporation"
+        ],
+        "org_mapped_articles": 24,
+        "surface_evidence_articles": 9,
+        "surface_without_org": 0,
+        "observable_surface_to_org_miss_rate": 0.0,
+        "org_mapped_without_title_or_url_surface": 15,
+        "observed_surface_forms": [
+          [
+            "Fedex",
+            69
+          ],
+          [
+            "Fedex Corporation",
+            4
+          ],
+          [
+            "Fedex Corp",
+            3
+          ]
+        ]
+      },
+      "MU": {
+        "cik": "0000723125",
+        "sec_name": "MICRON TECHNOLOGY INC",
+        "aliases": [
+          "micron",
+          "micron technology",
+          "micron technology inc"
+        ],
+        "org_mapped_articles": 4,
+        "surface_evidence_articles": 1,
+        "surface_without_org": 1,
+        "observable_surface_to_org_miss_rate": 1.0,
+        "org_mapped_without_title_or_url_surface": 4,
+        "observed_surface_forms": [
+          [
+            "Micron Technology",
+            4
+          ]
+        ]
+      }
+    },
+    "interpretation_limit": "Title/URL surface evidence can expose some misses but cannot establish semantic false-association precision; org-only matches may be valid secondary mentions."
+  },
+  "gemg": [
+    {
+      "stamp": "20180716000100",
+      "sha256": "a2d7cdc64f9e69f2c300b989c1b0d17b0bb5d7d3498c0c76d3758ac1e9281c7e",
+      "rows": 2653,
+      "og_site_name": 1549,
+      "pubtime_candidate_articles": 1193,
+      "pubtime_candidate_fraction": 0.44967960799095363,
+      "time_component_articles": 1088,
+      "time_component_fraction": 0.41010177157934413
+    },
+    {
+      "stamp": "20210615120100",
+      "sha256": "4a2f48f617ec7f9d16fd32b99fde76e24513692a344a60ef8bcf9f71f5daff52",
+      "rows": 791,
+      "og_site_name": 562,
+      "pubtime_candidate_articles": 528,
+      "pubtime_candidate_fraction": 0.6675094816687737,
+      "time_component_articles": 496,
+      "time_component_fraction": 0.6270543615676359
+    },
+    {
+      "stamp": "20230615120200",
+      "sha256": "51e4e29a192a5e53c4789f71658e3f37f98ee2d122b13c60b9e7aa1b58cdb52b",
+      "rows": 1251,
+      "og_site_name": 1011,
+      "pubtime_candidate_articles": 920,
+      "pubtime_candidate_fraction": 0.7354116706634692,
+      "time_component_articles": 865,
+      "time_component_fraction": 0.6914468425259792
+    }
+  ],
+  "gal": [
+    {
+      "stamp": "20200101000100",
+      "sha256": "07a176c403427660dde32633f1568d498eecced5e2fd7e24dcb9eb7732181dfb",
+      "rows": 1247,
+      "date_nonblank": 1247,
+      "domain_nonblank": 1247,
+      "outlet_name_nonblank": 1247
+    },
+    {
+      "stamp": "20210615120100",
+      "sha256": "05e747ce59378eb3d285ac2c41f2d98497eee07c6151bd7b514adc7ddaaed119",
+      "rows": 1131,
+      "date_nonblank": 1131,
+      "domain_nonblank": 1131,
+      "outlet_name_nonblank": 1131,
+      "human_outlet_name": 714
+    },
+    {
+      "stamp": "20230615120200",
+      "sha256": "7b1c536cc4b4539797058dc08936842dcb40f3282286ab1a9882ad0608171a2c",
+      "rows": 1300,
+      "date_nonblank": 1300,
+      "domain_nonblank": 1300,
+      "outlet_name_nonblank": 1300,
+      "human_outlet_name": 975
+    }
+  ],
+  "external_documentation": {
+    "gkg_precise_timestamp": "https://blog.gdeltproject.org/new-gkg-2-0-article-metadata-fields/",
+    "gemg": "https://blog.gdeltproject.org/announcing-the-global-embedded-metadata-graph/",
+    "gal": "https://blog.gdeltproject.org/announcing-the-gdelt-article-list-rss-feed/"
+  },
+  "assessment": {
+    "five_minute_publication_time": "unsupported_as_primary_clock",
+    "reason": "Exact publication time is absent for 47.3% of sampled GKG rows; among rows with PAGE_PRECISEPUBTIMESTAMP, 3.93% are >5 minutes after GDELT observation and 2.19% are >7 days older. GEMG publication metadata is incomplete and GAL date mixes exact publication time with observation fallback without a provenance flag.",
+    "fifteen_minute_observation_time": "viable_candidate_semantics",
+    "source_identity": "viable_at_domain_level_in_sample",
+    "organization_to_issuer": "promising_but_not_yet_sufficient_to_pin",
+    "source_pin": "not_yet"
+  }
+}
