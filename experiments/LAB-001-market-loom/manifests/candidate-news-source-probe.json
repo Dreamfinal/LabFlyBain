@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "experiment_id": "LAB-001-market-loom",
+  "state": "S10",
+  "status": "candidate_probe_only",
+  "generated_at": "2026-10-01T02:57:10+07:00",
+  "candidates": [
+    {
+      "id": "yahoo-commoncrawl-financial-news-dataset",
+      "source": "https://github.com/FelixDrinkall/financial-news-dataset",
+      "license": "CC-BY-NC-SA-4.0",
+      "samples": [
+        {
+          "year": 2018,
+          "rows": 407,
+          "date_publish_parseable": 407,
+          "source_domain_nonblank": 407,
+          "midnight_exact": 58,
+          "distinct_timestamps": 390,
+          "distinct_source_domains": 1
+        },
+        {
+          "year": 2021,
+          "rows": 20706,
+          "date_publish_parseable": 20706,
+          "source_domain_nonblank": 20706,
+          "midnight_exact": 117,
+          "distinct_timestamps": 16116,
+          "distinct_source_domains": 1
+        },
+        {
+          "year": 2023,
+          "rows": 24811,
+          "date_publish_parseable": 24811,
+          "source_domain_nonblank": 24811,
+          "midnight_exact": 82,
+          "distinct_timestamps": 22789,
+          "distinct_source_domains": 1
+        }
+      ],
+      "preliminary_assessment": "intraday timestamps viable; structured publisher diversity not viable; noncommercial license conflicts with intended commercial production use"
+    },
+    {
+      "id": "gdelt-gkg-2.1",
+      "source": "https://data.gdeltproject.org/gdeltv2/",
+      "license_note": "GDELT terms state unrestricted academic/commercial/governmental use with attribution",
+      "timestamp_semantics": "GDELT observation/update time at 15-minute cadence, not article publication time",
+      "samples": [
+        {
+          "batch": "20180102000000",
+          "rows": 1358,
+          "source_nonblank": 1358,
+          "distinct_sources": 454,
+          "web_urls": 1358,
+          "v2organizations_nonblank": 1030
+        },
+        {
+          "batch": "20210615120000",
+          "rows": 1532,
+          "source_nonblank": 1532,
+          "distinct_sources": 411,
+          "web_urls": 1532,
+          "v2organizations_nonblank": 1178
+        },
+        {
+          "batch": "20230615120000",
+          "rows": 2235,
+          "source_nonblank": 2235,
+          "distinct_sources": 457,
+          "web_urls": 2235,
+          "v2organizations_nonblank": 1560
+        }
+      ],
+      "preliminary_assessment": "survives source-diversity and licensing probe; requires explicit redesign of cadence/time semantics unless finer publication-time metadata is validated"
+    }
+  ]
+}
