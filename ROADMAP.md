@@ -125,7 +125,7 @@ Candidate structured temporal features include:
 - novelty;
 - appearance of authoritative/official sources.
 
-Exact schema is not yet frozen.
+The exact 12-feature schema is frozen in `experiments/LAB-001-market-loom/PROTOCOL.md`.
 
 ### Planned outputs
 
@@ -134,7 +134,7 @@ A small operational state such as:
 - WATCH;
 - ALERT / SEND_TO_REASONER.
 
-Exact labels are not yet frozen.
+The operational outputs and alert rules are frozen in `experiments/LAB-001-market-loom/PROTOCOL.md`.
 
 ### Planned competitors
 
@@ -159,7 +159,7 @@ If strong classical code dominates the fly system on **Cost, Time, and Quality**
 
 If fly or hybrid produces a non-dominated operating point — for example similar recall at much lower LLM cost or faster useful detection — continue.
 
-Exact numeric thresholds will be frozen before implementation.
+Numeric continuation/kill thresholds are frozen in `experiments/LAB-001-market-loom/PROTOCOL.md`.
 
 ## 6. Conditional LAB-002 — Investment-angle triage
 
@@ -279,10 +279,12 @@ Must lock:
 - dev/tuning/holdout split;
 - numeric go/no-go criteria.
 
-**Current project state: S10.**
+**Status:** completed; protocol locked on 2026-10-01.
 
 ### S20 — EXPERIMENT_LOCKED
 Protocol is frozen. Build data/harness exactly to the protocol.
+
+**Current project state: S20.**
 
 ### S30 — DATA_READY
 Dataset, labels, temporal ordering, and split integrity are validated.
@@ -321,8 +323,9 @@ Canonical repository:
 - Local: `C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain`
 
 Current state:
-- **S10 — LAB_READY**
-- no dataset selected;
+- **S20 — EXPERIMENT_LOCKED**
+- LAB-001 protocol v1.0 is locked;
+- FNSPID + SEC EDGAR data/provenance plan selected, but raw data has not yet been acquired/validated;
 - no FlyBrain implementation installed;
 - no benchmark run;
 - no performance/cost claim exists yet.

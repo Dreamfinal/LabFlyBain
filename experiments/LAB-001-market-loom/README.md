@@ -1,6 +1,6 @@
 # LAB-001 — Market Loom Detector
 
-**Status:** candidate protocol; not yet locked or run.
+**Status:** protocol locked in `PROTOCOL.md`; experiment not yet run.
 
 ## Purpose
 
@@ -15,7 +15,7 @@ Test whether a fly biological circuit or fly-inspired mechanism can detect rapid
 
 ## Candidate input family
 
-Structured temporal features such as mention rate, acceleration, independent-source growth, cross-source spread, repetition/noise, and appearance of authoritative sources.
+Structured temporal features such as mention rate, acceleration, independent-source growth, cross-source spread, repetition/noise, and novelty.
 
 Raw text semantics are intentionally not the primary fly input in this first lab.
 
@@ -23,6 +23,8 @@ Raw text semantics are intentionally not the primary fly input in this first lab
 
 Can a cheap pre-reasoning detector preserve useful-event recall and detection speed while reducing the amount of expensive LLM reasoning required for a newsroom targeting ~2,000 investment-news stories/day?
 
-## Before implementation
+## Frozen protocol
 
-Freeze the exact protocol, dataset, labels, metrics, leakage rules, budgets, comparison fairness rules, and continuation/kill thresholds in S20.
+The experimental contract is `PROTOCOL.md` (v1.0, locked 2026-10-01). It freezes the FNSPID + SEC EDGAR data/provenance plan, qualifying 8-K target definition, 12-feature causal input schema, Code/LLM/Fly/Hybrid competitors, Cost–Time–Quality metrics, chronological splits, leakage rules, and numeric continuation/kill criteria.
+
+Current state is S20 — EXPERIMENT_LOCKED. The next work is reproducible acquisition/harness construction only; no benchmark result exists yet.

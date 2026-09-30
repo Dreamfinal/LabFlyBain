@@ -26,3 +26,28 @@ Append only. Record durable choices that affect interpretation, comparability, a
 **Date:** 2026-10-01
 **Decision:** `ROADMAP.md` is the canonical durable overview for company context, research goals, planned labs, and long-term development direction.
 **Reason:** Future sessions must understand why the lab exists and where it is going without relying on chat history.
+
+## D-006 — LAB-001 data and ground truth
+**Date:** 2026-10-01
+**Decision:** Use the pinned FNSPID news corpus as the temporal news stream and SEC EDGAR Form 8-K acceptance timestamps as the primary material-corporate-event ground truth.
+**Reason:** FNSPID provides a large timestamped multi-source financial-news corpus while EDGAR provides reproducible official disclosure timestamps without using future market returns as labels.
+
+## D-007 — Chronological universe and holdout
+**Date:** 2026-10-01
+**Decision:** Select 100 issuers deterministically from development-period coverage, use 2018-2020 for development, 2021 for tuning/freeze, and 2022-2023 as untouched final holdout.
+**Reason:** A chronological split better reflects deployment drift and prevents random-split leakage across related news episodes.
+
+## D-008 — Biological comparator
+**Date:** 2026-10-01
+**Decision:** Define the primary biological path as a connectome-constrained LPLC2 → Giant Fiber looming circuit using FlyWire v783 relative connectivity, with a separately labeled fly-inspired reduced path allowed as a secondary comparator.
+**Reason:** LPLC2 is an identified Drosophila looming detector and directly matches the experiment's temporal-emergence hypothesis; a reduced learned mechanism must not be mislabeled as the biological path.
+
+## D-009 — LLM comparator
+**Date:** 2026-10-01
+**Decision:** Use OpenAI `gpt-5.6-luna` with low reasoning, no tools/web, fixed structured numeric inputs, and a fixed JSON decision prompt as the LAB-001 LLM baseline.
+**Reason:** Luna is the cost-sensitive high-volume model relevant to the newsroom use case, while withholding company identity/headlines isolates the pre-reasoning routing problem.
+
+## D-010 — LAB-001 protocol lock
+**Date:** 2026-10-01
+**Decision:** Lock `experiments/LAB-001-market-loom/PROTOCOL.md` v1.0 and advance the lab from S10 to S20.
+**Reason:** The protocol now freezes the hypothesis, data/provenance plan, labels, 12-feature causal schema, competitors, leakage rules, splits, metrics, non-inferiority margin, numeric continuation gates, and kill rule required by the S10 exit gate.
