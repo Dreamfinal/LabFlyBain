@@ -21,3 +21,8 @@ Append only. Record durable choices that affect interpretation, comparability, a
 **Date:** 2026-10-01
 **Decision:** Infrastructure and protocol must be prepared before running LAB-001.
 **Reason:** Prevent moving targets, leakage, and post-hoc metric selection.
+
+## D-005 — Durable roadmap
+**Date:** 2026-10-01
+**Decision:** `ROADMAP.md` is the canonical durable overview for company context, research goals, planned labs, and long-term development direction.
+**Reason:** Future sessions must understand why the lab exists and where it is going without relying on chat history.

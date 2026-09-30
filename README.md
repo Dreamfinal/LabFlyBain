@@ -6,4 +6,4 @@ The first experiment candidate is **LAB-001 Market Loom Detector**: detect emerg
 
 This repository is state-machine driven so multiple agent sessions can hand off safely.
 
-Start with: `AGENTS.md` → `current_state.md`.
+Start with: `AGENTS.md` → `current_state.md` → `ROADMAP.md`.

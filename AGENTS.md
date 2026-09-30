@@ -7,16 +7,18 @@ This repository is a long-running R&D lab operated across multiple AI-agent sess
 Every new session MUST do these steps before changing code, data, experiment parameters, or results:
 
 1. Read `current_state.md` first.
-2. Read `STATE_MACHINE.md` and obey the allowed work for the current state.
-3. Read `LAB_CHARTER.md`.
-4. Read `DECISIONS.md`.
-5. Read journal/checkpoint files referenced by `current_state.md`.
-6. Inspect `git status` and the latest commit.
-7. Continue from the recorded next action; do not reconstruct state from chat history.
+2. Read `ROADMAP.md` for business context, research goals, planned labs, and long-term direction.
+3. Read `STATE_MACHINE.md` and obey the allowed work for the current state.
+4. Read `LAB_CHARTER.md`.
+5. Read `DECISIONS.md`.
+6. Read journal/checkpoint files referenced by `current_state.md`.
+7. Inspect `git status` and the latest commit.
+8. Continue from the recorded next action; do not reconstruct state from chat history.
 
 ## Source of truth
 
 - Repository files are authoritative; chat history is not.
+- `ROADMAP.md` is the durable project/business/research overview.
 - `current_state.md` is the canonical handoff pointer, not a diary.
 - `DECISIONS.md` is append-only for durable decisions and rationale.
 - `journal/` contains session/checkpoint detail and evidence.
