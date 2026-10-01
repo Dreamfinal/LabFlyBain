@@ -5,7 +5,7 @@ active_experiment: LAB-001-market-loom
 state_id: S10
 state: LAB_READY
 status: redesign_required
-last_updated: 2026-10-01T13:44:04+07:00
+last_updated: 2026-10-01T13:49:04+07:00
 repo: Dreamfinal/LabFlyBain
 local_path: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 ---
@@ -14,9 +14,9 @@ local_path: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 
 ## Objective now
 
-D-025 completes a third documentation-only follow-up under the unchanged D-021 contract. Four additional genuinely new paths were screened: Europe Media Monitor (EMM), the WCEP multi-document summarization dataset, EventKG, and the NOW Corpus. None passes every frozen pre-data hard gate, so no schema/provenance probe or broad coverage is authorized. No candidate-source article/event records or issuer coverage were acquired or inspected.
+D-026 completes a fourth documentation-only follow-up under the unchanged D-021 contract, testing the main remaining escape route: original-publisher/open-license components that could form a GDELT complement or publisher federation. The Conversation, Global Voices, Mongabay, and Horizon Magazine were screened. None passes every frozen pre-data hard gate, so no schema/provenance probe, complement architecture, or broad coverage is authorized. No candidate-source article records or issuer coverage were acquired or inspected.
 
-The remaining same-contract search space is now concentrated around an unusually strict combination: multi-publisher scale, reproducible $0 history across 2018-2020, explicit commercial rights over the metadata LAB-001 needs, a documented time-of-day publication/first-observed clock, original publisher identity, and scalable issuer association. EMM comes structurally close but fails closed on publisher-title rights and full-history reproducibility; WCEP and EventKG fail rights/causal-stream semantics; NOW requires paid archive access.
+Open-license publisher rights improve the licensing side, but the historical causal clock remains the recurring blocker: Global Voices, Mongabay, and Horizon do not document a historical time-of-day publication/first-observed field across 2018-2020 that can be frozen as available_at_utc. The Conversation additionally does not explicitly authorize the required systematic automated commercial/internal historical use at $0.
 
 Remain in S10 with status redesign_required. The intended universe remains 100 issuers, D-016/D-017/D-018 evidence remains immutable, and no 2021-2023 source-selection evidence, paid source acquisition, protocol v1.1, S20, benchmark, training, tuning, Recall, NTAR, benchmark latency, cost, or quality work is authorized. Further same-contract work may only discover and documentation-screen genuinely new candidates; any material rule change still requires another explicit S10 owner/design decision before new evidence is inspected.
 
@@ -47,8 +47,9 @@ Remain in S10 with status redesign_required. The intended universe remains 100 i
 - D-023 records the owner's explicit choice to retain D-021 unchanged and a documentation-only follow-up screen of Cline Center Global News Index/Archer, ICEWS Coded Event Data, POLECAT Weekly Event Data, and Wikinews structured source citations. None advances past the pre-data gate; no source records or coverage were acquired or inspected.
 - D-024 completes a second same-contract documentation screen of ReliefWeb API, NewsData.io, GNews API, World News API, Webz.io News API, Perigon News API, and an ABC/Times of India/HuffPost open-headline federation. None advances. The screen narrows the remaining search toward sources/indexes with explicit commercial metadata rights plus time-of-day causal timestamps at $0 across 2018-2020.
 - D-025 completes a third same-contract documentation screen of Europe Media Monitor (EMM), WCEP, EventKG, and NOW Corpus. None advances; no source records or coverage were acquired. The remaining discovery direction is an explicitly open/commercial multi-publisher metadata index or predeclared original-publisher federation with exact causal timestamps.
+- D-026 screens the original-publisher/open-license branch through The Conversation, Global Voices, Mongabay, and Horizon Magazine. None advances. Licensing is stronger for several components, but no reviewed component establishes both the required automated commercial-use path and documented historical time-of-day causal clock.
 - experiments/LAB-001-market-loom/S10_SOURCE_UNIVERSE_REDESIGN.md records the redesign branches. The default branch preserves the intended 100-issuer scope and requires a replacement/complement source feasibility screen frozen before new evidence.
-- The full unittest suite passes 70 tests after D-025, including three new integrity tests that pin the unchanged v2 contract, verify the D-025 candidates are new relative to prior screens, preserve the documentation-only evidence boundary, and prohibit schema/provenance probing.
+- The full unittest suite passes 73 tests after D-026, including three new integrity tests that pin the unchanged v2 contract, verify the D-026 candidates are new relative to prior screens, preserve the documentation-only evidence boundary, and prohibit schema/provenance probing.
 
 ## Current constraints / risks
 
@@ -56,7 +57,7 @@ Remain in S10 with status redesign_required. The intended universe remains 100 i
 - Do not add post-hoc issuer aliases/name mappings to make the broad GDELT run reach 100.
 - Do not run broad 2021/2023 GDELT drift or prepare a GDELT source-pin proposal from this failed path.
 - A smaller GDELT universe is a possible material redesign only if its target size is justified independently of the observed count of 7. Do not choose a convenient universe size from this result.
-- The default redesign objective still preserves 100 issuers. The D-022 through D-025 reviewed sets have no admissible architecture; do not start another GDELT coverage-tuning pass, re-probe a rejected candidate, or silently broaden the candidate contract.
+- The default redesign objective still preserves 100 issuers. The D-022 through D-026 reviewed sets have no admissible architecture; do not start another GDELT coverage-tuning pass, re-probe a rejected candidate, or silently broaden the candidate contract.
 - The D-021 source-screen v2 plan is the controlling frozen contract before new candidate-source coverage inspection; do not modify its gates after new coverage is seen. Any later material change requires another explicit S10 owner/design decision before re-screening.
 - Source/issuer selection under D-021 v2 may use only 2018-2020 development evidence. 2021-2023 coverage, target outcomes, market outcomes, and model performance have zero selection effect.
 - A replacement/complement source must provide defensible clock semantics, independent source identity, scalable issuer association, reproducible history, deterministic missing-data handling, and commercially usable terms for the intended company use.
@@ -74,17 +75,19 @@ Remain in S10 with status redesign_required. The intended universe remains 100 i
 
 ## Exact next action
 
-Remain in S10 under D-025 with status redesign_required.
+Remain in S10 under D-026 with status redesign_required.
 
-1. Treat experiments/LAB-001-market-loom/source_screen_plan_v2.json as the controlling frozen contract, with D-022 through D-025 as completed pre-data screens.
-2. Continue only documentation-level discovery of genuinely new paths absent from those screens. Prioritize an explicitly open/commercial multi-publisher metadata index, or a predeclared federation of original publishers, that exposes reproducible $0 2018-2020 history, time-of-day original-publication or first-observed semantics, original source identity, stable item identity/URL, and a D-017-compatible or source-native issuer association path.
-3. Do not revisit ordinary paid-history APIs, date-only headline corpora, third-party crawl archives with ambiguous publisher rights, or event knowledge graphs whose timestamps are event-occurrence rather than news-availability times unless new documentation materially resolves the failed gate.
+1. Treat experiments/LAB-001-market-loom/source_screen_plan_v2.json as the controlling frozen contract, with D-022 through D-026 as completed pre-data screens.
+2. Continue only when a genuinely new source/component has public documentation that plausibly resolves both recurring gaps at once: explicit $0 commercial automated internal-use/retention permission and a documented historical time-of-day original-publication or first-observed clock across 2018-2020.
+3. Do not repeatedly screen ordinary paid-history APIs, date-only corpora, third-party crawl archives with ambiguous rights, event-time knowledge graphs, or open-license publishers whose historical causal clock is undocumented unless new documentation materially changes the failed gate.
 4. Reject a candidate before data access as soon as any hard gate fails. Only a complete documentation pass may authorize the frozen D-016-calendar schema/provenance probe.
-5. Do not acquire or probe any source already rejected or held by D-022 through D-025. Do not pay for data, use trials/credits/evaluation access, lower D-016 thresholds, broaden D-017 aliases/mappings, or use later-period/model evidence to rescue the design.
+5. Do not acquire or probe any source already rejected or held by D-022 through D-026. Do not pay for data, use trials/credits/evaluation access, lower D-016 thresholds, broaden D-017 aliases/mappings, or use later-period/model evidence to rescue the design.
 6. Any material rule change still requires a new explicit S10 owner/design decision before new evidence is inspected. Protocol v1.1, S20, benchmark/training/tuning, Recall/NTAR, and benchmark latency/cost/quality computation remain prohibited.
 
 ## Read next
 
+- journal/2026-10-01-s10-free-source-followup-documentation-screen-04.md
+- experiments/LAB-001-market-loom/manifests/source-screen-documentation-gate-v2-followup-04.json
 - journal/2026-10-01-s10-free-source-followup-documentation-screen-03.md
 - experiments/LAB-001-market-loom/manifests/source-screen-documentation-gate-v2-followup-03.json
 - journal/2026-10-01-s10-free-source-followup-documentation-screen-02.md
@@ -93,7 +96,7 @@ Remain in S10 under D-025 with status redesign_required.
 - experiments/LAB-001-market-loom/manifests/source-screen-documentation-gate-v2-followup-01.json
 - journal/2026-10-01-s10-free-source-documentation-gate.md
 - experiments/LAB-001-market-loom/manifests/source-screen-documentation-gate-v2.json
-- DECISIONS.md (especially D-016 through D-025)
+- DECISIONS.md (especially D-016 through D-026)
 - journal/2026-10-01-s10-owner-free-source-requirement.md
 - experiments/LAB-001-market-loom/S10_SOURCE_SCREEN_PLAN_V2.md
 - experiments/LAB-001-market-loom/source_screen_plan_v2.json

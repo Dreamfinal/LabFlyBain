@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "experiment": "LAB-001-market-loom",
+  "state": "S10_LAB_READY_redesign_required",
+  "generated_at": "2026-10-01T13:49:04+07:00",
+  "purpose": "Fourth documentation-only follow-up under unchanged D-021 constraints. Screen original-publisher/open-license components that could in principle form a GDELT complement or publisher federation, without acquiring article records or inspecting issuer coverage.",
+  "source_screen_plan": {
+    "path": "experiments/LAB-001-market-loom/source_screen_plan_v2.json",
+    "sha256": "ffb7c813ce90409ea28569031d38ed314c10a9c32b5f46277852e1b95ce6a174"
+  },
+  "decision_refs": ["D-021", "D-022", "D-023", "D-024", "D-025"],
+  "evidence_boundary": {
+    "documentation_only": true,
+    "new_candidate_source_records_acquired": false,
+    "new_candidate_source_coverage_inspected": false,
+    "later_period_2021_2023_selection_evidence_used": false,
+    "target_or_market_outcomes_used": false,
+    "benchmark_or_model_evidence_used": false,
+    "paid_access_used": false,
+    "free_trial_or_credit_used": false,
+    "d016_thresholds_changed": false,
+    "d017_aliases_or_mappings_broadened": false
+  },
+  "screen_result": {
+    "status": "no_new_candidate_authorized_for_probe",
+    "s10_design_failure_persists": true,
+    "authorized_schema_provenance_probe": null,
+    "broad_coverage_authorized": false
+  },
+  "candidates": [
+    {
+      "id": "the-conversation-original-publisher",
+      "source_class": "federated_original_publisher_archives",
+      "status": "reject_automated_commercial_reuse_not_explicitly_authorized",
+      "documentation_urls": [
+        "https://theconversation.com/us/republishing-guidelines"
+      ],
+      "positive_documentation": "The Conversation publishes articles under a Creative Commons Attribution/NoDerivatives model, allows free republication under stated conditions, and has long-lived article URLs and archives.",
+      "hard_failure": "commercial_use_and_automated_access",
+      "evidence": "Current republication guidance prohibits systematic republication of all articles and states that commercial non-journalism usage may require license fees. The public terms therefore do not explicitly authorize the automated bulk historical ingestion/retention required by D-021 at $0. Fail closed before data access."
+    },
+    {
+      "id": "global-voices-original-publisher",
+      "source_class": "federated_original_publisher_archives",
+      "status": "reject_documented_causal_clock_not_established",
+      "documentation_urls": [
+        "https://wiki.creativecommons.org/wiki/Case_Studies/Global_Voices_Online"
+      ],
+      "positive_documentation": "Global Voices is documented as CC BY and explicitly encourages reuse by both commercial and non-commercial publications, with attribution to Global Voices and the author.",
+      "hard_failure": "causal_clock",
+      "evidence": "The reviewed public licensing/documentation establishes reuse rights but does not establish a historical machine-readable original-publication or first-observed time-of-day field that can be frozen as available_at_utc across 2018-2020. D-021 forbids inferring that clock from later retrieval or undocumented page metadata."
+    },
+    {
+      "id": "mongabay-original-publisher",
+      "source_class": "federated_original_publisher_archives",
+      "status": "reject_documented_causal_clock_not_established",
+      "documentation_urls": [
+        "https://news.mongabay.com/copyright/creative-commons/",
+        "https://news.mongabay.com/topics/",
+        "https://www.mongabay.com/xml/list.html"
+      ],
+      "positive_documentation": "Mongabay articles are published under CC BY-ND 4.0 where indicated, the site has extensive archives predating 2018, and it documents hundreds of RSS/XML feeds and original publisher identity.",
+      "hard_failure": "causal_clock",
+      "evidence": "The reviewed archive/feed documentation establishes dates and feed availability but does not explicitly document a historical original-publication or first-observed time-of-day semantic suitable for the frozen 15-minute available_at_utc clock across 2018-2020. General copyright guidance also requires article-specific license checking. Fail closed before data acquisition."
+    },
+    {
+      "id": "horizon-magazine-original-publisher",
+      "source_class": "federated_original_publisher_archives",
+      "status": "reject_documented_causal_clock_not_established",
+      "documentation_urls": [
+        "https://projects.research-and-innovation.ec.europa.eu/en/horizon-magazine/republish-our-stories"
+      ],
+      "positive_documentation": "Horizon Magazine explicitly licenses its articles under CC BY 4.0, offers RSS feeds, and has publicly accessible articles from 2018.",
+      "hard_failure": "causal_clock",
+      "evidence": "The reviewed historical article pages expose calendar publication dates, while the republication/feed documentation does not establish a historical time-of-day original-publication or first-observed semantic across the frozen 2018-2020 calendar. A date-only field cannot be converted into the required 15-minute causal clock."
+    }
+  ],
+  "architecture_conclusion": {
+    "reviewed_candidate_count": 4,
+    "new_component_admissible": false,
+    "candidate_records_acquired": false,
+    "coverage_inspected": false,
+    "contract_changed": false,
+    "protocol_v1_1_authorized": false,
+    "s20_authorized": false
+  }
+}
