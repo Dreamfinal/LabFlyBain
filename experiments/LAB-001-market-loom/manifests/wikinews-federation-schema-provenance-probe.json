@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "experiment": "LAB-001-market-loom",
+  "state": "S10_LAB_READY_redesign_required",
+  "generated_at": "2026-10-01T14:55:49+07:00",
+  "candidate": "wikimedia-wikinews-language-edition-federation",
+  "purpose": "Development-only schema/provenance probe authorized by D-027. Verify provider dump availability, actual schema/clock/title/provenance semantics, article filtering feasibility, and provider-native metadata needed for a fail-closed cross-edition translation/repost rule before any issuer matching or broad coverage.",
+  "source_screen_plan": {
+    "path": "experiments/LAB-001-market-loom/source_screen_plan_v2.json",
+    "sha256": "ffb7c813ce90409ea28569031d38ed314c10a9c32b5f46277852e1b95ce6a174"
+  },
+  "authorization": {
+    "decision": "D-027",
+    "documentation_gate_manifest": "experiments/LAB-001-market-loom/manifests/source-screen-documentation-gate-v2-followup-05.json",
+    "schema_provenance_probe_authorized": true,
+    "issuer_matching_authorized": false,
+    "broad_coverage_authorized": false
+  },
+  "evidence_boundary": {
+    "development_only": true,
+    "d017_issuer_matching_run": false,
+    "issuer_or_article_coverage_counts_computed": false,
+    "qualified_issuer_count_computed": false,
+    "later_period_2021_2023_selection_evidence_used": false,
+    "target_or_market_outcomes_used": false,
+    "benchmark_or_model_evidence_used": false,
+    "paid_access_used": false
+  },
+  "provider_snapshot": {
+    "mediawiki_history_snapshot": "2026-08",
+    "base_url": "https://dumps.wikimedia.org/other/mediawiki_history/2026-08/",
+    "edition_codes": ["ar","bs","ca","cs","de","en","es","fa","fi","fr","he","hu","it","ja","nl","no","pl","pt","ro","ru","sq","sr","th","tr","uk","zh"],
+    "edition_count": 26,
+    "all_edition_directories_accessible": true,
+    "development_history_path_shape": {
+      "enwikinews": "year-partitioned; 2018, 2019, and 2020 files present",
+      "other_25_candidate_editions": "all-time file present and path-accessible"
+    },
+    "http_probe_note": "Initial anonymous urllib requests returned HTTP 403; requests with an explicit LabFlyBain User-Agent succeeded. This is recorded as an access-client requirement, not archive unavailability.",
+    "provider_history_checksum_manifest_found": false,
+    "provider_integrity_metadata_observed": "HTTP Content-Length, ETag, and Last-Modified were present on probed history files. The MediaWiki History snapshot directory itself did not publish a SHA/MD5 manifest.",
+    "sample_local_hashes": [
+      {
+        "file": "2026-08.enwikinews.2018.tsv.bz2",
+        "bytes": 6648015,
+        "sha256": "b5c5606b10d45d56701a6f811d6769c5e4c54ee999f1b283785b1f29ed5dbaaf"
+      },
+      {
+        "file": "2026-08.thwikinews.all-time.tsv.bz2",
+        "bytes": 334735,
+        "sha256": "08c1da9e1471226713491b170c539ab980de409dd8a154fa2fa57f2f10f712f8"
+      }
+    ]
+  },
+  "actual_schema_probe": {
+    "sample_files_parsed": [
+      "2026-08.enwikinews.2018.tsv.bz2",
+      "2026-08.thwikinews.all-time.tsv.bz2"
+    ],
+    "observed_field_count": 78,
+    "required_fields_observed": [
+      "wiki_db",
+      "event_entity",
+      "event_type",
+      "event_timestamp",
+      "page_id",
+      "page_title_historical",
+      "page_namespace_historical",
+      "page_creation_timestamp",
+      "page_first_edit_timestamp",
+      "page_revision_count",
+      "revision_id",
+      "revision_parent_id",
+      "revision_is_from_before_page_creation"
+    ],
+    "first_revision_clock_semantics": {
+      "status": "pass",
+      "rule_supported_by_actual_rows": "revision/create rows with page_revision_count=1 use provider event_timestamp equal to page_first_edit_timestamp in the inspected development-period samples; revision_parent_id is 0 and revision_is_from_before_page_creation is false in the inspected first-revision samples.",
+      "candidate_available_at_utc": "event_timestamp for fail-closed first revisions only"
+    },
+    "historical_title_and_stable_provenance": {
+      "status": "pass",
+      "evidence": "Actual rows expose historical title, wiki_db, page_id, and revision_id together with the first-revision timestamp."
+    }
+  },
+  "article_filter_probe": {
+    "status": "not_frozen_candidate_would_require_conservative_filter",
+    "siteinfo_evidence": "Current enwikinews siteinfo marks namespace 0 as content and namespace 102 as Comments.",
+    "actual_history_observation": "In the 2026-08 enwikinews history sample, page_namespace_is_content_historical was false even for inspected namespace-0 first revisions, so that boolean cannot be trusted as the sole article filter.",
+    "spam_and_deleted_page_observation": "Namespace-0 first revisions include later-deleted spam/non-news pages in actual development-period rows.",
+    "minimum_fail_closed_filter_if_candidate_otherwise_survived": [
+      "event_entity == revision",
+      "event_type == create",
+      "page_revision_count == 1",
+      "page_namespace_historical == 0",
+      "event_timestamp == page_first_edit_timestamp",
+      "revision_parent_id in {0, empty}",
+      "revision_is_from_before_page_creation == false",
+      "page_is_deleted == false",
+      "page_is_redirect == false"
+    ],
+    "note": "This filter is not frozen because the candidate fails the translation/repost provenance gate below before broad coverage."
+  },
+  "translation_repost_dedup_probe": {
+    "status": "fail",
+    "provider_native_metadata_checked": [
+      "MediaWiki History 78-field schema",
+      "current langlinks SQL dump",
+      "MediaWiki langlinks table documentation"
+    ],
+    "langlinks_schema_observed": ["ll_from", "ll_lang", "ll_title"],
+    "historical_effective_timestamp_present": false,
+    "mediawiki_history_contains_langlink_history": false,
+    "failure_reason": "The current langlinks table identifies some present-day interlanguage relations but carries no timestamp/effective-period history, while the MediaWiki History dump contains no historical langlink relation. Therefore absence of a current langlink cannot establish that two 2018-2020 pages were independent rather than translations/reposts. Revision comments/import markers are not a complete relation. No deterministic fail-closed rule can be frozen that both prevents cross-edition translation/repost double-counting and still treats unlinked language editions as independent source identities.",
+    "source_identity_consequence": "The 26 language editions cannot defensibly be counted as 26 independent D-016 source identities under the frozen source-diversity contract on the available provider metadata."
+  },
+  "probe_result": {
+    "status": "schema_provenance_probe_failed",
+    "candidate_advances_to_parser_dedup_freeze": false,
+    "candidate_advances_to_broad_coverage": false,
+    "source_pin_authorized": false,
+    "protocol_v1_1_authorized": false,
+    "s20_authorized": false,
+    "reason": "Dump access, first-revision clock, historical title, and stable page/revision provenance are workable, but provider-native metadata cannot support the required historical cross-edition translation/repost dedup semantics. The candidate therefore fails before issuer matching or broad coverage."
+  }
+}

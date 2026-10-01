@@ -5,7 +5,7 @@ active_experiment: LAB-001-market-loom
 state_id: S10
 state: LAB_READY
 status: redesign_required
-last_updated: 2026-10-01T13:57:59+07:00
+last_updated: 2026-10-01T14:55:49+07:00
 repo: Dreamfinal/LabFlyBain
 local_path: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 ---
@@ -14,11 +14,11 @@ local_path: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 
 ## Objective now
 
-D-027 records the first new D-021 candidate after D-022 to clear the documentation gate sufficiently for a schema/provenance probe: `wikimedia-wikinews-language-edition-federation`. The candidate uses Wikimedia's public MediaWiki History metadata for the 26 officially listed Wikinews language editions. No candidate records or issuer coverage have yet been acquired or inspected at this checkpoint.
+D-028 records that the D-027 `wikimedia-wikinews-language-edition-federation` fails its authorized development-only schema/provenance probe before issuer matching or broad coverage. Public dump access, the first-revision clock, historical page title, and stable wiki/page/revision provenance are workable, but provider-native metadata cannot support the required historical cross-edition translation/repost dedup semantics.
 
-The candidate documentation path satisfies the frozen $0/commercial-use requirements, provides exact UTC first-revision timestamps, historical page titles, stable page/revision identifiers, and an unchanged D-017 title-association path. Translation/repost independence and article filtering remain unresolved probe questions and must be frozen fail-closed before any broad coverage. Broad coverage, source pin, protocol v1.1, and S20 remain unauthorized.
+All 26 candidate edition dump paths are accessible in the 2026-08 full-history snapshot with an explicit User-Agent. Actual English/Thai history files parse with the current 78-field schema, and inspected English 2018 first revisions support `event_timestamp == page_first_edit_timestamp`. The blocker is source independence: the provider `langlinks` table has only current page/language/title relations and no timestamp/effective-period history, while MediaWiki History has no historical langlink relation. Absence of a present-day link therefore cannot prove that 2018-2020 pages were independent rather than translations/reposts.
 
-Remain in S10 with status redesign_required. The intended universe remains 100 issuers, D-016/D-017/D-018 evidence remains immutable, and no 2021-2023 source-selection evidence, paid source acquisition, benchmark, training, tuning, Recall, NTAR, benchmark latency, cost, or quality work is authorized. The exact next action is now the development-only Wikinews schema/provenance probe.
+Remain in S10 with status redesign_required. Do not run D-017 issuer matching or broad coverage on the Wikinews federation. The intended universe remains 100 issuers, D-016/D-017/D-018 evidence remains immutable, and no 2021-2023 source-selection evidence, paid source acquisition, protocol v1.1, S20, benchmark, training, tuning, Recall, NTAR, benchmark latency, cost, or quality work is authorized.
 
 ## Completed
 
@@ -49,8 +49,9 @@ Remain in S10 with status redesign_required. The intended universe remains 100 i
 - D-025 completes a third same-contract documentation screen of Europe Media Monitor (EMM), WCEP, EventKG, and NOW Corpus. None advances; no source records or coverage were acquired. The remaining discovery direction is an explicitly open/commercial multi-publisher metadata index or predeclared original-publisher federation with exact causal timestamps.
 - D-026 screens the original-publisher/open-license branch through The Conversation, Global Voices, Mongabay, and Horizon Magazine. None advances. Licensing is stronger for several components, but no reviewed component establishes both the required automated commercial-use path and documented historical time-of-day causal clock.
 - D-027 advances `wikimedia-wikinews-language-edition-federation` to a development-only schema/provenance probe. Wikimedia documents 26 Wikinews language editions, public full-history metadata dumps, exact UTC revision timestamps, historical page titles, stable ids, and commercial-reusable Wikinews text licensing for the 2018-2020 period. No issuer matching or coverage is authorized yet.
+- D-028 completes the authorized Wikinews federation schema/provenance probe and rejects the candidate before issuer matching or broad coverage. Dump access, first-revision clock, historical title, and stable wiki/page/revision provenance pass, but current `langlinks` metadata has no historical/effective timestamp and MediaWiki History contains no historical cross-edition relation. A fail-closed translation/repost dedup rule that preserves independent edition identities therefore cannot be frozen.
 - experiments/LAB-001-market-loom/S10_SOURCE_UNIVERSE_REDESIGN.md records the redesign branches. The default branch preserves the intended 100-issuer scope and requires a replacement/complement source feasibility screen frozen before new evidence.
-- The full unittest suite passes 76 tests after D-027, including three new integrity tests that pin the unchanged v2 contract, verify the Wikinews federation is new relative to prior screens, and authorize only the schema/provenance probe while keeping broad coverage prohibited.
+- The full unittest suite passes 79 tests after D-028, including three Wikinews-probe integrity tests that preserve the pre-coverage evidence boundary and prohibit broad coverage after the translation-provenance failure.
 
 ## Current constraints / risks
 
@@ -58,7 +59,7 @@ Remain in S10 with status redesign_required. The intended universe remains 100 i
 - Do not add post-hoc issuer aliases/name mappings to make the broad GDELT run reach 100.
 - Do not run broad 2021/2023 GDELT drift or prepare a GDELT source-pin proposal from this failed path.
 - A smaller GDELT universe is a possible material redesign only if its target size is justified independently of the observed count of 7. Do not choose a convenient universe size from this result.
-- The default redesign objective still preserves 100 issuers. D-022 through D-026 found no admissible architecture; D-027 creates one documentation-qualified probe candidate only. Do not treat documentation qualification as a source pin or coverage result.
+- The default redesign objective still preserves 100 issuers. D-022 through D-026 found no admissible architecture; D-027 produced one documentation-qualified probe candidate, and D-028 rejects it at schema/provenance before coverage. No candidate is currently authorized for issuer matching or broad coverage.
 - The D-021 source-screen v2 plan is the controlling frozen contract before new candidate-source coverage inspection; do not modify its gates after new coverage is seen. Any later material change requires another explicit S10 owner/design decision before re-screening.
 - Source/issuer selection under D-021 v2 may use only 2018-2020 development evidence. 2021-2023 coverage, target outcomes, market outcomes, and model performance have zero selection effect.
 - A replacement/complement source must provide defensible clock semantics, independent source identity, scalable issuer association, reproducible history, deterministic missing-data handling, and commercially usable terms for the intended company use.
@@ -76,17 +77,19 @@ Remain in S10 with status redesign_required. The intended universe remains 100 i
 
 ## Exact next action
 
-Remain in S10 under D-027 with status redesign_required.
+Remain in S10 under D-028 with status redesign_required.
 
-1. Treat experiments/LAB-001-market-loom/source_screen_plan_v2.json as the controlling frozen contract and experiments/LAB-001-market-loom/manifests/source-screen-documentation-gate-v2-followup-05.json as the authorization boundary for the Wikinews federation probe.
-2. Run only a development-only schema/provenance probe for `wikimedia-wikinews-language-edition-federation` using provider metadata relevant to the frozen 2018-2020 D-016 calendar.
-3. Verify dump paths/checksums, edition availability, first-revision UTC clock semantics, historical title, stable wiki/page/revision provenance, main/content-namespace filtering, and provider-native metadata needed for a fail-closed translation/repost dedup rule.
-4. Do not run D-017 issuer matching, issuer/article coverage counts, qualified issuer counts, or any 2021-2023 selection evidence during the probe.
-5. If the probe passes, freeze the source-specific parser, article-filtering rule, source-identity rule, and translation/repost dedup rule before broad coverage. If it fails, record the failure and remain in S10.
+1. Treat experiments/LAB-001-market-loom/source_screen_plan_v2.json as the controlling frozen contract and experiments/LAB-001-market-loom/manifests/wikinews-federation-schema-provenance-probe.json as the completed Wikinews probe result.
+2. Do not run D-017 issuer matching or broad coverage on the Wikinews federation; the historical translation/repost provenance gate failed before coverage.
+3. Return to documentation-level discovery of genuinely new candidates absent from D-022 through D-028. Prioritize provider metadata that directly supplies reproducible $0 2018-2020 history, commercial automated-use permission, exact causal timestamps, stable original source identity, title/item identity, scalable issuer association, and historical/effective duplicate or translation identity.
+4. Reject a candidate before data acquisition as soon as any documentation hard gate fails. Only a complete documentation pass may authorize a new frozen-calendar schema/provenance probe.
+5. Do not pay for data, use trials/credits/evaluation access, lower D-016 thresholds, broaden D-017 aliases/mappings, or use 2021-2023/model evidence to rescue the design.
 6. Broad coverage, source pin, protocol v1.1, S20, benchmark/training/tuning, Recall/NTAR, and benchmark latency/cost/quality computation remain prohibited.
 
 ## Read next
 
+- journal/2026-10-01-s10-wikinews-federation-schema-provenance-probe.md
+- experiments/LAB-001-market-loom/manifests/wikinews-federation-schema-provenance-probe.json
 - journal/2026-10-01-s10-wikinews-federation-documentation-gate.md
 - experiments/LAB-001-market-loom/manifests/source-screen-documentation-gate-v2-followup-05.json
 - journal/2026-10-01-s10-free-source-followup-documentation-screen-04.md
@@ -99,7 +102,7 @@ Remain in S10 under D-027 with status redesign_required.
 - experiments/LAB-001-market-loom/manifests/source-screen-documentation-gate-v2-followup-01.json
 - journal/2026-10-01-s10-free-source-documentation-gate.md
 - experiments/LAB-001-market-loom/manifests/source-screen-documentation-gate-v2.json
-- DECISIONS.md (especially D-016 through D-027)
+- DECISIONS.md (especially D-016 through D-028)
 - journal/2026-10-01-s10-owner-free-source-requirement.md
 - experiments/LAB-001-market-loom/S10_SOURCE_SCREEN_PLAN_V2.md
 - experiments/LAB-001-market-loom/source_screen_plan_v2.json
