@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "experiment": "LAB-001-market-loom",
+  "state": "S10_LAB_READY_redesign_required",
+  "generated_at": "2026-10-01T13:57:59+07:00",
+  "purpose": "Fifth documentation-only follow-up under unchanged D-021 constraints. Screen a Wikimedia Wikinews language-edition federation that uses Wikimedia's public MediaWiki History metadata dumps as the provider stream, without acquiring candidate records or inspecting issuer coverage.",
+  "source_screen_plan": {
+    "path": "experiments/LAB-001-market-loom/source_screen_plan_v2.json",
+    "sha256": "ffb7c813ce90409ea28569031d38ed314c10a9c32b5f46277852e1b95ce6a174"
+  },
+  "decision_refs": ["D-021", "D-022", "D-023", "D-024", "D-025", "D-026"],
+  "evidence_boundary": {
+    "documentation_only": true,
+    "new_candidate_source_records_acquired": false,
+    "new_candidate_source_coverage_inspected": false,
+    "later_period_2021_2023_selection_evidence_used": false,
+    "target_or_market_outcomes_used": false,
+    "benchmark_or_model_evidence_used": false,
+    "paid_access_used": false,
+    "free_trial_or_credit_used": false,
+    "d016_thresholds_changed": false,
+    "d017_aliases_or_mappings_broadened": false
+  },
+  "screen_result": {
+    "status": "one_new_candidate_authorized_for_schema_provenance_probe",
+    "s10_design_failure_persists_until_probe_and_coverage_pass": true,
+    "authorized_schema_provenance_probe": "wikimedia-wikinews-language-edition-federation",
+    "broad_coverage_authorized": false,
+    "reason": "The candidate clears the documentation-level chronology, $0 access, commercial-reuse, causal-clock, stable item/source identity, and allowed issuer-association gates sufficiently to justify only the frozen development-calendar schema/provenance probe. Coverage, parser/dedup freeze, source pin, protocol v1.1, and S20 remain unauthorized."
+  },
+  "candidates": [
+    {
+      "id": "wikimedia-wikinews-language-edition-federation",
+      "source_class": "federated_original_publisher_archives",
+      "status": "documentation_pass_authorized_schema_provenance_probe_only",
+      "role": "replacement_or_complement_candidate",
+      "provider": "Wikimedia Foundation public Wikimedia projects and data dumps",
+      "edition_codes": ["ar", "bs", "ca", "cs", "de", "en", "es", "fa", "fi", "fr", "he", "hu", "it", "ja", "nl", "no", "pl", "pt", "ro", "ru", "sq", "sr", "th", "tr", "uk", "zh"],
+      "edition_count": 26,
+      "documentation_urls": [
+        "https://meta.wikimedia.org/wiki/Distribution_list",
+        "https://meta.wikimedia.org/wiki/Wikinews/License",
+        "https://wikitech.wikimedia.org/wiki/Data_Platform/Data_Lake/Edits/MediaWiki_history_dumps",
+        "https://www.mediawiki.org/wiki/Manual:Timestamp",
+        "https://www.mediawiki.org/wiki/Help:Export",
+        "https://foundation.wikimedia.org/wiki/Terms_of_Use",
+        "https://www.mediawiki.org/wiki/Manual:Langlinks_table",
+        "https://meta.wikimedia.org/wiki/Data_dumps/What%27s_available_for_download"
+      ],
+      "gates": {
+        "free_access": {
+          "status": "pass",
+          "evidence": "Wikimedia publishes public MediaWiki History dumps for Wikimedia wikis. A new full-history snapshot is produced monthly and each snapshot contains the historical record since the beginning of MediaWiki-time, allowing the required 2018-2020 metadata to be reacquired without a paid plan, trial, credit, or discretionary vendor entitlement."
+        },
+        "commercial_use": {
+          "status": "pass",
+          "evidence": "The Wikimedia Foundation implemented CC-BY-2.5 across all language versions of Wikinews in 2005. The 2018-2020 article-title/text period is therefore under a license permitting commercial reuse with attribution; Wikimedia Terms also explicitly recognize commercial reuse under applicable free licenses. This screen uses text metadata only, not variably licensed images/media."
+        },
+        "historical_chronology": {
+          "status": "pass_for_probe",
+          "evidence": "MediaWiki History snapshots contain full history since 2001 and are partitioned per wiki/time range. The official Wikinews distribution list documents 26 language editions. Probe must verify actual D-016-calendar availability per edition without using 2021-2023 selection evidence."
+        },
+        "causal_clock": {
+          "status": "pass_for_probe",
+          "clock_type": "documented_first_observed_or_feed_availability_time",
+          "candidate_field": "event_timestamp on the first revision-create event; cross-check page_first_edit_timestamp",
+          "evidence": "MediaWiki History documents event_timestamp and page_first_edit_timestamp; page_first_edit_timestamp is the timestamp of a page's first revision. MediaWiki timestamps are UTC. The probe will use only provider-recorded revision creation time and will not infer publication time from article text, URL dates, file mtimes, or later retrieval."
+        },
+        "source_identity": {
+          "status": "pass_for_probe",
+          "candidate_field": "wiki_db / Wikinews language edition",
+          "evidence": "The official Wikimedia distribution list identifies 26 language editions. Treat each edition as a candidate editorial-origin identity, subject to probe validation and fail-closed handling of translations/reposts before any broad coverage."
+        },
+        "stable_item_identity_and_headline": {
+          "status": "pass_for_probe",
+          "candidate_fields": ["wiki_db", "page_id", "revision_id", "page_title_historical"],
+          "evidence": "MediaWiki History documents stable page/revision identifiers and the historical page title at event time. The first-revision historical title is the candidate headline; the provider item key is wiki_db + page_id with revision_id retained for provenance."
+        },
+        "issuer_association": {
+          "status": "pass_method_declared",
+          "method": "unchanged D-017 title/alias registry applied to page_title_historical only",
+          "evidence": "No source-native issuer identifier is required. The frozen D-021 contract already permits unchanged D-017 name matching. No raw ticker substring search or new alias is authorized."
+        },
+        "cross_source_deduplication": {
+          "status": "must_be_validated_and_frozen_after_probe_before_coverage",
+          "evidence": "The frozen plan already defines hard URL/provider-id and title-similarity duplicate rules. Wikimedia additionally publishes interlanguage-link metadata linking related pages across language editions. The schema/provenance probe may inspect provider metadata needed to define a fail-closed translation/repost rule, but no broad coverage is allowed until that parser/dedup rule is frozen."
+        }
+      },
+      "probe_authorization": {
+        "authorized": true,
+        "scope": "development-only schema/provenance probe on the frozen D-016 calendar and provider metadata only",
+        "allowed_checks": [
+          "verify downloadable dump paths and checksums for candidate editions",
+          "verify schema fields and field semantics",
+          "verify first-revision UTC clock extraction without inferred timestamps",
+          "verify main/content-namespace article candidate filtering",
+          "verify stable edition/page/revision provenance",
+          "inspect provider-native metadata needed for a fail-closed translation/repost dedup rule",
+          "record missing/unavailable states on the frozen 2018-2020 calendar"
+        ],
+        "forbidden_checks": [
+          "issuer coverage counts",
+          "D-017 broad matching results",
+          "qualified issuer count",
+          "2021-2023 drift or selection evidence",
+          "target/model/benchmark evidence"
+        ]
+      }
+    }
+  ],
+  "architecture_conclusion": {
+    "reviewed_candidate_count": 1,
+    "documentation_qualified_candidate_count": 1,
+    "candidate_records_acquired": false,
+    "coverage_inspected": false,
+    "contract_changed": false,
+    "protocol_v1_1_authorized": false,
+    "s20_authorized": false
+  }
+}
