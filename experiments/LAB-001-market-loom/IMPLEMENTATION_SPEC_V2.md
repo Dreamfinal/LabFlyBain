@@ -114,3 +114,29 @@ The same implementation runs unchanged for:
 - holdout construction.
 
 Final holdout outcomes remain unavailable to model tuning and benchmark analysis until the state machine authorizes them.
+
+## 9. S20 dataset-construction CLI
+
+The frozen S20 orchestration entry point is:
+
+`python -m labflybain.poc_cli_v2`
+
+Run with the repository `src` directory on `PYTHONPATH`.
+
+Supported commands:
+- `status` — inspect prerequisite/artifact state without network access;
+- `acquire-sec` — acquire/hash frozen SEC submission histories and target candidates; requires a truthful `SEC_USER_AGENT` containing a real contact email;
+- `build-episodes --fetch-missing` — construct deterministic observable positive / matched-negative episode plan and acquire missing GDELT bins;
+- `verify-selected-sec` — retrieve selected positive complete submissions and cross-check `ACCEPTANCE-DATETIME`;
+- `build-features` — materialize scaled six-feature episode files using a development-only scaler;
+- `check-dataset` — validate episode plan, hashes, file coverage, columns, tick order, entity identity, numeric finiteness, and scaler metadata;
+- `build-all` — run the preceding dataset-construction/integrity stages in order.
+
+There is intentionally no training, tuning, or benchmark command in this S20 CLI.
+
+After the owner provides a real SEC contact identity, the intended continuation is:
+
+1. set `SEC_USER_AGENT` to a truthful identifying string containing the real email;
+2. run `python -m labflybain.poc_cli_v2 build-all`;
+3. inspect dataset/integrity outputs only;
+4. do not train/tune/benchmark until the state machine authorizes later states.

@@ -5,7 +5,7 @@ active_experiment: LAB-001-market-loom
 state_id: S20
 state: EXPERIMENT_LOCKED
 status: implementation_blocked_on_sec_contact
-last_updated: 2026-10-01T16:45:13+07:00
+last_updated: 2026-10-01T17:00:18+07:00
 repo: Dreamfinal/LabFlyBain
 local_path: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 ---
@@ -14,11 +14,11 @@ local_path: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 
 ## Objective now
 
-D-031 freezes the remaining deterministic Protocol v2 implementation semantics before SEC episode acquisition and completes the local S20 harness foundation. The v2 config loader, deterministic episode helpers, six-feature 15-minute causal builder/scaler, D-014-filtered GDELT POC loader/provenance path, and backward-compatible 8-K/6-K current-report helper are implemented and tested.
+D-032 completes the offline S20 dataset orchestration layer. The Protocol v2 CLI can now acquire frozen SEC target candidates, construct deterministic GDELT positive/negative episode pairs, verify selected complete-submission acceptance timestamps, materialize the six-feature dataset with a development-only scaler, and run episode/feature integrity checks. The CLI deliberately exposes no training or benchmark command.
 
-A development-only GOOG smoke run over four pre-existing GDELT cache bins produced 7 investment-news records after exact deduplication and 4 six-feature rows. This is implementation evidence only: no SEC network access, training, tuning, benchmarking, holdout inspection, Recall/NTAR, or final Cost-Time-Quality calculation occurred.
+Synthetic end-to-end fixtures cover the 9 domestic 8-K issuers plus the BABA 6-K exception, deterministic pairing, selected-positive SEC header verification, feature materialization, and dataset integrity. The existing development-only real GDELT smoke remains valid. No SEC network access, training, tuning, benchmark, holdout model-performance inspection, Recall/NTAR, or final Cost-Time-Quality calculation occurred.
 
-The remaining path to a reproducible episode dataset requires live SEC acquisition. SEC_USER_AGENT is unset and no SEC cache exists locally. Automated SEC access is therefore blocked until the owner supplies a real requester/contact identity containing a real email. Do not invent one. Source design remains closed; when the identity is available, continue acquisition exactly under Protocol v2/D-031 rather than redesigning the POC.
+The remaining blocker is no longer missing code: `SEC_USER_AGENT` is unset and no SEC cache exists locally. Automated SEC access requires a truthful requester/contact identity containing a real email. Do not invent one. Once supplied, the intended continuation is the single S20 dataset command `python -m labflybain.poc_cli_v2 build-all`, followed only by dataset/integrity inspection and the S30 gate.
 
 ## Completed
 
@@ -53,9 +53,10 @@ The remaining path to a reproducible episode dataset requires live SEC acquisiti
 - D-029 supersedes D-021 for future LAB-001 POC source selection with `poc_redesign_plan_v3.json`. The POC has only two owner source gates: investment-related news and $0 source access. The initial POC path is GDELT plus the fixed ten-company pilot and existing D-014 surface matcher; open-ended source discovery is explicitly paused.
 - D-030 locks `PROTOCOL_V2.md` and `frozen_config_v2.json`, freezes the complete POC scientific contract, and advances the lab to S20 — EXPERIMENT_LOCKED. Automated SEC acquisition is deferred until a real owner-provided contact email is available, but local harness/GDELT implementation may continue.
 - D-031 freezes `implementation_config_v2.json` and `IMPLEMENTATION_SPEC_V2.md` before episode acquisition, implements the v2 harness foundation, and records a development-only GOOG smoke manifest. Exact dedup, 120-minute feature warm-up, missing-bin fail-closed behavior, and deterministic weekly negative selection are fixed before SEC evidence is acquired.
+- D-032 adds the offline S20 orchestration layer: SEC target acquisition, episode-plan construction, selected-positive SEC header verification, six-feature materialization, development-only scaling, and dataset integrity checks. `poc_cli_v2.py build-all` intentionally contains no model training or benchmark stage.
 - `feature_schema_v2.json` pins the six-feature schema to the frozen Protocol v2 config. The v2 code path keeps v1 loaders/features intact and adds deterministic GDELT/episode/scaling helpers plus the BABA 6-K current-report support.
 - experiments/LAB-001-market-loom/S10_SOURCE_UNIVERSE_REDESIGN.md remains historical context for the old production-like branch; `S10_POC_REDESIGN_V3.md`, `PROTOCOL_V2.md`, and `IMPLEMENTATION_SPEC_V2.md` control the current POC branch.
-- The full unittest suite passes 108 tests at the D-031 harness-foundation checkpoint.
+- The full unittest suite passes 118 tests at the D-032 offline-orchestration checkpoint.
 
 ## Current constraints / risks
 
@@ -66,27 +67,30 @@ The remaining path to a reproducible episode dataset requires live SEC acquisiti
 - Development/tuning/holdout are frozen to calendar years 2018/2019/2020.
 - BABA uses the protocol's separately reported 6-K target class; the other issuers use item-filtered non-amendment 8-K events.
 - Automated SEC acquisition requires a real requester identity/contact email in `SEC_USER_AGENT`. Do not invent one. This is the only current external-input blocker.
-- The local S20 harness foundation is complete: v2 config loading, deterministic episode utilities, six-feature construction/scaling, GDELT surface-filtered acquisition/provenance, exact dedup, missing-bin handling, and 8-K/6-K target parsing are implemented and tested.
-- `implementation_config_v2.json` / `IMPLEMENTATION_SPEC_V2.md` are frozen before episode evidence; do not alter warm-up, exact dedup, missing-bin, pair-admission, or negative-selection rules after SEC data is acquired.
-- No SEC cache exists locally, so the reproducible positive/negative episode dataset cannot be constructed until the real contact identity is supplied.
-- No model training, tuning, holdout inspection, benchmark execution, final Recall/NTAR, or final Cost-Time-Quality computation is authorized in S20.
-- Holdout must remain unopened until S70.
+- The local S20 implementation is complete through dataset orchestration: config/episode/feature helpers, SEC 8-K/6-K candidate acquisition, GDELT pairing, selected-positive SEC header verification, development-only scaling, and dataset-integrity validation are implemented and tested.
+- `poc_cli_v2.py` intentionally exposes only dataset-construction/integrity commands; it contains no train/tune/benchmark command.
+- `implementation_config_v2.json` / `IMPLEMENTATION_SPEC_V2.md` are frozen before live episode evidence; do not alter warm-up, exact dedup, missing-bin, pair-admission, negative-selection, acceptance-verification, scaling, or integrity rules after SEC data is acquired.
+- No SEC cache exists locally, so the real positive/negative episode dataset cannot be constructed until the contact identity is supplied.
+- No model training, tuning, holdout model-performance inspection, benchmark execution, final Recall/NTAR, or final Cost-Time-Quality computation is authorized in S20.
 - POC results must not be presented as production source readiness, 100-issuer scalability, or production licensing readiness.
 
 ## Exact next action
 
-Remain in S20 under D-031 with status implementation_blocked_on_sec_contact.
+Remain in S20 under D-032 with status implementation_blocked_on_sec_contact.
 
-1. Obtain a real owner-provided requester/contact identity containing a real email and set it in `SEC_USER_AGENT`; do not invent or guess one.
-2. Acquire and hash SEC submission histories for the frozen ten issuers across 2018-2020 only.
-3. Construct domestic item-filtered 8-K targets and the separately reported BABA 6-K targets exactly per Protocol v2.
-4. Classify source-observable targets using only D-014-filtered GDELT presence, then generate deterministic positive-negative pairs under D-031.
-5. Acquire/hash every required GDELT source bin, build six-feature episode files, fit the scaler on development only, and write the episode/split/provenance manifests.
-6. Run data, chronology, leakage, missing-bin, and holdout-isolation integrity checks only. Do not train, tune, benchmark, or inspect final holdout performance.
-7. Advance S20 to S30 only after the reproducible episode dataset/schema exists and all integrity checks pass.
+1. Obtain a truthful owner-provided requester/contact identity containing a real email and set `SEC_USER_AGENT`; do not invent or guess one.
+2. With the repository `src` directory on `PYTHONPATH`, run `python -m labflybain.poc_cli_v2 build-all`.
+3. `build-all` must only acquire SEC/GDELT data, build deterministic paired episodes, verify selected SEC acceptance headers, materialize six-feature files, and run dataset integrity checks.
+4. Inspect only dataset construction, holdout sufficiency, and integrity outputs. Do not train, tune, benchmark, or inspect model performance in S20.
+5. If dataset integrity passes and the frozen holdout sufficiency gate passes, evaluate the S30 transition gate.
+6. If the holdout sufficiency gate fails, follow Protocol v2: return to S10 as inconclusive without a FlyBrain success/failure verdict.
 
 ## Read next
 
+- journal/2026-10-01-s20-offline-dataset-orchestration.md
+- DECISIONS.md (especially D-032)
+- src/labflybain/poc_cli_v2.py
+- src/labflybain/poc_pipeline_v2.py
 - journal/2026-10-01-s20-poc-v2-harness-foundation.md
 - experiments/LAB-001-market-loom/IMPLEMENTATION_SPEC_V2.md
 - experiments/LAB-001-market-loom/implementation_config_v2.json
