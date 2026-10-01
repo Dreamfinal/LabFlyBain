@@ -336,8 +336,15 @@ def build_episode_plan_v2(
     target_events: Sequence[PocTargetEvent],
     record_loader: RecordLoader,
     progress: Callable[[dict[str, object]], None] | None = None,
+    include_splits: Sequence[str] | None = None,
+    include_tickers: Sequence[str] | None = None,
 ) -> dict[str, object]:
     specs = frozen_issuer_specs(config)
+
+    def _emit_progress(payload: dict[str, object]) -> None:
+        if progress is not None:
+            progress(payload)
+
     event_by_ticker = {
         spec.ticker: tuple(
             event for event in target_events if event.ticker == spec.ticker
@@ -352,12 +359,24 @@ def build_episode_plan_v2(
     max_pairs = int(
         config["episodes"]["max_positive_episodes_per_issuer_per_split"]
     )
+    allowed_splits = set(include_splits or ("development", "tuning", "holdout"))
+    allowed_tickers = set(include_tickers or (spec.ticker for spec in specs))
+    unknown_splits = allowed_splits.difference({"development", "tuning", "holdout"})
+    if unknown_splits:
+        raise ValueError(f"unknown split filters: {sorted(unknown_splits)}")
+    unknown_tickers = allowed_tickers.difference(spec.ticker for spec in specs)
+    if unknown_tickers:
+        raise ValueError(f"unknown ticker filters: {sorted(unknown_tickers)}")
 
     for split in ("development", "tuning", "holdout"):
+        if split not in allowed_splits:
+            continue
         split_start = parse_z(split_config[split][0])
         split_end = parse_z(split_config[split][1])
 
         for issuer in specs:
+            if issuer.ticker not in allowed_tickers:
+                continue
             official_all = event_by_ticker[issuer.ticker]
             official_split = tuple(
                 event for event in official_all if event.split == split
@@ -384,6 +403,16 @@ def build_episode_plan_v2(
                     break
                 scanned += 1
                 event = by_accession[ordered.accession]
+                _emit_progress(
+                    {
+                        "status": "target_scan_started",
+                        "split": split,
+                        "ticker": issuer.ticker,
+                        "scanned": scanned,
+                        "admitted": admitted,
+                        "primary_accession": event.primary_accession,
+                    }
+                )
 
                 obs_ticks = episode_ticks(
                     event.t0_utc,
@@ -433,6 +462,7 @@ def build_episode_plan_v2(
                     continue
 
                 negative_anchor: datetime | None = None
+                negative_scanned = 0
                 for candidate in weekly_negative_candidates(
                     positive_anchor_utc=event.t0_utc,
                     cik=issuer.cik,
@@ -440,6 +470,17 @@ def build_episode_plan_v2(
                     split_end_exclusive_utc=split_end,
                     weeks_max=26,
                 ):
+                    negative_scanned += 1
+                    _emit_progress(
+                        {
+                            "status": "negative_scan_started",
+                            "split": split,
+                            "ticker": issuer.ticker,
+                            "primary_accession": event.primary_accession,
+                            "negative_scanned": negative_scanned,
+                            "candidate_anchor_utc": candidate.isoformat(),
+                        }
+                    )
                     if not far_from_targets(
                         candidate,
                         all_target_times,

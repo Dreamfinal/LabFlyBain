@@ -1,0 +1,4798 @@
+{
+  "events": [
+    {
+      "accessions": [
+        "0000950123-18-000555"
+      ],
+      "cik": "0000012927",
+      "entity_id": "E10d5504a21c544d3",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000950123-18-000555",
+      "split": "development",
+      "t0_utc": "2018-01-31T12:36:48+00:00",
+      "target_form": "8-K",
+      "ticker": "BA"
+    },
+    {
+      "accessions": [
+        "0000950123-18-003776"
+      ],
+      "cik": "0000012927",
+      "entity_id": "E10d5504a21c544d3",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000950123-18-003776",
+      "split": "development",
+      "t0_utc": "2018-04-25T11:52:21+00:00",
+      "target_form": "8-K",
+      "ticker": "BA"
+    },
+    {
+      "accessions": [
+        "0001193125-18-145009"
+      ],
+      "cik": "0000012927",
+      "entity_id": "E10d5504a21c544d3",
+      "items": [
+        "1.01",
+        "7.01",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-18-145009",
+      "split": "development",
+      "t0_utc": "2018-05-01T11:33:03+00:00",
+      "target_form": "8-K",
+      "ticker": "BA"
+    },
+    {
+      "accessions": [
+        "0000012927-18-000029"
+      ],
+      "cik": "0000012927",
+      "entity_id": "E10d5504a21c544d3",
+      "items": [
+        "1.01",
+        "9.01"
+      ],
+      "primary_accession": "0000012927-18-000029",
+      "split": "development",
+      "t0_utc": "2018-06-07T20:52:48+00:00",
+      "target_form": "8-K",
+      "ticker": "BA"
+    },
+    {
+      "accessions": [
+        "0000950123-18-006979"
+      ],
+      "cik": "0000012927",
+      "entity_id": "E10d5504a21c544d3",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000950123-18-006979",
+      "split": "development",
+      "t0_utc": "2018-07-25T11:47:35+00:00",
+      "target_form": "8-K",
+      "ticker": "BA"
+    },
+    {
+      "accessions": [
+        "0000950123-18-010091"
+      ],
+      "cik": "0000012927",
+      "entity_id": "E10d5504a21c544d3",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000950123-18-010091",
+      "split": "development",
+      "t0_utc": "2018-10-24T11:43:53+00:00",
+      "target_form": "8-K",
+      "ticker": "BA"
+    },
+    {
+      "accessions": [
+        "0001193125-18-314068"
+      ],
+      "cik": "0000012927",
+      "entity_id": "E10d5504a21c544d3",
+      "items": [
+        "1.01",
+        "2.03",
+        "8.01",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-18-314068",
+      "split": "development",
+      "t0_utc": "2018-10-31T21:03:09+00:00",
+      "target_form": "8-K",
+      "ticker": "BA"
+    },
+    {
+      "accessions": [
+        "0001104659-18-005686"
+      ],
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "items": [],
+      "primary_accession": "0001104659-18-005686",
+      "split": "development",
+      "t0_utc": "2018-02-01T11:42:35+00:00",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "accessions": [
+        "0001104659-18-005843"
+      ],
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "items": [],
+      "primary_accession": "0001104659-18-005843",
+      "split": "development",
+      "t0_utc": "2018-02-01T21:00:40+00:00",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "accessions": [
+        "0001104659-18-006211"
+      ],
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "items": [],
+      "primary_accession": "0001104659-18-006211",
+      "split": "development",
+      "t0_utc": "2018-02-02T21:01:00+00:00",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "accessions": [
+        "0001104659-18-011926"
+      ],
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "items": [],
+      "primary_accession": "0001104659-18-011926",
+      "split": "development",
+      "t0_utc": "2018-02-26T13:41:00+00:00",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "accessions": [
+        "0001104659-18-021637"
+      ],
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "items": [],
+      "primary_accession": "0001104659-18-021637",
+      "split": "development",
+      "t0_utc": "2018-04-02T13:00:54+00:00",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "accessions": [
+        "0001104659-18-030651"
+      ],
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "items": [],
+      "primary_accession": "0001104659-18-030651",
+      "split": "development",
+      "t0_utc": "2018-05-04T20:30:58+00:00",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "accessions": [
+        "0001104659-18-036123"
+      ],
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "items": [],
+      "primary_accession": "0001104659-18-036123",
+      "split": "development",
+      "t0_utc": "2018-05-29T10:16:37+00:00",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "accessions": [
+        "0001104659-18-036531"
+      ],
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "items": [],
+      "primary_accession": "0001104659-18-036531",
+      "split": "development",
+      "t0_utc": "2018-05-30T10:26:08+00:00",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "accessions": [
+        "0001104659-18-045643"
+      ],
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "items": [],
+      "primary_accession": "0001104659-18-045643",
+      "split": "development",
+      "t0_utc": "2018-07-18T11:50:01+00:00",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "accessions": [
+        "0001104659-18-053369"
+      ],
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "items": [],
+      "primary_accession": "0001104659-18-053369",
+      "split": "development",
+      "t0_utc": "2018-08-23T20:29:54+00:00",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "accessions": [
+        "0001104659-18-055708"
+      ],
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "items": [],
+      "primary_accession": "0001104659-18-055708",
+      "split": "development",
+      "t0_utc": "2018-09-07T10:58:04+00:00",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "accessions": [
+        "0001104659-18-055896"
+      ],
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "items": [],
+      "primary_accession": "0001104659-18-055896",
+      "split": "development",
+      "t0_utc": "2018-09-10T10:34:08+00:00",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "accessions": [
+        "0001104659-18-065094"
+      ],
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "items": [],
+      "primary_accession": "0001104659-18-065094",
+      "split": "development",
+      "t0_utc": "2018-10-31T20:31:05+00:00",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "accessions": [
+        "0001104659-18-065748"
+      ],
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "items": [],
+      "primary_accession": "0001104659-18-065748",
+      "split": "development",
+      "t0_utc": "2018-11-02T20:30:44+00:00",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "accessions": [
+        "0001104659-18-071210"
+      ],
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "items": [],
+      "primary_accession": "0001104659-18-071210",
+      "split": "development",
+      "t0_utc": "2018-12-04T14:04:18+00:00",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "accessions": [
+        "0001104659-18-075203"
+      ],
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "items": [],
+      "primary_accession": "0001104659-18-075203",
+      "split": "development",
+      "t0_utc": "2018-12-31T11:02:48+00:00",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "accessions": [
+        "0001193125-18-020716"
+      ],
+      "cik": "0001048911",
+      "entity_id": "E744bf622826615e1",
+      "items": [
+        "1.01",
+        "2.03"
+      ],
+      "primary_accession": "0001193125-18-020716",
+      "split": "development",
+      "t0_utc": "2018-01-26T14:24:55+00:00",
+      "target_form": "8-K",
+      "ticker": "FDX"
+    },
+    {
+      "accessions": [
+        "0001193125-18-079055"
+      ],
+      "cik": "0001048911",
+      "entity_id": "E744bf622826615e1",
+      "items": [
+        "5.02",
+        "5.03",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-18-079055",
+      "split": "development",
+      "t0_utc": "2018-03-12T18:53:55+00:00",
+      "target_form": "8-K",
+      "ticker": "FDX"
+    },
+    {
+      "accessions": [
+        "0001193125-18-089170"
+      ],
+      "cik": "0001048911",
+      "entity_id": "E744bf622826615e1",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-18-089170",
+      "split": "development",
+      "t0_utc": "2018-03-20T20:16:03+00:00",
+      "target_form": "8-K",
+      "ticker": "FDX"
+    },
+    {
+      "accessions": [
+        "0001193125-18-156046"
+      ],
+      "cik": "0001048911",
+      "entity_id": "E744bf622826615e1",
+      "items": [
+        "1.01",
+        "7.01",
+        "8.01",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-18-156046",
+      "split": "development",
+      "t0_utc": "2018-05-08T20:30:55+00:00",
+      "target_form": "8-K",
+      "ticker": "FDX"
+    },
+    {
+      "accessions": [
+        "0001193125-18-176815"
+      ],
+      "cik": "0001048911",
+      "entity_id": "E744bf622826615e1",
+      "items": [
+        "2.06"
+      ],
+      "primary_accession": "0001193125-18-176815",
+      "split": "development",
+      "t0_utc": "2018-05-29T20:21:02+00:00",
+      "target_form": "8-K",
+      "ticker": "FDX"
+    },
+    {
+      "accessions": [
+        "0001193125-18-183491"
+      ],
+      "cik": "0001048911",
+      "entity_id": "E744bf622826615e1",
+      "items": [
+        "5.02"
+      ],
+      "primary_accession": "0001193125-18-183491",
+      "split": "development",
+      "t0_utc": "2018-06-04T21:16:58+00:00",
+      "target_form": "8-K",
+      "ticker": "FDX"
+    },
+    {
+      "accessions": [
+        "0001193125-18-196882"
+      ],
+      "cik": "0001048911",
+      "entity_id": "E744bf622826615e1",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-18-196882",
+      "split": "development",
+      "t0_utc": "2018-06-19T20:16:00+00:00",
+      "target_form": "8-K",
+      "ticker": "FDX"
+    },
+    {
+      "accessions": [
+        "0001193125-18-199510"
+      ],
+      "cik": "0001048911",
+      "entity_id": "E744bf622826615e1",
+      "items": [
+        "1.01"
+      ],
+      "primary_accession": "0001193125-18-199510",
+      "split": "development",
+      "t0_utc": "2018-06-21T20:18:58+00:00",
+      "target_form": "8-K",
+      "ticker": "FDX"
+    },
+    {
+      "accessions": [
+        "0001193125-18-268251"
+      ],
+      "cik": "0001048911",
+      "entity_id": "E744bf622826615e1",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-18-268251",
+      "split": "development",
+      "t0_utc": "2018-09-06T20:20:05+00:00",
+      "target_form": "8-K",
+      "ticker": "FDX"
+    },
+    {
+      "accessions": [
+        "0001193125-18-275289"
+      ],
+      "cik": "0001048911",
+      "entity_id": "E744bf622826615e1",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-18-275289",
+      "split": "development",
+      "t0_utc": "2018-09-17T20:15:59+00:00",
+      "target_form": "8-K",
+      "ticker": "FDX"
+    },
+    {
+      "accessions": [
+        "0001193125-18-344305"
+      ],
+      "cik": "0001048911",
+      "entity_id": "E744bf622826615e1",
+      "items": [
+        "5.02",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-18-344305",
+      "split": "development",
+      "t0_utc": "2018-12-07T14:08:58+00:00",
+      "target_form": "8-K",
+      "ticker": "FDX"
+    },
+    {
+      "accessions": [
+        "0001193125-18-352112"
+      ],
+      "cik": "0001048911",
+      "entity_id": "E744bf622826615e1",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-18-352112",
+      "split": "development",
+      "t0_utc": "2018-12-18T21:21:05+00:00",
+      "target_form": "8-K",
+      "ticker": "FDX"
+    },
+    {
+      "accessions": [
+        "0001193125-18-032133"
+      ],
+      "cik": "0000882095",
+      "entity_id": "Efd64c8bd12168ada",
+      "items": [
+        "5.02",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-18-032133",
+      "split": "development",
+      "t0_utc": "2018-02-05T21:05:35+00:00",
+      "target_form": "8-K",
+      "ticker": "GILD"
+    },
+    {
+      "accessions": [
+        "0000882095-18-000005"
+      ],
+      "cik": "0000882095",
+      "entity_id": "Efd64c8bd12168ada",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000882095-18-000005",
+      "split": "development",
+      "t0_utc": "2018-02-06T21:05:54+00:00",
+      "target_form": "8-K",
+      "ticker": "GILD"
+    },
+    {
+      "accessions": [
+        "0000882095-18-000012"
+      ],
+      "cik": "0000882095",
+      "entity_id": "Efd64c8bd12168ada",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000882095-18-000012",
+      "split": "development",
+      "t0_utc": "2018-05-01T20:03:55+00:00",
+      "target_form": "8-K",
+      "ticker": "GILD"
+    },
+    {
+      "accessions": [
+        "0001104659-18-032539"
+      ],
+      "cik": "0000882095",
+      "entity_id": "Efd64c8bd12168ada",
+      "items": [
+        "5.02",
+        "5.07",
+        "9.01"
+      ],
+      "primary_accession": "0001104659-18-032539",
+      "split": "development",
+      "t0_utc": "2018-05-11T20:23:29+00:00",
+      "target_form": "8-K",
+      "ticker": "GILD"
+    },
+    {
+      "accessions": [
+        "0000882095-18-000019"
+      ],
+      "cik": "0000882095",
+      "entity_id": "Efd64c8bd12168ada",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000882095-18-000019",
+      "split": "development",
+      "t0_utc": "2018-07-25T20:04:43+00:00",
+      "target_form": "8-K",
+      "ticker": "GILD"
+    },
+    {
+      "accessions": [
+        "0001104659-18-047440"
+      ],
+      "cik": "0000882095",
+      "entity_id": "Efd64c8bd12168ada",
+      "items": [
+        "5.02",
+        "9.01"
+      ],
+      "primary_accession": "0001104659-18-047440",
+      "split": "development",
+      "t0_utc": "2018-07-26T21:06:32+00:00",
+      "target_form": "8-K",
+      "ticker": "GILD"
+    },
+    {
+      "accessions": [
+        "0001104659-18-050148"
+      ],
+      "cik": "0000882095",
+      "entity_id": "Efd64c8bd12168ada",
+      "items": [
+        "5.02",
+        "9.01"
+      ],
+      "primary_accession": "0001104659-18-050148",
+      "split": "development",
+      "t0_utc": "2018-08-07T19:51:08+00:00",
+      "target_form": "8-K",
+      "ticker": "GILD"
+    },
+    {
+      "accessions": [
+        "0001104659-18-057448"
+      ],
+      "cik": "0000882095",
+      "entity_id": "Efd64c8bd12168ada",
+      "items": [
+        "5.02"
+      ],
+      "primary_accession": "0001104659-18-057448",
+      "split": "development",
+      "t0_utc": "2018-09-18T20:16:50+00:00",
+      "target_form": "8-K",
+      "ticker": "GILD"
+    },
+    {
+      "accessions": [
+        "0000882095-18-000026"
+      ],
+      "cik": "0000882095",
+      "entity_id": "Efd64c8bd12168ada",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000882095-18-000026",
+      "split": "development",
+      "t0_utc": "2018-10-25T20:08:54+00:00",
+      "target_form": "8-K",
+      "ticker": "GILD"
+    },
+    {
+      "accessions": [
+        "0001104659-18-072098"
+      ],
+      "cik": "0000882095",
+      "entity_id": "Efd64c8bd12168ada",
+      "items": [
+        "5.02",
+        "9.01"
+      ],
+      "primary_accession": "0001104659-18-072098",
+      "split": "development",
+      "t0_utc": "2018-12-10T21:01:30+00:00",
+      "target_form": "8-K",
+      "ticker": "GILD"
+    },
+    {
+      "accessions": [
+        "0001652044-18-000004"
+      ],
+      "cik": "0001652044",
+      "entity_id": "E6aaa23ba6d221639",
+      "items": [
+        "2.02",
+        "5.02"
+      ],
+      "primary_accession": "0001652044-18-000004",
+      "split": "development",
+      "t0_utc": "2018-02-01T21:01:32+00:00",
+      "target_form": "8-K",
+      "ticker": "GOOG"
+    },
+    {
+      "accessions": [
+        "0001652044-18-000011"
+      ],
+      "cik": "0001652044",
+      "entity_id": "E6aaa23ba6d221639",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0001652044-18-000011",
+      "split": "development",
+      "t0_utc": "2018-04-23T20:01:28+00:00",
+      "target_form": "8-K",
+      "ticker": "GOOG"
+    },
+    {
+      "accessions": [
+        "0001193125-18-188050"
+      ],
+      "cik": "0001652044",
+      "entity_id": "E6aaa23ba6d221639",
+      "items": [
+        "5.02",
+        "5.07",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-18-188050",
+      "split": "development",
+      "t0_utc": "2018-06-08T20:06:09+00:00",
+      "target_form": "8-K",
+      "ticker": "GOOG"
+    },
+    {
+      "accessions": [
+        "0001652044-18-000025"
+      ],
+      "cik": "0001652044",
+      "entity_id": "E6aaa23ba6d221639",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0001652044-18-000025",
+      "split": "development",
+      "t0_utc": "2018-07-23T20:02:07+00:00",
+      "target_form": "8-K",
+      "ticker": "GOOG"
+    },
+    {
+      "accessions": [
+        "0001652044-18-000033"
+      ],
+      "cik": "0001652044",
+      "entity_id": "E6aaa23ba6d221639",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0001652044-18-000033",
+      "split": "development",
+      "t0_utc": "2018-10-25T20:01:30+00:00",
+      "target_form": "8-K",
+      "ticker": "GOOG"
+    },
+    {
+      "accessions": [
+        "0000050863-18-000003"
+      ],
+      "cik": "0000050863",
+      "entity_id": "Eb1229440b96cdc70",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
+      "primary_accession": "0000050863-18-000003",
+      "split": "development",
+      "t0_utc": "2018-01-25T21:06:34+00:00",
+      "target_form": "8-K",
+      "ticker": "INTC"
+    },
+    {
+      "accessions": [
+        "0001193125-18-048764"
+      ],
+      "cik": "0000050863",
+      "entity_id": "Eb1229440b96cdc70",
+      "items": [
+        "5.02",
+        "7.01",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-18-048764",
+      "split": "development",
+      "t0_utc": "2018-02-16T22:15:32+00:00",
+      "target_form": "8-K",
+      "ticker": "INTC"
+    },
+    {
+      "accessions": [
+        "0001193125-18-086793"
+      ],
+      "cik": "0000050863",
+      "entity_id": "Eb1229440b96cdc70",
+      "items": [
+        "5.02",
+        "5.03",
+        "7.01",
+        "8.01",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-18-086793",
+      "split": "development",
+      "t0_utc": "2018-03-19T13:10:33+00:00",
+      "target_form": "8-K",
+      "ticker": "INTC"
+    },
+    {
+      "accessions": [
+        "0000050863-18-000012"
+      ],
+      "cik": "0000050863",
+      "entity_id": "Eb1229440b96cdc70",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000050863-18-000012",
+      "split": "development",
+      "t0_utc": "2018-04-26T20:05:22+00:00",
+      "target_form": "8-K",
+      "ticker": "INTC"
+    },
+    {
+      "accessions": [
+        "0001193125-18-199045"
+      ],
+      "cik": "0000050863",
+      "entity_id": "Eb1229440b96cdc70",
+      "items": [
+        "5.02"
+      ],
+      "primary_accession": "0001193125-18-199045",
+      "split": "development",
+      "t0_utc": "2018-06-21T15:21:57+00:00",
+      "target_form": "8-K",
+      "ticker": "INTC"
+    },
+    {
+      "accessions": [
+        "0000050863-18-000021"
+      ],
+      "cik": "0000050863",
+      "entity_id": "Eb1229440b96cdc70",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000050863-18-000021",
+      "split": "development",
+      "t0_utc": "2018-07-26T20:05:14+00:00",
+      "target_form": "8-K",
+      "ticker": "INTC"
+    },
+    {
+      "accessions": [
+        "0001193125-18-242857"
+      ],
+      "cik": "0000050863",
+      "entity_id": "Eb1229440b96cdc70",
+      "items": [
+        "5.02"
+      ],
+      "primary_accession": "0001193125-18-242857",
+      "split": "development",
+      "t0_utc": "2018-08-08T20:46:05+00:00",
+      "target_form": "8-K",
+      "ticker": "INTC"
+    },
+    {
+      "accessions": [
+        "0000050863-18-000027"
+      ],
+      "cik": "0000050863",
+      "entity_id": "Eb1229440b96cdc70",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000050863-18-000027",
+      "split": "development",
+      "t0_utc": "2018-10-25T20:08:45+00:00",
+      "target_form": "8-K",
+      "ticker": "INTC"
+    },
+    {
+      "accessions": [
+        "0000723125-18-000015"
+      ],
+      "cik": "0000723125",
+      "entity_id": "E2ee8cd9dec99d303",
+      "items": [
+        "5.02",
+        "8.01",
+        "9.01"
+      ],
+      "primary_accession": "0000723125-18-000015",
+      "split": "development",
+      "t0_utc": "2018-02-05T22:21:41+00:00",
+      "target_form": "8-K",
+      "ticker": "MU"
+    },
+    {
+      "accessions": [
+        "0000723125-18-000031"
+      ],
+      "cik": "0000723125",
+      "entity_id": "E2ee8cd9dec99d303",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
+      "primary_accession": "0000723125-18-000031",
+      "split": "development",
+      "t0_utc": "2018-03-22T20:01:31+00:00",
+      "target_form": "8-K",
+      "ticker": "MU"
+    },
+    {
+      "accessions": [
+        "0000723125-18-000061"
+      ],
+      "cik": "0000723125",
+      "entity_id": "E2ee8cd9dec99d303",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000723125-18-000061",
+      "split": "development",
+      "t0_utc": "2018-06-20T20:06:34+00:00",
+      "target_form": "8-K",
+      "ticker": "MU"
+    },
+    {
+      "accessions": [
+        "0000723125-18-000072"
+      ],
+      "cik": "0000723125",
+      "entity_id": "E2ee8cd9dec99d303",
+      "items": [
+        "1.01",
+        "2.03"
+      ],
+      "primary_accession": "0000723125-18-000072",
+      "split": "development",
+      "t0_utc": "2018-07-03T20:44:36+00:00",
+      "target_form": "8-K",
+      "ticker": "MU"
+    },
+    {
+      "accessions": [
+        "0000723125-18-000085",
+        "0000723125-18-000087"
+      ],
+      "cik": "0000723125",
+      "entity_id": "E2ee8cd9dec99d303",
+      "items": [
+        "2.02",
+        "5.02",
+        "9.01"
+      ],
+      "primary_accession": "0000723125-18-000085",
+      "split": "development",
+      "t0_utc": "2018-09-20T20:00:24+00:00",
+      "target_form": "8-K",
+      "ticker": "MU"
+    },
+    {
+      "accessions": [
+        "0000723125-18-000100"
+      ],
+      "cik": "0000723125",
+      "entity_id": "E2ee8cd9dec99d303",
+      "items": [
+        "5.02",
+        "5.03",
+        "9.01"
+      ],
+      "primary_accession": "0000723125-18-000100",
+      "split": "development",
+      "t0_utc": "2018-10-17T21:06:02+00:00",
+      "target_form": "8-K",
+      "ticker": "MU"
+    },
+    {
+      "accessions": [
+        "0000723125-18-000135"
+      ],
+      "cik": "0000723125",
+      "entity_id": "E2ee8cd9dec99d303",
+      "items": [
+        "5.02"
+      ],
+      "primary_accession": "0000723125-18-000135",
+      "split": "development",
+      "t0_utc": "2018-11-14T21:53:47+00:00",
+      "target_form": "8-K",
+      "ticker": "MU"
+    },
+    {
+      "accessions": [
+        "0000723125-18-000145"
+      ],
+      "cik": "0000723125",
+      "entity_id": "E2ee8cd9dec99d303",
+      "items": [
+        "5.02"
+      ],
+      "primary_accession": "0000723125-18-000145",
+      "split": "development",
+      "t0_utc": "2018-12-06T16:59:22+00:00",
+      "target_form": "8-K",
+      "ticker": "MU"
+    },
+    {
+      "accessions": [
+        "0000723125-18-000152"
+      ],
+      "cik": "0000723125",
+      "entity_id": "E2ee8cd9dec99d303",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000723125-18-000152",
+      "split": "development",
+      "t0_utc": "2018-12-18T21:00:39+00:00",
+      "target_form": "8-K",
+      "ticker": "MU"
+    },
+    {
+      "accessions": [
+        "0000732717-18-000003"
+      ],
+      "cik": "0000732717",
+      "entity_id": "E74cde54f89453a5c",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000732717-18-000003",
+      "split": "development",
+      "t0_utc": "2018-01-31T21:20:52+00:00",
+      "target_form": "8-K",
+      "ticker": "T"
+    },
+    {
+      "accessions": [
+        "0000732717-18-000005",
+        "0001193125-18-031061"
+      ],
+      "cik": "0000732717",
+      "entity_id": "E74cde54f89453a5c",
+      "items": [
+        "1.01",
+        "2.03",
+        "5.02",
+        "9.01"
+      ],
+      "primary_accession": "0000732717-18-000005",
+      "split": "development",
+      "t0_utc": "2018-02-02T21:34:47+00:00",
+      "target_form": "8-K",
+      "ticker": "T"
+    },
+    {
+      "accessions": [
+        "0001193125-18-126146"
+      ],
+      "cik": "0000732717",
+      "entity_id": "E74cde54f89453a5c",
+      "items": [
+        "2.04"
+      ],
+      "primary_accession": "0001193125-18-126146",
+      "split": "development",
+      "t0_utc": "2018-04-23T14:56:02+00:00",
+      "target_form": "8-K",
+      "ticker": "T"
+    },
+    {
+      "accessions": [
+        "0000732717-18-000018"
+      ],
+      "cik": "0000732717",
+      "entity_id": "E74cde54f89453a5c",
+      "items": [
+        "2.02",
+        "8.01"
+      ],
+      "primary_accession": "0000732717-18-000018",
+      "split": "development",
+      "t0_utc": "2018-04-25T20:07:39+00:00",
+      "target_form": "8-K",
+      "ticker": "T"
+    },
+    {
+      "accessions": [
+        "0001193125-18-194502"
+      ],
+      "cik": "0000732717",
+      "entity_id": "E74cde54f89453a5c",
+      "items": [
+        "2.01",
+        "2.03",
+        "8.01",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-18-194502",
+      "split": "development",
+      "t0_utc": "2018-06-15T20:14:06+00:00",
+      "target_form": "8-K",
+      "ticker": "T"
+    },
+    {
+      "accessions": [
+        "0000732717-18-000050"
+      ],
+      "cik": "0000732717",
+      "entity_id": "E74cde54f89453a5c",
+      "items": [
+        "5.02",
+        "9.01"
+      ],
+      "primary_accession": "0000732717-18-000050",
+      "split": "development",
+      "t0_utc": "2018-07-03T20:30:55+00:00",
+      "target_form": "8-K",
+      "ticker": "T"
+    },
+    {
+      "accessions": [
+        "0000732717-18-000055"
+      ],
+      "cik": "0000732717",
+      "entity_id": "E74cde54f89453a5c",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000732717-18-000055",
+      "split": "development",
+      "t0_utc": "2018-07-24T20:13:40+00:00",
+      "target_form": "8-K",
+      "ticker": "T"
+    },
+    {
+      "accessions": [
+        "0000732717-18-000082"
+      ],
+      "cik": "0000732717",
+      "entity_id": "E74cde54f89453a5c",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000732717-18-000082",
+      "split": "development",
+      "t0_utc": "2018-10-24T10:50:02+00:00",
+      "target_form": "8-K",
+      "ticker": "T"
+    },
+    {
+      "accessions": [
+        "0001193125-18-331810"
+      ],
+      "cik": "0000732717",
+      "entity_id": "E74cde54f89453a5c",
+      "items": [
+        "1.01",
+        "2.03",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-18-331810",
+      "split": "development",
+      "t0_utc": "2018-11-21T11:19:35+00:00",
+      "target_form": "8-K",
+      "ticker": "T"
+    },
+    {
+      "accessions": [
+        "0001193125-18-348840"
+      ],
+      "cik": "0000732717",
+      "entity_id": "E74cde54f89453a5c",
+      "items": [
+        "1.01",
+        "2.03",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-18-348840",
+      "split": "development",
+      "t0_utc": "2018-12-13T21:08:35+00:00",
+      "target_form": "8-K",
+      "ticker": "T"
+    },
+    {
+      "accessions": [
+        "0000104169-18-000004"
+      ],
+      "cik": "0000104169",
+      "entity_id": "E6324c8f21bed2766",
+      "items": [
+        "5.02",
+        "9.01"
+      ],
+      "primary_accession": "0000104169-18-000004",
+      "split": "development",
+      "t0_utc": "2018-01-17T14:00:14+00:00",
+      "target_form": "8-K",
+      "ticker": "WMT"
+    },
+    {
+      "accessions": [
+        "0000104169-18-000015"
+      ],
+      "cik": "0000104169",
+      "entity_id": "E6324c8f21bed2766",
+      "items": [
+        "5.02",
+        "9.01"
+      ],
+      "primary_accession": "0000104169-18-000015",
+      "split": "development",
+      "t0_utc": "2018-02-08T13:30:14+00:00",
+      "target_form": "8-K",
+      "ticker": "WMT"
+    },
+    {
+      "accessions": [
+        "0000104169-18-000020"
+      ],
+      "cik": "0000104169",
+      "entity_id": "E6324c8f21bed2766",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000104169-18-000020",
+      "split": "development",
+      "t0_utc": "2018-02-20T11:30:20+00:00",
+      "target_form": "8-K",
+      "ticker": "WMT"
+    },
+    {
+      "accessions": [
+        "0000104169-18-000041"
+      ],
+      "cik": "0000104169",
+      "entity_id": "E6324c8f21bed2766",
+      "items": [
+        "1.01"
+      ],
+      "primary_accession": "0000104169-18-000041",
+      "split": "development",
+      "t0_utc": "2018-05-11T21:17:51+00:00",
+      "target_form": "8-K",
+      "ticker": "WMT"
+    },
+    {
+      "accessions": [
+        "0000104169-18-000047"
+      ],
+      "cik": "0000104169",
+      "entity_id": "E6324c8f21bed2766",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000104169-18-000047",
+      "split": "development",
+      "t0_utc": "2018-05-17T11:01:17+00:00",
+      "target_form": "8-K",
+      "ticker": "WMT"
+    },
+    {
+      "accessions": [
+        "0000104169-18-000081"
+      ],
+      "cik": "0000104169",
+      "entity_id": "E6324c8f21bed2766",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000104169-18-000081",
+      "split": "development",
+      "t0_utc": "2018-08-16T11:00:24+00:00",
+      "target_form": "8-K",
+      "ticker": "WMT"
+    },
+    {
+      "accessions": [
+        "0000104169-18-000103"
+      ],
+      "cik": "0000104169",
+      "entity_id": "E6324c8f21bed2766",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000104169-18-000103",
+      "split": "development",
+      "t0_utc": "2018-11-15T12:00:28+00:00",
+      "target_form": "8-K",
+      "ticker": "WMT"
+    },
+    {
+      "accessions": [
+        "0000012927-20-000003"
+      ],
+      "cik": "0000012927",
+      "entity_id": "E10d5504a21c544d3",
+      "items": [
+        "5.02",
+        "8.01"
+      ],
+      "primary_accession": "0000012927-20-000003",
+      "split": "holdout",
+      "t0_utc": "2020-01-10T21:33:53+00:00",
+      "target_form": "8-K",
+      "ticker": "BA"
+    },
+    {
+      "accessions": [
+        "0001193125-20-017662"
+      ],
+      "cik": "0000012927",
+      "entity_id": "E10d5504a21c544d3",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-20-017662",
+      "split": "holdout",
+      "t0_utc": "2020-01-29T12:40:44+00:00",
+      "target_form": "8-K",
+      "ticker": "BA"
+    },
+    {
+      "accessions": [
+        "0001193125-20-028175"
+      ],
+      "cik": "0000012927",
+      "entity_id": "E10d5504a21c544d3",
+      "items": [
+        "1.01",
+        "2.03",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-20-028175",
+      "split": "holdout",
+      "t0_utc": "2020-02-07T21:14:15+00:00",
+      "target_form": "8-K",
+      "ticker": "BA"
+    },
+    {
+      "accessions": [
+        "0001193125-20-046678"
+      ],
+      "cik": "0000012927",
+      "entity_id": "E10d5504a21c544d3",
+      "items": [
+        "5.02",
+        "5.03",
+        "8.01",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-20-046678",
+      "split": "holdout",
+      "t0_utc": "2020-02-24T22:10:03+00:00",
+      "target_form": "8-K",
+      "ticker": "BA"
+    },
+    {
+      "accessions": [
+        "0000012927-20-000020"
+      ],
+      "cik": "0000012927",
+      "entity_id": "E10d5504a21c544d3",
+      "items": [
+        "2.03"
+      ],
+      "primary_accession": "0000012927-20-000020",
+      "split": "holdout",
+      "t0_utc": "2020-03-17T20:17:01+00:00",
+      "target_form": "8-K",
+      "ticker": "BA"
+    },
+    {
+      "accessions": [
+        "0000012927-20-000027"
+      ],
+      "cik": "0000012927",
+      "entity_id": "E10d5504a21c544d3",
+      "items": [
+        "5.02",
+        "5.03",
+        "9.01"
+      ],
+      "primary_accession": "0000012927-20-000027",
+      "split": "holdout",
+      "t0_utc": "2020-03-19T21:04:00+00:00",
+      "target_form": "8-K",
+      "ticker": "BA"
+    },
+    {
+      "accessions": [
+        "0001193125-20-124475"
+      ],
+      "cik": "0000012927",
+      "entity_id": "E10d5504a21c544d3",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-20-124475",
+      "split": "holdout",
+      "t0_utc": "2020-04-29T11:38:11+00:00",
+      "target_form": "8-K",
+      "ticker": "BA"
+    },
+    {
+      "accessions": [
+        "0001193125-20-132533"
+      ],
+      "cik": "0000012927",
+      "entity_id": "E10d5504a21c544d3",
+      "items": [
+        "1.01",
+        "2.03",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-20-132533",
+      "split": "holdout",
+      "t0_utc": "2020-05-04T21:12:20+00:00",
+      "target_form": "8-K",
+      "ticker": "BA"
+    },
+    {
+      "accessions": [
+        "0001193125-20-201808"
+      ],
+      "cik": "0000012927",
+      "entity_id": "E10d5504a21c544d3",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-20-201808",
+      "split": "holdout",
+      "t0_utc": "2020-07-29T11:44:56+00:00",
+      "target_form": "8-K",
+      "ticker": "BA"
+    },
+    {
+      "accessions": [
+        "0000012927-20-000071"
+      ],
+      "cik": "0000012927",
+      "entity_id": "E10d5504a21c544d3",
+      "items": [
+        "1.01",
+        "2.03",
+        "9.01"
+      ],
+      "primary_accession": "0000012927-20-000071",
+      "split": "holdout",
+      "t0_utc": "2020-10-26T20:31:31+00:00",
+      "target_form": "8-K",
+      "ticker": "BA"
+    },
+    {
+      "accessions": [
+        "0001193125-20-279185"
+      ],
+      "cik": "0000012927",
+      "entity_id": "E10d5504a21c544d3",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-20-279185",
+      "split": "holdout",
+      "t0_utc": "2020-10-28T11:51:32+00:00",
+      "target_form": "8-K",
+      "ticker": "BA"
+    },
+    {
+      "accessions": [
+        "0001193125-20-284086"
+      ],
+      "cik": "0000012927",
+      "entity_id": "E10d5504a21c544d3",
+      "items": [
+        "1.01",
+        "2.03",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-20-284086",
+      "split": "holdout",
+      "t0_utc": "2020-11-02T22:29:32+00:00",
+      "target_form": "8-K",
+      "ticker": "BA"
+    },
+    {
+      "accessions": [
+        "0001104659-20-006055"
+      ],
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "items": [],
+      "primary_accession": "0001104659-20-006055",
+      "split": "holdout",
+      "t0_utc": "2020-01-23T11:40:05+00:00",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "accessions": [
+        "0001104659-20-020231"
+      ],
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "items": [],
+      "primary_accession": "0001104659-20-020231",
+      "split": "holdout",
+      "t0_utc": "2020-02-13T21:30:24+00:00",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "accessions": [
+        "0001104659-20-059072"
+      ],
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "items": [],
+      "primary_accession": "0001104659-20-059072",
+      "split": "holdout",
+      "t0_utc": "2020-05-11T10:35:42+00:00",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "accessions": [
+        "0001104659-20-065398"
+      ],
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "items": [],
+      "primary_accession": "0001104659-20-065398",
+      "split": "holdout",
+      "t0_utc": "2020-05-22T20:31:09+00:00",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "accessions": [
+        "0001104659-20-076602"
+      ],
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "items": [],
+      "primary_accession": "0001104659-20-076602",
+      "split": "holdout",
+      "t0_utc": "2020-06-25T10:30:45+00:00",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "accessions": [
+        "0001104659-20-082881"
+      ],
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "items": [],
+      "primary_accession": "0001104659-20-082881",
+      "split": "holdout",
+      "t0_utc": "2020-07-13T10:10:25+00:00",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "accessions": [
+        "0001104659-20-083110"
+      ],
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "items": [],
+      "primary_accession": "0001104659-20-083110",
+      "split": "holdout",
+      "t0_utc": "2020-07-13T20:30:36+00:00",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "accessions": [
+        "0001104659-20-084639"
+      ],
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "items": [],
+      "primary_accession": "0001104659-20-084639",
+      "split": "holdout",
+      "t0_utc": "2020-07-20T10:46:13+00:00",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "accessions": [
+        "0001104659-20-089267"
+      ],
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "items": [],
+      "primary_accession": "0001104659-20-089267",
+      "split": "holdout",
+      "t0_utc": "2020-08-03T10:06:24+00:00",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "accessions": [
+        "0001104659-20-091677"
+      ],
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "items": [],
+      "primary_accession": "0001104659-20-091677",
+      "split": "holdout",
+      "t0_utc": "2020-08-07T10:09:42+00:00",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "accessions": [
+        "0001104659-20-097260"
+      ],
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "items": [],
+      "primary_accession": "0001104659-20-097260",
+      "split": "holdout",
+      "t0_utc": "2020-08-20T20:30:56+00:00",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "accessions": [
+        "0001104659-20-098130",
+        "0001104659-20-098136",
+        "0001104659-20-098141"
+      ],
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "items": [],
+      "primary_accession": "0001104659-20-098130",
+      "split": "holdout",
+      "t0_utc": "2020-08-25T10:04:37+00:00",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "accessions": [
+        "0001104659-20-110253"
+      ],
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "items": [],
+      "primary_accession": "0001104659-20-110253",
+      "split": "holdout",
+      "t0_utc": "2020-09-30T14:55:53+00:00",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "accessions": [
+        "0001104659-20-115828"
+      ],
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "items": [],
+      "primary_accession": "0001104659-20-115828",
+      "split": "holdout",
+      "t0_utc": "2020-10-19T11:44:41+00:00",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "accessions": [
+        "0001104659-20-116815"
+      ],
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "items": [],
+      "primary_accession": "0001104659-20-116815",
+      "split": "holdout",
+      "t0_utc": "2020-10-21T21:00:28+00:00",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "accessions": [
+        "0001104659-20-116934"
+      ],
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "items": [],
+      "primary_accession": "0001104659-20-116934",
+      "split": "holdout",
+      "t0_utc": "2020-10-22T10:08:51+00:00",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "accessions": [
+        "0001104659-20-117978"
+      ],
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "items": [],
+      "primary_accession": "0001104659-20-117978",
+      "split": "holdout",
+      "t0_utc": "2020-10-26T11:27:19+00:00",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "accessions": [
+        "0001104659-20-120757"
+      ],
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "items": [],
+      "primary_accession": "0001104659-20-120757",
+      "split": "holdout",
+      "t0_utc": "2020-11-03T14:18:28+00:00",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "accessions": [
+        "0001104659-20-121812"
+      ],
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "items": [],
+      "primary_accession": "0001104659-20-121812",
+      "split": "holdout",
+      "t0_utc": "2020-11-05T21:19:22+00:00",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "accessions": [
+        "0001104659-20-137127"
+      ],
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "items": [],
+      "primary_accession": "0001104659-20-137127",
+      "split": "holdout",
+      "t0_utc": "2020-12-18T11:54:30+00:00",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "accessions": [
+        "0001104659-20-139366"
+      ],
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "items": [],
+      "primary_accession": "0001104659-20-139366",
+      "split": "holdout",
+      "t0_utc": "2020-12-28T11:08:28+00:00",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "accessions": [
+        "0001744489-20-000044"
+      ],
+      "cik": "0001744489",
+      "entity_id": "Ef907ac95b4ce791c",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0001744489-20-000044",
+      "split": "holdout",
+      "t0_utc": "2020-02-04T21:08:24+00:00",
+      "target_form": "8-K",
+      "ticker": "DIS"
+    },
+    {
+      "accessions": [
+        "0001744489-20-000054"
+      ],
+      "cik": "0001744489",
+      "entity_id": "Ef907ac95b4ce791c",
+      "items": [
+        "5.02",
+        "9.01"
+      ],
+      "primary_accession": "0001744489-20-000054",
+      "split": "holdout",
+      "t0_utc": "2020-02-25T21:06:56+00:00",
+      "target_form": "8-K",
+      "ticker": "DIS"
+    },
+    {
+      "accessions": [
+        "0001104659-20-034800"
+      ],
+      "cik": "0001744489",
+      "entity_id": "Ef907ac95b4ce791c",
+      "items": [
+        "5.02",
+        "9.01"
+      ],
+      "primary_accession": "0001104659-20-034800",
+      "split": "holdout",
+      "t0_utc": "2020-03-17T21:00:50+00:00",
+      "target_form": "8-K",
+      "ticker": "DIS"
+    },
+    {
+      "accessions": [
+        "0001744489-20-000072"
+      ],
+      "cik": "0001744489",
+      "entity_id": "Ef907ac95b4ce791c",
+      "items": [
+        "5.02",
+        "9.01"
+      ],
+      "primary_accession": "0001744489-20-000072",
+      "split": "holdout",
+      "t0_utc": "2020-03-30T20:21:37+00:00",
+      "target_form": "8-K",
+      "ticker": "DIS"
+    },
+    {
+      "accessions": [
+        "0001744489-20-000092"
+      ],
+      "cik": "0001744489",
+      "entity_id": "Ef907ac95b4ce791c",
+      "items": [
+        "5.02",
+        "9.01"
+      ],
+      "primary_accession": "0001744489-20-000092",
+      "split": "holdout",
+      "t0_utc": "2020-04-15T21:29:14+00:00",
+      "target_form": "8-K",
+      "ticker": "DIS"
+    },
+    {
+      "accessions": [
+        "0001744489-20-000101"
+      ],
+      "cik": "0001744489",
+      "entity_id": "Ef907ac95b4ce791c",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0001744489-20-000101",
+      "split": "holdout",
+      "t0_utc": "2020-05-05T20:07:14+00:00",
+      "target_form": "8-K",
+      "ticker": "DIS"
+    },
+    {
+      "accessions": [
+        "0001744489-20-000149"
+      ],
+      "cik": "0001744489",
+      "entity_id": "Ef907ac95b4ce791c",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0001744489-20-000149",
+      "split": "holdout",
+      "t0_utc": "2020-08-04T20:12:47+00:00",
+      "target_form": "8-K",
+      "ticker": "DIS"
+    },
+    {
+      "accessions": [
+        "0001744489-20-000189"
+      ],
+      "cik": "0001744489",
+      "entity_id": "Ef907ac95b4ce791c",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0001744489-20-000189",
+      "split": "holdout",
+      "t0_utc": "2020-11-12T21:06:57+00:00",
+      "target_form": "8-K",
+      "ticker": "DIS"
+    },
+    {
+      "accessions": [
+        "0001744489-20-000223"
+      ],
+      "cik": "0001744489",
+      "entity_id": "Ef907ac95b4ce791c",
+      "items": [
+        "5.02",
+        "9.01"
+      ],
+      "primary_accession": "0001744489-20-000223",
+      "split": "holdout",
+      "t0_utc": "2020-12-07T22:09:19+00:00",
+      "target_form": "8-K",
+      "ticker": "DIS"
+    },
+    {
+      "accessions": [
+        "0001193125-20-015392"
+      ],
+      "cik": "0001048911",
+      "entity_id": "E744bf622826615e1",
+      "items": [
+        "5.02",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-20-015392",
+      "split": "holdout",
+      "t0_utc": "2020-01-27T21:24:25+00:00",
+      "target_form": "8-K",
+      "ticker": "FDX"
+    },
+    {
+      "accessions": [
+        "0001193125-20-067213"
+      ],
+      "cik": "0001048911",
+      "entity_id": "E744bf622826615e1",
+      "items": [
+        "5.02",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-20-067213",
+      "split": "holdout",
+      "t0_utc": "2020-03-09T20:29:20+00:00",
+      "target_form": "8-K",
+      "ticker": "FDX"
+    },
+    {
+      "accessions": [
+        "0001564590-20-011415",
+        "0001193125-20-076045"
+      ],
+      "cik": "0001048911",
+      "entity_id": "E744bf622826615e1",
+      "items": [
+        "1.01",
+        "1.02",
+        "2.02",
+        "2.03",
+        "9.01"
+      ],
+      "primary_accession": "0001564590-20-011415",
+      "split": "holdout",
+      "t0_utc": "2020-03-17T20:23:14+00:00",
+      "target_form": "8-K",
+      "ticker": "FDX"
+    },
+    {
+      "accessions": [
+        "0001104659-20-042786"
+      ],
+      "cik": "0001048911",
+      "entity_id": "E744bf622826615e1",
+      "items": [
+        "5.02",
+        "8.01"
+      ],
+      "primary_accession": "0001104659-20-042786",
+      "split": "holdout",
+      "t0_utc": "2020-04-03T13:19:58+00:00",
+      "target_form": "8-K",
+      "ticker": "FDX"
+    },
+    {
+      "accessions": [
+        "0001193125-20-155823"
+      ],
+      "cik": "0001048911",
+      "entity_id": "E744bf622826615e1",
+      "items": [
+        "1.01"
+      ],
+      "primary_accession": "0001193125-20-155823",
+      "split": "holdout",
+      "t0_utc": "2020-05-29T20:23:50+00:00",
+      "target_form": "8-K",
+      "ticker": "FDX"
+    },
+    {
+      "accessions": [
+        "0001193125-20-174218"
+      ],
+      "cik": "0001048911",
+      "entity_id": "E744bf622826615e1",
+      "items": [
+        "2.06",
+        "5.02"
+      ],
+      "primary_accession": "0001193125-20-174218",
+      "split": "holdout",
+      "t0_utc": "2020-06-19T21:18:21+00:00",
+      "target_form": "8-K",
+      "ticker": "FDX"
+    },
+    {
+      "accessions": [
+        "0001564590-20-031270"
+      ],
+      "cik": "0001048911",
+      "entity_id": "E744bf622826615e1",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0001564590-20-031270",
+      "split": "holdout",
+      "t0_utc": "2020-06-30T20:16:31+00:00",
+      "target_form": "8-K",
+      "ticker": "FDX"
+    },
+    {
+      "accessions": [
+        "0001104659-20-094762"
+      ],
+      "cik": "0001048911",
+      "entity_id": "E744bf622826615e1",
+      "items": [
+        "1.01",
+        "2.03",
+        "9.01"
+      ],
+      "primary_accession": "0001104659-20-094762",
+      "split": "holdout",
+      "t0_utc": "2020-08-13T21:10:00+00:00",
+      "target_form": "8-K",
+      "ticker": "FDX"
+    },
+    {
+      "accessions": [
+        "0001564590-20-043607"
+      ],
+      "cik": "0001048911",
+      "entity_id": "E744bf622826615e1",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0001564590-20-043607",
+      "split": "holdout",
+      "t0_utc": "2020-09-15T20:20:20+00:00",
+      "target_form": "8-K",
+      "ticker": "FDX"
+    },
+    {
+      "accessions": [
+        "0001564590-20-057456"
+      ],
+      "cik": "0001048911",
+      "entity_id": "E744bf622826615e1",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0001564590-20-057456",
+      "split": "holdout",
+      "t0_utc": "2020-12-17T21:20:29+00:00",
+      "target_form": "8-K",
+      "ticker": "FDX"
+    },
+    {
+      "accessions": [
+        "0001104659-20-009228"
+      ],
+      "cik": "0000882095",
+      "entity_id": "Efd64c8bd12168ada",
+      "items": [
+        "5.02",
+        "9.01"
+      ],
+      "primary_accession": "0001104659-20-009228",
+      "split": "holdout",
+      "t0_utc": "2020-01-31T21:01:27+00:00",
+      "target_form": "8-K",
+      "ticker": "GILD"
+    },
+    {
+      "accessions": [
+        "0000882095-20-000003"
+      ],
+      "cik": "0000882095",
+      "entity_id": "Efd64c8bd12168ada",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000882095-20-000003",
+      "split": "holdout",
+      "t0_utc": "2020-02-04T21:06:18+00:00",
+      "target_form": "8-K",
+      "ticker": "GILD"
+    },
+    {
+      "accessions": [
+        "0001104659-20-027472"
+      ],
+      "cik": "0000882095",
+      "entity_id": "Efd64c8bd12168ada",
+      "items": [
+        "1.01",
+        "8.01",
+        "9.01"
+      ],
+      "primary_accession": "0001104659-20-027472",
+      "split": "holdout",
+      "t0_utc": "2020-03-02T12:07:37+00:00",
+      "target_form": "8-K",
+      "ticker": "GILD"
+    },
+    {
+      "accessions": [
+        "0000882095-20-000009"
+      ],
+      "cik": "0000882095",
+      "entity_id": "Efd64c8bd12168ada",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000882095-20-000009",
+      "split": "holdout",
+      "t0_utc": "2020-04-30T20:08:01+00:00",
+      "target_form": "8-K",
+      "ticker": "GILD"
+    },
+    {
+      "accessions": [
+        "0001104659-20-073779"
+      ],
+      "cik": "0000882095",
+      "entity_id": "Efd64c8bd12168ada",
+      "items": [
+        "5.02",
+        "9.01"
+      ],
+      "primary_accession": "0001104659-20-073779",
+      "split": "holdout",
+      "t0_utc": "2020-06-16T20:26:48+00:00",
+      "target_form": "8-K",
+      "ticker": "GILD"
+    },
+    {
+      "accessions": [
+        "0000882095-20-000016"
+      ],
+      "cik": "0000882095",
+      "entity_id": "Efd64c8bd12168ada",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000882095-20-000016",
+      "split": "holdout",
+      "t0_utc": "2020-07-30T22:57:31+00:00",
+      "target_form": "8-K",
+      "ticker": "GILD"
+    },
+    {
+      "accessions": [
+        "0000950103-20-017822"
+      ],
+      "cik": "0000882095",
+      "entity_id": "Efd64c8bd12168ada",
+      "items": [
+        "1.01",
+        "8.01",
+        "9.01"
+      ],
+      "primary_accession": "0000950103-20-017822",
+      "split": "holdout",
+      "t0_utc": "2020-09-14T12:01:51+00:00",
+      "target_form": "8-K",
+      "ticker": "GILD"
+    },
+    {
+      "accessions": [
+        "0001104659-20-109844"
+      ],
+      "cik": "0000882095",
+      "entity_id": "Efd64c8bd12168ada",
+      "items": [
+        "1.01",
+        "9.01"
+      ],
+      "primary_accession": "0001104659-20-109844",
+      "split": "holdout",
+      "t0_utc": "2020-09-29T20:21:49+00:00",
+      "target_form": "8-K",
+      "ticker": "GILD"
+    },
+    {
+      "accessions": [
+        "0001104659-20-110185"
+      ],
+      "cik": "0000882095",
+      "entity_id": "Efd64c8bd12168ada",
+      "items": [
+        "1.01",
+        "2.03",
+        "9.01"
+      ],
+      "primary_accession": "0001104659-20-110185",
+      "split": "holdout",
+      "t0_utc": "2020-09-30T12:19:30+00:00",
+      "target_form": "8-K",
+      "ticker": "GILD"
+    },
+    {
+      "accessions": [
+        "0001104659-20-117064"
+      ],
+      "cik": "0000882095",
+      "entity_id": "Efd64c8bd12168ada",
+      "items": [
+        "5.02",
+        "9.01"
+      ],
+      "primary_accession": "0001104659-20-117064",
+      "split": "holdout",
+      "t0_utc": "2020-10-22T16:34:35+00:00",
+      "target_form": "8-K",
+      "ticker": "GILD"
+    },
+    {
+      "accessions": [
+        "0001104659-20-117765"
+      ],
+      "cik": "0000882095",
+      "entity_id": "Efd64c8bd12168ada",
+      "items": [
+        "2.01",
+        "8.01",
+        "9.01"
+      ],
+      "primary_accession": "0001104659-20-117765",
+      "split": "holdout",
+      "t0_utc": "2020-10-23T21:12:50+00:00",
+      "target_form": "8-K",
+      "ticker": "GILD"
+    },
+    {
+      "accessions": [
+        "0000882095-20-000023"
+      ],
+      "cik": "0000882095",
+      "entity_id": "Efd64c8bd12168ada",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000882095-20-000023",
+      "split": "holdout",
+      "t0_utc": "2020-10-28T20:09:46+00:00",
+      "target_form": "8-K",
+      "ticker": "GILD"
+    },
+    {
+      "accessions": [
+        "0001104659-20-133195"
+      ],
+      "cik": "0000882095",
+      "entity_id": "Efd64c8bd12168ada",
+      "items": [
+        "5.02",
+        "9.01"
+      ],
+      "primary_accession": "0001104659-20-133195",
+      "split": "holdout",
+      "t0_utc": "2020-12-08T21:14:09+00:00",
+      "target_form": "8-K",
+      "ticker": "GILD"
+    },
+    {
+      "accessions": [
+        "0001193125-20-005271"
+      ],
+      "cik": "0001652044",
+      "entity_id": "E6aaa23ba6d221639",
+      "items": [
+        "5.02"
+      ],
+      "primary_accession": "0001193125-20-005271",
+      "split": "holdout",
+      "t0_utc": "2020-01-10T18:14:50+00:00",
+      "target_form": "8-K",
+      "ticker": "GOOG"
+    },
+    {
+      "accessions": [
+        "0001652044-20-000004"
+      ],
+      "cik": "0001652044",
+      "entity_id": "E6aaa23ba6d221639",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0001652044-20-000004",
+      "split": "holdout",
+      "t0_utc": "2020-02-03T21:02:04+00:00",
+      "target_form": "8-K",
+      "ticker": "GOOG"
+    },
+    {
+      "accessions": [
+        "0001652044-20-000018"
+      ],
+      "cik": "0001652044",
+      "entity_id": "E6aaa23ba6d221639",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0001652044-20-000018",
+      "split": "holdout",
+      "t0_utc": "2020-04-28T20:01:47+00:00",
+      "target_form": "8-K",
+      "ticker": "GOOG"
+    },
+    {
+      "accessions": [
+        "0001652044-20-000027"
+      ],
+      "cik": "0001652044",
+      "entity_id": "E6aaa23ba6d221639",
+      "items": [
+        "5.02",
+        "5.07",
+        "9.01"
+      ],
+      "primary_accession": "0001652044-20-000027",
+      "split": "holdout",
+      "t0_utc": "2020-06-05T20:27:02+00:00",
+      "target_form": "8-K",
+      "ticker": "GOOG"
+    },
+    {
+      "accessions": [
+        "0001652044-20-000031"
+      ],
+      "cik": "0001652044",
+      "entity_id": "E6aaa23ba6d221639",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0001652044-20-000031",
+      "split": "holdout",
+      "t0_utc": "2020-07-30T22:40:20+00:00",
+      "target_form": "8-K",
+      "ticker": "GOOG"
+    },
+    {
+      "accessions": [
+        "0001652044-20-000046"
+      ],
+      "cik": "0001652044",
+      "entity_id": "E6aaa23ba6d221639",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0001652044-20-000046",
+      "split": "holdout",
+      "t0_utc": "2020-10-29T20:01:25+00:00",
+      "target_form": "8-K",
+      "ticker": "GOOG"
+    },
+    {
+      "accessions": [
+        "0001193125-20-011010"
+      ],
+      "cik": "0000050863",
+      "entity_id": "Eb1229440b96cdc70",
+      "items": [
+        "5.02",
+        "7.01",
+        "8.01",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-20-011010",
+      "split": "holdout",
+      "t0_utc": "2020-01-21T21:02:09+00:00",
+      "target_form": "8-K",
+      "ticker": "INTC"
+    },
+    {
+      "accessions": [
+        "0001193125-20-012078"
+      ],
+      "cik": "0000050863",
+      "entity_id": "Eb1229440b96cdc70",
+      "items": [
+        "5.02",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-20-012078",
+      "split": "holdout",
+      "t0_utc": "2020-01-22T22:01:42+00:00",
+      "target_form": "8-K",
+      "ticker": "INTC"
+    },
+    {
+      "accessions": [
+        "0000050863-20-000007"
+      ],
+      "cik": "0000050863",
+      "entity_id": "Eb1229440b96cdc70",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
+      "primary_accession": "0000050863-20-000007",
+      "split": "holdout",
+      "t0_utc": "2020-01-23T21:07:34+00:00",
+      "target_form": "8-K",
+      "ticker": "INTC"
+    },
+    {
+      "accessions": [
+        "0000050863-20-000016"
+      ],
+      "cik": "0000050863",
+      "entity_id": "Eb1229440b96cdc70",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000050863-20-000016",
+      "split": "holdout",
+      "t0_utc": "2020-04-23T20:07:24+00:00",
+      "target_form": "8-K",
+      "ticker": "INTC"
+    },
+    {
+      "accessions": [
+        "0001193125-20-171288"
+      ],
+      "cik": "0000050863",
+      "entity_id": "Eb1229440b96cdc70",
+      "items": [
+        "5.02",
+        "7.01",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-20-171288",
+      "split": "holdout",
+      "t0_utc": "2020-06-17T20:01:03+00:00",
+      "target_form": "8-K",
+      "ticker": "INTC"
+    },
+    {
+      "accessions": [
+        "0000050863-20-000025"
+      ],
+      "cik": "0000050863",
+      "entity_id": "Eb1229440b96cdc70",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000050863-20-000025",
+      "split": "holdout",
+      "t0_utc": "2020-07-23T20:07:41+00:00",
+      "target_form": "8-K",
+      "ticker": "INTC"
+    },
+    {
+      "accessions": [
+        "0001193125-20-199804"
+      ],
+      "cik": "0000050863",
+      "entity_id": "Eb1229440b96cdc70",
+      "items": [
+        "5.02",
+        "7.01",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-20-199804",
+      "split": "holdout",
+      "t0_utc": "2020-07-27T21:12:02+00:00",
+      "target_form": "8-K",
+      "ticker": "INTC"
+    },
+    {
+      "accessions": [
+        "0001193125-20-220333"
+      ],
+      "cik": "0000050863",
+      "entity_id": "Eb1229440b96cdc70",
+      "items": [
+        "5.02",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-20-220333",
+      "split": "holdout",
+      "t0_utc": "2020-08-14T20:03:14+00:00",
+      "target_form": "8-K",
+      "ticker": "INTC"
+    },
+    {
+      "accessions": [
+        "0001193125-20-272580"
+      ],
+      "cik": "0000050863",
+      "entity_id": "Eb1229440b96cdc70",
+      "items": [
+        "1.01",
+        "7.01",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-20-272580",
+      "split": "holdout",
+      "t0_utc": "2020-10-20T13:14:32+00:00",
+      "target_form": "8-K",
+      "ticker": "INTC"
+    },
+    {
+      "accessions": [
+        "0000050863-20-000042"
+      ],
+      "cik": "0000050863",
+      "entity_id": "Eb1229440b96cdc70",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000050863-20-000042",
+      "split": "holdout",
+      "t0_utc": "2020-10-22T20:07:11+00:00",
+      "target_form": "8-K",
+      "ticker": "INTC"
+    },
+    {
+      "accessions": [
+        "0000723125-20-000020"
+      ],
+      "cik": "0000723125",
+      "entity_id": "E2ee8cd9dec99d303",
+      "items": [
+        "1.02"
+      ],
+      "primary_accession": "0000723125-20-000020",
+      "split": "holdout",
+      "t0_utc": "2020-03-12T21:25:35+00:00",
+      "target_form": "8-K",
+      "ticker": "MU"
+    },
+    {
+      "accessions": [
+        "0000723125-20-000022"
+      ],
+      "cik": "0000723125",
+      "entity_id": "E2ee8cd9dec99d303",
+      "items": [
+        "2.03"
+      ],
+      "primary_accession": "0000723125-20-000022",
+      "split": "holdout",
+      "t0_utc": "2020-03-13T21:02:57+00:00",
+      "target_form": "8-K",
+      "ticker": "MU"
+    },
+    {
+      "accessions": [
+        "0000723125-20-000030"
+      ],
+      "cik": "0000723125",
+      "entity_id": "E2ee8cd9dec99d303",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000723125-20-000030",
+      "split": "holdout",
+      "t0_utc": "2020-03-25T20:00:49+00:00",
+      "target_form": "8-K",
+      "ticker": "MU"
+    },
+    {
+      "accessions": [
+        "0001104659-20-050965"
+      ],
+      "cik": "0000723125",
+      "entity_id": "E2ee8cd9dec99d303",
+      "items": [
+        "1.01",
+        "8.01",
+        "9.01"
+      ],
+      "primary_accession": "0001104659-20-050965",
+      "split": "holdout",
+      "t0_utc": "2020-04-24T20:00:47+00:00",
+      "target_form": "8-K",
+      "ticker": "MU"
+    },
+    {
+      "accessions": [
+        "0000723125-20-000063"
+      ],
+      "cik": "0000723125",
+      "entity_id": "E2ee8cd9dec99d303",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000723125-20-000063",
+      "split": "holdout",
+      "t0_utc": "2020-06-29T20:02:05+00:00",
+      "target_form": "8-K",
+      "ticker": "MU"
+    },
+    {
+      "accessions": [
+        "0001104659-20-090285"
+      ],
+      "cik": "0000723125",
+      "entity_id": "E2ee8cd9dec99d303",
+      "items": [
+        "5.02",
+        "5.03",
+        "9.01"
+      ],
+      "primary_accession": "0001104659-20-090285",
+      "split": "holdout",
+      "t0_utc": "2020-08-04T20:10:29+00:00",
+      "target_form": "8-K",
+      "ticker": "MU"
+    },
+    {
+      "accessions": [
+        "0000723125-20-000074"
+      ],
+      "cik": "0000723125",
+      "entity_id": "E2ee8cd9dec99d303",
+      "items": [
+        "5.02"
+      ],
+      "primary_accession": "0000723125-20-000074",
+      "split": "holdout",
+      "t0_utc": "2020-09-21T20:44:09+00:00",
+      "target_form": "8-K",
+      "ticker": "MU"
+    },
+    {
+      "accessions": [
+        "0000723125-20-000079"
+      ],
+      "cik": "0000723125",
+      "entity_id": "E2ee8cd9dec99d303",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000723125-20-000079",
+      "split": "holdout",
+      "t0_utc": "2020-09-29T20:00:38+00:00",
+      "target_form": "8-K",
+      "ticker": "MU"
+    },
+    {
+      "accessions": [
+        "0000723125-20-000097"
+      ],
+      "cik": "0000723125",
+      "entity_id": "E2ee8cd9dec99d303",
+      "items": [
+        "5.02"
+      ],
+      "primary_accession": "0000723125-20-000097",
+      "split": "holdout",
+      "t0_utc": "2020-12-01T21:31:24+00:00",
+      "target_form": "8-K",
+      "ticker": "MU"
+    },
+    {
+      "accessions": [
+        "0000732717-20-000006"
+      ],
+      "cik": "0000732717",
+      "entity_id": "E74cde54f89453a5c",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000732717-20-000006",
+      "split": "holdout",
+      "t0_utc": "2020-01-29T11:48:34+00:00",
+      "target_form": "8-K",
+      "ticker": "T"
+    },
+    {
+      "accessions": [
+        "0001193125-20-040320"
+      ],
+      "cik": "0000732717",
+      "entity_id": "E74cde54f89453a5c",
+      "items": [
+        "3.03",
+        "5.03",
+        "8.01",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-20-040320",
+      "split": "holdout",
+      "t0_utc": "2020-02-18T21:12:26+00:00",
+      "target_form": "8-K",
+      "ticker": "T"
+    },
+    {
+      "accessions": [
+        "0001193125-20-099854"
+      ],
+      "cik": "0000732717",
+      "entity_id": "E74cde54f89453a5c",
+      "items": [
+        "1.01",
+        "2.03",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-20-099854",
+      "split": "holdout",
+      "t0_utc": "2020-04-07T10:06:53+00:00",
+      "target_form": "8-K",
+      "ticker": "T"
+    },
+    {
+      "accessions": [
+        "0000732717-20-000017"
+      ],
+      "cik": "0000732717",
+      "entity_id": "E74cde54f89453a5c",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000732717-20-000017",
+      "split": "holdout",
+      "t0_utc": "2020-04-22T10:58:00+00:00",
+      "target_form": "8-K",
+      "ticker": "T"
+    },
+    {
+      "accessions": [
+        "0001193125-20-123202"
+      ],
+      "cik": "0000732717",
+      "entity_id": "E74cde54f89453a5c",
+      "items": [
+        "5.02",
+        "5.07"
+      ],
+      "primary_accession": "0001193125-20-123202",
+      "split": "holdout",
+      "t0_utc": "2020-04-28T20:40:52+00:00",
+      "target_form": "8-K",
+      "ticker": "T"
+    },
+    {
+      "accessions": [
+        "0001193125-20-154286"
+      ],
+      "cik": "0000732717",
+      "entity_id": "E74cde54f89453a5c",
+      "items": [
+        "1.02",
+        "8.01",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-20-154286",
+      "split": "holdout",
+      "t0_utc": "2020-05-28T20:18:56+00:00",
+      "target_form": "8-K",
+      "ticker": "T"
+    },
+    {
+      "accessions": [
+        "0000732717-20-000020"
+      ],
+      "cik": "0000732717",
+      "entity_id": "E74cde54f89453a5c",
+      "items": [
+        "5.02",
+        "5.03",
+        "9.01"
+      ],
+      "primary_accession": "0000732717-20-000020",
+      "split": "holdout",
+      "t0_utc": "2020-06-26T21:05:03+00:00",
+      "target_form": "8-K",
+      "ticker": "T"
+    },
+    {
+      "accessions": [
+        "0000732717-20-000042"
+      ],
+      "cik": "0000732717",
+      "entity_id": "E74cde54f89453a5c",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000732717-20-000042",
+      "split": "holdout",
+      "t0_utc": "2020-07-23T12:21:12+00:00",
+      "target_form": "8-K",
+      "ticker": "T"
+    },
+    {
+      "accessions": [
+        "0000732717-20-000051"
+      ],
+      "cik": "0000732717",
+      "entity_id": "E74cde54f89453a5c",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000732717-20-000051",
+      "split": "holdout",
+      "t0_utc": "2020-10-22T10:28:28+00:00",
+      "target_form": "8-K",
+      "ticker": "T"
+    },
+    {
+      "accessions": [
+        "0001193125-20-296128"
+      ],
+      "cik": "0000732717",
+      "entity_id": "E74cde54f89453a5c",
+      "items": [
+        "5.02"
+      ],
+      "primary_accession": "0001193125-20-296128",
+      "split": "holdout",
+      "t0_utc": "2020-11-17T22:14:04+00:00",
+      "target_form": "8-K",
+      "ticker": "T"
+    },
+    {
+      "accessions": [
+        "0001193125-20-296513"
+      ],
+      "cik": "0000732717",
+      "entity_id": "E74cde54f89453a5c",
+      "items": [
+        "1.01",
+        "2.03",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-20-296513",
+      "split": "holdout",
+      "t0_utc": "2020-11-18T12:01:05+00:00",
+      "target_form": "8-K",
+      "ticker": "T"
+    },
+    {
+      "accessions": [
+        "0000104169-20-000007"
+      ],
+      "cik": "0000104169",
+      "entity_id": "E6324c8f21bed2766",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000104169-20-000007",
+      "split": "holdout",
+      "t0_utc": "2020-02-18T11:04:00+00:00",
+      "target_form": "8-K",
+      "ticker": "WMT"
+    },
+    {
+      "accessions": [
+        "0000104169-20-000016"
+      ],
+      "cik": "0000104169",
+      "entity_id": "E6324c8f21bed2766",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000104169-20-000016",
+      "split": "holdout",
+      "t0_utc": "2020-05-19T10:58:07+00:00",
+      "target_form": "8-K",
+      "ticker": "WMT"
+    },
+    {
+      "accessions": [
+        "0000104169-20-000037"
+      ],
+      "cik": "0000104169",
+      "entity_id": "E6324c8f21bed2766",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000104169-20-000037",
+      "split": "holdout",
+      "t0_utc": "2020-08-18T10:58:12+00:00",
+      "target_form": "8-K",
+      "ticker": "WMT"
+    },
+    {
+      "accessions": [
+        "0000104169-20-000073"
+      ],
+      "cik": "0000104169",
+      "entity_id": "E6324c8f21bed2766",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000104169-20-000073",
+      "split": "holdout",
+      "t0_utc": "2020-11-17T11:59:36+00:00",
+      "target_form": "8-K",
+      "ticker": "WMT"
+    },
+    {
+      "accessions": [
+        "0000950123-19-000440"
+      ],
+      "cik": "0000012927",
+      "entity_id": "E10d5504a21c544d3",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000950123-19-000440",
+      "split": "tuning",
+      "t0_utc": "2019-01-30T12:53:21+00:00",
+      "target_form": "8-K",
+      "ticker": "BA"
+    },
+    {
+      "accessions": [
+        "0000950123-19-003561"
+      ],
+      "cik": "0000012927",
+      "entity_id": "E10d5504a21c544d3",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000950123-19-003561",
+      "split": "tuning",
+      "t0_utc": "2019-04-24T11:56:55+00:00",
+      "target_form": "8-K",
+      "ticker": "BA"
+    },
+    {
+      "accessions": [
+        "0001193125-19-125399"
+      ],
+      "cik": "0000012927",
+      "entity_id": "E10d5504a21c544d3",
+      "items": [
+        "1.01",
+        "2.03",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-19-125399",
+      "split": "tuning",
+      "t0_utc": "2019-04-29T20:38:03+00:00",
+      "target_form": "8-K",
+      "ticker": "BA"
+    },
+    {
+      "accessions": [
+        "0000012927-19-000038"
+      ],
+      "cik": "0000012927",
+      "entity_id": "E10d5504a21c544d3",
+      "items": [
+        "5.02",
+        "9.01"
+      ],
+      "primary_accession": "0000012927-19-000038",
+      "split": "tuning",
+      "t0_utc": "2019-05-01T20:42:21+00:00",
+      "target_form": "8-K",
+      "ticker": "BA"
+    },
+    {
+      "accessions": [
+        "0000012927-19-000053"
+      ],
+      "cik": "0000012927",
+      "entity_id": "E10d5504a21c544d3",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000012927-19-000053",
+      "split": "tuning",
+      "t0_utc": "2019-07-18T20:40:43+00:00",
+      "target_form": "8-K",
+      "ticker": "BA"
+    },
+    {
+      "accessions": [
+        "0000950123-19-006601"
+      ],
+      "cik": "0000012927",
+      "entity_id": "E10d5504a21c544d3",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000950123-19-006601",
+      "split": "tuning",
+      "t0_utc": "2019-07-24T11:39:23+00:00",
+      "target_form": "8-K",
+      "ticker": "BA"
+    },
+    {
+      "accessions": [
+        "0001193125-19-272082"
+      ],
+      "cik": "0000012927",
+      "entity_id": "E10d5504a21c544d3",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-19-272082",
+      "split": "tuning",
+      "t0_utc": "2019-10-23T11:35:17+00:00",
+      "target_form": "8-K",
+      "ticker": "BA"
+    },
+    {
+      "accessions": [
+        "0001193125-19-274928"
+      ],
+      "cik": "0000012927",
+      "entity_id": "E10d5504a21c544d3",
+      "items": [
+        "5.02",
+        "5.03",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-19-274928",
+      "split": "tuning",
+      "t0_utc": "2019-10-25T21:30:14+00:00",
+      "target_form": "8-K",
+      "ticker": "BA"
+    },
+    {
+      "accessions": [
+        "0001193125-19-282034"
+      ],
+      "cik": "0000012927",
+      "entity_id": "E10d5504a21c544d3",
+      "items": [
+        "1.01",
+        "2.03",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-19-282034",
+      "split": "tuning",
+      "t0_utc": "2019-11-01T20:53:06+00:00",
+      "target_form": "8-K",
+      "ticker": "BA"
+    },
+    {
+      "accessions": [
+        "0000012927-19-000088"
+      ],
+      "cik": "0000012927",
+      "entity_id": "E10d5504a21c544d3",
+      "items": [
+        "5.02",
+        "9.01"
+      ],
+      "primary_accession": "0000012927-19-000088",
+      "split": "tuning",
+      "t0_utc": "2019-12-23T21:58:26+00:00",
+      "target_form": "8-K",
+      "ticker": "BA"
+    },
+    {
+      "accessions": [
+        "0001193125-19-324766"
+      ],
+      "cik": "0000012927",
+      "entity_id": "E10d5504a21c544d3",
+      "items": [
+        "5.02",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-19-324766",
+      "split": "tuning",
+      "t0_utc": "2019-12-27T19:18:13+00:00",
+      "target_form": "8-K",
+      "ticker": "BA"
+    },
+    {
+      "accessions": [
+        "0001104659-19-004478"
+      ],
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "items": [],
+      "primary_accession": "0001104659-19-004478",
+      "split": "tuning",
+      "t0_utc": "2019-01-30T21:30:55+00:00",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "accessions": [
+        "0001104659-19-014857"
+      ],
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "items": [],
+      "primary_accession": "0001104659-19-014857",
+      "split": "tuning",
+      "t0_utc": "2019-03-14T20:30:24+00:00",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "accessions": [
+        "0001104659-19-024217"
+      ],
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "items": [],
+      "primary_accession": "0001104659-19-024217",
+      "split": "tuning",
+      "t0_utc": "2019-04-29T10:07:21+00:00",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "accessions": [
+        "0001104659-19-029738"
+      ],
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "items": [],
+      "primary_accession": "0001104659-19-029738",
+      "split": "tuning",
+      "t0_utc": "2019-05-15T20:30:32+00:00",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "accessions": [
+        "0001104659-19-035956"
+      ],
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "items": [],
+      "primary_accession": "0001104659-19-035956",
+      "split": "tuning",
+      "t0_utc": "2019-06-17T20:31:50+00:00",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "accessions": [
+        "0001104659-19-040358"
+      ],
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "items": [],
+      "primary_accession": "0001104659-19-040358",
+      "split": "tuning",
+      "t0_utc": "2019-07-15T20:32:08+00:00",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "accessions": [
+        "0001104659-19-042446"
+      ],
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "items": [],
+      "primary_accession": "0001104659-19-042446",
+      "split": "tuning",
+      "t0_utc": "2019-07-30T10:03:02+00:00",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "accessions": [
+        "0001104659-19-046150"
+      ],
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "items": [],
+      "primary_accession": "0001104659-19-046150",
+      "split": "tuning",
+      "t0_utc": "2019-08-15T20:30:27+00:00",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "accessions": [
+        "0001104659-19-048991"
+      ],
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "items": [],
+      "primary_accession": "0001104659-19-048991",
+      "split": "tuning",
+      "t0_utc": "2019-09-06T10:31:38+00:00",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "accessions": [
+        "0001104659-19-049759"
+      ],
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "items": [],
+      "primary_accession": "0001104659-19-049759",
+      "split": "tuning",
+      "t0_utc": "2019-09-11T20:30:41+00:00",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "accessions": [
+        "0001104659-19-051206"
+      ],
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "items": [],
+      "primary_accession": "0001104659-19-051206",
+      "split": "tuning",
+      "t0_utc": "2019-09-24T20:31:15+00:00",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "accessions": [
+        "0001104659-19-059003"
+      ],
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "items": [],
+      "primary_accession": "0001104659-19-059003",
+      "split": "tuning",
+      "t0_utc": "2019-11-01T20:31:20+00:00",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "accessions": [
+        "0001104659-19-061731"
+      ],
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "items": [],
+      "primary_accession": "0001104659-19-061731",
+      "split": "tuning",
+      "t0_utc": "2019-11-08T21:30:55+00:00",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "accessions": [
+        "0001047469-19-006257",
+        "0001047469-19-006258",
+        "0001047469-19-006269"
+      ],
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "items": [],
+      "primary_accession": "0001047469-19-006257",
+      "split": "tuning",
+      "t0_utc": "2019-11-13T11:18:32+00:00",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "accessions": [
+        "0001104659-19-064490"
+      ],
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "items": [],
+      "primary_accession": "0001104659-19-064490",
+      "split": "tuning",
+      "t0_utc": "2019-11-15T11:02:36+00:00",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "accessions": [
+        "0001047469-19-006433"
+      ],
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "items": [],
+      "primary_accession": "0001047469-19-006433",
+      "split": "tuning",
+      "t0_utc": "2019-11-20T21:16:01+00:00",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "accessions": [
+        "0001104659-19-068453"
+      ],
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "items": [],
+      "primary_accession": "0001104659-19-068453",
+      "split": "tuning",
+      "t0_utc": "2019-11-29T11:06:24+00:00",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "accessions": [
+        "0001104659-19-069221"
+      ],
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "items": [],
+      "primary_accession": "0001104659-19-069221",
+      "split": "tuning",
+      "t0_utc": "2019-12-03T13:00:22+00:00",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "accessions": [
+        "0001104659-19-074597"
+      ],
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "items": [],
+      "primary_accession": "0001104659-19-074597",
+      "split": "tuning",
+      "t0_utc": "2019-12-20T11:05:34+00:00",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "accessions": [
+        "0000950157-19-000353"
+      ],
+      "cik": "0001744489",
+      "entity_id": "Ef907ac95b4ce791c",
+      "items": [
+        "1.01",
+        "2.03",
+        "9.01"
+      ],
+      "primary_accession": "0000950157-19-000353",
+      "split": "tuning",
+      "t0_utc": "2019-03-20T21:04:32+00:00",
+      "target_form": "8-K",
+      "ticker": "DIS"
+    },
+    {
+      "accessions": [
+        "0000950157-19-000528"
+      ],
+      "cik": "0001744489",
+      "entity_id": "Ef907ac95b4ce791c",
+      "items": [
+        "1.01",
+        "8.01",
+        "9.01"
+      ],
+      "primary_accession": "0000950157-19-000528",
+      "split": "tuning",
+      "t0_utc": "2019-05-03T21:23:32+00:00",
+      "target_form": "8-K",
+      "ticker": "DIS"
+    },
+    {
+      "accessions": [
+        "0001744489-19-000097"
+      ],
+      "cik": "0001744489",
+      "entity_id": "Ef907ac95b4ce791c",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0001744489-19-000097",
+      "split": "tuning",
+      "t0_utc": "2019-05-08T20:13:23+00:00",
+      "target_form": "8-K",
+      "ticker": "DIS"
+    },
+    {
+      "accessions": [
+        "0001744489-19-000163"
+      ],
+      "cik": "0001744489",
+      "entity_id": "Ef907ac95b4ce791c",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0001744489-19-000163",
+      "split": "tuning",
+      "t0_utc": "2019-08-06T20:08:28+00:00",
+      "target_form": "8-K",
+      "ticker": "DIS"
+    },
+    {
+      "accessions": [
+        "0000950157-19-000949"
+      ],
+      "cik": "0001744489",
+      "entity_id": "Ef907ac95b4ce791c",
+      "items": [
+        "2.01",
+        "8.01",
+        "9.01"
+      ],
+      "primary_accession": "0000950157-19-000949",
+      "split": "tuning",
+      "t0_utc": "2019-08-29T21:02:54+00:00",
+      "target_form": "8-K",
+      "ticker": "DIS"
+    },
+    {
+      "accessions": [
+        "0001744489-19-000199"
+      ],
+      "cik": "0001744489",
+      "entity_id": "Ef907ac95b4ce791c",
+      "items": [
+        "5.02",
+        "9.01"
+      ],
+      "primary_accession": "0001744489-19-000199",
+      "split": "tuning",
+      "t0_utc": "2019-10-11T21:04:31+00:00",
+      "target_form": "8-K",
+      "ticker": "DIS"
+    },
+    {
+      "accessions": [
+        "0001744489-19-000208"
+      ],
+      "cik": "0001744489",
+      "entity_id": "Ef907ac95b4ce791c",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0001744489-19-000208",
+      "split": "tuning",
+      "t0_utc": "2019-11-07T21:09:16+00:00",
+      "target_form": "8-K",
+      "ticker": "DIS"
+    },
+    {
+      "accessions": [
+        "0001193125-19-012949"
+      ],
+      "cik": "0001048911",
+      "entity_id": "E744bf622826615e1",
+      "items": [
+        "2.05"
+      ],
+      "primary_accession": "0001193125-19-012949",
+      "split": "tuning",
+      "t0_utc": "2019-01-18T21:38:04+00:00",
+      "target_form": "8-K",
+      "ticker": "FDX"
+    },
+    {
+      "accessions": [
+        "0001193125-19-018933"
+      ],
+      "cik": "0001048911",
+      "entity_id": "E744bf622826615e1",
+      "items": [
+        "5.02",
+        "8.01",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-19-018933",
+      "split": "tuning",
+      "t0_utc": "2019-01-28T21:27:07+00:00",
+      "target_form": "8-K",
+      "ticker": "FDX"
+    },
+    {
+      "accessions": [
+        "0001193125-19-040937"
+      ],
+      "cik": "0001048911",
+      "entity_id": "E744bf622826615e1",
+      "items": [
+        "5.02",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-19-040937",
+      "split": "tuning",
+      "t0_utc": "2019-02-14T21:27:32+00:00",
+      "target_form": "8-K",
+      "ticker": "FDX"
+    },
+    {
+      "accessions": [
+        "0001193125-19-045509"
+      ],
+      "cik": "0001048911",
+      "entity_id": "E744bf622826615e1",
+      "items": [
+        "5.02"
+      ],
+      "primary_accession": "0001193125-19-045509",
+      "split": "tuning",
+      "t0_utc": "2019-02-20T21:57:03+00:00",
+      "target_form": "8-K",
+      "ticker": "FDX"
+    },
+    {
+      "accessions": [
+        "0001193125-19-079639"
+      ],
+      "cik": "0001048911",
+      "entity_id": "E744bf622826615e1",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-19-079639",
+      "split": "tuning",
+      "t0_utc": "2019-03-19T21:17:33+00:00",
+      "target_form": "8-K",
+      "ticker": "FDX"
+    },
+    {
+      "accessions": [
+        "0001193125-19-088529"
+      ],
+      "cik": "0001048911",
+      "entity_id": "E744bf622826615e1",
+      "items": [
+        "1.01",
+        "1.02",
+        "2.03"
+      ],
+      "primary_accession": "0001193125-19-088529",
+      "split": "tuning",
+      "t0_utc": "2019-03-27T20:25:02+00:00",
+      "target_form": "8-K",
+      "ticker": "FDX"
+    },
+    {
+      "accessions": [
+        "0001193125-19-167210"
+      ],
+      "cik": "0001048911",
+      "entity_id": "E744bf622826615e1",
+      "items": [
+        "5.02"
+      ],
+      "primary_accession": "0001193125-19-167210",
+      "split": "tuning",
+      "t0_utc": "2019-06-06T20:20:56+00:00",
+      "target_form": "8-K",
+      "ticker": "FDX"
+    },
+    {
+      "accessions": [
+        "0001193125-19-181200"
+      ],
+      "cik": "0001048911",
+      "entity_id": "E744bf622826615e1",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-19-181200",
+      "split": "tuning",
+      "t0_utc": "2019-06-25T20:11:57+00:00",
+      "target_form": "8-K",
+      "ticker": "FDX"
+    },
+    {
+      "accessions": [
+        "0001193125-19-246880"
+      ],
+      "cik": "0001048911",
+      "entity_id": "E744bf622826615e1",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-19-246880",
+      "split": "tuning",
+      "t0_utc": "2019-09-17T20:24:20+00:00",
+      "target_form": "8-K",
+      "ticker": "FDX"
+    },
+    {
+      "accessions": [
+        "0001193125-19-252198"
+      ],
+      "cik": "0001048911",
+      "entity_id": "E744bf622826615e1",
+      "items": [
+        "5.02",
+        "5.07",
+        "8.01",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-19-252198",
+      "split": "tuning",
+      "t0_utc": "2019-09-23T20:21:20+00:00",
+      "target_form": "8-K",
+      "ticker": "FDX"
+    },
+    {
+      "accessions": [
+        "0001193125-19-316255"
+      ],
+      "cik": "0001048911",
+      "entity_id": "E744bf622826615e1",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-19-316255",
+      "split": "tuning",
+      "t0_utc": "2019-12-17T21:24:15+00:00",
+      "target_form": "8-K",
+      "ticker": "FDX"
+    },
+    {
+      "accessions": [
+        "0000882095-19-000003"
+      ],
+      "cik": "0000882095",
+      "entity_id": "Efd64c8bd12168ada",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000882095-19-000003",
+      "split": "tuning",
+      "t0_utc": "2019-02-04T21:04:53+00:00",
+      "target_form": "8-K",
+      "ticker": "GILD"
+    },
+    {
+      "accessions": [
+        "0001104659-19-011828"
+      ],
+      "cik": "0000882095",
+      "entity_id": "Efd64c8bd12168ada",
+      "items": [
+        "5.02"
+      ],
+      "primary_accession": "0001104659-19-011828",
+      "split": "tuning",
+      "t0_utc": "2019-03-01T15:15:37+00:00",
+      "target_form": "8-K",
+      "ticker": "GILD"
+    },
+    {
+      "accessions": [
+        "0001104659-19-025972"
+      ],
+      "cik": "0000882095",
+      "entity_id": "Efd64c8bd12168ada",
+      "items": [
+        "5.02",
+        "9.01"
+      ],
+      "primary_accession": "0001104659-19-025972",
+      "split": "tuning",
+      "t0_utc": "2019-05-01T19:13:44+00:00",
+      "target_form": "8-K",
+      "ticker": "GILD"
+    },
+    {
+      "accessions": [
+        "0000882095-19-000011"
+      ],
+      "cik": "0000882095",
+      "entity_id": "Efd64c8bd12168ada",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000882095-19-000011",
+      "split": "tuning",
+      "t0_utc": "2019-05-02T20:05:15+00:00",
+      "target_form": "8-K",
+      "ticker": "GILD"
+    },
+    {
+      "accessions": [
+        "0001104659-19-032209"
+      ],
+      "cik": "0000882095",
+      "entity_id": "Efd64c8bd12168ada",
+      "items": [
+        "5.02",
+        "9.01"
+      ],
+      "primary_accession": "0001104659-19-032209",
+      "split": "tuning",
+      "t0_utc": "2019-05-29T12:41:17+00:00",
+      "target_form": "8-K",
+      "ticker": "GILD"
+    },
+    {
+      "accessions": [
+        "0001104659-19-040672",
+        "0001104659-19-040673"
+      ],
+      "cik": "0000882095",
+      "entity_id": "Efd64c8bd12168ada",
+      "items": [
+        "5.02",
+        "9.01"
+      ],
+      "primary_accession": "0001104659-19-040672",
+      "split": "tuning",
+      "t0_utc": "2019-07-17T12:34:48+00:00",
+      "target_form": "8-K",
+      "ticker": "GILD"
+    },
+    {
+      "accessions": [
+        "0001104659-19-040899"
+      ],
+      "cik": "0000882095",
+      "entity_id": "Efd64c8bd12168ada",
+      "items": [
+        "1.01",
+        "9.01"
+      ],
+      "primary_accession": "0001104659-19-040899",
+      "split": "tuning",
+      "t0_utc": "2019-07-18T15:46:07+00:00",
+      "target_form": "8-K",
+      "ticker": "GILD"
+    },
+    {
+      "accessions": [
+        "0000882095-19-000017"
+      ],
+      "cik": "0000882095",
+      "entity_id": "Efd64c8bd12168ada",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000882095-19-000017",
+      "split": "tuning",
+      "t0_utc": "2019-07-30T20:07:37+00:00",
+      "target_form": "8-K",
+      "ticker": "GILD"
+    },
+    {
+      "accessions": [
+        "0001144204-19-048251"
+      ],
+      "cik": "0000882095",
+      "entity_id": "Efd64c8bd12168ada",
+      "items": [
+        "5.02",
+        "9.01"
+      ],
+      "primary_accession": "0001144204-19-048251",
+      "split": "tuning",
+      "t0_utc": "2019-10-15T13:04:15+00:00",
+      "target_form": "8-K",
+      "ticker": "GILD"
+    },
+    {
+      "accessions": [
+        "0000882095-19-000024"
+      ],
+      "cik": "0000882095",
+      "entity_id": "Efd64c8bd12168ada",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000882095-19-000024",
+      "split": "tuning",
+      "t0_utc": "2019-10-24T22:45:43+00:00",
+      "target_form": "8-K",
+      "ticker": "GILD"
+    },
+    {
+      "accessions": [
+        "0001652044-19-000002"
+      ],
+      "cik": "0001652044",
+      "entity_id": "E6aaa23ba6d221639",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0001652044-19-000002",
+      "split": "tuning",
+      "t0_utc": "2019-02-04T21:01:19+00:00",
+      "target_form": "8-K",
+      "ticker": "GOOG"
+    },
+    {
+      "accessions": [
+        "0001652044-19-000011"
+      ],
+      "cik": "0001652044",
+      "entity_id": "E6aaa23ba6d221639",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0001652044-19-000011",
+      "split": "tuning",
+      "t0_utc": "2019-04-29T20:01:22+00:00",
+      "target_form": "8-K",
+      "ticker": "GOOG"
+    },
+    {
+      "accessions": [
+        "0001193125-19-129411"
+      ],
+      "cik": "0001652044",
+      "entity_id": "E6aaa23ba6d221639",
+      "items": [
+        "5.02",
+        "8.01",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-19-129411",
+      "split": "tuning",
+      "t0_utc": "2019-04-30T20:23:02+00:00",
+      "target_form": "8-K",
+      "ticker": "GOOG"
+    },
+    {
+      "accessions": [
+        "0001193125-19-178962"
+      ],
+      "cik": "0001652044",
+      "entity_id": "E6aaa23ba6d221639",
+      "items": [
+        "5.02",
+        "5.07",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-19-178962",
+      "split": "tuning",
+      "t0_utc": "2019-06-21T21:18:55+00:00",
+      "target_form": "8-K",
+      "ticker": "GOOG"
+    },
+    {
+      "accessions": [
+        "0001652044-19-000021"
+      ],
+      "cik": "0001652044",
+      "entity_id": "E6aaa23ba6d221639",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0001652044-19-000021",
+      "split": "tuning",
+      "t0_utc": "2019-07-25T20:01:22+00:00",
+      "target_form": "8-K",
+      "ticker": "GOOG"
+    },
+    {
+      "accessions": [
+        "0001652044-19-000030"
+      ],
+      "cik": "0001652044",
+      "entity_id": "E6aaa23ba6d221639",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0001652044-19-000030",
+      "split": "tuning",
+      "t0_utc": "2019-10-28T20:03:38+00:00",
+      "target_form": "8-K",
+      "ticker": "GOOG"
+    },
+    {
+      "accessions": [
+        "0001193125-19-305505"
+      ],
+      "cik": "0001652044",
+      "entity_id": "E6aaa23ba6d221639",
+      "items": [
+        "5.02",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-19-305505",
+      "split": "tuning",
+      "t0_utc": "2019-12-04T00:22:52+00:00",
+      "target_form": "8-K",
+      "ticker": "GOOG"
+    },
+    {
+      "accessions": [
+        "0001652044-19-000040"
+      ],
+      "cik": "0001652044",
+      "entity_id": "E6aaa23ba6d221639",
+      "items": [
+        "5.02",
+        "9.01"
+      ],
+      "primary_accession": "0001652044-19-000040",
+      "split": "tuning",
+      "t0_utc": "2019-12-09T21:46:33+00:00",
+      "target_form": "8-K",
+      "ticker": "GOOG"
+    },
+    {
+      "accessions": [
+        "0001652044-19-000043"
+      ],
+      "cik": "0001652044",
+      "entity_id": "E6aaa23ba6d221639",
+      "items": [
+        "5.02"
+      ],
+      "primary_accession": "0001652044-19-000043",
+      "split": "tuning",
+      "t0_utc": "2019-12-20T16:01:22+00:00",
+      "target_form": "8-K",
+      "ticker": "GOOG"
+    },
+    {
+      "accessions": [
+        "0000050863-19-000003"
+      ],
+      "cik": "0000050863",
+      "entity_id": "Eb1229440b96cdc70",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
+      "primary_accession": "0000050863-19-000003",
+      "split": "tuning",
+      "t0_utc": "2019-01-24T21:06:44+00:00",
+      "target_form": "8-K",
+      "ticker": "INTC"
+    },
+    {
+      "accessions": [
+        "0001193125-19-023301"
+      ],
+      "cik": "0000050863",
+      "entity_id": "Eb1229440b96cdc70",
+      "items": [
+        "5.02",
+        "7.01",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-19-023301",
+      "split": "tuning",
+      "t0_utc": "2019-01-31T14:15:33+00:00",
+      "target_form": "8-K",
+      "ticker": "INTC"
+    },
+    {
+      "accessions": [
+        "0001193125-19-076708"
+      ],
+      "cik": "0000050863",
+      "entity_id": "Eb1229440b96cdc70",
+      "items": [
+        "5.02"
+      ],
+      "primary_accession": "0001193125-19-076708",
+      "split": "tuning",
+      "t0_utc": "2019-03-15T20:16:03+00:00",
+      "target_form": "8-K",
+      "ticker": "INTC"
+    },
+    {
+      "accessions": [
+        "0001193125-19-085353"
+      ],
+      "cik": "0000050863",
+      "entity_id": "Eb1229440b96cdc70",
+      "items": [
+        "5.02",
+        "8.01",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-19-085353",
+      "split": "tuning",
+      "t0_utc": "2019-03-25T20:48:02+00:00",
+      "target_form": "8-K",
+      "ticker": "INTC"
+    },
+    {
+      "accessions": [
+        "0001193125-19-096036"
+      ],
+      "cik": "0000050863",
+      "entity_id": "Eb1229440b96cdc70",
+      "items": [
+        "5.02",
+        "7.01",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-19-096036",
+      "split": "tuning",
+      "t0_utc": "2019-04-03T10:12:02+00:00",
+      "target_form": "8-K",
+      "ticker": "INTC"
+    },
+    {
+      "accessions": [
+        "0001193125-19-102881"
+      ],
+      "cik": "0000050863",
+      "entity_id": "Eb1229440b96cdc70",
+      "items": [
+        "5.02"
+      ],
+      "primary_accession": "0001193125-19-102881",
+      "split": "tuning",
+      "t0_utc": "2019-04-10T20:44:55+00:00",
+      "target_form": "8-K",
+      "ticker": "INTC"
+    },
+    {
+      "accessions": [
+        "0000050863-19-000012"
+      ],
+      "cik": "0000050863",
+      "entity_id": "Eb1229440b96cdc70",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000050863-19-000012",
+      "split": "tuning",
+      "t0_utc": "2019-04-25T20:05:00+00:00",
+      "target_form": "8-K",
+      "ticker": "INTC"
+    },
+    {
+      "accessions": [
+        "0001193125-19-153332"
+      ],
+      "cik": "0000050863",
+      "entity_id": "Eb1229440b96cdc70",
+      "items": [
+        "5.02",
+        "5.07"
+      ],
+      "primary_accession": "0001193125-19-153332",
+      "split": "tuning",
+      "t0_utc": "2019-05-22T13:01:32+00:00",
+      "target_form": "8-K",
+      "ticker": "INTC"
+    },
+    {
+      "accessions": [
+        "0000050863-19-000022"
+      ],
+      "cik": "0000050863",
+      "entity_id": "Eb1229440b96cdc70",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
+      "primary_accession": "0000050863-19-000022",
+      "split": "tuning",
+      "t0_utc": "2019-07-25T20:10:16+00:00",
+      "target_form": "8-K",
+      "ticker": "INTC"
+    },
+    {
+      "accessions": [
+        "0001193125-19-244848"
+      ],
+      "cik": "0000050863",
+      "entity_id": "Eb1229440b96cdc70",
+      "items": [
+        "5.02"
+      ],
+      "primary_accession": "0001193125-19-244848",
+      "split": "tuning",
+      "t0_utc": "2019-09-13T20:01:10+00:00",
+      "target_form": "8-K",
+      "ticker": "INTC"
+    },
+    {
+      "accessions": [
+        "0001193125-19-254731"
+      ],
+      "cik": "0000050863",
+      "entity_id": "Eb1229440b96cdc70",
+      "items": [
+        "5.02"
+      ],
+      "primary_accession": "0001193125-19-254731",
+      "split": "tuning",
+      "t0_utc": "2019-09-25T20:05:39+00:00",
+      "target_form": "8-K",
+      "ticker": "INTC"
+    },
+    {
+      "accessions": [
+        "0000050863-19-000028"
+      ],
+      "cik": "0000050863",
+      "entity_id": "Eb1229440b96cdc70",
+      "items": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
+      "primary_accession": "0000050863-19-000028",
+      "split": "tuning",
+      "t0_utc": "2019-10-24T20:08:49+00:00",
+      "target_form": "8-K",
+      "ticker": "INTC"
+    },
+    {
+      "accessions": [
+        "0001193125-19-292429"
+      ],
+      "cik": "0000050863",
+      "entity_id": "Eb1229440b96cdc70",
+      "items": [
+        "5.02",
+        "7.01",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-19-292429",
+      "split": "tuning",
+      "t0_utc": "2019-11-14T21:48:39+00:00",
+      "target_form": "8-K",
+      "ticker": "INTC"
+    },
+    {
+      "accessions": [
+        "0001104659-19-006069"
+      ],
+      "cik": "0000723125",
+      "entity_id": "E2ee8cd9dec99d303",
+      "items": [
+        "1.01",
+        "8.01",
+        "9.01"
+      ],
+      "primary_accession": "0001104659-19-006069",
+      "split": "tuning",
+      "t0_utc": "2019-02-06T21:00:57+00:00",
+      "target_form": "8-K",
+      "ticker": "MU"
+    },
+    {
+      "accessions": [
+        "0000723125-19-000012"
+      ],
+      "cik": "0000723125",
+      "entity_id": "E2ee8cd9dec99d303",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000723125-19-000012",
+      "split": "tuning",
+      "t0_utc": "2019-03-20T20:00:37+00:00",
+      "target_form": "8-K",
+      "ticker": "MU"
+    },
+    {
+      "accessions": [
+        "0000723125-19-000032"
+      ],
+      "cik": "0000723125",
+      "entity_id": "E2ee8cd9dec99d303",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000723125-19-000032",
+      "split": "tuning",
+      "t0_utc": "2019-06-25T20:01:09+00:00",
+      "target_form": "8-K",
+      "ticker": "MU"
+    },
+    {
+      "accessions": [
+        "0000723125-19-000037"
+      ],
+      "cik": "0000723125",
+      "entity_id": "E2ee8cd9dec99d303",
+      "items": [
+        "5.02",
+        "5.03",
+        "9.01"
+      ],
+      "primary_accession": "0000723125-19-000037",
+      "split": "tuning",
+      "t0_utc": "2019-07-01T21:20:11+00:00",
+      "target_form": "8-K",
+      "ticker": "MU"
+    },
+    {
+      "accessions": [
+        "0001104659-19-039711"
+      ],
+      "cik": "0000723125",
+      "entity_id": "E2ee8cd9dec99d303",
+      "items": [
+        "1.01",
+        "2.03"
+      ],
+      "primary_accession": "0001104659-19-039711",
+      "split": "tuning",
+      "t0_utc": "2019-07-09T20:16:20+00:00",
+      "target_form": "8-K",
+      "ticker": "MU"
+    },
+    {
+      "accessions": [
+        "0001104659-19-040167"
+      ],
+      "cik": "0000723125",
+      "entity_id": "E2ee8cd9dec99d303",
+      "items": [
+        "1.01",
+        "8.01",
+        "9.01"
+      ],
+      "primary_accession": "0001104659-19-040167",
+      "split": "tuning",
+      "t0_utc": "2019-07-12T20:01:09+00:00",
+      "target_form": "8-K",
+      "ticker": "MU"
+    },
+    {
+      "accessions": [
+        "0001104659-19-041113"
+      ],
+      "cik": "0000723125",
+      "entity_id": "E2ee8cd9dec99d303",
+      "items": [
+        "3.03",
+        "9.01"
+      ],
+      "primary_accession": "0001104659-19-041113",
+      "split": "tuning",
+      "t0_utc": "2019-07-19T20:39:04+00:00",
+      "target_form": "8-K",
+      "ticker": "MU"
+    },
+    {
+      "accessions": [
+        "0000723125-19-000068"
+      ],
+      "cik": "0000723125",
+      "entity_id": "E2ee8cd9dec99d303",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000723125-19-000068",
+      "split": "tuning",
+      "t0_utc": "2019-09-26T20:00:32+00:00",
+      "target_form": "8-K",
+      "ticker": "MU"
+    },
+    {
+      "accessions": [
+        "0000723125-19-000091"
+      ],
+      "cik": "0000723125",
+      "entity_id": "E2ee8cd9dec99d303",
+      "items": [
+        "5.02",
+        "9.01"
+      ],
+      "primary_accession": "0000723125-19-000091",
+      "split": "tuning",
+      "t0_utc": "2019-10-17T15:16:13+00:00",
+      "target_form": "8-K",
+      "ticker": "MU"
+    },
+    {
+      "accessions": [
+        "0000723125-19-000146"
+      ],
+      "cik": "0000723125",
+      "entity_id": "E2ee8cd9dec99d303",
+      "items": [
+        "1.02",
+        "2.03"
+      ],
+      "primary_accession": "0000723125-19-000146",
+      "split": "tuning",
+      "t0_utc": "2019-11-01T20:59:52+00:00",
+      "target_form": "8-K",
+      "ticker": "MU"
+    },
+    {
+      "accessions": [
+        "0000723125-19-000165"
+      ],
+      "cik": "0000723125",
+      "entity_id": "E2ee8cd9dec99d303",
+      "items": [
+        "5.02"
+      ],
+      "primary_accession": "0000723125-19-000165",
+      "split": "tuning",
+      "t0_utc": "2019-12-11T17:57:07+00:00",
+      "target_form": "8-K",
+      "ticker": "MU"
+    },
+    {
+      "accessions": [
+        "0000723125-19-000172"
+      ],
+      "cik": "0000723125",
+      "entity_id": "E2ee8cd9dec99d303",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000723125-19-000172",
+      "split": "tuning",
+      "t0_utc": "2019-12-18T21:00:40+00:00",
+      "target_form": "8-K",
+      "ticker": "MU"
+    },
+    {
+      "accessions": [
+        "0000732717-19-000006"
+      ],
+      "cik": "0000732717",
+      "entity_id": "E74cde54f89453a5c",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000732717-19-000006",
+      "split": "tuning",
+      "t0_utc": "2019-01-30T11:49:19+00:00",
+      "target_form": "8-K",
+      "ticker": "T"
+    },
+    {
+      "accessions": [
+        "0001193125-19-045414"
+      ],
+      "cik": "0000732717",
+      "entity_id": "E74cde54f89453a5c",
+      "items": [
+        "1.02"
+      ],
+      "primary_accession": "0001193125-19-045414",
+      "split": "tuning",
+      "t0_utc": "2019-02-20T21:27:02+00:00",
+      "target_form": "8-K",
+      "ticker": "T"
+    },
+    {
+      "accessions": [
+        "0000732717-19-000011"
+      ],
+      "cik": "0000732717",
+      "entity_id": "E74cde54f89453a5c",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000732717-19-000011",
+      "split": "tuning",
+      "t0_utc": "2019-04-24T10:48:45+00:00",
+      "target_form": "8-K",
+      "ticker": "T"
+    },
+    {
+      "accessions": [
+        "0000732717-19-000031"
+      ],
+      "cik": "0000732717",
+      "entity_id": "E74cde54f89453a5c",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000732717-19-000031",
+      "split": "tuning",
+      "t0_utc": "2019-07-24T10:19:22+00:00",
+      "target_form": "8-K",
+      "ticker": "T"
+    },
+    {
+      "accessions": [
+        "0000732717-19-000034"
+      ],
+      "cik": "0000732717",
+      "entity_id": "E74cde54f89453a5c",
+      "items": [
+        "5.02"
+      ],
+      "primary_accession": "0000732717-19-000034",
+      "split": "tuning",
+      "t0_utc": "2019-07-29T18:45:12+00:00",
+      "target_form": "8-K",
+      "ticker": "T"
+    },
+    {
+      "accessions": [
+        "0001193125-19-233801"
+      ],
+      "cik": "0000732717",
+      "entity_id": "E74cde54f89453a5c",
+      "items": [
+        "5.02"
+      ],
+      "primary_accession": "0001193125-19-233801",
+      "split": "tuning",
+      "t0_utc": "2019-08-29T18:17:14+00:00",
+      "target_form": "8-K",
+      "ticker": "T"
+    },
+    {
+      "accessions": [
+        "0001193125-19-236682"
+      ],
+      "cik": "0000732717",
+      "entity_id": "E74cde54f89453a5c",
+      "items": [
+        "5.02"
+      ],
+      "primary_accession": "0001193125-19-236682",
+      "split": "tuning",
+      "t0_utc": "2019-09-03T21:16:15+00:00",
+      "target_form": "8-K",
+      "ticker": "T"
+    },
+    {
+      "accessions": [
+        "0001193125-19-239966"
+      ],
+      "cik": "0000732717",
+      "entity_id": "E74cde54f89453a5c",
+      "items": [
+        "5.02",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-19-239966",
+      "split": "tuning",
+      "t0_utc": "2019-09-06T20:07:21+00:00",
+      "target_form": "8-K",
+      "ticker": "T"
+    },
+    {
+      "accessions": [
+        "0001193125-19-253615"
+      ],
+      "cik": "0000732717",
+      "entity_id": "E74cde54f89453a5c",
+      "items": [
+        "1.02",
+        "8.01"
+      ],
+      "primary_accession": "0001193125-19-253615",
+      "split": "tuning",
+      "t0_utc": "2019-09-24T20:33:51+00:00",
+      "target_form": "8-K",
+      "ticker": "T"
+    },
+    {
+      "accessions": [
+        "0000732717-19-000048",
+        "0000732717-19-000049"
+      ],
+      "cik": "0000732717",
+      "entity_id": "E74cde54f89453a5c",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000732717-19-000048",
+      "split": "tuning",
+      "t0_utc": "2019-10-28T10:46:43+00:00",
+      "target_form": "8-K",
+      "ticker": "T"
+    },
+    {
+      "accessions": [
+        "0000732717-19-000054"
+      ],
+      "cik": "0000732717",
+      "entity_id": "E74cde54f89453a5c",
+      "items": [
+        "5.02"
+      ],
+      "primary_accession": "0000732717-19-000054",
+      "split": "tuning",
+      "t0_utc": "2019-11-01T19:32:09+00:00",
+      "target_form": "8-K",
+      "ticker": "T"
+    },
+    {
+      "accessions": [
+        "0001193125-19-312505",
+        "0001193125-19-312856"
+      ],
+      "cik": "0000732717",
+      "entity_id": "E74cde54f89453a5c",
+      "items": [
+        "1.01",
+        "3.03",
+        "5.03",
+        "8.01",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-19-312505",
+      "split": "tuning",
+      "t0_utc": "2019-12-12T19:06:23+00:00",
+      "target_form": "8-K",
+      "ticker": "T"
+    },
+    {
+      "accessions": [
+        "0001193125-19-316283"
+      ],
+      "cik": "0000732717",
+      "entity_id": "E74cde54f89453a5c",
+      "items": [
+        "5.02",
+        "9.01"
+      ],
+      "primary_accession": "0001193125-19-316283",
+      "split": "tuning",
+      "t0_utc": "2019-12-17T21:36:22+00:00",
+      "target_form": "8-K",
+      "ticker": "T"
+    },
+    {
+      "accessions": [
+        "0000104169-19-000002"
+      ],
+      "cik": "0000104169",
+      "entity_id": "E6324c8f21bed2766",
+      "items": [
+        "5.02",
+        "9.01"
+      ],
+      "primary_accession": "0000104169-19-000002",
+      "split": "tuning",
+      "t0_utc": "2019-02-11T13:31:30+00:00",
+      "target_form": "8-K",
+      "ticker": "WMT"
+    },
+    {
+      "accessions": [
+        "0000104169-19-000011"
+      ],
+      "cik": "0000104169",
+      "entity_id": "E6324c8f21bed2766",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000104169-19-000011",
+      "split": "tuning",
+      "t0_utc": "2019-02-19T12:00:10+00:00",
+      "target_form": "8-K",
+      "ticker": "WMT"
+    },
+    {
+      "accessions": [
+        "0000104169-19-000021"
+      ],
+      "cik": "0000104169",
+      "entity_id": "E6324c8f21bed2766",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000104169-19-000021",
+      "split": "tuning",
+      "t0_utc": "2019-05-16T11:00:41+00:00",
+      "target_form": "8-K",
+      "ticker": "WMT"
+    },
+    {
+      "accessions": [
+        "0000104169-19-000058"
+      ],
+      "cik": "0000104169",
+      "entity_id": "E6324c8f21bed2766",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000104169-19-000058",
+      "split": "tuning",
+      "t0_utc": "2019-08-15T10:59:42+00:00",
+      "target_form": "8-K",
+      "ticker": "WMT"
+    },
+    {
+      "accessions": [
+        "0000104169-19-000070"
+      ],
+      "cik": "0000104169",
+      "entity_id": "E6324c8f21bed2766",
+      "items": [
+        "5.02",
+        "9.01"
+      ],
+      "primary_accession": "0000104169-19-000070",
+      "split": "tuning",
+      "t0_utc": "2019-10-10T20:58:44+00:00",
+      "target_form": "8-K",
+      "ticker": "WMT"
+    },
+    {
+      "accessions": [
+        "0000104169-19-000077"
+      ],
+      "cik": "0000104169",
+      "entity_id": "E6324c8f21bed2766",
+      "items": [
+        "5.02"
+      ],
+      "primary_accession": "0000104169-19-000077",
+      "split": "tuning",
+      "t0_utc": "2019-11-04T23:25:08+00:00",
+      "target_form": "8-K",
+      "ticker": "WMT"
+    },
+    {
+      "accessions": [
+        "0000104169-19-000081"
+      ],
+      "cik": "0000104169",
+      "entity_id": "E6324c8f21bed2766",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "primary_accession": "0000104169-19-000081",
+      "split": "tuning",
+      "t0_utc": "2019-11-14T12:00:45+00:00",
+      "target_form": "8-K",
+      "ticker": "WMT"
+    },
+    {
+      "accessions": [
+        "0000104169-19-000083"
+      ],
+      "cik": "0000104169",
+      "entity_id": "E6324c8f21bed2766",
+      "items": [
+        "5.02",
+        "9.01"
+      ],
+      "primary_accession": "0000104169-19-000083",
+      "split": "tuning",
+      "t0_utc": "2019-11-15T15:06:55+00:00",
+      "target_form": "8-K",
+      "ticker": "WMT"
+    }
+  ],
+  "evidence_boundary": {
+    "benchmark_results_used": false,
+    "market_outcomes_used": false,
+    "model_outputs_used": false,
+    "source": "SEC_EDGAR",
+    "years": [
+      2018,
+      2019,
+      2020
+    ]
+  },
+  "issuers": [
+    {
+      "cik": "0000050863",
+      "entity_id": "Eb1229440b96cdc70",
+      "target_form": "8-K",
+      "ticker": "INTC"
+    },
+    {
+      "cik": "0000882095",
+      "entity_id": "Efd64c8bd12168ada",
+      "target_form": "8-K",
+      "ticker": "GILD"
+    },
+    {
+      "cik": "0001652044",
+      "entity_id": "E6aaa23ba6d221639",
+      "target_form": "8-K",
+      "ticker": "GOOG"
+    },
+    {
+      "cik": "0001577552",
+      "entity_id": "E1ee89ab268e7c3ac",
+      "target_form": "6-K",
+      "ticker": "BABA"
+    },
+    {
+      "cik": "0000012927",
+      "entity_id": "E10d5504a21c544d3",
+      "target_form": "8-K",
+      "ticker": "BA"
+    },
+    {
+      "cik": "0001744489",
+      "entity_id": "Ef907ac95b4ce791c",
+      "target_form": "8-K",
+      "ticker": "DIS"
+    },
+    {
+      "cik": "0000732717",
+      "entity_id": "E74cde54f89453a5c",
+      "target_form": "8-K",
+      "ticker": "T"
+    },
+    {
+      "cik": "0000104169",
+      "entity_id": "E6324c8f21bed2766",
+      "target_form": "8-K",
+      "ticker": "WMT"
+    },
+    {
+      "cik": "0001048911",
+      "entity_id": "E744bf622826615e1",
+      "target_form": "8-K",
+      "ticker": "FDX"
+    },
+    {
+      "cik": "0000723125",
+      "entity_id": "E2ee8cd9dec99d303",
+      "target_form": "8-K",
+      "ticker": "MU"
+    }
+  ],
+  "kind": "poc_v2_sec_target_candidates",
+  "protocol_version": "2.0-poc",
+  "schema_version": 1
+}

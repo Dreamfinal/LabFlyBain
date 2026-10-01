@@ -1,0 +1,163 @@
+{
+  "kind": "poc_v2_sec_submission_sources",
+  "protocol_version": "2.0-poc",
+  "schema_version": 1,
+  "sources": [
+    {
+      "byte_size": 289920,
+      "local_path": "data\\raw\\sec-v2\\submissions\\CIK0000012927-submissions-001.json",
+      "sha256": "c30620b96c298ad83fc3cb166eff8f9f153883c3c2093badb52df6cbab83d00a",
+      "url": "https://data.sec.gov/submissions/CIK0000012927-submissions-001.json"
+    },
+    {
+      "byte_size": 151741,
+      "local_path": "data\\raw\\sec-v2\\submissions\\CIK0000012927-submissions-002.json",
+      "sha256": "c203898f0665cc00c241f97d244bafa3ebb29efbeaf20bb0174e60bc113f930b",
+      "url": "https://data.sec.gov/submissions/CIK0000012927-submissions-002.json"
+    },
+    {
+      "byte_size": 146883,
+      "local_path": "data\\raw\\sec-v2\\submissions\\CIK0000012927.json",
+      "sha256": "8892f8403c90c4a081a4e6a7f6e4420933d37ad951cce6e1fcf9def6d0a3ffb8",
+      "url": "https://data.sec.gov/submissions/CIK0000012927.json"
+    },
+    {
+      "byte_size": 313210,
+      "local_path": "data\\raw\\sec-v2\\submissions\\CIK0000050863-submissions-001.json",
+      "sha256": "f69566d65005b328f45dc01125c2423f11403a7ee0d164ca2b6a4495de102efb",
+      "url": "https://data.sec.gov/submissions/CIK0000050863-submissions-001.json"
+    },
+    {
+      "byte_size": 152616,
+      "local_path": "data\\raw\\sec-v2\\submissions\\CIK0000050863-submissions-002.json",
+      "sha256": "fbd1edb817f0242876887ea7b3c9ed01c39bd35c41252a9bfde20f45cca367ff",
+      "url": "https://data.sec.gov/submissions/CIK0000050863-submissions-002.json"
+    },
+    {
+      "byte_size": 159463,
+      "local_path": "data\\raw\\sec-v2\\submissions\\CIK0000050863.json",
+      "sha256": "2571798058d2159930fc29f2071045d6f5f03251ba604d4fefda4dc7d8dfc5e9",
+      "url": "https://data.sec.gov/submissions/CIK0000050863.json"
+    },
+    {
+      "byte_size": 312808,
+      "local_path": "data\\raw\\sec-v2\\submissions\\CIK0000104169-submissions-001.json",
+      "sha256": "a690ec86d501f25bbf47b27a1b20c16cb01fd82dbb05bcab44a6537faf000719",
+      "url": "https://data.sec.gov/submissions/CIK0000104169-submissions-001.json"
+    },
+    {
+      "byte_size": 222549,
+      "local_path": "data\\raw\\sec-v2\\submissions\\CIK0000104169-submissions-002.json",
+      "sha256": "60b40696bc50e6247861d3156f62a08ca145dd86110c9458a71af55abc7856e1",
+      "url": "https://data.sec.gov/submissions/CIK0000104169-submissions-002.json"
+    },
+    {
+      "byte_size": 157392,
+      "local_path": "data\\raw\\sec-v2\\submissions\\CIK0000104169.json",
+      "sha256": "3655f0ee3b85ad68016b49c0de49f5b13987a23ac9f3cd2d9f984111dbabf0a6",
+      "url": "https://data.sec.gov/submissions/CIK0000104169.json"
+    },
+    {
+      "byte_size": 282567,
+      "local_path": "data\\raw\\sec-v2\\submissions\\CIK0000723125-submissions-001.json",
+      "sha256": "bbb438ee344abe4cd3962eaaca3a90b3fe1ed1e7a8eef5265b97159173f3b08e",
+      "url": "https://data.sec.gov/submissions/CIK0000723125-submissions-001.json"
+    },
+    {
+      "byte_size": 164566,
+      "local_path": "data\\raw\\sec-v2\\submissions\\CIK0000723125.json",
+      "sha256": "83464fc76e40c9d2d0faf9fd523aa3be973f526fc4d5efb7f74ab20948d6fa75",
+      "url": "https://data.sec.gov/submissions/CIK0000723125.json"
+    },
+    {
+      "byte_size": 313530,
+      "local_path": "data\\raw\\sec-v2\\submissions\\CIK0000732717-submissions-001.json",
+      "sha256": "73378391b4b23109dd334a347009ab36f6547e0d146b9b2aa3518b65baf67252",
+      "url": "https://data.sec.gov/submissions/CIK0000732717-submissions-001.json"
+    },
+    {
+      "byte_size": 310023,
+      "local_path": "data\\raw\\sec-v2\\submissions\\CIK0000732717-submissions-002.json",
+      "sha256": "71aac984eaf35bb0cac9c4a7e64cb8c13cca80d878ed81e25229194433fcfd27",
+      "url": "https://data.sec.gov/submissions/CIK0000732717-submissions-002.json"
+    },
+    {
+      "byte_size": 290952,
+      "local_path": "data\\raw\\sec-v2\\submissions\\CIK0000732717-submissions-003.json",
+      "sha256": "d0fbfe972ef4f200d8e0496545d0fd8e65dcb3fa42196695ca734d1936a4bdcc",
+      "url": "https://data.sec.gov/submissions/CIK0000732717-submissions-003.json"
+    },
+    {
+      "byte_size": 140361,
+      "local_path": "data\\raw\\sec-v2\\submissions\\CIK0000732717-submissions-004.json",
+      "sha256": "76f12fb957922f914ce3aceb612baf7c2d54060962a89cd09e5b9e5dc4e46853",
+      "url": "https://data.sec.gov/submissions/CIK0000732717-submissions-004.json"
+    },
+    {
+      "byte_size": 159868,
+      "local_path": "data\\raw\\sec-v2\\submissions\\CIK0000732717.json",
+      "sha256": "84eccf0171172ec4fe29525f0b3c7338b8268677e7ea36781301a1d912c7c56f",
+      "url": "https://data.sec.gov/submissions/CIK0000732717.json"
+    },
+    {
+      "byte_size": 303422,
+      "local_path": "data\\raw\\sec-v2\\submissions\\CIK0000882095-submissions-001.json",
+      "sha256": "732262b079d4325a4b6a7dd5dea93cf46e5d9b93435cd67f0443ba73375e1189",
+      "url": "https://data.sec.gov/submissions/CIK0000882095-submissions-001.json"
+    },
+    {
+      "byte_size": 26471,
+      "local_path": "data\\raw\\sec-v2\\submissions\\CIK0000882095-submissions-002.json",
+      "sha256": "95cbd0b6226e72cafdaf07c7bd91f39b6e1cc9f91baa86eb07814119d0a02c4b",
+      "url": "https://data.sec.gov/submissions/CIK0000882095-submissions-002.json"
+    },
+    {
+      "byte_size": 160467,
+      "local_path": "data\\raw\\sec-v2\\submissions\\CIK0000882095.json",
+      "sha256": "fb0fa8c9ee5af5a5722bb94af26964acf6e53d49e8ba8f5241ad6eaf86cf9139",
+      "url": "https://data.sec.gov/submissions/CIK0000882095.json"
+    },
+    {
+      "byte_size": 182338,
+      "local_path": "data\\raw\\sec-v2\\submissions\\CIK0001048911-submissions-001.json",
+      "sha256": "ea2a1426e80c32774dfd7fc137894b0f990131df52740522ec3690fe9682a427",
+      "url": "https://data.sec.gov/submissions/CIK0001048911-submissions-001.json"
+    },
+    {
+      "byte_size": 160886,
+      "local_path": "data\\raw\\sec-v2\\submissions\\CIK0001048911.json",
+      "sha256": "250c716effb8131c2cb41988d31f5472ae1def496d2e8a8241541fe51fab7a88",
+      "url": "https://data.sec.gov/submissions/CIK0001048911.json"
+    },
+    {
+      "byte_size": 108145,
+      "local_path": "data\\raw\\sec-v2\\submissions\\CIK0001577552.json",
+      "sha256": "ffa04d23aff030616cbb5b1653cff51d8d7446e960ed3103240b044f075a5474",
+      "url": "https://data.sec.gov/submissions/CIK0001577552.json"
+    },
+    {
+      "byte_size": 267470,
+      "local_path": "data\\raw\\sec-v2\\submissions\\CIK0001652044-submissions-001.json",
+      "sha256": "0dab124af2f0aaa49050dc19c5787c1df28abc0e2ee5ca361b43a3f5ec8f15dc",
+      "url": "https://data.sec.gov/submissions/CIK0001652044-submissions-001.json"
+    },
+    {
+      "byte_size": 153053,
+      "local_path": "data\\raw\\sec-v2\\submissions\\CIK0001652044.json",
+      "sha256": "e68050819bbe2029a3af1e68dbe8e10bf0724ca3075add4c76a2bb3fb5dd3a2f",
+      "url": "https://data.sec.gov/submissions/CIK0001652044.json"
+    },
+    {
+      "byte_size": 22080,
+      "local_path": "data\\raw\\sec-v2\\submissions\\CIK0001744489-submissions-001.json",
+      "sha256": "41aa9e514ecfea50ceb0fa976bf77d72da53d36f13c38fe0bc1744981d354f75",
+      "url": "https://data.sec.gov/submissions/CIK0001744489-submissions-001.json"
+    },
+    {
+      "byte_size": 166558,
+      "local_path": "data\\raw\\sec-v2\\submissions\\CIK0001744489.json",
+      "sha256": "f7a4a7e3b52c1a34350a002dddf5082089e56cc2ee03e8c654d80ecdaffb10cc",
+      "url": "https://data.sec.gov/submissions/CIK0001744489.json"
+    }
+  ]
+}

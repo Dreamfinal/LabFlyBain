@@ -6,7 +6,7 @@ import os
 import sys
 from pathlib import Path
 
-from .common import repo_root, write_json_atomic
+from .common import repo_root, sha256_file, write_json_atomic
 from .config import load_frozen_config_v2
 from .poc_pipeline_v2 import (
     acquire_sec_candidates_v2,
@@ -90,25 +90,168 @@ def cmd_acquire_sec(args: argparse.Namespace) -> int:
     return 0
 
 
+def _merge_episode_shards(
+    *,
+    config: dict,
+    shard_payloads: list[dict],
+) -> dict:
+    pairs: list[dict] = []
+    audit: list[dict] = []
+    sources: dict[tuple[object, ...], dict] = {}
+
+    for shard in shard_payloads:
+        payload = shard["payload"]
+        pairs.extend(payload.get("pairs", []))
+        audit.extend(payload.get("audit", []))
+        for item in payload.get("source_files", []):
+            key = (
+                item.get("stamp"),
+                item.get("status"),
+                item.get("sha256"),
+                item.get("bytes"),
+            )
+            sources[key] = item
+
+    holdout_pairs = [row for row in pairs if row.get("split") == "holdout"]
+    holdout_issuers = {str(row.get("ticker")) for row in holdout_pairs}
+    holdout_sufficient = (
+        len(holdout_pairs)
+        >= int(config["episodes"]["holdout_min_observable_targets"])
+        and len(holdout_issuers)
+        >= int(config["episodes"]["holdout_min_distinct_target_issuers"])
+    )
+
+    return {
+        "schema_version": 1,
+        "kind": "poc_v2_episode_plan",
+        "protocol_version": config["protocol_version"],
+        "evidence_boundary": {
+            "model_training": False,
+            "model_tuning": False,
+            "benchmark": False,
+            "holdout_model_performance_inspected": False,
+            "market_outcomes_used": False,
+        },
+        "pairs": pairs,
+        "audit": audit,
+        "source_files": sorted(
+            sources.values(),
+            key=lambda item: (
+                str(item.get("stamp")),
+                str(item.get("status")),
+                str(item.get("sha256")),
+            ),
+        ),
+        "holdout_sufficiency": {
+            "admitted_pairs": len(holdout_pairs),
+            "distinct_target_issuers": len(holdout_issuers),
+            "minimum_pairs": int(
+                config["episodes"]["holdout_min_observable_targets"]
+            ),
+            "minimum_distinct_issuers": int(
+                config["episodes"]["holdout_min_distinct_target_issuers"]
+            ),
+            "passes": holdout_sufficient,
+        },
+    }
+
+
 def cmd_build_episodes(args: argparse.Namespace) -> int:
     root, exp = _paths()
     config = load_frozen_config_v2()
-    target_payload = _load_json(exp / "manifests" / "poc-v2-sec-targets.json")
+    config_path = exp / "frozen_config_v2.json"
+    target_path = exp / "manifests" / "poc-v2-sec-targets.json"
+    target_payload = _load_json(target_path)
     target_events = parse_target_event_rows(target_payload["events"])
     loader = make_gdelt_record_loader(
         cache_dir=root / "data" / "cache" / "candidate_gdelt",
         fetch_missing=bool(args.fetch_missing),
         timeout=args.timeout,
     )
-    payload = build_episode_plan_v2(
+
+    shard_root = exp / "manifests" / "poc-v2-episode-shards"
+    shard_root.mkdir(parents=True, exist_ok=True)
+    target_sha = sha256_file(target_path)
+    config_sha = sha256_file(config_path)
+    shard_payloads: list[dict] = []
+    specs = frozen_issuer_specs(config)
+
+    for split in ("development", "tuning", "holdout"):
+        for issuer in specs:
+            shard_path = shard_root / f"{split}-{issuer.ticker}.json"
+            shard = None
+            if shard_path.exists() and not bool(getattr(args, "force_shards", False)):
+                candidate = _load_json(shard_path)
+                if (
+                    candidate.get("target_manifest_sha256") == target_sha
+                    and candidate.get("frozen_config_v2_sha256") == config_sha
+                    and candidate.get("split") == split
+                    and candidate.get("ticker") == issuer.ticker
+                ):
+                    shard = candidate
+                    print(
+                        json.dumps(
+                            {
+                                "episode_shard": {
+                                    "split": split,
+                                    "ticker": issuer.ticker,
+                                    "status": "resume_cached",
+                                    "pair_count": len(
+                                        shard["payload"].get("pairs", [])
+                                    ),
+                                }
+                            },
+                            sort_keys=True,
+                        ),
+                        file=sys.stderr,
+                        flush=True,
+                    )
+
+            if shard is None:
+                payload = build_episode_plan_v2(
+                    config=config,
+                    target_events=target_events,
+                    record_loader=loader,
+                    include_splits=(split,),
+                    include_tickers=(issuer.ticker,),
+                    progress=lambda item: print(
+                        json.dumps({"episode_progress": item}, sort_keys=True),
+                        file=sys.stderr,
+                        flush=True,
+                    ),
+                )
+                shard = {
+                    "schema_version": 1,
+                    "kind": "poc_v2_episode_shard",
+                    "split": split,
+                    "ticker": issuer.ticker,
+                    "target_manifest_sha256": target_sha,
+                    "frozen_config_v2_sha256": config_sha,
+                    "payload": payload,
+                }
+                write_json_atomic(shard_path, shard)
+                print(
+                    json.dumps(
+                        {
+                            "episode_shard": {
+                                "split": split,
+                                "ticker": issuer.ticker,
+                                "status": "checkpoint_written",
+                                "pair_count": len(payload.get("pairs", [])),
+                                "path": str(shard_path.relative_to(root)),
+                            }
+                        },
+                        sort_keys=True,
+                    ),
+                    file=sys.stderr,
+                    flush=True,
+                )
+
+            shard_payloads.append(shard)
+
+    payload = _merge_episode_shards(
         config=config,
-        target_events=target_events,
-        record_loader=loader,
-        progress=lambda item: print(
-            json.dumps({"episode_progress": item}, sort_keys=True),
-            file=sys.stderr,
-            flush=True,
-        ),
+        shard_payloads=shard_payloads,
     )
     output = exp / "manifests" / "poc-v2-episode-plan.json"
     write_json_atomic(output, payload)
@@ -119,6 +262,7 @@ def cmd_build_episodes(args: argparse.Namespace) -> int:
                 "pair_count": len(payload["pairs"]),
                 "holdout_sufficiency": payload["holdout_sufficiency"],
                 "fetch_missing": bool(args.fetch_missing),
+                "shard_count": len(shard_payloads),
             },
             indent=2,
         )

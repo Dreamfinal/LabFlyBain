@@ -284,7 +284,7 @@ Must lock:
 ### S20 — EXPERIMENT_LOCKED
 Protocol is frozen. Build data/harness exactly to the protocol.
 
-**Status:** current. Protocol v2.0 POC is frozen under D-030, deterministic implementation semantics under D-031, and the offline dataset orchestration/integrity pipeline under D-032. Live episode-dataset acquisition is blocked only on a real owner-provided SEC_USER_AGENT contact identity.
+**Status:** current. Protocol v2.0 POC is frozen under D-030, deterministic implementation semantics under D-031, offline orchestration under D-032, and live SEC acquisition plus resumable split×issuer episode checkpointing under D-033. Episode construction is in progress; retries reuse completed shards.
 
 ### S30 — DATA_READY
 Dataset, labels, temporal ordering, and split integrity are validated.
@@ -323,14 +323,13 @@ Canonical repository:
 - Local: `C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain`
 
 Current state:
-- **S20 — EXPERIMENT_LOCKED / implementation_blocked_on_sec_contact**;
-- D-029 redesigns LAB-001 as a POC-first experiment, D-030 freezes Protocol v2.0, D-031 freezes deterministic implementation semantics, and D-032 completes offline dataset orchestration;
+- **S20 — EXPERIMENT_LOCKED / episode_build_resumable**;
+- D-029 redesigns LAB-001 as a POC-first experiment, D-030 freezes Protocol v2.0, D-031 freezes deterministic implementation semantics, D-032 completes offline orchestration, and D-033 checkpoints live SEC acquisition plus resumable episode construction;
 - the POC source is the existing GDELT GKG 15-minute observation stream with the fixed original ten-company pilot and existing D-014 surface matcher;
 - development/tuning/final-holdout are frozen to 2018/2019/2020;
-- SEC candidate acquisition, deterministic episode pairing, selected-positive SEC acceptance verification, six-feature materialization, development-only scaling, and dataset integrity checks are implemented;
-- `python -m labflybain.poc_cli_v2 build-all` is the frozen S20 continuation after a real SEC contact identity is supplied; there is no train/benchmark command in this CLI;
-- a development-only real-cache smoke test and synthetic end-to-end dataset fixtures pass; no benchmark or holdout model-performance result was inspected;
-- live SEC retrieval and real episode-dataset construction are blocked until a real owner-provided SEC_USER_AGENT contact identity is available;
+- live SEC acquisition is complete with 302 official candidates across the frozen splits; requester contact details are not stored in repo config/manifests;
+- episode construction now checkpoints one split × issuer shard and resumes valid shards after interruption;
+- selected-positive SEC verification, six-feature materialization, development-only scaling, and dataset integrity checks remain the next S20 stages after the final episode plan exists;
 - no Code/LLM/Fly model has been trained, tuned, or benchmarked;
 - no final performance, latency, quality, or cost claim exists yet.
 

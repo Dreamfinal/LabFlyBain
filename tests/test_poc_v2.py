@@ -5,6 +5,7 @@ import sys
 import tempfile
 import unittest
 import zipfile
+from unittest.mock import patch
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -97,6 +98,50 @@ class PocV2Tests(unittest.TestCase):
             self.assertEqual(manifest[0]["status"], "available")
             self.assertIn("sha256", manifest[0])
 
+
+
+    def test_gdelt_loader_parallel_transport_preserves_tick_order(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cache = Path(tmp)
+            ticks = tuple(dt(0, minute) for minute in (0, 15, 30, 45))
+            calls = []
+
+            def fake_fetch(cache_dir, stamp, *, timeout):
+                calls.append(stamp)
+                path = cache_dir / f"{stamp}.gkg.csv.zip"
+                row = [""] * 27
+                row[3] = "publisher.test"
+                row[4] = f"https://publisher.test/google/{stamp}"
+                row[26] = "<PAGE_TITLE>Google event</PAGE_TITLE>"
+                with zipfile.ZipFile(path, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+                    archive.writestr("fixture.gkg.csv", "\t".join(row) + "\n")
+                return path, "available"
+
+            with patch("labflybain.poc_v2.fetch_gkg", side_effect=fake_fetch):
+                records, manifest = load_gdelt_poc_records(
+                    cache_dir=cache,
+                    ticker="GOOG",
+                    ticks=ticks,
+                    fetch_missing=True,
+                    download_workers=4,
+                )
+
+            self.assertEqual(set(calls), {gdelt_stamp_for_tick(tick) for tick in ticks})
+            self.assertEqual(
+                [item["stamp"] for item in manifest],
+                [gdelt_stamp_for_tick(tick) for tick in ticks],
+            )
+            self.assertEqual(len(records), 4)
+
+    def test_gdelt_loader_rejects_unsafe_worker_count(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(ValueError):
+                load_gdelt_poc_records(
+                    cache_dir=Path(tmp),
+                    ticker="GOOG",
+                    ticks=(),
+                    download_workers=0,
+                )
 
     def test_observable_target_uses_frozen_presence_window(self):
         target = dt(12, 0)

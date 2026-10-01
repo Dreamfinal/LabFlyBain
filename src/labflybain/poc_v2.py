@@ -1,14 +1,16 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import math
 import statistics
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Iterable, Sequence
 
-from .common import sha256_file
+from .common import sha256_file, write_json_atomic
 from .gdelt_probe import ISSUERS, fetch_gkg, iter_gkg_rows, safe_surface_hit
 
 
@@ -346,6 +348,54 @@ def gdelt_poc_record_id(source: str, url: str, title: str) -> str:
     return stable_sha256(source.strip(), url.strip(), title.strip())
 
 
+def _gdelt_poc_index_path(cache_dir: Path, stamp: str) -> Path:
+    return cache_dir / "poc_v2_index" / f"{stamp}.json"
+
+
+def _build_gdelt_poc_index(cache_dir: Path, stamp: str, path: Path) -> Path:
+    index_path = _gdelt_poc_index_path(cache_dir, stamp)
+    by_ticker: dict[str, list[dict[str, str]]] = {
+        ticker: [] for ticker in ISSUERS
+    }
+    for row in iter_gkg_rows(path, stamp):
+        title = str(row["title"])
+        url = str(row["url"])
+        source = str(row["source"])
+        for ticker in ISSUERS:
+            if not safe_surface_hit(title, url, ticker):
+                continue
+            by_ticker[ticker].append(
+                {
+                    "record_id": gdelt_poc_record_id(source, url, title),
+                    "source": source,
+                }
+            )
+    write_json_atomic(
+        index_path,
+        {
+            "schema_version": 1,
+            "stamp": stamp,
+            "source_zip": {
+                "bytes": path.stat().st_size,
+                "sha256": sha256_file(path),
+            },
+            "by_ticker": by_ticker,
+        },
+    )
+    return index_path
+
+
+def _load_or_build_gdelt_poc_index(
+    cache_dir: Path,
+    stamp: str,
+    path: Path,
+) -> dict[str, object]:
+    index_path = _gdelt_poc_index_path(cache_dir, stamp)
+    if not index_path.exists():
+        _build_gdelt_poc_index(cache_dir, stamp, path)
+    return json.loads(index_path.read_text(encoding="utf-8"))
+
+
 def load_gdelt_poc_records(
     *,
     cache_dir: Path,
@@ -353,51 +403,91 @@ def load_gdelt_poc_records(
     ticks: Sequence[datetime],
     fetch_missing: bool = False,
     timeout: int = 60,
+    download_workers: int = 4,
+    index_workers: int = 4,
 ) -> tuple[tuple[PocNewsRecord, ...], tuple[dict[str, object], ...]]:
     if ticker not in ISSUERS:
         raise ValueError(f"ticker is not in frozen POC universe: {ticker}")
+    if download_workers <= 0 or download_workers > 8:
+        raise ValueError("download_workers must be between 1 and 8")
+    if index_workers <= 0 or index_workers > 8:
+        raise ValueError("index_workers must be between 1 and 8")
 
-    records: list[PocNewsRecord] = []
-    manifest: list[dict[str, object]] = []
+    entries: list[tuple[datetime, str, Path]] = []
+    missing_stamps: list[str] = []
+    seen_missing: set[str] = set()
     for raw_tick in ticks:
         tick = _as_utc(raw_tick)
         stamp = gdelt_stamp_for_tick(tick)
         path = cache_dir / f"{stamp}.gkg.csv.zip"
+        entries.append((tick, stamp, path))
+        if fetch_missing and not path.exists() and stamp not in seen_missing:
+            seen_missing.add(stamp)
+            missing_stamps.append(stamp)
+
+    fetch_status: dict[str, str] = {}
+    if missing_stamps:
+        def _fetch(stamp: str) -> tuple[str, str]:
+            _, status = fetch_gkg(cache_dir, stamp, timeout=timeout)
+            return stamp, status
+
+        workers = min(download_workers, len(missing_stamps))
+        with ThreadPoolExecutor(max_workers=workers) as executor:
+            for stamp, status in executor.map(_fetch, missing_stamps):
+                fetch_status[stamp] = status
+
+    available: list[tuple[datetime, str, Path]] = []
+    manifest: list[dict[str, object]] = []
+    for tick, stamp, path in entries:
         if path.exists():
             status = "available"
         elif fetch_missing:
-            fetched, status = fetch_gkg(cache_dir, stamp, timeout=timeout)
-            path = fetched if fetched is not None else path
+            status = fetch_status.get(stamp, "not_cached")
         else:
             status = "not_cached"
 
         if status != "available":
             manifest.append({"stamp": stamp, "status": status})
             continue
+        available.append((tick, stamp, path))
 
+    missing_indexes = [
+        (stamp, path)
+        for _, stamp, path in available
+        if not _gdelt_poc_index_path(cache_dir, stamp).exists()
+    ]
+    if missing_indexes:
+        def _index(item: tuple[str, Path]) -> None:
+            stamp, path = item
+            _build_gdelt_poc_index(cache_dir, stamp, path)
+
+        workers = min(index_workers, len(missing_indexes))
+        with ThreadPoolExecutor(max_workers=workers) as executor:
+            list(executor.map(_index, missing_indexes))
+
+    records: list[PocNewsRecord] = []
+    for tick, stamp, path in available:
+        index = _load_or_build_gdelt_poc_index(cache_dir, stamp, path)
+        source_zip = dict(index["source_zip"])
         manifest.append(
             {
                 "stamp": stamp,
                 "status": "available",
-                "bytes": path.stat().st_size,
-                "sha256": sha256_file(path),
+                "bytes": int(source_zip["bytes"]),
+                "sha256": str(source_zip["sha256"]),
             }
         )
-        for row in iter_gkg_rows(path, stamp):
-            if not safe_surface_hit(str(row["title"]), str(row["url"]), ticker):
-                continue
+        by_ticker = dict(index["by_ticker"])
+        for item in by_ticker.get(ticker, []):
             records.append(
                 PocNewsRecord(
                     timestamp_utc=tick,
-                    record_id=gdelt_poc_record_id(
-                        str(row["source"]),
-                        str(row["url"]),
-                        str(row["title"]),
-                    ),
-                    source=str(row["source"]),
+                    record_id=str(item["record_id"]),
+                    source=str(item["source"]),
                 )
             )
 
+    manifest.sort(key=lambda item: str(item["stamp"]))
     return dedupe_exact(records), tuple(manifest)
 
 
