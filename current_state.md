@@ -5,7 +5,7 @@ active_experiment: LAB-001-market-loom
 state_id: S10
 state: LAB_READY
 status: redesign_required
-last_updated: 2026-10-01T14:55:49+07:00
+last_updated: 2026-10-01T15:47:07+07:00
 repo: Dreamfinal/LabFlyBain
 local_path: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 ---
@@ -14,11 +14,11 @@ local_path: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 
 ## Objective now
 
-D-028 records that the D-027 `wikimedia-wikinews-language-edition-federation` fails its authorized development-only schema/provenance probe before issuer matching or broad coverage. Public dump access, the first-revision clock, historical page title, and stable wiki/page/revision provenance are workable, but provider-native metadata cannot support the required historical cross-edition translation/repost dedup semantics.
+D-029 records the owner's material redesign of LAB-001 into a POC-first experiment. For future POC source selection, the two owner hard gates are now only: (1) the stream is deterministically investment-related and (2) mandatory source/API/license access costs $0. Production-like source qualification is deferred until the POC demonstrates enough value to justify it.
 
-All 26 candidate edition dump paths are accessible in the 2026-08 full-history snapshot with an explicit User-Agent. Actual English/Thai history files parse with the current 78-field schema, and inspected English 2018 first revisions support `event_timestamp == page_first_edit_timestamp`. The blocker is source independence: the provider `langlinks` table has only current page/language/title relations and no timestamp/effective-period history, while MediaWiki History has no historical langlink relation. Absence of a present-day link therefore cannot prove that 2018-2020 pages were independent rather than translations/reposts.
+The initial POC source is the existing GDELT GKG observation stream, not a new open-ended source search. Reuse the original ten D-014/D-016 pilot issuers unchanged (INTC, GILD, GOOG, BABA, BA, DIS, T, WMT, FDX, MU), the existing hand-reviewed D-014 PAGE_TITLE/decoded-URL surface rule as the investment-news filter, and the already-supported 15-minute GDELT observation timestamp as the causal clock. Do not shrink to the seven D-018 qualifiers after the fact.
 
-Remain in S10 with status redesign_required. Do not run D-017 issuer matching or broad coverage on the Wikinews federation. The intended universe remains 100 issuers, D-016/D-017/D-018 evidence remains immutable, and no 2021-2023 source-selection evidence, paid source acquisition, protocol v1.1, S20, benchmark, training, tuning, Recall, NTAR, benchmark latency, cost, or quality work is authorized.
+Remain in S10 with status redesign_required while protocol v2 is designed. D-012 through D-028 remain immutable audit evidence under their original contracts, but D-021's 100-issuer / D-016 / D-017 / production-commercial source-screen gates no longer control future POC source selection. No S20 transition, benchmark, training, tuning, Recall, NTAR, or benchmark latency/cost/quality claim is authorized until protocol v2 freezes the simplified feature schema, labels, splits, competitors, fairness/leakage rules, metrics, and numeric stop/continue criteria.
 
 ## Completed
 
@@ -50,44 +50,43 @@ Remain in S10 with status redesign_required. Do not run D-017 issuer matching or
 - D-026 screens the original-publisher/open-license branch through The Conversation, Global Voices, Mongabay, and Horizon Magazine. None advances. Licensing is stronger for several components, but no reviewed component establishes both the required automated commercial-use path and documented historical time-of-day causal clock.
 - D-027 advances `wikimedia-wikinews-language-edition-federation` to a development-only schema/provenance probe. Wikimedia documents 26 Wikinews language editions, public full-history metadata dumps, exact UTC revision timestamps, historical page titles, stable ids, and commercial-reusable Wikinews text licensing for the 2018-2020 period. No issuer matching or coverage is authorized yet.
 - D-028 completes the authorized Wikinews federation schema/provenance probe and rejects the candidate before issuer matching or broad coverage. Dump access, first-revision clock, historical title, and stable wiki/page/revision provenance pass, but current `langlinks` metadata has no historical/effective timestamp and MediaWiki History contains no historical cross-edition relation. A fail-closed translation/repost dedup rule that preserves independent edition identities therefore cannot be frozen.
-- experiments/LAB-001-market-loom/S10_SOURCE_UNIVERSE_REDESIGN.md records the redesign branches. The default branch preserves the intended 100-issuer scope and requires a replacement/complement source feasibility screen frozen before new evidence.
-- The full unittest suite passes 79 tests after D-028, including three Wikinews-probe integrity tests that preserve the pre-coverage evidence boundary and prohibit broad coverage after the translation-provenance failure.
+- D-029 supersedes D-021 for future LAB-001 POC source selection with `poc_redesign_plan_v3.json`. The POC has only two owner source gates: investment-related news and $0 source access. The initial POC path is GDELT plus the fixed ten-company pilot and existing D-014 surface matcher; open-ended source discovery is explicitly paused.
+- experiments/LAB-001-market-loom/S10_SOURCE_UNIVERSE_REDESIGN.md remains historical context for the old production-like branch; `S10_POC_REDESIGN_V3.md` is the controlling redesign note for the new POC branch.
+- The full unittest suite passes 83 tests after D-029, including four v3 integrity tests that enforce the two owner hard gates, removal of the old production-like POC gates, GDELT selection, and the no-benchmark-before-protocol-v2 boundary.
 
 ## Current constraints / risks
 
-- D-018 is a source/universe architecture failure, not permission to lower D-016 gates or broaden D-017 aliases after seeing the result.
-- Do not add post-hoc issuer aliases/name mappings to make the broad GDELT run reach 100.
-- Do not run broad 2021/2023 GDELT drift or prepare a GDELT source-pin proposal from this failed path.
-- A smaller GDELT universe is a possible material redesign only if its target size is justified independently of the observed count of 7. Do not choose a convenient universe size from this result.
-- The default redesign objective still preserves 100 issuers. D-022 through D-026 found no admissible architecture; D-027 produced one documentation-qualified probe candidate, and D-028 rejects it at schema/provenance before coverage. No candidate is currently authorized for issuer matching or broad coverage.
-- The D-021 source-screen v2 plan is the controlling frozen contract before new candidate-source coverage inspection; do not modify its gates after new coverage is seen. Any later material change requires another explicit S10 owner/design decision before re-screening.
-- Source/issuer selection under D-021 v2 may use only 2018-2020 development evidence. 2021-2023 coverage, target outcomes, market outcomes, and model performance have zero selection effect.
-- A replacement/complement source must provide defensible clock semantics, independent source identity, scalable issuer association, reproducible history, deterministic missing-data handling, and commercially usable terms for the intended company use.
-- The D-021 v2 plan forbids paid source/API/license acquisition for LAB-001 experimental screening. The previous Tiingo credential blocker is no longer an action item because paid Tiingo historical access fails the new $0 hard gate.
-- Free trials, promotional credits, enterprise evaluation access, or one-off vendor exceptions do not satisfy the free-source requirement; the required 2018-2020 evidence must be reproducibly reacquirable at $0.
-- The previously probed Yahoo/CommonCrawl candidate remains unsuitable as the primary foundation because publisher identity collapses to finance.yahoo.com and the source license is NonCommercial.
-- The broad D-017 registry is development-anchor feasibility identity, not a final ticker-to-CIK freeze.
-- Automated SEC acquisition remains paused. SEC_USER_AGENT is unset; do not invent a contact identity. If SEC remains in the redesign, a real declared contact email is required before automated acquisition.
-- GDELT remains an admissible documentation-level component only; its unchanged direct architecture is failed under D-018 and is not pinned.
-- Protocol v1.0 is preserved for audit but is invalid for benchmark execution.
-- A 15-minute observation cadence is a material protocol change; old 5/15/60-minute feature names/windows cannot be silently reused.
-- Any dataset, source, split, feature, cadence, universe, target, issuer-association, or missing-data change is material and requires a new frozen protocol before S20.
+- `poc_redesign_plan_v3.json` now controls future LAB-001 POC source selection. D-021/source-screen v2 remains audit-only for the prior production-like branch.
+- The POC owner hard gates are exactly two: investment-related news and $0 mandatory source/API/license access.
+- Source terms still must be obeyed. Removing the production-commercial hard gate does not authorize prohibited use.
+- Do not resume open-ended source hunting while the selected GDELT POC path remains technically usable.
+- The POC universe is the fixed original ten-issuer pilot: INTC, GILD, GOOG, BABA, BA, DIS, T, WMT, FDX, MU. Do not shrink to the seven D-018 qualifiers or add replacements after seeing POC results.
+- The investment-news rule is the existing hand-reviewed D-014 PAGE_TITLE/decoded-URL surface matcher. Do not add post-hoc aliases or raw ticker substring matching.
+- GDELT's 15-minute observation timestamp is the current candidate causal clock. Protocol v2 must adapt all temporal windows explicitly; protocol v1.0's 5-minute feature names cannot silently carry forward.
+- D-016/D-017/D-018 evidence remains immutable historical evidence but no longer imposes a 100-issuer, 24-source, or broad-registry gate on the POC.
+- The exact simplified feature vector, target labels, chronological splits, competitor configs, Cost-Time-Quality metrics, fairness/leakage rules, and numeric stop/continue criteria are not frozen yet.
+- SEC Form 8-K remains the preferred free external ground-truth path, but automated SEC acquisition is still paused because SEC_USER_AGENT/contact identity is unset. Do not invent a contact identity.
 - No Code/LLM/Fly model has been trained, tuned, or benchmarked.
 - No Recall, NTAR, benchmark latency, quality, or cost result exists.
+- POC success must not be reported as production data-source readiness, 100-issuer scalability, or production licensing readiness.
 
 ## Exact next action
 
-Remain in S10 under D-028 with status redesign_required.
+Remain in S10 under D-029 with status redesign_required.
 
-1. Treat experiments/LAB-001-market-loom/source_screen_plan_v2.json as the controlling frozen contract and experiments/LAB-001-market-loom/manifests/wikinews-federation-schema-provenance-probe.json as the completed Wikinews probe result.
-2. Do not run D-017 issuer matching or broad coverage on the Wikinews federation; the historical translation/repost provenance gate failed before coverage.
-3. Return to documentation-level discovery of genuinely new candidates absent from D-022 through D-028. Prioritize provider metadata that directly supplies reproducible $0 2018-2020 history, commercial automated-use permission, exact causal timestamps, stable original source identity, title/item identity, scalable issuer association, and historical/effective duplicate or translation identity.
-4. Reject a candidate before data acquisition as soon as any documentation hard gate fails. Only a complete documentation pass may authorize a new frozen-calendar schema/provenance probe.
-5. Do not pay for data, use trials/credits/evaluation access, lower D-016 thresholds, broaden D-017 aliases/mappings, or use 2021-2023/model evidence to rescue the design.
-6. Broad coverage, source pin, protocol v1.1, S20, benchmark/training/tuning, Recall/NTAR, and benchmark latency/cost/quality computation remain prohibited.
+1. Treat `experiments/LAB-001-market-loom/poc_redesign_plan_v3.json` and `S10_POC_REDESIGN_V3.md` as the controlling redesign artifacts for future POC work.
+2. Do not search for another source. Draft LAB-001 protocol v2 around the existing GDELT 15-minute observation stream, the fixed ten-company pilot, and the unchanged D-014 surface investment-news rule.
+3. Freeze a simplified causal feature schema; remove v1.0 features that would recreate production-source qualification work rather than block the POC.
+4. Freeze the free external ground-truth/label contract, chronological dev/tuning/holdout split, Code/LLM/Fly/Hybrid competitor definitions, Cost-Time-Quality metrics, fairness/leakage rules, and numeric continuation/kill criteria.
+5. Preserve protocol v1.0 and D-012 through D-028 for audit; do not rewrite old evidence to fit the new POC.
+6. Only after protocol v2 satisfies the S10 exit gate may LAB-001 enter S20. Benchmarking, training, tuning, final Recall/NTAR, and benchmark latency/cost/quality claims remain prohibited until then.
 
 ## Read next
 
+- journal/2026-10-01-s10-owner-poc-first-redesign.md
+- experiments/LAB-001-market-loom/S10_POC_REDESIGN_V3.md
+- experiments/LAB-001-market-loom/poc_redesign_plan_v3.json
+- DECISIONS.md (especially D-029)
 - journal/2026-10-01-s10-wikinews-federation-schema-provenance-probe.md
 - experiments/LAB-001-market-loom/manifests/wikinews-federation-schema-provenance-probe.json
 - journal/2026-10-01-s10-wikinews-federation-documentation-gate.md
@@ -102,7 +101,7 @@ Remain in S10 under D-028 with status redesign_required.
 - experiments/LAB-001-market-loom/manifests/source-screen-documentation-gate-v2-followup-01.json
 - journal/2026-10-01-s10-free-source-documentation-gate.md
 - experiments/LAB-001-market-loom/manifests/source-screen-documentation-gate-v2.json
-- DECISIONS.md (especially D-016 through D-028)
+- DECISIONS.md (especially D-016 through D-029)
 - journal/2026-10-01-s10-owner-free-source-requirement.md
 - experiments/LAB-001-market-loom/S10_SOURCE_SCREEN_PLAN_V2.md
 - experiments/LAB-001-market-loom/source_screen_plan_v2.json

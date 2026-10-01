@@ -125,7 +125,7 @@ Candidate structured temporal features include:
 - novelty;
 - appearance of authoritative/official sources.
 
-The exact 12-feature schema is frozen in `experiments/LAB-001-market-loom/PROTOCOL.md`.
+Protocol v1.0's 12-feature schema is preserved for audit only. Under D-029, LAB-001 is being redesigned as a smaller POC and protocol v2 will freeze a simplified causal feature schema before S20.
 
 ### Planned outputs
 
@@ -134,7 +134,7 @@ A small operational state such as:
 - WATCH;
 - ALERT / SEND_TO_REASONER.
 
-The operational outputs and alert rules are frozen in `experiments/LAB-001-market-loom/PROTOCOL.md`.
+The v1.0 operational outputs and alert rules remain audit reference only. Protocol v2 must re-freeze the POC outputs/alert rules before S20.
 
 ### Planned competitors
 
@@ -159,7 +159,7 @@ If strong classical code dominates the fly system on **Cost, Time, and Quality**
 
 If fly or hybrid produces a non-dominated operating point — for example similar recall at much lower LLM cost or faster useful detection — continue.
 
-Numeric continuation/kill thresholds are frozen in `experiments/LAB-001-market-loom/PROTOCOL.md`.
+Protocol v1.0's numeric continuation/kill thresholds are audit-only. Protocol v2 must freeze new POC continuation/kill thresholds before S20.
 
 ## 6. Conditional LAB-002 — Investment-angle triage
 
@@ -324,9 +324,11 @@ Canonical repository:
 
 Current state:
 - **S10 — LAB_READY / redesign_required**;
-- LAB-001 protocol v1.0 is preserved for audit but is invalid for benchmark execution after the FNSPID instrumentation failure;
-- GDELT is the strongest surviving replacement-source candidate, but it is not pinned yet;
-- five-minute publication-time semantics are unsupported for the full GDELT candidate stream; 15-minute GDELT observation time is the viable causal-clock candidate while issuer association is validated;
+- D-029 redesigns LAB-001 as a POC-first experiment whose source hard gates are only investment-related news and $0 mandatory source/API/license access;
+- the initial POC source is the existing GDELT GKG observation stream with the fixed original ten-company pilot and existing hand-reviewed D-014 surface matcher;
+- the 100-issuer / D-016 / D-017 production-like source-screen architecture is preserved as historical evidence but no longer controls the POC;
+- GDELT's 15-minute observation timestamp is the candidate POC causal clock;
+- protocol v1.0 is audit-only and protocol v2 must still freeze the simplified features, labels, splits, competitors, metrics, leakage rules, and numeric stop/continue criteria before S20;
 - no Code/LLM/Fly model has been trained, tuned, or benchmarked;
 - no performance, latency, quality, or cost claim exists yet.
 

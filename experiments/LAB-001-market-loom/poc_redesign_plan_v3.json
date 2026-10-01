@@ -1,0 +1,126 @@
+{
+  "schema_version": 3,
+  "experiment": "LAB-001-market-loom",
+  "state": "S10_LAB_READY_redesign_required",
+  "plan_id": "poc_first_investment_news_free_source_v3",
+  "frozen_at": "2026-10-01T15:47:07+07:00",
+  "decision": "D-029",
+  "status": "frozen_before_new_poc_evidence",
+  "purpose": "Redesign LAB-001 as a proof-of-concept whose immediate goal is to test whether a cheap temporal detector/fly path can triage investment-related news before expensive LLM reasoning, without requiring production-scale source qualification.",
+  "owner_hard_gates": {
+    "count": 2,
+    "investment_news_relevance": {
+      "hard_gate": true,
+      "rule": "The experimental stream must consist of news tied to investing, markets, securities, or publicly traded companies under a deterministic rule frozen before benchmarking."
+    },
+    "free_source_access": {
+      "hard_gate": true,
+      "maximum_mandatory_source_api_license_fee_usd": 0,
+      "rule": "All source/API/license access required for the POC must be available at $0. Paid subscriptions, paid historical add-ons, paid API plans, trials that require conversion/payment, promotional credits, and discretionary evaluation access do not qualify."
+    }
+  },
+  "lawful_use_baseline": {
+    "required": true,
+    "hard_business_gate": false,
+    "rule": "Use the source only in ways permitted by its terms/license. Production-commercial suitability is not required for this internal POC, but prohibited access or use is never authorized."
+  },
+  "old_constraints_no_longer_hard_gates_for_poc": [
+    "exactly 100 issuers",
+    "2018-2020 as the mandatory source-selection chronology",
+    "the frozen 889-candidate source-screen pool",
+    "D-016 recurring multi-source qualification floors",
+    "D-017 broad scalable alias-registry qualification",
+    "24 distinct sources per issuer",
+    "commercial-production suitability as a source-selection hard gate",
+    "independent original-publisher identity as a source-selection hard gate",
+    "historically complete translation/repost identity as a source-selection hard gate",
+    "15-minute cadence as a universal source-selection requirement"
+  ],
+  "prior_evidence": {
+    "status": "preserved_for_audit_not_controlling_poc_source_selection",
+    "immutable_decisions": ["D-012", "D-013", "D-014", "D-015", "D-016", "D-017", "D-018", "D-019", "D-020", "D-021", "D-022", "D-023", "D-024", "D-025", "D-026", "D-027", "D-028"],
+    "interpretation": "Previous failures remain valid under their original contracts. They are not retroactively re-labeled as successes; the owner has changed the POC question and source qualification contract."
+  },
+  "initial_poc_source": {
+    "id": "gdelt-gkg-observation-stream",
+    "selection_basis": "Existing pre-D-029 evidence already establishes $0 access, permitted use, a defensible 15-minute provider observation clock, and usable source metadata. D-018 rejected only the old production-like 100-issuer architecture, not a small POC.",
+    "new_source_search_required_before_poc": false,
+    "clock": {
+      "type": "documented_first_observed_or_feed_availability_time",
+      "canonical_field": "GDELT 15-minute observation timestamp",
+      "bin_minutes": 15
+    }
+  },
+  "poc_universe": {
+    "kind": "fixed_small_public_company_pilot",
+    "tickers": ["INTC", "GILD", "GOOG", "BABA", "BA", "DIS", "T", "WMT", "FDX", "MU"],
+    "issuer_count": 10,
+    "selection_rule": "Reuse the original pre-broad-coverage D-014/D-016 pilot set unchanged. Do not shrink to the seven D-018 qualifiers or replace sparse issuers after seeing POC results.",
+    "investment_relevance_rule": "A primary-stream record is investment-related for this POC when the existing hand-reviewed D-014 issuer surface rule matches one of these ten publicly traded companies in PAGE_TITLE or decoded URL-path evidence.",
+    "broad_d017_registry_required": false
+  },
+  "minimal_source_and_stream_requirements": {
+    "required_for_experiment_validity_not_owner_business_gates": [
+      "records can be ordered causally using a provider timestamp or provider observation time",
+      "a deterministic item identity or deterministic exact-record hash can prevent exact duplicate ingestion",
+      "the investment-relevance rule is frozen before benchmark execution",
+      "no future information is exposed to any detector at decision time",
+      "the same permitted numeric stream is provided to compared detector systems",
+      "development/tuning/holdout chronology is frozen before final benchmark",
+      "raw-source provenance and experiment configs are reproducible enough to audit the POC"
+    ],
+    "not_required_for_poc": [
+      "production-grade issuer coverage",
+      "production-grade source-diversity accounting",
+      "perfect cross-publisher or cross-language deduplication",
+      "production-ready licensing architecture",
+      "100-issuer scalability"
+    ]
+  },
+  "feature_redesign_direction": {
+    "status": "must_be_frozen_in_protocol_v2_before_S20",
+    "principle": "Prefer a small temporal feature vector that can be computed causally and consistently from the selected GDELT POC stream. Remove any v1.0 feature whose instrumentation would recreate production-source qualification work.",
+    "candidate_core_features": [
+      "mentions_15m",
+      "mentions_60m",
+      "recent_growth",
+      "acceleration",
+      "unique_sources_60m_if_available",
+      "headline_or_item_novelty_if_reliably_available"
+    ],
+    "note": "This list is a design direction, not yet the frozen benchmark schema."
+  },
+  "ground_truth_direction": {
+    "status": "must_be_frozen_in_protocol_v2_before_S20",
+    "preferred_path": "Retain free official SEC Form 8-K acceptance events for the ten pilot issuers if the operational acquisition requirements can be satisfied lawfully.",
+    "fallback_rule": "Any fallback label source must itself be free and investment-relevant and must be declared before benchmark execution. Market returns may not be used as future-looking detector inputs."
+  },
+  "poc_success_question": "Under a small, free, investment-news stream, does the fly/connectome or fly-inspired/hybrid path add a useful Cost-Time-Quality operating point relative to strong classical code and an LLM baseline?",
+  "anti_loop_rule": {
+    "source_discovery": "Do not resume open-ended source hunting while the selected GDELT POC path remains technically usable under this v3 contract.",
+    "scope": "Production-scale data-source qualification is explicitly deferred until after the POC demonstrates enough value to justify it."
+  },
+  "execution_order": [
+    "Freeze this v3 redesign before inspecting any new POC evidence.",
+    "Use existing GDELT instrumentation as the initial POC stream; do not run a new broad source search.",
+    "Draft and freeze LAB-001 protocol v2 with the 10-issuer POC scope, causal 15-minute observation stream, simplified features, labels, splits, metrics, fairness rules, and stop criteria.",
+    "Only after protocol v2 is frozen may the lab transition to S20 and build the POC dataset/harness.",
+    "Do not interpret POC success as production-source readiness or 100-issuer scalability."
+  ],
+  "supersedes_for_future_poc_work": {
+    "plan": "experiments/LAB-001-market-loom/source_screen_plan_v2.json",
+    "plan_sha256": "ffb7c813ce90409ea28569031d38ed314c10a9c32b5f46277852e1b95ce6a174",
+    "decision": "D-021",
+    "scope": "Future LAB-001 proof-of-concept source selection and source qualification only. Historical D-021 through D-028 evidence remains preserved."
+  },
+  "not_authorized_yet": [
+    "S20 transition",
+    "benchmarking",
+    "training",
+    "tuning",
+    "final Recall or NTAR computation",
+    "benchmark latency/cost/quality claims",
+    "production-readiness claims",
+    "100-issuer scalability claims"
+  ]
+}
