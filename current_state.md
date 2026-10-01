@@ -4,8 +4,8 @@ lab: LabFlyBain
 active_experiment: LAB-001-market-loom
 state_id: S20
 state: EXPERIMENT_LOCKED
-status: protocol_v3_locked_collection_implementation_pending
-last_updated: 2026-10-02T00:55:25+07:00
+status: implementation_v3_frozen_shakedown_pending
+last_updated: 2026-10-02T03:00:38+07:00
 repo: Dreamfinal/LabFlyBain
 local_path: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 ---
@@ -14,11 +14,11 @@ local_path: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 
 ## Objective now
 
-D-036 freezes Protocol v3 around the owner’s stream-first business objective: continuously scan free investment-information activity, let a cheap Code/Fly detector discover salience without hidden labels, and route only promising ticks to expensive semantic/editorial AI.
+D-036 freezes the stream-first scientific contract and D-037 freezes its S20 implementation contract. The candidate field remains the ten-issuer × 15-minute grid; GDELT is the news input, Hacker News is prospective first-observed community input, and SEC 302 remains hidden auxiliary evaluation only.
 
-The frozen candidate field is the ten-issuer × 15-minute tick grid. GDELT is the news input, Hacker News is a prospective first-observed community input, and the 302 SEC current-report candidates remain hidden auxiliary evaluation anchors only. Blind reference labels are constructed independently across every fixed entity-day; detector outputs, SEC anchors, future records, and market outcomes cannot choose what gets labeled.
+The collector/replay harness now exists: immutable HN first-observed storage, D-014-compatible HN entity association, Protocol-v3 GDELT sidecars, raw-provenance/content-dedup feature views, the frozen 12-feature materializer, blind-reference firewall, shakedown integrity gates, and an S20-only CLI with no training or benchmark command.
 
-LAB-001 is now in S20. Work is limited to implementing/acquiring the frozen Protocol v3 data and harness: collectors, causal replay store, normalization/entity association, complete tick grid, feature materialization, blind-reference storage/integrity scaffolding, and the excluded 24-hour shakedown. No training, tuning, benchmark, holdout model-performance inspection, or FlyBrain verdict is authorized.
+The next scientific prerequisite is the excluded 24-hour shakedown. It has NOT started: the official HN cursor is still uninitialized and T0 does not exist. The D-037 checkpoint must be committed before the prospective cursor is initialized. No training, tuning, benchmark, holdout model-performance inspection, or FlyBrain verdict is authorized.
 
 ## Completed
 
@@ -63,42 +63,46 @@ LAB-001 is now in S20. Work is limited to implementing/acquiring the frozen Prot
 - Startup checkpoint repair preserved six Protocol-v2 outputs that appeared after D-035 by moving them without deletion to ignored local quarantine `artifacts/local/quarantine/post-d035-v2-artifacts-2026-10-02`; they are non-authoritative and did not inform v3.
 - Historical S10/S20 artifacts remain audit context. D-035/v4 is the owner-intent parent; D-036/Protocol v3 now controls implementation.
 - The full unittest suite passed 125/125 before Protocol v3 edits and 133/133 after the Protocol-v3 lock; `git diff --check` also passes.
+- D-037 freezes `IMPLEMENTATION_SPEC_V3.md` / `implementation_config_v3.json` and implements the Protocol-v3 S20 collection/replay harness: immutable prospective HN store, v3 GDELT sidecars, normalized multi-leg records, dual content/provenance feature views, 96-bin warm-up, 12 raw features, reference firewall, shakedown/epoch gates, and `poc_cli_v3.py` with no model commands.
+- New v3 implementation tests bring the full suite to 150/150 passing. `poc_cli_v3 check-integrity` passes with protocol pins intact. A live HN probe was non-persistent and the scientific HN store remains uninitialized; one cached historical GDELT bin also passed the v3 sidecar smoke.
 
 ## Current constraints / risks
 
-- `PROTOCOL_V3.md` and `frozen_config_v3.json` control LAB-001 implementation under D-036. D-035/v4 remains the owner-intent parent.
-- Protocol v2 and all SEC-conditioned episode machinery are audit/reusable infrastructure only and are not authorized for benchmark execution.
-- The owner POC source gates remain investment relevance and USD 0 mandatory source/API/license access; source/site terms and provenance must still be obeyed.
-- GDELT is the frozen news input. Hacker News is the frozen community input only through prospective first-observed capture; historical current-state HN snapshots, score/rank/descendant features, and later backfill into prior ticks are prohibited.
-- SEC 302 is hidden auxiliary evaluation evidence only and cannot create/select detector ticks or blind-reference review units.
-- The scientific T0 is not set yet. It may be frozen only after implementation checks and an excluded 24-hour shakedown pass, by committing `collection_epoch_v3.json`.
-- The 28-day development/tuning/holdout calendar may not be replaced or extended post hoc.
-- Six late Protocol-v2 outputs are preserved only in ignored local quarantine and are non-authoritative.
+- `PROTOCOL_V3.md` / `frozen_config_v3.json` remain the D-036 scientific contract and `IMPLEMENTATION_SPEC_V3.md` / `implementation_config_v3.json` are the D-037 implementation contract.
+- Protocol v2 and all SEC-conditioned episode machinery remain audit/reusable infrastructure only and are not authorized for benchmark execution.
+- GDELT is the frozen news input. Hacker News is prospective first-observed only; historical current-state HN snapshots, score/rank/descendant features, and later backfill into prior ticks remain prohibited.
+- Content counts use exact-deduped content while source/platform spread, active ticks, and silence use the full causal provenance view.
+- SEC 302 remains hidden auxiliary evaluation evidence only and cannot create/select detector ticks or blind-reference review units.
+- The official HN scientific cursor is not initialized. Do not initialize it until the D-037 implementation checkpoint is committed.
+- The scientific T0 does not exist yet. It may be frozen only after a real excluded 24-hour shakedown passes. Collection must remain continuous from the passing shakedown through T0 so the first scientific tick retains a full causal warm-up.
+- The fixed 28-day development/tuning/holdout calendar may not be replaced or extended post hoc.
 - No Code/LLM/Fly model has been trained, tuned, or benchmarked. No final recall, latency, cost, or quality result exists.
 
 ## Exact next action
 
-Remain in S20 under D-036 with status `protocol_v3_locked_collection_implementation_pending`.
+Remain in S20 under D-037 with status `implementation_v3_frozen_shakedown_pending`.
 
-1. Freeze `IMPLEMENTATION_SPEC_V3.md` and a machine-readable implementation config before any scientific collection starts.
-2. Implement the prospective Hacker News first-observed collector/replay store and adapt the reusable GDELT path without changing Protocol v3 semantics.
-3. Implement the normalized multi-leg record schema, D-014-compatible entity association, exact/near dedup, complete entity × 15-minute grid, frozen 12-feature materialization, provenance hashes, and integrity checks.
-4. Implement blind-reference storage/firewall scaffolding and ensure holdout labels cannot reach training/tuning code.
-5. Run unit/integrity tests and then the excluded 24-hour collector shakedown.
-6. Only if the shakedown passes, commit `collection_epoch_v3.json` with T0 equal to the next 00:00 UTC and begin the fixed 28-day prospective collection.
+1. Commit and push the complete D-037 implementation checkpoint; verify local main == origin/main and working tree clean.
+2. After that checkpoint only, run `python -m labflybain.poc_cli_v3 hn-init` once to establish the prospective no-backfill HN cursor.
+3. Run `collect-loop` continuously for the excluded 24-hour shakedown with HN poll interval <=60 seconds; keep GDELT refreshed.
+4. After 24 hours, fetch/check any missing GDELT bins and run `check-shakedown`. Do not pretend a shorter smoke is equivalent.
+5. If and only if the shakedown passes, run `freeze-epoch`; T0 becomes the next 00:00 UTC after the passing checkpoint.
+6. Keep collection continuous through T0 and the fixed 28-day epoch.
 7. Do not train, tune, benchmark, inspect holdout model performance, or make a FlyBrain verdict in S20.
 
 ## Read next
 
+- journal/2026-10-02-s20-protocol-v3-implementation-freeze.md
+- experiments/LAB-001-market-loom/IMPLEMENTATION_SPEC_V3.md
+- experiments/LAB-001-market-loom/implementation_config_v3.json
+- src/labflybain/poc_cli_v3.py
+- src/labflybain/poc_pipeline_v3.py
+- src/labflybain/hn_v3.py
+- src/labflybain/stream_v3.py
+- src/labflybain/reference_v3.py
+- DECISIONS.md (especially D-037, D-036, D-035)
 - experiments/LAB-001-market-loom/PROTOCOL_V3.md
 - experiments/LAB-001-market-loom/frozen_config_v3.json
 - journal/2026-10-02-s10-protocol-v3-lock.md
-- DECISIONS.md (especially D-036 and D-035)
-- experiments/LAB-001-market-loom/S10_SIGNAL_DISCOVERY_REDESIGN_V4.md
-- experiments/LAB-001-market-loom/signal_discovery_redesign_plan_v4.json
-- journal/2026-10-01-s20-to-s10-stream-first-correction.md
-- experiments/LAB-001-market-loom/feature_schema_v2.json (reusable temporal primitives only)
-- src/labflybain/features.py
-- src/labflybain/poc_v2.py
 - ROADMAP.md
 - STATE_MACHINE.md

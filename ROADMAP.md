@@ -286,7 +286,7 @@ Must lock:
 ### S20 — EXPERIMENT_LOCKED
 Protocol is frozen. Build data/harness exactly to the protocol.
 
-**Status:** current under D-036. Protocol v3 is frozen. S20 is limited to implementing/acquiring the prospective GDELT + first-observed Hacker News stream, causal replay/features/reference scaffolding, and integrity checks. Protocol v2 remains audit-only; no training, tuning, benchmark, or holdout performance inspection is authorized in S20.
+**Status:** current under D-036/D-037. Protocol v3 and its deterministic S20 implementation are frozen. The collection/replay harness exists; the next gate is a real excluded 24-hour prospective HN+GDELT shakedown before `collection_epoch_v3.json` and T0 may exist. Protocol v2 remains audit-only; no training, tuning, benchmark, or holdout performance inspection is authorized in S20.
 
 ### S30 — DATA_READY
 Dataset, labels, temporal ordering, and split integrity are validated.
@@ -325,11 +325,13 @@ Canonical repository:
 - Local: `C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain`
 
 Current state:
-- **S20 — EXPERIMENT_LOCKED / protocol_v3_locked_collection_implementation_pending**;
+- **S20 — EXPERIMENT_LOCKED / implementation_v3_frozen_shakedown_pending**;
 - D-035 remains the stream-first owner-intent correction and Protocol v2 remains audit-only;
 - D-036 freezes Protocol v3 around the deterministic ten-issuer × 15-minute tick grid;
+- D-037 freezes the deterministic S20 collector/replay implementation, including prospective HN no-backfill semantics, causal GDELT/HN normalization, dual content/provenance feature views, 96-bin warm-up, reference firewall, and shakedown/epoch gates;
 - GDELT is the news input, Hacker News is a prospective first-observed community input, and SEC 302 is hidden auxiliary evaluation evidence only;
-- the fixed scientific collection is 28 prospective days after an excluded 24-hour shakedown, with development days 1–10, tuning days 11–18, and holdout days 19–28;
+- the official HN scientific cursor and T0 do not exist yet; the next gate is a real excluded 24-hour shakedown after the D-037 checkpoint is committed;
+- the fixed scientific collection is 28 prospective days after that passing shakedown, with development days 1–10, tuning days 11–18, and holdout days 19–28;
 - blind reference labels cover every fixed entity-day and are independent of detector output;
 - Code, Fly, LLM-everything, Code→LLM, and Fly→LLM comparators plus Cost-Time-Quality and numeric stop/continue rules are frozen;
 - no Code/LLM/Fly model has been trained, tuned, or benchmarked;

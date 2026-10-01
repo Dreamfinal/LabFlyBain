@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "experiment": "LAB-001-market-loom",
+  "protocol_version": "3.0-stream-first",
+  "decision": "D-037",
+  "purpose": "Deterministic Protocol-v3 S20 implementation rules frozen before any scientific collection.",
+  "protocol_pins": {
+    "protocol_path": "experiments/LAB-001-market-loom/PROTOCOL_V3.md",
+    "protocol_sha256": "d61db1ab901afefe9e41763355cf8629fa69a6d4740a19854cccc97395ee2771",
+    "config_path": "experiments/LAB-001-market-loom/frozen_config_v3.json",
+    "config_sha256": "11388074a10bc7c7ef758456a06fed13a9d9b0f5b0a16355eb1d7edb94ac49ac"
+  },
+  "paths": {
+    "hn_store": "data/raw/stream-v3/hn/first_observed.sqlite3",
+    "gdelt_cache": "data/cache/candidate_gdelt",
+    "gdelt_v3_index": "data/cache/candidate_gdelt/stream_v3_index",
+    "interim_root": "data/interim/stream-v3",
+    "processed_root": "data/processed/stream-v3",
+    "local_artifacts": "artifacts/local/stream-v3"
+  },
+  "hn": {
+    "api_base": "https://hacker-news.firebaseio.com/v0",
+    "poll_interval_seconds_max": 60,
+    "hole_retry_minutes": 10,
+    "max_new_ids_per_poll": 5000,
+    "initialize_backfill_ids": 0,
+    "cursor_advances_through_attempted_range": true,
+    "immutable_first_observed": true,
+    "causal_columns": [
+      "item_id",
+      "first_observed_at_utc",
+      "created_at_utc",
+      "item_type",
+      "author_id",
+      "title_first_seen",
+      "text_first_seen",
+      "url_first_seen",
+      "parent_id",
+      "dead_first_seen",
+      "deleted_first_seen",
+      "payload_sha256"
+    ],
+    "prohibited_causal_fields": [
+      "score",
+      "descendants",
+      "top_rank",
+      "best_rank",
+      "front_page_rank"
+    ]
+  },
+  "entity_association": {
+    "rule": "reuse D-014/D-016 safe_surface_hit on combined first-observed title/text plus first-observed URL",
+    "ticker_only_matcher_added": false,
+    "model_entity_id": "sha256('LAB-001-v3|' + ticker)[:16]"
+  },
+  "normalized_record": {
+    "fields": [
+      "source_class",
+      "source_record_id",
+      "first_observed_at_utc",
+      "entity_ticker",
+      "model_entity_id",
+      "origin_id",
+      "text_surface",
+      "url",
+      "canonical_content_hash",
+      "provenance_id"
+    ]
+  },
+  "gdelt": {
+    "reuse_raw_cache": true,
+    "v3_sidecar_keeps": [
+      "source_zip_bytes",
+      "source_zip_sha256",
+      "stamp",
+      "source",
+      "url",
+      "page_title",
+      "source_record_id",
+      "canonical_content_hash",
+      "matched_tickers"
+    ],
+    "authoritative_raw": "GDELT GKG ZIP"
+  },
+  "dedup": {
+    "exact_content_hash": "sha256(normalize_headline(text_surface))",
+    "blank_text_fallback": "sha256(source_class|source_record_id)",
+    "scope": "per_entity",
+    "keep": "earliest causal record",
+    "feature_views": {
+      "content_view": "exact-deduped records for mention/growth/news/community counts and near-duplicate clustering",
+      "provenance_view": "all causal matched records for unique origins, cross-leg presence, active ticks, and silence bins"
+    },
+    "near_duplicate": {
+      "algorithm": "token_trigram_jaccard",
+      "threshold": 0.8,
+      "lookback_hours": 24,
+      "representative": "earliest_record",
+      "tie_break": "higher_jaccard_then_lexicographically_lower_representative_source_record_id"
+    }
+  },
+  "ticks": {
+    "cadence_minutes": 15,
+    "record_assignment": "first boundary >= first_observed_at_utc",
+    "exact_boundary_inclusive": true,
+    "all_entity_ticks_exist": true,
+    "active_trailing_minutes": 60
+  },
+  "feature_warmup": {
+    "bins": 96,
+    "minutes": 1440,
+    "model_visible_history_ticks": 8,
+    "shakedown_may_seed_first_scientific_tick": true,
+    "shakedown_ticks_are_scientific": false
+  },
+  "feature_schema": [
+    "log_mentions_15m",
+    "log_mentions_60m",
+    "growth_15m",
+    "acceleration_15m",
+    "log_unique_origins_60m",
+    "origin_growth_60m",
+    "log_news_mentions_60m",
+    "log_community_mentions_60m",
+    "cross_leg_count_60m",
+    "duplicate_ratio_60m",
+    "novelty_ratio_60m",
+    "silence_fraction_24h"
+  ],
+  "scaling_in_s20": false,
+  "reference_firewall": {
+    "calendar_derived_only": true,
+    "holdout_labels_loadable_in_training_or_tuning": false,
+    "prohibited_bundle_keys": [
+      "detector",
+      "score",
+      "route",
+      "watch",
+      "code",
+      "fly",
+      "sec_anchor",
+      "market_price",
+      "market_return"
+    ]
+  },
+  "shakedown": {
+    "hours": 24,
+    "excluded_from_scientific_splits": true,
+    "hn_max_poll_gap_minutes": 60,
+    "expired_holes_allowed": 0,
+    "gdelt_missing_bin_fraction_max": 0.01,
+    "require_complete_monotonic_grid": true,
+    "requires_committed_D037_checkpoint": true
+  },
+  "epoch_manifest": {
+    "path": "experiments/LAB-001-market-loom/manifests/collection_epoch_v3.json",
+    "t0": "next_00_00_utc_after_passing_shakedown_checkpoint",
+    "write_once": true,
+    "posthoc_date_replacement": false,
+    "posthoc_extension": false
+  },
+  "s20_cli_commands": [
+    "status",
+    "probe-hn",
+    "hn-init",
+    "hn-poll-once",
+    "collect-loop",
+    "fetch-gdelt-window",
+    "build-raw-features",
+    "build-reference-bundles",
+    "check-integrity",
+    "check-shakedown",
+    "freeze-epoch"
+  ],
+  "prohibited_s20_cli_commands": [
+    "train",
+    "tune",
+    "benchmark",
+    "inspect-holdout-performance"
+  ]
+}

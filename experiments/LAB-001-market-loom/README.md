@@ -1,6 +1,6 @@
 # LAB-001 — Market Loom Detector
 
-**Status:** S20 — EXPERIMENT_LOCKED / Protocol v3 locked under D-036.
+**Status:** S20 — EXPERIMENT_LOCKED / Protocol v3 locked under D-036; implementation v3 frozen under D-037; 24-hour shakedown pending.
 
 ## Purpose
 
@@ -11,7 +11,8 @@ The business target is the newsroom Cost–Time–Quality frontier for a pipelin
 ## Active frozen contract
 
 - `PROTOCOL_V3.md` — active human-readable stream-first contract.
-- `frozen_config_v3.json` — active machine-readable contract.
+- `frozen_config_v3.json` — active machine-readable scientific contract.
+- `IMPLEMENTATION_SPEC_V3.md` / `implementation_config_v3.json` — D-037 frozen S20 collection/replay implementation contract.
 - `S10_SIGNAL_DISCOVERY_REDESIGN_V4.md` / `signal_discovery_redesign_plan_v4.json` — D-035 owner-intent parent artifacts.
 - `PROTOCOL_V2.md` / `frozen_config_v2.json` — audit/reusable infrastructure only; not authorized for future benchmark execution.
 
@@ -27,12 +28,15 @@ Protocol v3 freezes:
 ## S20 boundary
 
 Allowed now:
-- freeze Protocol-v3 implementation details without changing scientific semantics;
-- implement the GDELT/Hacker News collectors and causal replay store;
-- implement normalization/entity matching/dedup/tick-grid/feature/integrity pipelines;
-- implement blind-reference storage and holdout-firewall scaffolding;
-- run the excluded 24-hour collector shakedown;
-- after shakedown success, freeze `collection_epoch_v3.json` and begin the fixed 28-day prospective collection.
+- use the D-037 frozen S20 collector/replay harness without changing its scientific semantics;
+- after the D-037 checkpoint is committed, initialize the prospective no-backfill HN cursor once;
+- run the excluded 24-hour collector shakedown and integrity checks;
+- after shakedown success only, freeze `collection_epoch_v3.json` and begin the fixed 28-day prospective collection.
+
+S20 CLI entry point:
+`PYTHONPATH=src python -m labflybain.poc_cli_v3`
+
+The CLI contains collection/integrity commands only; no training or benchmark command exists.
 
 Not allowed now:
 - model training or tuning;
