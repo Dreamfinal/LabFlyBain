@@ -2,10 +2,10 @@
 schema_version: 1
 lab: LabFlyBain
 active_experiment: LAB-001-market-loom
-state_id: S20
-state: EXPERIMENT_LOCKED
-status: episode_build_resumable
-last_updated: 2026-10-01T21:16:00+07:00
+state_id: S10
+state: LAB_READY
+status: redesign_required_signal_discovery
+last_updated: 2026-10-01T21:28:45+07:00
 repo: Dreamfinal/LabFlyBain
 local_path: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 ---
@@ -14,11 +14,11 @@ local_path: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 
 ## Objective now
 
-D-034 adds deterministic local GDELT sidecar indexing and progress visibility on top of the D-033 resumable episode build. Live SEC acquisition remains complete and pinned at 302 official target candidates (84 development, 113 tuning, 105 holdout); the owner contact identity was used only in the SEC request header and is not persisted in repo config/manifests.
+D-035 materially corrects LAB-001 back to the owner’s actual business objective: continuously scan broad free investment-information streams, let a cheap Code/Fly detector discover emergent signal without knowing future labels, and route only promising candidates to expensive semantic/editorial AI for investigation and possible article writing.
 
-The performance bottleneck was operational, not scientific: the interrupted run had already cached 4,660 GKG ZIP files totaling about 49 GB, and repeated parsing of the same ~10 MB archives per ticker/candidate dominated runtime. Each cached GKG ZIP may now be parsed once into an ignored local sidecar containing the frozen D-014 matches for all ten issuers plus the source ZIP hash/size. Subsequent episode checks reuse the sidecar without changing source evidence or selection semantics.
+Protocol v2 is preserved for audit/reuse but is no longer authorized for future benchmark execution because its SEC-conditioned positive/negative episode construction preselects where the detector should look. Stop the v2 episode build. The 302 acquired SEC current-report candidates remain valid hidden auxiliary evaluation anchors only; they must not select detector inputs/candidate windows or define the primary newsworthy universe.
 
-Episode construction remains resumable by deterministic split × issuer shards. Progress callbacks now expose target/negative scans so long-running work is visible. No training, tuning, benchmark, holdout model-performance inspection, Recall/NTAR, or final Cost-Time-Quality calculation has occurred.
+Return to S10. Preserve existing GDELT cache, D-014 matcher, sidecar index, SEC manifests, and compatible ingestion/feature infrastructure. The next task is Protocol v3 design: stream-first candidate construction, bounded free news/social/official source mix, independent hidden editorial-worthiness/reference labeling, Code/Fly/LLM-everything/Code→LLM/Fly→LLM comparators, and frozen Cost-Time-Quality/leakage/stop criteria. No training, tuning, benchmark, holdout model-performance inspection, Recall/NTAR, or final Cost-Time-Quality result exists.
 
 ## Completed
 
@@ -57,40 +57,42 @@ Episode construction remains resumable by deterministic split × issuer shards. 
 - D-033 checkpoints successful live SEC acquisition: 302 official candidates across the frozen splits (84 development, 113 tuning, 105 holdout). The first monolithic GDELT episode build was interrupted before a final episode plan existed. Episode construction is now resumable by deterministic split × issuer shards pinned to the frozen config and SEC target-manifest hashes; bounded GDELT download concurrency changes transport only.
 - D-034 adds ignored per-stamp GDELT POC sidecar indexes and visible progress callbacks. The index pins each source ZIP hash/size and stores the frozen D-014 matches for all ten issuers, eliminating repeated ZIP parsing without changing evidence or selection semantics.
 - `feature_schema_v2.json` pins the six-feature schema to the frozen Protocol v2 config. The v2 code path keeps v1 loaders/features intact and adds deterministic GDELT/episode/scaling helpers plus the BABA 6-K current-report support.
-- experiments/LAB-001-market-loom/S10_SOURCE_UNIVERSE_REDESIGN.md remains historical context for the old production-like branch; `S10_POC_REDESIGN_V3.md`, `PROTOCOL_V2.md`, and `IMPLEMENTATION_SPEC_V2.md` control the current POC branch.
-- The full unittest suite passes 121 tests at the D-033 resumable-episode checkpoint.
+- D-035 returns LAB-001 from S20 to S10 and freezes the stream-first owner intent in `signal_discovery_redesign_plan_v4.json` / `S10_SIGNAL_DISCOVERY_REDESIGN_V4.md`. Protocol v2 and its episode machinery become audit/reusable infrastructure only; SEC 302 becomes hidden auxiliary evaluation evidence.
+- Historical S10/S20 artifacts remain audit context. The v4 signal-discovery redesign artifacts control the active branch until Protocol v3 is frozen.
+- The full unittest suite passes 125 tests at the D-035 S20→S10 stream-first redesign checkpoint, including four tests that enforce the no-SEC-sampling boundary and Protocol v2 audit-only status.
 
 ## Current constraints / risks
 
-- `PROTOCOL_V2.md` and `frozen_config_v2.json` are now frozen. Any material change to source, universe, labels, episode construction, feature schema, splits, competitors, metrics, or stop criteria requires returning to S10/S20 and recording a new decision before final benchmark work.
-- The POC universe is fixed at INTC, GILD, GOOG, BABA, BA, DIS, T, WMT, FDX, MU.
-- The investment-news rule remains the existing D-014 PAGE_TITLE/decoded-URL surface matcher. Do not add post-hoc aliases or raw ticker substring matching.
-- GDELT 15-minute observation time is the frozen POC causal clock.
-- Development/tuning/holdout are frozen to calendar years 2018/2019/2020.
-- BABA uses the protocol's separately reported 6-K target class; the other issuers use item-filtered non-amendment 8-K events.
-- Live SEC acquisition is complete and pinned by `poc-v2-sec-sources.json` / `poc-v2-sec-targets.json`. Do not reacquire SEC unless those manifests are invalidated.
-- The local S20 implementation is complete through dataset orchestration: config/episode/feature helpers, SEC 8-K/6-K candidate acquisition, GDELT pairing, selected-positive SEC header verification, development-only scaling, and dataset-integrity validation are implemented and tested.
-- Episode construction now checkpoints one split × issuer shard. A retry must reuse valid completed shards rather than restart the full 302-event scan.
-- Bounded GDELT download concurrency is transport-only; do not change tick/order/matcher/dedup/missing/pair-selection semantics.
-- `poc_cli_v2.py` intentionally exposes only dataset-construction/integrity commands; it contains no train/tune/benchmark command.
-- No model training, tuning, holdout model-performance inspection, benchmark execution, final Recall/NTAR, or final Cost-Time-Quality computation is authorized in S20.
-- POC results must not be presented as production source readiness, 100-issuer scalability, or production licensing readiness.
+- `signal_discovery_redesign_plan_v4.json` and `S10_SIGNAL_DISCOVERY_REDESIGN_V4.md` now control the active LAB-001 redesign intent.
+- Protocol v2 / `frozen_config_v2.json` / `IMPLEMENTATION_SPEC_V2.md` are audit/reusable infrastructure only and are not authorized for future benchmark execution.
+- Do not continue SEC-conditioned episode construction, matched-negative completion, or mass GDELT acquisition solely to finish the v2 plan.
+- The owner POC source gates remain only: investment relevance and $0 mandatory source/API/license access. Source terms must still be obeyed.
+- Stream-first means Code/Fly must inspect causal information activity before hidden labels; SEC/official events, future market data, editorial labels, and detector outcomes must not decide what stream regions the detector sees.
+- The 302 acquired SEC target candidates are preserved as hidden auxiliary evaluation anchors only.
+- Existing GDELT cache, D-014 matcher, sidecar indexes, acquisition/provenance code, and compatible temporal feature primitives may be reused.
+- Protocol v3 must define a bounded free source mix that covers news and evaluates the minimum viable social/community leg; official/primary sources may be input and/or hidden anchors only under explicit causal rules.
+- The central unresolved S10 design problem is an unbiased, reproducible hidden reference for whether a stream region contains an investment story worth editorial investigation/writing.
+- No Code/LLM/Fly model has been trained, tuned, or benchmarked. No final Recall/NTAR/latency/cost/quality result exists.
 
 ## Exact next action
 
-Remain in S20 under D-033 with status episode_build_resumable.
+Remain in S10 under D-035 with status redesign_required_signal_discovery.
 
-1. Keep the completed SEC source/target manifests; do not repeat SEC acquisition.
-2. Run resumable episode construction with GDELT missing-bin acquisition. Each split × issuer shard must checkpoint independently.
-3. If the process/session is interrupted, rerun the same episode-build command; valid shards pinned to the same config/target hashes must be reused.
-4. Merge the final `poc-v2-episode-plan.json` only after all required shards are present.
-5. Inspect only pair counts and the frozen holdout-sufficiency gate.
-6. Then verify selected SEC acceptance headers, materialize six-feature files, fit the scaler on development only, and run dataset integrity.
-7. If integrity and holdout sufficiency pass, evaluate S30. If holdout sufficiency fails, return to S10 as inconclusive without a FlyBrain verdict.
-8. Do not train, tune, benchmark, or inspect model performance in S20.
+1. Treat `signal_discovery_redesign_plan_v4.json` and `S10_SIGNAL_DISCOVERY_REDESIGN_V4.md` as the controlling owner-intent artifacts.
+2. Define the stream-first candidate unit without SEC/hidden-label conditioning, likely an entity/topic/cluster × causal time-window representation.
+3. Reuse GDELT for the existing news leg and perform only bounded discovery needed to evaluate one credible $0 social/community leg; define any official/primary leg explicitly.
+4. Design and freeze a blind editorial-worthiness / important-story reference protocol independent of detector routing. SEC 302 may be one hidden auxiliary reference, never the whole truth set.
+5. Freeze strong Code, Fly, LLM-everything, Code→LLM, and Fly→LLM competitors on equivalent permitted inputs.
+6. Freeze causal features, chronological splits, Cost-Time-Quality metrics, leakage/fairness rules, and numeric go/no-go criteria.
+7. Write/freeze Protocol v3 and machine-readable config.
+8. Only after the S10 exit gate is satisfied may LAB-001 return to S20.
 
 ## Read next
 
+- journal/2026-10-01-s20-to-s10-stream-first-correction.md
+- experiments/LAB-001-market-loom/S10_SIGNAL_DISCOVERY_REDESIGN_V4.md
+- experiments/LAB-001-market-loom/signal_discovery_redesign_plan_v4.json
+- DECISIONS.md (especially D-035)
 - journal/2026-10-01-s20-gdelt-sidecar-index.md
 - DECISIONS.md (especially D-034)
 - journal/2026-10-01-s20-sec-checkpoint-resumable-episodes.md

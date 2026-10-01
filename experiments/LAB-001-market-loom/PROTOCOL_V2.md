@@ -2,9 +2,11 @@
 
 ## Status
 
-**Locked for S20 after D-030.**
+**Audit-only after D-035. Not authorized for future benchmark execution.**
 
-This protocol implements the D-029 POC-first redesign. It does not modify or overwrite protocol v1.0. The old `PROTOCOL.md` remains an audit artifact.
+This protocol was locked under D-030 and implemented through D-034, but D-035 materially corrected LAB-001 back to stream-first signal discovery. Its SEC-conditioned episode sampling is no longer the active experiment contract. Preserve this file as audit/reusable infrastructure evidence; Protocol v3 must be designed and frozen in S10 before LAB-001 re-enters S20.
+
+This protocol implemented the D-029 POC-first redesign. It does not modify or overwrite protocol v1.0. The old `PROTOCOL.md` remains an audit artifact.
 
 Machine-readable freeze:
 - `experiments/LAB-001-market-loom/frozen_config_v2.json`

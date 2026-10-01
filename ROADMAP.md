@@ -103,7 +103,7 @@ This is intentionally the easiest/highest-potential field for the fly approach.
 
 Question:
 
-> Can a fly looming/reflex-style circuit detect rapidly emerging investment-news events in a noisy temporal stream at a useful Cost–Time–Quality tradeoff?
+> Can a fly looming/reflex-style circuit continuously scan a noisy investment-information stream, discover emerging signals worth editorial attention, and route them to expensive reasoning at a useful Cost–Time–Quality tradeoff?
 
 The analogy is:
 - a physical object rapidly expanding toward a fly = a market/news event rapidly growing across sources;
@@ -125,7 +125,7 @@ Candidate structured temporal features include:
 - novelty;
 - appearance of authoritative/official sources.
 
-Protocol v1.0's 12-feature schema is preserved for audit only. Under D-029, LAB-001 is being redesigned as a smaller POC and protocol v2 will freeze a simplified causal feature schema before S20.
+Protocol v1.0 and Protocol v2 are preserved for audit only. D-035 invalidates Protocol v2 for future benchmark execution because SEC-conditioned episode sampling preselects where the detector should look. Protocol v3 must freeze a stream-first candidate unit, causal feature schema, hidden editorial-worthiness/reference protocol, source mix, competitors, and Cost–Time–Quality criteria before S20.
 
 ### Planned outputs
 
@@ -134,14 +134,16 @@ A small operational state such as:
 - WATCH;
 - ALERT / SEND_TO_REASONER.
 
-The v1.0 operational outputs and alert rules remain audit reference only. Protocol v2 must re-freeze the POC outputs/alert rules before S20.
+The v1.0/v2 operational outputs and alert rules remain audit reference only. Protocol v3 must freeze the stream-first IGNORE/WATCH/ROUTE semantics before S20.
 
 ### Planned competitors
 
+Protocol v3 must compare equivalent permitted inputs across:
 - strong classical temporal/change detector;
-- LLM baseline;
-- fly biological circuit;
-- hybrid fly → LLM.
+- fly biological/connectome or fly-inspired detector;
+- LLM-everything semantic reference path;
+- Code → LLM hybrid;
+- Fly → LLM hybrid.
 
 A reduced fly-inspired path may be added only if protocol rules make the comparison interpretable.
 
@@ -279,12 +281,12 @@ Must lock:
 - dev/tuning/holdout split;
 - numeric go/no-go criteria.
 
-**Status:** completed again under D-030. The POC-first Protocol v2 is frozen and LAB-001 has advanced to S20.
+**Status:** current again under D-035. LAB-001 returned from S20 to S10 because the owner clarified the experiment must be stream-first signal discovery/routing rather than SEC-conditioned event detection. Protocol v3 is not yet frozen.
 
 ### S20 — EXPERIMENT_LOCKED
 Protocol is frozen. Build data/harness exactly to the protocol.
 
-**Status:** current. Protocol v2.0 POC is frozen under D-030, deterministic implementation semantics under D-031, offline orchestration under D-032, and live SEC acquisition plus resumable split×issuer episode checkpointing under D-033. Episode construction is in progress; retries reuse completed shards.
+**Status:** exited under D-035. Protocol v2 is audit-only and its SEC-conditioned episode build is stopped. Reusable SEC/GDELT infrastructure and evidence are preserved while Protocol v3 is redesigned in S10.
 
 ### S30 — DATA_READY
 Dataset, labels, temporal ordering, and split integrity are validated.
@@ -323,13 +325,13 @@ Canonical repository:
 - Local: `C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain`
 
 Current state:
-- **S20 — EXPERIMENT_LOCKED / episode_build_resumable**;
-- D-029 redesigns LAB-001 as a POC-first experiment, D-030 freezes Protocol v2.0, D-031 freezes deterministic implementation semantics, D-032 completes offline orchestration, and D-033 checkpoints live SEC acquisition plus resumable episode construction;
-- the POC source is the existing GDELT GKG 15-minute observation stream with the fixed original ten-company pilot and existing D-014 surface matcher;
-- development/tuning/final-holdout are frozen to 2018/2019/2020;
-- live SEC acquisition is complete with 302 official candidates across the frozen splits; requester contact details are not stored in repo config/manifests;
-- episode construction now checkpoints one split × issuer shard and resumes valid shards after interruption;
-- selected-positive SEC verification, six-feature materialization, development-only scaling, and dataset integrity checks remain the next S20 stages after the final episode plan exists;
+- **S10 — LAB_READY / redesign_required_signal_discovery**;
+- D-035 materially corrects LAB-001 back to stream-first signal discovery/routing and invalidates Protocol v2 for future benchmark execution;
+- the business task is to watch broad free investment-information streams, let Code/Fly discover emerging signal without hidden labels, and route only promising candidates to expensive semantic/editorial AI;
+- the two owner source gates remain investment relevance and $0 mandatory source/API/license access;
+- the 302 acquired SEC candidates are preserved as hidden auxiliary evaluation anchors only, never as candidate selection or detector input;
+- existing GDELT cache, D-014 matcher, sidecar indexes, and acquisition infrastructure are preserved for reuse, but the SEC-conditioned v2 episode build is stopped;
+- Protocol v3 must still freeze the stream-first candidate unit, bounded news/social/official source mix, independent hidden editorial-worthiness/reference protocol, competitors, metrics, splits/leakage rules, and numeric go/no-go criteria;
 - no Code/LLM/Fly model has been trained, tuned, or benchmarked;
 - no final performance, latency, quality, or cost claim exists yet.
 

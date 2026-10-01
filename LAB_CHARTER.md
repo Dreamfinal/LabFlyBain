@@ -20,6 +20,6 @@ Where, if anywhere, can a fly connectome or fly-inspired neural mechanism replac
 
 ## Initial candidate
 
-LAB-001 tests temporal emergence / looming-like event detection from structured signals before semantic reasoning.
+LAB-001 tests stream-first temporal emergence / looming-like signal discovery from structured investment-information activity before semantic reasoning. The cheap detector should continuously allocate attention across noisy news/social/official streams and route only promising candidates to the expensive editor/reasoner.
 
-No experiment implementation is authorized until the protocol is locked in state S20.
+No experiment implementation is authorized until the active protocol is locked in state S20.

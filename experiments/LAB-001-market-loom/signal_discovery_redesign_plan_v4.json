@@ -1,0 +1,103 @@
+{
+  "schema_version": 4,
+  "experiment": "LAB-001-market-loom",
+  "state": "S10_LAB_READY_redesign_required",
+  "decision": "D-035",
+  "frozen_at": "2026-10-01T21:28:45+07:00",
+  "status": "owner_intent_frozen_before_protocol_v3",
+  "owner_business_goal": "Continuously scan broad free investment-information streams, including news, social/community, and official sources, detect emergent signal cheaply, and route only promising candidates to expensive semantic/editorial AI for investigation and possible article production.",
+  "owner_hard_gates": {
+    "investment_relevance": true,
+    "mandatory_source_access_fee_usd": 0
+  },
+  "core_detector_role": {
+    "input": "causal temporal stream features derived from the live-or-replayed information stream",
+    "output": ["IGNORE", "WATCH", "ROUTE"],
+    "must_discover_signal_from_stream_itself": true,
+    "must_not_receive_hidden_ground_truth_or_future_outcomes": true,
+    "semantic_article_writing_is_downstream": true
+  },
+  "material_correction": {
+    "protocol_v2_execution_status": "invalidated_for_future_benchmark_execution_audit_only",
+    "reason": "Protocol v2 conditioned candidate construction on pre-known SEC events and capped/paired event episodes. That tests detection around selected anchors rather than whether the cheap detector independently discovers what deserves editorial attention from the stream.",
+    "prohibited_for_v3": [
+      "use SEC events to select what the detector is allowed to inspect",
+      "select at most five SEC positives per issuer as the detector sampling frame",
+      "require a matched negative episode for a stream region to be evaluated",
+      "filter evaluation to events already known to be source-observable before the detector runs",
+      "expose SEC labels, future market outcomes, editorial labels, or detector-derived labels as detector inputs"
+    ]
+  },
+  "preserved_evidence_and_infrastructure": {
+    "sec_target_manifest": {
+      "path": "experiments/LAB-001-market-loom/manifests/poc-v2-sec-targets.json",
+      "candidate_count": 302,
+      "role_v3": "hidden auxiliary evaluation anchors only; never candidate generation or sampling"
+    },
+    "gdelt": {
+      "role_v3": "reusable free investment-news stream component",
+      "existing_D014_surface_matcher_reusable": true,
+      "local_cache_reusable": true,
+      "sidecar_index_reusable": true
+    },
+    "protocol_v2_code": "reusable infrastructure only where semantics remain compatible; no v2 benchmark contract survives automatically",
+    "prior_decisions": "D-012 through D-034 remain immutable audit history under the contracts that produced them"
+  },
+  "protocol_v3_design_requirements": {
+    "stream_first": true,
+    "source_classes_to_cover": [
+      "news",
+      "social_or_community",
+      "official_or_primary"
+    ],
+    "source_selection_rule": "Use only free investment-relevant sources; do not revive production-scale 100-issuer or paid-source gates for this POC.",
+    "candidate_generation": "Candidates must emerge from the stream itself through deterministic clustering/entity/topic/time-window construction frozen before benchmark outcomes.",
+    "cheap_detectors": [
+      "strong classical temporal/statistical baseline",
+      "fly/connectome or fly-inspired detector"
+    ],
+    "expensive_reasoning_paths": [
+      "LLM-everything reference path",
+      "code-to-LLM hybrid",
+      "fly-to-LLM hybrid"
+    ],
+    "evaluation_must_answer": [
+      "How much of the incoming stream can be skipped before expensive reasoning?",
+      "Among routed candidates, how often is there a real investment-news story worth investigating or writing?",
+      "How many independently defined important stories are missed?",
+      "How early is useful signal detected?",
+      "What are Cost, Time, and Quality tradeoffs versus strong code and LLM-everything?"
+    ],
+    "hidden_evaluation_sources": [
+      "blind editorial-worthiness labels defined independently of detector routing",
+      "SEC/official events as auxiliary anchors where applicable",
+      "other independently frozen reference-event sets if justified before benchmark"
+    ],
+    "critical_open_design_question": "Define an unbiased, reproducible hidden editorial-worthiness/important-story reference protocol without using detector outputs to decide what gets labeled."
+  },
+  "anti_loop_rules": {
+    "do_not_resume": [
+      "open-ended search for a production-perfect news architecture",
+      "100-issuer source qualification",
+      "SEC-conditioned episode construction",
+      "mass GDELT downloads solely to complete the invalidated v2 episode plan"
+    ],
+    "bounded_source_work": "Protocol v3 should reuse GDELT for the news leg and perform only bounded discovery needed to add a free social/community leg and, if useful, an official/primary leg.",
+    "no_benchmark_until_v3_locked": true
+  },
+  "state_transition": {
+    "from": "S20_EXPERIMENT_LOCKED",
+    "to": "S10_LAB_READY",
+    "status": "redesign_required_signal_discovery",
+    "reason": "The owner clarified the real task and it materially changes candidate construction, labels, evaluation, and competitor semantics."
+  },
+  "exact_next_action": [
+    "Design and freeze Protocol v3 around unconditioned stream-first signal discovery and routing.",
+    "Define the stream/candidate unit: entity/topic/cluster/time-window representation created without hidden labels.",
+    "Define a bounded free source mix that includes the existing GDELT news leg and evaluates one social/community leg; official sources may serve as stream input and/or hidden anchors depending on causality.",
+    "Define blind editorial-worthiness labeling/reference construction independently of detector outputs.",
+    "Freeze Code, Fly, LLM-everything, Code-to-LLM, and Fly-to-LLM comparators.",
+    "Freeze Cost-Time-Quality metrics, split/leakage rules, and numeric go/no-go criteria.",
+    "Only then may LAB-001 re-enter S20."
+  ]
+}
