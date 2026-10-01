@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "experiment": "LAB-001-market-loom",
+  "state": "S10_LAB_READY_redesign_required",
+  "decision_refs": ["D-014", "D-015", "D-016"],
+  "name": "fnspid_development_anchor_registry_v1",
+  "purpose": "Freeze a scalable development-only issuer-name/alias registry policy before broad GDELT coverage inspection.",
+  "candidate_pool": {
+    "source": "FNSPID normalized development-period ticker stream",
+    "source_manifest": "experiments/LAB-001-market-loom/manifests/fnspid-source.json",
+    "ingestion_manifest": "experiments/LAB-001-market-loom/manifests/fnspid-ingestion.json",
+    "development_start_utc": "2018-01-01T00:00:00+00:00",
+    "development_end_exclusive_utc": "2021-01-01T00:00:00+00:00",
+    "minimum_development_articles": 500,
+    "raw_pool_rule": "Include every FNSPID ticker with at least the minimum development-period article count before applying identity/alias safety gates.",
+    "ranking": ["development_article_count_desc", "ticker_asc"],
+    "forbidden_selection_inputs": [
+      "GDELT evidence from 2021 or later",
+      "model performance",
+      "future market outcomes"
+    ]
+  },
+  "identity_alias_policy": {
+    "identity_key": "FNSPID development ticker",
+    "automatic_evidence": "Repeated company-name text immediately preceding an explicit same-ticker parenthetical marker in 2018-2020 FNSPID titles.",
+    "supported_parenthetical_markets": ["NASDAQ", "NYSE", "AMEX", "NYSEMKT"],
+    "max_name_tokens": 6,
+    "minimum_primary_anchor_count": 4,
+    "minimum_secondary_anchor_count": 3,
+    "minimum_secondary_support_fraction_of_primary": 0.08333333333333333,
+    "require_multiword_family": true,
+    "automatic_family_root_relation": "equal_noncorporate_root_tokens",
+    "substantive_root_extension_policy": "do_not_auto_promote; require explicit mapping and effective interval",
+    "possible_identity_shift_policy": "fail_closed_when_a_disjoint_supported_name_family_survives_safety_filters",
+    "collision_policy": "disable_every_normalized_alias_shared_by_multiple tickers; exclude a ticker if no safe alias remains",
+    "single_token_policy": {
+      "requires_multiword_same_root_family": true,
+      "automatic_title_matching": "disabled",
+      "manual_legacy_title_matching": "existing_D014_D016_guard_only",
+      "decoded_url_path_matching": false,
+      "organization_field_matching": false
+    },
+    "multiword_policy": {
+      "title_matching": "normalized_token_boundary",
+      "decoded_url_path_matching": "normalized_token_boundary",
+      "organization_field_matching": "exact_normalized_name"
+    },
+    "subsidiaries": "never_auto_promote; require explicit parent mapping and effective interval",
+    "former_names": "never_auto_promote; aliases with added or changed substantive root tokens require explicit mapping and effective interval",
+    "blocked_entity_tokens": [
+      "etf", "fund", "funds", "index", "trust", "notes", "note", "portfolio"
+    ],
+    "blocked_provider_tokens": [
+      "ishares", "spdr", "proshares", "direxion", "vaneck", "wisdomtree",
+      "powershares", "ultrapro", "ultrashort"
+    ],
+    "blocked_narrative_tokens": [
+      "up", "down", "flat", "buy", "sell", "beat", "beats", "miss", "misses",
+      "rise", "rises", "fall", "falls", "jump", "jumps", "slump", "slumps",
+      "becomes", "enters", "why", "will", "can", "should", "could", "ahead",
+      "after", "before", "available", "oversold", "undervalued", "overvalued",
+      "cards", "expect", "expects", "estimate", "estimates", "surging", "soaring",
+      "plunging", "gains", "gain", "drops", "drop", "slides", "rallies", "rally",
+      "top", "best", "worst", "reasons", "reason", "worth", "investors", "investor"
+    ],
+    "blocked_finance_tokens": [
+      "stock", "stocks", "share", "shares", "option", "options", "etf", "etfs",
+      "fund", "funds", "index", "sector", "yield", "dividend", "earnings",
+      "analyst", "analysts", "rating", "report"
+    ],
+    "ambiguous_single_token_denylist": [
+      "energy", "tech", "technology", "financial", "financials", "healthcare",
+      "materials", "utilities", "industrials", "consumer", "retail", "gold",
+      "silver", "oil", "gas", "market", "markets", "key", "gap", "target",
+      "block", "snap", "visa", "oracle", "meta", "ford", "apple", "amazon"
+    ],
+    "corporate_stop_tokens_for_root_check": [
+      "inc", "corp", "corporation", "company", "co", "ltd", "limited", "plc",
+      "group", "holdings", "holding", "nv", "sa", "ag", "lp", "llc", "the",
+      "and", "of"
+    ],
+    "legacy_guard_policy": "The ten D-014/D-016 pilot issuers keep their existing hand-reviewed alias and special surface guards; automatic evidence may not weaken those guards."
+  },
+  "topicality_contract": {
+    "name": "surface_required_v1",
+    "primary_stream_requires_surface": true,
+    "org_only_policy": "exclude_from_primary_stream_retain_as_diagnostic",
+    "multi_issuer_rows": "allowed_when_each_issuer_independently_passes_surface_rule"
+  },
+  "qualification_contract": {
+    "source": "experiments/LAB-001-market-loom/gdelt_qualification_config.json",
+    "thresholds_must_match_D016": true,
+    "later_period_selection_effect": "none",
+    "fail_closed": "If fewer than 100 defensible issuers qualify, remain in S10 and redesign source/universe scope; do not relax D-016 gates."
+  },
+  "interpretation_limit": "This policy constructs a development-only GDELT feasibility registry. It does not replace a final authoritative ticker-to-CIK universe freeze, does not pin GDELT, and is not benchmark evidence."
+}

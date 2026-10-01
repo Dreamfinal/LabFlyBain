@@ -10,6 +10,7 @@ from typing import Iterable
 
 from .common import sha256_file, write_json_atomic
 from .gdelt_probe import ISSUERS, association_hits, fetch_gkg, iter_gkg_rows
+from .gdelt_registry import RegistryMatcher, load_registry
 
 
 SURFACE_STRATA = ("org_and_surface", "surface_only")
@@ -62,6 +63,43 @@ def association_stratum(*, org_hit: bool, surface_hit: bool) -> str | None:
     return None
 
 
+def _resolve_repo_relative(config_path: Path, value: str) -> Path:
+    candidate = Path(value)
+    if candidate.is_absolute() or candidate.exists():
+        return candidate
+    resolved = config_path.resolve()
+    for parent in (resolved.parent, *resolved.parents):
+        if (parent / "AGENTS.md").exists():
+            return parent / candidate
+    return candidate
+
+
+def _registry_matcher(config: dict, config_path: Path) -> RegistryMatcher | None:
+    pool = config["candidate_pool"]
+    registry_value = pool.get("alias_registry_path")
+    if not registry_value:
+        return None
+    registry_path = _resolve_repo_relative(config_path, registry_value)
+    if not registry_path.exists():
+        raise ValueError(f"missing alias registry: {registry_path}")
+    expected_hash = pool.get("alias_registry_sha256")
+    if expected_hash and sha256_file(registry_path) != expected_hash:
+        raise ValueError("alias registry hash does not match frozen config")
+    registry = load_registry(registry_path)
+    tickers = list(pool["tickers"])
+    unknown = sorted(set(tickers).difference(registry.get("entries", {})))
+    if unknown:
+        raise ValueError(f"candidate pool contains issuers absent from registry: {unknown}")
+    ineligible = sorted(
+        ticker
+        for ticker in tickers
+        if not registry["entries"][ticker].get("registry_eligible")
+    )
+    if ineligible:
+        raise ValueError(f"candidate pool contains ineligible registry entries: {ineligible}")
+    return RegistryMatcher(registry, tickers)
+
+
 def load_config(path: Path) -> dict:
     payload = json.loads(path.read_text(encoding="utf-8"))
     calendar = payload["development_calendar"]
@@ -82,9 +120,14 @@ def load_config(path: Path) -> dict:
     if calendar["requested_bins"] != expected_bins:
         raise ValueError("development requested_bins does not match frozen grid")
     pool = payload["candidate_pool"]["tickers"]
-    unknown = sorted(set(pool).difference(ISSUERS))
-    if unknown:
-        raise ValueError(f"candidate pool contains issuers without frozen aliases: {unknown}")
+    if payload["candidate_pool"].get("alias_registry_path"):
+        _registry_matcher(payload, path)
+    else:
+        unknown = sorted(set(pool).difference(ISSUERS))
+        if unknown:
+            raise ValueError(
+                f"candidate pool contains issuers without frozen aliases: {unknown}"
+            )
     if payload["topicality_contract"]["name"] != "surface_required_v1":
         raise ValueError("unsupported topicality contract")
     return payload
@@ -108,6 +151,7 @@ def scan_stamps(
     tickers: list[str],
     fetch_missing: bool,
     timeout: int,
+    matcher: RegistryMatcher | None = None,
 ) -> dict[str, object]:
     cache_dir.mkdir(parents=True, exist_ok=True)
     availability: dict[str, str] = {}
@@ -144,11 +188,18 @@ def scan_stamps(
         per_ticker = _empty_bin_stats(tickers)
 
         for record in iter_gkg_rows(path, stamp):
-            org_hits, surface_hits = association_hits(
-                record["org_names"],
-                record["title"],
-                record["url"],
-            )
+            if matcher is None:
+                org_hits, surface_hits = association_hits(
+                    record["org_names"],
+                    record["title"],
+                    record["url"],
+                )
+            else:
+                org_hits, surface_hits = matcher.association_hits(
+                    record["org_names"],
+                    record["title"],
+                    record["url"],
+                )
             candidate_hits = (org_hits | surface_hits).intersection(tickers)
             for ticker in candidate_hits:
                 org_hit = ticker in org_hits
@@ -343,6 +394,7 @@ def run_development_qualification(
     timeout: int,
 ) -> dict[str, object]:
     config = load_config(config_path)
+    matcher = _registry_matcher(config, config_path)
     calendar = config["development_calendar"]
     stamps = requested_stamps(
         calendar["days_utc"],
@@ -355,6 +407,7 @@ def run_development_qualification(
         tickers=config["candidate_pool"]["tickers"],
         fetch_missing=fetch_missing,
         timeout=timeout,
+        matcher=matcher,
     )
     results = aggregate_qualification(config=config, stamps=stamps, scan=scan)
     ranked = rank_qualified(results)
@@ -492,6 +545,7 @@ def run_drift_validation(
     timeout: int,
 ) -> dict[str, object]:
     config = load_config(config_path)
+    matcher = _registry_matcher(config, config_path)
     qualification = json.loads(qualification_path.read_text(encoding="utf-8"))
     qualified = list(qualification["qualified_tickers_ranked"])
     drift = config["drift_validation"]
@@ -507,6 +561,7 @@ def run_drift_validation(
         tickers=tickers,
         fetch_missing=fetch_missing,
         timeout=timeout,
+        matcher=matcher,
     )
     by_ticker: dict[str, object] = {}
     for ticker in tickers:
