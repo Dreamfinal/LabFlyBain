@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "experiment": "LAB-001-market-loom",
+  "state": "S10_LAB_READY_redesign_required",
+  "generated_at": "2026-10-01T10:48:11+07:00",
+  "purpose": "D-019 documentation/terms gate before any new candidate-source development coverage inspection.",
+  "source_screen_plan": {
+    "path": "experiments/LAB-001-market-loom/source_screen_plan.json",
+    "sha256": "453243ef7fa2c3a7ff17d1f28b470cd4a69de3b35092b87c646fa8f0e29fb4d7"
+  },
+  "evidence_boundary": {
+    "documentation_only": true,
+    "new_candidate_source_records_acquired": false,
+    "new_candidate_source_coverage_inspected": false,
+    "years_used_for_coverage_selection": [],
+    "benchmark_or_model_evidence_used": false,
+    "note": "Product/API/terms documentation was inspected only to evaluate the predeclared D-019 hard gates. No article-count or issuer-coverage result from a new source was used."
+  },
+  "local_credentials": {
+    "checked_environment_variable_presence_only": true,
+    "values_read_or_logged": false,
+    "tiingo_present": false,
+    "finnhub_present": false,
+    "eventregistry_or_newsapi_ai_present": false,
+    "newscatcher_present": false
+  },
+  "candidates": [
+    {
+      "id": "tiingo-news-api",
+      "source_class": "licensed_news_aggregator_or_wire_archive",
+      "status": "advance_to_development_schema_probe_blocked_on_credentials_and_historical_entitlement",
+      "documentation_urls": [
+        "https://www.tiingo.com/documentation/news",
+        "https://www.tiingo.com/products/news-api",
+        "https://www.tiingo.com/about/pricing",
+        "https://app.tiingo.com/tos/"
+      ],
+      "gates": {
+        "historical_chronology": {
+          "status": "pass_conditional_on_institutional_historical_entitlement",
+          "evidence": "Product documentation advertises institutional news history from the 1990s / 1995, while ordinary commercial plans expose only limited recent history. The D-019 2018-2020 screen therefore requires historical/institutional entitlement."
+        },
+        "causal_clock_and_provenance": {
+          "status": "pass_with_crawlDate_only",
+          "canonical_candidate_field": "crawlDate",
+          "clock_type": "documented_first_observed_or_feed_availability_time",
+          "evidence": "Tiingo documents crawlDate as the UTC datetime the story was added to its database and states that Tiingo always records it. publishedDate is not admissible as the primary D-019 clock because Tiingo may substitute crawler discovery time when the source omits a publication date.",
+          "rejected_primary_field": "publishedDate"
+        },
+        "independent_source_identity": {
+          "status": "pass",
+          "field": "source",
+          "evidence": "Tiingo documents source as the domain the news source is from."
+        },
+        "commercial_use": {
+          "status": "pass_conditional_on_commercial_or_institutional_contract",
+          "evidence": "Tiingo requires organizations/businesses to use a Commercial plan; API data is licensed for internal consumption, while redistribution requires separate permission. Historical news beyond normal plan limits requires sales/institutional access."
+        },
+        "scalable_issuer_association": {
+          "status": "pass_via_frozen_D017_name_registry_for_screen",
+          "method": "unchanged_D017_name_matching_on_title",
+          "evidence": "Title and URL are documented fields. Tiingo proprietary tickers are retained as diagnostic metadata only unless a source-native stable-ID/effective-dated crosswalk is separately frozen before broad coverage.",
+          "source_native_tickers_selection_effect": "none"
+        }
+      },
+      "next_action": "With an authorized Tiingo commercial/institutional token that includes 2018-2020 news history, run only the frozen-calendar development schema/provenance probe using crawlDate as available_at_utc. Do not run broad issuer coverage until the returned schema/access method is validated and a parser/association implementation is frozen."
+    },
+    {
+      "id": "finnhub-company-news",
+      "source_class": "licensed_news_aggregator_or_wire_archive",
+      "status": "hold_before_probe_causal_clock_semantics_unresolved",
+      "documentation_urls": [
+        "https://finnhub.io/docs/api/quote",
+        "https://api.finnhub.io/pricing-startups-and-enterprise"
+      ],
+      "gates": {
+        "historical_chronology": {
+          "status": "pass_at_enterprise_tier",
+          "evidence": "Enterprise pricing advertises 20 years of Company News."
+        },
+        "causal_clock_and_provenance": {
+          "status": "unresolved_hard_gate",
+          "candidate_field": "datetime",
+          "evidence": "Public API documentation labels datetime as Published time but the reviewed documentation does not define fallback, ingestion, or first-observed semantics needed by D-019."
+        },
+        "independent_source_identity": {
+          "status": "pass",
+          "field": "source",
+          "evidence": "Company News documents a news-source field and original article URL."
+        },
+        "commercial_use": {
+          "status": "pass_at_enterprise_tier",
+          "evidence": "Enterprise pricing explicitly states commercial use and redistribution right."
+        },
+        "scalable_issuer_association": {
+          "status": "pass_via_frozen_D017_name_registry_for_screen",
+          "method": "unchanged_D017_name_matching_on_headline",
+          "source_symbol_and_related_fields_selection_effect": "none_until_crosswalk_frozen"
+        }
+      },
+      "next_action": "Do not query Company News for the D-019 screen unless Finnhub supplies documentation or contractual metadata that makes the causal timestamp semantics defensible under the frozen clock contract."
+    },
+    {
+      "id": "newsapi-ai-event-registry",
+      "source_class": "open_commercially_usable_news_event_index",
+      "status": "hold_before_probe_clock_and_paid_commercial_terms_unresolved",
+      "documentation_urls": [
+        "https://newsapi.ai/plans",
+        "https://www.newsapi.ai/documentation/examples"
+      ],
+      "gates": {
+        "historical_chronology": {
+          "status": "pass",
+          "evidence": "Paid-plan documentation advertises historical article access since 2014."
+        },
+        "causal_clock_and_provenance": {
+          "status": "unresolved_hard_gate",
+          "candidate_fields": [
+            "dateTime",
+            "dateTimePub"
+          ],
+          "evidence": "Public examples expose both fields and minute-stream import/update cursors, but the reviewed documentation does not define dateTime/dateTimePub semantics or fallback behavior precisely enough to select a frozen causal clock."
+        },
+        "independent_source_identity": {
+          "status": "pass_in_principle",
+          "evidence": "Documentation exposes source filtering/details and original article URL/URI."
+        },
+        "commercial_use": {
+          "status": "unresolved_hard_gate",
+          "evidence": "Paid plans exist and free access is described as evaluation-only, but the reviewed public pages did not provide sufficiently explicit paid commercial-use/internal-processing terms for the D-019 hard gate."
+        },
+        "scalable_issuer_association": {
+          "status": "pass_via_frozen_D017_name_registry_for_screen",
+          "method": "unchanged_D017_name_matching_on_title",
+          "concept_uri_selection_effect": "none_until_effective_dated_crosswalk_frozen"
+        }
+      },
+      "next_action": "Hold before any development data probe until causal timestamp semantics and paid commercial-use rights are documented sufficiently for D-019."
+    },
+    {
+      "id": "newscatcher-news-api",
+      "source_class": "structured_multi_publisher_news_archive",
+      "status": "fail_as_standalone_replacement_chronology",
+      "documentation_urls": [
+        "https://www.newscatcherapi.com/news-api",
+        "https://www.newscatcherapi.com/company/legal/terms-of-conditions"
+      ],
+      "gates": {
+        "historical_chronology": {
+          "status": "fail_standalone",
+          "evidence": "Product documentation states the archive goes back to January 2019, so a standalone NewsCatcher architecture cannot satisfy the frozen 2018-2020 history requirement."
+        },
+        "remaining_gates": {
+          "status": "not_evaluated_after_hard_chronology_failure"
+        }
+      },
+      "complement_role": "not_rejected_globally_but_not_authorized_for_probe_without_a_separately_declared_complement_architecture_that_supplies_the_2018_chronology_and_passes_all_D019_gates",
+      "next_action": "Do not run a standalone D-019 schema/coverage probe."
+    }
+  ],
+  "selected_next_candidate": {
+    "id": "tiingo-news-api",
+    "rationale": "It is the only newly screened candidate in this documentation gate with a documented admissible first-observed clock, independent source identity, commercial internal-use path, and sufficient historical product coverage in principle.",
+    "current_blocker": "No Tiingo API credential is declared in the local environment, and 2018-2020 news history requires a commercial/institutional historical entitlement rather than the ordinary recent-history plan.",
+    "blocked_before_data_probe": true
+  },
+  "prior_evidence_unchanged": {
+    "gdelt_direct_path": "failed_under_D018",
+    "yahoo_commoncrawl_primary": "rejected_under_prior_evidence",
+    "later_period_selection_effect": "none"
+  },
+  "prohibited_work_unchanged": [
+    "new-source broad issuer coverage before schema/provenance and parser/association freeze",
+    "2021-2023 source-selection evidence",
+    "protocol v1.1",
+    "S20 transition",
+    "benchmarking",
+    "training",
+    "tuning",
+    "Recall or NTAR computation",
+    "benchmark latency/cost/quality computation"
+  ]
+}
