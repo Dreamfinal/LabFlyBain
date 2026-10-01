@@ -1,0 +1,402 @@
+{
+  "schema_version": 1,
+  "experiment": "LAB-001-market-loom",
+  "generated_date": "2026-10-01",
+  "purpose": "Deterministic manual diagnostic of GDELT issuer-association evidence; this is not detector benchmarking and is not a production precision estimate.",
+  "selection": {
+    "source_probe": "98,701 GKG rows from 44 cached files on representative 2018/2021/2023 days",
+    "hash_key": "sha256(ticker|stratum|gdelt_stamp|url)",
+    "rule": "Take the lowest-hash row from each non-empty issuer x stratum under the strict candidate contract. Oversample the weak targeted cases by taking four lowest-hash AT&T surface-only rows and three lowest-hash Micron org-only rows.",
+    "strata": [
+      "org_and_surface",
+      "org_only",
+      "surface_only"
+    ],
+    "reviewed_rows": 32
+  },
+  "labels": {
+    "direct": "Issuer or frozen brand is clearly part of the article subject, transaction, product/service, or headline/URL topic.",
+    "incidental_valid": "Issuer mention is supported but is secondary/contextual rather than the primary topic.",
+    "probable_page_contamination": "Equivalent article text does not support the issuer mention; page/template/adjacent-content contamination is the more plausible explanation.",
+    "unresolved": "Available article metadata/source context was insufficient for a defensible manual label."
+  },
+  "summary": {
+    "direct": 18,
+    "incidental_valid": 6,
+    "probable_page_contamination": 2,
+    "unresolved": 6,
+    "resolved_rows": 26,
+    "resolved_consistent_with_issuer_mention": 24,
+    "note": "24/26 resolved rows were consistent with an issuer mention, but the sample is small and stratified. Do not generalize this as production precision."
+  },
+  "stratum_summary": {
+    "org_and_surface": {
+      "reviewed": 9,
+      "direct": 9,
+      "incidental_valid": 0,
+      "probable_page_contamination": 0,
+      "unresolved": 0
+    },
+    "surface_only": {
+      "reviewed": 12,
+      "direct": 9,
+      "incidental_valid": 3,
+      "probable_page_contamination": 0,
+      "unresolved": 0
+    },
+    "org_only": {
+      "reviewed": 11,
+      "direct": 0,
+      "incidental_valid": 3,
+      "probable_page_contamination": 2,
+      "unresolved": 6
+    }
+  },
+  "rejected_or_guarded_cases": [
+    {
+      "ticker": "INTC",
+      "case": "lowercase 'intel' in 'US intel report warns ...'",
+      "disposition": "exclude_from_surface_fallback",
+      "reason": "The token can mean intelligence rather than Intel Corp. The strict rule requires case-sensitive 'Intel' in PAGE_TITLE or a legal-name form."
+    },
+    {
+      "ticker": "T",
+      "case": "GKG organization form 'T Inc'",
+      "disposition": "exclude_from_org_only_matching",
+      "reason": "The form is ambiguous. The broad scan observed 26 organization-field occurrences while exact frozen AT&T organization aliases produced zero row hits."
+    },
+    {
+      "ticker": "MU",
+      "case": "Micron Ventures",
+      "disposition": "exclude_until_subsidiary_mapping_is_frozen",
+      "reason": "A subsidiary/venture-arm mention must not be silently promoted to the parent issuer."
+    }
+  ],
+  "rows": [
+    {
+      "hash": "243b66988f18d75998ab719719af53912b87f2c46b78c1822ec521ee0e3ae250",
+      "ticker": "INTC",
+      "stratum": "org_and_surface",
+      "stamp": "20230615150000",
+      "source": "androidheadlines.com",
+      "url": "https://www.androidheadlines.com/2023/06/arm-seeking-anchor-investors-google-apple-intel.html",
+      "label": "direct",
+      "reason": "Headline/URL explicitly names Intel as an ARM anchor-investor candidate."
+    },
+    {
+      "hash": "0007fdc9b1c08addcee7af1b6b9b23398452e828af6797f11b09f0edd6ffde98",
+      "ticker": "INTC",
+      "stratum": "org_only",
+      "stamp": "20180102164500",
+      "source": "gizmodo.co.uk",
+      "url": "http://www.gizmodo.co.uk/2018/01/this-is-the-perfect-laptop-under-1200/",
+      "label": "unresolved",
+      "reason": "Cached GKG has an Intel organization match but the source page was not sufficiently recoverable for an independent contextual label."
+    },
+    {
+      "hash": "04b388c31760250c73e7bb1f5458daf39801f8098a7a683efa70215978e9052c",
+      "ticker": "INTC",
+      "stratum": "surface_only",
+      "stamp": "20180102210000",
+      "source": "gurufocus.com",
+      "url": "https://www.gurufocus.com/news/617270/first-financial-bank-na--trust-division-buys-intel-corp-eaton-corp-plc-ashland-global-holdings-inc-sells-newell-brands-inc-bristolmyers-squibb-company-oshkosh-corp",
+      "label": "direct",
+      "reason": "URL title explicitly names Intel Corp in an institutional-holdings transaction."
+    },
+    {
+      "hash": "d7c1608745055228fc1740cb088e57ef4ad39f8de94f9c1774c8e4763b906608",
+      "ticker": "GILD",
+      "stratum": "org_and_surface",
+      "stamp": "20230615210000",
+      "source": "theenterpriseleader.com",
+      "url": "https://theenterpriseleader.com/2023/06/15/kovack-advisors-inc-lowers-stake-in-gilead-sciences-inc-nasdaqgild.html",
+      "label": "direct",
+      "reason": "Headline and URL directly concern a stake in Gilead Sciences."
+    },
+    {
+      "hash": "0451ad1b022b83ac91f2beb221e2c49f031eeefe1aebf5ea65085e8f9521f704",
+      "ticker": "GILD",
+      "stratum": "org_only",
+      "stamp": "20180102164500",
+      "source": "tnledger.com",
+      "url": "http://www.tnledger.com/editorial/Article.aspx?id=103118",
+      "label": "unresolved",
+      "reason": "Source context was not sufficiently recoverable to validate the organization-only association."
+    },
+    {
+      "hash": "9c84f6657204b40a96ed700574cc8bd4ec6041fb88a7ccaaefae258729505ae4",
+      "ticker": "GILD",
+      "stratum": "surface_only",
+      "stamp": "20230615210000",
+      "source": "benzinga.com",
+      "url": "https://www.benzinga.com/pressreleases/23/06/tr32882687/galapagos-appoints-thad-huston-as-chief-financial-officer-and-chief-operating-officer",
+      "label": "incidental_valid",
+      "reason": "Benzinga metadata explicitly associates Gilead with the Galapagos item, but Galapagos management is the primary topic."
+    },
+    {
+      "hash": "00257e6234ba4bca6ca2709d8b845f82594edf4644bcf9cb4ecef4f11eb3b67d",
+      "ticker": "GOOG",
+      "stratum": "org_and_surface",
+      "stamp": "20230615120000",
+      "source": "geeky-gadgets.com",
+      "url": "https://www.geeky-gadgets.com/vacation-planning-with-google-maps/",
+      "label": "direct",
+      "reason": "Headline/URL directly concern Google Maps."
+    },
+    {
+      "hash": "0038e611803930c4155f221bd7f78d4c8c58f964208676cb77bff8b001641c10",
+      "ticker": "GOOG",
+      "stratum": "org_only",
+      "stamp": "20180102150000",
+      "source": "onenewspage.com",
+      "url": "https://www.onenewspage.com/n/Technology/75inl1u6j/Germany-strict-new-law-about-social-media.htm",
+      "label": "incidental_valid",
+      "reason": "Equivalent coverage states the German social-media law applies to Facebook, Twitter, and Google.",
+      "evidence_url": "https://www.pulse.com.gh/story/tech-10-things-in-tech-you-need-to-know-today-twtr-goog-aapl-2024072314312778681"
+    },
+    {
+      "hash": "0e04395968549ead8f6eafef53bda919eb9e926018b8daf4c60bf9f1735b30fd",
+      "ticker": "GOOG",
+      "stratum": "surface_only",
+      "stamp": "20180102180000",
+      "source": "harrowtimes.co.uk",
+      "url": "http://www.harrowtimes.co.uk/news/national/15803223.Dry_January_tops_Google_searches_for_first_day_of_2018/",
+      "label": "incidental_valid",
+      "reason": "Google Search is explicitly part of the story mechanism, though Alphabet is not the corporate-news subject."
+    },
+    {
+      "hash": "27e6a7b66f9ce19c68784fc8d63372cca8bec2855c99e9d9e408d0a91250077d",
+      "ticker": "BABA",
+      "stratum": "org_and_surface",
+      "stamp": "20210615000000",
+      "source": "dealstreetasia.com",
+      "url": "https://www.dealstreetasia.com/stories/alibaba-health-linkdoc-us-ipo-245894/",
+      "label": "direct",
+      "reason": "Headline directly identifies Alibaba Health backing the IPO candidate."
+    },
+    {
+      "hash": "0b9de55c53a890c138a3e629a3093c4cd62303ae99aa0dae0a5c6c0a487bd528",
+      "ticker": "BABA",
+      "stratum": "org_only",
+      "stamp": "20180102161500",
+      "source": "nasdaq.com",
+      "url": "http://www.nasdaq.com/article/5-reasons-why-you-should-buy-abiomed-abmd-stock-right-now-cm898936",
+      "label": "incidental_valid",
+      "reason": "Equivalent Zacks copy lists BABA in the article context while Abiomed is the primary subject.",
+      "evidence_url": "https://www.investing.com/analysis/5-reasons-why-you-should-buy-abiomed-abmd-stock-right-now-200277026"
+    },
+    {
+      "hash": "05181a96efb535653cb6ec8abc1fdc1d54507a9917d942d4dde32e62df43816d",
+      "ticker": "BABA",
+      "stratum": "surface_only",
+      "stamp": "20180102160000",
+      "source": "forimmediaterelease.net",
+      "url": "http://forimmediaterelease.net/thinking-about-investing-in-apple-alibaba-netflix-nvidia-and-tesla-motors-in-the-new-year-59917/",
+      "label": "direct",
+      "reason": "URL explicitly identifies Alibaba as one member of a multi-issuer investment article."
+    },
+    {
+      "hash": "02f115a61f6d9543cd70885c8c3fd55b3b89f3ed4911cc4e96ea5894bfa6a489",
+      "ticker": "BA",
+      "stratum": "org_and_surface",
+      "stamp": "20210615153000",
+      "source": "kyivpost.com",
+      "url": "https://www.kyivpost.com/world/associated-press-eu-us-reach-deal-to-end-airbus-boeing-trade-dispute.html",
+      "label": "direct",
+      "reason": "Headline/URL directly concern the Airbus-Boeing trade dispute."
+    },
+    {
+      "hash": "002d2a6c1f2e40b21eaa28145b72cbc326e99e577ebe7510cae4bcc93609ab0b",
+      "ticker": "BA",
+      "stratum": "org_only",
+      "stamp": "20210615154500",
+      "source": "caledonianrecord.com",
+      "url": "https://www.caledonianrecord.com/news/national/the-latest-biden-arrives-in-geneva-for-summit-with-putin/article_03c9b14e-39e1-5dc8-a436-08ae6cf77ad1.html",
+      "label": "unresolved",
+      "reason": "Boeing appears plausibly in same-day multi-story/live-page context, but the exact source page association could not be validated cleanly."
+    },
+    {
+      "hash": "209fb274c100d7c824c71e335741ca3e4ae95d275de4418192111a7a3a388e05",
+      "ticker": "BA",
+      "stratum": "surface_only",
+      "stamp": "20210615150000",
+      "source": "whitehouse.gov",
+      "url": "https://www.whitehouse.gov/briefing-room/statements-releases/2021/06/15/statement-by-president-joseph-r-biden-jr-on-agreement-with-the-european-union-on-boeing-airbus/",
+      "label": "direct",
+      "reason": "URL/title directly concern Boeing-Airbus agreement."
+    },
+    {
+      "hash": "0335c230f4125e1ccf1a34e661b2be440d035b420ff7b179b41f9bf47442de32",
+      "ticker": "DIS",
+      "stratum": "org_and_surface",
+      "stamp": "20230615151500",
+      "source": "biztoc.com",
+      "url": "https://biztoc.com/x/d5b8ed563449dbf6",
+      "label": "direct",
+      "reason": "Headline directly concerns the 'Hey Disney!' product/brand."
+    },
+    {
+      "hash": "00869533c437655136b01154fca835cf6cd69b47cdb65a0c14df8be5078ebeaa",
+      "ticker": "DIS",
+      "stratum": "org_only",
+      "stamp": "20180102000000",
+      "source": "dailyexaminer.com.au",
+      "url": "https://www.dailyexaminer.com.au/news/people-are-using-pornhub-to-upload-pirated-copies-/3300405/",
+      "label": "incidental_valid",
+      "reason": "Equivalent coverage explicitly identifies pirated Disney titles such as Zootopia.",
+      "evidence_url": "https://qz.com/1167277/people-are-streaming-hamilton-and-zootopia-on-pornhub"
+    },
+    {
+      "hash": "2200f614e604ce1a171d5a7ae8f5c4ffe08674b8d005e50fba7ba22e10eee7e7",
+      "ticker": "DIS",
+      "stratum": "surface_only",
+      "stamp": "20210615150000",
+      "source": "foxnews.com",
+      "url": "https://www.foxnews.com/us/nyc-girl-murder-disney-world-nypd-detectives",
+      "label": "incidental_valid",
+      "reason": "Disney World is explicitly part of the story but Disney corporate activity is not the primary topic."
+    },
+    {
+      "hash": "2cc1ba862991b788598bd17f96d82e75b5cea8783f0870b70f0982a20e257e6b",
+      "ticker": "T",
+      "stratum": "surface_only",
+      "stamp": "20180102161500",
+      "source": "markets.co",
+      "url": "http://www.markets.co/analysts-opinions-are-mixed-on-these-technology-stocks-criteo-sa-nasdaq-crto-att-inc-nyse-t-and-verizon-nyse-vz/128443/",
+      "label": "direct",
+      "reason": "URL explicitly names AT&T Inc / NYSE:T in a multi-stock analyst item."
+    },
+    {
+      "hash": "437955f422c09e0aeba1c0d238f91d145a3ee8be47a708dc5a10481a64778e5a",
+      "ticker": "T",
+      "stratum": "surface_only",
+      "stamp": "20230615210000",
+      "source": "iheart.com",
+      "url": "https://102jkx.iheart.com/featured/joe-soto/content/2023-06-15-att-becomes-latest-retailer-to-leave-michigan-avenue/",
+      "label": "direct",
+      "reason": "Headline directly concerns AT&T leaving a retail location."
+    },
+    {
+      "hash": "54c88c9517d2ccd96251d2416889d11b278881b83e9608a2ef7f45bc15a6acb5",
+      "ticker": "T",
+      "stratum": "surface_only",
+      "stamp": "20210615151500",
+      "source": "telecompetitor.com",
+      "url": "https://www.telecompetitor.com/nbc-olympics-selects-att-as-networking-services-provider/",
+      "label": "direct",
+      "reason": "Headline directly identifies AT&T as networking-services provider."
+    },
+    {
+      "hash": "8eb3d3ba9284044d1e4ed90ae5087fd7860b40bbfca1f32007b4f8bc06a9863c",
+      "ticker": "T",
+      "stratum": "surface_only",
+      "stamp": "20230615030000",
+      "source": "nbcchicago.com",
+      "url": "https://www.nbcchicago.com/news/local/att-announces-plans-to-shut-down-magnificent-mile-store/3161855/",
+      "label": "direct",
+      "reason": "Headline/URL directly concern AT&T store closure."
+    },
+    {
+      "hash": "123799c3c31fd5995278961c6aa8c37932e0fbb06c8086915193918240f40783",
+      "ticker": "WMT",
+      "stratum": "org_and_surface",
+      "stamp": "20210615164500",
+      "source": "marketwatch.com",
+      "url": "https://www.marketwatch.com/articles/amazon-will-pass-walmart-in-2022-to-be-the-largest-u-s-retailer-analyst-says-51623771799",
+      "label": "direct",
+      "reason": "Headline directly compares Amazon and Walmart."
+    },
+    {
+      "hash": "008881ae5e6b46eeccfe5fea9e4489c31566979d311d9b7a2b13f57b3fb095cd",
+      "ticker": "WMT",
+      "stratum": "org_only",
+      "stamp": "20180102153000",
+      "source": "rep-am.com",
+      "url": "http://www.rep-am.com/lifestyle/food/2018/01/02/guy-fieris-times-square-restaurant-closes-for-good/",
+      "label": "probable_page_contamination",
+      "reason": "Equivalent AP copies are solely about Guy Fieri's restaurant and contain no Walmart mention.",
+      "evidence_url": "https://www.cbsnews.com/newyork/news/guy-fieris-times-square-restaurant/"
+    },
+    {
+      "hash": "02df046d5bd9c5e722c31400953ca2d4da639d18990343e8915ec4895cdca0a1",
+      "ticker": "WMT",
+      "stratum": "surface_only",
+      "stamp": "20210615151500",
+      "source": "yahoo.com",
+      "url": "https://news.yahoo.com/clark-county-firefighters-respond-fire-141226347.html",
+      "label": "direct",
+      "reason": "Headline/URL directly identify a fire at Walmart."
+    },
+    {
+      "hash": "0690b4463601304447086f77632edac9343e8eeb74f86b32d60e86be0cacbe78",
+      "ticker": "FDX",
+      "stratum": "org_and_surface",
+      "stamp": "20230615210000",
+      "source": "usatoday.com",
+      "url": "https://www.usatoday.com/story/news/nation/2023/06/15/juneteenth-2023-banks-post-office-ups-fedex-open-closed/70321530007/",
+      "label": "direct",
+      "reason": "Headline/URL directly discuss FedEx operating status."
+    },
+    {
+      "hash": "0433fd887961b6e4b5cfedcd23b85348c38bef406cfd1b970d576dc89a849f07",
+      "ticker": "FDX",
+      "stratum": "org_only",
+      "stamp": "20180102164500",
+      "source": "retaildive.com",
+      "url": "https://www.retaildive.com/news/holiday-returns-to-reach-14m-in-one-day/513826/",
+      "label": "probable_page_contamination",
+      "reason": "Retail Dive article body discusses UPS and Walmart but not FedEx; FedEx appears in surrounding listing/image metadata.",
+      "evidence_url": "https://www.retaildive.com/news/holiday-returns-to-reach-14m-in-one-day/513826/"
+    },
+    {
+      "hash": "23037dd01bd5e59b563b1424c061f360cf8e91f79b4acdce7a6493c41f63e70b",
+      "ticker": "FDX",
+      "stratum": "surface_only",
+      "stamp": "20210615151500",
+      "source": "yahoo.com",
+      "url": "https://news.yahoo.com/fedex-test-package-deliveries-self-130826208.html",
+      "label": "direct",
+      "reason": "Headline/URL directly concern FedEx testing Nuro delivery."
+    },
+    {
+      "hash": "166b9ecb831ccb1e94d3208899f34deacf12a58ea70600fed4193d15763d3fe0",
+      "ticker": "MU",
+      "stratum": "org_and_surface",
+      "stamp": "20230615154500",
+      "source": "modernreaders.com",
+      "url": "https://www.modernreaders.com/news/2023/06/15/macquarie-group-ltd-purchases-76309-shares-of-micron-technology-inc-nasdaqmu.html",
+      "label": "direct",
+      "reason": "Headline/URL directly concern a Micron Technology share transaction."
+    },
+    {
+      "hash": "00969555d8db76b2a26f9f5de1b96fb6ec17b8a756a86f747abc1e919e873d4d",
+      "ticker": "MU",
+      "stratum": "org_only",
+      "stamp": "20180102163000",
+      "source": "seekingalpha.com",
+      "url": "https://seekingalpha.com/article/4134813-long-will-sideway-movement-memory-stocks-last",
+      "label": "unresolved",
+      "reason": "Topic plausibly concerns Micron, but the source content was not sufficiently recoverable for independent confirmation."
+    },
+    {
+      "hash": "081dc543acd3bb0a0fa50e073e545ffa3a0428b3399e5f86543eefb6ef6bba43",
+      "ticker": "MU",
+      "stratum": "org_only",
+      "stamp": "20230615163000",
+      "source": "shanghainews.net",
+      "url": "https://www.shanghainews.net/news/273866665/will-bidens-best-salesman-charm-india-into-the-arms-of-the-us",
+      "label": "unresolved",
+      "reason": "The syndicated geopolitical/economic story could not be recovered with enough source context to classify the Micron mention."
+    },
+    {
+      "hash": "0d622654637ed60bb3b18c5441e65f908a9ba3b518bfd40366a234f7550d2599",
+      "ticker": "MU",
+      "stratum": "org_only",
+      "stamp": "20230615153000",
+      "source": "indiagazette.com",
+      "url": "https://www.indiagazette.com/news/273866665/will-bidens-best-salesman-charm-india-into-the-arms-of-the-us",
+      "label": "unresolved",
+      "reason": "Duplicate/syndicated version of the same story; source context remained insufficient for a defensible Micron label."
+    }
+  ]
+}

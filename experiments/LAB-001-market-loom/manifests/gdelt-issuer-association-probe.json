@@ -1,0 +1,565 @@
+{
+  "schema_version": 1,
+  "experiment": "LAB-001-market-loom",
+  "generated_at": "2026-10-01T07:28:25+07:00",
+  "state": "S10_LAB_READY_redesign_required",
+  "purpose": "S10 GDELT issuer-association and 15-minute observation-density follow-up. No detector/model benchmark is included.",
+  "provenance": {
+    "prior_probe_manifest": "experiments/LAB-001-market-loom/manifests/gdelt-instrumentation-probe.json",
+    "prior_probe": {
+      "gkg_batches": 24,
+      "gkg_rows": 46057
+    },
+    "cache_location": "data/cache/candidate_gdelt/",
+    "cache_git_policy": "ignored; raw/sample GKG archives are not committed",
+    "representative_days_utc": [
+      "2018-01-02",
+      "2021-06-15",
+      "2023-06-15"
+    ],
+    "expanded_union": {
+      "gkg_files": 44,
+      "gkg_rows": 98701
+    },
+    "contiguous_density_window_utc": "15:00-16:45",
+    "requested_bins_per_day": 8,
+    "missing_bins": [
+      "20180102151500"
+    ],
+    "missing_semantics": "HTTP 404 / no archive; recorded as missing, never imputed as zero or shifted",
+    "expanded_file_set": "Union of the 24 files hashed in gdelt-instrumentation-probe.json plus the contiguous-window files below; three 15:00 files overlap the prior set."
+  },
+  "clock_contract": {
+    "canonical_candidate_clock": "15-minute GDELT observation timestamp",
+    "publication_time_primary_clock": false,
+    "decision_ref": "D-013",
+    "note": "This follow-up does not alter D-013 and does not pin GDELT."
+  },
+  "issuer_set": [
+    "INTC",
+    "GILD",
+    "GOOG",
+    "BABA",
+    "BA",
+    "DIS",
+    "T",
+    "WMT",
+    "FDX",
+    "MU"
+  ],
+  "association_contract_candidate": {
+    "output_semantics": "issuer_mention_candidate_not_primary_topic",
+    "organization_rule": "Exact normalized V2Organizations match to frozen parent legal-name or major-brand aliases.",
+    "surface_fallback_role": "Recovery rule for extractor misses, not a primary-topic classifier.",
+    "surface_fallback_scope": "PAGE_TITLE plus decoded URL path with alias-specific safety rules.",
+    "alias_specific_guards": {
+      "INTC": "Case-sensitive 'Intel' in PAGE_TITLE or legal-name form; bare lowercase 'intel' is not accepted from normalized surface text.",
+      "T": "AT&T in PAGE_TITLE or legal URL form 'att inc'; ambiguous GKG form 'T Inc' is forbidden as an organization-only alias.",
+      "MU": "Micron/Micron Technology surface form accepted only when it is not Micron Ventures; bare subsidiary promotion is forbidden."
+    },
+    "subsidiaries": "Excluded unless an explicit parent-child mapping with effective interval is frozen.",
+    "former_names": "Excluded unless an explicit effective interval is frozen.",
+    "ambiguous_common_names": "Excluded from organization-only matching unless separately corroborated by a frozen rule.",
+    "multiple_issuers": "Allowed; association means mention evidence, not exclusive or primary issuer.",
+    "article_level_posthoc_alias_edits": false
+  },
+  "broad_stratum_counts": {
+    "definition": "Strict candidate contract over 98,701 rows. observable_surface_to_org_miss_rate = surface_only / surface_total; it is not true recall.",
+    "INTC": {
+      "org_and_surface": 22,
+      "org_only": 176,
+      "surface_only": 7,
+      "org_total": 198,
+      "surface_total": 29,
+      "union_total": 205,
+      "observable_surface_to_org_miss_rate": 0.2413793103448276
+    },
+    "GILD": {
+      "org_and_surface": 1,
+      "org_only": 26,
+      "surface_only": 2,
+      "org_total": 27,
+      "surface_total": 3,
+      "union_total": 29,
+      "observable_surface_to_org_miss_rate": 0.6666666666666666
+    },
+    "GOOG": {
+      "org_and_surface": 195,
+      "org_only": 857,
+      "surface_only": 37,
+      "org_total": 1052,
+      "surface_total": 232,
+      "union_total": 1089,
+      "observable_surface_to_org_miss_rate": 0.15948275862068967
+    },
+    "BABA": {
+      "org_and_surface": 10,
+      "org_only": 17,
+      "surface_only": 14,
+      "org_total": 27,
+      "surface_total": 24,
+      "union_total": 41,
+      "observable_surface_to_org_miss_rate": 0.5833333333333334
+    },
+    "BA": {
+      "org_and_surface": 117,
+      "org_only": 301,
+      "surface_only": 7,
+      "org_total": 418,
+      "surface_total": 124,
+      "union_total": 425,
+      "observable_surface_to_org_miss_rate": 0.056451612903225805
+    },
+    "DIS": {
+      "org_and_surface": 139,
+      "org_only": 611,
+      "surface_only": 15,
+      "org_total": 750,
+      "surface_total": 154,
+      "union_total": 765,
+      "observable_surface_to_org_miss_rate": 0.09740259740259741
+    },
+    "T": {
+      "org_and_surface": 0,
+      "org_only": 0,
+      "surface_only": 13,
+      "org_total": 0,
+      "surface_total": 13,
+      "union_total": 13,
+      "observable_surface_to_org_miss_rate": 1
+    },
+    "WMT": {
+      "org_and_surface": 61,
+      "org_only": 258,
+      "surface_only": 4,
+      "org_total": 319,
+      "surface_total": 65,
+      "union_total": 323,
+      "observable_surface_to_org_miss_rate": 0.06153846153846154
+    },
+    "FDX": {
+      "org_and_surface": 22,
+      "org_only": 32,
+      "surface_only": 2,
+      "org_total": 54,
+      "surface_total": 24,
+      "union_total": 56,
+      "observable_surface_to_org_miss_rate": 0.08333333333333333
+    },
+    "MU": {
+      "org_and_surface": 3,
+      "org_only": 36,
+      "surface_only": 0,
+      "org_total": 39,
+      "surface_total": 3,
+      "union_total": 39,
+      "observable_surface_to_org_miss_rate": 0
+    }
+  },
+  "manual_audit": {
+    "artifact": "experiments/LAB-001-market-loom/manifests/gdelt-issuer-association-manual-audit.json",
+    "reviewed_rows": 32,
+    "resolved_rows": 26,
+    "resolved_consistent_with_issuer_mention": 24,
+    "probable_page_contamination": 2,
+    "unresolved": 6,
+    "caveat": "Small stratified diagnostic only; do not report as generalized production precision."
+  },
+  "density_probe": {
+    "semantics": "Strict candidate association contract under 15-minute GDELT observation bins.",
+    "window_note": "Two-hour representative window per day only; no detector target, Recall, NTAR, latency, quality, or model metric was computed.",
+    "metrics": {
+      "2018-01-02": {
+        "INTC": {
+          "rows": 72,
+          "available_bins": 7,
+          "active_bins": 6,
+          "distinct_sources": 70,
+          "source_entropy_bits": 6.114369445886757,
+          "new_source_bins": 6
+        },
+        "GILD": {
+          "rows": 6,
+          "available_bins": 7,
+          "active_bins": 3,
+          "distinct_sources": 5,
+          "source_entropy_bits": 2.2516291673878226,
+          "new_source_bins": 3
+        },
+        "GOOG": {
+          "rows": 226,
+          "available_bins": 7,
+          "active_bins": 7,
+          "distinct_sources": 161,
+          "source_entropy_bits": 7.067580279275843,
+          "new_source_bins": 7
+        },
+        "BABA": {
+          "rows": 11,
+          "available_bins": 7,
+          "active_bins": 6,
+          "distinct_sources": 10,
+          "source_entropy_bits": 3.2776134368191157,
+          "new_source_bins": 5
+        },
+        "BA": {
+          "rows": 48,
+          "available_bins": 7,
+          "active_bins": 7,
+          "distinct_sources": 40,
+          "source_entropy_bits": 5.220175521464345,
+          "new_source_bins": 7
+        },
+        "DIS": {
+          "rows": 198,
+          "available_bins": 7,
+          "active_bins": 7,
+          "distinct_sources": 177,
+          "source_entropy_bits": 7.363341294508615,
+          "new_source_bins": 7
+        },
+        "T": {
+          "rows": 1,
+          "available_bins": 7,
+          "active_bins": 1,
+          "distinct_sources": 1,
+          "source_entropy_bits": 0,
+          "new_source_bins": 1
+        },
+        "WMT": {
+          "rows": 53,
+          "available_bins": 7,
+          "active_bins": 7,
+          "distinct_sources": 34,
+          "source_entropy_bits": 4.562365029830797,
+          "new_source_bins": 7
+        },
+        "FDX": {
+          "rows": 6,
+          "available_bins": 7,
+          "active_bins": 4,
+          "distinct_sources": 6,
+          "source_entropy_bits": 2.584962500721156,
+          "new_source_bins": 4
+        },
+        "MU": {
+          "rows": 4,
+          "available_bins": 7,
+          "active_bins": 3,
+          "distinct_sources": 3,
+          "source_entropy_bits": 1.5,
+          "new_source_bins": 3
+        }
+      },
+      "2021-06-15": {
+        "INTC": {
+          "rows": 19,
+          "available_bins": 8,
+          "active_bins": 7,
+          "distinct_sources": 16,
+          "source_entropy_bits": 3.9321380397593746,
+          "new_source_bins": 7
+        },
+        "GILD": {
+          "rows": 9,
+          "available_bins": 8,
+          "active_bins": 5,
+          "distinct_sources": 9,
+          "source_entropy_bits": 3.169925001442312,
+          "new_source_bins": 5
+        },
+        "GOOG": {
+          "rows": 175,
+          "available_bins": 8,
+          "active_bins": 8,
+          "distinct_sources": 133,
+          "source_entropy_bits": 6.858932594736645,
+          "new_source_bins": 8
+        },
+        "BABA": {
+          "rows": 12,
+          "available_bins": 8,
+          "active_bins": 6,
+          "distinct_sources": 9,
+          "source_entropy_bits": 2.9182958340544896,
+          "new_source_bins": 6
+        },
+        "BA": {
+          "rows": 188,
+          "available_bins": 8,
+          "active_bins": 8,
+          "distinct_sources": 130,
+          "source_entropy_bits": 6.678146932441467,
+          "new_source_bins": 8
+        },
+        "DIS": {
+          "rows": 118,
+          "available_bins": 8,
+          "active_bins": 8,
+          "distinct_sources": 95,
+          "source_entropy_bits": 6.365528218780029,
+          "new_source_bins": 8
+        },
+        "T": {
+          "rows": 3,
+          "available_bins": 8,
+          "active_bins": 2,
+          "distinct_sources": 3,
+          "source_entropy_bits": 1.584962500721156,
+          "new_source_bins": 2
+        },
+        "WMT": {
+          "rows": 60,
+          "available_bins": 8,
+          "active_bins": 8,
+          "distinct_sources": 50,
+          "source_entropy_bits": 5.480063254367905,
+          "new_source_bins": 8
+        },
+        "FDX": {
+          "rows": 17,
+          "available_bins": 8,
+          "active_bins": 7,
+          "distinct_sources": 15,
+          "source_entropy_bits": 3.85216872360328,
+          "new_source_bins": 6
+        },
+        "MU": {
+          "rows": 1,
+          "available_bins": 8,
+          "active_bins": 1,
+          "distinct_sources": 1,
+          "source_entropy_bits": 0,
+          "new_source_bins": 1
+        }
+      },
+      "2023-06-15": {
+        "INTC": {
+          "rows": 59,
+          "available_bins": 8,
+          "active_bins": 8,
+          "distinct_sources": 47,
+          "source_entropy_bits": 5.429170379833647,
+          "new_source_bins": 8
+        },
+        "GILD": {
+          "rows": 0,
+          "available_bins": 8,
+          "active_bins": 0,
+          "distinct_sources": 0,
+          "source_entropy_bits": 0,
+          "new_source_bins": 0
+        },
+        "GOOG": {
+          "rows": 206,
+          "available_bins": 8,
+          "active_bins": 8,
+          "distinct_sources": 156,
+          "source_entropy_bits": 7.023062223783226,
+          "new_source_bins": 8
+        },
+        "BABA": {
+          "rows": 8,
+          "available_bins": 8,
+          "active_bins": 4,
+          "distinct_sources": 8,
+          "source_entropy_bits": 3,
+          "new_source_bins": 4
+        },
+        "BA": {
+          "rows": 37,
+          "available_bins": 8,
+          "active_bins": 8,
+          "distinct_sources": 32,
+          "source_entropy_bits": 4.898378365512007,
+          "new_source_bins": 8
+        },
+        "DIS": {
+          "rows": 189,
+          "available_bins": 8,
+          "active_bins": 8,
+          "distinct_sources": 151,
+          "source_entropy_bits": 7.03824473935516,
+          "new_source_bins": 8
+        },
+        "T": {
+          "rows": 7,
+          "available_bins": 8,
+          "active_bins": 6,
+          "distinct_sources": 7,
+          "source_entropy_bits": 2.8073549220576037,
+          "new_source_bins": 6
+        },
+        "WMT": {
+          "rows": 100,
+          "available_bins": 8,
+          "active_bins": 8,
+          "distinct_sources": 83,
+          "source_entropy_bits": 6.228758439731455,
+          "new_source_bins": 8
+        },
+        "FDX": {
+          "rows": 10,
+          "available_bins": 8,
+          "active_bins": 6,
+          "distinct_sources": 9,
+          "source_entropy_bits": 3.1219280948873624,
+          "new_source_bins": 5
+        },
+        "MU": {
+          "rows": 33,
+          "available_bins": 8,
+          "active_bins": 8,
+          "distinct_sources": 24,
+          "source_entropy_bits": 4.438333513297848,
+          "new_source_bins": 8
+        }
+      }
+    },
+    "interpretation": [
+      "Independent-source accumulation is clearly feasible for several issuer-periods (for example GOOG, DIS, BA, WMT), but not uniformly across the ten issuers.",
+      "AT&T, Micron, Gilead, FedEx, and Alibaba show material period-dependent sparsity; Gilead is zero in the sampled 2023 window.",
+      "The issuer-filtered stream therefore exhibits substantial cross-issuer and chronological drift. One short window per representative day is not sufficient to freeze a final universe or split design."
+    ]
+  },
+  "viability_assessment": {
+    "gdelt_temporal_clock": "viable_candidate_under_D-013",
+    "domain_source_identity": "viable_candidate",
+    "issuer_association": "promising_but_not_source_pin_ready",
+    "row_density": "viable_for_some_issuer_periods_but_not_uniform",
+    "source_pin": "deferred",
+    "reasons": [
+      "Exact V2Organizations misses all direct AT&T surface evidence in the broad strict sample.",
+      "Organization-only rows can be valid incidental mentions, unresolved, or probable page contamination; they are not primary-topic labels.",
+      "Alias-specific surface fallback recovers real misses but requires guarded rules for Intel, AT&T, Micron subsidiaries, and other ambiguous names.",
+      "Density/source diversity is strong for some issuers but sparse or zero for others and changes materially across 2018/2021/2023."
+    ],
+    "exact_next_evidence": [
+      "Expand contiguous 15-minute density sampling beyond a single two-hour window per representative day using the frozen candidate association rules.",
+      "Increase deterministic org-only manual audit coverage, especially page/template contamination and low-signal issuers.",
+      "Decide whether to add a dedicated association/topicality layer or revise the issuer universe before a GDELT source pin.",
+      "Only after source/association/split implications are frozen should protocol v1.1 be drafted and S20 reconsidered."
+    ]
+  },
+  "contiguous_window_files": [
+    {
+      "stamp": "20180102150000",
+      "sha256": "c476decb13f6c34a708f8bb70787952b05242f9dae244eee706682aa721ae81b",
+      "bytes": 9383899
+    },
+    {
+      "stamp": "20180102151500",
+      "status": "missing_http_404"
+    },
+    {
+      "stamp": "20180102153000",
+      "sha256": "b941a225bf98fdd0870f6a25efb9d6abb0e82d3b11f379283fe03c9aa200ee5e",
+      "bytes": 10927093
+    },
+    {
+      "stamp": "20180102154500",
+      "sha256": "8fa4057344edbe4c16dd41df09d7f321e70dbf619ed654ab9ec7141eeec98729",
+      "bytes": 11468505
+    },
+    {
+      "stamp": "20180102160000",
+      "sha256": "0a368be7db6e566a2fbd496e8c6c696bccf0c09dee30eaaab2157515a08a46ea",
+      "bytes": 11468575
+    },
+    {
+      "stamp": "20180102161500",
+      "sha256": "08a7e656c2d60dec6c55c925c17a36b26ef159b7b8b3fa9a73741cbb79c56294",
+      "bytes": 13636530
+    },
+    {
+      "stamp": "20180102163000",
+      "sha256": "422772b3227a34d5278a517c081155dc553dcbd1f51120b8e5ac1fb1e1ffd325",
+      "bytes": 12360670
+    },
+    {
+      "stamp": "20180102164500",
+      "sha256": "44d28cffa095b62a22a082d63ecb53b78aa87be6fe8451d878c51ae588f6ce49",
+      "bytes": 11940554
+    },
+    {
+      "stamp": "20210615150000",
+      "sha256": "ecf704671a366a9ad37dd053ea22b8d5279989ac735ce830ffcd580c623afc74",
+      "bytes": 7398182
+    },
+    {
+      "stamp": "20210615151500",
+      "sha256": "18af9563cf84a60ad9d94b5a9599993b8a00d55289bbf414c910c74160f378d5",
+      "bytes": 10785782
+    },
+    {
+      "stamp": "20210615153000",
+      "sha256": "321b525e8fcaf2a77241b34757f98914149b1ce049547a0a0ec5f8adb9712a7e",
+      "bytes": 8541560
+    },
+    {
+      "stamp": "20210615154500",
+      "sha256": "c9ed178a7b43dee7633d3346db3dfd8ee962fff2edc4f159db228a89a67160c8",
+      "bytes": 7601893
+    },
+    {
+      "stamp": "20210615160000",
+      "sha256": "02e388c53f67ffc576050559d84dddd4d44d13756712669cd2a73d4ea3f54f39",
+      "bytes": 7899140
+    },
+    {
+      "stamp": "20210615161500",
+      "sha256": "8a5792d5e600990d4207e143e74a842a60b68ed12e27412dd9c361175b47cb17",
+      "bytes": 9438100
+    },
+    {
+      "stamp": "20210615163000",
+      "sha256": "5069289df2df658ed8c1cb808e59f6ea4f13e83e84445442251d2f28e238dc0c",
+      "bytes": 7565411
+    },
+    {
+      "stamp": "20210615164500",
+      "sha256": "22985714eda0fb327102d916f917dac73e078bb9c6999fdba80d3372dc11c9ab",
+      "bytes": 9914072
+    },
+    {
+      "stamp": "20230615150000",
+      "sha256": "628c9feaa61efc9052ce844ff8c7d0ed757a30085583ff222e3051b0eb275b4b",
+      "bytes": 10392335
+    },
+    {
+      "stamp": "20230615151500",
+      "sha256": "0459dd8cd5d7b1b7b218d354e018d761407f6deabc35c142341f848bf671b119",
+      "bytes": 11009556
+    },
+    {
+      "stamp": "20230615153000",
+      "sha256": "8d92a0fd0a4f661e08da184191fd1aff9f8214e8892bbc4debd8a135b9e34e62",
+      "bytes": 11114967
+    },
+    {
+      "stamp": "20230615154500",
+      "sha256": "c1277ca48380635e45bbbbb83c5f24bf76de9d394bb22b4537f73ea01089173b",
+      "bytes": 11172298
+    },
+    {
+      "stamp": "20230615160000",
+      "sha256": "5743c59b7ef9a5d67f9c5a7b97761d3e937bb100dc3a95c70f57bcbbaecb1644",
+      "bytes": 10872144
+    },
+    {
+      "stamp": "20230615161500",
+      "sha256": "f36e892225f61be850f59613b0cec1801b23820a22d182c18c7bb3179b5db37f",
+      "bytes": 10304384
+    },
+    {
+      "stamp": "20230615163000",
+      "sha256": "41e06500e75a0660f6cdea9eb9ca5c04a7304533c1e105be70720935ea08ae16",
+      "bytes": 10414079
+    },
+    {
+      "stamp": "20230615164500",
+      "sha256": "696220264e4675c679a2aa64905ed1ed233c56e812de9b835989bed10930ce54",
+      "bytes": 11025227
+    }
+  ]
+}
