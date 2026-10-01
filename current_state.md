@@ -2,10 +2,10 @@
 schema_version: 1
 lab: LabFlyBain
 active_experiment: LAB-001-market-loom
-state_id: S10
-state: LAB_READY
-status: redesign_required_signal_discovery
-last_updated: 2026-10-01T21:28:45+07:00
+state_id: S20
+state: EXPERIMENT_LOCKED
+status: protocol_v3_locked_collection_implementation_pending
+last_updated: 2026-10-02T00:55:25+07:00
 repo: Dreamfinal/LabFlyBain
 local_path: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 ---
@@ -14,11 +14,11 @@ local_path: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 
 ## Objective now
 
-D-035 materially corrects LAB-001 back to the owner’s actual business objective: continuously scan broad free investment-information streams, let a cheap Code/Fly detector discover emergent signal without knowing future labels, and route only promising candidates to expensive semantic/editorial AI for investigation and possible article writing.
+D-036 freezes Protocol v3 around the owner’s stream-first business objective: continuously scan free investment-information activity, let a cheap Code/Fly detector discover salience without hidden labels, and route only promising ticks to expensive semantic/editorial AI.
 
-Protocol v2 is preserved for audit/reuse but is no longer authorized for future benchmark execution because its SEC-conditioned positive/negative episode construction preselects where the detector should look. Stop the v2 episode build. The 302 acquired SEC current-report candidates remain valid hidden auxiliary evaluation anchors only; they must not select detector inputs/candidate windows or define the primary newsworthy universe.
+The frozen candidate field is the ten-issuer × 15-minute tick grid. GDELT is the news input, Hacker News is a prospective first-observed community input, and the 302 SEC current-report candidates remain hidden auxiliary evaluation anchors only. Blind reference labels are constructed independently across every fixed entity-day; detector outputs, SEC anchors, future records, and market outcomes cannot choose what gets labeled.
 
-Return to S10. Preserve existing GDELT cache, D-014 matcher, sidecar index, SEC manifests, and compatible ingestion/feature infrastructure. The next task is Protocol v3 design: stream-first candidate construction, bounded free news/social/official source mix, independent hidden editorial-worthiness/reference labeling, Code/Fly/LLM-everything/Code→LLM/Fly→LLM comparators, and frozen Cost-Time-Quality/leakage/stop criteria. No training, tuning, benchmark, holdout model-performance inspection, Recall/NTAR, or final Cost-Time-Quality result exists.
+LAB-001 is now in S20. Work is limited to implementing/acquiring the frozen Protocol v3 data and harness: collectors, causal replay store, normalization/entity association, complete tick grid, feature materialization, blind-reference storage/integrity scaffolding, and the excluded 24-hour shakedown. No training, tuning, benchmark, holdout model-performance inspection, or FlyBrain verdict is authorized.
 
 ## Completed
 
@@ -58,97 +58,47 @@ Return to S10. Preserve existing GDELT cache, D-014 matcher, sidecar index, SEC 
 - D-034 adds ignored per-stamp GDELT POC sidecar indexes and visible progress callbacks. The index pins each source ZIP hash/size and stores the frozen D-014 matches for all ten issuers, eliminating repeated ZIP parsing without changing evidence or selection semantics.
 - `feature_schema_v2.json` pins the six-feature schema to the frozen Protocol v2 config. The v2 code path keeps v1 loaders/features intact and adds deterministic GDELT/episode/scaling helpers plus the BABA 6-K current-report support.
 - D-035 returns LAB-001 from S20 to S10 and freezes the stream-first owner intent in `signal_discovery_redesign_plan_v4.json` / `S10_SIGNAL_DISCOVERY_REDESIGN_V4.md`. Protocol v2 and its episode machinery become audit/reusable infrastructure only; SEC 302 becomes hidden auxiliary evaluation evidence.
-- Historical S10/S20 artifacts remain audit context. The v4 signal-discovery redesign artifacts control the active branch until Protocol v3 is frozen.
-- The full unittest suite passes 125 tests at the D-035 S20→S10 stream-first redesign checkpoint, including four tests that enforce the no-SEC-sampling boundary and Protocol v2 audit-only status.
+- D-036 freezes `PROTOCOL_V3.md` and `frozen_config_v3.json`: ten-issuer × 15-minute stream-first grid, GDELT news + prospective first-observed Hacker News community input, SEC hidden-only auxiliary anchors, 28-day prospective chronology, blind all-entity-day reference, Code/Fly/LLM-everything/hybrid comparators, 12 causal features, Cost-Time-Quality metrics, and numeric continue/kill/inconclusive gates.
+- The bounded social-source decision is closed for Protocol v3: Stocktwits is not selected because new API registration is closed; Bluesky Jetstream is deferred as a larger fallback surface. No open-ended social-source search is authorized in v3.
+- Startup checkpoint repair preserved six Protocol-v2 outputs that appeared after D-035 by moving them without deletion to ignored local quarantine `artifacts/local/quarantine/post-d035-v2-artifacts-2026-10-02`; they are non-authoritative and did not inform v3.
+- Historical S10/S20 artifacts remain audit context. D-035/v4 is the owner-intent parent; D-036/Protocol v3 now controls implementation.
+- The full unittest suite passed 125/125 before Protocol v3 edits and 133/133 after the Protocol-v3 lock; `git diff --check` also passes.
 
 ## Current constraints / risks
 
-- `signal_discovery_redesign_plan_v4.json` and `S10_SIGNAL_DISCOVERY_REDESIGN_V4.md` now control the active LAB-001 redesign intent.
-- Protocol v2 / `frozen_config_v2.json` / `IMPLEMENTATION_SPEC_V2.md` are audit/reusable infrastructure only and are not authorized for future benchmark execution.
-- Do not continue SEC-conditioned episode construction, matched-negative completion, or mass GDELT acquisition solely to finish the v2 plan.
-- The owner POC source gates remain only: investment relevance and $0 mandatory source/API/license access. Source terms must still be obeyed.
-- Stream-first means Code/Fly must inspect causal information activity before hidden labels; SEC/official events, future market data, editorial labels, and detector outcomes must not decide what stream regions the detector sees.
-- The 302 acquired SEC target candidates are preserved as hidden auxiliary evaluation anchors only.
-- Existing GDELT cache, D-014 matcher, sidecar indexes, acquisition/provenance code, and compatible temporal feature primitives may be reused.
-- Protocol v3 must define a bounded free source mix that covers news and evaluates the minimum viable social/community leg; official/primary sources may be input and/or hidden anchors only under explicit causal rules.
-- The central unresolved S10 design problem is an unbiased, reproducible hidden reference for whether a stream region contains an investment story worth editorial investigation/writing.
-- No Code/LLM/Fly model has been trained, tuned, or benchmarked. No final Recall/NTAR/latency/cost/quality result exists.
+- `PROTOCOL_V3.md` and `frozen_config_v3.json` control LAB-001 implementation under D-036. D-035/v4 remains the owner-intent parent.
+- Protocol v2 and all SEC-conditioned episode machinery are audit/reusable infrastructure only and are not authorized for benchmark execution.
+- The owner POC source gates remain investment relevance and USD 0 mandatory source/API/license access; source/site terms and provenance must still be obeyed.
+- GDELT is the frozen news input. Hacker News is the frozen community input only through prospective first-observed capture; historical current-state HN snapshots, score/rank/descendant features, and later backfill into prior ticks are prohibited.
+- SEC 302 is hidden auxiliary evaluation evidence only and cannot create/select detector ticks or blind-reference review units.
+- The scientific T0 is not set yet. It may be frozen only after implementation checks and an excluded 24-hour shakedown pass, by committing `collection_epoch_v3.json`.
+- The 28-day development/tuning/holdout calendar may not be replaced or extended post hoc.
+- Six late Protocol-v2 outputs are preserved only in ignored local quarantine and are non-authoritative.
+- No Code/LLM/Fly model has been trained, tuned, or benchmarked. No final recall, latency, cost, or quality result exists.
 
 ## Exact next action
 
-Remain in S10 under D-035 with status redesign_required_signal_discovery.
+Remain in S20 under D-036 with status `protocol_v3_locked_collection_implementation_pending`.
 
-1. Treat `signal_discovery_redesign_plan_v4.json` and `S10_SIGNAL_DISCOVERY_REDESIGN_V4.md` as the controlling owner-intent artifacts.
-2. Define the stream-first candidate unit without SEC/hidden-label conditioning, likely an entity/topic/cluster × causal time-window representation.
-3. Reuse GDELT for the existing news leg and perform only bounded discovery needed to evaluate one credible $0 social/community leg; define any official/primary leg explicitly.
-4. Design and freeze a blind editorial-worthiness / important-story reference protocol independent of detector routing. SEC 302 may be one hidden auxiliary reference, never the whole truth set.
-5. Freeze strong Code, Fly, LLM-everything, Code→LLM, and Fly→LLM competitors on equivalent permitted inputs.
-6. Freeze causal features, chronological splits, Cost-Time-Quality metrics, leakage/fairness rules, and numeric go/no-go criteria.
-7. Write/freeze Protocol v3 and machine-readable config.
-8. Only after the S10 exit gate is satisfied may LAB-001 return to S20.
+1. Freeze `IMPLEMENTATION_SPEC_V3.md` and a machine-readable implementation config before any scientific collection starts.
+2. Implement the prospective Hacker News first-observed collector/replay store and adapt the reusable GDELT path without changing Protocol v3 semantics.
+3. Implement the normalized multi-leg record schema, D-014-compatible entity association, exact/near dedup, complete entity × 15-minute grid, frozen 12-feature materialization, provenance hashes, and integrity checks.
+4. Implement blind-reference storage/firewall scaffolding and ensure holdout labels cannot reach training/tuning code.
+5. Run unit/integrity tests and then the excluded 24-hour collector shakedown.
+6. Only if the shakedown passes, commit `collection_epoch_v3.json` with T0 equal to the next 00:00 UTC and begin the fixed 28-day prospective collection.
+7. Do not train, tune, benchmark, inspect holdout model performance, or make a FlyBrain verdict in S20.
 
 ## Read next
 
-- journal/2026-10-01-s20-to-s10-stream-first-correction.md
+- experiments/LAB-001-market-loom/PROTOCOL_V3.md
+- experiments/LAB-001-market-loom/frozen_config_v3.json
+- journal/2026-10-02-s10-protocol-v3-lock.md
+- DECISIONS.md (especially D-036 and D-035)
 - experiments/LAB-001-market-loom/S10_SIGNAL_DISCOVERY_REDESIGN_V4.md
 - experiments/LAB-001-market-loom/signal_discovery_redesign_plan_v4.json
-- DECISIONS.md (especially D-035)
-- journal/2026-10-01-s20-gdelt-sidecar-index.md
-- DECISIONS.md (especially D-034)
-- journal/2026-10-01-s20-sec-checkpoint-resumable-episodes.md
-- DECISIONS.md (especially D-033)
-- journal/2026-10-01-s20-offline-dataset-orchestration.md
-- DECISIONS.md (especially D-032)
-- src/labflybain/poc_cli_v2.py
-- src/labflybain/poc_pipeline_v2.py
-- journal/2026-10-01-s20-poc-v2-harness-foundation.md
-- experiments/LAB-001-market-loom/IMPLEMENTATION_SPEC_V2.md
-- experiments/LAB-001-market-loom/implementation_config_v2.json
-- experiments/LAB-001-market-loom/feature_schema_v2.json
-- experiments/LAB-001-market-loom/manifests/poc-v2-development-smoke.json
-- DECISIONS.md (especially D-031)
-- journal/2026-10-01-s10-protocol-v2-lock.md
-- experiments/LAB-001-market-loom/PROTOCOL_V2.md
-- experiments/LAB-001-market-loom/frozen_config_v2.json
-- DECISIONS.md (especially D-030)
-- journal/2026-10-01-s10-owner-poc-first-redesign.md
-- experiments/LAB-001-market-loom/S10_POC_REDESIGN_V3.md
-- experiments/LAB-001-market-loom/poc_redesign_plan_v3.json
-- DECISIONS.md (especially D-029)
-- journal/2026-10-01-s10-wikinews-federation-schema-provenance-probe.md
-- experiments/LAB-001-market-loom/manifests/wikinews-federation-schema-provenance-probe.json
-- journal/2026-10-01-s10-wikinews-federation-documentation-gate.md
-- experiments/LAB-001-market-loom/manifests/source-screen-documentation-gate-v2-followup-05.json
-- journal/2026-10-01-s10-free-source-followup-documentation-screen-04.md
-- experiments/LAB-001-market-loom/manifests/source-screen-documentation-gate-v2-followup-04.json
-- journal/2026-10-01-s10-free-source-followup-documentation-screen-03.md
-- experiments/LAB-001-market-loom/manifests/source-screen-documentation-gate-v2-followup-03.json
-- journal/2026-10-01-s10-free-source-followup-documentation-screen-02.md
-- experiments/LAB-001-market-loom/manifests/source-screen-documentation-gate-v2-followup-02.json
-- journal/2026-10-01-s10-free-source-followup-documentation-screen.md
-- experiments/LAB-001-market-loom/manifests/source-screen-documentation-gate-v2-followup-01.json
-- journal/2026-10-01-s10-free-source-documentation-gate.md
-- experiments/LAB-001-market-loom/manifests/source-screen-documentation-gate-v2.json
-- DECISIONS.md (especially D-016 through D-029)
-- journal/2026-10-01-s10-owner-free-source-requirement.md
-- experiments/LAB-001-market-loom/S10_SOURCE_SCREEN_PLAN_V2.md
-- experiments/LAB-001-market-loom/source_screen_plan_v2.json
-- journal/2026-10-01-s10-source-documentation-gate.md
-- experiments/LAB-001-market-loom/manifests/source-screen-documentation-gate.json
-- journal/2026-10-01-s10-source-screen-plan-freeze.md
-- experiments/LAB-001-market-loom/S10_SOURCE_SCREEN_PLAN.md
-- experiments/LAB-001-market-loom/source_screen_plan.json
-- journal/2026-10-01-s10-gdelt-broad-universe-feasibility.md
-- experiments/LAB-001-market-loom/S10_SOURCE_UNIVERSE_REDESIGN.md
-- experiments/LAB-001-market-loom/gdelt_broad_pool_policy.json
-- experiments/LAB-001-market-loom/manifests/gdelt-broad-development-candidate-pool.json
-- experiments/LAB-001-market-loom/gdelt_broad_qualification_config.json
-- experiments/LAB-001-market-loom/manifests/gdelt-broad-development-qualification.json
-- journal/2026-10-01-s10-gdelt-development-qualification-topicality.md
-- experiments/LAB-001-market-loom/gdelt_qualification_config.json
-- experiments/LAB-001-market-loom/manifests/gdelt-development-qualification.json
-- experiments/LAB-001-market-loom/manifests/gdelt-qualification-drift-validation.json (pilot drift evidence only; do not use for broad reselection)
-- journal/2026-10-01-s10-data-source-probe.md
-- experiments/LAB-001-market-loom/PROTOCOL.md (v1.0, audit reference only)
+- journal/2026-10-01-s20-to-s10-stream-first-correction.md
+- experiments/LAB-001-market-loom/feature_schema_v2.json (reusable temporal primitives only)
+- src/labflybain/features.py
+- src/labflybain/poc_v2.py
 - ROADMAP.md
 - STATE_MACHINE.md

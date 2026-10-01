@@ -161,7 +161,7 @@ If strong classical code dominates the fly system on **Cost, Time, and Quality**
 
 If fly or hybrid produces a non-dominated operating point — for example similar recall at much lower LLM cost or faster useful detection — continue.
 
-Protocol v1.0's numeric continuation/kill thresholds are audit-only. Protocol v2 must freeze new POC continuation/kill thresholds before S20.
+Protocol v1.0/v2 thresholds are audit context only. D-036 freezes the active Protocol v3 continuation, kill, and inconclusive thresholds before re-entering S20.
 
 ## 6. Conditional LAB-002 — Investment-angle triage
 
@@ -281,12 +281,12 @@ Must lock:
 - dev/tuning/holdout split;
 - numeric go/no-go criteria.
 
-**Status:** current again under D-035. LAB-001 returned from S20 to S10 because the owner clarified the experiment must be stream-first signal discovery/routing rather than SEC-conditioned event detection. Protocol v3 is not yet frozen.
+**Status:** completed again under D-036. D-035 returned LAB-001 from S20 to S10 for the stream-first correction; Protocol v3 is now frozen with its candidate grid, source roles, blind reference, competitors, causal features, chronology, metrics, leakage rules, and numeric decision gates.
 
 ### S20 — EXPERIMENT_LOCKED
 Protocol is frozen. Build data/harness exactly to the protocol.
 
-**Status:** exited under D-035. Protocol v2 is audit-only and its SEC-conditioned episode build is stopped. Reusable SEC/GDELT infrastructure and evidence are preserved while Protocol v3 is redesigned in S10.
+**Status:** current under D-036. Protocol v3 is frozen. S20 is limited to implementing/acquiring the prospective GDELT + first-observed Hacker News stream, causal replay/features/reference scaffolding, and integrity checks. Protocol v2 remains audit-only; no training, tuning, benchmark, or holdout performance inspection is authorized in S20.
 
 ### S30 — DATA_READY
 Dataset, labels, temporal ordering, and split integrity are validated.
@@ -325,13 +325,13 @@ Canonical repository:
 - Local: `C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain`
 
 Current state:
-- **S10 — LAB_READY / redesign_required_signal_discovery**;
-- D-035 materially corrects LAB-001 back to stream-first signal discovery/routing and invalidates Protocol v2 for future benchmark execution;
-- the business task is to watch broad free investment-information streams, let Code/Fly discover emerging signal without hidden labels, and route only promising candidates to expensive semantic/editorial AI;
-- the two owner source gates remain investment relevance and $0 mandatory source/API/license access;
-- the 302 acquired SEC candidates are preserved as hidden auxiliary evaluation anchors only, never as candidate selection or detector input;
-- existing GDELT cache, D-014 matcher, sidecar indexes, and acquisition infrastructure are preserved for reuse, but the SEC-conditioned v2 episode build is stopped;
-- Protocol v3 must still freeze the stream-first candidate unit, bounded news/social/official source mix, independent hidden editorial-worthiness/reference protocol, competitors, metrics, splits/leakage rules, and numeric go/no-go criteria;
+- **S20 — EXPERIMENT_LOCKED / protocol_v3_locked_collection_implementation_pending**;
+- D-035 remains the stream-first owner-intent correction and Protocol v2 remains audit-only;
+- D-036 freezes Protocol v3 around the deterministic ten-issuer × 15-minute tick grid;
+- GDELT is the news input, Hacker News is a prospective first-observed community input, and SEC 302 is hidden auxiliary evaluation evidence only;
+- the fixed scientific collection is 28 prospective days after an excluded 24-hour shakedown, with development days 1–10, tuning days 11–18, and holdout days 19–28;
+- blind reference labels cover every fixed entity-day and are independent of detector output;
+- Code, Fly, LLM-everything, Code→LLM, and Fly→LLM comparators plus Cost-Time-Quality and numeric stop/continue rules are frozen;
 - no Code/LLM/Fly model has been trained, tuned, or benchmarked;
 - no final performance, latency, quality, or cost claim exists yet.
 

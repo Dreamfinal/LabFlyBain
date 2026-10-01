@@ -47,16 +47,15 @@ class SignalDiscoveryRedesignV4Tests(unittest.TestCase):
             any("five SEC positives" in item for item in prohibited)
         )
 
-    def test_protocol_v2_is_audit_only_and_state_returns_to_s10(self):
+    def test_protocol_v2_is_audit_only_and_d035_recorded_s10_return(self):
         self.assertIn(
             "Audit-only after D-035. Not authorized for future benchmark execution.",
             self.protocol_v2,
         )
-        self.assertIn("state_id: S10", self.current_state)
-        self.assertIn("state: LAB_READY", self.current_state)
-        self.assertIn(
-            "status: redesign_required_signal_discovery", self.current_state
-        )
+        transition = self.plan["state_transition"]
+        self.assertEqual(transition["from"], "S20_EXPERIMENT_LOCKED")
+        self.assertEqual(transition["to"], "S10_LAB_READY")
+        self.assertEqual(transition["status"], "redesign_required_signal_discovery")
 
     def test_protocol_v3_must_cover_stream_routing_comparators(self):
         requirements = self.plan["protocol_v3_design_requirements"]

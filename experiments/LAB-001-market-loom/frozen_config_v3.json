@@ -1,0 +1,226 @@
+{
+  "schema_version": 3,
+  "experiment_id": "LAB-001-market-loom",
+  "protocol_version": "3.0-stream-first",
+  "decision_refs": ["D-035", "D-036"],
+  "state_after_freeze": "S20_EXPERIMENT_LOCKED",
+  "scope": {
+    "kind": "proof_of_concept",
+    "business_task": "cheap stream-first attention allocation before semantic/editorial AI",
+    "production_readiness_claims_authorized": false
+  },
+  "owner_hard_gates": {
+    "investment_relevance": true,
+    "mandatory_source_api_license_fee_usd": 0
+  },
+  "sources": {
+    "news": {
+      "provider": "GDELT",
+      "stream": "GKG 15-minute observation files",
+      "role": "detector_input",
+      "causal_clock": "documented GDELT observation/file-availability time",
+      "matcher": "existing D-014 guarded issuer surface matcher",
+      "fee_usd": 0
+    },
+    "community": {
+      "provider": "Hacker News",
+      "api": "official Firebase v0 API",
+      "documentation_url": "https://github.com/HackerNews/API",
+      "role": "detector_input",
+      "mode": "prospective_first_observed_capture_only",
+      "poll_maxitem_seconds_max": 60,
+      "transient_hole_retry_minutes": 10,
+      "causal_clock": "collector first_observed_at_utc",
+      "allowed_fields": ["id", "first_observed_at_utc", "time_audit_only", "type", "by", "title_first_seen", "text_first_seen", "url_first_seen", "parent_audit_only", "dead_deleted_audit_state"],
+      "prohibited_detector_fields": ["score", "descendants", "top_rank", "best_rank", "front_page_rank", "later_mutated_content_backfilled_into_past"],
+      "historical_snapshot_replay_authorized": false,
+      "fee_usd": 0
+    },
+    "official": {
+      "provider": "SEC EDGAR",
+      "role": "hidden_auxiliary_evaluation_only",
+      "target_manifest": "experiments/LAB-001-market-loom/manifests/poc-v2-sec-targets.json",
+      "candidate_count": 302,
+      "detector_input": false,
+      "candidate_selection": false
+    },
+    "bounded_discovery": {
+      "selected_social": "Hacker News",
+      "stocktwits": "rejected_for_v3_new_api_registration_closed_and_enterprise_api_access",
+      "stocktwits_documentation_url": "https://api.stocktwits.com/developers",
+      "bluesky": "deferred_fallback_full_network_acquisition_surface_too_large_for_bounded_poc",
+      "bluesky_documentation_url": "https://github.com/bluesky-social/jetstream",
+      "additional_social_search_authorized": false
+    }
+  },
+  "collection": {
+    "mode": "prospective",
+    "shakedown_hours_excluded": 24,
+    "t0_rule": "first_00_00_utc_after_successful_shakedown_and_committed_collection_epoch_manifest",
+    "scientific_days": 28,
+    "splits": {
+      "development": {"day_start_inclusive": 1, "day_end_inclusive": 10},
+      "tuning": {"day_start_inclusive": 11, "day_end_inclusive": 18},
+      "holdout": {"day_start_inclusive": 19, "day_end_inclusive": 28}
+    },
+    "date_replacement_allowed": false,
+    "posthoc_extension_allowed": false
+  },
+  "universe": {
+    "tickers": ["INTC", "GILD", "GOOG", "BABA", "BA", "DIS", "T", "WMT", "FDX", "MU"],
+    "issuer_count": 10,
+    "selection_rule": "reuse original D-014/D-016 pilot set unchanged",
+    "posthoc_replacement_allowed": false
+  },
+  "candidate_grid": {
+    "unit": "entity_x_15_minute_tick",
+    "cadence_minutes": 15,
+    "all_ticks_exist": true,
+    "active_tick_rule": "at_least_one_matched_record_in_trailing_60_minutes",
+    "cheap_detectors_process_inactive_ticks": true,
+    "llm_paths_run_only_on_active_ticks": true,
+    "hidden_label_conditioning_allowed": false
+  },
+  "feature_schema": {
+    "history_ticks_visible_to_cheap_models": 8,
+    "features": [
+      "log_mentions_15m",
+      "log_mentions_60m",
+      "growth_15m",
+      "acceleration_15m",
+      "log_unique_origins_60m",
+      "origin_growth_60m",
+      "log_news_mentions_60m",
+      "log_community_mentions_60m",
+      "cross_leg_count_60m",
+      "duplicate_ratio_60m",
+      "novelty_ratio_60m",
+      "silence_fraction_24h"
+    ],
+    "scaling": {
+      "fit_split": "development",
+      "method": "per-feature median/MAD",
+      "denominator": "max(1.482602218505602 * MAD, 0.25)",
+      "clip": [-8.0, 8.0]
+    },
+    "cheap_model_identity_input": "pseudonymous entity_id only",
+    "cheap_model_raw_text_allowed": false
+  },
+  "detector_states": ["IGNORE", "WATCH", "ROUTE"],
+  "semantic_cooldown_minutes": 0,
+  "reference": {
+    "selection": "all_entity_days_in_fixed_calendar_splits",
+    "review_unit": "entity_day",
+    "review_unit_count_expected": 280,
+    "context_hours_before_after_day_boundary": 2,
+    "primary_positive_labels": ["INVESTIGATE", "WRITE"],
+    "secondary_positive_label": "WRITE",
+    "judge_a": {"model": "gpt-5.6-sol", "reasoning_effort": "high", "tools": false, "web": false},
+    "judge_b": {"model": "gpt-5.6-sol", "reasoning_effort": "high", "tools": false, "web": false, "independent_pass": true},
+    "adjudication_triggers": ["story_presence_disagreement", "label_disagreement", "earliest_tick_difference_gt_30m"],
+    "adjudicator": "owner_editor_or_separately_pinned_high_reasoning_adjudicator",
+    "detector_outputs_visible": false,
+    "sec_visible": false,
+    "market_prices_returns_visible": false,
+    "holdout_labels_visible_to_training_tuning": false
+  },
+  "competitors": {
+    "CODE_CUSUM": {
+      "kind": "deterministic_stateful_change_detector",
+      "inputs": "8x12 frozen scaled feature history",
+      "tunable": ["cusum_threshold", "activity_weight", "growth_weight", "source_weight", "novelty_weight", "watch_threshold", "route_threshold"]
+    },
+    "CODE_HGB": {
+      "kind": "HistGradientBoostingClassifier",
+      "inputs": "flattened_8x12_frozen_scaled_feature_history",
+      "grid": {
+        "max_iter": [100, 200],
+        "learning_rate": [0.03, 0.1],
+        "max_leaf_nodes": [7, 15],
+        "l2_regularization": [0.0, 1.0]
+      }
+    },
+    "CODE_STRONG": {
+      "selection": ["tuning_reference_story_recall_ge_0_90_if_possible", "min_active_tick_route_fraction", "max_WRITE_recall", "min_p95_latency", "min_compute"]
+    },
+    "FLY_BIO": {
+      "kind": "connectome_constrained_LPLC2_GF_abstraction",
+      "arms": {
+        "activity": ["log_mentions_15m", "log_mentions_60m"],
+        "growth_acceleration": ["growth_15m", "acceleration_15m"],
+        "source_spread": ["log_unique_origins_60m", "origin_growth_60m", "cross_leg_count_60m"],
+        "novelty": ["novelty_ratio_60m", "duplicate_ratio_60m"]
+      },
+      "label_trained_topology": false,
+      "allowed_tuning": ["global_excitatory_gain", "global_inhibitory_gain", "state_decay", "normalization_constant", "watch_threshold", "route_threshold"],
+      "per_issuer_parameters_allowed": false
+    },
+    "EDITOR_LLM": {
+      "model": "gpt-5.6-luna",
+      "reasoning_effort": "medium",
+      "tools": false,
+      "web": false,
+      "input": "same trailing_60m causal raw record package for all LLM paths",
+      "output": ["IGNORE", "INVESTIGATE", "WRITE"]
+    },
+    "LLM_EVERYTHING": "EDITOR_LLM_on_every_active_tick",
+    "CODE_TO_LLM": "EDITOR_LLM_only_on_CODE_STRONG_ROUTE_ticks",
+    "FLY_TO_LLM": "EDITOR_LLM_only_on_FLY_BIO_ROUTE_ticks"
+  },
+  "route_matching": {
+    "same_entity_required": true,
+    "start_offset_minutes_from_earliest_investigable": -30,
+    "end_offset_minutes_from_last_support": 60,
+    "one_route_credits_at_most_one_story": true
+  },
+  "metrics": {
+    "quality": ["reference_story_recall", "WRITE_story_recall", "missed_story_count", "route_reference_yield", "active_tick_route_fraction", "reference_negative_routes_per_1000_active_ticks", "duplicate_routes_per_recalled_story", "median_first_route_offset_minutes"],
+    "time": ["p50_cheap_decision_latency_ms", "p95_cheap_decision_latency_ms", "ticks_per_second", "p50_semantic_call_latency", "p95_semantic_call_latency", "end_to_end_first_useful_route_latency"],
+    "cost": ["process_cpu_time", "peak_rss", "cheap_compute_per_1000_entity_ticks", "llm_request_count", "llm_input_output_reasoning_tokens", "llm_billed_usd", "llm_cost_per_1000_active_ticks", "projected_daily_routing_cost"],
+    "auxiliary": ["sec_anchor_coverage", "sec_anchor_first_route_lead_lag"]
+  },
+  "data_integrity_gates": {
+    "gdelt_missing_bin_fraction_max": 0.01,
+    "hn_max_consecutive_outage_minutes": 60,
+    "hn_first_observed_payload_immutable": true,
+    "entity_tick_grid_complete_monotonic": true,
+    "holdout_min_positive_reference_stories": 20,
+    "holdout_min_positive_issuers": 5,
+    "failure_action": "return_to_S10_inconclusive_no_fly_verdict"
+  },
+  "operating_point": {
+    "target_tuning_reference_story_recall": 0.90,
+    "selection_after_recall": "minimize_active_tick_route_fraction_then_max_WRITE_recall_then_earlier_route_then_lower_p95_latency"
+  },
+  "continuation_criteria": {
+    "fly_bio_min_holdout_reference_story_recall": 0.80,
+    "fly_bio_max_recall_loss_vs_code_strong": 0.05,
+    "hybrid_vs_llm_everything_min_llm_call_or_cost_reduction": 0.40,
+    "hybrid_vs_llm_everything_max_reference_recall_loss": 0.05,
+    "hybrid_vs_llm_everything_max_median_route_lag_minutes": 15,
+    "fly_hybrid_vs_code_hybrid_material_advantage": {
+      "llm_call_or_cost_reduction": 0.10,
+      "or_reference_recall_gain": 0.05,
+      "or_prefilter_p95_latency_reduction": 0.20
+    },
+    "fly_hybrid_vs_code_hybrid_max_reference_recall_loss": 0.05
+  },
+  "kill_rule": "stop harder FlyBrain expansion if CODE_STRONG Pareto-dominates FLY_BIO on measured Quality/Time/Cost and CODE_TO_LLM meets_or_beats FLY_TO_LLM under frozen tolerances",
+  "statistics": {
+    "bootstrap_confidence": 0.95,
+    "bootstrap_seed": 20261002,
+    "paired_units": ["entity_day", "reference_story"]
+  },
+  "prohibited": [
+    "SEC_conditioned_candidate_selection",
+    "matched_negative_episode_main_universe",
+    "detector_output_driven_reference_labeling",
+    "future_market_returns_as_detector_input",
+    "HN_score_rank_descendants_as_historical_features",
+    "historical_HN_current_snapshot_as_causal_replay",
+    "open_ended_social_source_search",
+    "posthoc_issuer_or_date_replacement",
+    "Protocol_v2_benchmark_execution"
+  ],
+  "not_authorized_in_S20": ["training", "tuning", "benchmark", "holdout_model_performance_inspection", "FlyBrain_success_failure_claim"]
+}
