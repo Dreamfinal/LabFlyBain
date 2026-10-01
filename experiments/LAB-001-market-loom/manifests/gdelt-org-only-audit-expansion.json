@@ -1,0 +1,260 @@
+{
+  "schema_version": 1,
+  "experiment": "LAB-001-market-loom",
+  "generated_date": "2026-10-01",
+  "purpose": "Deterministic expansion of the org-only GDELT issuer-association manual diagnostic after temporal-density expansion; not detector benchmarking and not a production precision estimate.",
+  "source_probe_manifest": "experiments/LAB-001-market-loom/manifests/gdelt-temporal-density-expansion.json",
+  "selection": {
+    "candidate_rule": "Exclude hashes already reviewed in gdelt-issuer-association-manual-audit.json. From the remaining SHA-256 ordered org-only candidates, take two lowest-hash rows for each low-signal issuer GILD/BABA/FDX/MU and one lowest-hash row for every other issuer with org-only evidence. T contributes no org-only rows under D-014.",
+    "low_signal_oversample_issuers": [
+      "GILD",
+      "BABA",
+      "FDX",
+      "MU"
+    ],
+    "reviewed_rows": 13,
+    "selection_fixed_before_manual_content_review": true
+  },
+  "labels": {
+    "direct": "Issuer or frozen brand is clearly part of the article subject, transaction, product/service, or headline/URL topic.",
+    "incidental_valid": "Issuer mention is supported but is secondary/contextual rather than the primary topic.",
+    "probable_page_contamination": "Equivalent article text does not support the issuer mention; page/template/adjacent-content contamination is the more plausible explanation.",
+    "unresolved": "Available article metadata/source context was insufficient for a defensible manual label."
+  },
+  "summary": {
+    "incidental_valid": 5,
+    "unresolved": 6,
+    "direct": 2
+  },
+  "combined_org_only_summary_with_prior_audit": {
+    "direct": 2,
+    "incidental_valid": 8,
+    "probable_page_contamination": 2,
+    "unresolved": 12,
+    "reviewed": 24,
+    "resolved": 12,
+    "resolved_consistent_with_issuer_mention": 10
+  },
+  "interpretation_limit": "Small deterministic stratified diagnostic only. Unresolved rows are retained as unresolved; they are not silently counted as errors or valid mentions. Do not generalize the resolved fraction as production precision.",
+  "rows": [
+    {
+      "hash": "0074a1b059d96a045d57003caa6905bd975555ffd9ec586182b5e8581fa01cda",
+      "matched_orgs": [
+        "Intel"
+      ],
+      "source": "memphissun.com",
+      "stamp": "20210615210000",
+      "stratum": "org_only",
+      "ticker": "INTC",
+      "title": "Tego Cyber Inc. Announces Beta Test of Its Threat Intelligence Platform by Fortune 500",
+      "url": "https://www.memphissun.com/news/269907984/tego-cyber-inc-announces-beta-test-of-its-threat-intelligence-platform-by-fortune-500",
+      "label": "incidental_valid",
+      "reason": "The Tego Cyber article is about its Splunk-integrated threat-intelligence product; Intel appears as a real secondary example in the Fortune 100 customer context around Splunk, not as the article subject.",
+      "evidence_status": "exact_or_syndicated_equivalent_verified",
+      "evidence_url": "https://markets.financialcontent.com/lightport.lightport3/article/accesswire-2021-6-15-tego-cyber-inc-announces-beta-test-of-its-threat-intelligence-platform-by-fortune-500"
+    },
+    {
+      "hash": "06fa08b3478c0d051adbcdad844d237aa953371bbfc0bc3328817c49a7de3551",
+      "matched_orgs": [
+        "Gilead Sciences"
+      ],
+      "source": "the-messenger.com",
+      "stamp": "20180102183000",
+      "stratum": "org_only",
+      "ticker": "GILD",
+      "title": "",
+      "url": "http://www.the-messenger.com/business/article_66fb6f6e-b285-5dde-a9f7-6718d8a38110.html",
+      "label": "unresolved",
+      "reason": "The selected source page was not retrievable with enough article context to determine whether the Gilead organization evidence is article content or page/template context.",
+      "evidence_status": "insufficient_retrievable_context",
+      "evidence_url": null
+    },
+    {
+      "hash": "09d3cdfa1a60a107189b73174f2125f06011419515b933849f4de8022f260349",
+      "matched_orgs": [
+        "Gilead Sciences"
+      ],
+      "source": "pjstar.com",
+      "stamp": "20180102183000",
+      "stratum": "org_only",
+      "ticker": "GILD",
+      "title": "",
+      "url": "http://www.pjstar.com/news/20180102/us-stocks-start-2018-with-gains-as-technology-leads-again",
+      "label": "incidental_valid",
+      "reason": "A syndicated copy of the same market-wrap story explicitly reports Gilead Sciences among the health-care stocks that rose; the mention is real but secondary to the broad market roundup.",
+      "evidence_status": "syndicated_equivalent_verified",
+      "evidence_url": "https://canadianinquirer.net/2018/01/03/us-stocks-ring-in-2018-with-gains-as-technology-leads-again/"
+    },
+    {
+      "hash": "0068d56e6e89571b42f0fad6abae70dca65b95d130291649143c17baf54c2e61",
+      "matched_orgs": [
+        "Google",
+        "Google"
+      ],
+      "source": "lewrockwell.com",
+      "stamp": "20210615064500",
+      "stratum": "org_only",
+      "ticker": "GOOG",
+      "title": "Censorship: Facebook Has Removed 16 Million Pieces of Content & Added 'Warnings' on 167 Million",
+      "url": "https://www.lewrockwell.com/2021/06/no_author/censorship-facebook-has-removed-16-million-pieces-of-content-added-warnings-on-167-million/",
+      "label": "incidental_valid",
+      "reason": "The article is primarily about Facebook content moderation; Google/YouTube is present as real secondary platform/funding context rather than the primary subject.",
+      "evidence_status": "exact_article_verified",
+      "evidence_url": "https://www.lewrockwell.com/2021/06/no_author/censorship-facebook-has-removed-16-million-pieces-of-content-added-warnings-on-167-million/"
+    },
+    {
+      "hash": "079acbddfa2a5f652d5dc52949a10cb7f39fb5267281aeb1395bb1aa4ecc8d6a",
+      "matched_orgs": [
+        "Alibaba Group"
+      ],
+      "source": "worldtrademarkreview.com",
+      "stamp": "20180102184500",
+      "stratum": "org_only",
+      "ticker": "BABA",
+      "title": "",
+      "url": "http://www.worldtrademarkreview.com/Blog/Detail.aspx?g=b60d13d3-0925-4907-b611-7f2e24a973d2",
+      "label": "unresolved",
+      "reason": "The selected World Trademark Review page could not be recovered with enough article content to distinguish a real Alibaba mention from page/template context.",
+      "evidence_status": "insufficient_retrievable_context",
+      "evidence_url": null
+    },
+    {
+      "hash": "07fb91f9e3174ce14a23470287f7c52fc3e99af9616be7b6687acf0da5709218",
+      "matched_orgs": [
+        "Alibaba Group Holding Ltd"
+      ],
+      "source": "china.com",
+      "stamp": "20180102061500",
+      "stratum": "org_only",
+      "ticker": "BABA",
+      "title": "",
+      "url": "http://english.china.com/news/china/54/20180102/1166516.html",
+      "label": "unresolved",
+      "reason": "The selected China.com page could not be recovered with enough article content to verify how Alibaba Group Holding appears in context.",
+      "evidence_status": "insufficient_retrievable_context",
+      "evidence_url": null
+    },
+    {
+      "hash": "002e7aca715a145e5d86867be0a7254b2a2cfc5c1bf33c464d2c42c078d810a2",
+      "matched_orgs": [
+        "Boeing"
+      ],
+      "source": "tvguide.co.uk",
+      "stamp": "20180102004500",
+      "stratum": "org_only",
+      "ticker": "BA",
+      "title": "",
+      "url": "http://my.tvguide.co.uk/channellisting.asp?ch=205&cTime=1/2/2018&thisTime=&thisDay=",
+      "label": "unresolved",
+      "reason": "The selected TV-guide listing page has no recoverable article title/content in the cached GKG record and insufficient external context to classify the Boeing organization occurrence defensibly.",
+      "evidence_status": "insufficient_retrievable_context",
+      "evidence_url": null
+    },
+    {
+      "hash": "0020eb02ff3f8daddd559532486e61939ae2e0e99a2885733ecd0da054cf122e",
+      "matched_orgs": [
+        "Disney",
+        "Disney",
+        "Disney",
+        "Disney",
+        "Disney",
+        "Disney",
+        "Disney",
+        "Disney",
+        "Disney",
+        "Disney"
+      ],
+      "source": "cosmopolitan.com",
+      "stamp": "20210615211500",
+      "stratum": "org_only",
+      "ticker": "DIS",
+      "title": "'Beauty and the Beast' Gaston TV Show - Cast, Spoilers, News",
+      "url": "https://www.cosmopolitan.com/entertainment/tv/a36728430/beauty-and-the-beast-gaston-show-cast-news-spoilers/",
+      "label": "direct",
+      "reason": "The selected title is about the Beauty and the Beast Gaston television project, and a contemporaneous report confirms Disney+ officially greenlit the Gaston/LeFou prequel; Disney is directly part of the project subject.",
+      "evidence_status": "contemporaneous_equivalent_verified",
+      "evidence_url": "https://comicbook.com/tv-shows/news/beauty-and-the-beast-prequel-series-disney-plus-official/"
+    },
+    {
+      "hash": "00c2c000f32d240893b573fd108f5ef22e735ca73562fff7282038c0a05ec4ea",
+      "matched_orgs": [
+        "Walmart",
+        "Walmart"
+      ],
+      "source": "russiaherald.com",
+      "stamp": "20210615090000",
+      "stratum": "org_only",
+      "ticker": "WMT",
+      "title": "Chillbox Portable Air Cooler Reviews: Customer Reviews, Price, Scam or Legit?",
+      "url": "https://www.russiaherald.com/news/269901434/chillbox-portable-air-cooler-reviews-customer-reviews-price-scam-or-legit",
+      "label": "unresolved",
+      "reason": "Related ChillBox review copies mention Walmart in purchase/availability context, but the exact selected Russia Herald copy could not be verified closely enough to establish that its Walmart organization occurrence is article content rather than page context.",
+      "evidence_status": "insufficient_exact_context",
+      "evidence_url": null
+    },
+    {
+      "hash": "044a4751ff6bd906f94d577973d9df936f62b3730f8585ae507a402e0e8f64d3",
+      "matched_orgs": [
+        "Fedex"
+      ],
+      "source": "pharostribune.com",
+      "stamp": "20180102001500",
+      "stratum": "org_only",
+      "ticker": "FDX",
+      "title": "",
+      "url": "http://www.pharostribune.com/news/local_news/article_c557b985-2e38-5842-ae16-4cd2e8ca0bf4.html",
+      "label": "unresolved",
+      "reason": "The selected Pharos-Tribune page could not be recovered with enough article context to classify the FedEx organization occurrence.",
+      "evidence_status": "insufficient_retrievable_context",
+      "evidence_url": null
+    },
+    {
+      "hash": "08ee811421c4c0901295765a740fcabf9fe2e37c07172c59586087334a4ed8ca",
+      "matched_orgs": [
+        "Fedex"
+      ],
+      "source": "netscape.com",
+      "stamp": "20210615183000",
+      "stratum": "org_only",
+      "ticker": "FDX",
+      "title": "Two dead in workplace shooting at Alabama fire hydrant plant",
+      "url": "https://isp.netscape.com/news/story/0002/20210615/KCN2DR1R1_1",
+      "label": "incidental_valid",
+      "reason": "A Reuters copy of the same Alabama workplace-shooting story explicitly mentions the earlier Indianapolis FedEx-site shooting as historical context; the FedEx mention is real but incidental.",
+      "evidence_status": "syndicated_equivalent_verified",
+      "evidence_url": "https://wtaq.com/2021/06/15/two-dead-in-workplace-shooting-at-alabama-fire-hydrant-plant/"
+    },
+    {
+      "hash": "0e1dcc2cc3589b62ba4c2c98fd26c273ac8de507e27f8590b558980e75cc0d51",
+      "matched_orgs": [
+        "Micron Technology"
+      ],
+      "source": "morningstar.com",
+      "stamp": "20180102210000",
+      "stratum": "org_only",
+      "ticker": "MU",
+      "title": "",
+      "url": "http://www.morningstar.com/news/dow-jones/TDJNDN_201801024238/market-snapshot-stock-market-kicks-off-2018-higher-as-technology-shares-lead-the-charge.html",
+      "label": "incidental_valid",
+      "reason": "An equivalent market-snapshot copy explicitly reports Micron Technology shares rising among chip makers; Micron is a real secondary market-mover mention in a broader market story.",
+      "evidence_status": "syndicated_equivalent_verified",
+      "evidence_url": "https://www.foxbusiness.com/features/market-snapshot-stock-market-kicks-off-2018-higher-as-technology-shares-lead-the-charge"
+    },
+    {
+      "hash": "12329b2145c5b84d266d38cf2358e04bf8fdc03404fe2f123c61caee913ed285",
+      "matched_orgs": [
+        "Micron Technology"
+      ],
+      "source": "newyorktelegraph.com",
+      "stamp": "20230615121500",
+      "stratum": "org_only",
+      "ticker": "MU",
+      "title": "Micro Integrated Circuit Market is expected to reach $78.1 Billion by 2028- An exclusive market research report by Lucintel",
+      "url": "https://www.newyorktelegraph.com/news/273865940/micro-integrated-circuit-market-is-expected-to-reach-781-billion-by-2028--an-exclusive-market-research-report-by-lucintel",
+      "label": "direct",
+      "reason": "The market-report story explicitly profiles Micron Technology among the named companies in the micro integrated-circuit competitive landscape; Micron is directly part of the report subject.",
+      "evidence_status": "syndicated_equivalent_verified",
+      "evidence_url": "https://www.prnewswire.com/news-releases/global-micro-integrated-circuit-market-opportunities-and-competitive-analysis-2023-2028-featuring-samsung-intel-qualcomm-toshiba-texas-instruments-sk-hynix-nvidia-micron-technology--fujitsu-301840195.html"
+    }
+  ]
+}

@@ -5,7 +5,7 @@ active_experiment: LAB-001-market-loom
 state_id: S10
 state: LAB_READY
 status: redesign_required
-last_updated: 2026-10-01T07:28:25+07:00
+last_updated: 2026-10-01T08:09:15+07:00
 repo: Dreamfinal/LabFlyBain
 local_path: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 ---
@@ -14,7 +14,7 @@ local_path: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 
 ## Objective now
 
-Finish the LAB-001 replacement-news instrumentation decision before pinning a source. GDELT remains the strongest surviving candidate. D-013 fixes the candidate causal clock at 15-minute GDELT observation time, and D-014 now fixes the candidate association semantic as an issuer-mention candidate rather than a primary-topic label. The remaining S10 work is to broaden temporal density/audit evidence enough to decide whether to add a dedicated association/topicality layer or revise the issuer universe before a source pin. Preserve protocol v1.0 for audit and do **not** continue benchmark construction from it.
+Finish the LAB-001 GDELT source-pin prerequisites without entering benchmark work. GDELT remains the strongest surviving candidate, D-013 keeps the candidate clock at 15-minute observation time, and D-014 keeps association semantics at issuer-mention candidate rather than primary-topic truth. D-015 now rejects the unchanged Option A direct pin: the current top-10 FNSPID-derived issuer set plus the D-014 association contract alone is not defensible enough to pin. The remaining S10 work is to freeze a development-only issuer-universe qualification design and an explicit association/topicality inclusion contract, then re-measure candidate density before any source pin. Preserve protocol v1.0 for audit and do **not** continue benchmark construction from it.
 
 ## Completed
 
@@ -23,7 +23,7 @@ Finish the LAB-001 replacement-news instrumentation decision before pinning a so
 - The pinned FNSPID artifact was downloaded to ignored local storage and SHA-256 verified against the frozen value.
 - Full-window FNSPID normalization scanned 15,549,299 source rows and retained 3,081,255 rows in the warmup-through-holdout window.
 - Reusable acquisition/normalization, SEC, event, universe, feature-stream, split, manifest, and audit scaffolding was implemented.
-- The integrity suite currently passes 29 tests.
+- The integrity suite passes 34 tests after the S10 GDELT density/audit expansion.
 - FNSPID data-quality audit found the frozen v1.0 source cannot support the required 5-minute causal stream across the frozen splits: 2021 and 2022 are midnight-only, most other retained rows are also midnight-stamped, and publisher is blank for all retained 2021-2023 rows.
 - Decision D-012 triggered the protocol redesign rule before any benchmark, training, tuning, or holdout performance inspection; state returned from S20 to S10.
 - First S10 source probe rejected Yahoo/CommonCrawl as the primary replacement candidate because structured source identity collapses to finance.yahoo.com and the source license is NonCommercial.
@@ -38,17 +38,24 @@ Finish the LAB-001 replacement-news instrumentation decision before pinning a so
 - A 15-minute contiguous-window density probe showed strong multi-source signal for several issuer-periods (notably GOOG/DIS/BA/WMT) but material issuer/time sparsity and drift, including a zero-row GILD 2023 window and very sparse AT&T/Micron windows in earlier periods.
 - Decision D-014 freezes the candidate association interpretation as `issuer mention candidate, not primary topic` and keeps the GDELT source pin deferred.
 - New machine-readable evidence is committed in `experiments/LAB-001-market-loom/manifests/gdelt-issuer-association-probe.json` and `gdelt-issuer-association-manual-audit.json`; raw/sample GKG archives remain ignored.
+- A reproducible stdlib GDELT S10 probe utility and five guard/sampling tests were added in `src/labflybain/gdelt_probe.py` and `tests/test_gdelt_probe.py`. A large-field CSV parser limit discovered during the first expanded run was fixed before evidence generation.
+- Expanded temporal sampling requested 96 15-minute bins across eight one-hour UTC windows per representative day; 92 bins were available and four 2018 archives were explicitly recorded as missing.
+- Across the resulting 24 sampled one-hour windows, GOOG/DIS/BA/WMT had zero zero-windows, while T had 16/24, MU 18/24, GILD 12/24, and BABA/FDX 6/24. The original afternoon window is therefore not the sole explanation for cross-issuer sparsity.
+- A second deterministic org-only audit added 13 rows. Combined with the prior org-only audit, 24 reviewed rows contain 2 direct mentions, 8 valid incidental mentions, 2 probable page-contamination cases, and 12 unresolved cases; this remains a small stratified diagnostic, not a production precision estimate.
+- Decision D-015 rejects the unchanged GDELT + current-issuer-set + D-014-contract direct pin (Option A). Continued GDELT work must explicitly evaluate/freeze a development-only issuer-universe qualification path and an association/topicality inclusion layer or equivalent contract before pinning.
+- Machine-readable expansion evidence is in `experiments/LAB-001-market-loom/manifests/gdelt-temporal-density-expansion.json` and `gdelt-org-only-audit-expansion.json`.
+- The full unittest suite passes 34 tests after this work block.
 
 ## Current constraints / risks
 
 - LAB-001 v1.0 is preserved for audit but is invalid for benchmark execution.
 - Do not continue the v1.0 SEC/universe/feature benchmark or transition to S20/S30 from the old protocol.
-- GDELT is still a candidate, not a pinned replacement source.
+- GDELT is still a candidate, not a pinned replacement source. D-015 explicitly rejects the unchanged current-universe/current-contract direct-pin path.
 - A 15-minute observation cadence is a material protocol change; the v1.0 5/15/60-minute feature windows and names may not be silently reused.
 - D-014 explicitly defines GKG-derived associations as issuer-mention candidates, not primary-issuer/topic labels. Org-only associations still require broader topicality/page-contamination validation.
 - Alias-specific safe surface fallback is part of the S10 candidate association contract because AT&T organization extraction misses direct evidence, but ambiguous lexical forms and subsidiaries must remain guarded.
-- The current density result is based on one two-hour window per representative day; it demonstrates feasibility and drift, not a frozen final universe or split design.
-- GKG `20180102151500` was unavailable (HTTP 404) and is recorded as missing rather than imputed.
+- The expanded density result covers 24 distributed one-hour windows but still only one representative calendar day per sampled year. It rules out the original afternoon-window-only explanation but does not freeze a final universe or split design.
+- Four requested 2018 GKG bins (`20180102090000`, `20180102120000`, `20180102124500`, `20180102151500`) were unavailable and are recorded as missing rather than imputed.
 - GEMG begins in July 2018 and GAL backfiles begin in 2020, so relying on either as a mandatory layer would also affect the original chronological coverage.
 - Any dataset, split, feature, cadence, source-definition, or issuer-association change is material and requires a new protocol version before returning to S20.
 - Automated SEC acquisition remains paused. If SEC remains in the redesign, the harness requires a real declared `SEC_USER_AGENT` contact email and must not invent one.
@@ -57,25 +64,25 @@ Finish the LAB-001 replacement-news instrumentation decision before pinning a so
 
 ## Exact next action
 
-Continue S10 source viability validation using the now-frozen candidate association semantics:
+Continue S10 source viability validation under D-013/D-014/D-015:
 
-1. expand contiguous 15-minute issuer-density sampling beyond the single 15:00-16:45 UTC window on each representative day while keeping the D-014 alias/entity rules unchanged;
-2. enlarge the deterministic org-only manual audit, focusing on page/template contamination and low-signal issuers rather than tuning aliases to individual articles;
-3. decide whether LAB-001 needs a dedicated association/topicality layer or a revised issuer universe under GDELT;
-4. if the expanded evidence is defensible, prepare the GDELT source-pin proposal together with universe/split/cadence/feature implications; otherwise record the failure and probe the next association/source layer;
-5. draft protocol v1.1 only after source, clock, association, universe, and split semantics are frozen;
-6. re-lock to S20 only after the redesigned instrumentation contract is empirically validated and frozen.
+1. define a **development-only** GDELT issuer-universe qualification design using multiple deterministic calendar days, so issuer selection cannot depend on later-period/holdout behavior;
+2. freeze that selection rule before using later representative periods only for drift validation;
+3. define and empirically validate a reproducible association/topicality rule for org-only candidates, keeping unresolved/page-template evidence out of final inclusion unless a frozen corroboration rule supports it;
+4. recompute candidate density under the proposed universe + association/topicality contract;
+5. only if that evidence is defensible, prepare the GDELT source-pin proposal with cadence, feature-window, split, missing-bin, source-identity, and SEC/target implications;
+6. draft protocol v1.1 only after source, clock, association, universe, split, feature, target, and missing-data semantics are frozen;
+7. re-lock to S20 only after the redesigned instrumentation contract is empirically validated and frozen.
 
 ## Read next
 
+- `journal/2026-10-01-s10-gdelt-temporal-density-audit-expansion.md`
+- `experiments/LAB-001-market-loom/manifests/gdelt-temporal-density-expansion.json`
+- `experiments/LAB-001-market-loom/manifests/gdelt-org-only-audit-expansion.json`
 - `journal/2026-10-01-s10-gdelt-issuer-association-followup.md`
 - `experiments/LAB-001-market-loom/manifests/gdelt-issuer-association-probe.json`
 - `experiments/LAB-001-market-loom/manifests/gdelt-issuer-association-manual-audit.json`
-- `journal/2026-10-01-s10-gdelt-instrumentation-probe.md`
-- `experiments/LAB-001-market-loom/manifests/gdelt-instrumentation-probe.json`
-- `journal/2026-10-01-s10-data-source-probe.md`
-- `journal/2026-10-01-s20-fnspid-validation-redesign-trigger.md`
-- `DECISIONS.md` (especially D-012, D-013, and D-014)
+- `DECISIONS.md` (especially D-012, D-013, D-014, and D-015)
 - `experiments/LAB-001-market-loom/PROTOCOL.md` (v1.0, audit reference only)
 - `ROADMAP.md`
 - `STATE_MACHINE.md`
