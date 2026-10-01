@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "experiment": "LAB-001-market-loom",
+  "state": "S10_LAB_READY_redesign_required",
+  "plan_id": "development_replacement_complement_source_screen_v1",
+  "frozen_at": "2026-10-01T10:37:02+07:00",
+  "status": "frozen_before_new_candidate_source_coverage",
+  "decision_refs": [
+    "D-007",
+    "D-012",
+    "D-013",
+    "D-016",
+    "D-017",
+    "D-018",
+    "D-019"
+  ],
+  "objective": {
+    "preserve_intended_universe_size": 100,
+    "scope_change_requires_owner_decision": true,
+    "purpose": "Screen replacement or explicit complement news-source architectures using development-only evidence before any source is selected or pinned."
+  },
+  "selection_firewall": {
+    "allowed_evidence_start_utc": "2018-01-01T00:00:00Z",
+    "allowed_evidence_end_exclusive_utc": "2021-01-01T00:00:00Z",
+    "forbidden_for_source_selection": [
+      "2021-2023 candidate-source coverage or density",
+      "SEC target outcomes or event hit/miss outcomes",
+      "market returns or future price movement",
+      "model performance of any Code, LLM, Fly, Fly-inspired, or hybrid system",
+      "Recall, NTAR, benchmark latency, benchmark cost, or benchmark quality"
+    ],
+    "later_period_selection_effect": "none",
+    "broad_fnspid_pool": {
+      "manifest_path": "experiments/LAB-001-market-loom/manifests/gdelt-broad-development-candidate-pool.json",
+      "manifest_sha256": "762f67d1e054d10276d5ab764b9a738a11306c9200ba1b2b906326b4bb73dc47",
+      "raw_candidate_count": 889,
+      "registry_eligible_name_based_count": 632,
+      "rule": "The screen may evaluate only issuers already present in the frozen 889-candidate development pool. Name-based matching is limited to the frozen D-017 registry; source-native entity identifiers may map additional members of the 889 raw pool, but may not introduce issuers outside it during this screen."
+    }
+  },
+  "candidate_source_classes": [
+    {
+      "id": "structured_multi_publisher_news_archive",
+      "allowed_role": "replacement_or_complement",
+      "minimum_shape": "Article/news-item archive with title or headline, causal timestamp, original publisher identity, stable item identifier or original URL, and development-period history."
+    },
+    {
+      "id": "licensed_news_aggregator_or_wire_archive",
+      "allowed_role": "replacement_or_complement",
+      "minimum_shape": "Commercially usable archive/feed that preserves original editorial source or wire identity rather than only the aggregator host."
+    },
+    {
+      "id": "open_commercially_usable_news_event_index",
+      "allowed_role": "replacement_or_complement",
+      "minimum_shape": "Public/open index with documented commercial-use terms, original-document provenance, causal observation/publication semantics, and stable source identity."
+    },
+    {
+      "id": "federated_original_publisher_archives",
+      "allowed_role": "replacement_or_complement",
+      "minimum_shape": "Deterministically collected set of original-publisher archives with uniform provenance, timestamps, stable publisher identity, and sufficient multi-publisher historical coverage."
+    },
+    {
+      "id": "explicit_multi_source_complement",
+      "allowed_role": "complement_only",
+      "minimum_shape": "Two or more admissible components combined under the frozen clock, identity, deduplication, issuer-association, licensing, and missing-data rules below."
+    }
+  ],
+  "hard_exclusions": [
+    "NonCommercial, research-only, personal-use-only, or materially ambiguous commercial-use terms.",
+    "Sources whose only structured source identity is an aggregator/portal host when original publisher identity cannot be recovered deterministically.",
+    "Sources without reproducible historical access spanning 2018-2020.",
+    "Sources whose timestamp semantics cannot distinguish a documented original-publication time from first-observed/ingestion time.",
+    "Sources requiring inferred, scraped-later, or unmarked mixed clock semantics.",
+    "Issuer matching based on raw ticker substring search, unsafe single-token company names, or post-coverage manual alias expansion.",
+    "Architectures that require 2021-2023 evidence, target outcomes, or model results to decide source inclusion."
+  ],
+  "historical_chronology": {
+    "required_history_start_utc": "2018-01-01T00:00:00Z",
+    "required_history_end_inclusive_utc": "2020-12-31T23:59:59Z",
+    "screen_bin_minutes": 15,
+    "development_calendar_source": "D-016",
+    "days_utc": [
+      "20180109",
+      "20180410",
+      "20180710",
+      "20181009",
+      "20190108",
+      "20190409",
+      "20190709",
+      "20191008",
+      "20200114",
+      "20200414",
+      "20200714",
+      "20201013"
+    ],
+    "sample_hours_utc": [
+      0,
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      21
+    ],
+    "sample_minutes": [
+      0
+    ],
+    "requested_bins": 96,
+    "architecture_min_available_bin_fraction": 0.9,
+    "architecture_min_available_days_each_development_year": 3,
+    "rationale": "The source architecture must demonstrate broad development-period reproducibility before issuer coverage is interpreted; missing archive bins may not silently make issuer activity easier to satisfy."
+  },
+  "causal_clock_contract": {
+    "allowed_clock_types": [
+      "documented_original_publication_time",
+      "documented_first_observed_or_feed_availability_time"
+    ],
+    "canonical_field": "available_at_utc",
+    "rules": [
+      "Preserve raw timestamp value, raw field name, timezone/source documentation, normalized UTC value, and clock_type.",
+      "Publication time may be used only when source documentation and the record schema support that semantic without an unmarked fallback.",
+      "Observation/feed time must never be relabeled as publication time.",
+      "Do not backdate from crawl time, page text, URL date, file mtime, or later archive retrieval.",
+      "Complement architectures may contain different clock_types only when every record is explicitly tagged; all causal visibility uses available_at_utc.",
+      "For a deduplicated article present in multiple admissible components, canonical availability is the earliest admissible available_at_utc among components, with every contributing provenance record retained."
+    ]
+  },
+  "source_identity_contract": {
+    "required": true,
+    "preferred_identity": "stable original publisher/editorial-origin identifier supplied by the source",
+    "deterministic_fallback": "normalized registrable domain of the original article URL",
+    "aggregator_host_rule": "An aggregator host is not an independent source when it merely republishes third-party material and the original publisher is unavailable.",
+    "ambiguity_rule": "fail_closed",
+    "distinct_source_counting": "Count normalized original source identities after feed-level duplicate aliases are collapsed.",
+    "provenance_required_fields": [
+      "provider_or_collection",
+      "provider_item_id_if_any",
+      "original_url_if_any",
+      "source_id",
+      "source_id_method"
+    ]
+  },
+  "commercial_use_contract": {
+    "hard_gate": true,
+    "pass_states": [
+      "public terms or license explicitly permit the required commercial automated use",
+      "executed or otherwise documented vendor terms permit the required commercial automated use"
+    ],
+    "required_permissions": [
+      "automated historical ingestion or API access for 2018-2020 evidence",
+      "commercial internal processing for the intended newsroom company use",
+      "retention/use of the metadata needed by LAB-001, including causal timestamp, title/headline, source identity, and stable item identity/URL",
+      "creation and retention of derived non-content metrics/manifests needed for reproducibility"
+    ],
+    "fail_states": [
+      "NonCommercial",
+      "research-only",
+      "personal-use-only",
+      "commercial status unclear or undocumented"
+    ],
+    "raw_content_policy": "Do not commit licensed/proprietary raw content unless separately approved; store provenance and hashes/manifests where allowed."
+  },
+  "issuer_association_contract": {
+    "screen_candidate_pool_limit": 889,
+    "allowed_methods": [
+      "Source-native stable issuer/entity identifier with a documented deterministic crosswalk to ticker/SEC CIK and effective-period semantics.",
+      "The pre-frozen D-017 name/alias registry for name-based matching, unchanged for this screen."
+    ],
+    "d017_policy_path": "experiments/LAB-001-market-loom/gdelt_broad_pool_policy.json",
+    "d017_policy_sha256": "0b9eba3a2b9b80ed391a04cde908b13d1ebf37c6fcfc783dedf47c468710c51f",
+    "rules": [
+      "Source-native identifiers may recover only members of the frozen 889 raw development pool during this screen.",
+      "Ambiguous mappings fail closed.",
+      "Subsidiaries, former names, mergers, and substantive name changes require an explicit effective-dated mapping frozen before broad coverage inspection.",
+      "Manual review may reject or annotate mappings; it may not add a new alias or mapping after broad coverage is seen.",
+      "No ticker substring matching."
+    ]
+  },
+  "cross_source_deduplication": {
+    "required_for_complement_architecture": true,
+    "hard_duplicate_keys_in_order": [
+      "shared provider item/document identifier when semantically identical across components",
+      "normalized canonical/original URL"
+    ],
+    "fallback_duplicate_rule": {
+      "same_issuer_required": true,
+      "time_window_hours": 24,
+      "title_normalization": "Unicode NFKC, lowercase, URL/ticker punctuation to spaces, strip other punctuation except intra-token apostrophes, collapse whitespace",
+      "similarity": "token 3-gram Jaccard >= 0.80",
+      "tie_break": "earliest admissible available_at_utc, then lexicographically smallest stable provenance key"
+    },
+    "counting_rules": [
+      "A hard/fallback duplicate contributes one article/document to coverage counts.",
+      "Preserve all contributing provider/source provenance.",
+      "The same original publisher represented by multiple feeds counts once as a distinct source.",
+      "Cross-source deduplication rules must be frozen before complement coverage is measured and may not be tuned after counts are seen."
+    ]
+  },
+  "missing_unavailable_data_contract": {
+    "states": [
+      "available",
+      "archive_missing",
+      "access_denied_or_license_blocked",
+      "retrieval_failed",
+      "parse_failed"
+    ],
+    "rules": [
+      "Only available bins enter issuer active-bin denominators.",
+      "Missing/unavailable bins are not zero activity and are never shifted to a neighboring time.",
+      "A candidate architecture fails chronology before issuer qualification if fewer than 90% of the 96 requested development bins are available.",
+      "Each development year must have at least 3 sampled days with at least one available bin.",
+      "Access/parse failures must remain distinguishable from genuine zero-row available bins."
+    ]
+  },
+  "coverage_feasibility_contract": {
+    "target_qualified_issuers_min": 100,
+    "qualification_semantics": "Reuse the D-016 recurring multi-source viability floors on the normalized, deduplicated 15-minute development screen. These are source-instrumentation feasibility gates, not model-quality thresholds.",
+    "d016_config_path": "experiments/LAB-001-market-loom/gdelt_qualification_config.json",
+    "d016_config_sha256": "5ed9aeee1ce7e973d81a0bbfac413d5f407a0fcec97bed33882b705ea557ac6f",
+    "all_gates_required": true,
+    "min_active_day_fraction": 0.75,
+    "min_active_days_each_development_year": 3,
+    "min_active_bin_fraction": 0.2,
+    "min_median_distinct_sources_per_active_day": 2,
+    "min_total_distinct_sources": 24,
+    "active_day_definition": "A sampled day is available if at least one requested bin is available and active if at least one included issuer row exists in its available bins.",
+    "denominator_rule": "Issuer activity denominators use available bins/days only after the architecture-level chronology gate passes.",
+    "fail_closed": "If fewer than 100 issuers qualify, do not lower gates, change deduplication, broaden aliases/mappings, or use later-period/model evidence to rescue the candidate. Remain in S10 and record the source architecture as infeasible under this plan."
+  },
+  "screen_execution_order": [
+    "Freeze this plan and checkpoint it in git before inspecting any new candidate-source coverage.",
+    "Documentation/terms gate: chronology, clock semantics, source identity, commercial use, and issuer-association mechanism.",
+    "Development-only schema/provenance probe on the frozen calendar; no 2021-2023 data.",
+    "Freeze any source-specific parser and any source-native issuer crosswalk required by the already-declared association methods before broad issuer coverage.",
+    "Run broad 2018-2020 coverage against the frozen 889-candidate pool and compute the predeclared feasibility gates.",
+    "Only candidates/architectures passing every hard gate and >=100 issuer feasibility may advance to a source-pin/redesigned-instrumentation proposal.",
+    "Later-period drift, redesigned split/feature/target work, protocol v1.1, and S20 remain separate later steps and cannot retroactively change source selection."
+  ],
+  "prior_evidence_boundary": {
+    "immutable_known_failure": "The direct GDELT + D-016 + D-017 path remains failed under D-018 and may not be rerun with relaxed gates/aliases.",
+    "known_rejected_primary_source": "The previously probed Yahoo/CommonCrawl financial-news dataset remains unsuitable as a primary foundation because source identity collapses to finance.yahoo.com and its license is NonCommercial.",
+    "gdelt_future_role": "GDELT may only be reconsidered as part of an explicitly new complement architecture that obeys this plan; D-018 direct-path evidence remains immutable."
+  },
+  "not_authorized": [
+    "protocol v1.1",
+    "S20 transition",
+    "benchmarking",
+    "training",
+    "tuning",
+    "Recall or NTAR computation",
+    "benchmark latency/cost/quality computation",
+    "broad 2021/2023 source-selection evidence"
+  ]
+}

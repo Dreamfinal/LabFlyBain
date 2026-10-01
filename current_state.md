@@ -5,7 +5,7 @@ active_experiment: LAB-001-market-loom
 state_id: S10
 state: LAB_READY
 status: redesign_required
-last_updated: 2026-10-01T09:54:44+07:00
+last_updated: 2026-10-01T10:43:00+07:00
 repo: Dreamfinal/LabFlyBain
 local_path: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 ---
@@ -14,11 +14,11 @@ local_path: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 
 ## Objective now
 
-The D-016 GDELT scalability test is complete and fails the intended 100-issuer LAB-001 requirement under the pre-coverage D-017 scalable identity/alias policy. The broader development-only pool contained 889 raw FNSPID candidates, 632 passed the fail-closed registry gates, and only 7 passed every unchanged D-016 GDELT development qualification gate: GOOG, DIS, BA, WMT, WFC, GS, and AAL.
+The D-019 development-only replacement/complement source-screen contract is now frozen before any new candidate-source coverage inspection. The intended LAB-001 scope remains exactly 100 issuers by default. The next work is to instrument candidate replacement/complement source architectures under that predeclared contract using only 2018-2020 development evidence.
 
-Remain in S10 with status redesign_required. Do not tune the failed GDELT path to manufacture 100 qualifiers. The default next design objective is to preserve the intended 100-issuer scientific scope and redesign the news-source architecture through a newly frozen development-only replacement/complement source screen before inspecting new candidate-source coverage.
+Remain in S10 with status redesign_required. D-016, D-017, and D-018 remain immutable: do not relax the failed GDELT gates, broaden aliases post hoc, add mappings to chase 100, or use later-period/model outcomes to select a source. The source screen must fail closed unless chronology, causal clock/provenance, independent source identity, commercial-use, scalable issuer association, cross-source deduplication where applicable, deterministic missing-data handling, and >=100-issuer development feasibility all pass.
 
-GDELT remains unpinned. Protocol v1.0 remains audit-only and invalid for benchmark execution.
+GDELT remains unpinned. Protocol v1.0 remains audit-only and invalid for benchmark execution. Protocol v1.1 and S20 remain unauthorized.
 
 ## Completed
 
@@ -40,8 +40,9 @@ GDELT remains unpinned. Protocol v1.0 remains audit-only and invalid for benchma
 - All important metrics for the original ten D-016 pilot issuers are identical between the old pilot manifest and the broad result, ruling out a matcher-regression explanation.
 - Because the required >=100 development condition failed, no broad 2021/2023 drift validation was run.
 - D-018 records that the current GDELT + D-016 + D-017 path cannot support the intended 100-issuer universe and requires explicit source/universe redesign in S10.
+- D-019 freezes the development-only replacement/complement source-screen contract in experiments/LAB-001-market-loom/source_screen_plan.json before any new candidate-source coverage is inspected. The contract preserves the 100-issuer target, limits selection evidence to 2018-2020, freezes admissible source classes/clock/source identity/license/issuer association/dedup/missing-data semantics, and requires >=100 issuers to pass the unchanged D-016 viability floors after an architecture chronology gate.
 - experiments/LAB-001-market-loom/S10_SOURCE_UNIVERSE_REDESIGN.md records the redesign branches. The default branch preserves the intended 100-issuer scope and requires a replacement/complement source feasibility screen frozen before new evidence.
-- The full unittest suite passes 49 tests after this work block.
+- The full unittest suite passes 52 tests after this work block, including 3 integrity tests that pin the D-019 source-screen scope/firewall and D-016/D-017 evidence hashes/thresholds.
 
 ## Current constraints / risks
 
@@ -50,7 +51,8 @@ GDELT remains unpinned. Protocol v1.0 remains audit-only and invalid for benchma
 - Do not run broad 2021/2023 GDELT drift or prepare a GDELT source-pin proposal from this failed path.
 - A smaller GDELT universe is a possible material redesign only if its target size is justified independently of the observed count of 7. Do not choose a convenient universe size from this result.
 - The default redesign objective preserves 100 issuers; therefore the next work is source replacement/complement screening, not another GDELT coverage-tuning pass.
-- Any new source-screen plan must be development-only and frozen before candidate-source coverage inspection. It must prevent 2021-2023 evidence, target outcomes, and model performance from influencing source/issuer selection.
+- The D-019 source-screen plan is now frozen before new candidate-source coverage inspection; do not modify its gates after new coverage is seen. Any material change requires an explicit S10 reset/new decision before re-screening.
+- Source/issuer selection under D-019 may use only 2018-2020 development evidence. 2021-2023 coverage, target outcomes, market outcomes, and model performance have zero selection effect.
 - A replacement/complement source must provide defensible clock semantics, independent source identity, scalable issuer association, reproducible history, deterministic missing-data handling, and commercially usable terms for the intended company use.
 - The previously probed Yahoo/CommonCrawl candidate remains unsuitable as the primary foundation because publisher identity collapses to finance.yahoo.com and the source license is NonCommercial.
 - The broad D-017 registry is development-anchor feasibility identity, not a final ticker-to-CIK freeze.
@@ -64,32 +66,25 @@ GDELT remains unpinned. Protocol v1.0 remains audit-only and invalid for benchma
 
 ## Exact next action
 
-Continue S10 architecture redesign under D-018. Do not continue the failed broad GDELT path.
+Continue S10 architecture redesign under the frozen D-019 plan.
 
-1. Treat D-016, D-017, and D-018 evidence as immutable. Do not change gates/aliases to chase 100 qualifiers.
-2. Preserve the intended 100-issuer scope by default unless the owner explicitly changes that scientific/business requirement.
-3. Before acquiring or measuring another candidate source, create and freeze a development-only replacement/complement source-screen plan. It must predeclare:
-   - allowed candidate-source classes;
-   - required historical chronology;
-   - causal clock requirement and provenance semantics;
-   - independent source-identity requirement;
-   - commercial-use/license requirement;
-   - scalable issuer-association requirement;
-   - a coverage-feasibility criterion for a 100-issuer universe;
-   - cross-source deduplication/identity rules if a complement architecture is considered;
-   - deterministic missing/unavailable-data behavior;
-   - rules preventing later-period evidence, target outcomes, and model performance from affecting source selection.
-4. Only after that plan is frozen, instrument candidate replacement/complement sources with development-only evidence.
-5. If the owner instead chooses to change universe size/scope, record that as a separate material design decision before any new qualification run; do not derive the new target size from the observed count of 7.
-6. Do not draft/freeze protocol v1.1 until source, clock, association, universe, split, feature, target, and missing-data semantics are all frozen.
-7. Re-lock to S20 only after the redesigned instrumentation contract is empirically validated and frozen.
+1. Treat experiments/LAB-001-market-loom/source_screen_plan.json as immutable for the next source-screen evidence block. Do not change thresholds, candidate-pool bounds, clock/source-identity/license/issuer-association/dedup/missing-data rules after new coverage is inspected.
+2. Begin the documentation/terms gate for candidate replacement/complement sources from the predeclared allowed classes. Verify 2018-2020 reproducible history, causal clock semantics, original source identity, commercial-use rights, and scalable issuer association before broad coverage acquisition.
+3. For candidates that pass documentation/terms, run a development-only schema/provenance probe on the frozen D-016 96-bin calendar. Do not inspect 2021-2023 evidence.
+4. Freeze any source-specific parser and any source-native effective-dated issuer crosswalk before broad issuer coverage.
+5. Run broad 2018-2020 coverage only against the frozen 889-candidate development pool. After the architecture chronology gate, require at least 100 issuers to pass every unchanged D-016 recurring multi-source viability floor.
+6. If a candidate/architecture fails any hard gate or produces fewer than 100 qualifying issuers, record the failure and remain in S10. Do not rescue it by changing thresholds, deduplication, aliases/mappings, candidate-pool scope, or by consulting later-period/target/model evidence.
+7. Only a source architecture that passes the frozen screen may advance to a source-pin/redesigned-instrumentation proposal. Do not draft/freeze protocol v1.1 until source, clock, association, universe, split, feature, target, and missing-data semantics are all frozen.
 8. Continue to prohibit benchmark/training/tuning and Recall/NTAR/benchmark latency/cost/quality computation.
 
 ## Read next
 
+- journal/2026-10-01-s10-source-screen-plan-freeze.md
+- experiments/LAB-001-market-loom/S10_SOURCE_SCREEN_PLAN.md
+- experiments/LAB-001-market-loom/source_screen_plan.json
 - journal/2026-10-01-s10-gdelt-broad-universe-feasibility.md
 - experiments/LAB-001-market-loom/S10_SOURCE_UNIVERSE_REDESIGN.md
-- DECISIONS.md (especially D-016 through D-018)
+- DECISIONS.md (especially D-016 through D-019)
 - experiments/LAB-001-market-loom/gdelt_broad_pool_policy.json
 - experiments/LAB-001-market-loom/manifests/gdelt-broad-development-candidate-pool.json
 - experiments/LAB-001-market-loom/gdelt_broad_qualification_config.json
