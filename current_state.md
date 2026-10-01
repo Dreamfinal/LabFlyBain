@@ -5,7 +5,7 @@ active_experiment: LAB-001-market-loom
 state_id: S10
 state: LAB_READY
 status: redesign_required
-last_updated: 2026-10-01T11:06:23+07:00
+last_updated: 2026-10-01T12:24:38+07:00
 repo: Dreamfinal/LabFlyBain
 local_path: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 ---
@@ -14,11 +14,11 @@ local_path: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 
 ## Objective now
 
-The owner has added a new material LAB-001 constraint: the experimental news source must be free. D-021 therefore freezes source-screen v2 before any new candidate-source coverage is inspected. All mandatory source/API/license access needed to acquire and reproduce the 2018-2020 development evidence must cost $0, while the existing commercial-use/license gate remains in force.
+D-022 completes the D-021 source-screen v2 documentation/terms gate and records an S10 design failure under the current frozen constraints. No reviewed replacement source passes every hard pre-data gate, and no admissible complement architecture was identified. No candidate-source article records or issuer coverage were acquired or inspected.
 
-This supersedes the D-020 Tiingo advancement for future work. Tiingo is no longer eligible because the required historical news access is paid. The next task is to re-screen candidate source architectures at the documentation/terms level and reject any paid path before acquiring data.
+GDELT remains documentation-compatible with the $0/commercial-use requirement, but the unchanged direct GDELT + D-016 + D-017 architecture remains an immutable D-018 failure. It cannot be rescued by lower thresholds or broader aliases, and no second free/commercial component passed the documentation gate to form a new complement architecture.
 
-Remain in S10 with status redesign_required. The intended universe remains 100 issuers, D-016/D-017/D-018 evidence remains immutable, and no 2021-2023 source-selection evidence, protocol v1.1, S20, benchmark, training, tuning, Recall, NTAR, benchmark latency, cost, or quality work is authorized.
+Remain in S10 with status redesign_required. No schema/provenance probe is currently authorized. The intended universe remains 100 issuers, D-016/D-017/D-018 evidence remains immutable, and no 2021-2023 source-selection evidence, paid source acquisition, protocol v1.1, S20, benchmark, training, tuning, Recall, NTAR, benchmark latency, cost, or quality work is authorized. Any material continuation now requires another explicit S10 owner/design decision.
 
 ## Completed
 
@@ -42,9 +42,10 @@ Remain in S10 with status redesign_required. The intended universe remains 100 i
 - D-018 records that the current GDELT + D-016 + D-017 path cannot support the intended 100-issuer universe and requires explicit source/universe redesign in S10.
 - D-019 freezes the development-only replacement/complement source-screen contract in experiments/LAB-001-market-loom/source_screen_plan.json before any new candidate-source coverage is inspected. The contract preserves the 100-issuer target, limits selection evidence to 2018-2020, freezes admissible source classes/clock/source identity/license/issuer association/dedup/missing-data semantics, and requires >=100 issuers to pass the unchanged D-016 viability floors after an architecture chronology gate.
 - D-020 completes the pre-coverage documentation/terms gate. Tiingo advances only to a development-only schema/provenance probe using crawlDate as the candidate causal clock and unchanged D-017 title matching; Finnhub and NewsAPI.ai/Event Registry are held before probing on unresolved hard documentation gates; NewsCatcher fails as a standalone replacement because its archive begins in January 2019. No new source records or coverage were inspected.
-- D-021 supersedes D-019 for future source-screen work with source_screen_plan_v2.json and adds a hard $0 experimental source/API/license-access requirement. Commercial-use suitability remains required. Paid Tiingo historical access is therefore disallowed for LAB-001, and the next documentation screen must consider only reproducibly free paths.
+- D-021 supersedes D-019 for future source-screen work with source_screen_plan_v2.json and adds a hard $0 experimental source/API/license-access requirement. Commercial-use suitability remains required. Paid Tiingo historical access is therefore disallowed for LAB-001.
+- D-022 completes the v2 documentation/terms screen without acquiring candidate-source records. The reviewed set includes GDELT, Tiingo, Finnhub, NewsAPI.ai/Event Registry, NewsAPI.org, NewsCatcher, Currents, Mediastack, The News API, Guardian Open Platform, Common Crawl/CC-News, Media Cloud, NELA-GT, and All the News 2.0. No reviewed replacement/complement architecture passes every D-021 hard gate. GDELT clears the no-fee/commercial documentation gate but its direct architecture remains failed under D-018 and no admissible second component was found. No schema/provenance probe is authorized.
 - experiments/LAB-001-market-loom/S10_SOURCE_UNIVERSE_REDESIGN.md records the redesign branches. The default branch preserves the intended 100-issuer scope and requires a replacement/complement source feasibility screen frozen before new evidence.
-- The full unittest suite passes 58 tests after this work block, including D-021 v2 integrity tests that enforce the $0 source-access gate while preserving the 100-issuer target and unchanged D-016 viability floors.
+- The full unittest suite passes 61 tests after D-022, including v2 documentation-gate integrity tests that enforce the documentation-only evidence boundary, no-authorized-probe result, $0/commercial fail-closed behavior, the 100-issuer target, and unchanged D-016 viability floors.
 
 ## Current constraints / risks
 
@@ -52,7 +53,7 @@ Remain in S10 with status redesign_required. The intended universe remains 100 i
 - Do not add post-hoc issuer aliases/name mappings to make the broad GDELT run reach 100.
 - Do not run broad 2021/2023 GDELT drift or prepare a GDELT source-pin proposal from this failed path.
 - A smaller GDELT universe is a possible material redesign only if its target size is justified independently of the observed count of 7. Do not choose a convenient universe size from this result.
-- The default redesign objective preserves 100 issuers; therefore the next work is source replacement/complement screening, not another GDELT coverage-tuning pass.
+- The default redesign objective still preserves 100 issuers. The D-021 documentation screen is now exhausted for the reviewed candidate set without an admissible architecture; do not start another GDELT coverage-tuning pass or silently broaden the candidate contract.
 - The D-021 source-screen v2 plan is the controlling frozen contract before new candidate-source coverage inspection; do not modify its gates after new coverage is seen. Any later material change requires another explicit S10 owner/design decision before re-screening.
 - Source/issuer selection under D-021 v2 may use only 2018-2020 development evidence. 2021-2023 coverage, target outcomes, market outcomes, and model performance have zero selection effect.
 - A replacement/complement source must provide defensible clock semantics, independent source identity, scalable issuer association, reproducible history, deterministic missing-data handling, and commercially usable terms for the intended company use.
@@ -61,7 +62,7 @@ Remain in S10 with status redesign_required. The intended universe remains 100 i
 - The previously probed Yahoo/CommonCrawl candidate remains unsuitable as the primary foundation because publisher identity collapses to finance.yahoo.com and the source license is NonCommercial.
 - The broad D-017 registry is development-anchor feasibility identity, not a final ticker-to-CIK freeze.
 - Automated SEC acquisition remains paused. SEC_USER_AGENT is unset; do not invent a contact identity. If SEC remains in the redesign, a real declared contact email is required before automated acquisition.
-- GDELT remains a candidate source only and is not pinned.
+- GDELT remains an admissible documentation-level component only; its unchanged direct architecture is failed under D-018 and is not pinned.
 - Protocol v1.0 is preserved for audit but is invalid for benchmark execution.
 - A 15-minute observation cadence is a material protocol change; old 5/15/60-minute feature names/windows cannot be silently reused.
 - Any dataset, source, split, feature, cadence, universe, target, issuer-association, or missing-data change is material and requires a new frozen protocol before S20.
@@ -70,18 +71,20 @@ Remain in S10 with status redesign_required. The intended universe remains 100 i
 
 ## Exact next action
 
-Continue S10 under frozen D-021 source-screen v2.
+Remain in S10 under D-022 with status redesign_required.
 
-1. Treat experiments/LAB-001-market-loom/source_screen_plan_v2.json as the controlling source-screen contract for future work. Preserve D-019/D-020 artifacts for audit.
-2. Re-run the documentation/terms gate for candidate replacement/complement sources, but reject any source requiring payment, a paid subscription/API tier, historical add-on, enterprise entitlement, per-call/data-license fee, trial/temporary credit, sales evaluation access, or payment commitment.
-3. A candidate may advance only if the required 2018-2020 evidence is reproducibly available for $0 and it also passes chronology, causal-clock/provenance, independent source identity, commercial-use/license, and scalable issuer-association gates.
-4. For a qualifying free candidate, run only the frozen D-016-calendar development schema/provenance probe. Do not inspect 2021-2023 data or broad issuer qualification yet.
-5. Freeze that candidate's parser/association implementation before broad 2018-2020 coverage.
-6. Preserve the 100-issuer target and unchanged D-016 viability floors. If no free source architecture can satisfy the frozen gates, record that as an S10 design failure rather than paying for data or weakening the rules.
-7. Continue to prohibit protocol v1.1, S20, benchmark/training/tuning, and Recall/NTAR/benchmark latency/cost/quality computation.
+1. Treat experiments/LAB-001-market-loom/source_screen_plan_v2.json as the controlling frozen contract and experiments/LAB-001-market-loom/manifests/source-screen-documentation-gate-v2.json as the completed documentation-screen result.
+2. Do not acquire or probe any reviewed candidate source: none is authorized past the documentation gate.
+3. Do not pay for data, use trials/credits/evaluation access, lower D-016 thresholds, broaden D-017 aliases/mappings, or use later-period/model evidence to rescue the design.
+4. Any continuation that changes the $0 source requirement, candidate source classes, intended 100-issuer universe, chronology, commercial-use gate, association semantics, or other material source-screen rules requires a new explicit S10 owner/design decision before new evidence is inspected.
+5. If the owner nominates a genuinely new candidate that fits the existing D-021 contract without changing it, screen documentation/terms first; only a full hard-gate pass may authorize the frozen D-016-calendar schema/provenance probe.
+6. Protocol v1.1, S20, benchmark/training/tuning, Recall/NTAR, and benchmark latency/cost/quality computation remain prohibited.
 
 ## Read next
 
+- journal/2026-10-01-s10-free-source-documentation-gate.md
+- experiments/LAB-001-market-loom/manifests/source-screen-documentation-gate-v2.json
+- DECISIONS.md (especially D-016 through D-022)
 - journal/2026-10-01-s10-owner-free-source-requirement.md
 - experiments/LAB-001-market-loom/S10_SOURCE_SCREEN_PLAN_V2.md
 - experiments/LAB-001-market-loom/source_screen_plan_v2.json
@@ -92,7 +95,6 @@ Continue S10 under frozen D-021 source-screen v2.
 - experiments/LAB-001-market-loom/source_screen_plan.json
 - journal/2026-10-01-s10-gdelt-broad-universe-feasibility.md
 - experiments/LAB-001-market-loom/S10_SOURCE_UNIVERSE_REDESIGN.md
-- DECISIONS.md (especially D-016 through D-021)
 - experiments/LAB-001-market-loom/gdelt_broad_pool_policy.json
 - experiments/LAB-001-market-loom/manifests/gdelt-broad-development-candidate-pool.json
 - experiments/LAB-001-market-loom/gdelt_broad_qualification_config.json

@@ -1,0 +1,212 @@
+{
+  "schema_version": 2,
+  "experiment": "LAB-001-market-loom",
+  "state": "S10_LAB_READY_redesign_required",
+  "generated_at": "2026-10-01T12:24:38+07:00",
+  "purpose": "D-021 documentation/terms gate under the frozen source-screen v2 contract. Reject any candidate that cannot provide reproducible 2018-2020 evidence at $0 while also satisfying the existing chronology, causal-clock, source-identity, commercial-use, and scalable issuer-association gates before any new candidate-source records or coverage are inspected.",
+  "source_screen_plan": {
+    "path": "experiments/LAB-001-market-loom/source_screen_plan_v2.json",
+    "sha256": "ffb7c813ce90409ea28569031d38ed314c10a9c32b5f46277852e1b95ce6a174"
+  },
+  "evidence_boundary": {
+    "documentation_only": true,
+    "new_candidate_source_records_acquired": false,
+    "new_candidate_source_coverage_inspected": false,
+    "years_used_for_coverage_selection": [],
+    "later_period_2021_2023_selection_evidence_used": false,
+    "target_or_market_outcomes_used": false,
+    "benchmark_or_model_evidence_used": false
+  },
+  "screen_result": {
+    "status": "no_documentation_qualified_free_source_architecture",
+    "s10_design_failure": true,
+    "authorized_schema_provenance_probe": null,
+    "broad_coverage_authorized": false,
+    "reason": "Among the candidate replacement/complement paths identified and reviewed under D-021, every path other than GDELT fails at least one hard pre-data gate. GDELT itself passes the $0/commercial documentation gates but its unchanged direct path is already an immutable D-018 failure, and no second admissible free/commercial component was identified to form a new complement architecture. Therefore no new source may advance to a development schema/provenance probe."
+  },
+  "candidates": [
+    {
+      "id": "gdelt",
+      "source_class": "open_commercially_usable_news_event_index",
+      "status": "documentation_pass_component_only_direct_path_ineligible_under_D018",
+      "documentation_urls": [
+        "https://www.gdeltproject.org/about.html",
+        "https://www.gdeltproject.org/data.html"
+      ],
+      "gates": {
+        "free_access": {
+          "status": "pass",
+          "evidence": "GDELT states that all released datasets are available for unlimited and unrestricted academic, commercial, or governmental use without fee."
+        },
+        "commercial_use": {
+          "status": "pass",
+          "evidence": "GDELT explicitly permits commercial use and redistribution with attribution."
+        },
+        "historical_chronology_causal_clock_source_identity_and_association": {
+          "status": "already_screened_under_D013_through_D018",
+          "evidence": "Prior frozen LAB-001 evidence established the viable 15-minute observation-time candidate semantics and then showed the direct D-016/D-017 architecture cannot support the intended 100-issuer universe."
+        }
+      },
+      "architecture_effect": "D-018 forbids rescuing the unchanged direct GDELT path by lowering thresholds or broadening aliases. GDELT can only reappear inside an explicitly new complement architecture that obeys D-021; this screen found no admissible second component."
+    },
+    {
+      "id": "tiingo-news-api",
+      "status": "reject_paid_required_history",
+      "documentation_urls": [
+        "https://www.tiingo.com/documentation/news",
+        "https://www.tiingo.com/products/news-api",
+        "https://www.tiingo.com/about/pricing",
+        "https://app.tiingo.com/tos/"
+      ],
+      "hard_failure": "free_access",
+      "evidence": "Preserved D-020 documentation evidence shows the required 2018-2020 historical news access depends on paid commercial/institutional historical entitlement. D-021 therefore rejects Tiingo before probing."
+    },
+    {
+      "id": "finnhub-company-news",
+      "status": "reject_paid_required_history",
+      "documentation_urls": [
+        "https://api.finnhub.io/pricing-startups-and-enterprise"
+      ],
+      "hard_failure": "free_access",
+      "evidence": "Finnhub's documented 20-year Company News coverage is an Enterprise feature with commercial-use licensing. The required history is therefore not a reproducible $0 path under D-021."
+    },
+    {
+      "id": "newsapi-ai-event-registry",
+      "status": "reject_paid_required_history",
+      "documentation_urls": [
+        "https://newsapi.ai/plans",
+        "https://www.newsapi.ai/documentation"
+      ],
+      "hard_failure": "free_access",
+      "evidence": "The free plan is finite evaluation access, while historical article access since 2014 is presented in paid plans and consumes plan tokens. It does not satisfy the reproducible $0 history requirement."
+    },
+    {
+      "id": "newsapi-org",
+      "status": "reject_free_tier_history_and_production_terms",
+      "documentation_urls": [
+        "https://newsapi.org/pricing"
+      ],
+      "hard_failure": "free_access",
+      "evidence": "The $0 Developer plan is development/testing only and searches articles only up to one month old. Production/commercial and longer historical access require paid plans."
+    },
+    {
+      "id": "newscatcher-news-api",
+      "status": "reject_standalone_chronology",
+      "documentation_urls": [
+        "https://www.newscatcherapi.com/news-api",
+        "https://www.newscatcherapi.com/company/legal/terms-of-conditions"
+      ],
+      "hard_failure": "historical_chronology",
+      "evidence": "Preserved D-020 documentation evidence establishes that the standalone archive begins in January 2019 and cannot satisfy the required 2018-2020 chronology."
+    },
+    {
+      "id": "currents-api",
+      "status": "reject_free_tier_history",
+      "documentation_urls": [
+        "https://currentsapi.services/en/product/price"
+      ],
+      "hard_failure": "free_access",
+      "evidence": "The $0 plan provides only recent history up to 30 days; longer history is available only in paid tiers and still does not expose the required 2018-2020 archive on the documented self-service plans."
+    },
+    {
+      "id": "mediastack",
+      "status": "reject_free_tier_noncommercial_and_no_history",
+      "documentation_urls": [
+        "https://mediastack.com/pricing/"
+      ],
+      "hard_failure": "commercial_use_and_free_access",
+      "evidence": "The free tier is explicitly Non-Commercial and lacks historical data. Historical data plus commercial use starts on paid plans."
+    },
+    {
+      "id": "the-news-api",
+      "status": "reject_terms_noncommercial_and_automated_use",
+      "documentation_urls": [
+        "https://www.thenewsapi.com/pricing",
+        "https://www.thenewsapi.com/tos"
+      ],
+      "hard_failure": "commercial_use",
+      "evidence": "Although the pricing page advertises a $0 tier with historical data, the public Terms grant content access solely for personal, non-commercial use, restrict unapproved commercial endeavors, and prohibit automated/non-human access. This fails the LAB-001 commercial automated-use gate."
+    },
+    {
+      "id": "guardian-open-platform",
+      "status": "reject_retention_and_use_contract",
+      "documentation_urls": [
+        "https://www.theguardian.com/open-platform/terms-and-conditions"
+      ],
+      "hard_failure": "commercial_use_and_metadata_retention",
+      "evidence": "Developer terms require OP Content to be re-requested or deleted at least every 24 hours and do not grant the unrestricted internal retention/processing rights required by the LAB-001 commercial-use contract. Rights Managed/Full Access require separate arrangement."
+    },
+    {
+      "id": "common-crawl-cc-news",
+      "status": "reject_ambiguous_third_party_commercial_rights",
+      "documentation_urls": [
+        "https://www.commoncrawl.org/terms-of-use",
+        "https://huggingface.co/datasets/stanford-oval/ccnews"
+      ],
+      "hard_failure": "commercial_use",
+      "evidence": "Common Crawl access is open, but Crawled Content can remain subject to separate publisher terms and third-party rights; Common Crawl explicitly recommends legal advice before commercial use. The CC-News dataset card reports the license as unknown. Under D-021's fail-closed commercial-use gate this is insufficient."
+    },
+    {
+      "id": "media-cloud",
+      "status": "reject_third_party_content_rights_for_commercial_newsroom_use",
+      "documentation_urls": [
+        "https://www.mediacloud.org/legal/media-cloud-terms-of-use"
+      ],
+      "hard_failure": "commercial_use",
+      "evidence": "Media Cloud states that it cannot grant permission to use third-party news content and that the platform is designed for academic, nonprofit, and journalistic research rather than as a commercial tool. The required commercial automated-use rights are therefore not established."
+    },
+    {
+      "id": "nela-gt-2018-2020",
+      "status": "reject_reproducible_reacquisition_and_available_mirror_license",
+      "documentation_urls": [
+        "https://huggingface.co/datasets/ioverho/misinfo-general",
+        "https://github.com/MELALab/nela-gt"
+      ],
+      "hard_failure": "free_access_reproducibility_and_commercial_use",
+      "evidence": "The original NELA corpora were downloaded from Harvard Dataverse under CC0 1.0, but the corpora have since been de-accessioned. The accessible misinfo-general derivative/mirror is licensed CC BY-NC-SA 4.0. Therefore the original path is not reproducibly reacquirable and the available derivative fails commercial use."
+    },
+    {
+      "id": "all-the-news-2",
+      "status": "reject_noncommercial_and_incomplete_2020_chronology",
+      "documentation_urls": [
+        "https://components.one/datasets/all-the-news-2-news-articles-dataset"
+      ],
+      "hard_failure": "commercial_use_and_historical_chronology",
+      "evidence": "The dataset is explicitly for non-commercial research only and ends on 2020-04-02, before multiple frozen D-016 sample dates later in 2020."
+    }
+  ],
+  "architecture_conclusion": {
+    "replacement_source_found": false,
+    "admissible_complement_architecture_found": false,
+    "gdelt_direct_path_status": "immutable_failure_D018",
+    "thresholds_changed": false,
+    "d017_aliases_or_mappings_broadened": false,
+    "later_period_evidence_used": false,
+    "paid_access_used": false,
+    "next_state": "S10",
+    "next_status": "redesign_required",
+    "next_action": "No source data probe is authorized. Record the result as an S10 design failure. Any continuation that changes the free-source requirement, intended universe, source classes, or other material gates requires an explicit new owner/design decision before new evidence is inspected."
+  },
+  "prior_evidence_unchanged": {
+    "d016_d017_d018": "immutable",
+    "yahoo_commoncrawl_primary": "remains rejected under prior evidence",
+    "tiingo_d020_advancement": "superseded by D-021",
+    "later_period_selection_effect": "none"
+  },
+  "prohibited_work_unchanged": [
+    "paid source/API/license acquisition",
+    "free-trial or temporary-credit evidence",
+    "new-source data probing without all documentation gates passing",
+    "broad issuer coverage before parser/association freeze",
+    "2021-2023 source-selection evidence",
+    "protocol v1.1",
+    "S20 transition",
+    "benchmarking",
+    "training",
+    "tuning",
+    "Recall or NTAR computation",
+    "benchmark latency/cost/quality computation",
+    "lowering D-016 thresholds",
+    "post-hoc broadening of D-017 aliases or mappings"
+  ]
+}
