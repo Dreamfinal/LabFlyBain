@@ -1,0 +1,60 @@
+{
+  "audit_sources": [
+    {
+      "path": "experiments/LAB-001-market-loom/manifests/gdelt-issuer-association-manual-audit.json",
+      "rows": 32,
+      "sha256": "37f766a54b82a7cb299b295b22347ba392b54e98b7efadeb7d125f772a29f49b"
+    },
+    {
+      "path": "experiments/LAB-001-market-loom/manifests/gdelt-org-only-audit-expansion.json",
+      "rows": 13,
+      "sha256": "4a2eacb0b23effb5cfbda3241f0aae2d64ec82a0398625ec5fb7a4dbc0c57e8e"
+    }
+  ],
+  "by_stratum": {
+    "org_and_surface": {
+      "contamination_or_unresolved_rows": 0,
+      "labels": {
+        "direct": 9
+      },
+      "reviewed": 9,
+      "supporting_issuer_mention_rows": 9
+    },
+    "org_only": {
+      "contamination_or_unresolved_rows": 14,
+      "labels": {
+        "direct": 2,
+        "incidental_valid": 8,
+        "probable_page_contamination": 2,
+        "unresolved": 12
+      },
+      "reviewed": 24,
+      "supporting_issuer_mention_rows": 10
+    },
+    "surface_only": {
+      "contamination_or_unresolved_rows": 0,
+      "labels": {
+        "direct": 9,
+        "incidental_valid": 3
+      },
+      "reviewed": 12,
+      "supporting_issuer_mention_rows": 12
+    }
+  },
+  "config_path": "experiments/LAB-001-market-loom/gdelt_qualification_config.json",
+  "config_sha256": "5ed9aeee1ce7e973d81a0bbfac413d5f407a0fcec97bed33882b705ea557ac6f",
+  "contract_check": {
+    "org_only_contamination_or_unresolved_rows": 14,
+    "org_only_reviewed_rows": 24,
+    "supports_surface_required_v1": true,
+    "surface_contamination_or_unresolved_rows": 0,
+    "surface_reviewed_rows": 21
+  },
+  "experiment": "LAB-001-market-loom",
+  "generated_at": "2026-10-01T08:50:45+07:00",
+  "interpretation_limit": "These rows were deterministically selected diagnostics, not a random production sample. The result validates a conservative inclusion policy for continued S10 instrumentation only.",
+  "not_a_production_precision_estimate": true,
+  "purpose": "Empirical validation summary for the frozen surface-required GDELT inclusion contract using previously committed deterministic manual audits.",
+  "schema_version": 1,
+  "unique_reviewed_rows": 45
+}

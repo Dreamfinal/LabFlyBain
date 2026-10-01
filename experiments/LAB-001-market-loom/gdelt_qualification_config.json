@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "experiment": "LAB-001-market-loom",
+  "state": "S10_LAB_READY_redesign_required",
+  "decision_refs": ["D-013", "D-014", "D-015"],
+  "purpose": "Freeze the development-only GDELT issuer qualification and conservative topicality contract before recomputing later-period drift evidence.",
+  "candidate_pool": {
+    "kind": "pilot_top10_fnspid_development_article_count",
+    "tickers": ["INTC", "GILD", "GOOG", "BABA", "BA", "DIS", "T", "WMT", "FDX", "MU"],
+    "final_universe": false,
+    "note": "This pool is only the existing deterministic pilot used to validate the qualification path. A final issuer universe is not frozen by this file."
+  },
+  "development_calendar": {
+    "years": [2018, 2019, 2020],
+    "months": [1, 4, 7, 10],
+    "day_rule": "second_tuesday_of_month_utc",
+    "days_utc": [
+      "20180109", "20180410", "20180710", "20181009",
+      "20190108", "20190409", "20190709", "20191008",
+      "20200114", "20200414", "20200714", "20201013"
+    ],
+    "sample_hours_utc": [0, 3, 6, 9, 12, 15, 18, 21],
+    "sample_minutes": [0],
+    "requested_bins": 96,
+    "rationale": "Quarterly, fixed-weekday, non-event-driven coverage across the full development period. The 96-bin evidence budget matches the prior expansion while spreading observations across twelve calendar days."
+  },
+  "topicality_contract": {
+    "name": "surface_required_v1",
+    "primary_inclusion": "Include an issuer/article row only when the strict alias-specific PAGE_TITLE or decoded URL-path surface rule matches that issuer. An exact V2Organizations hit may coexist with the surface hit but is not sufficient by itself.",
+    "org_only_policy": "exclude_from_primary_stream_retain_as_diagnostic",
+    "multi_issuer_rows": "allowed_when_each_issuer_independently_passes_surface_rule",
+    "posthoc_alias_edits": false,
+    "semantic_output": "issuer_mention_candidate_not_primary_topic",
+    "rationale": "Existing deterministic audits show surface-confirmed strata are consistently supportable while org-only contains incidental mentions, page contamination, and many unresolved rows."
+  },
+  "qualification_rule": {
+    "all_gates_required": true,
+    "min_active_day_fraction": 0.75,
+    "min_active_days_each_development_year": 3,
+    "min_active_bin_fraction": 0.20,
+    "min_median_distinct_sources_per_active_day": 2.0,
+    "min_total_distinct_sources": 24,
+    "ranking_if_more_than_target": [
+      "active_day_fraction_desc",
+      "active_bin_fraction_desc",
+      "total_distinct_sources_desc",
+      "ticker_asc"
+    ],
+    "fail_closed": "If too few issuers qualify, do not relax thresholds after inspecting later periods; redesign the source/universe contract in S10.",
+    "rationale": "The gates require recurring multi-source presence across quarters and every development year rather than one high-volume day. They are instrumentation viability floors, not benchmark performance thresholds."
+  },
+  "drift_validation": {
+    "days_utc": ["20210615", "20230615"],
+    "sample_hours_utc": [0, 3, 6, 9, 12, 15, 18, 21],
+    "sample_minutes": [0, 15, 30, 45],
+    "selection_effect": "none",
+    "note": "Later periods may diagnose drift only. They cannot add/remove issuers or change qualification thresholds."
+  },
+  "missing_bin_policy": {
+    "archive_unavailable": "record_missing_not_zero_not_shifted",
+    "issuer_activity_denominator": "available_bins_only"
+  }
+}

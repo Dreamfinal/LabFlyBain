@@ -5,7 +5,7 @@ active_experiment: LAB-001-market-loom
 state_id: S10
 state: LAB_READY
 status: redesign_required
-last_updated: 2026-10-01T08:09:15+07:00
+last_updated: 2026-10-01T08:59:05+07:00
 repo: Dreamfinal/LabFlyBain
 local_path: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 ---
@@ -14,7 +14,7 @@ local_path: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 
 ## Objective now
 
-Finish the LAB-001 GDELT source-pin prerequisites without entering benchmark work. GDELT remains the strongest surviving candidate, D-013 keeps the candidate clock at 15-minute observation time, and D-014 keeps association semantics at issuer-mention candidate rather than primary-topic truth. D-015 now rejects the unchanged Option A direct pin: the current top-10 FNSPID-derived issuer set plus the D-014 association contract alone is not defensible enough to pin. The remaining S10 work is to freeze a development-only issuer-universe qualification design and an explicit association/topicality inclusion contract, then re-measure candidate density before any source pin. Preserve protocol v1.0 for audit and do **not** continue benchmark construction from it.
+Test whether the now-frozen D-016 development-only GDELT qualification and `surface_required_v1` topicality contract can scale beyond the current ten-issuer pilot to a defensible issuer pool large enough for LAB-001. The pilot qualification path is validated, but only GOOG/DIS/BA/WMT pass among the existing top-10 FNSPID-derived candidates, so GDELT remains unpinned. The next work must construct a broader development-only candidate pool and freeze a scalable issuer identity/alias policy before inspecting its GDELT coverage. Preserve protocol v1.0 for audit and do **not** continue benchmark construction from it.
 
 ## Completed
 
@@ -46,7 +46,18 @@ Finish the LAB-001 GDELT source-pin prerequisites without entering benchmark wor
 - Machine-readable expansion evidence is in `experiments/LAB-001-market-loom/manifests/gdelt-temporal-density-expansion.json` and `gdelt-org-only-audit-expansion.json`.
 - The full unittest suite passes 34 tests after this work block.
 
+- Decision D-016 freezes the continued-S10 development qualification design: twelve deterministic second-Tuesday days across 2018-2020, eight observation samples per day, the `surface_required_v1` inclusion gate, and fixed recurring multi-source coverage thresholds. Later-period evidence cannot change selection or thresholds.
+- A new deterministic topicality validation summary combines 45 previously reviewed rows: 21 surface-confirmed rows have zero contamination/unresolved labels, while 24 org-only rows contain 2 probable page-contamination and 12 unresolved cases. Org-only rows are therefore excluded from the primary candidate stream under D-016.
+- Development qualification requested 96 bins and found 91 available. Under the frozen rule, only GOOG, DIS, BA, and WMT qualify from the current ten-issuer pilot.
+- Later drift validation used all 64 requested 2021/2023 bins and did not reselect issuers. GOOG/DIS remain dense, WMT remains usable with drift, and BA remains active/multi-source but shows a large 2023 volume/source decline.
+- Machine-readable D-016 evidence is in `gdelt-topicality-validation.json`, `gdelt-development-qualification.json`, and `gdelt-qualification-drift-validation.json`; the full unittest suite now passes 39 tests.
+
 ## Current constraints / risks
+
+- D-016 validates a qualification architecture, not a final universe. The current candidate pool has only 10 issuers and 4 qualify; this is insufficient evidence that the intended 100-issuer LAB-001 universe is feasible under GDELT.
+- The frozen D-016 gates must not be relaxed after inspecting 2021-2023 drift. If a broader pool cannot supply the required universe size, the source/universe design must be explicitly redesigned in S10.
+- `surface_required_v1` deliberately excludes org-only rows. This is a conservative instrumentation contract supported by the current audit, not a claim about production association recall or primary-topic precision.
+- A scalable legal-name/major-brand alias registry for a broader issuer pool is not yet frozen. Ambiguous/common names, subsidiaries, and former names must remain fail-closed unless explicit mappings/effective intervals are frozen.
 
 - LAB-001 v1.0 is preserved for audit but is invalid for benchmark execution.
 - Do not continue the v1.0 SEC/universe/feature benchmark or transition to S20/S30 from the old protocol.
@@ -64,25 +75,27 @@ Finish the LAB-001 GDELT source-pin prerequisites without entering benchmark wor
 
 ## Exact next action
 
-Continue S10 source viability validation under D-013/D-014/D-015:
+Continue S10 source viability validation under D-013/D-014/D-015/D-016:
 
-1. define a **development-only** GDELT issuer-universe qualification design using multiple deterministic calendar days, so issuer selection cannot depend on later-period/holdout behavior;
-2. freeze that selection rule before using later representative periods only for drift validation;
-3. define and empirically validate a reproducible association/topicality rule for org-only candidates, keeping unresolved/page-template evidence out of final inclusion unless a frozen corroboration rule supports it;
-4. recompute candidate density under the proposed universe + association/topicality contract;
-5. only if that evidence is defensible, prepare the GDELT source-pin proposal with cadence, feature-window, split, missing-bin, source-identity, and SEC/target implications;
+1. build a broader **development-only** issuer candidate pool large enough to test whether the intended 100-issuer LAB-001 universe is feasible under GDELT; do not use 2021-2023 GDELT density, model performance, or future market outcomes for candidate selection;
+2. freeze a scalable issuer identity/alias registry policy for that broader pool before GDELT coverage inspection, preserving the existing ambiguous-name, subsidiary, former-name, and safe-surface guards;
+3. apply the already-frozen `surface_required_v1` topicality contract and D-016 development qualification gates without relaxing them after later-period inspection;
+4. if at least the required universe size can be defensibly qualified, use later periods only for drift validation and then prepare the GDELT source-pin proposal with cadence, split, feature-window, missing-bin, source-identity, SEC, and target implications;
+5. if the intended universe cannot be supported, remain in S10 and explicitly redesign source/universe scope rather than lowering gates post hoc;
 6. draft protocol v1.1 only after source, clock, association, universe, split, feature, target, and missing-data semantics are frozen;
 7. re-lock to S20 only after the redesigned instrumentation contract is empirically validated and frozen.
 
 ## Read next
 
+- `journal/2026-10-01-s10-gdelt-development-qualification-topicality.md`
+- `experiments/LAB-001-market-loom/gdelt_qualification_config.json`
+- `experiments/LAB-001-market-loom/manifests/gdelt-topicality-validation.json`
+- `experiments/LAB-001-market-loom/manifests/gdelt-development-qualification.json`
+- `experiments/LAB-001-market-loom/manifests/gdelt-qualification-drift-validation.json`
+- `DECISIONS.md` (especially D-012 through D-016)
 - `journal/2026-10-01-s10-gdelt-temporal-density-audit-expansion.md`
 - `experiments/LAB-001-market-loom/manifests/gdelt-temporal-density-expansion.json`
 - `experiments/LAB-001-market-loom/manifests/gdelt-org-only-audit-expansion.json`
-- `journal/2026-10-01-s10-gdelt-issuer-association-followup.md`
-- `experiments/LAB-001-market-loom/manifests/gdelt-issuer-association-probe.json`
-- `experiments/LAB-001-market-loom/manifests/gdelt-issuer-association-manual-audit.json`
-- `DECISIONS.md` (especially D-012, D-013, D-014, and D-015)
 - `experiments/LAB-001-market-loom/PROTOCOL.md` (v1.0, audit reference only)
 - `ROADMAP.md`
 - `STATE_MACHINE.md`
