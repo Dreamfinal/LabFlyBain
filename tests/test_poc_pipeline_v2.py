@@ -88,6 +88,43 @@ class PocPipelineV2Tests(unittest.TestCase):
         self.assertEqual(self.goog.target_form, "8-K")
 
 
+
+    def test_episode_plan_stops_scanning_after_pair_cap(self):
+        events = tuple(
+            PocTargetEvent(
+                ticker="GOOG",
+                cik=self.goog.cik,
+                entity_id=self.goog.entity_id,
+                target_form="8-K",
+                t0_utc=datetime(2018, 2, 1 + index, 10, 7, tzinfo=UTC),
+                accessions=(f"0001-18-00000{index}",),
+                items=("2.02",),
+                split="development",
+            )
+            for index in range(1, 8)
+        )
+        calls = []
+
+        def counting_loader(ticker, ticks):
+            calls.append((ticker, tuple(ticks)))
+            return self.complete_loader(ticker, ticks)
+
+        payload = build_episode_plan_v2(
+            config=self.config,
+            target_events=events,
+            record_loader=counting_loader,
+        )
+        admitted = [
+            row for row in payload["audit"]
+            if row["status"] == "admitted_pair"
+        ]
+        self.assertEqual(len(admitted), 5)
+        self.assertEqual(len(payload["pairs"]), 5)
+        # Each admitted pair needs observability, positive-source, emitted
+        # negative activity, and negative warmup availability. The 6th/7th
+        # official events are not touched after the frozen pair cap is reached.
+        self.assertEqual(len(calls), 20)
+
     def test_sec_candidate_acquisition_builds_8k_and_6k_manifest_offline(self):
         class FakeSecClient:
             def download(self, url, path, *, reuse_existing=True):

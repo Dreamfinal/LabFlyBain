@@ -335,6 +335,7 @@ def build_episode_plan_v2(
     config: dict[str, Any],
     target_events: Sequence[PocTargetEvent],
     record_loader: RecordLoader,
+    progress: Callable[[dict[str, object]], None] | None = None,
 ) -> dict[str, object]:
     specs = frozen_issuer_specs(config)
     event_by_ticker = {
@@ -363,8 +364,27 @@ def build_episode_plan_v2(
             )
             all_target_times = tuple(event.t0_utc for event in official_all)
 
-            observable: list[PocTargetEvent] = []
-            for event in official_split:
+            # Sorting all official candidates by the frozen positive hash and then
+            # lazily testing observability is equivalent to sorting the observable
+            # subset by that same hash, while avoiding unnecessary GDELT downloads
+            # after the per-issuer/split pair cap has been reached.
+            ordered_official = select_positive_candidates(
+                (_event_candidate(event) for event in official_split),
+                split=split,
+                limit=max(len(official_split), 1),
+            )
+            by_accession = {
+                event.primary_accession: event for event in official_split
+            }
+
+            admitted = 0
+            scanned = 0
+            for ordered in ordered_official:
+                if admitted >= max_pairs:
+                    break
+                scanned += 1
+                event = by_accession[ordered.accession]
+
                 obs_ticks = episode_ticks(
                     event.t0_utc,
                     pre_minutes=60,
@@ -394,22 +414,6 @@ def build_episode_plan_v2(
                         }
                     )
                     continue
-                observable.append(event)
-
-            ordered_candidates = select_positive_candidates(
-                (_event_candidate(event) for event in observable),
-                split=split,
-                limit=max(len(observable), 1),
-            )
-            by_accession = {
-                event.primary_accession: event for event in observable
-            }
-
-            admitted = 0
-            for ordered in ordered_candidates:
-                if admitted >= max_pairs:
-                    break
-                event = by_accession[ordered.accession]
 
                 positive_source_ticks = episode_source_ticks(event.t0_utc)
                 positive_records, positive_manifest = record_loader(
@@ -442,19 +446,37 @@ def build_episode_plan_v2(
                         minimum_hours=24,
                     ):
                         continue
-                    negative_source_ticks = episode_source_ticks(candidate)
-                    negative_records, negative_manifest = record_loader(
-                        issuer.ticker, negative_source_ticks
+
+                    # Eligibility requires active news in the emitted episode and
+                    # complete source availability including the feature warmup.
+                    # Probe the 15 emitted bins first; only an active candidate
+                    # pays the cost of fetching/checking the 8 warmup bins.
+                    emitted_ticks = episode_ticks(candidate)
+                    negative_records, emitted_manifest = record_loader(
+                        issuer.ticker, emitted_ticks
                     )
-                    for item in negative_manifest:
+                    for item in emitted_manifest:
                         source_records[_source_file_key(item)] = dict(item)
-                    if not source_manifest_complete(negative_manifest):
+                    if not source_manifest_complete(emitted_manifest):
                         continue
                     if not episode_has_activity(
                         negative_records,
-                        emitted_ticks=episode_ticks(candidate),
+                        emitted_ticks=emitted_ticks,
                     ):
                         continue
+
+                    full_source_ticks = episode_source_ticks(candidate)
+                    warmup_ticks = tuple(
+                        tick for tick in full_source_ticks if tick < emitted_ticks[0]
+                    )
+                    _, warmup_manifest = record_loader(
+                        issuer.ticker, warmup_ticks
+                    )
+                    for item in warmup_manifest:
+                        source_records[_source_file_key(item)] = dict(item)
+                    if not source_manifest_complete(warmup_manifest):
+                        continue
+
                     negative_anchor = candidate
                     break
 
@@ -490,6 +512,18 @@ def build_episode_plan_v2(
                         "primary_accession": event.primary_accession,
                         "status": "admitted_pair",
                         "pair_id": pair.pair_id,
+                    }
+                )
+
+            if progress is not None:
+                progress(
+                    {
+                        "split": split,
+                        "ticker": issuer.ticker,
+                        "official_candidates": len(official_split),
+                        "scanned_candidates": scanned,
+                        "admitted_pairs": admitted,
+                        "source_file_records_seen": len(source_records),
                     }
                 )
 

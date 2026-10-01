@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import sys
 from pathlib import Path
 
 from .common import repo_root, write_json_atomic
@@ -103,6 +104,11 @@ def cmd_build_episodes(args: argparse.Namespace) -> int:
         config=config,
         target_events=target_events,
         record_loader=loader,
+        progress=lambda item: print(
+            json.dumps({"episode_progress": item}, sort_keys=True),
+            file=sys.stderr,
+            flush=True,
+        ),
     )
     output = exp / "manifests" / "poc-v2-episode-plan.json"
     write_json_atomic(output, payload)
