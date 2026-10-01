@@ -279,12 +279,12 @@ Must lock:
 - dev/tuning/holdout split;
 - numeric go/no-go criteria.
 
-**Status:** redesign reopened on 2026-10-01 after the locked v1.0 news source failed its required instrumentation check; S10 is current again.
+**Status:** completed again under D-030. The POC-first Protocol v2 is frozen and LAB-001 has advanced to S20.
 
 ### S20 — EXPERIMENT_LOCKED
 Protocol is frozen. Build data/harness exactly to the protocol.
 
-**Status:** v1.0 entered S20, but its FNSPID instrumentation failed the protocol redesign rule before benchmark work; the project returned to S10.
+**Status:** current. Protocol v2.0 POC is frozen under D-030; implementation/acquisition is in progress. Automated SEC retrieval awaits a real owner-provided SEC_USER_AGENT contact identity.
 
 ### S30 — DATA_READY
 Dataset, labels, temporal ordering, and split integrity are validated.
@@ -323,14 +323,15 @@ Canonical repository:
 - Local: `C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain`
 
 Current state:
-- **S10 — LAB_READY / redesign_required**;
-- D-029 redesigns LAB-001 as a POC-first experiment whose source hard gates are only investment-related news and $0 mandatory source/API/license access;
-- the initial POC source is the existing GDELT GKG observation stream with the fixed original ten-company pilot and existing hand-reviewed D-014 surface matcher;
-- the 100-issuer / D-016 / D-017 production-like source-screen architecture is preserved as historical evidence but no longer controls the POC;
-- GDELT's 15-minute observation timestamp is the candidate POC causal clock;
-- protocol v1.0 is audit-only and protocol v2 must still freeze the simplified features, labels, splits, competitors, metrics, leakage rules, and numeric stop/continue criteria before S20;
+- **S20 — EXPERIMENT_LOCKED / implementation_in_progress_sec_contact_required**;
+- D-029 redesigns LAB-001 as a POC-first experiment and D-030 freezes Protocol v2.0;
+- the POC source is the existing GDELT GKG 15-minute observation stream with the fixed original ten-company pilot and existing D-014 surface matcher;
+- development/tuning/final-holdout are frozen to 2018/2019/2020;
+- the POC uses deterministic SEC-anchored positive/negative episodes and a frozen six-feature causal schema;
+- automated SEC retrieval is blocked only until a real owner-provided SEC_USER_AGENT contact identity is available;
+- local harness/GDELT implementation may proceed in S20;
 - no Code/LLM/Fly model has been trained, tuned, or benchmarked;
-- no performance, latency, quality, or cost claim exists yet.
+- no final performance, latency, quality, or cost claim exists yet.
 
 The exact next action is always authoritative in `current_state.md`.
 

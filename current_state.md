@@ -2,10 +2,10 @@
 schema_version: 1
 lab: LabFlyBain
 active_experiment: LAB-001-market-loom
-state_id: S10
-state: LAB_READY
-status: redesign_required
-last_updated: 2026-10-01T15:47:07+07:00
+state_id: S20
+state: EXPERIMENT_LOCKED
+status: implementation_in_progress_sec_contact_required
+last_updated: 2026-10-01T16:28:15+07:00
 repo: Dreamfinal/LabFlyBain
 local_path: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 ---
@@ -14,11 +14,11 @@ local_path: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 
 ## Objective now
 
-D-029 records the owner's material redesign of LAB-001 into a POC-first experiment. For future POC source selection, the two owner hard gates are now only: (1) the stream is deterministically investment-related and (2) mandatory source/API/license access costs $0. Production-like source qualification is deferred until the POC demonstrates enough value to justify it.
+D-030 locks LAB-001 Protocol v2.0 POC and advances the lab to S20 — EXPERIMENT_LOCKED. The experiment is now a small GDELT-based investment-news POC with the fixed ten-company pilot, 15-minute causal observation stream, deterministic SEC-anchored episodes, six frozen numeric features, and frozen Code/LLM/Fly/Hybrid comparison rules.
 
-The initial POC source is the existing GDELT GKG observation stream, not a new open-ended source search. Reuse the original ten D-014/D-016 pilot issuers unchanged (INTC, GILD, GOOG, BABA, BA, DIS, T, WMT, FDX, MU), the existing hand-reviewed D-014 PAGE_TITLE/decoded-URL surface rule as the investment-news filter, and the already-supported 15-minute GDELT observation timestamp as the causal clock. Do not shrink to the seven D-018 qualifiers after the fact.
+The scientific design phase is complete for this POC. Work is now implementation/acquisition only. Protocol v1.0 and D-012 through D-028 remain audit evidence; D-029/D-030 control the current POC path.
 
-Remain in S10 with status redesign_required while protocol v2 is designed. D-012 through D-028 remain immutable audit evidence under their original contracts, but D-021's 100-issuer / D-016 / D-017 / production-commercial source-screen gates no longer control future POC source selection. No S20 transition, benchmark, training, tuning, Recall, NTAR, or benchmark latency/cost/quality claim is authorized until protocol v2 freezes the simplified feature schema, labels, splits, competitors, fairness/leakage rules, metrics, and numeric stop/continue criteria.
+Automated SEC acquisition is operationally blocked until the owner supplies a real contact email through SEC_USER_AGENT. Do not invent an identity. This does not block local harness implementation or GDELT-side preparation, and it does not reopen source selection. Benchmarking, training, tuning, final Recall/NTAR, and final Cost-Time-Quality claims remain prohibited until the later states authorize them.
 
 ## Completed
 
@@ -51,38 +51,42 @@ Remain in S10 with status redesign_required while protocol v2 is designed. D-012
 - D-027 advances `wikimedia-wikinews-language-edition-federation` to a development-only schema/provenance probe. Wikimedia documents 26 Wikinews language editions, public full-history metadata dumps, exact UTC revision timestamps, historical page titles, stable ids, and commercial-reusable Wikinews text licensing for the 2018-2020 period. No issuer matching or coverage is authorized yet.
 - D-028 completes the authorized Wikinews federation schema/provenance probe and rejects the candidate before issuer matching or broad coverage. Dump access, first-revision clock, historical title, and stable wiki/page/revision provenance pass, but current `langlinks` metadata has no historical/effective timestamp and MediaWiki History contains no historical cross-edition relation. A fail-closed translation/repost dedup rule that preserves independent edition identities therefore cannot be frozen.
 - D-029 supersedes D-021 for future LAB-001 POC source selection with `poc_redesign_plan_v3.json`. The POC has only two owner source gates: investment-related news and $0 source access. The initial POC path is GDELT plus the fixed ten-company pilot and existing D-014 surface matcher; open-ended source discovery is explicitly paused.
-- experiments/LAB-001-market-loom/S10_SOURCE_UNIVERSE_REDESIGN.md remains historical context for the old production-like branch; `S10_POC_REDESIGN_V3.md` is the controlling redesign note for the new POC branch.
-- The full unittest suite passes 83 tests after D-029, including four v3 integrity tests that enforce the two owner hard gates, removal of the old production-like POC gates, GDELT selection, and the no-benchmark-before-protocol-v2 boundary.
+- D-030 locks `PROTOCOL_V2.md` and `frozen_config_v2.json`, freezes the complete POC scientific contract, and advances the lab to S20 — EXPERIMENT_LOCKED. Automated SEC acquisition is deferred until a real owner-provided contact email is available, but local harness/GDELT implementation may continue.
+- experiments/LAB-001-market-loom/S10_SOURCE_UNIVERSE_REDESIGN.md remains historical context for the old production-like branch; `S10_POC_REDESIGN_V3.md` and `PROTOCOL_V2.md` control the current POC branch.
+- The full unittest suite passes 88 tests at the D-030 protocol-lock checkpoint, including five protocol-v2 integrity tests.
 
 ## Current constraints / risks
 
-- `poc_redesign_plan_v3.json` now controls future LAB-001 POC source selection. D-021/source-screen v2 remains audit-only for the prior production-like branch.
-- The POC owner hard gates are exactly two: investment-related news and $0 mandatory source/API/license access.
-- Source terms still must be obeyed. Removing the production-commercial hard gate does not authorize prohibited use.
-- Do not resume open-ended source hunting while the selected GDELT POC path remains technically usable.
-- The POC universe is the fixed original ten-issuer pilot: INTC, GILD, GOOG, BABA, BA, DIS, T, WMT, FDX, MU. Do not shrink to the seven D-018 qualifiers or add replacements after seeing POC results.
-- The investment-news rule is the existing hand-reviewed D-014 PAGE_TITLE/decoded-URL surface matcher. Do not add post-hoc aliases or raw ticker substring matching.
-- GDELT's 15-minute observation timestamp is the current candidate causal clock. Protocol v2 must adapt all temporal windows explicitly; protocol v1.0's 5-minute feature names cannot silently carry forward.
-- D-016/D-017/D-018 evidence remains immutable historical evidence but no longer imposes a 100-issuer, 24-source, or broad-registry gate on the POC.
-- The exact simplified feature vector, target labels, chronological splits, competitor configs, Cost-Time-Quality metrics, fairness/leakage rules, and numeric stop/continue criteria are not frozen yet.
-- SEC Form 8-K remains the preferred free external ground-truth path, but automated SEC acquisition is still paused because SEC_USER_AGENT/contact identity is unset. Do not invent a contact identity.
-- No Code/LLM/Fly model has been trained, tuned, or benchmarked.
-- No Recall, NTAR, benchmark latency, quality, or cost result exists.
-- POC success must not be reported as production data-source readiness, 100-issuer scalability, or production licensing readiness.
+- `PROTOCOL_V2.md` and `frozen_config_v2.json` are now frozen. Any material change to source, universe, labels, episode construction, feature schema, splits, competitors, metrics, or stop criteria requires returning to S10/S20 and recording a new decision before final benchmark work.
+- The POC universe is fixed at INTC, GILD, GOOG, BABA, BA, DIS, T, WMT, FDX, MU.
+- The investment-news rule remains the existing D-014 PAGE_TITLE/decoded-URL surface matcher. Do not add post-hoc aliases or raw ticker substring matching.
+- GDELT 15-minute observation time is the frozen POC causal clock.
+- Development/tuning/holdout are frozen to calendar years 2018/2019/2020.
+- BABA uses the protocol's separately reported 6-K target class; the other issuers use item-filtered non-amendment 8-K events.
+- Automated SEC acquisition requires a real requester identity/contact email in `SEC_USER_AGENT`. Do not invent one. This is the only current external-input blocker.
+- Implementation may continue without SEC retrieval: config loading, episode utilities, feature construction, GDELT acquisition/normalization, and SEC code support can be built/tested locally.
+- No model training, tuning, holdout inspection, benchmark execution, final Recall/NTAR, or final Cost-Time-Quality computation is authorized in S20.
+- Holdout must remain unopened until S70.
+- POC results must not be presented as production source readiness, 100-issuer scalability, or production licensing readiness.
 
 ## Exact next action
 
-Remain in S10 under D-029 with status redesign_required.
+Remain in S20 under D-030 with status implementation_in_progress_sec_contact_required.
 
-1. Treat `experiments/LAB-001-market-loom/poc_redesign_plan_v3.json` and `S10_POC_REDESIGN_V3.md` as the controlling redesign artifacts for future POC work.
-2. Do not search for another source. Draft LAB-001 protocol v2 around the existing GDELT 15-minute observation stream, the fixed ten-company pilot, and the unchanged D-014 surface investment-news rule.
-3. Freeze a simplified causal feature schema; remove v1.0 features that would recreate production-source qualification work rather than block the POC.
-4. Freeze the free external ground-truth/label contract, chronological dev/tuning/holdout split, Code/LLM/Fly/Hybrid competitor definitions, Cost-Time-Quality metrics, fairness/leakage rules, and numeric continuation/kill criteria.
-5. Preserve protocol v1.0 and D-012 through D-028 for audit; do not rewrite old evidence to fit the new POC.
-6. Only after protocol v2 satisfies the S10 exit gate may LAB-001 enter S20. Benchmarking, training, tuning, final Recall/NTAR, and benchmark latency/cost/quality claims remain prohibited until then.
+1. Implement a v2 config loader and chronological split helpers without changing v1 behavior.
+2. Implement deterministic positive/negative episode window and hash-selection utilities.
+3. Implement the frozen six-feature 15-minute causal feature builder with unit tests.
+4. Reuse existing D-014/GDELT instrumentation to build the POC acquisition/normalization path for the fixed ten issuers.
+5. Extend SEC event handling to support the frozen BABA 6-K class and deterministic event merging. Do not make live SEC requests until `SEC_USER_AGENT` contains a real owner-provided contact email.
+6. Produce manifests/hashes and dataset-integrity checks only. Do not train/tune/benchmark or inspect final holdout performance.
+7. S20 may advance to S30 only when the reproducible episode dataset/schema is available and integrity checks pass.
 
 ## Read next
 
+- journal/2026-10-01-s10-protocol-v2-lock.md
+- experiments/LAB-001-market-loom/PROTOCOL_V2.md
+- experiments/LAB-001-market-loom/frozen_config_v2.json
+- DECISIONS.md (especially D-030)
 - journal/2026-10-01-s10-owner-poc-first-redesign.md
 - experiments/LAB-001-market-loom/S10_POC_REDESIGN_V3.md
 - experiments/LAB-001-market-loom/poc_redesign_plan_v3.json

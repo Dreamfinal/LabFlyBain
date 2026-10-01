@@ -1,0 +1,207 @@
+{
+  "schema_version": 2,
+  "experiment_id": "LAB-001-market-loom",
+  "protocol_version": "2.0-poc",
+  "frozen_at": "2026-10-01T16:28:15+07:00",
+  "decision_refs": ["D-029", "D-030"],
+  "scope": {
+    "kind": "proof_of_concept",
+    "production_readiness_claims_authorized": false,
+    "source_scalability_claims_authorized": false
+  },
+  "source": {
+    "provider": "GDELT",
+    "stream": "GKG 15-minute observation files",
+    "source_access_fee_usd": 0,
+    "clock_type": "documented_first_observed_or_feed_availability_time",
+    "decision_cadence_minutes": 15,
+    "investment_relevance_rule": "existing hand-reviewed D-014 PAGE_TITLE or decoded-URL-path surface match only"
+  },
+  "universe": {
+    "tickers": ["INTC", "GILD", "GOOG", "BABA", "BA", "DIS", "T", "WMT", "FDX", "MU"],
+    "issuer_count": 10,
+    "selection_rule": "reuse original D-014/D-016 pilot set unchanged",
+    "posthoc_replacement_allowed": false
+  },
+  "splits": {
+    "development": ["2018-01-01T00:00:00Z", "2019-01-01T00:00:00Z"],
+    "tuning": ["2019-01-01T00:00:00Z", "2020-01-01T00:00:00Z"],
+    "holdout": ["2020-01-01T00:00:00Z", "2021-01-01T00:00:00Z"]
+  },
+  "ground_truth": {
+    "provider": "SEC EDGAR",
+    "domestic_form": "8-K",
+    "foreign_private_issuer_overrides": {"BABA": "6-K"},
+    "qualifying_8k_items": [
+      "1.01", "1.02", "1.03", "2.01", "2.02", "2.03", "2.04", "2.05",
+      "2.06", "3.01", "3.03", "4.01", "4.02", "5.01", "5.02"
+    ],
+    "amendments_excluded": true,
+    "acceptance_clock": "SEC acceptanceDateTime cross-checked against complete-submission ACCEPTANCE-DATETIME when retrieved",
+    "sec_user_agent_required": true,
+    "sec_user_agent_must_include_real_contact_email": true,
+    "merge_hours": 6
+  },
+  "episodes": {
+    "observable_target_window_minutes": [-60, 120],
+    "on_time_alert_window_minutes": [-30, 60],
+    "episode_window_minutes": [-120, 90],
+    "max_positive_episodes_per_issuer_per_split": 5,
+    "positive_selection": "lowest SHA-256 of split|CIK|accession among observable target candidates",
+    "observable_target_definition": "official target event with at least one included GDELT investment-news row in the observable target window",
+    "negative_pairing": {
+      "count_per_positive": 1,
+      "same_issuer": true,
+      "same_split": true,
+      "minimum_distance_from_any_target_hours": 24,
+      "must_have_active_news_in_episode": true,
+      "preferred_match": "same weekday and same 4-hour UTC bucket",
+      "tie_break": "lowest SHA-256 of issuer CIK|negative anchor UTC"
+    },
+    "holdout_min_observable_targets": 20,
+    "holdout_min_distinct_target_issuers": 5,
+    "insufficient_holdout_action": "return_to_S10_inconclusive_no_fly_verdict"
+  },
+  "feature_schema": {
+    "history_ticks_visible_to_models": 8,
+    "features": [
+      {
+        "name": "log_mentions_15m",
+        "formula": "log1p(count of included rows in current 15-minute bin)"
+      },
+      {
+        "name": "log_mentions_60m",
+        "formula": "log1p(count of included rows in current plus previous three 15-minute bins)"
+      },
+      {
+        "name": "growth_15m",
+        "formula": "log1p(current_15m_count) - log1p(previous_45m_count / 3)"
+      },
+      {
+        "name": "acceleration_15m",
+        "formula": "growth_15m(t) - growth_15m(t-1)"
+      },
+      {
+        "name": "log_unique_sources_60m",
+        "formula": "log1p(distinct nonblank V2SOURCECOMMONNAME values in current plus previous three bins)"
+      },
+      {
+        "name": "source_growth_60m",
+        "formula": "log1p(unique_sources_current_60m) - log1p(unique_sources_previous_nonoverlapping_60m)"
+      }
+    ],
+    "scaling": {
+      "fit_split": "development",
+      "method": "per-feature robust median/MAD",
+      "denominator": "max(1.482602218505602 * MAD, 0.25)",
+      "clip": [-8.0, 8.0]
+    },
+    "identity_masking": "models receive pseudonymous entity_id only; no ticker, company name, headline text, price, returns, or SEC labels"
+  },
+  "outputs": {
+    "base_detector_states": ["IGNORE", "ALERT"],
+    "hybrid_prefilter_states": ["SKIP", "ROUTE"],
+    "alert_cooldown_minutes": 60
+  },
+  "competitors": {
+    "CODE_CUSUM": {
+      "kind": "deterministic stateful change detector",
+      "inputs": "frozen feature history",
+      "tunable": ["cusum_threshold", "growth_weight", "source_weight", "alert_threshold"]
+    },
+    "CODE_HGB": {
+      "kind": "HistGradientBoostingClassifier",
+      "inputs": "flattened 8-tick x 6-feature history",
+      "grid": {
+        "max_iter": [100, 200],
+        "learning_rate": [0.03, 0.1],
+        "max_leaf_nodes": [7, 15],
+        "l2_regularization": [0.0, 1.0]
+      }
+    },
+    "CODE_STRONG": {
+      "selection": "higher tuning observable-event recall at matched negative-episode FAR <= 0.10; ties lower FAR, then lower p95 latency, then lower compute"
+    },
+    "LLM_LUNA": {
+      "model_id": "gpt-5.6-luna",
+      "reasoning_effort": "low",
+      "tools": false,
+      "web": false,
+      "input": "same current plus preceding seven scaled numeric feature vectors",
+      "output": "strict JSON ALERT or IGNORE"
+    },
+    "FLY_BIO": {
+      "kind": "connectome-constrained LPLC2/GF abstraction",
+      "arms": {
+        "activity": ["log_mentions_15m", "log_mentions_60m"],
+        "growth": ["growth_15m"],
+        "acceleration": ["acceleration_15m"],
+        "source_expansion": ["log_unique_sources_60m", "source_growth_60m"]
+      },
+      "label_trained_topology": false,
+      "allowed_tuning": [
+        "global_excitatory_gain",
+        "global_inhibitory_gain",
+        "state_decay",
+        "normalization_constant",
+        "alert_threshold",
+        "route_threshold"
+      ],
+      "per_issuer_parameters_allowed": false
+    },
+    "HYBRIDS": ["CODE_STRONG->LLM_LUNA", "FLY_BIO->LLM_LUNA"],
+    "LLM_ONLY_GATE": "run LLM on every episode tick with mentions_60m > 0"
+  },
+  "tuning": {
+    "development": "feature scaling, code implementation, HGB fitting, diagnostics only",
+    "tuning": "select code hyperparameters/thresholds, fly global parameters, hybrid route thresholds, validate fixed LLM schema",
+    "holdout": "no fitting, prompt edits, threshold changes, schema changes, issuer exclusions, or episode reselection"
+  },
+  "metrics": {
+    "quality": [
+      "observable_event_recall",
+      "matched_negative_episode_false_alert_rate",
+      "recall_at_negative_episode_far_le_0_10",
+      "median_first_alert_offset_minutes"
+    ],
+    "time": [
+      "p50_decision_latency_ms",
+      "p95_decision_latency_ms",
+      "ticks_per_second",
+      "end_to_end_llm_routing_latency"
+    ],
+    "cost": [
+      "process_cpu_time",
+      "peak_rss",
+      "compute_per_1000_ticks",
+      "llm_request_count",
+      "llm_input_output_reasoning_tokens",
+      "llm_billed_usd"
+    ]
+  },
+  "operating_point": {
+    "tuning_negative_episode_far_max": 0.10
+  },
+  "continuation_criteria": {
+    "fly_bio_min_observable_event_recall": 0.70,
+    "fly_bio_max_recall_loss_vs_code_strong": 0.10,
+    "fly_bio_required_material_advantage_fraction": 0.20,
+    "hybrid_vs_llm_only_min_llm_call_or_cost_reduction": 0.40,
+    "hybrid_vs_llm_only_max_recall_loss": 0.05,
+    "hybrid_vs_llm_only_max_negative_far_increase": 0.05,
+    "fly_hybrid_vs_code_hybrid_material_advantage": {
+      "llm_call_or_cost_reduction": 0.10,
+      "or_observable_recall_gain": 0.05,
+      "or_prefilter_p95_latency_reduction": 0.20
+    },
+    "fly_hybrid_vs_code_hybrid_max_recall_loss": 0.05
+  },
+  "kill_rule": "stop harder FlyBrain expansion if CODE_STRONG materially dominates FLY_BIO on quality/time/cost and CODE_STRONG->LLM_LUNA meets or beats FLY_BIO->LLM_LUNA under the frozen tolerances",
+  "not_authorized_before_S70": [
+    "final holdout performance inspection",
+    "post-hoc prompt edits",
+    "post-hoc feature changes",
+    "post-hoc issuer replacement",
+    "production-readiness claims"
+  ]
+}
