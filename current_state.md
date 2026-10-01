@@ -5,7 +5,7 @@ active_experiment: LAB-001-market-loom
 state_id: S10
 state: LAB_READY
 status: redesign_required
-last_updated: 2026-10-01T10:51:54+07:00
+last_updated: 2026-10-01T11:06:23+07:00
 repo: Dreamfinal/LabFlyBain
 local_path: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 ---
@@ -14,11 +14,11 @@ local_path: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 
 ## Objective now
 
-The D-019 source-screen plan is frozen and the D-020 documentation/terms gate is complete without inspecting any new candidate-source coverage. Tiingo News API is the only newly screened candidate authorized to advance to a development-only schema/provenance probe. Its admissible candidate causal clock is documented crawlDate (database-add/first-observed time), not publishedDate; source-screen issuer association remains the unchanged D-017 title matcher.
+The owner has added a new material LAB-001 constraint: the experimental news source must be free. D-021 therefore freezes source-screen v2 before any new candidate-source coverage is inspected. All mandatory source/API/license access needed to acquire and reproduce the 2018-2020 development evidence must cost $0, while the existing commercial-use/license gate remains in force.
 
-The next empirical step is currently blocked because no authorized Tiingo API credential is declared locally and the required 2018-2020 news history requires commercial/institutional historical entitlement. Finnhub and NewsAPI.ai/Event Registry remain on hold before any data probe because hard documentation gates are unresolved; NewsCatcher fails the required chronology as a standalone replacement.
+This supersedes the D-020 Tiingo advancement for future work. Tiingo is no longer eligible because the required historical news access is paid. The next task is to re-screen candidate source architectures at the documentation/terms level and reject any paid path before acquiring data.
 
-Remain in S10 with status redesign_required. No broad candidate-source coverage, 2021-2023 selection evidence, protocol v1.1, S20, benchmark, training, tuning, Recall, NTAR, benchmark latency, cost, or quality work is authorized.
+Remain in S10 with status redesign_required. The intended universe remains 100 issuers, D-016/D-017/D-018 evidence remains immutable, and no 2021-2023 source-selection evidence, protocol v1.1, S20, benchmark, training, tuning, Recall, NTAR, benchmark latency, cost, or quality work is authorized.
 
 ## Completed
 
@@ -42,8 +42,9 @@ Remain in S10 with status redesign_required. No broad candidate-source coverage,
 - D-018 records that the current GDELT + D-016 + D-017 path cannot support the intended 100-issuer universe and requires explicit source/universe redesign in S10.
 - D-019 freezes the development-only replacement/complement source-screen contract in experiments/LAB-001-market-loom/source_screen_plan.json before any new candidate-source coverage is inspected. The contract preserves the 100-issuer target, limits selection evidence to 2018-2020, freezes admissible source classes/clock/source identity/license/issuer association/dedup/missing-data semantics, and requires >=100 issuers to pass the unchanged D-016 viability floors after an architecture chronology gate.
 - D-020 completes the pre-coverage documentation/terms gate. Tiingo advances only to a development-only schema/provenance probe using crawlDate as the candidate causal clock and unchanged D-017 title matching; Finnhub and NewsAPI.ai/Event Registry are held before probing on unresolved hard documentation gates; NewsCatcher fails as a standalone replacement because its archive begins in January 2019. No new source records or coverage were inspected.
+- D-021 supersedes D-019 for future source-screen work with source_screen_plan_v2.json and adds a hard $0 experimental source/API/license-access requirement. Commercial-use suitability remains required. Paid Tiingo historical access is therefore disallowed for LAB-001, and the next documentation screen must consider only reproducibly free paths.
 - experiments/LAB-001-market-loom/S10_SOURCE_UNIVERSE_REDESIGN.md records the redesign branches. The default branch preserves the intended 100-issuer scope and requires a replacement/complement source feasibility screen frozen before new evidence.
-- The full unittest suite passes 54 tests after this work block, including D-019 plan-integrity tests and D-020 documentation-gate tests that prove no new source records/coverage were used and that Tiingo is blocked before data probing.
+- The full unittest suite passes 58 tests after this work block, including D-021 v2 integrity tests that enforce the $0 source-access gate while preserving the 100-issuer target and unchanged D-016 viability floors.
 
 ## Current constraints / risks
 
@@ -52,11 +53,11 @@ Remain in S10 with status redesign_required. No broad candidate-source coverage,
 - Do not run broad 2021/2023 GDELT drift or prepare a GDELT source-pin proposal from this failed path.
 - A smaller GDELT universe is a possible material redesign only if its target size is justified independently of the observed count of 7. Do not choose a convenient universe size from this result.
 - The default redesign objective preserves 100 issuers; therefore the next work is source replacement/complement screening, not another GDELT coverage-tuning pass.
-- The D-019 source-screen plan is now frozen before new candidate-source coverage inspection; do not modify its gates after new coverage is seen. Any material change requires an explicit S10 reset/new decision before re-screening.
-- Source/issuer selection under D-019 may use only 2018-2020 development evidence. 2021-2023 coverage, target outcomes, market outcomes, and model performance have zero selection effect.
+- The D-021 source-screen v2 plan is the controlling frozen contract before new candidate-source coverage inspection; do not modify its gates after new coverage is seen. Any later material change requires another explicit S10 owner/design decision before re-screening.
+- Source/issuer selection under D-021 v2 may use only 2018-2020 development evidence. 2021-2023 coverage, target outcomes, market outcomes, and model performance have zero selection effect.
 - A replacement/complement source must provide defensible clock semantics, independent source identity, scalable issuer association, reproducible history, deterministic missing-data handling, and commercially usable terms for the intended company use.
-- No Tiingo API credential is declared in the local environment, and the required 2018-2020 News API history requires commercial/institutional historical entitlement. Do not invent, scrape, or bypass a credential or license restriction.
-- Tiingo publishedDate is not admissible as the primary D-019 clock because its documented semantics include a crawler-discovery fallback; use crawlDate only for the candidate causal stream unless a new pre-evidence decision changes the contract.
+- The D-021 v2 plan forbids paid source/API/license acquisition for LAB-001 experimental screening. The previous Tiingo credential blocker is no longer an action item because paid Tiingo historical access fails the new $0 hard gate.
+- Free trials, promotional credits, enterprise evaluation access, or one-off vendor exceptions do not satisfy the free-source requirement; the required 2018-2020 evidence must be reproducibly reacquirable at $0.
 - The previously probed Yahoo/CommonCrawl candidate remains unsuitable as the primary foundation because publisher identity collapses to finance.yahoo.com and the source license is NonCommercial.
 - The broad D-017 registry is development-anchor feasibility identity, not a final ticker-to-CIK freeze.
 - Automated SEC acquisition remains paused. SEC_USER_AGENT is unset; do not invent a contact identity. If SEC remains in the redesign, a real declared contact email is required before automated acquisition.
@@ -69,18 +70,21 @@ Remain in S10 with status redesign_required. No broad candidate-source coverage,
 
 ## Exact next action
 
-Continue S10 under frozen D-019 and D-020.
+Continue S10 under frozen D-021 source-screen v2.
 
-1. Preserve experiments/LAB-001-market-loom/source_screen_plan.json and experiments/LAB-001-market-loom/manifests/source-screen-documentation-gate.json unchanged for the next evidence block.
-2. Required blocker resolution: obtain/configure an authorized Tiingo commercial/institutional API credential whose entitlement includes the 2018-2020 News API history. Do not use a recent-history-only plan as evidence for the required chronology.
-3. Once that authorized entitlement exists, run only a development-only schema/provenance probe on the frozen D-016 96-bin calendar. Use Tiingo crawlDate as available_at_utc; retain publishedDate only as non-causal diagnostic metadata.
-4. During that probe, validate returned schema, historical-access mechanics, source-domain identity, stable article ID/original URL, backfill behavior, and deterministic missing/unavailable classification. Do not compute broad issuer qualification or inspect 2021-2023 data.
-5. After the schema/provenance evidence passes, freeze the Tiingo source-specific parser and unchanged-D-017 title-association implementation before any broad 2018-2020 issuer coverage.
-6. If Tiingo entitlement or returned data cannot satisfy the frozen chronology/clock/source-identity requirements, record the failure and remain in S10. Revisit another D-019 candidate only after its unresolved documentation hard gates are fixed; do not relax D-019.
+1. Treat experiments/LAB-001-market-loom/source_screen_plan_v2.json as the controlling source-screen contract for future work. Preserve D-019/D-020 artifacts for audit.
+2. Re-run the documentation/terms gate for candidate replacement/complement sources, but reject any source requiring payment, a paid subscription/API tier, historical add-on, enterprise entitlement, per-call/data-license fee, trial/temporary credit, sales evaluation access, or payment commitment.
+3. A candidate may advance only if the required 2018-2020 evidence is reproducibly available for $0 and it also passes chronology, causal-clock/provenance, independent source identity, commercial-use/license, and scalable issuer-association gates.
+4. For a qualifying free candidate, run only the frozen D-016-calendar development schema/provenance probe. Do not inspect 2021-2023 data or broad issuer qualification yet.
+5. Freeze that candidate's parser/association implementation before broad 2018-2020 coverage.
+6. Preserve the 100-issuer target and unchanged D-016 viability floors. If no free source architecture can satisfy the frozen gates, record that as an S10 design failure rather than paying for data or weakening the rules.
 7. Continue to prohibit protocol v1.1, S20, benchmark/training/tuning, and Recall/NTAR/benchmark latency/cost/quality computation.
 
 ## Read next
 
+- journal/2026-10-01-s10-owner-free-source-requirement.md
+- experiments/LAB-001-market-loom/S10_SOURCE_SCREEN_PLAN_V2.md
+- experiments/LAB-001-market-loom/source_screen_plan_v2.json
 - journal/2026-10-01-s10-source-documentation-gate.md
 - experiments/LAB-001-market-loom/manifests/source-screen-documentation-gate.json
 - journal/2026-10-01-s10-source-screen-plan-freeze.md
@@ -88,7 +92,7 @@ Continue S10 under frozen D-019 and D-020.
 - experiments/LAB-001-market-loom/source_screen_plan.json
 - journal/2026-10-01-s10-gdelt-broad-universe-feasibility.md
 - experiments/LAB-001-market-loom/S10_SOURCE_UNIVERSE_REDESIGN.md
-- DECISIONS.md (especially D-016 through D-020)
+- DECISIONS.md (especially D-016 through D-021)
 - experiments/LAB-001-market-loom/gdelt_broad_pool_policy.json
 - experiments/LAB-001-market-loom/manifests/gdelt-broad-development-candidate-pool.json
 - experiments/LAB-001-market-loom/gdelt_broad_qualification_config.json
