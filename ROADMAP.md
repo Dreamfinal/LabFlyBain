@@ -325,7 +325,7 @@ Canonical repository:
 - Local: `C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain`
 
 Current state:
-- **S20 — EXPERIMENT_LOCKED / implementation_v3_frozen_shakedown_pending**;
+- **S20 — EXPERIMENT_LOCKED / shakedown_ready_not_started**;
 - D-035 remains the stream-first owner-intent correction and Protocol v2 remains audit-only;
 - D-036 freezes Protocol v3 around the deterministic ten-issuer × 15-minute tick grid;
 - D-037 freezes the deterministic S20 collector/replay implementation, including prospective HN no-backfill semantics, causal GDELT/HN normalization, dual content/provenance feature views, 96-bin warm-up, reference firewall, and shakedown/epoch gates;

@@ -76,7 +76,7 @@ class ImplementationV3Tests(unittest.TestCase):
         self.assertEqual(self.implementation["decision"], "D-037")
         self.assertIn("## D-037", decisions)
         self.assertIn(
-            "status: implementation_v3_frozen_shakedown_pending",
+            "status: shakedown_ready_not_started",
             current_state,
         )
         self.assertIn(

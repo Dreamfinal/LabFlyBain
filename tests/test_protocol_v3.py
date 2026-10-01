@@ -99,7 +99,7 @@ class ProtocolV3Tests(unittest.TestCase):
         self.assertIn("state_id: S20", current_state)
         self.assertIn("state: EXPERIMENT_LOCKED", current_state)
         self.assertIn(
-            "status: implementation_v3_frozen_shakedown_pending",
+            "status: shakedown_ready_not_started",
             current_state,
         )
         self.assertIn("## D-036", decisions)

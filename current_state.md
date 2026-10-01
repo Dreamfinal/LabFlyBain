@@ -4,8 +4,8 @@ lab: LabFlyBain
 active_experiment: LAB-001-market-loom
 state_id: S20
 state: EXPERIMENT_LOCKED
-status: implementation_v3_frozen_shakedown_pending
-last_updated: 2026-10-02T03:00:38+07:00
+status: shakedown_ready_not_started
+last_updated: 2026-10-02T03:34:26+07:00
 repo: Dreamfinal/LabFlyBain
 local_path: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 ---
@@ -65,6 +65,7 @@ The next scientific prerequisite is the excluded 24-hour shakedown. It has NOT s
 - The full unittest suite passed 125/125 before Protocol v3 edits and 133/133 after the Protocol-v3 lock; `git diff --check` also passes.
 - D-037 freezes `IMPLEMENTATION_SPEC_V3.md` / `implementation_config_v3.json` and implements the Protocol-v3 S20 collection/replay harness: immutable prospective HN store, v3 GDELT sidecars, normalized multi-leg records, dual content/provenance feature views, 96-bin warm-up, 12 raw features, reference firewall, shakedown/epoch gates, and `poc_cli_v3.py` with no model commands.
 - New v3 implementation tests bring the full suite to 150/150 passing. `poc_cli_v3 check-integrity` passes with protocol pins intact. A live HN probe was non-persistent and the scientific HN store remains uninitialized; one cached historical GDELT bin also passed the v3 sidecar smoke.
+- D-038 adds a resume-safe foreground shakedown supervisor and canonical PowerShell launcher without changing Protocol-v3 scientific semantics. The same HN initialization timestamp/start marker survives process restart; no daemon/background execution is claimed. The full suite now passes 154/154.
 
 ## Current constraints / risks
 
@@ -73,19 +74,19 @@ The next scientific prerequisite is the excluded 24-hour shakedown. It has NOT s
 - GDELT is the frozen news input. Hacker News is prospective first-observed only; historical current-state HN snapshots, score/rank/descendant features, and later backfill into prior ticks remain prohibited.
 - Content counts use exact-deduped content while source/platform spread, active ticks, and silence use the full causal provenance view.
 - SEC 302 remains hidden auxiliary evaluation evidence only and cannot create/select detector ticks or blind-reference review units.
-- The official HN scientific cursor is not initialized. Do not initialize it until the D-037 implementation checkpoint is committed.
+- The official HN scientific cursor is not initialized. D-037 is committed; D-038 operational hardening must also be committed before starting the real shakedown.
 - The scientific T0 does not exist yet. It may be frozen only after a real excluded 24-hour shakedown passes. Collection must remain continuous from the passing shakedown through T0 so the first scientific tick retains a full causal warm-up.
 - The fixed 28-day development/tuning/holdout calendar may not be replaced or extended post hoc.
 - No Code/LLM/Fly model has been trained, tuned, or benchmarked. No final recall, latency, cost, or quality result exists.
 
 ## Exact next action
 
-Remain in S20 under D-037 with status `implementation_v3_frozen_shakedown_pending`.
+Remain in S20 under D-036/D-037/D-038 with status `shakedown_ready_not_started`.
 
-1. Commit and push the complete D-037 implementation checkpoint; verify local main == origin/main and working tree clean.
-2. After that checkpoint only, run `python -m labflybain.poc_cli_v3 hn-init` once to establish the prospective no-backfill HN cursor.
-3. Run `collect-loop` continuously for the excluded 24-hour shakedown with HN poll interval <=60 seconds; keep GDELT refreshed.
-4. After 24 hours, fetch/check any missing GDELT bins and run `check-shakedown`. Do not pretend a shorter smoke is equivalent.
+1. Commit and push D-038; verify local main == origin/main and working tree clean.
+2. When the machine can keep the collector running continuously, launch `scripts/run_protocol_v3_shakedown.ps1`. It initializes the prospective no-backfill HN cursor only if needed, then starts/resumes the same foreground 24-hour shakedown.
+3. If the terminal/process stops, rerun the same launcher; do not reinitialize or delete the local shakedown marker/store.
+4. After the original 24-hour target, run/inspect the generated shakedown gate. Do not treat a shorter smoke as equivalent.
 5. If and only if the shakedown passes, run `freeze-epoch`; T0 becomes the next 00:00 UTC after the passing checkpoint.
 6. Keep collection continuous through T0 and the fixed 28-day epoch.
 7. Do not train, tune, benchmark, inspect holdout model performance, or make a FlyBrain verdict in S20.
