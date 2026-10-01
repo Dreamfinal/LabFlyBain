@@ -284,7 +284,7 @@ Must lock:
 ### S20 — EXPERIMENT_LOCKED
 Protocol is frozen. Build data/harness exactly to the protocol.
 
-**Status:** current. Protocol v2.0 POC is frozen under D-030; implementation/acquisition is in progress. Automated SEC retrieval awaits a real owner-provided SEC_USER_AGENT contact identity.
+**Status:** current. Protocol v2.0 POC is frozen under D-030 and the local harness foundation is complete under D-031. Episode-dataset acquisition is blocked only on a real owner-provided SEC_USER_AGENT contact identity.
 
 ### S30 — DATA_READY
 Dataset, labels, temporal ordering, and split integrity are validated.
@@ -323,13 +323,13 @@ Canonical repository:
 - Local: `C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain`
 
 Current state:
-- **S20 — EXPERIMENT_LOCKED / implementation_in_progress_sec_contact_required**;
-- D-029 redesigns LAB-001 as a POC-first experiment and D-030 freezes Protocol v2.0;
+- **S20 — EXPERIMENT_LOCKED / implementation_blocked_on_sec_contact**;
+- D-029 redesigns LAB-001 as a POC-first experiment, D-030 freezes Protocol v2.0, and D-031 freezes deterministic implementation semantics;
 - the POC source is the existing GDELT GKG 15-minute observation stream with the fixed original ten-company pilot and existing D-014 surface matcher;
 - development/tuning/final-holdout are frozen to 2018/2019/2020;
-- the POC uses deterministic SEC-anchored positive/negative episodes and a frozen six-feature causal schema;
-- automated SEC retrieval is blocked only until a real owner-provided SEC_USER_AGENT contact identity is available;
-- local harness/GDELT implementation may proceed in S20;
+- the v2 config loader, episode helpers, six-feature builder/scaler, GDELT POC loader/provenance path, and 8-K/6-K target helper are implemented;
+- a development-only real-cache smoke test passes; no benchmark or holdout result was inspected;
+- automated SEC retrieval and episode-dataset construction are blocked until a real owner-provided SEC_USER_AGENT contact identity is available;
 - no Code/LLM/Fly model has been trained, tuned, or benchmarked;
 - no final performance, latency, quality, or cost claim exists yet.
 

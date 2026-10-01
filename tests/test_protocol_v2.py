@@ -11,8 +11,10 @@ EXP = ROOT / "experiments" / "LAB-001-market-loom"
 
 class ProtocolV2Tests(unittest.TestCase):
     def setUp(self) -> None:
-        self.cfg = json.loads(
-            (EXP / "frozen_config_v2.json").read_text(encoding="utf-8")
+        self.config_path = EXP / "frozen_config_v2.json"
+        self.cfg = json.loads(self.config_path.read_text(encoding="utf-8"))
+        self.feature_schema = json.loads(
+            (EXP / "feature_schema_v2.json").read_text(encoding="utf-8")
         )
         self.protocol = (EXP / "PROTOCOL_V2.md").read_text(encoding="utf-8")
 
@@ -62,6 +64,18 @@ class ProtocolV2Tests(unittest.TestCase):
         )
         self.assertEqual(schema["history_ticks_visible_to_models"], 8)
         self.assertEqual(schema["scaling"]["fit_split"], "development")
+
+
+    def test_feature_schema_manifest_pins_frozen_config_v2(self):
+        import hashlib
+
+        digest = hashlib.sha256(self.config_path.read_bytes()).hexdigest()
+        self.assertEqual(self.feature_schema["frozen_config_sha256"], digest)
+        self.assertEqual(
+            [item["name"] for item in self.feature_schema["features"]],
+            [item["name"] for item in self.cfg["feature_schema"]["features"]],
+        )
+        self.assertEqual(self.feature_schema["decision_cadence_minutes"], 15)
 
     def test_sec_contact_and_holdout_firewall_are_explicit(self):
         truth = self.cfg["ground_truth"]

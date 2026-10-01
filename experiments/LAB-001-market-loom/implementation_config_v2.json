@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "experiment": "LAB-001-market-loom",
+  "protocol_version": "2.0-poc",
+  "decision": "D-031",
+  "purpose": "Deterministic S20 implementation clarifications frozen before SEC episode acquisition or episode selection.",
+  "feature_warmup": {
+    "source_bins_before_first_emitted_tick": 8,
+    "minutes": 120,
+    "model_history_emitted_before_episode": false,
+    "reason": "The frozen source_growth_60m feature needs the current and previous non-overlapping 60-minute source windows. Warmup records affect only causal feature calculation."
+  },
+  "exact_dedup": {
+    "record_id": "sha256(source|url|page_title)",
+    "observation_stamp_in_record_id": false,
+    "reason": "Repeated observation of the exact same source/url/title across GDELT files must not create additional POC records."
+  },
+  "required_source_bin_policy": {
+    "missing_or_unavailable": "episode_source_missing_fail_closed",
+    "not_zero": true,
+    "not_shifted": true
+  },
+  "positive_pair_admission": {
+    "candidate_order": "sha256(split|CIK|accession) ascending",
+    "max_admitted_pairs_per_issuer_per_split": 5,
+    "rule": "Walk observable positive candidates in hash order. Admit a positive only when a valid matched negative is found. Continue until five pairs are admitted or candidates are exhausted.",
+    "unpaired_status": "negative_unavailable",
+    "holdout_sufficiency_counts": "admitted_positive_negative_pairs"
+  },
+  "negative_candidate_generation": {
+    "base_anchor": "floor positive t0 to 15-minute UTC boundary",
+    "weekly_offsets": {
+      "weeks_min": 1,
+      "weeks_max": 26,
+      "directions": ["minus", "plus"]
+    },
+    "split_boundary": "candidate anchor, emitted episode window, and required 120-minute source-feature warmup must remain inside the same chronological split",
+    "candidate_order": "sha256(issuer_CIK|negative_anchor_utc) ascending",
+    "eligibility": [
+      "at least 24 hours from every official target candidate for the issuer",
+      "all required GDELT source bins available",
+      "at least one included investment-news row in the emitted negative episode window"
+    ],
+    "selection": "first eligible candidate in hash order"
+  },
+  "observable_target_presence": {
+    "window_minutes": [-60, 120],
+    "uses": "included D-014 surface-matched GDELT rows only",
+    "model_or_market_outcomes_used": false
+  }
+}

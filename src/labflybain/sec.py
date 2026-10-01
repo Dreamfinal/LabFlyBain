@@ -238,6 +238,47 @@ def qualifying_filings_from_records(
     return sorted(result)
 
 
+def qualifying_current_reports_from_records(
+    cik: str,
+    records: Iterable[dict[str, Any]],
+    *,
+    target_form: str,
+    qualifying_8k_items: set[str],
+    start_utc: datetime,
+    end_utc: datetime,
+) -> list[FilingEvent]:
+    """Return frozen POC-v2 current-report targets without changing v1 behavior."""
+    normalized_form = target_form.strip().upper()
+    if normalized_form not in {"8-K", "6-K"}:
+        raise ValueError(f"unsupported POC current-report form: {target_form}")
+
+    result: list[FilingEvent] = []
+    for record in records:
+        form = str(record.get("form") or "").strip().upper()
+        items = parse_items(record.get("items"))
+        if normalized_form == "8-K":
+            if not is_qualifying_8k(form, items, qualifying_8k_items):
+                continue
+        elif form != "6-K":
+            continue
+
+        acceptance = record.get("acceptanceDateTime")
+        accession = str(record.get("accessionNumber") or "").strip()
+        if not acceptance or not accession:
+            continue
+        accepted = parse_sec_json_datetime(str(acceptance))
+        if start_utc <= accepted < end_utc:
+            result.append(
+                FilingEvent(
+                    accepted_utc=accepted,
+                    cik=normalize_cik(cik),
+                    accession=accession,
+                    items=items if normalized_form == "8-K" else (),
+                )
+            )
+    return sorted(result)
+
+
 def verify_acceptance_headers(
     client: SecClient,
     filings: list[FilingEvent],

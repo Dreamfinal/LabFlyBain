@@ -1,0 +1,92 @@
+{
+  "evidence_boundary": {
+    "benchmark": false,
+    "holdout_inspected": false,
+    "model_training": false,
+    "model_tuning": false,
+    "sec_network_access": false,
+    "split": "development"
+  },
+  "experiment": "LAB-001-market-loom",
+  "feature_rows": [
+    {
+      "acceleration_15m": 0.6931471805599453,
+      "entity_id": "E_GOOG",
+      "growth_15m": 0.6931471805599453,
+      "log_mentions_15m": 0.6931471805599453,
+      "log_mentions_60m": 0.6931471805599453,
+      "log_unique_sources_60m": 0.6931471805599453,
+      "source_growth_60m": 0.6931471805599453,
+      "tick_utc": "2018-01-02T00:00:00+00:00"
+    },
+    {
+      "acceleration_15m": -0.2876820724517809,
+      "entity_id": "E_GOOG",
+      "growth_15m": 0.4054651081081644,
+      "log_mentions_15m": 0.6931471805599453,
+      "log_mentions_60m": 1.0986122886681098,
+      "log_unique_sources_60m": 1.0986122886681098,
+      "source_growth_60m": 1.0986122886681098,
+      "tick_utc": "2018-01-02T00:15:00+00:00"
+    },
+    {
+      "acceleration_15m": 0.18232155679395468,
+      "entity_id": "E_GOOG",
+      "growth_15m": 0.5877866649021191,
+      "log_mentions_15m": 1.0986122886681098,
+      "log_mentions_60m": 1.6094379124341003,
+      "log_unique_sources_60m": 1.6094379124341003,
+      "source_growth_60m": 1.6094379124341003,
+      "tick_utc": "2018-01-02T00:30:00+00:00"
+    },
+    {
+      "acceleration_15m": -0.04879016416943205,
+      "entity_id": "E_GOOG",
+      "growth_15m": 0.538996500732687,
+      "log_mentions_15m": 1.3862943611198906,
+      "log_mentions_60m": 2.0794415416798357,
+      "log_unique_sources_60m": 2.0794415416798357,
+      "source_growth_60m": 2.0794415416798357,
+      "tick_utc": "2018-01-02T00:45:00+00:00"
+    }
+  ],
+  "feature_schema_v2_sha256": "4ba9d50aea3a29eef9dc73993c5bf40289e3b0b59edb204229a871b823dd4a9e",
+  "frozen_config_v2_sha256": "e7a55d323e852a13132d12346b7334b04079b088edf9496531d599515fb0cd4b",
+  "matched_records_after_exact_dedupe": 7,
+  "purpose": "Development-only implementation smoke test for the frozen Protocol v2 GDELT loader and six-feature builder. Not a benchmark and no holdout evidence.",
+  "schema_version": 1,
+  "source_files": [
+    {
+      "bytes": 5562429,
+      "sha256": "8a23cee734307e27f18724e9ee15eb24aa89ff967a75e6b617bc28a022c4b9c7",
+      "stamp": "20180102000000",
+      "status": "available"
+    },
+    {
+      "bytes": 6164270,
+      "sha256": "5ce7d1a6fa1762fa022c22a7bd3f1d7f4bd30d64fce25b15a94684f37340fbdf",
+      "stamp": "20180102001500",
+      "status": "available"
+    },
+    {
+      "bytes": 6413546,
+      "sha256": "bc7cdda62619328ef1da17769676a1a29a9437f4405b73c76241c8f722dbdd85",
+      "stamp": "20180102003000",
+      "status": "available"
+    },
+    {
+      "bytes": 7680620,
+      "sha256": "b45d6f08289510b6db69fc133b2b5d726f8fe62c404634ee55edf2cbf3c302d9",
+      "stamp": "20180102004500",
+      "status": "available"
+    }
+  ],
+  "state": "S20_EXPERIMENT_LOCKED",
+  "ticker": "GOOG",
+  "ticks_utc": [
+    "2018-01-02T00:00:00+00:00",
+    "2018-01-02T00:15:00+00:00",
+    "2018-01-02T00:30:00+00:00",
+    "2018-01-02T00:45:00+00:00"
+  ]
+}

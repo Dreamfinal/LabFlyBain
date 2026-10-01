@@ -1,0 +1,42 @@
+{
+  "schema_version": 2,
+  "experiment": "LAB-001-market-loom",
+  "protocol_version": "2.0-poc",
+  "frozen_config_path": "experiments/LAB-001-market-loom/frozen_config_v2.json",
+  "frozen_config_sha256": "e7a55d323e852a13132d12346b7334b04079b088edf9496531d599515fb0cd4b",
+  "decision_cadence_minutes": 15,
+  "features": [
+    {
+      "name": "log_mentions_15m",
+      "formula": "log1p(current_15m_count)"
+    },
+    {
+      "name": "log_mentions_60m",
+      "formula": "log1p(current_plus_previous_three_15m_count)"
+    },
+    {
+      "name": "growth_15m",
+      "formula": "log1p(current_15m_count) - log1p(previous_45m_count / 3)"
+    },
+    {
+      "name": "acceleration_15m",
+      "formula": "growth_15m(t) - growth_15m(t-1)"
+    },
+    {
+      "name": "log_unique_sources_60m",
+      "formula": "log1p(distinct nonblank V2SOURCECOMMONNAME in current 60m)"
+    },
+    {
+      "name": "source_growth_60m",
+      "formula": "log1p(unique_sources_current_60m) - log1p(unique_sources_previous_nonoverlapping_60m)"
+    }
+  ],
+  "scaling": {
+    "fit_split": "development",
+    "method": "per-feature median/MAD",
+    "denominator": "max(1.482602218505602 * MAD, 0.25)",
+    "clip": [-8.0, 8.0]
+  },
+  "model_history_ticks_max": 8,
+  "identity_masking": "pseudonymous entity_id only"
+}
