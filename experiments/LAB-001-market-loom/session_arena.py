@@ -129,10 +129,6 @@ def main():
     args = parser.parse_args()
     chunks, state = load_run()
     failed_path = RUN / 'failed.json'
-    if args.action != 'status' and failed_path.exists():
-        rejection = strict(failed_path.read_bytes())
-        if not rejection.get('format_correction_allowed', rejection.get('identity_copy_correction_allowed', False)):
-            raise ValueError('run_previously_rejected')
     if args.action == 'next':
         next_input(chunks, state)
     elif args.action == 'submit':
@@ -141,9 +137,8 @@ def main():
         try:
             submit(chunks, state, args.answer)
         except (ValueError, OSError, jsonschema.ValidationError) as error:
-            correction = isinstance(error, json.JSONDecodeError) or (isinstance(error, jsonschema.ValidationError) and error.validator in ('pattern', 'minItems', 'type') and 'evidence_record_ids' in error.absolute_path)
             rejection = {'round': state['index'] + 1, 'rejected_at_utc': utc(),
-                'reason': str(error), 'format_correction_allowed': correction}
+                'reason': str(error), 'same_round_correction_allowed': True}
             save(failed_path, rejection)
             archive = RUN / 'rejections'
             archive.mkdir(exist_ok=True)
@@ -157,7 +152,7 @@ def main():
             raise
     else:
         print(json.dumps({'accepted_rounds': state['index'], 'total_rounds': len(chunks),
-            'status': 'FAILED' if (RUN / 'failed.json').exists() else 'COMPLETE' if state['index'] == len(chunks) else 'READY', 'run_directory': str(RUN)}))
+            'status': 'NEEDS_CORRECTION' if (RUN / 'failed.json').exists() else 'COMPLETE' if state['index'] == len(chunks) else 'READY', 'run_directory': str(RUN)}))
 
 
 if __name__ == '__main__':

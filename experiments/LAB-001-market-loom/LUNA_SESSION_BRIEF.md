@@ -29,7 +29,9 @@
 & "C:\Users\Topkisser\AppData\Local\Python\pythoncore-3.14-64\python.exe" experiments/LAB-001-market-loom/session_arena.py submit "C:\Users\Topkisser\Desktop\Top_Team4_ZeroFootprint_DesktopBridge_v2\workspaces\LabFlyBain-72eb84f3ee\artifacts\session-arena-v1\luna-development\answer.json"
 ```
 
-เมื่อได้ `ACCEPTED` จึงเรียก `next` และทำต่อจน `COMPLETE` ห้ามส่งคำตอบสมมติหรือใช้สคริปต์สร้างคำวิเคราะห์แทนตัวคุณ ถ้าคำตอบไม่ผ่าน ให้หยุดและรายงานรอบที่ติด ยกเว้นการคัดลอกรหัส evidence และการเข้ารหัส JSON: แก้เฉพาะรูปแบบโดยคงคำวิเคราะห์เดิมไว้ ทุกคำตอบที่ถูกปฏิเสธยังเก็บไว้ การอ้างข่าวอนาคต/ไม่รู้จักรหัสหรือความผิดอื่นยังหยุดสนาม
+เมื่อได้ `ACCEPTED` จึงเรียก `next` และทำต่อจน `COMPLETE` ห้ามส่งคำตอบสมมติหรือใช้สคริปต์สร้างคำวิเคราะห์แทนตัวคุณ ถ้าคำตอบไม่ผ่าน สนามจะคงข่าวรอบเดิมและบอกเหตุผล คุณแก้คำตอบด้วยตัวเองแล้วส่งรอบเดิมต่อได้ ทุกคำตอบที่ถูกปฏิเสธยังเก็บไว้ ห้ามอ้างข่าวอนาคต/รหัสไม่รู้จัก; คำตอบต้องผ่านทุก validator ก่อนเปิดรอบถัดไป นี่คือรอบ development ที่มี feedback ตาม D-058 ไม่ใช่ benchmark แบบไม่มีความช่วยเหลือ
+
+เวลาเริ่มค้นพบเป็นข้อมูลการส่งคำตอบ: สำหรับ id ใหม่ใช้ observed_at_utc ของรอบปัจจุบัน สำหรับ id เดิมคัดลอก first_dates[id] ที่คุณเคยส่งใน progress.json ของ run เดิมได้ ให้ script ทำเพียงการคัดลอก timestamp นี้ ห้ามย้อนเวลา id ใหม่เพราะคิดว่าข่าวเริ่มก่อนรอบที่ส่งครั้งแรก
 
 `private_state` ต้องเป็น string ที่เมื่อ parse อีกครั้งเป็น JSON ได้ ตัวอย่างเช่น `"{\"memory\":\"ข้อความจำของคุณ\"}"` ถ้าคุณจำเป็นข้อความ ให้ใช้ serializer ห่อเป็น `{"memory": "ข้อความจำของคุณ"}` แล้ว serialize object นี้เป็น string ก่อนใส่ในคำตอบ ห้ามส่งข้อความธรรมดาใน private_state โดยไม่ห่อ JSON
 
