@@ -120,46 +120,27 @@
       "input_output_usage"
     ],
     "native_instruction_filter": {
-      "status": "mock_pass_actual_handshake_failed_uri_verification_required",
-      "operation": "delete_exact_pinned_input_0_only",
-      "original_user_items": 2,
-      "result_user_items": 1,
-      "header_utf8_bytes": 10978,
-      "header_text_sha256": "21c7453862839eb59828385714d1a72a9966e7705a991a18609af487c56625c7",
-      "complete_header_structure_pin_required": true,
-      "canonical_payload_unchanged": true,
-      "all_other_body_fields_unchanged": true,
-      "credential_copy_or_owner_config_edit": false,
-      "upstream": "fixed_verified_normal_native_only",
-      "client_binding": "launched_process_or_one_shot_session_nonce",
-      "unknown_completion_retry": false,
-      "dynamic_metadata_validation": "trusted_native_RPC_turn_and_current_session_binding; UUIDv7_time_consistency; full_observed_hash_without_normalization",
-      "complete_retained_body_template_required": true,
-      "unknown_fields_or_unpinned_values": "reject_before_forward",
-      "production_launcher": "Python_GuardConfig_API",
-      "allow_native_prewarm": true,
-      "production_allow_loopback_mock": false,
-      "native_dynamic_telemetry": {
-        "require_trusted_telemetry": false,
-        "rpc_verified_fields": [
-          "turn_id",
-          "session_id",
-          "thread_id",
-          "installation_id",
-          "window_id"
-        ],
-        "native_observed_unverified_fields": [
-          "context_window_id",
-          "x-codex-ws-stream-request-start-ms",
-          "turn_started_at_unix_ms"
-        ],
-        "max_launch_age_seconds": 900,
-        "max_stream_turn_delta_seconds": 60,
-        "future_dated_values": "reject",
-        "context_uuid": "canonical_unique_UUIDv7_distinct_from_identity_UUIDs",
-        "role": "native_metadata_and_freshness_only",
-        "measurement_clock": "perf_counter_ns"
-      }
+      "status": "retired_by_owner_simplification_D051",
+      "active": false,
+      "historical_evidence": "manifests/raw-news-v4-offline-recovery.json"
+    },
+    "native_direct_runtime": {
+      "status": "clean_profile_prepared_native_login_required",
+      "transport": "installed_native_default",
+      "custom_relay": false,
+      "endpoint_override": false,
+      "request_rewriting": false,
+      "authentication": "supported_native_login_dedicated_CODEX_HOME",
+      "credential_copy": false,
+      "existing_owner_auth_config_modified": false,
+      "offline_isolation_check_after_login": true,
+      "synthetic_ticks_before_freeze": 2,
+      "provider_reported_identity_if_missing": null,
+      "required_total_usage": [
+        "input_tokens",
+        "output_tokens"
+      ],
+      "timing_clock": "perf_counter_ns"
     }
   },
   "gold": {
@@ -350,12 +331,13 @@
     "src/labflybain/gdelt_probe.py": "9c68a331f6d856a3b8c27659af0f224f4328ca15c1bbbe6556e0d06a52b96ce3",
     "experiments/LAB-001-market-loom/manifests/flywire-v783-lplc2-gf.json": "551dfb3d91a861afbbf795e699b22e25cae9f4aaec1cbf9675418dc06a0ae7ab",
     "experiments/LAB-001-market-loom/manifests/raw-news-v4-contamination.json": "209d7b2a9c1d2da037645deb280a1208af9976640715679ae0e0053490e89496",
-    "experiments/LAB-001-market-loom/PROTOCOL_V4.md": "861cfc1daa65341a0bd9a35112f9e3a8dcb0dbd365af18f1df62eb36e9de8bc7",
+    "experiments/LAB-001-market-loom/PROTOCOL_V4.md": "6132db835e18ddabb816570f46ebda1cfc37918297ec7689a7af49f914695b74",
     "experiments/LAB-001-market-loom/ALGORITHM_SPEC_V4.md": "680c70073d924e558b41c2a3ea9814ef1dfdb02ddae2e99cc76e6e5dc07d5c0d",
     "experiments/LAB-001-market-loom/GOLD_PROMPTS_V4.md": "441e737c2962786270a0f42698697d433afdcbeb98bee3b61ad07665c2329748",
     "experiments/LAB-001-market-loom/LUNA_PROMPT_V4.md": "4028e83f78b26728bf7a0563270af973b183dbce7a77d6e61958e8fb134f1995",
     "experiments/LAB-001-market-loom/luna_output_schema_v4.json": "1b8eb578bdda86ebaf3c96c9a8ce5d7198410b02b4350f664011edff0141de53",
     "experiments/LAB-001-market-loom/manifests/raw-news-v4-native-guard-mock.json": "ae3708f24c9637aae2c9abba6c32feb336247d449a1eb741696b94a4eb4cb359",
-    "experiments/LAB-001-market-loom/manifests/raw-news-v4-native-real-attempt.json": "b1e48588f470e828d92235e4d65cc45bc24879c2cb5015366d15e8c3fba332df"
+    "experiments/LAB-001-market-loom/manifests/raw-news-v4-native-real-attempt.json": "b1e48588f470e828d92235e4d65cc45bc24879c2cb5015366d15e8c3fba332df",
+    "experiments/LAB-001-market-loom/manifests/raw-news-v4-offline-recovery.json": "efd86bc03828686709ec78e0db35b1431d93f941e097e026f6172f15c5ca35c2"
   }
 }

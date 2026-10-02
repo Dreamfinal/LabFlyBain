@@ -1,0 +1,47 @@
+{
+  "status": "RETIRED_GUARD_PROPOSAL_OWNER_REQUESTS_SIMPLE_NATIVE_RUNTIME",
+  "decision": "D-051",
+  "scientific_state": "S10",
+  "updated_at": "2026-10-02T14:21:14+07:00",
+  "inference_performed": false,
+  "new_provider_calls": 0,
+  "news_gold_holdout_used": false,
+  "protocol_frozen": false,
+  "offline_mechanics_checks": {
+    "guard_checks_passed": 59,
+    "guard_mock_status": "PASS_GUARD_MOCK",
+    "native_mock_status": "PASS_NATIVE_THROUGH_GUARD_MOCK",
+    "existing_tests_passed": 170,
+    "scientific_startup_pins_verified": 10
+  },
+  "endpoint_verification": {
+    "status": "INCONCLUSIVE_FULL_PATH_RAW_PREFIX_NOT_OBSERVED",
+    "actual_observed_paths": [
+      "/v1/responses"
+    ],
+    "full_native_uri_proven": false,
+    "first_report_claim_rejected": true
+  },
+  "independent_review": {
+    "overall_production_qualification": "NOT_APPROVED",
+    "mechanics": "partial_send_unknown_safe_status_output_validation_pass",
+    "remaining_guard_launcher_gaps": [
+      "missing_provider_identity_allowed",
+      "optional_usage_fields_over_restricted",
+      "handshake_attempt_not_proof_of_provider_contact",
+      "fixture_and_launcher_pins_incomplete",
+      "window_id_synthesized_not_RPC_verified",
+      "integer_attempt_counters_incomplete"
+    ]
+  },
+  "external_source_hashes": {
+    "guard_ws_relay.py": "2da4585d64cd6380339958b2bfca00ae23ecccff105a58d82f0da4ce1348e351",
+    "production_native_qualification.py": "f9b7335e4556bd25525ea72091cc80a124bfbf1870cc2dabe0725735966f3391",
+    "run_guard_mock_tests.py": "798444348c97c258f462b451dcd596acae798aac006373cbbc5e5e3ec5d20a3a",
+    "native_through_guard_mock.py": "6a5450b7a5e82179bd2ed27558e3f20579a14d19d375013b5f480cb6685ac612",
+    "native-default-endpoint-join-variants-result.json": "9f226af9de828852bde7d43006765241facd0a8d9a91efc977cebd5dec9e345d",
+    "guard-mock-accounting-report.json": "6ed4c4311fd6023aa4ddf040e8d7e341e80efa259716bc48ee45d140a2a372c2",
+    "native-guarded-mock-accounting-result.json": "89dbf56daa9e8213bc062dc1b6cf162291bbf4dbf5df68c249a3a6092ee7ccb2"
+  },
+  "next_action": "Native login in prepared dedicated profile; reuse existing clean request preflight, then default-native two-synthetic check. No guard/proxy revival or selected-news access."
+}

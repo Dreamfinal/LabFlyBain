@@ -5,7 +5,7 @@ active_experiment: LAB-001-market-loom
 state_id: S10
 state: LAB_READY
 status: raw_news_arena_v4_technical_runtime_gate
-last_updated: 2026-10-02T13:29:43+07:00
+last_updated: 2026-10-02T14:21:14+07:00
 repo: Dreamfinal/LabFlyBain
 local_path: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 ---
@@ -26,6 +26,8 @@ Allowed now: finish technical freeze, metadata-only archive availability checks 
 
 ## Verified completed work
 
+- Latest offline recovery: 170 existing tests and 10 startup scientific pins pass; guard mechanics pass 59 checks plus native loopback mock, but final production review remains unapproved. Owner D-051 retires that path and selects simple direct native execution. See manifests/raw-news-v4-offline-recovery.json and journal/2026-10-02-s10-v4-offline-recovery.md.
+
 - Mandatory startup read repository sources and referenced handoff/journals/manifests. Fetch origin succeeded; clean local main matched origin/main at startup commit 226a6511e5c35cb34ce97d5dfcb6341c7179761b.
 - Existing unittest suite passed 170/170; git diff --check passed.
 - Exact technical proposal: PROTOCOL_V4.md, ALGORITHM_SPEC_V4.md, GOLD_PROMPTS_V4.md, LUNA_PROMPT_V4.md, luna_output_schema_v4.json and technical_config_v4.json.
@@ -38,7 +40,7 @@ Allowed now: finish technical freeze, metadata-only archive availability checks 
 
 ## Remaining gates / blockers
 
-- Native mock/review passes, but the one real launch failed during WebSocket handshake before sending a model body. The guard/launcher uses /backend-api/codex/v1/responses while documented policy says /backend-api/codex/responses. Authority-only deny evidence never established the full path; do not assume the failure cause or correct path without installed-native evidence. Verify it offline with a mirrored-default-base loopback capture, correct source-bound URI/counters, rerun review/mocks, and only then explicitly authorize fresh synthetic qualification. Provider identity/effort/usage remain unknown; no real successful v4 inference.
+- D-051 replaces the custom guard/proxy with direct native execution using a dedicated clean profile and default endpoint. The profile is prepared but not logged in. Use supported native login once, rerun the existing small clean request-isolation check, then two synthetic ticks with exact state, causal schema validation, usage and monotonic timing. No credential copy or existing owner auth/config edits. Historical full-path evidence remains inconclusive and does not need further investigation for the default-native path. No actual successful qualified v4 inference yet.
 - Freeze exact qualified timestamps BEFORE reading selected raw content. No qualified date may be replaced based on stories/results.
 - Pin complete final protocol/config/prompts/schema/ledger/runtime/selection hashes and record the S10 exit decision. Until this passes, state stays S10.
 
@@ -46,8 +48,7 @@ Primary scoring remains Recall, Precision, MatrixMatchQuality, F2=5PR/(4P+R), Di
 
 ## Exact next action
 
-1. In a fresh root session, verify the installed native default endpoint path OFFLINE using a loopback override that mirrors its default base path. Resolve /codex/v1/responses vs /codex/responses, correct/review guard/launcher, and add safe integer handshake-status and actual body-send counters. No copied/logged secrets, auth/config/AGENTS edits, alternate model or automatic retry. The last attempt stopped before model-body send; reconnects were blocked and tick2 was not attempted.
-   After the corrected source/mock review, explicitly authorize only fresh SYNTHETIC GPT-6 Luna High qualification with exact wire/state, own-prefix causality, provider usage and monotonic measurements. Current real runtime qualification remains failed.
+1. Follow D-051's simple runtime path: the owner logs in once via the prepared external `artifacts/luna-direct/login.ps1` (dedicated profile only). Use direct native app-server/default endpoint, reuse the verified isolated configuration and perform offline preflight after login. Then explicitly authorize at most two fresh synthetic GPT-6 Luna High ticks with exact private state, own-prefix evidence, byte/schema/datetime checks, total usage and perf_counter_ns. Stop on a failed/unknown attempt; no automatic retry, custom proxy, auth copy, alternate model or raw-news access.
 2. Retain the completed metadata-only HEAD selection and freeze its exact timestamps with the full S10 envelope.
 3. Resolve any remaining technical proposal discrepancy, freeze all scientific pins, append the freeze decision, update this state to S20, journal/test/commit/push and verify clean main==origin/main.
 4. In S20 implement/acquire/materialize identical raw replay only; keep holdout raw/gold out of tuning access. S30 blind gold precedes S40 baselines; do not repeat the skipped-Luna gate from v3.1.
@@ -66,7 +67,9 @@ All experiment-relative paths below are under experiments/LAB-001-market-loom/:
 - manifests/raw-news-v4-native-auth-audit.json (historical rejected unfiltered native request)
 - manifests/raw-news-v4-native-guard-mock.json (historical source-bound mock pass; does not qualify real upstream)
 - manifests/raw-news-v4-native-real-attempt.json (failed real handshake, URI/counter discrepancy and exact offline recovery action)
-- DECISIONS.md — D-049 and D-050
+- manifests/raw-news-v4-offline-recovery.json (retired guard; owner simplification)
+- journal/2026-10-02-s10-v4-offline-recovery.md
+- DECISIONS.md — D-049, D-050 and D-051
 - journal/2026-10-02-s10-v4-technical-runtime-checkpoint.md
 - journal/2026-10-02-s10-raw-news-arena-v4-redesign.md
 
