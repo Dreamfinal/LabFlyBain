@@ -4,8 +4,8 @@ lab: LabFlyBain
 active_experiment: LAB-001-market-loom
 state_id: S30
 state: DATA_READY
-status: raw_news_arena_v4_blind_gold_execution
-last_updated: 2026-10-02T16:30:00+07:00
+status: raw_news_arena_v4_gold_incomplete_native_failure_recovery
+last_updated: 2026-10-02T16:39:00+07:00
 repo: Dreamfinal/LabFlyBain
 local_path: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 ---
@@ -27,7 +27,9 @@ Owner asks for simple execution and progress. D-051 retires the custom guard/pro
 
 ## Active boundary and incomplete work
 
-S30 DATA_READY. S20 exits with all 120 fixed archives verified/processed under the approved D-054 reader; public gate raw-news-v4-d054-data-gate.json passes all three splits. Development/tuning feeds remain byte-identical: 686/916 records and 40 ticks each, zero quarantined rows. Holdout feed/provenance/quarantine are sealed with hash-only public evidence. Full suite passes 204 tests. Reference runner/schema/native/launcher mechanics are pinned before the first actual gold call in raw-news-v4-s30-reference-freeze.json. No news-contestant/holdout benchmark inference has occurred.
+S30 DATA_READY. S20 exits with all 120 fixed archives verified/processed under the approved D-054 reader; public gate raw-news-v4-d054-data-gate.json passes all three splits. Development/tuning feeds remain byte-identical: 686/916 records and 40 ticks each, zero quarantined rows. Holdout feed/provenance/quarantine are sealed with hash-only public evidence. Full suite passes 205 tests. Current reference freeze SHA256 437dab1f17087990fd289c5e04562d8e16971bb0ce62584d2499db7b36ed024f includes the pre-call null-text validator correction. No news-contestant/holdout benchmark inference has occurred.
+
+D-055: first development Review A request sent/started, then native_turn_incomplete after 13.1015124 s; no usable gold answer/usage. One distinct synthetic-only diagnostic repeats the failure after 12.4892698 s. Exact provider cause is unproven. No gold/news rerun, tuning gold or holdout gold/contestant execution. The exclusive development marker remains. The fixed gold run is incomplete; do not treat it as a safely zero-cost request or resume it automatically.
 
 The strict holdout dataset gate failed `archive_utf8_invalid`. Among structurally complete physical rows, sealed technical diagnostics found bad bytes in column-26 extras and no invalid permitted news fields. Malformed physical rows also exist and were excluded from that field check. Root has not seen holdout story text/IDs/entities/gold. No active strict holdout feed exists; no winner or final cost/quality claim.
 
@@ -37,9 +39,9 @@ Do not skip: S20 acquisition/replay → S30 blind gold → S40 Code + actual Lun
 
 ## Exact next action
 
-1. Execute two independent actual Astra High reviews plus fresh adjudication on each approved split using the pinned dedicated launcher. Every call persists private input/output and native identity/usage/timing/hash reports before reference validation. No retry after scientific/unknown partial output.
-2. Freeze valid/sufficient gold; sealed holdout process publishes validity/sufficiency booleans and hashes only. Insufficient gold stops as inconclusive without replacement.
-3. After S30 passes: Code + actual Luna (S40), independent Fly (S50), fairness (S60), one holdout (S70), analysis (S80), decision (S90).
+1. Fresh Astra-medium RECOVERY: read raw-news-v4-s30-gold-incomplete.json and this journal. Diagnose the repeatable native turn failure from existing evidence; exact cause remains unknown. No custom guard/proxy or endpoint reverse engineering.
+2. Preserve uncertain first gold request and marker; do not rerun/resume news or alter semantic prompts, gold rubric, dates or selected news based on failure. A future scientific reset must be explicit/documented. No new owner data-policy choice is pending: D-054 approval persists.
+3. S30 remains incomplete. Only after valid independent gold may the sequence continue: Code + actual Luna (S40), independent Fly (S50), fairness (S60), one holdout (S70), analysis (S80), decision (S90).
 
 ## Read next
 
@@ -51,6 +53,9 @@ Experiment-relative files under experiments/LAB-001-market-loom/:
 - LUNA_PROMPT_V4.md, luna_output_schema_v4.json, technical_config_v4.json
 - manifests/raw-news-v4-contamination.json, manifests/raw-news-v4-selection.json
 - manifests/raw-news-v4-s20-acquisition.json
+- manifests/raw-news-v4-d054-freeze.json, raw-news-v4-d054-data-gate.json
+- manifests/raw-news-v4-s30-reference-freeze.json, raw-news-v4-s30-gold-incomplete.json
+- journal/2026-10-02-d054-reader-and-gold.md
 - journal/2026-10-02-s20-simple-local-data.md
 - journal/2026-10-02-s10-simple-native-freeze.md
 - DECISIONS.md — D-049 through D-053

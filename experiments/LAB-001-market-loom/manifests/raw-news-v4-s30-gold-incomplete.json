@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "stage": "S30",
+  "status": "INCOMPLETE_GOLD_NO_RETRY",
+  "requested_model": "gpt-6-astra",
+  "requested_effort": "high",
+  "news_gold_attempts": 1,
+  "separate_synthetic_diagnostic_attempts": 1,
+  "news_gold_failure": {
+    "attempted_model_call": true,
+    "failure_code": "native_turn_incomplete",
+    "local_startup_cause": null,
+    "raw_error_persisted": false,
+    "stage": "turn_running",
+    "status": "FAILED_NATIVE_INFERENCE",
+    "timing": {
+      "elapsed_perf_counter_ns": 13101512400,
+      "finished_perf_counter_ns": 580504449718600,
+      "started_perf_counter_ns": 580491348206200
+    },
+    "turn_start_attempted": true,
+    "turn_start_send_state": "sent",
+    "turn_start_sent": true,
+    "turn_started": true
+  },
+  "synthetic_diagnostic_failure": {
+    "attempted_model_call": true,
+    "diagnostic_terms": [
+      "gpt-6-astra"
+    ],
+    "error_event_methods": [
+      "error",
+      "turn/completed"
+    ],
+    "failure_code": "native_turn_incomplete",
+    "local_startup_cause": null,
+    "news_rerun": false,
+    "raw_error_persisted": false,
+    "safe_error_categories": [],
+    "stage": "turn_running",
+    "status": "FAILED_NATIVE_INFERENCE",
+    "synthetic_only": true,
+    "timing": {
+      "elapsed_perf_counter_ns": 12489269800,
+      "finished_perf_counter_ns": 580774987919100,
+      "started_perf_counter_ns": 580762498649300
+    },
+    "turn_start_attempted": true,
+    "turn_start_send_state": "sent",
+    "turn_start_sent": true,
+    "turn_started": true
+  },
+  "news_report_sha256": "7d5e25b073736f1a9b34f8e73492e2b32d177686bd4c8acad3c5ac937ace3b71",
+  "diagnostic_report_sha256": "28b0000088b6ee7b7fc8174a87785803a829c130b6b5c5d363926c4200890653",
+  "news_input_sha256": "76e977dcc8ed2ec3d5a2ace31275504c541b844a4516b407cfc15ee912f9d89d",
+  "exclusive_marker_sha256": "d1d4fcfda4ecc4c79e605fc32436b47b98b6c0a240ae2bd3dfe0c15e86b302dc",
+  "reference_freeze_sha256": "437dab1f17087990fd289c5e04562d8e16971bb0ce62584d2499db7b36ed024f",
+  "root_cause": "unresolved_native_turn_failure; no safe provider cause retained; not proven entitlement/schema/auth/quota",
+  "usage": null,
+  "billed_usd": null,
+  "gold_complete": false,
+  "contestants_started": false,
+  "tuning_gold_started": false,
+  "holdout_gold_or_contestant_started": false,
+  "root_holdout_contents_inspected": false,
+  "gold_rerun_performed": false
+}
