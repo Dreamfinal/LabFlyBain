@@ -1,0 +1,84 @@
+{
+  "status": "PASS_OFFLINE_REQUEST_ISOLATION_ONLY",
+  "actual_inference_performed": false,
+  "credentials_read_or_logged": false,
+  "provider": "fake loopback capture at http://127.0.0.1:8771/v1",
+  "cli_version": "0.159.2",
+  "checks": {
+    "model_exact": true,
+    "effort_exact": true,
+    "tools_empty": true,
+    "instructions_exact": true,
+    "sole_user_message": true,
+    "sole_text_exact": true,
+    "schema_exact_strict": true,
+    "no_prior_response": true,
+    "no_additional_tools": true,
+    "no_instruction_sources": true,
+    "runtime_model_effort_exact": true,
+    "no_provider_fallback": true,
+    "synthetic_domains_only": true,
+    "record_keys_exact": true,
+    "no_unrecognized_config_warning": true
+  },
+  "request_keys": [
+    "model",
+    "instructions",
+    "input",
+    "tools",
+    "tool_choice",
+    "parallel_tool_calls",
+    "reasoning",
+    "store",
+    "stream",
+    "include",
+    "prompt_cache_key",
+    "text",
+    "client_metadata"
+  ],
+  "model": "gpt-6-luna",
+  "reasoning": {
+    "effort": "high",
+    "summary": "auto"
+  },
+  "tools": [],
+  "roles": [
+    "user"
+  ],
+  "instruction_utf8_bytes": 2358,
+  "tool_choice": "auto",
+  "parallel_tool_calls": true,
+  "store": false,
+  "stream": true,
+  "include": [
+    "reasoning.encrypted_content"
+  ],
+  "client_metadata_keys": [
+    "x-codex-window-id",
+    "turn_id",
+    "root_turn_id",
+    "x-codex-turn-metadata",
+    "session_id",
+    "x-codex-installation-id",
+    "thread_id"
+  ],
+  "settings_source": "verified-rpc-sent.jsonl; verified_capture.py",
+  "limitations": [
+    "Loopback capture proves request construction, not remote model identity, actual inference, account entitlement, usage, or real latency.",
+    "Mock returns ordinary JSON instead of SSE, so expected terminal result is stream closed before response.completed; this is not a successful inference.",
+    "Client metadata contains installation/session/thread/turn identifiers and routing metadata; these are not instructions or input messages. It is not a metadata-free request.",
+    "Fresh CODEX_HOME has no credential. Authentication of a real run remains to be integrated without copying or logging credentials.",
+    "Actual provider may differ; assert the same full request at an outbound guard before forwarding any real call.",
+    "tool_choice auto and parallel_tool_calls true accompany tools=[]; neither introduces a tool definition."
+  ],
+  "hashes": {
+    "C:\\Users\\Topkisser\\AppData\\Local\\OpenAI\\Codex\\bin\\a51e250fa15c740a\\codex.exe": "fcd5eafefb4ff4a607f244e099e0974f66e17966b6ffda6948de2ef3a7a79530",
+    "C:\\Users\\Topkisser\\Documents\\AI_Workspace\\Projects\\LabFlyBain\\experiments\\LAB-001-market-loom\\LUNA_PROMPT_V4.md": "4028e83f78b26728bf7a0563270af973b183dbce7a77d6e61958e8fb134f1995",
+    "C:\\Users\\Topkisser\\Documents\\AI_Workspace\\Projects\\LabFlyBain\\experiments\\LAB-001-market-loom\\luna_output_schema_v4.json": "1b8eb578bdda86ebaf3c96c9a8ce5d7198410b02b4350f664011edff0141de53",
+    "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\fresh-runtime-recovery\\verified_capture.py": "dfcfd7fd5e4f9c78a50d0ce500dfe50728c11a4907d021686e6d770a15c6ab61",
+    "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\fresh-runtime-recovery\\verified-request-capture.json": "a9306d078515d19a7dfb14071dcc18e1c1e369659a7f0c017b24f8b25186a4d6",
+    "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\fresh-runtime-recovery\\verified-synthetic-input.json": "4e3014bdc6f82ae99e19cd751f2a797cdf9392a42170347e8b918ebc84764b0e",
+    "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\fresh-runtime-recovery\\verified-rpc-sent.jsonl": "e3b062ceff05dc6a1aaefc24f3375b898d8add4acde3b6f9900d362f5a6b6663",
+    "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\fresh-runtime-recovery\\verified-events.jsonl": "0153a5d345a3dd2c1d7906e84a3940fcc2ca93ec777adf7079b2b42777a9b0c7"
+  }
+}

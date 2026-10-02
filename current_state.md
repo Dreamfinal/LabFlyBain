@@ -5,7 +5,7 @@ active_experiment: LAB-001-market-loom
 state_id: S10
 state: LAB_READY
 status: raw_news_arena_v4_technical_runtime_gate
-last_updated: 2026-10-02T10:46:00+07:00
+last_updated: 2026-10-02T11:09:34+07:00
 repo: Dreamfinal/LabFlyBain
 local_path: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 ---
@@ -33,11 +33,11 @@ Allowed now: finish technical freeze, metadata-only archive availability checks 
 - Conservative metadata-only inventory: 7,857 existing GDELT ZIP names / 331 date prefixes excluded or uncertain. Prior FNSPID 2018-2023 calendar range is excluded across corpora. Scientific ledger: manifests/raw-news-v4-contamination.json.
 - Coverage-qualified historical dates: development 2024-01-26, tuning 2025-12-26, holdout 2026-06-23. The first deterministic-ranked eligible candidate in each period passed all 40 HEAD checks (120/120 HTTP 200). Exact timestamps and HEAD evidence are in manifests/raw-news-v4-selection.json. No content-based selection or replacement after content.
 - Offline synthetic capture has requested gpt-6-luna, high and tools=[], but independent audit found inherited TopTeam/skills/context. Two real synthetic calls produced schema-valid causal outputs and exact private-state replay; they do NOT qualify the runtime gate. Their tool availability/effective settings and reproducible wall timings remain unresolved. No news was included in these calls.
+- Fresh recovery now passes 15/15 independently rerun offline request-isolation checks: exact gpt-6-luna/high, exact prompt/schema, sole synthetic user input, tools=[], no inherited instruction messages and provider fallback disabled. CLI binary reports 0.159.2; do not mix it with the original 0.147.0 evidence. Scientific metadata: manifests/raw-news-v4-runtime-isolation.json. Actual authenticated inference remains unqualified.
 
 ## Remaining gates / blockers
 
-- Correct inherited-context injection and recapture the exact zero-tool request offline before another actual synthetic call. Real smoke must then record effective requested model/effort, complete schema/causality, exact state, usage and persisted monotonic wall timings. The earlier passed attestation is superseded by the independent audit; no absence-of-tool-events shortcut.
-- Two further offline recovery diagnostics did not qualify: sanitized CLI still injected skills/permissions/environment (tools=[]); app-server removed environment/permissions but still injected skills and exposed four native tools. A fresh Astra-medium recovery is investigating a supported suppression or direct transport; no extra real inference occurred. See the journal for exact evidence paths.
+- Integrate existing native authentication with an outgoing request guard; the clean fresh-home offline configuration has no credentials. Qualify actual synthetic GPT-6 Luna High only after the authenticated configuration reproduces the exact clean request. Record provider-reported settings where available, complete schema/causality, exact state, usage and persisted monotonic wall timings. Earlier unqualified calls cannot satisfy this gate.
 - Freeze exact qualified timestamps BEFORE reading selected raw content. No qualified date may be replaced based on stories/results.
 - Pin complete final protocol/config/prompts/schema/ledger/runtime/selection hashes and record the S10 exit decision. Until this passes, state stays S10.
 
@@ -45,7 +45,7 @@ Primary scoring remains Recall, Precision, MatrixMatchQuality, F2=5PR/(4P+R), Di
 
 ## Exact next action
 
-1. Resolve the isolated runtime request's inherited context; offline recapture first, then fresh SYNTHETIC-only GPT-6 Luna High no-tool smoke with reproducible attestation. No news in this check.
+1. Complete native-authentication integration and fresh SYNTHETIC-only GPT-6 Luna High no-tool smoke, preserving the verified clean request through an outbound guard. No news in this check; no secrets copied/logged or local-model substitution.
 2. Retain the completed metadata-only HEAD selection and freeze its exact timestamps with the full S10 envelope.
 3. Resolve any remaining technical proposal discrepancy, freeze all scientific pins, append the freeze decision, update this state to S20, journal/test/commit/push and verify clean main==origin/main.
 4. In S20 implement/acquire/materialize identical raw replay only; keep holdout raw/gold out of tuning access. S30 blind gold precedes S40 baselines; do not repeat the skipped-Luna gate from v3.1.
@@ -60,6 +60,7 @@ All experiment-relative paths below are under experiments/LAB-001-market-loom/:
 - manifests/raw-news-v4-contamination.json
 - manifests/raw-news-v4-selection.json
 - manifests/raw-news-v4-runtime-preflight.json (rejected original runtime qualification; output checks passed)
+- manifests/raw-news-v4-runtime-isolation.json (15/15 clean offline checks; actual inference pending)
 - DECISIONS.md — D-049 and D-050
 - journal/2026-10-02-s10-v4-technical-runtime-checkpoint.md
 - journal/2026-10-02-s10-raw-news-arena-v4-redesign.md
