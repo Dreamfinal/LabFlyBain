@@ -109,15 +109,16 @@ def load_feed():
         raise ValueError('development_feed_changed')
     return [strict(line) for line in raw.splitlines() if line.strip()]
 
-def init(run, count, contestant):
+def init(run, count, contestant, phase='tuning'):
     chunks = load_feed()
     if not 1 <= count <= len(chunks):
         raise ValueError('invalid_round_count')
     if run.exists():
         raise ValueError('run_already_exists_choose_fresh_name')
     run.mkdir(parents=True)
+    brief = 'LUNA_ROUND2_BRIEF_V2.md' if phase == 'round2' else 'LUNA_ANGLE_BRIEF_V2.md'
     hashes = {name:hashlib.sha256((BASE/name).read_bytes()).hexdigest() for name in
-              ('ANGLE_CONTRACT_V2.md','angle_output_schema_v2.json','angle_arena_v2.py','LUNA_ANGLE_BRIEF_V2.md')}
+              ('ANGLE_CONTRACT_V2.md','angle_output_schema_v2.json','angle_arena_v2.py',brief)}
     sources = [BASE/name for name in hashes]
     if contestant in ('code','fly'):
         sources.extend((ROOT/'src/labflybain'/f'{contestant}_angles_v2.py',ROOT/'src/labflybain/gdelt_probe.py'))
@@ -130,13 +131,18 @@ def init(run, count, contestant):
         raw = path.read_bytes()
         (snapshot/path.name).write_bytes(raw)
         source_hashes[str(path.relative_to(ROOT))] = hashlib.sha256(raw).hexdigest()
-    save(run/'progress.json', {'mode':'development_tuning_not_official_round2', 'contestant':contestant,
+    mode = 'round2_development_comparison_not_holdout' if phase == 'round2' else 'development_tuning_not_official_round2'
+    save(run/'progress.json', {'mode':mode, 'contestant':contestant,
         'feed_sha256':FEED_SHA, 'rounds':count,'index':0,'private_state':'{}','first_dates':{},
         'seen_records':{}, 'seen_record_ids':[], 'instance_id':uuid.uuid4().hex, 'started_at_utc':now(),'usage':None,'billed_usd':None,'contract_hashes':hashes,'source_hashes':source_hashes})
     return chunks[:count], strict((run/'progress.json').read_bytes())
 
 def load(run):
     state = strict((run/'progress.json').read_bytes())
+    if state.get('mode') == 'round2_development_comparison_not_holdout':
+        for relative, expected in state['source_hashes'].items():
+            if hashlib.sha256((ROOT/relative).read_bytes()).hexdigest() != expected:
+                raise ValueError('frozen_source_changed')
     commit_path = run/'rounds'/f'{state["index"]+1:03d}'/'commit.json'
     if commit_path.exists():
         commit = strict(commit_path.read_bytes())
@@ -238,8 +244,8 @@ def submit(run, state, path, input_sha):
         (run/'rejections'/f'{stamp}.output.json').write_bytes(raw)
         raise
 
-def replay(run, count, contestant):
-    chunks, state = init(run,count,contestant)
+def replay(run, count, contestant, phase='tuning'):
+    chunks, state = init(run,count,contestant,phase)
     sys.path.insert(0,str(ROOT/'src'))
     if contestant == 'code':
         from labflybain.code_angles_v2 import CodeAnglesV2
@@ -285,19 +291,20 @@ def main():
     parser.add_argument('--run',required=True)
     parser.add_argument('--rounds',type=int,default=8)
     parser.add_argument('--contestant',choices=['code','fly','luna'],default='luna')
+    parser.add_argument('--phase',choices=['tuning','round2'],default='tuning')
     parser.add_argument('--answer',type=Path)
     parser.add_argument('--input-sha256')
     args=parser.parse_args()
     if not args.run or any(c not in 'abcdefghijklmnopqrstuvwxyz0123456789-' for c in args.run):
         raise ValueError('invalid_run_name')
-    run=ARTIFACTS/args.run
+    run=(WORKSPACE/'artifacts/round2-v2' if args.phase == 'round2' else ARTIFACTS)/args.run
     if args.action=='init':
-        _,state=init(run,args.rounds,args.contestant)
+        _,state=init(run,args.rounds,args.contestant,args.phase)
         result={'status':'READY','run_directory':str(run),'rounds':state['rounds']}
     elif args.action=='replay':
         if args.contestant=='luna':
             raise ValueError('luna_requires_clean_normal_session')
-        result=replay(run,args.rounds,args.contestant)
+        result=replay(run,args.rounds,args.contestant,args.phase)
     else:
         chunks,state=load(run)
         if args.action=='next':
