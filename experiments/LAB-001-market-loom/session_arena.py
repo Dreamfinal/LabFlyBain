@@ -76,6 +76,8 @@ def submit(chunks, state, answer_path):
     pending = strict((RUN / 'pending.json').read_bytes())
     if pending['index'] != state['index']:
         raise ValueError('wrong_round')
+    if answer_path.stat().st_mtime < datetime.fromisoformat(pending['released_at_utc']).timestamp():
+        raise ValueError('answer_file_predates_current_round')
     raw = answer_path.read_bytes()
     if len(raw) > 32000:
         raise ValueError('response_byte_limit')

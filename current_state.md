@@ -4,8 +4,8 @@ lab: LabFlyBain
 active_experiment: LAB-001-market-loom
 state_id: S30
 state: DATA_READY
-status: owner_luna_session_monitored_to_40_frozen_v4_gold_incomplete
-last_updated: 2026-10-02T23:30:35+07:00
+status: owner_session_40_accepted_reported_with_stale_answers_frozen_v4_gold_incomplete
+last_updated: 2026-10-03T00:29:12+07:00
 repo: Dreamfinal/LabFlyBain
 local_path: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 ---
@@ -39,15 +39,15 @@ Do not skip: S20 acquisition/replay → S30 blind gold → S40 Code + actual Lun
 
 ## Exact next action
 
-1. Owner-requested normal `gpt-6-luna` / High session created: `01a0fd6b-fe52-7c01-b190-48965edcc114`, host local, title “Luna High — ลงสนาม LabFlyBain”. It receives `experiments/LAB-001-market-loom/LUNA_SESSION_BRIEF.md`; the repository arena `session_arena.py` releases the existing 40 development rounds serially. Four isolated synthetic checks and all 205 existing tests pass. Root preparation released no real news. App registration uses existing Rex project metadata; the prompt explicitly binds the actual LabFlyBain absolute repo, BASE_MODEL and the contestant-only brief rather than coordinator startup material.
-2. Monitor external `artifacts/session-arena-v1/luna-development/progress.json` and per-round receipts. Actual round 1 is ACCEPTED (1/40 at 23:30:35 +07:00); the same Luna High session is active to continue. Two rejected submissions are preserved: malformed copied evidence ID, then plain-text private_state. Luna corrected its IDs; root mechanically JSON-wrapped the exact memory text, recorded before/after hashes and submitted the unchanged analysis successfully. D-057 discloses this formatting assistance. Six focused checks cover causal replay, fatal future evidence, byte limits, feed integrity and preserved same-round copying/JSON corrections. Run state/results remain outside the repository. Report accepted rounds honestly; no fabricated token/billing/score/winner. Conversation context and formatting feedback persist, so this is a separate development trial, not qualified frozen v4 output.
-3. Preserve D-055's uncertain gold and all D-056 failures. D-056 synthetic exception is consumed; no additional native model call/login/restart is authorized by it. Frozen v4 remains S30 with incomplete gold. Any future formal benchmark must still satisfy its scientific gates or receive an explicit documented owner reset.
-
-Owner D-058 now asks the root to monitor and encourage the same Luna chat until all40 rounds finish, then report actual tokens/time/work quality. Heartbeat `luna-40` is active every5minutes on the root thread and must be paused after the report. Round3 initially stopped on an empty evidence list caused by PowerShell interpolation; rejection preserved and same-round copying correction permitted. Luna has resumed with literal Python serialization. Seven focused checks pass. Usage is available from token_count events in this exact session's local rollout, including cached input and reasoning output; those are full-session usage, not a separately isolated news-only call count. Do not copy credentials or infer token counts from account-limit percentages.
+1. D-057/D-058 requested session trial and monitoring/report are complete. Read `experiments/LAB-001-market-loom/LUNA_SESSION_REPORT_V1.md` and journal/2026-10-03-d058-session-result.md. Chat `01a0fd6b-fe52-7c01-b190-48965edcc114` gpt-6-luna/high finished; runner accepted40/40,686 records,53 IDs (latest WATCH37/SIGNAL16),141 emissions. Heartbeat luna-40 is PAUSED. No new permission or active contestant task remains.
+2. Preserve original trial artifacts under external artifacts/session-arena-v1/luna-development. Rounds13/18 used byte-identical preceding answers after build errors; confirmed by receipt hashes and contestant final admission. Do not call all40 semantically clean or silently rerun/repair after future exposure. Manual20-item title/URL review also found an unrelated evidence ID and causal/timing overreach. Seven rejected responses retained. Root's round1 JSON-only encoding assistance is disclosed. After completion added fresh-answer-file guard; eight synthetic checks pass, without altering the existing run. Full pretrial regression suite passed205.
+3. Actual full Luna session usage21,837,686 total =21,709,932 input +127,754 output; cached input21,296,896 is included, reasoning45,382 is included in output. Cumulative totals equal sum of unique last-usage snapshots, no reset. Session elapsed59m51s, active task47m41s (tools included). These are interactive workflow metrics, not isolated news-only inference. No billing/gold score/winner claim.
+4. Frozen v4 remains S30 with incomplete gold; old D-055/D-056 unknown completion/cost preserved, native exception consumed, holdout sealed. This coached development result does not advance scientific gates. A future formal comparison/reset needs its own documented scope; do not resume native repair or start another run automatically.
 
 ## Read next
 
 Experiment-relative files under experiments/LAB-001-market-loom/:
+- LUNA_SESSION_REPORT_V1.md — completed owner-requested result with faults disclosed
 - LUNA_SESSION_BRIEF.md, session_arena.py — current owner-requested route (D-057)
 - SIMPLE_PLAN_V4.md
 - manifests/raw-news-v4-s10-freeze.json (authoritative pins and exact timestamps)
