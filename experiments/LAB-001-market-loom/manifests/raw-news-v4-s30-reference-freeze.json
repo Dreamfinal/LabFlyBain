@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "kind": "S20_reference_implementation_freeze_before_S30",
+  "frozen_at": "2026-10-02T16:29:12.054661+07:00",
+  "decision": "D-054",
+  "gold_or_contestant_outputs_seen": false,
+  "implementation_pins": {
+    "src/labflybain/raw_news_v4.py": "15c227238966cb0b22ec1b30f3aa77f352a5d480910089f31015b6c14c59bfe7",
+    "src/labflybain/native_inference_v4.py": "a8c8ba523e69c431b7bf831cb872e846a44f476a4ef5a7b118c6727ac160585c",
+    "src/labflybain/reference_v4.py": "090d0d7baade05ed70b14b59bbdcef9b7a62027723096aa96029896ed4da3f55",
+    "src/labflybain/gold_runner_v4.py": "f8c14676d9261eff0e6289519c4e1b6cca0b8b095305fae173f313be5f2741b4",
+    "experiments/LAB-001-market-loom/gold_review_schema_v4.json": "d8e8d346f98791f7769adf3434df80202349aa34db5ed788d03aa3829571b805",
+    "experiments/LAB-001-market-loom/gold_adjudication_schema_v4.json": "ebc6d298a4d3e1a145a48b567917f00f8f2247473b5747fb0d69b3d26b5ccdc2",
+    "experiments/LAB-001-market-loom/match_schema_v4.json": "031d4786c3fd95134df24e49372a2dad72361b1163ea5bcc40a744890f65584d",
+    "experiments/LAB-001-market-loom/GOLD_PROMPTS_V4.md": "441e737c2962786270a0f42698697d433afdcbeb98bee3b61ad07665c2329748",
+    "experiments/LAB-001-market-loom/manifests/raw-news-v4-d054-freeze.json": "bd4b52095a2be805573975fc31bdc010b3f36608aa55725b3868a9dde4f762fa",
+    "experiments/LAB-001-market-loom/manifests/raw-news-v4-d054-data-gate.json": "1fce5da0d84515c2cdc15c7bfc55f5b5a193f88cbb479640a209310aab5f1022"
+  },
+  "native_artifact_pins": {
+    "native_binary_sha256": "fcd5eafefb4ff4a607f244e099e0974f66e17966b6ffda6948de2ef3a7a79530",
+    "catalog_sha256": "3f133842d02f30a39709c589f9b03995d93c39dadcb8080da8fd23ee514a094f",
+    "prompt_sha256": "8ad483e64cb6bb638f5aeb76b88697fc00701d3d347fbf86b099965ae437cd81",
+    "schema_sha256": "d8e8d346f98791f7769adf3434df80202349aa34db5ed788d03aa3829571b805",
+    "rpc_template_sha256": "800bce43e18184391f4744b442493664ca8a073fa4a977e22308714c2b7e1b5a"
+  },
+  "launcher_sha256": "09c3cb5c19fed3ae1ff746226659ffcb70f39ae80dcb9e3b27441ccb461bf596",
+  "holdout_input_gate_sha256": "2f508fb7064955fae4cb655c88956fff956fa86bbb0a87773bfe82d8e773357c",
+  "approved_data_gate_sha256": "1fce5da0d84515c2cdc15c7bfc55f5b5a193f88cbb479640a209310aab5f1022",
+  "raw_page_budget_bytes": 80000,
+  "complete_invocation_input_budget_bytes": 160000,
+  "gold_response_budget_bytes": 160000,
+  "intermediate_private_state_bytes": 6000,
+  "luna_response_budget_bytes": 32000,
+  "gold_model": "gpt-6-astra",
+  "gold_effort": "high",
+  "independent_reviews": 2,
+  "fresh_adjudicator": true,
+  "mandatory_entrypoint": "external artifacts/luna-direct/run_gold_split.py; source hash bound here; per-call inputs/output/reports persisted before validator",
+  "final_consolidation": "exact own generated page outputs plus original raw records cited by those outputs, in original page/tick order; deterministic ID lookup only; no semantic host summaries or clipping",
+  "tests_passed": 204,
+  "independent_review": "conditional pass through mandatory pinned launcher; no holdout contents inspected"
+}

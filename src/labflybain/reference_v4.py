@@ -44,14 +44,18 @@ ID = {"type": "string", "pattern": "^[a-f0-9]{64}$"}
 STAMP = {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"}
 STORY = object_schema({
     "description": TEXT, "entities": {"type": "array", "minItems": 1, "items": TEXT},
-    "relation": TEXT, "earliest_observable_utc": STAMP,
+    "relation": TEXT, "earliest_observable_utc": {
+        **STAMP, "description": "The cited raw-record observation time when its prefix first supports this development, strictly after scored_start_utc and no later than scored_end_utc."},
     "supporting_record_ids": {"type": "array", "minItems": 1, "items": ID},
-    "last_support_utc": STAMP,
+    "last_support_utc": {
+        **STAMP, "description": "Exactly the maximum observed_at_utc among this story's supporting_record_ids; cite only supplied raw IDs."},
     "importance": {"type": "string", "enum": ["INVESTIGATE", "WRITE"]},
     "evidence_rationale": TEXT})
 REVIEW_SCHEMA = object_schema({
     "stories": {"type": "array", "items": STORY},
-    "review_notes": {"type": "string"}, "private_state": {"type": "string"}})
+    "review_notes": {"type": "string"}, "private_state": {
+        "type": "string", "maxLength": 6000,
+        "description": "A valid serialized JSON value for your own continuation state, at most 6000 UTF-8 bytes. Use '{}' when empty."}})
 GOLD_STORY = copy.deepcopy(STORY)
 GOLD_STORY["properties"]["gold_id"] = TEXT
 GOLD_STORY["required"].append("gold_id")
@@ -61,7 +65,9 @@ LOG_ITEM = object_schema({
 ADJUDICATION_SCHEMA = object_schema({
     "stories": {"type": "array", "items": GOLD_STORY},
     "adjudication_log": {"type": "array", "items": LOG_ITEM},
-    "review_notes": {"type": "string"}, "private_state": {"type": "string"}})
+    "review_notes": {"type": "string"}, "private_state": {
+        "type": "string", "maxLength": 6000,
+        "description": "A valid serialized JSON value for your own continuation state, at most 6000 UTF-8 bytes. Use '{}' when empty."}})
 MATCH_SCHEMA = object_schema({
     "pairs": {"type": "array", "items": object_schema({
         "candidate_pair_id": TEXT, "R": {"type": "number", "enum": [0, .25, .5, .75, 1]},

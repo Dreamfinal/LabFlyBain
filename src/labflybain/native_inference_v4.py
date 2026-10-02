@@ -28,6 +28,7 @@ SUPPORTED_MODELS = frozenset({"gpt-6-luna", "gpt-6-astra"})
 EFFECTIVE_EFFORT = "high"
 WATCHDOG_SECONDS = 900.0
 MAX_RESPONSE_UTF8_BYTES = 32_000
+MAX_CONFIGURABLE_RESPONSE_UTF8_BYTES = 160_000
 MAX_PRIVATE_STATE_UTF8_BYTES = 6_000
 DEFAULT_MAX_INPUT_UTF8_BYTES = 2_000_000
 _HEX64 = re.compile(r"^[0-9a-f]{64}$")
@@ -67,6 +68,7 @@ class NativeInferenceConfig:
     pins: ArtifactPins
     watchdog_seconds: float = WATCHDOG_SECONDS
     max_input_utf8_bytes: int = DEFAULT_MAX_INPUT_UTF8_BYTES
+    max_response_utf8_bytes: int = MAX_RESPONSE_UTF8_BYTES
 
 
 @dataclass(frozen=True)
@@ -200,6 +202,8 @@ def _validate_config(config: NativeInferenceConfig) -> tuple[dict[str, Any], str
         raise _preflight("invalid_watchdog")
     if type(config.max_input_utf8_bytes) is not int or config.max_input_utf8_bytes <= 0:
         raise _preflight("invalid_input_byte_limit")
+    if type(config.max_response_utf8_bytes) is not int or not 0 < config.max_response_utf8_bytes <= MAX_CONFIGURABLE_RESPONSE_UTF8_BYTES:
+        raise _preflight("invalid_response_byte_limit")
     try:
         binary = config.native_binary.read_bytes()
         catalog, catalog_raw = _read_json(config.catalog_path)
@@ -356,8 +360,8 @@ def _rpc(event: dict[str, Any], request_id: int) -> dict[str, Any]:
     return event["result"]
 
 
-def _validate_output(text: str, schema: dict[str, Any]) -> None:
-    if len(text.encode("utf-8")) > MAX_RESPONSE_UTF8_BYTES: raise ValueError("response_utf8_limit")
+def _validate_output(text: str, schema: dict[str, Any], maximum: int) -> None:
+    if len(text.encode("utf-8")) > maximum: raise ValueError("response_utf8_limit")
     value = _strict(text)
     if list(jsonschema.Draft202012Validator(schema).iter_errors(value)): raise ValueError("response_schema_invalid")
     if isinstance(value, dict) and "private_state" in value:
@@ -454,8 +458,8 @@ def invoke(input_payload: Mapping[str, Any], config: NativeInferenceConfig, *, p
         run.turn_id, run.turn_started, run.stage = turn["id"], True, "turn_running"
         done = _wait(reader, run, deadline, lambda event: event.get("method") == "turn/completed" and isinstance(event.get("params"), dict) and isinstance(event["params"].get("turn"), dict) and event["params"]["turn"].get("id") == run.turn_id)
         if done["params"]["turn"].get("status") != "completed": raise ValueError("native_turn_incomplete")
-        run.events.extend(reader.drain()); text = _text(run.events, run.turn_id); _validate_output(text, schema); usage = _usage(run.events, run.thread_id, run.turn_id); provider_model, provider_effort = _identity(run.events, config.model)
-        safe_config = {"requested_model": config.model, "requested_effort": EFFECTIVE_EFFORT, "effective_model": thread_result["model"], "effective_effort": thread_result["reasoningEffort"], "instruction_sources": [], "provider_model": provider_model, "provider_effort": provider_effort, "provider_identity_unknown": provider_model is None or provider_effort is None, "ephemeral": True, "allow_provider_model_fallback": False, "native_internal_transport_policy": "installed_default_no_custom_provider_override", "default_native_endpoint": True, "custom_provider_override": False, "proxy_layer": False, "tools_and_features_off": True, "profile_loader": "CODEX_HOME"}
+        run.events.extend(reader.drain()); text = _text(run.events, run.turn_id); _validate_output(text, schema, config.max_response_utf8_bytes); usage = _usage(run.events, run.thread_id, run.turn_id); provider_model, provider_effort = _identity(run.events, config.model)
+        safe_config = {"requested_model": config.model, "requested_effort": EFFECTIVE_EFFORT, "effective_model": thread_result["model"], "effective_effort": thread_result["reasoningEffort"], "instruction_sources": [], "provider_model": provider_model, "provider_effort": provider_effort, "provider_identity_unknown": provider_model is None or provider_effort is None, "ephemeral": True, "allow_provider_model_fallback": False, "native_internal_transport_policy": "installed_default_no_custom_provider_override", "default_native_endpoint": True, "custom_provider_override": False, "proxy_layer": False, "tools_and_features_off": True, "profile_loader": "CODEX_HOME", "response_utf8_limit": config.max_response_utf8_bytes}
         end, output_hash = time.perf_counter_ns(), sha256_bytes(text.encode("utf-8")); timing = {"started_perf_counter_ns": run.started_ns, "finished_perf_counter_ns": end, "elapsed_perf_counter_ns": max(0, end - run.started_ns)}; input_hash = sha256_bytes(input_raw)
         report = {"status": "PASS_NATIVE_INFERENCE", "stage": "completed", "failure_code": None, "turn_start_attempted": True, "turn_start_sent": True, "turn_start_send_state": "sent", "turn_started": True, "attempted_model_call": True, "text_returned": True, "usage": copy.deepcopy(usage), "timing": timing, "config": copy.deepcopy(safe_config), "input_sha256": input_hash, "output_sha256": output_hash, "artifact_sha256": {"native_binary": config.pins.native_binary_sha256, "catalog": config.pins.catalog_sha256, "prompt": config.pins.prompt_sha256, "schema": config.pins.schema_sha256, "rpc_template": config.pins.rpc_template_sha256}, "native_event_count": len(run.events), "raw_error_persisted": False}
         return NativeInferenceResult(text, usage, timing, safe_config, input_hash, output_hash, True, True, True, report)

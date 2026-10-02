@@ -2,10 +2,10 @@
 schema_version: 1
 lab: LabFlyBain
 active_experiment: LAB-001-market-loom
-state_id: S20
-state: EXPERIMENT_LOCKED
-status: raw_news_arena_v4_data_gate_passed_reference_runner_finishing
-last_updated: 2026-10-02T15:47:16.590908+07:00
+state_id: S30
+state: DATA_READY
+status: raw_news_arena_v4_blind_gold_execution
+last_updated: 2026-10-02T16:30:00+07:00
 repo: Dreamfinal/LabFlyBain
 local_path: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 ---
@@ -27,7 +27,7 @@ Owner asks for simple execution and progress. D-051 retires the custom guard/pro
 
 ## Active boundary and incomplete work
 
-S20 EXPERIMENT_LOCKED. All 120 fixed archives verified/processed under the approved D-054 reader; public gate raw-news-v4-d054-data-gate.json passes all three splits. Development/tuning feeds remain byte-identical: 686/916 records and 40 ticks each, zero quarantined rows. Holdout feed/provenance/quarantine are sealed with hash-only public evidence. Full suite passes 201 tests. Gold runner paging/consolidation is being completed and reviewed before reference mechanics freeze/S30. No actual gold or news-contestant/holdout benchmark inference has occurred.
+S30 DATA_READY. S20 exits with all 120 fixed archives verified/processed under the approved D-054 reader; public gate raw-news-v4-d054-data-gate.json passes all three splits. Development/tuning feeds remain byte-identical: 686/916 records and 40 ticks each, zero quarantined rows. Holdout feed/provenance/quarantine are sealed with hash-only public evidence. Full suite passes 204 tests. Reference runner/schema/native/launcher mechanics are pinned before the first actual gold call in raw-news-v4-s30-reference-freeze.json. No news-contestant/holdout benchmark inference has occurred.
 
 The strict holdout dataset gate failed `archive_utf8_invalid`. Among structurally complete physical rows, sealed technical diagnostics found bad bytes in column-26 extras and no invalid permitted news fields. Malformed physical rows also exist and were excluded from that field check. Root has not seen holdout story text/IDs/entities/gold. No active strict holdout feed exists; no winner or final cost/quality claim.
 
@@ -37,8 +37,8 @@ Do not skip: S20 acquisition/replay → S30 blind gold → S40 Code + actual Lun
 
 ## Exact next action
 
-1. Finish/review the small serial gold runner's page/consolidation mechanics and per-call evidence persistence, then freeze reference source/schema/native pins before entering S30.
-2. Execute two independent actual Astra High reviews plus fresh adjudication on each approved split; sealed holdout process publishes validity/sufficiency booleans and hashes only. Insufficient gold stops as inconclusive without replacement.
+1. Execute two independent actual Astra High reviews plus fresh adjudication on each approved split using the pinned dedicated launcher. Every call persists private input/output and native identity/usage/timing/hash reports before reference validation. No retry after scientific/unknown partial output.
+2. Freeze valid/sufficient gold; sealed holdout process publishes validity/sufficiency booleans and hashes only. Insufficient gold stops as inconclusive without replacement.
 3. After S30 passes: Code + actual Luna (S40), independent Fly (S50), fairness (S60), one holdout (S70), analysis (S80), decision (S90).
 
 ## Read next

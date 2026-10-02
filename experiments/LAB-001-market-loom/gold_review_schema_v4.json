@@ -41,7 +41,8 @@
           },
           "earliest_observable_utc": {
             "type": "string",
-            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+            "description": "The cited raw-record observation time when its prefix first supports this development, strictly after scored_start_utc and no later than scored_end_utc."
           },
           "supporting_record_ids": {
             "type": "array",
@@ -53,7 +54,8 @@
           },
           "last_support_utc": {
             "type": "string",
-            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+            "description": "Exactly the maximum observed_at_utc among this story's supporting_record_ids; cite only supplied raw IDs."
           },
           "importance": {
             "type": "string",
@@ -73,7 +75,9 @@
       "type": "string"
     },
     "private_state": {
-      "type": "string"
+      "type": "string",
+      "maxLength": 6000,
+      "description": "A valid serialized JSON value for your own continuation state, at most 6000 UTF-8 bytes. Use '{}' when empty."
     }
   }
 }
