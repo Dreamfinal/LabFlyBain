@@ -1,0 +1,79 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "stories",
+    "review_notes",
+    "private_state"
+  ],
+  "properties": {
+    "stories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "description",
+          "entities",
+          "relation",
+          "earliest_observable_utc",
+          "supporting_record_ids",
+          "last_support_utc",
+          "importance",
+          "evidence_rationale"
+        ],
+        "properties": {
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "entities": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "relation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "earliest_observable_utc": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+          },
+          "supporting_record_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "last_support_utc": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+          },
+          "importance": {
+            "type": "string",
+            "enum": [
+              "INVESTIGATE",
+              "WRITE"
+            ]
+          },
+          "evidence_rationale": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "review_notes": {
+      "type": "string"
+    },
+    "private_state": {
+      "type": "string"
+    }
+  }
+}

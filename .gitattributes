@@ -1,4 +1,5 @@
 # V4 scientific pins use exact UTF-8/LF bytes across Windows and other hosts.
+.gitattributes text eol=lf
 experiments/LAB-001-market-loom/PROTOCOL_V4.md text eol=lf
 experiments/LAB-001-market-loom/ALGORITHM_SPEC_V4.md text eol=lf
 experiments/LAB-001-market-loom/GOLD_PROMPTS_V4.md text eol=lf

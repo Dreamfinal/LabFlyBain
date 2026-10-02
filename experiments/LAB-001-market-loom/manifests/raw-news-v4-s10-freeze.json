@@ -299,7 +299,7 @@
     "experiments/LAB-001-market-loom/technical_config_v4.json": "1d2fee7ff90b0f2d25cdec076ea06d52ac2f2109c61c4bd008dd88f3e88c0738",
     "experiments/LAB-001-market-loom/raw_news_signal_arena_plan_v4.json": "cf3c164f249ab0aa7458503d74dd5a47f8223396c7f328b0b13777a5283ea48b",
     "src/labflybain/common.py": "a1664dba51fa679e136ce4a07f317cff7a4f56ced54c2f20a6f2c3f365765e1b",
-    ".gitattributes": "72a069b53487d5b57bf8c6ff87670c954fab8762aef806cdf8b6fea3c2542bcc"
+    ".gitattributes": "f5f2fe6c9d04e3781d2301397966a033291cf9bafb95c22d6d2ae1f16a9c71a6"
   },
   "runtime": "manifests/raw-news-v4-direct-runtime.json",
   "historical_guard_evidence_active": false,
