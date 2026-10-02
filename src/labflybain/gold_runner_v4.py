@@ -144,7 +144,7 @@ def load_complete_ticks(feed_path: Path) -> list[dict[str, Any]]:
         for record in item["records"]:
             if not isinstance(record, dict) or set(record) != _RAW_KEYS:
                 raise GoldRunnerError("feed_record_shape_invalid")
-            if any(not isinstance(record.get(key), str) for key in _RAW_KEYS):
+            if any(not isinstance(record.get(key), str) for key in _RAW_KEYS - {"text"}) or record.get("text") is not None:
                 raise GoldRunnerError("feed_record_value_invalid")
             if not isinstance(record.get("record_id"), str) or not _HEX64.fullmatch(record["record_id"]):
                 raise GoldRunnerError("feed_record_id_invalid")
@@ -194,7 +194,7 @@ def _validate_ticks(ticks: Sequence[Mapping[str, Any]]) -> None:
         if not isinstance(records, list):
             raise GoldRunnerError("tick_records_invalid")
         for record in records:
-            if not isinstance(record, Mapping) or set(record) != _RAW_KEYS or any(not isinstance(record.get(key), str) for key in _RAW_KEYS):
+            if not isinstance(record, Mapping) or set(record) != _RAW_KEYS or any(not isinstance(record.get(key), str) for key in _RAW_KEYS - {"text"}) or record.get("text") is not None:
                 raise GoldRunnerError("record_shape_invalid")
             record_id = record["record_id"]
             if not _HEX64.fullmatch(record_id) or record_id in seen:

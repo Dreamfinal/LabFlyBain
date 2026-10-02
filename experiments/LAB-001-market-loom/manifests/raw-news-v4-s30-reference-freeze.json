@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "kind": "S20_reference_implementation_freeze_before_S30",
-  "frozen_at": "2026-10-02T16:29:12.054661+07:00",
+  "frozen_at": "2026-10-02T16:33:10.323179+07:00",
   "decision": "D-054",
   "gold_or_contestant_outputs_seen": false,
   "implementation_pins": {
     "src/labflybain/raw_news_v4.py": "15c227238966cb0b22ec1b30f3aa77f352a5d480910089f31015b6c14c59bfe7",
     "src/labflybain/native_inference_v4.py": "a8c8ba523e69c431b7bf831cb872e846a44f476a4ef5a7b118c6727ac160585c",
     "src/labflybain/reference_v4.py": "090d0d7baade05ed70b14b59bbdcef9b7a62027723096aa96029896ed4da3f55",
-    "src/labflybain/gold_runner_v4.py": "f8c14676d9261eff0e6289519c4e1b6cca0b8b095305fae173f313be5f2741b4",
+    "src/labflybain/gold_runner_v4.py": "f083d5ba5c5906093e97681919ee7995a5fe3c99c1c0c837a5fae2640b51ca81",
     "experiments/LAB-001-market-loom/gold_review_schema_v4.json": "d8e8d346f98791f7769adf3434df80202349aa34db5ed788d03aa3829571b805",
     "experiments/LAB-001-market-loom/gold_adjudication_schema_v4.json": "ebc6d298a4d3e1a145a48b567917f00f8f2247473b5747fb0d69b3d26b5ccdc2",
     "experiments/LAB-001-market-loom/match_schema_v4.json": "031d4786c3fd95134df24e49372a2dad72361b1163ea5bcc40a744890f65584d",
@@ -37,6 +37,8 @@
   "fresh_adjudicator": true,
   "mandatory_entrypoint": "external artifacts/luna-direct/run_gold_split.py; source hash bound here; per-call inputs/output/reports persisted before validator",
   "final_consolidation": "exact own generated page outputs plus original raw records cited by those outputs, in original page/tick order; deterministic ID lookup only; no semantic host summaries or clipping",
-  "tests_passed": 204,
-  "independent_review": "conditional pass through mandatory pinned launcher; no holdout contents inspected"
+  "tests_passed": 205,
+  "independent_review": "conditional pass through mandatory pinned launcher; no holdout contents inspected",
+  "supersedes_pre_call_freeze_sha256": "ab4897fe050f68425a3d3545fca891ad6e4508d19db0eac555d171a30003a185",
+  "pre_call_technical_correction": "null text required by original six-field protocol; rejected wrong string-only validator before marker/native/provider call"
 }

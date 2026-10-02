@@ -95,7 +95,7 @@ class GoldRunnerV4Tests(unittest.TestCase):
         self.root = Path(self.temp.name)
         self.records = [
             {"record_id": f"{index + 1:064x}", "observed_at_utc": stamp, "source": "wire",
-             "title": f"title {index + 1}", "url": f"https://example.test/{index + 1}", "text": "evidence " * 60}
+             "title": f"title {index + 1} " + "evidence " * 60, "url": f"https://example.test/{index + 1}", "text": None}
             for index, stamp in enumerate(("2024-01-26T16:15:00Z", "2024-01-26T16:30:00Z"))
         ]
         self.ticks = [
@@ -105,6 +105,14 @@ class GoldRunnerV4Tests(unittest.TestCase):
 
     def tearDown(self) -> None:
         self.temp.cleanup()
+
+    def test_frozen_raw_text_is_null_and_article_text_is_rejected(self):
+        self.assertIsNone(load_complete_ticks(self._feed(self.ticks))[0]["records"][0]["text"])
+        self.ticks[0]["records"][0]["text"] = "unfrozen article body"
+        with self.assertRaisesRegex(GoldRunnerError, "feed_record_value_invalid"):
+            load_complete_ticks(self._feed(self.ticks))
+        with self.assertRaisesRegex(GoldRunnerError, "record_shape_invalid"):
+            run_gold(self.ticks, self._config(), invoke_fn=_OfflineGoldCall(self.records))
 
     def _feed(self, chunks: list[dict[str, Any]]) -> Path:
         path = self.root / "feed.jsonl"
