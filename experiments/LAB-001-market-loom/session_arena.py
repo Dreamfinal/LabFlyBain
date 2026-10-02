@@ -118,6 +118,7 @@ def submit(chunks, state, answer_path):
         seen_record_ids=sorted(allowed), first_dates=dates)
     save(RUN / 'progress.json', state)
     (RUN / 'pending.json').unlink()
+    (RUN / 'failed.json').unlink(missing_ok=True)
     print(json.dumps({'status': 'ACCEPTED', 'round': state['index'], 'total_rounds': len(chunks)}))
 
 
@@ -127,8 +128,10 @@ def main():
     parser.add_argument('answer', nargs='?', type=Path)
     args = parser.parse_args()
     chunks, state = load_run()
-    if args.action != 'status' and (RUN / 'failed.json').exists():
-        raise ValueError('run_previously_rejected')
+    failed_path = RUN / 'failed.json'
+    if args.action != 'status' and failed_path.exists():
+        if not strict(failed_path.read_bytes()).get('identity_copy_correction_allowed', False):
+            raise ValueError('run_previously_rejected')
     if args.action == 'next':
         next_input(chunks, state)
     elif args.action == 'submit':
@@ -137,10 +140,19 @@ def main():
         try:
             submit(chunks, state, args.answer)
         except (ValueError, OSError, jsonschema.ValidationError) as error:
-            save(RUN / 'failed.json', {'round': state['index'] + 1,
-                'rejected_at_utc': utc(), 'reason': str(error)})
+            correction = isinstance(error, jsonschema.ValidationError) and error.validator == 'pattern' and 'evidence_record_ids' in error.absolute_path
+            rejection = {'round': state['index'] + 1, 'rejected_at_utc': utc(),
+                'reason': str(error), 'identity_copy_correction_allowed': correction}
+            save(failed_path, rejection)
+            archive = RUN / 'rejections'
+            archive.mkdir(exist_ok=True)
+            stem = rejection['rejected_at_utc'].replace(':', '-')
+            save(archive / f'{stem}.receipt.json', rejection)
             if args.answer.is_file():
-                (RUN / 'rejected-answer.json').write_bytes(args.answer.read_bytes())
+                (archive / f'{stem}.output.json').write_bytes(args.answer.read_bytes())
+                original = RUN / 'rejected-answer.json'
+                if not original.exists():
+                    original.write_bytes(args.answer.read_bytes())
             raise
     else:
         print(json.dumps({'accepted_rounds': state['index'], 'total_rounds': len(chunks),
