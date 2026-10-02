@@ -141,7 +141,7 @@ def main():
         try:
             submit(chunks, state, args.answer)
         except (ValueError, OSError, jsonschema.ValidationError) as error:
-            correction = isinstance(error, json.JSONDecodeError) or (isinstance(error, jsonschema.ValidationError) and error.validator == 'pattern' and 'evidence_record_ids' in error.absolute_path)
+            correction = isinstance(error, json.JSONDecodeError) or (isinstance(error, jsonschema.ValidationError) and error.validator in ('pattern', 'minItems', 'type') and 'evidence_record_ids' in error.absolute_path)
             rejection = {'round': state['index'] + 1, 'rejected_at_utc': utc(),
                 'reason': str(error), 'format_correction_allowed': correction}
             save(failed_path, rejection)
