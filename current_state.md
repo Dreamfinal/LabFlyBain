@@ -29,7 +29,7 @@ Owner asks for simple execution and progress. D-051 retires the custom guard/pro
 
 S30 DATA_READY. S20 exits with all 120 fixed archives verified/processed under the approved D-054 reader; public gate raw-news-v4-d054-data-gate.json passes all three splits. Development/tuning feeds remain byte-identical: 686/916 records and 40 ticks each, zero quarantined rows. Holdout feed/provenance/quarantine are sealed with hash-only public evidence. Full suite passes 205 tests. Current reference freeze SHA256 437dab1f17087990fd289c5e04562d8e16971bb0ce62584d2499db7b36ed024f includes the pre-call null-text validator correction. No news-contestant/holdout benchmark inference has occurred.
 
-D-055: first development Review A request sent/started, then native_turn_incomplete after 13.1015124 s; no usable gold answer/usage. One distinct synthetic-only diagnostic repeats the failure after 12.4892698 s. Exact provider cause is unproven. No gold/news rerun, tuning gold or holdout gold/contestant execution. The exclusive development marker remains. The fixed gold run is incomplete; do not treat it as a safely zero-cost request or resume it automatically.
+D-055: first development Review A request sent/started, then native_turn_incomplete after 13.1015124 s; no usable gold answer/usage. One distinct synthetic-only diagnostic repeats the failure after 12.4892698 s. Recovery now identifies the native terminal message `workspace routing discovery failed`; supported account/read also fails before inference. The underlying remote cause remains unproven. See raw-news-v4-s30-routing-recovery.json. No gold/news rerun, tuning gold or holdout gold/contestant execution. The exclusive development marker remains. The fixed gold run is incomplete; do not treat it as a safely zero-cost request or resume it automatically.
 
 The strict holdout dataset gate failed `archive_utf8_invalid`. Among structurally complete physical rows, sealed technical diagnostics found bad bytes in column-26 extras and no invalid permitted news fields. Malformed physical rows also exist and were excluded from that field check. Root has not seen holdout story text/IDs/entities/gold. No active strict holdout feed exists; no winner or final cost/quality claim.
 
@@ -39,7 +39,7 @@ Do not skip: S20 acquisition/replay → S30 blind gold → S40 Code + actual Lun
 
 ## Exact next action
 
-1. Fresh Astra-medium RECOVERY: read raw-news-v4-s30-gold-incomplete.json and this journal. Diagnose the repeatable native turn failure from existing evidence; exact cause remains unknown. No custom guard/proxy or endpoint reverse engineering.
+1. Owner completed supported native re-login successfully; account/read still fails. Do not ask for another login. Qualify the supported codex exec entry offline with identical scientific instructions, tools off and isolated input before one distinct synthetic request. Recovery evidence is raw-news-v4-s30-routing-recovery.json. No custom guard/proxy or endpoint reverse engineering.
 2. Preserve uncertain first gold request and marker; do not rerun/resume news or alter semantic prompts, gold rubric, dates or selected news based on failure. A future scientific reset must be explicit/documented. No new owner data-policy choice is pending: D-054 approval persists.
 3. S30 remains incomplete. Only after valid independent gold may the sequence continue: Code + actual Luna (S40), independent Fly (S50), fairness (S60), one holdout (S70), analysis (S80), decision (S90).
 

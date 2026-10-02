@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "stage": "S30",
+  "status": "ACCOUNT_ROUTING_RECOVERY_PENDING",
+  "native_terminal_message": "workspace routing discovery failed",
+  "upstream_http_status": null,
+  "underlying_remote_cause_proven": false,
+  "separate_synthetic_diagnostic_attempts_total": 2,
+  "news_gold_attempts_total": 1,
+  "latest_synthetic_elapsed_ns": 13148175300,
+  "diagnostic_report_sha256": "062c1a4701a23263809b4d3bc366b7e7423afa83d1b8a39c17e367fc118f0ce0",
+  "supported_account_refresh_passed": false,
+  "native_login_status": "logged_in_using_chatgpt",
+  "environment_comparisons": {
+    "old_home": "same_failure",
+    "host_origin": "same_failure"
+  },
+  "supported_native_relogin": "completed_successfully_same_account_read_failure",
+  "gold_rerun_performed": false,
+  "holdout_inspected": false,
+  "original_incomplete_attempt_preserved": true,
+  "scientific_freeze_changed": false,
+  "usage": null,
+  "billed_usd": null,
+  "candidate_recovery": "supported_codex_exec_entry_pending_offline_isolation",
+  "upstream_similar_reproducer": "https://github.com/openai/codex/issues/49827"
+}

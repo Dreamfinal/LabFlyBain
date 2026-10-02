@@ -37,3 +37,14 @@ Read-only review classifies this as a started attempt with unknown provider comp
 Public failure manifest: manifests/raw-news-v4-s30-gold-incomplete.json. Gold is incomplete, sufficiency untested, usage/billed cost unknown/null. Review B/adjudication/tuning gold/holdout gold and all three news contestants remain unstarted. Root never sees holdout stories/counts. Data gate remains valid, which is distinct from model completion. Do not imply a benchmark started/completed or a winner exists.
 
 D-055 records the stop and fresh Astra-medium recovery request after two meaningful failure attempts. No endpoint/header/guard investigation is revived. An unreviewed deterministic scorer prototype produced during independent referee work is preserved outside Git as artifacts/discovery_scorer_v4_unreviewed.py and is not part of the scientific runner or scored result. No provider/background process remains active.
+
+
+## Native account routing recovery — 2026-10-02
+
+Owner asks to handle the blocker and start the arena simply. A second distinct synthetic-only diagnostic retains sanitized native terminal errors, without reading credentials or sending selected news again. It fails after 13.1481753 s with `workspace routing discovery failed`; no upstream HTTP status is available. This identifies the account/workspace routing stage, not a proven entitlement/schema/quota problem or a local news-folder failure.
+
+Supported `account/read` with refreshToken false and true fails with the same message before any model turn. Native `login status` still reports Logged in using ChatGPT. Comparing the old synthetic home directory and the inherited native host originator also produces the same account/read failure. No provider/endpoint override, relay, credential copy or scientific change was made. A supported native login was reopened in the dedicated profile; browser completion remains pending. Do not launch another model request until account/read passes. The original gold attempt and marker remain preserved; reconnecting alone does not authorize a gold rerun or advance S30.
+
+Public technical evidence: `experiments/LAB-001-market-loom/manifests/raw-news-v4-s30-routing-recovery.json`. External diagnostic reports are under `artifacts/astra-recovery-diagnostic`; credential files are excluded. One news-gold attempt and two distinct synthetic diagnostics have occurred in total. All returned no usable Astra answer/usage; cost remains unknown. Holdout stays sealed. Any Code preparation remains an external prototype until S40 is allowed.
+
+Owner completed re-login; native exit0 Successfully logged in. Fresh account/read stillfails. No furtherloginrequired. Official openai/codex issue49827 reports sameversion appserverfailed/execsuccess, supporting boundedalternative-entrytest (notproof oflocalfix). External exec-recovery offline qualification inprogress. No realnewsrerun orscientificresetapproval. Loginprocesscompleted, loginIABtabclosed.
