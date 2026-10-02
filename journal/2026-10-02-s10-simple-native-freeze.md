@@ -1,0 +1,17 @@
+# S10 → S20: simple native execution and scientific freeze
+
+The owner requested a simple replan and execution, then completed supported native login in the dedicated external profile. SIMPLE_PLAN_V4.md records the three-stage plan. No custom relay, endpoint override, new service or database is active.
+
+Post-login isolation reused the existing offline capture and passed 15/15; sanitized event errors contain no raw provider messages. The initial direct runner failed locally at configuration: installed native refuses reserved openai provider overrides. It never accepted initialize or sent turn/start. The original failed report remains external. Remove the two invalid retry overrides and verify startup using EOF input only (exit 0), which cannot launch a model turn. Then explicitly run the corrected two synthetic ticks, without a host retry loop.
+
+Actual direct native result: PASS_DIRECT_NATIVE_SYNTHETIC, 2 attempted and completed ticks. Effective client configuration is gpt-6-luna/high, tools off and no inherited instruction sources. Outputs pass schema/causal prefix/date/UTF-8 checks; tick 2 replays tick 1 private-state bytes exactly. Input/output usage is 932/402 and 1064/538 tokens; output includes reasoning. Monotonic elapsed nanoseconds are 13624062000 and 14296812200. Remote provider model/effort and billing are null and disclosed. These are synthetic feasibility measurements only.
+
+Independent runtime_review first confirmed clean isolation/report hygiene, then verified actual output/state hashes, causal prefixes (3 then 5 ids), token usage and timings. It explicitly qualifies the D-051 direct runtime gate. Corrected runner SHA-256: a40c67e109b47fdeef71d96f76544cec71e20a82cd1d7e8592a770b183a5ffd8. Corrected report: a2e72043f452498cb00d7f8d8162a383d819bb7c77f23f6152553955033387f2. Native CLI 0.159.2 SHA-256: fcd5eafefb4ff4a607f244e099e0974f66e17966b6ffda6948de2ef3a7a79530. Standard native credentials remain solely in their external profile and are never read/copied/committed by this checkpoint.
+
+The prompt now states the existing algorithm's exact first-emission timestamp rule; this clarification preceded both successful synthetic calls and all selected raw content. All other scientific scoring/algorithm/date rules remain fixed. D-052 freezes the complete 17-pin envelope and all 40 exact archive tick ends per split, with no selected content/gold/contestant/holdout opened first. The status transition is S20 EXPERIMENT_LOCKED, acquisition/harness only. Existing HEAD selection evidence remains unchanged.
+
+Artifacts: experiments/LAB-001-market-loom/manifests/raw-news-v4-direct-runtime.json and raw-news-v4-s10-freeze.json. Scripts, synthetic outputs and sanitized offline capture remain in the external TopTeam workspace artifacts/luna-direct. Auth/config stores are excluded. Scientific report hashes are sufficient for repository audit; raw native credential/event packages are not created.
+
+Next: acquire fixed raw bins, materialize canonical six-field feeds/chunks with strict integrity, keep holdout details outside tuning, validate S20 then blind gold in S30. No v4 benchmark or quality result exists yet.
+
+Completion checks: all 170 existing unittest tests pass; git diff --check passes. Seventeen envelope pins and fourteen configuration pins are verified. No selected news content was opened before freeze. This checkpoint is committed/pushed before acquisition.

@@ -1,6 +1,6 @@
 # Raw-News Signal Arena v4 — technical protocol
 
-Status: S10 technical proposal; D-050 is a partial checkpoint. A separate S10 exit decision and complete freeze envelope must pin this file and its configuration before S20. D-049 owner intent is binding. Historical v3/v3.1 artifacts are audit only.
+Status: frozen by D-052 before selected story content, gold or contestant execution. The complete S10 envelope is manifests/raw-news-v4-s10-freeze.json. D-049 owner intent is binding. Historical v3/v3.1 artifacts are audit only.
 
 ## Question and scope
 

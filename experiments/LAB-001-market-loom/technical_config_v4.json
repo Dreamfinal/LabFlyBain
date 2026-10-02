@@ -2,8 +2,8 @@
   "schema_version": 1,
   "experiment_id": "LAB-001-market-loom",
   "design_version": "v4-raw-news-signal-arena",
-  "status": "S10_proposal_pending_runtime_attestation",
-  "decision": null,
+  "status": "frozen_S10_exit_D052",
+  "decision": "D-052",
   "hypothesis": "An independent deterministic raw-news sensory frontend plus pinned LPLC2-to-DNp01 circuit may add a non-dominated discovery/time/cost point relative to strong Code and GPT-6 Luna High.",
   "feed": {
     "source": "GDELT_GKG_v2",
@@ -125,7 +125,7 @@
       "historical_evidence": "manifests/raw-news-v4-offline-recovery.json"
     },
     "native_direct_runtime": {
-      "status": "clean_profile_prepared_native_login_required",
+      "status": "qualified_two_actual_synthetic_ticks",
       "transport": "installed_native_default",
       "custom_relay": false,
       "endpoint_override": false,
@@ -140,7 +140,9 @@
         "input_tokens",
         "output_tokens"
       ],
-      "timing_clock": "perf_counter_ns"
+      "timing_clock": "perf_counter_ns",
+      "runtime_manifest": "manifests/raw-news-v4-direct-runtime.json",
+      "native_internal_transport_policy": "installed_default"
     }
   },
   "gold": {
@@ -331,13 +333,16 @@
     "src/labflybain/gdelt_probe.py": "9c68a331f6d856a3b8c27659af0f224f4328ca15c1bbbe6556e0d06a52b96ce3",
     "experiments/LAB-001-market-loom/manifests/flywire-v783-lplc2-gf.json": "551dfb3d91a861afbbf795e699b22e25cae9f4aaec1cbf9675418dc06a0ae7ab",
     "experiments/LAB-001-market-loom/manifests/raw-news-v4-contamination.json": "209d7b2a9c1d2da037645deb280a1208af9976640715679ae0e0053490e89496",
-    "experiments/LAB-001-market-loom/PROTOCOL_V4.md": "6132db835e18ddabb816570f46ebda1cfc37918297ec7689a7af49f914695b74",
+    "experiments/LAB-001-market-loom/PROTOCOL_V4.md": "61de9c1dc9696a3ff12452517a6450df5e01c99ba2ccb3acd536d53ce27f0b65",
     "experiments/LAB-001-market-loom/ALGORITHM_SPEC_V4.md": "680c70073d924e558b41c2a3ea9814ef1dfdb02ddae2e99cc76e6e5dc07d5c0d",
     "experiments/LAB-001-market-loom/GOLD_PROMPTS_V4.md": "441e737c2962786270a0f42698697d433afdcbeb98bee3b61ad07665c2329748",
-    "experiments/LAB-001-market-loom/LUNA_PROMPT_V4.md": "4028e83f78b26728bf7a0563270af973b183dbce7a77d6e61958e8fb134f1995",
+    "experiments/LAB-001-market-loom/LUNA_PROMPT_V4.md": "f162bb495f40ea1500d132505eb35e7dc9cd12297e5bc0ca4f9b48555925d422",
     "experiments/LAB-001-market-loom/luna_output_schema_v4.json": "1b8eb578bdda86ebaf3c96c9a8ce5d7198410b02b4350f664011edff0141de53",
     "experiments/LAB-001-market-loom/manifests/raw-news-v4-native-guard-mock.json": "ae3708f24c9637aae2c9abba6c32feb336247d449a1eb741696b94a4eb4cb359",
     "experiments/LAB-001-market-loom/manifests/raw-news-v4-native-real-attempt.json": "b1e48588f470e828d92235e4d65cc45bc24879c2cb5015366d15e8c3fba332df",
-    "experiments/LAB-001-market-loom/manifests/raw-news-v4-offline-recovery.json": "efd86bc03828686709ec78e0db35b1431d93f941e097e026f6172f15c5ca35c2"
+    "experiments/LAB-001-market-loom/manifests/raw-news-v4-offline-recovery.json": "efd86bc03828686709ec78e0db35b1431d93f941e097e026f6172f15c5ca35c2",
+    "experiments/LAB-001-market-loom/manifests/raw-news-v4-selection.json": "0e9bc4f507189121694429bc2283b7b2e83b6531a7951d2373f2e59746c83438",
+    "experiments/LAB-001-market-loom/manifests/raw-news-v4-direct-runtime.json": "8e53ac9b48b84ba24aa8f54bbed1cfcd893f17c84864b69aaafd2ced4ea1c7a0",
+    "experiments/LAB-001-market-loom/SIMPLE_PLAN_V4.md": "ebddd6a8fac6406c7126561326f8443342c6e4a20b7fa606c958e8043aa0a2f0"
   }
 }

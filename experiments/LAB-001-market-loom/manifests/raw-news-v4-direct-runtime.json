@@ -1,0 +1,106 @@
+{
+  "status": "PASS_DIRECT_NATIVE_SYNTHETIC",
+  "synthetic_only": true,
+  "news_gold_holdout_used": false,
+  "custom_proxy": false,
+  "default_native_endpoint": true,
+  "inference_performed": true,
+  "provider_identity_unknown": true,
+  "native_auth_profile_excluded_from_reports": true,
+  "ticks": [
+    {
+      "tick": 1,
+      "client_effective_model": "gpt-6-luna",
+      "client_effective_effort": "high",
+      "instruction_sources": [],
+      "provider_model": null,
+      "provider_effort": null,
+      "usage": {
+        "inputTokens": 932,
+        "outputTokens": 402,
+        "cachedInputTokens": 0,
+        "reasoningOutputTokens": 152,
+        "totalTokens": 1334
+      },
+      "billed_usd": null,
+      "started_perf_counter_ns": 574006935010000,
+      "finished_perf_counter_ns": 574020559072000,
+      "elapsed_perf_counter_ns": 13624062000,
+      "input_sha256": "56183da366f1845602c6b41d4a96bbe0a5266c4d106b78f1c9d6f97ef8a358bc",
+      "previous_state_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "schema_causality_bytes_dates_valid": true,
+      "output_sha256": "f6c2ceac9f49019a084b5bed36bcb90165c4f1f03f281dc89af36c83649f8595",
+      "private_state_sha256": "8c3450ea16169b70e4ecd1a6033aac0c4cdb0650b8beb297f58975bd908aca12",
+      "response_utf8_bytes": 797,
+      "state_utf8_bytes": 718,
+      "own_prefix_ids": [
+        "49e80ac8b3ca8e527c940dc783dde9881897c3bc069245035f1570993494b714",
+        "d6ffded13d88cb28e6fc322a16127c20c9878bcd3153d3522f9e1f5d48e9fdc4",
+        "ffbffa20607f53ed662e57085b5dd6149037fde49988e82b25cb60d6e7eaf271"
+      ]
+    },
+    {
+      "tick": 2,
+      "client_effective_model": "gpt-6-luna",
+      "client_effective_effort": "high",
+      "instruction_sources": [],
+      "provider_model": null,
+      "provider_effort": null,
+      "usage": {
+        "inputTokens": 1064,
+        "outputTokens": 538,
+        "cachedInputTokens": 0,
+        "reasoningOutputTokens": 138,
+        "totalTokens": 1602
+      },
+      "billed_usd": null,
+      "started_perf_counter_ns": 574020575504700,
+      "finished_perf_counter_ns": 574034872316900,
+      "elapsed_perf_counter_ns": 14296812200,
+      "input_sha256": "431f0c7bc778935309ff41d73d61c6cd3617da5a0ed4ce93d3eb8d72674cb68a",
+      "previous_state_sha256": "8c3450ea16169b70e4ecd1a6033aac0c4cdb0650b8beb297f58975bd908aca12",
+      "schema_causality_bytes_dates_valid": true,
+      "output_sha256": "2171b78d4354f9570a47f2c121bce53702ce9aec4d60a9aa48406237044d5d5d",
+      "private_state_sha256": "203609eddbca35e50e214d0cc241e944b0d4074d0cea76b1faeef091506d004e",
+      "response_utf8_bytes": 1390,
+      "state_utf8_bytes": 1287,
+      "own_prefix_ids": [
+        "218c5dce27418baed53e83b65322156a49d3943314f3531393a3a17d12c7c135",
+        "49e80ac8b3ca8e527c940dc783dde9881897c3bc069245035f1570993494b714",
+        "b26383929f684089e3731a7b4618a1d630ced269c51865e758d34e570bf8a588",
+        "d6ffded13d88cb28e6fc322a16127c20c9878bcd3153d3522f9e1f5d48e9fdc4",
+        "ffbffa20607f53ed662e57085b5dd6149037fde49988e82b25cb60d6e7eaf271"
+      ]
+    }
+  ],
+  "attempted_ticks": 2,
+  "source_sha256": "a40c67e109b47fdeef71d96f76544cec71e20a82cd1d7e8592a770b183a5ffd8",
+  "binary_sha256": "fcd5eafefb4ff4a607f244e099e0974f66e17966b6ffda6948de2ef3a7a79530",
+  "pins": {
+    "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\luna-direct\\run_synthetic.py": "a40c67e109b47fdeef71d96f76544cec71e20a82cd1d7e8592a770b183a5ffd8",
+    "C:\\Users\\Topkisser\\AppData\\Local\\OpenAI\\Codex\\bin\\a51e250fa15c740a\\codex.exe": "fcd5eafefb4ff4a607f244e099e0974f66e17966b6ffda6948de2ef3a7a79530",
+    "C:\\Users\\Topkisser\\Documents\\AI_Workspace\\Projects\\LabFlyBain\\experiments\\LAB-001-market-loom\\LUNA_PROMPT_V4.md": "f162bb495f40ea1500d132505eb35e7dc9cd12297e5bc0ca4f9b48555925d422",
+    "C:\\Users\\Topkisser\\Documents\\AI_Workspace\\Projects\\LabFlyBain\\experiments\\LAB-001-market-loom\\luna_output_schema_v4.json": "1b8eb578bdda86ebaf3c96c9a8ce5d7198410b02b4350f664011edff0141de53",
+    "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\runtime-investigation\\catalog-minimal.json": "16c9b90a3ea6282eead585113bca1a12993852ca5904f0e74f2d985839cd6424",
+    "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\runtime-investigation\\luna-v4-tick1.prompt.json": "7d6e98b8b141f7967cf82767967effc27a321080b87dbb31c1c8cb58eabfbe4a",
+    "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\runtime-investigation\\luna-v4-tick2.prompt.json": "a1ad77727bed0795944da0db116d3ea6d3d5a2737e355172d8402a5366dc93de",
+    "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\luna-direct\\verified-rpc-sent.jsonl": "945e20bbc9b6f7c576697160d20c1e704fa076f41e83f13070f0fec34163aa32"
+  },
+  "private_state_replayed_exactly": true,
+  "schema_version": 1,
+  "kind": "qualified_direct_native_synthetic_runtime",
+  "decision": "D-052",
+  "offline_preflight_checks_passed": 15,
+  "offline_preflight_sha256": "4cec43154f7fe9cad565db26c3281fd33218f533b0c224bd80c859c9840d873d",
+  "sanitized_preflight_events_sha256": "0676b2001c50871198e05406e9dff4e07d659e090381e3d23638fa4dba143e55",
+  "independent_review": "runtime_review: offline isolation and direct results reviewed read-only",
+  "failed_local_startup": {
+    "report_sha256": "a0d3357193ce42ecb7a50cc04ece02a1a774a4e005645b0eb2c573207cabcc59",
+    "cause": "reserved_builtin_openai_provider_override",
+    "turn_start_sent": false,
+    "model_calls": 0,
+    "correction": "removed_reserved_overrides_and_verified_local_startup_exit_0"
+  },
+  "native_internal_transport_policy": "installed_default_no_custom_provider_override",
+  "automatic_host_retry": false
+}
