@@ -4,8 +4,8 @@ lab: LabFlyBain
 active_experiment: LAB-001-market-loom
 state_id: S30
 state: DATA_READY
-status: raw_news_arena_v4_gold_incomplete_native_failure_recovery
-last_updated: 2026-10-02T16:39:00+07:00
+status: owner_luna_session_started_frozen_v4_gold_incomplete
+last_updated: 2026-10-02T23:22:00+07:00
 repo: Dreamfinal/LabFlyBain
 local_path: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 ---
@@ -16,7 +16,7 @@ local_path: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 
 D-049: compare CODE-STRONG-v4, FLY-BIO-v4 and actual GPT-6 Luna High on identical chronological raw historical news. Each discovers its own relations, normality, WATCH and SIGNAL. Referee supplies only raw identity/time/source/title/URL/text(null), never derived intelligence, gold or future information. D-050 pins gpt-6-luna/high; no local-model substitution. Fly uses its independent sensory frontend and pinned FlyWire v783 per-edge LPLC2→DNp01 topology. WATCH is first-class.
 
-Owner asks for simple execution and progress. D-051 retires the custom guard/proxy; D-052 qualifies ordinary native execution and freezes v4. Use plain local files and serial replay. SIMPLE_PLAN_V4.md is the short plan.
+Owner asks for simple execution and progress. D-057 now selects a new ordinary Luna High session reading a repository brief and submitting answers through a file arena. Stop native recovery as the critical path. The distinct development session trial is authorized before frozen v4 gold completes; it does not advance the frozen v4 scientific gates.
 
 ## Verified complete
 
@@ -39,13 +39,14 @@ Do not skip: S20 acquisition/replay → S30 blind gold → S40 Code + actual Lun
 
 ## Exact next action
 
-1. D-056 CLI recovery was isolated offline, then its single actual synthetic diagnostic failed with the same routing error after 12.6644571 s. Its exception is consumed. Both native entrypoints remain blocked; no additional model call, login or gold restart is authorized under D-056. Preserve reports and pursue a supported native/account-routing repair in fresh recovery context. Recovery evidence is raw-news-v4-s30-routing-recovery.json. No custom guard/proxy or endpoint reverse engineering.
-2. Preserve uncertain first gold request and marker; do not rerun/resume news or alter semantic prompts, gold rubric, dates or selected news based on failure. A future scientific reset must be explicit/documented. No new owner data-policy choice is pending: D-054 approval persists.
-3. S30 remains incomplete. Only after valid independent gold may the sequence continue: Code + actual Luna (S40), independent Fly (S50), fairness (S60), one holdout (S70), analysis (S80), decision (S90).
+1. Owner-requested normal `gpt-6-luna` / High session created: `01a0fd6b-fe52-7c01-b190-48965edcc114`, host local, title “Luna High — ลงสนาม LabFlyBain”. It receives `experiments/LAB-001-market-loom/LUNA_SESSION_BRIEF.md`; the repository arena `session_arena.py` releases the existing 40 development rounds serially. Four isolated synthetic checks and all 205 existing tests pass. Root preparation released no real news. App registration uses existing Rex project metadata; the prompt explicitly binds the actual LabFlyBain absolute repo, BASE_MODEL and the contestant-only brief rather than coordinator startup material.
+2. Monitor external `artifacts/session-arena-v1/luna-development/progress.json` and per-round receipts. Run state/results remain outside the repository. Report accepted rounds honestly; no fabricated token/billing/score/winner. Holdout, gold, tuning and other contestants remain inaccessible to the contestant by instruction. Conversation context persists, so this is a separate development trial, not qualified frozen v4 output.
+3. Preserve D-055's uncertain gold and all D-056 failures. D-056 synthetic exception is consumed; no additional native model call/login/restart is authorized by it. Frozen v4 remains S30 with incomplete gold. Any future formal benchmark must still satisfy its scientific gates or receive an explicit documented owner reset.
 
 ## Read next
 
 Experiment-relative files under experiments/LAB-001-market-loom/:
+- LUNA_SESSION_BRIEF.md, session_arena.py — current owner-requested route (D-057)
 - SIMPLE_PLAN_V4.md
 - manifests/raw-news-v4-s10-freeze.json (authoritative pins and exact timestamps)
 - manifests/raw-news-v4-direct-runtime.json (qualified direct native runtime)
