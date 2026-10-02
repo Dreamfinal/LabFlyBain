@@ -17,11 +17,21 @@ class RawNewsSignalArenaV4Tests(unittest.TestCase):
             )
         )
 
-    def test_active_state_returns_to_s10(self):
+    def test_active_state_obeys_sequential_v4_lifecycle(self):
         state = (ROOT / "current_state.md").read_text(encoding="utf-8")
-        self.assertIn("state_id: S10", state)
-        self.assertIn("state: LAB_READY", state)
-        self.assertIn("status: raw_news_arena_v4_design_handoff", state)
+        import re
+        state_id = re.search(r"^state_id: (S\d+)$", state, re.MULTILINE)
+        self.assertIsNotNone(state_id)
+        states = {
+            "S10": "LAB_READY", "S20": "EXPERIMENT_LOCKED",
+            "S30": "DATA_READY", "S40": "BASELINES_READY",
+            "S50": "FLY_READY", "S60": "BENCHMARK_READY",
+            "S70": "RUNNING", "S80": "ANALYZING",
+            "S90": "DECISION", "S99": "ARCHIVED",
+        }
+        self.assertIn(state_id.group(1), states)
+        self.assertIn("state: " + states[state_id.group(1)], state)
+        self.assertIn("D-049", state)
 
     def test_referee_does_not_supply_signal_intelligence(self):
         fairness = self.plan["fairness"]
@@ -67,6 +77,7 @@ class RawNewsSignalArenaV4Tests(unittest.TestCase):
             contestants["LUNA_HIGH_V4"]["reasoning"],
             "High",
         )
+        self.assertEqual(contestants["LUNA_HIGH_V4"]["model_id"], "gpt-6-luna")
 
     def test_v4_requires_new_untouched_holdout(self):
         split = self.plan["split_rules"]

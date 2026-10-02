@@ -1,0 +1,317 @@
+{
+  "schema_version": 1,
+  "experiment_id": "LAB-001-market-loom",
+  "design_version": "v4-raw-news-signal-arena",
+  "status": "S10_proposal_pending_runtime_attestation",
+  "decision": null,
+  "hypothesis": "An independent deterministic raw-news sensory frontend plus pinned LPLC2-to-DNp01 circuit may add a non-dominated discovery/time/cost point relative to strong Code and GPT-6 Luna High.",
+  "feed": {
+    "source": "GDELT_GKG_v2",
+    "url_template": "https://data.gdeltproject.org/gdeltv2/{stamp}.gkg.csv.zip",
+    "raw_fields": [
+      "record_id",
+      "observed_at_utc",
+      "source",
+      "title",
+      "url",
+      "text"
+    ],
+    "text_value": null,
+    "timestamp_semantics": "15_minute_archive_observation",
+    "issuer_scope": [
+      "INTC",
+      "GILD",
+      "GOOG",
+      "BABA",
+      "BA",
+      "DIS",
+      "T",
+      "WMT",
+      "FDX",
+      "MU"
+    ],
+    "admission": "OR_of_unchanged_safe_surface_hit_title_url_only",
+    "expose_matched_issuers": false,
+    "record_identity": "sha256_UTF8_gdelt-gkg-v2_NUL_trimmed_GKGRECORDID",
+    "dedup": "identical_same_provider_id_ingestion_only",
+    "shared_features": [],
+    "chunk_bytes": 48000,
+    "canonical_json": {
+      "sort_keys": true,
+      "ensure_ascii": false,
+      "compact": true,
+      "newline": true
+    }
+  },
+  "selection": {
+    "seed": "LabFlyBain|v4|20261002",
+    "rank": "sha256_seed_YEAR_YYYY-MM-DD_ASC",
+    "weekday_only": true,
+    "periods": {
+      "development": [
+        "2024-01-01",
+        "2024-12-31"
+      ],
+      "tuning": [
+        "2025-01-01",
+        "2025-12-31"
+      ],
+      "holdout": [
+        "2026-01-01",
+        "2026-09-30"
+      ]
+    },
+    "exclude_candidate_and_next_day_overlap": true,
+    "forbidden_v3_1_dates": [
+      "2018-10-17",
+      "2019-08-21",
+      "2020-02-18"
+    ],
+    "exclude_prior_fnspid_years": [
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023
+    ],
+    "exclude_all_startup_cached_dates": true,
+    "availability_only": true,
+    "remote_method": "HEAD",
+    "head_attempts": 3,
+    "definitive_missing_statuses": [
+      404,
+      410
+    ],
+    "unknown_transport_error": "block_selection",
+    "required_source_bins_per_split": 40,
+    "warmup_start_utc": "14:00:00",
+    "scored_start_utc": "16:00:00",
+    "scored_end_utc": "next_day_00:00:00",
+    "tick_minutes": 15,
+    "warmup_ticks": 8,
+    "scored_ticks": 32,
+    "selected_timestamps_manifest_required_before_content": true,
+    "no_replacement_after_content": true
+  },
+  "luna": {
+    "model": "gpt-6-luna",
+    "reasoning_effort": "high",
+    "reasoning_mode": "standard",
+    "tools": [],
+    "web": false,
+    "local_model_substitution": false,
+    "fresh_invocation_per_chunk": true,
+    "host_summarization": false,
+    "private_state_utf8_bytes": 6000,
+    "response_utf8_bytes": 32000,
+    "min_calls_per_split": 40,
+    "max_attempted_calls_per_split": 400,
+    "max_input_tokens_per_split": 2000000,
+    "max_output_tokens_per_split": 500000,
+    "pre_response_transport_retries": 2,
+    "semantic_repair_retries": 0,
+    "request_watchdog_seconds": 900,
+    "required_runtime_attestation": [
+      "effective_model",
+      "effective_effort",
+      "zero_exposed_tools",
+      "no_inherited_instructions",
+      "input_output_usage"
+    ]
+  },
+  "gold": {
+    "model": "gpt-6-astra",
+    "reasoning_effort": "high",
+    "reasoning_mode": "standard",
+    "tools": [],
+    "independent_reviews": 2,
+    "fresh_adjudicator": true,
+    "reference_page_utf8_bytes": 160000,
+    "matching_page_utf8_bytes": 48000,
+    "holdout_details_visible_to_tuning": false,
+    "support_required_for_every_material_claim": true,
+    "min_gold_per_split": 6,
+    "min_issuers_represented_per_split": 3,
+    "insufficiency_action": "inconclusive_no_window_replacement"
+  },
+  "code": {
+    "families": [
+      "CODE_GRAPH",
+      "CODE_CUSUM",
+      "CODE_LIFT"
+    ],
+    "cluster_jaccard_thresholds": [
+      0.3,
+      0.5,
+      0.7
+    ],
+    "lift_signal_thresholds": [
+      1,
+      2,
+      4
+    ],
+    "cusum_drift": [
+      0.25,
+      0.5
+    ],
+    "cusum_decay": [
+      0.5,
+      0.9
+    ],
+    "cusum_signal_thresholds": [
+      2,
+      4,
+      8
+    ],
+    "graph_pair_lift_thresholds": [
+      1,
+      2,
+      4
+    ],
+    "graph_min_pair_count": [
+      2,
+      3
+    ],
+    "watch_ratio": 0.5,
+    "llm": false,
+    "external_semantic_model": false
+  },
+  "fly": {
+    "sensory_frontend": "independent_raw_term_pair_pipeline",
+    "biological_core": "FlyWire_FAFB_v783_127_direct_LPLC2_to_2_DNp01",
+    "signed_synapses": 1177,
+    "per_edge_topology_required": true,
+    "code_intelligence_imports": false,
+    "watch_is_first_class": true,
+    "max_unique_terms_per_record": 12,
+    "excitatory_gain": [
+      1,
+      4,
+      16
+    ],
+    "inhibitory_gain": [
+      0,
+      1,
+      2
+    ],
+    "state_decay": [
+      0,
+      0.5,
+      0.9
+    ],
+    "normalization": [
+      0.5,
+      1
+    ],
+    "signal_threshold": [
+      0.01,
+      0.05,
+      0.2
+    ],
+    "watch_ratio": [
+      0.25,
+      0.5
+    ],
+    "per_entity_parameters": false,
+    "market_trained_topology": false
+  },
+  "tuning": {
+    "split": "tuning",
+    "development_role": "implementation_debugging_only",
+    "ordering": [
+      "DiscoveryScore_DESC",
+      "Recall_DESC",
+      "MatrixMatchQuality_DESC",
+      "TimeScore_DESC",
+      "canonical_config_ASC"
+    ],
+    "route_minimization": false,
+    "holdout_access": false
+  },
+  "matching": {
+    "write_requires_signal": true,
+    "investigate_accepts_watch_or_signal": true,
+    "one_to_one": true,
+    "all_unmatched_scored_predictions_are_fp": true,
+    "post_support_grace_minutes": 60,
+    "minimum_relation_score": 0.5,
+    "relation_anchors": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1
+    ],
+    "minimum_matrix_match_quality": 0.5,
+    "matrix_weights": {
+      "entity_jaccard": 0.25,
+      "causal_evidence_f1": 0.25,
+      "relation": 0.5
+    },
+    "gold_evidence_censored_at_prediction_time": true
+  },
+  "scoring": {
+    "F2_formula": "5*Precision*Recall/(4*Precision+Recall)",
+    "DiscoveryScore": "100*F2*MatrixMatchQuality",
+    "weights": {
+      "DiscoveryScore": 0.7,
+      "TimeScore": 0.15,
+      "CostScore": 0.15
+    },
+    "time_horizon_minutes": 120,
+    "compute_reference_seconds": 900,
+    "TimeScore": "100*mean_all_gold(matched_max(0,1-operational_delay/120)_else_0)/(1+p95_tick_wall_seconds/900)",
+    "cost_proxy_rates": {
+      "cpu_usd_per_hour": 0.05,
+      "ram_usd_per_GiB_hour": 0.01,
+      "input_usd_per_million_tokens": 1,
+      "output_including_reasoning_usd_per_million_tokens": 5
+    },
+    "cost_proxy_is_provider_price": false,
+    "CostScore": "100/(1+complete_split_proxy_USD/0.10)",
+    "unknown_billed_usd": null,
+    "raw_metrics_required": true,
+    "sensitivity_weights": [
+      [
+        0.85,
+        0.1,
+        0.05
+      ],
+      [
+        0.7,
+        0.25,
+        0.05
+      ],
+      [
+        0.7,
+        0.05,
+        0.25
+      ]
+    ],
+    "sensitivity_proxy_rate_multipliers": [
+      0.1,
+      1,
+      10
+    ],
+    "rss_sampling_ms": 100,
+    "quantiles": "linear_interpolation_n_minus_1"
+  },
+  "holdout": {
+    "required_prior_state": "S60_passed",
+    "exclusive_start_marker_before_input": true,
+    "attempts": 1,
+    "retuning": false,
+    "unknown_partial_completion": "incomplete_inconclusive_no_rerun"
+  },
+  "pins": {
+    "src/labflybain/gdelt_probe.py": "9c68a331f6d856a3b8c27659af0f224f4328ca15c1bbbe6556e0d06a52b96ce3",
+    "experiments/LAB-001-market-loom/manifests/flywire-v783-lplc2-gf.json": "551dfb3d91a861afbbf795e699b22e25cae9f4aaec1cbf9675418dc06a0ae7ab",
+    "experiments/LAB-001-market-loom/manifests/raw-news-v4-contamination.json": "209d7b2a9c1d2da037645deb280a1208af9976640715679ae0e0053490e89496",
+    "experiments/LAB-001-market-loom/PROTOCOL_V4.md": "7bf815c02d5014a0190579662fc4a87dca82250d318d59513beddd810fef401d",
+    "experiments/LAB-001-market-loom/ALGORITHM_SPEC_V4.md": "680c70073d924e558b41c2a3ea9814ef1dfdb02ddae2e99cc76e6e5dc07d5c0d",
+    "experiments/LAB-001-market-loom/GOLD_PROMPTS_V4.md": "441e737c2962786270a0f42698697d433afdcbeb98bee3b61ad07665c2329748",
+    "experiments/LAB-001-market-loom/LUNA_PROMPT_V4.md": "4028e83f78b26728bf7a0563270af973b183dbce7a77d6e61958e8fb134f1995",
+    "experiments/LAB-001-market-loom/luna_output_schema_v4.json": "1b8eb578bdda86ebaf3c96c9a8ce5d7198410b02b4350f664011edff0141de53"
+  }
+}

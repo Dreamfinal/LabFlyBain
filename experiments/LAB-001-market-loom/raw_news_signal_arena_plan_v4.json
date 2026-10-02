@@ -70,7 +70,8 @@
       "reasoning": "High",
       "web_tools": false,
       "local_model_substitution": false,
-      "private_state_from_past_news_only": true
+      "private_state_from_past_news_only": true,
+      "model_id": "gpt-6-luna"
     }
   },
   "output_schema": [
@@ -181,5 +182,6 @@
       "score_report",
       "commit_push"
     ]
-  }
+  },
+  "technical_proposal_config": "technical_config_v4.json"
 }

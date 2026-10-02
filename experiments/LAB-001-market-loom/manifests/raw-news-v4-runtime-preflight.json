@@ -1,0 +1,99 @@
+{
+  "status": "not_qualified_for_S10_freeze",
+  "requested_model": "gpt-6-luna",
+  "requested_effort": "high",
+  "effective_provider_model_independently_verified": false,
+  "schema_sha256": "1b8eb578bdda86ebaf3c96c9a8ce5d7198410b02b4350f664011edff0141de53",
+  "actual_provider_calls": 2,
+  "offline_capture": {
+    "model": "gpt-6-luna",
+    "reasoning": {
+      "effort": "high",
+      "summary": "auto"
+    },
+    "tool_count": 0,
+    "inherited_context_markers": [
+      "TopTeam",
+      "AGENTS.md",
+      "Available skills",
+      "skills_instructions",
+      "permissions instructions"
+    ],
+    "isolation_passed": false,
+    "hash": "ff3c0a058a2d99186541f0f746b0207eb4d951760a516e6fad32ccd341183175"
+  },
+  "limitations": [
+    "Inherited skills/TopTeam/environment context present in offline capture.",
+    "Separate fake-provider capture does not prove tools unavailable on actual-provider calls.",
+    "Startup warning refers to fallback metadata for gpt-5.6-luna; effective model identity unresolved.",
+    "Original attestation's passed status and wall-time fields must not be used as qualification."
+  ],
+  "ticks": [
+    {
+      "tick": 1,
+      "schema_and_causal_evidence_valid": true,
+      "allowed_ids": [
+        "49e80ac8b3ca8e527c940dc783dde9881897c3bc069245035f1570993494b714",
+        "d6ffded13d88cb28e6fc322a16127c20c9878bcd3153d3522f9e1f5d48e9fdc4",
+        "ffbffa20607f53ed662e57085b5dd6149037fde49988e82b25cb60d6e7eaf271"
+      ],
+      "private_state_replayed_exactly": true,
+      "prior_state_bytes": 0,
+      "private_state_bytes": 627,
+      "serialized_bytes": 1221,
+      "usage": {
+        "input_tokens": 5350,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 500,
+        "reasoning_output_tokens": 92
+      },
+      "observed_item_types": [
+        "agent_message",
+        "error",
+        "reasoning"
+      ],
+      "wall_ms": null,
+      "wall_time_limitation": "No persisted monotonic measurement; original finalizer hard-coded approximate values.",
+      "hashes": {
+        "prompt": "7d6e98b8b141f7967cf82767967effc27a321080b87dbb31c1c8cb58eabfbe4a",
+        "output": "07a27de0228c21147a577a583cde0485ec7603e1e84f305fbca050f6a782063f",
+        "jsonl": "52d0b809fd52c633b7e29ea4bb214432e1acc75d62c09244eaf177cfac50383b"
+      }
+    },
+    {
+      "tick": 2,
+      "schema_and_causal_evidence_valid": true,
+      "allowed_ids": [
+        "218c5dce27418baed53e83b65322156a49d3943314f3531393a3a17d12c7c135",
+        "49e80ac8b3ca8e527c940dc783dde9881897c3bc069245035f1570993494b714",
+        "b26383929f684089e3731a7b4618a1d630ced269c51865e758d34e570bf8a588",
+        "d6ffded13d88cb28e6fc322a16127c20c9878bcd3153d3522f9e1f5d48e9fdc4",
+        "ffbffa20607f53ed662e57085b5dd6149037fde49988e82b25cb60d6e7eaf271"
+      ],
+      "private_state_replayed_exactly": true,
+      "prior_state_bytes": 627,
+      "private_state_bytes": 945,
+      "serialized_bytes": 1743,
+      "usage": {
+        "input_tokens": 5480,
+        "cached_input_tokens": 4864,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 849,
+        "reasoning_output_tokens": 256
+      },
+      "observed_item_types": [
+        "agent_message",
+        "error",
+        "reasoning"
+      ],
+      "wall_ms": null,
+      "wall_time_limitation": "No persisted monotonic measurement; original finalizer hard-coded approximate values.",
+      "hashes": {
+        "prompt": "a1ad77727bed0795944da0db116d3ea6d3d5a2737e355172d8402a5366dc93de",
+        "output": "13907c9bb23339b36dc89fa1e47c2d406c01dd48e27652255fa8dd5d669f7240",
+        "jsonl": "c5977eae5cf4afe2ac2fc9cafcf21df82d3f071489ed8752e7a8cbbd1644ab3e"
+      }
+    }
+  ]
+}

@@ -74,7 +74,8 @@ class HistoricalCoreV31Tests(unittest.TestCase):
     def test_v31_history_is_preserved_but_v4_is_active(self):
         state = (ROOT / "current_state.md").read_text(encoding="utf-8")
         decisions = (ROOT / "DECISIONS.md").read_text(encoding="utf-8")
-        self.assertIn("status: raw_news_arena_v4_design_handoff", state)
+        self.assertIn("Historical v3.1", state)
+        self.assertIn("exploratory/audit evidence only", state)
         self.assertIn("## D-040", decisions)
         self.assertIn("## D-049", decisions)
 

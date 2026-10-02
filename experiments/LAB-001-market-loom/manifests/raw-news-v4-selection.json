@@ -1,0 +1,5180 @@
+{
+  "schema_version": 1,
+  "kind": "labflybain_v4_metadata_only_coverage_selection",
+  "state": "proposed_coverage_qualified_pending_s10_freeze",
+  "generated_utc": "2026-10-02T03:22:29.085Z",
+  "project": "LabFlyBain",
+  "protocol": {
+    "seed": "LabFlyBain|v4|20261002",
+    "rank": "sha256_seed_YEAR_YYYY-MM-DD_ASC",
+    "weekday_only": true,
+    "periods": {
+      "development": [
+        "2024-01-01",
+        "2024-12-31"
+      ],
+      "tuning": [
+        "2025-01-01",
+        "2025-12-31"
+      ],
+      "holdout": [
+        "2026-01-01",
+        "2026-09-30"
+      ]
+    },
+    "candidate_exclusion": "candidate and following date excluded when either touches contamination ledger",
+    "required_bins_per_split": 40,
+    "required_interval_utc": "14:15 through following-day 00:00 inclusive",
+    "remote_method": "HEAD",
+    "max_parallel_heads": 4,
+    "head_attempts_per_unknown_transport_error": 3,
+    "definitive_missing_statuses": [
+      404,
+      410
+    ],
+    "unknown_transport_error": "block_selection",
+    "url_template": "https://data.gdeltproject.org/gdeltv2/{stamp}.gkg.csv.zip"
+  },
+  "pre_head_hashes": {
+    "protocol": {
+      "path": "experiments/LAB-001-market-loom/PROTOCOL_V4.md",
+      "sha256": "A4458A2FCE76A8803DAEE8810D7EC1E676847CB775131D92D90FECAA16016CD9"
+    },
+    "config": {
+      "path": "experiments/LAB-001-market-loom/technical_config_v4.json",
+      "sha256": "FCB453B5BF8A3ACADD647409720D02C593FD2248D87038B748DB755C1C3A2592"
+    },
+    "contamination_manifest": {
+      "path": "experiments/LAB-001-market-loom/manifests/raw-news-v4-contamination.json",
+      "sha256": "86F8675AFA6A2D85D5E4E64D89A4CB57DB7C34735BFFB7029BB4FD83DAE7793F"
+    },
+    "coverage_ledger": {
+      "path": "external-artifacts/coverage-v4.json",
+      "sha256": "E0D1E2D7F892400C1F5EBC029C30A56D4C8405F9E2249DB82D0865702C7EC91E"
+    }
+  },
+  "guardrails": {
+    "head_requests_started": true,
+    "get_requests": false,
+    "response_bodies_read": false,
+    "zip_content_opened": false,
+    "sidecar_content_opened": false,
+    "news_headlines_urls_stories_inspected": false,
+    "selection_by_counts_or_stories": false
+  },
+  "results": [
+    {
+      "period": "development",
+      "year": 2024,
+      "candidate_count": 262,
+      "candidate_order": [
+        {
+          "d": "2024-01-26",
+          "r": "014565d32a56c352c9cbb0f16a50091e6c6e147bdf39291c30d5ec08f9e46dcd"
+        },
+        {
+          "d": "2024-06-20",
+          "r": "018484666235d65af9b428f9a2ee235ef3a8c8c47e3a4a0e069bdcb8f5cfdfbd"
+        },
+        {
+          "d": "2024-02-07",
+          "r": "01e8f78f45bc41cfcd59f0986e008da44cf401ed71c1a4252716d96ed2bcde87"
+        },
+        {
+          "d": "2024-08-20",
+          "r": "027b86f9954424ced1f9a7523c66efb42fbd352ada0795a9bf32799dd33e2a81"
+        },
+        {
+          "d": "2024-05-13",
+          "r": "03501fb7d4c116b2f60d73a6f6572f27a13ce54e7818ff27b4961f1d6586c0b2"
+        },
+        {
+          "d": "2024-09-09",
+          "r": "0525eb2db4de44724a42849e8f595393aafe06f2874aec5ff70e3ac0fb776d32"
+        },
+        {
+          "d": "2024-10-16",
+          "r": "07241f98cd25c849dda826b5fa3a14f34cae6467224237dbb357b73ed95e7fbb"
+        },
+        {
+          "d": "2024-01-16",
+          "r": "08585bfd15cbcccbf89bf7579252c3e906b88e4643ee4a53e267eef5cc4c2cf9"
+        },
+        {
+          "d": "2024-06-24",
+          "r": "099b3cff18cccb6f3fe4aa786e3f5637951046a2e993ea2b7cf93aa31c0fda3e"
+        },
+        {
+          "d": "2024-12-16",
+          "r": "0ae4617146ec5f651cbee221ee1f471db2a1e1729cee1055dd962c84ba53e64c"
+        },
+        {
+          "d": "2024-06-06",
+          "r": "0c4b7728032ea97e0c1947bdedf3f94bba38dd9eb9e124278dbcabd5f9eb8f91"
+        },
+        {
+          "d": "2024-02-23",
+          "r": "0ed6f51bc35b2d34ac05f7a1478f66695993c6e7af42fc86ed7ee86706c1f0a3"
+        },
+        {
+          "d": "2024-07-16",
+          "r": "104cb6ef948bbf1b4d55878bb4f048adfa4fa767c4b0e08cf71f4b9ba934f34e"
+        },
+        {
+          "d": "2024-10-18",
+          "r": "1330f9b4f59e663f4bac4755a21b60e3272c7a79d95a4606c1b3efabe567c136"
+        },
+        {
+          "d": "2024-01-31",
+          "r": "1373717f7bf354ec96fbd2ea63796c0a894ae794a03d2f3bb817d3797a7cdbad"
+        },
+        {
+          "d": "2024-11-27",
+          "r": "146a650aaa0305b9dab330c1c14626550f841bb111be36e45174b00eff913f48"
+        },
+        {
+          "d": "2024-03-14",
+          "r": "14789b76ad54630e97ff2cb162df2ffec7cc4cfc6ee55a4911cf2cee4df983cd"
+        },
+        {
+          "d": "2024-10-09",
+          "r": "1624ec6f5a4ce3c6267c9df0b2cfbf5ffa72104bd5638af7705cf555b62ad43e"
+        },
+        {
+          "d": "2024-10-31",
+          "r": "1714e6c4ed1bbb3e6e3931feb066d0351e830c69e3f2105fb5b43a6ac2f024a0"
+        },
+        {
+          "d": "2024-07-02",
+          "r": "1826541bcc8f256ef562e5b1eb3570d911d4b79f14fb066705d2aec5ee8c44bf"
+        },
+        {
+          "d": "2024-02-16",
+          "r": "19cc4b4ea802477a4c78aecb177b6b6ec51f8e60ab8abd33d93e5c9f530cda74"
+        },
+        {
+          "d": "2024-06-27",
+          "r": "19e196199cc287e32a12c4e4ddb2ba44db9201f617f1bcf8d84b8e0c44d1827d"
+        },
+        {
+          "d": "2024-05-10",
+          "r": "1a52210f0d7ee3f18929256fad275cd3c128a037239fb384baef979c53d85a21"
+        },
+        {
+          "d": "2024-01-24",
+          "r": "1afeca4b4062f56b289c4ffcabd6a69cecbe874f88234668bc4e1896e19c1bec"
+        },
+        {
+          "d": "2024-12-03",
+          "r": "1f8537260c6b0328226319bb2af8048dd3b2d6b3ee19838d774e454271efe494"
+        },
+        {
+          "d": "2024-09-27",
+          "r": "20a341c5086a1b0fe4714b2cfc3aa3647073b22fa7936478531b24221f31d441"
+        },
+        {
+          "d": "2024-11-28",
+          "r": "20e81f307bf7e63db5882fbc57317a1e89649761fa7cbe88bccce202d3e9e147"
+        },
+        {
+          "d": "2024-05-15",
+          "r": "21a0be58ad4830474b858fc1471045f01253d88c18efe4c1147ca965d12e7d49"
+        },
+        {
+          "d": "2024-02-06",
+          "r": "21ba6b88422be486123b8a58e68ae66163a6d83b1f2c911e1427f67012d64dc1"
+        },
+        {
+          "d": "2024-04-08",
+          "r": "225b13a3e2d19f49e292e46bd21da1676833d27bb0ec9faec26db39ece038927"
+        },
+        {
+          "d": "2024-03-04",
+          "r": "22d0aaee8335586c31e2f0a92142339b115216090da8d1007825b15d0792978c"
+        },
+        {
+          "d": "2024-03-12",
+          "r": "2317362a7126127a0b0529a247a6881028dab5af54a19b2b1f798e84abaf6dc6"
+        },
+        {
+          "d": "2024-05-22",
+          "r": "24805881fd54571d017d2328f8cb2ef87f2cc19eee650dc7d5b9964384a69120"
+        },
+        {
+          "d": "2024-02-29",
+          "r": "28270a11b7a66b3d77677313238538286a5add1337fe858ab27c52b6610c88f2"
+        },
+        {
+          "d": "2024-07-08",
+          "r": "2c3c96798ab7508330039d9aa193bd31ee03b9646c0e69f0d5559304a9fdfddd"
+        },
+        {
+          "d": "2024-06-26",
+          "r": "2c40b935e5c0cc365f1fb26e326167c9e3db44c65d0b10b9e194d26235f781ec"
+        },
+        {
+          "d": "2024-06-18",
+          "r": "2cb3ff438ae6b3a460e74788a9ac7036daf3f77bedcd8aa2b42448f0a8dad53d"
+        },
+        {
+          "d": "2024-05-24",
+          "r": "2cd0688fabd783716e3669126314be27299d48073895f3aa1398dbe4dd701f66"
+        },
+        {
+          "d": "2024-10-11",
+          "r": "2d2347af0f3bd303c72a614df8e3ad947441391fc9a9d69b7348eb38628cee85"
+        },
+        {
+          "d": "2024-08-05",
+          "r": "2f38508f798433e59ddb61f4507d4df8e1adae8026e9f75eee2e16a9b66459f9"
+        },
+        {
+          "d": "2024-01-11",
+          "r": "323e84100da4f7c172d7797feea158d1df38f59171e4f40c53ca5cc1a409588d"
+        },
+        {
+          "d": "2024-08-23",
+          "r": "3367f400980224798ae78bb7f3db5bb9afa833f122f982562eebfe65d7af37bf"
+        },
+        {
+          "d": "2024-08-13",
+          "r": "33b31afb2d152096576e9f1d7a8c7da7a5ef3811d97152cef9cdffde3db381c9"
+        },
+        {
+          "d": "2024-11-08",
+          "r": "37b87968855d9140b3845100b1a1da1530d960093f056671c5e245aafe2c06bf"
+        },
+        {
+          "d": "2024-07-22",
+          "r": "38d95456425e8a120c2dab097352ebf0d35ccb60b9a0addbae6f17157cc4258a"
+        },
+        {
+          "d": "2024-04-09",
+          "r": "3940af7f22020be53c3fd038628f14c021749ae2ed50cdbcc302530dbb898243"
+        },
+        {
+          "d": "2024-11-20",
+          "r": "3a41e20232784267edb89d1161793e3432fb959659d8491df1100ba57266c768"
+        },
+        {
+          "d": "2024-04-05",
+          "r": "3ac24052c9011f8569069b3d5a8c28fecf6bf853b14eaabaf2c6d1c1b3e674c6"
+        },
+        {
+          "d": "2024-07-26",
+          "r": "3d2ea11ba7794e297771eff4b27b50b6e55f9551c2962ea6bda63fac09a8dfd7"
+        },
+        {
+          "d": "2024-05-16",
+          "r": "4184b039b06ed016e20c1fe3b4ec935a170b34a0bebed504a58121656b1a86a2"
+        },
+        {
+          "d": "2024-02-01",
+          "r": "425eaef998f494472cf4cb6b6790455c6afc454931e59486413fc71f9aa4dd09"
+        },
+        {
+          "d": "2024-09-23",
+          "r": "43c109099fc33d7494cd9b476431429eb047583e293f7e10049be3128c13063f"
+        },
+        {
+          "d": "2024-12-10",
+          "r": "43fb4cce46cecf1d249a0441da33ec0640f7b15816e673038f64b5705908d4a7"
+        },
+        {
+          "d": "2024-08-12",
+          "r": "44a434033df31b9dc302792d63d900296ce6814ef0c3fa1ba0d777cb4cee1542"
+        },
+        {
+          "d": "2024-09-26",
+          "r": "44d6020716a5e821d72687d765b1437584eaccf0717b94b39ded1c260802d917"
+        },
+        {
+          "d": "2024-09-06",
+          "r": "482f346555d6ae7bb209ee0201c27d5365d81043206ee2b8fc83e38b7e8a10b1"
+        },
+        {
+          "d": "2024-09-05",
+          "r": "48444d7b649d574162b3b4adad5ddec6241ee4f03a70452c38940b64db2f5af9"
+        },
+        {
+          "d": "2024-11-15",
+          "r": "491d61e50e69584b0b77c06575a70b6ce29108c04d34a22e407dd26de4204b8f"
+        },
+        {
+          "d": "2024-07-18",
+          "r": "49e62c7008cf18712a90481663937c43833a37cd2cc339b317a26418680175c0"
+        },
+        {
+          "d": "2024-10-25",
+          "r": "4a413f8741eb2508016be4e05e2b45311eeabde28c239a9859e6f4328b2bf08e"
+        },
+        {
+          "d": "2024-10-22",
+          "r": "4b1190eb17cb0fa21efe402c2c2292fe8de10d52583b3b03174804de2ae6f2c7"
+        },
+        {
+          "d": "2024-10-03",
+          "r": "4b86301bb6396558e46fdb4ec823e3fcaccb3212a07f7e4115cbabe9d77ef271"
+        },
+        {
+          "d": "2024-12-02",
+          "r": "4d299f56cc1c842775ae2889996f0c187c96fac7d5f23178ccfc3ea3de317018"
+        },
+        {
+          "d": "2024-07-11",
+          "r": "4e8fb467b0d2b7de02fdc0e61a68e3edfe73f680e464038d0f13af65300b1c3e"
+        },
+        {
+          "d": "2024-08-09",
+          "r": "50103beb1f2697b9059d68601ab8f78ff2ce886435b073970e79e06a6a5c7d31"
+        },
+        {
+          "d": "2024-12-05",
+          "r": "5087738d63dad0d537652852842aac265d566d021d3073f29654cfeee7944b34"
+        },
+        {
+          "d": "2024-12-06",
+          "r": "50e27dd27b7b1e8cefc5cbb020a72f67abe6de73ad15890ccf1eb4bd530d85dc"
+        },
+        {
+          "d": "2024-05-17",
+          "r": "511f0b5a5aff9dd738cd6f64cd4adb02be5a58833d3dc7f11be5db6dda3dff27"
+        },
+        {
+          "d": "2024-05-27",
+          "r": "51cf8e384552ddb09702a7cb6e672f0f56ab038033a625e3aa9abe69d403d7ba"
+        },
+        {
+          "d": "2024-12-17",
+          "r": "5265c5174b8a955db9bbcab22f28e3f4bf4adbe95e59f115893fd66a0bb094dd"
+        },
+        {
+          "d": "2024-12-31",
+          "r": "52c71abf9853edd1a707dc3415c1f3d1fdd1c73bbcc2dcaef0b30bf8b3e82e5b"
+        },
+        {
+          "d": "2024-04-19",
+          "r": "531008d1c552ef8d3478da4adb9e6c6049543d39c303651916fc20b76e059015"
+        },
+        {
+          "d": "2024-09-16",
+          "r": "536edd5cbfd55ab1fda99a54d3f50ae4a3d1893973c1ab0d87654b0eaab4d07e"
+        },
+        {
+          "d": "2024-04-01",
+          "r": "5381f4c3cd7885889ccfb25684763f2106d4c48b46e801eaff1e16761d48e16f"
+        },
+        {
+          "d": "2024-02-09",
+          "r": "55013615f793ee1b7b70b21ea1f405175e59e31dd04a20b5ae6aa0fad4d746e4"
+        },
+        {
+          "d": "2024-08-28",
+          "r": "557785f933800d3b59fec7ea40365d3b05dc728612e454c67824da691acc2622"
+        },
+        {
+          "d": "2024-01-23",
+          "r": "5613dd8ea733e04e962a29efaf6486f5cd83215bba9a8428b31330413cc5559f"
+        },
+        {
+          "d": "2024-03-29",
+          "r": "5797912b8343bddaf2cc367cbca297d477b31fe82f02058a706b1d043a11b660"
+        },
+        {
+          "d": "2024-05-30",
+          "r": "57984ebd554219648c88dbb336d173ef1efda755d638dfa8f4699dd13ffb39bd"
+        },
+        {
+          "d": "2024-03-19",
+          "r": "579b3f641fdef2ef12e283323c751a6eb9e46de08e2b13dae74c2d2c20bd17bd"
+        },
+        {
+          "d": "2024-01-10",
+          "r": "57c4e76574338fd5745fae75f6dc80db2a3290e62fa329a120f99b8f7f0e6a8f"
+        },
+        {
+          "d": "2024-03-01",
+          "r": "58202d88f82e2732d13da0ad325f614adfa985313463c6f5c12bd70e499b3f42"
+        },
+        {
+          "d": "2024-11-11",
+          "r": "59778064e77f73a636a6f473263b2e12d6645329c48ea252ae8071c8d0397077"
+        },
+        {
+          "d": "2024-06-05",
+          "r": "5a58fb662b0d041120a2ba15153bba22db979b006c68a8c466aeef30e82e1a5b"
+        },
+        {
+          "d": "2024-01-19",
+          "r": "5b6299478bb7747d1a7458ceae1a5c6c481217ae8ebd6c2499b389d9f33c7357"
+        },
+        {
+          "d": "2024-10-23",
+          "r": "5be1daf9662f7d89a13a0ae57347ea780a0832fbd4eabcd21e3b0f6fa97714db"
+        },
+        {
+          "d": "2024-12-30",
+          "r": "5cc6814ea02fa796f38d2ad84a6fe14ff67f76aec8e51f979a072e7414288ff9"
+        },
+        {
+          "d": "2024-02-20",
+          "r": "5df0c5ccf7b0e66d6f158ece446304286ff31cf16425f2d2af093f9219369861"
+        },
+        {
+          "d": "2024-11-04",
+          "r": "5f199ee32bdbff1e0b5e9e3ef333961a84513637a1675ceac108b7e33a84c242"
+        },
+        {
+          "d": "2024-11-22",
+          "r": "5fcec66549d072f90608376be83490e9b1f75cc8a951bb9c389516a626052442"
+        },
+        {
+          "d": "2024-01-15",
+          "r": "6087ff793974575b4959d982a793091b827ea228a6a896e42f7004b0f034aad1"
+        },
+        {
+          "d": "2024-02-21",
+          "r": "61a00d676b113665d6e4d8a5711a57d7a12cb2ba23af883b6daac20ad3bd1bb5"
+        },
+        {
+          "d": "2024-07-15",
+          "r": "61e2818cb1c77790f233ffcb2d4a8df634f11bcf209022fb060471e6a85c36ec"
+        },
+        {
+          "d": "2024-06-19",
+          "r": "63c8da23d661165a7a16139fe815bb9fa49bea06e905fcb77ebb51dc1bf438f4"
+        },
+        {
+          "d": "2024-05-03",
+          "r": "651cd97215ece0eda3f02e0e7bf5c7ee0e7851e604d0ada8a6ca407c252d6992"
+        },
+        {
+          "d": "2024-07-30",
+          "r": "6696eb1f699a96a84262c42d5e3146757bf6b1240378b3bbb335d910e45e79ac"
+        },
+        {
+          "d": "2024-05-07",
+          "r": "6726bbcf29bc88852f0f95a4aad69a6004e91dde7d89993ef96ea9d214955a03"
+        },
+        {
+          "d": "2024-11-01",
+          "r": "68581b58c287f5283af6c4ed0d5a7c7009ff385eed389f97655a16dc757a9978"
+        },
+        {
+          "d": "2024-08-27",
+          "r": "692bce47dddbb9ce5680e4e08b84343b65cc3fe0b22d7e0aa8fc47d6db7f89b8"
+        },
+        {
+          "d": "2024-08-19",
+          "r": "6a66d79af7307cbece199369d5c7c70a2a9deb361313437cfd590fdd4162b538"
+        },
+        {
+          "d": "2024-01-25",
+          "r": "6b8468101e5e74b88fa22580223d61a14e516c640a5ce2fe81f2f7553bf8942a"
+        },
+        {
+          "d": "2024-05-02",
+          "r": "6b8e1fba0b520fca786feef3453376db1d31fce87da9a1ed5d36cfc73b97737d"
+        },
+        {
+          "d": "2024-12-26",
+          "r": "6bbf2940aca76f2bddbd7ba9d87b782a6d607b0c414ec5ee6f82df863e33d678"
+        },
+        {
+          "d": "2024-02-26",
+          "r": "6bdbac38bac151988c17909e8afa2c6de6494c43d7c73e128f9b3ba6a69dffc7"
+        },
+        {
+          "d": "2024-02-12",
+          "r": "6c090a80b47be4f75d7a79fe220b68474bb0dd5fc7342070b8c9325d78e5f0e1"
+        },
+        {
+          "d": "2024-03-20",
+          "r": "6d3bad5f285cf83136fc900159ff9515f50769f39c997429a5b5f3927814be45"
+        },
+        {
+          "d": "2024-12-18",
+          "r": "6ebc6f4bca4491adde2706ee9f809030d14c74e176d8173c1b33df08ad64b93b"
+        },
+        {
+          "d": "2024-05-29",
+          "r": "7033eccb3585605dbc871b08b695bac98824ee865b2b60220d3a57a6823a650c"
+        },
+        {
+          "d": "2024-02-28",
+          "r": "7049c56616ac9ff787932e12e0aa0005061c3df41e8ad515d37d161d4fed3a17"
+        },
+        {
+          "d": "2024-04-24",
+          "r": "706673bf7c9fbd653315211578f34ddeea98d2d8827fb1a2f218af5fde65c4b3"
+        },
+        {
+          "d": "2024-01-18",
+          "r": "70d2c302fc99a3177c7c0799eed9b7b4551c53fea0e4c661de72900b96c2638f"
+        },
+        {
+          "d": "2024-01-05",
+          "r": "71087c0d70ca8edc836809a5d5cd8e88b49caa70acb3f94b7b993ad6ffde0703"
+        },
+        {
+          "d": "2024-07-29",
+          "r": "723f778de045366bcd1203407057743feee4b3d77b1fbc001e153ca4d3d09a88"
+        },
+        {
+          "d": "2024-10-28",
+          "r": "73e01130118a80d52a7eda891c87dbf014e4d6597097061fa6e30a07878419cc"
+        },
+        {
+          "d": "2024-09-24",
+          "r": "746d55f121f7ae079219e84a2f6f1bd6320df8af747e675e86535140002828b1"
+        },
+        {
+          "d": "2024-02-27",
+          "r": "74a213433359f383601232c5a19cc6e9967a701203cba7c7531262a0fa0c2f8f"
+        },
+        {
+          "d": "2024-08-16",
+          "r": "7642d16ed35065f31d6da8c10f6032f0e30ee167132e8558cc5b07eb8827b4f5"
+        },
+        {
+          "d": "2024-07-12",
+          "r": "792096d52ff515634bd8a513af14a90c6f57768d3e8ebe29aaff0b5fc9eeb0c7"
+        },
+        {
+          "d": "2024-10-01",
+          "r": "7a0952ef9cdb8dc7882584ac129a28682f5d1a5f60665c86928b103c6316ef7c"
+        },
+        {
+          "d": "2024-01-03",
+          "r": "7a8041b6584b219616ed1e455673fbb3a50e6c8deeb23fed9c4af8d891ebc87e"
+        },
+        {
+          "d": "2024-04-02",
+          "r": "7ca3c684ab84ce03ff188d3c562d387b94316ffd6466a9cecdd4fb2af9dfd98e"
+        },
+        {
+          "d": "2024-06-03",
+          "r": "7cb424074a999340cca5de68a5a211450352ade6c1bdf51afa451c5007a92228"
+        },
+        {
+          "d": "2024-10-04",
+          "r": "7d9d289f9e6cc5d229a6b1ccd3ee86afd35bb02584fbeff30b906a73d6c35fda"
+        },
+        {
+          "d": "2024-07-19",
+          "r": "7ecc122e0f4e8985875438c53b1e002e4c4d5f65ec12e20acb7e2c941dd1cd96"
+        },
+        {
+          "d": "2024-12-24",
+          "r": "7f8960713f744222dd58a4cedef6ea49ad173bf5fae492025be3344d664da7a6"
+        },
+        {
+          "d": "2024-04-17",
+          "r": "80297f656a81fc3ffc3570d1a04743e9eb9c05e832e92ed3b6ad72ca5fd53b1d"
+        },
+        {
+          "d": "2024-02-08",
+          "r": "8097a2df932fbba33aa7170febee4ac69dbbc042f9fe5a76922ac58bf40e26db"
+        },
+        {
+          "d": "2024-05-01",
+          "r": "80faaa26d8d742f50945c04c137151c0853e112a09fc7b0f6e6c488e3a6c8d4b"
+        },
+        {
+          "d": "2024-06-07",
+          "r": "816d90e279854e799881642ccb9361c0beb225a80a6e3d7c112f5a481dad7218"
+        },
+        {
+          "d": "2024-08-08",
+          "r": "826a010f65e6fc20f99388ede49f75d60bbb1c24c8ee30a8ed7695fdfe85b368"
+        },
+        {
+          "d": "2024-06-04",
+          "r": "8436fb6c5b0eae5e44b94599d135bbf0d9837babf044dc104a538d387de50f13"
+        },
+        {
+          "d": "2024-09-18",
+          "r": "847ecca34744f626bfcf38162826ec9591ccba4e49b95552a1747f9ff10e199e"
+        },
+        {
+          "d": "2024-11-14",
+          "r": "84dfec1fe74f419bff57cf419c6f8ac8f05b42ab8a0499ddd4e7d3521f9d33a6"
+        },
+        {
+          "d": "2024-11-18",
+          "r": "85cf19131c756b64367b8368d0b45d50cf1ba26409d27825805d6453da6eee81"
+        },
+        {
+          "d": "2024-07-05",
+          "r": "8766d0933db53ccffd6e20657e7e41ca21a4e6b14fb23f3b0db8b2a52025ece1"
+        },
+        {
+          "d": "2024-02-22",
+          "r": "883fcc1edeca84be165f456c252aa56c22275135864dd3fc8d8fd1bc36d82e92"
+        },
+        {
+          "d": "2024-04-25",
+          "r": "89b68d44d8fd39a65cfd7eca1762fe041c969cceb384623a586f1e6fdcf32f89"
+        },
+        {
+          "d": "2024-08-21",
+          "r": "8a8a446e9592500b9d494f189853e39d8980933098c5b9aa9982abe0303f0dea"
+        },
+        {
+          "d": "2024-05-21",
+          "r": "8bd63c6050e21c2de535196cf0b448e67b5b914b29d645f08d18b77853f76385"
+        },
+        {
+          "d": "2024-02-19",
+          "r": "8bff7e9309da720e85456581294bfb5fbaf03d876e3683312f3f1d677b07bc4f"
+        },
+        {
+          "d": "2024-04-22",
+          "r": "8c0ac8c4f5ddc9577b6123edce6ad8a010ffa54c2d19d40c6568a90ad1c2abe9"
+        },
+        {
+          "d": "2024-01-09",
+          "r": "8c45de1bbf4a2bac594fc2f86a98d656e6e8189dca63d81507c4656538c05d08"
+        },
+        {
+          "d": "2024-06-17",
+          "r": "8c546f6b8e83767566f8416d9faafee46ad7a98cd927ba860b4d5c6278f3b285"
+        },
+        {
+          "d": "2024-12-20",
+          "r": "8c7cf7c545e7a189d294a3779fa97f1b10aad75a0f5e8ba5fcb55656e91d72bf"
+        },
+        {
+          "d": "2024-09-13",
+          "r": "8d3c921cef1811d001da22dbab912a4ae268a6933031482491a56b2745762249"
+        },
+        {
+          "d": "2024-01-01",
+          "r": "8e2eadc01378e3ef243643293c939f76940f41deeae3e48f2f381efa5c8828e3"
+        },
+        {
+          "d": "2024-09-04",
+          "r": "8f93a2842a0ffcb206a7ee13888b584daf2a09ae02b475a0c10f6ee094852397"
+        },
+        {
+          "d": "2024-01-22",
+          "r": "920afdfddd18767cc89ce158c2c017879a7931ab7ccb248a7adcc306f47cb239"
+        },
+        {
+          "d": "2024-08-02",
+          "r": "947341111078d1b9c3bedd960ecb594132535672c61e4a00f75eff168f454f14"
+        },
+        {
+          "d": "2024-03-05",
+          "r": "94b38aa1f936fc4cb137e8f4c942a3b0c4fa3284ee9c1f03223483b9b555a639"
+        },
+        {
+          "d": "2024-11-12",
+          "r": "962cbc9c4681903a111d1b1d174032873351fa02144b2f66d9a924437da82955"
+        },
+        {
+          "d": "2024-11-25",
+          "r": "963997576b069216f3103c1567f7e1b7e5ba302c16951d47a466fb801d54639d"
+        },
+        {
+          "d": "2024-10-14",
+          "r": "967cf74f37a91fc950ac8b390111d59f06c37dbffda5215fce6e3738449f8c4d"
+        },
+        {
+          "d": "2024-03-13",
+          "r": "9689037b1115adfb354440fa58807595bb9fb3e42e1094b176a6211c5d60e726"
+        },
+        {
+          "d": "2024-03-22",
+          "r": "98ce7b8c6399fea713a833af72ed1bc100265279a63a1f7998a7e3aa7e96e1e6"
+        },
+        {
+          "d": "2024-07-01",
+          "r": "98f983abf3306fa1e7a9f53218168aea68a1b7fed81d9b8e8fb75dd6c5207471"
+        },
+        {
+          "d": "2024-07-24",
+          "r": "99916f913cf235e1395a5eb9b398a9acd35e832b71fef95ca4e2c39d248b2439"
+        },
+        {
+          "d": "2024-12-19",
+          "r": "9ab8e0bb7a1830315db7797e8c0d5742095b31827b40ca4d389c96242e253bed"
+        },
+        {
+          "d": "2024-09-10",
+          "r": "9b5840539730c53f54f3a013ed88062f439939edd3eb4651658f83075f43740c"
+        },
+        {
+          "d": "2024-04-04",
+          "r": "9c0d563d4f435deaa58ea147f140acf06b6488df97d98e9cb1c1c08f301333c4"
+        },
+        {
+          "d": "2024-01-12",
+          "r": "9c21624a5fcdaccbc06f996af9f00d7d0c6ee783942d8340e37c8b665c8345ee"
+        },
+        {
+          "d": "2024-06-28",
+          "r": "9c79577af3b8b91f1aaa503aa945e2651db1e0f585eb3f58178c92633517f8cc"
+        },
+        {
+          "d": "2024-09-25",
+          "r": "9e465b4acc60d2e6f724412baec73ee177fb2429482d9dcea8a74dca86c762ef"
+        },
+        {
+          "d": "2024-08-01",
+          "r": "a011db399ef3296137beeeb315bbbad3aae22a4ab2ab6be84c191e44deea1179"
+        },
+        {
+          "d": "2024-08-06",
+          "r": "a0630b0418a0d244dd322abd139a1de972c2402288af9f13cdca24573702a618"
+        },
+        {
+          "d": "2024-06-10",
+          "r": "a1bd1a5ff16fa8cca0e02802f857425e87fcccce09c2079dfd24742fcc3770c8"
+        },
+        {
+          "d": "2024-04-15",
+          "r": "a371c547e11923c57c9eb7e7db68848ddaf2727a0688c8cdff4fee9f9f0fb9a9"
+        },
+        {
+          "d": "2024-11-06",
+          "r": "a37211bafc6cd6860b521e7131b0596757f64f07f369a289540ace2bd66db49a"
+        },
+        {
+          "d": "2024-06-13",
+          "r": "a4bcad50c6a3b4acb63ea26028f4ad4409d4449f1ef9e7b1ac4714d422316c8a"
+        },
+        {
+          "d": "2024-01-17",
+          "r": "a981fe2c168cd6961365147078ebe56f146d578084da81a186b5f3de28561705"
+        },
+        {
+          "d": "2024-10-29",
+          "r": "a9e7ad1ceddc1b5dfed0efe10e94329f6f730eb636004c9e3274fc2ffcfc3fe5"
+        },
+        {
+          "d": "2024-09-02",
+          "r": "ab12af31dfabbaba6cbfb406746bf458e7ae87dc2806c8f3406bd7beed3094bf"
+        },
+        {
+          "d": "2024-12-27",
+          "r": "ac1c560fe65dae1d05ff53858cc53f139d9078c948f22e5ff605614c057e7781"
+        },
+        {
+          "d": "2024-09-03",
+          "r": "ac2a966874bc7305b80a8337fbc72f9f1d88cd8b42007696b4b486ff6f0bad6f"
+        },
+        {
+          "d": "2024-11-07",
+          "r": "ac71da16ab82b9937f629d2505f583fdb130ec5ebcdb23fa4238df97385a5a81"
+        },
+        {
+          "d": "2024-08-26",
+          "r": "ad8291d4f8da2e9dea8fc8d98cde40a19a5974626b6c3f8bc699715e2a39714a"
+        },
+        {
+          "d": "2024-04-26",
+          "r": "ae32b1eafa28b851132751dbd5164c63dae56cbb632be923b3c5fcb7188ea31b"
+        },
+        {
+          "d": "2024-08-15",
+          "r": "af953513201d56414d9c5da75aa2be78ba230811f3afd7ee3daca2323f512e38"
+        },
+        {
+          "d": "2024-12-13",
+          "r": "affd38dadfe1b229fecb2d5b75d7baef789927e8a3d027e6280ac70185811bb6"
+        },
+        {
+          "d": "2024-07-09",
+          "r": "b1eb4bd84567f146ac99535287a200547580cd7cf4e02c51d5017f03c8a31ed2"
+        },
+        {
+          "d": "2024-09-11",
+          "r": "b1ef4a31e07cecd28d9a3cec64ce895cf2c59379e6666319196cd903353fa86c"
+        },
+        {
+          "d": "2024-10-10",
+          "r": "b27b7be4d87ce4cb7d130ec7ae7d354210fa266e021d31dcb6ff6e6ca30ebab1"
+        },
+        {
+          "d": "2024-12-12",
+          "r": "b280606a828cfc78f3d6ffc1f7697c18d13767e56f28dab540ec832a62feb370"
+        },
+        {
+          "d": "2024-04-16",
+          "r": "b28fd3250c0b0ddf1672d42913159edd9f51e7f8b9de72b79600135ed5320a0f"
+        },
+        {
+          "d": "2024-05-14",
+          "r": "b31cc577fc9788abc5f7d999a50bd6172b80bd08f6dfe3b8cec7b47106c0feed"
+        },
+        {
+          "d": "2024-08-30",
+          "r": "b421a1baf94d9ed6e28e8b51ded428262bb0c670d79575ffb2a1b70aeaf3540b"
+        },
+        {
+          "d": "2024-10-17",
+          "r": "b4a51948fd7bf22fbad55fcf9e4dabc561b4c156fe659c79a405bc7692a6a19a"
+        },
+        {
+          "d": "2024-01-08",
+          "r": "b5b4ff3517a550cb0d73115a3cdd6b5495702f2e680b7dbb5c31d730acac4ed5"
+        },
+        {
+          "d": "2024-02-02",
+          "r": "b75ecc9c0eaa030f5088fd95b1405234992b80deb56282a871981f07090e17dc"
+        },
+        {
+          "d": "2024-04-10",
+          "r": "b8e6820959e030a73447c02dc488fe307d18ea05bd6c62f49b8830681ed08101"
+        },
+        {
+          "d": "2024-01-04",
+          "r": "b9c5085e1b5120c07e852f6c28dab6b48813a5b7e6aa09788675923b9eedfb9c"
+        },
+        {
+          "d": "2024-07-17",
+          "r": "b9d3f17b3d5000aa78db5ba330c5071fe49c55cfc408599d415e6a9709ff3f9d"
+        },
+        {
+          "d": "2024-09-30",
+          "r": "bb0295168062126afda2c01cc12aeca9b55e3d06fe43bc836ec1266d34fafef5"
+        },
+        {
+          "d": "2024-08-07",
+          "r": "bb06ef354486b3973afbd91a6ca61eec00d70ce13a52b7c55659a93613597773"
+        },
+        {
+          "d": "2024-09-17",
+          "r": "bb7ae14a5aeff891385b04c151cf2ba04812ee0d6a6a2ab4c637f5d2517b576b"
+        },
+        {
+          "d": "2024-10-30",
+          "r": "bc1a7e5532cd82ef8504beb382678a65b3727b734f6f1175044ec74982455aa2"
+        },
+        {
+          "d": "2024-03-11",
+          "r": "be2f5fc996113567be5f10ae229e42081a94082682a41fbeafa339d2f66c5ca9"
+        },
+        {
+          "d": "2024-10-24",
+          "r": "beac1fd73687bb36dc7e316692c7d8055a3c04b97080926fb39a8635dd791aea"
+        },
+        {
+          "d": "2024-03-25",
+          "r": "c267218448d16560d6028efcf90ccdc008d78ad7acff37e31b4fc1e2bba1e8c8"
+        },
+        {
+          "d": "2024-02-05",
+          "r": "c603447a9b3a856d628797276338f8790ea62a501813dd80895666b20d383d5c"
+        },
+        {
+          "d": "2024-07-10",
+          "r": "c68e510219ab3feb960a02e7115477b3d038d298af07bd411ca5983556893763"
+        },
+        {
+          "d": "2024-07-25",
+          "r": "c7bc079c394689c213479528c7785ed47584e7f15a1d1d2dbbe3c055b4f74fd4"
+        },
+        {
+          "d": "2024-03-18",
+          "r": "c7eb18a51217d764d20f070eae1a3e812ed9e47d221dd901a475ae0ffd93e67a"
+        },
+        {
+          "d": "2024-08-14",
+          "r": "ca94a06117e15124dc13e65a339d4fa4d0a04a18e073448abfa2009f99530c34"
+        },
+        {
+          "d": "2024-04-30",
+          "r": "cba045761f15d391ae450fa07520bd82a4e1ae1e663f01e09445e7d309b6611d"
+        },
+        {
+          "d": "2024-04-18",
+          "r": "cc23410a8f00ffe813d0567149bacf6a35a6f759b303db13127c8a2148e891cc"
+        },
+        {
+          "d": "2024-03-21",
+          "r": "cc3e3ab39c1658d36052756d8031e44c502f8ffa31274517d6dd0cddfa364d3d"
+        },
+        {
+          "d": "2024-10-21",
+          "r": "ccae91f92f2ccf93e3cc4470141b268c2c22468b14ec326525e2b1a4ac12ed2b"
+        },
+        {
+          "d": "2024-06-11",
+          "r": "cd85ffb0341369a82f3783cabfb82627761418a6a4047c49d5d211029f8bbf72"
+        },
+        {
+          "d": "2024-02-13",
+          "r": "cecbf2c7332c98a1fe31720cd69779bc5dee12cb1dd8391b78e04efc4c628d56"
+        },
+        {
+          "d": "2024-11-13",
+          "r": "cf4e197012fa92aca5d3245e49ba80ea95a687c1532ce01d92502b8bcfc76efc"
+        },
+        {
+          "d": "2024-04-29",
+          "r": "d05027469720286c10861d4836474eb14dd1677dde9dd2dbfd391a0c4e94b5cd"
+        },
+        {
+          "d": "2024-12-04",
+          "r": "d3118e910ed62a13c132b2bb0c6c71e5e3f399fe9e00efe15331a283087492c9"
+        },
+        {
+          "d": "2024-08-29",
+          "r": "d5b0abbf0657890ccd4e97377f65ae6dbd5af5add487893071db4bab14df819f"
+        },
+        {
+          "d": "2024-03-07",
+          "r": "d6ef72c21c3808fca1c2ce62a790e6d31283b2891702451f284f5f2c4ce0cb79"
+        },
+        {
+          "d": "2024-05-28",
+          "r": "d7d8525cc0283cf3482b8dfb3b000949beaa8ec6c041824da92605a6d231a2d0"
+        },
+        {
+          "d": "2024-03-28",
+          "r": "d8d6f4c2da329a061d7557b564d5510fdbe0c63536a5d4c31e55b984d0da8a56"
+        },
+        {
+          "d": "2024-11-26",
+          "r": "d8db6fa86b3b4ce783ed1d434c0b2e7aebed764fe267729fbebf69bf914bb11a"
+        },
+        {
+          "d": "2024-07-23",
+          "r": "d95bdca0849816fd19865de455211a053c19d6d4767901a6e16e1cc416722756"
+        },
+        {
+          "d": "2024-07-04",
+          "r": "d9956c5dd93103ddf30fb3c421460ebbb885226c0f1a99edae025603af39b692"
+        },
+        {
+          "d": "2024-11-21",
+          "r": "da0d34cf23d4df77942018d4cef042c57dd493a3bd4c251b105b6d5857a61c3b"
+        },
+        {
+          "d": "2024-04-03",
+          "r": "da46b34136eee32343623b35d0a72911a2264cb18f0f59df62c4d76803d7c3d6"
+        },
+        {
+          "d": "2024-12-09",
+          "r": "dbe5d815112224a03beee3ecc6d4cff876ec806d42583afd0dbd254f01929c77"
+        },
+        {
+          "d": "2024-10-15",
+          "r": "de2329ce783477c07dfec87c82ae94a28c260ab898ac566f222268f89f6e50b8"
+        },
+        {
+          "d": "2024-07-03",
+          "r": "dead3e3b0aeb0257798cc51f0558714557523bd8de6a413d569502b66917ab6d"
+        },
+        {
+          "d": "2024-03-26",
+          "r": "df8b3f4c4c8a7400b88b9d3bd2401a3a564ed4d0ec763a4e6eb226385bd2ff47"
+        },
+        {
+          "d": "2024-11-19",
+          "r": "e014c3415742ba9c02ecbb7fb5fff4855f4ef102372aa2573e78b51bbfafdf84"
+        },
+        {
+          "d": "2024-05-31",
+          "r": "e01cd2ad33a39c9c0b374f2b990b108cbc08f7d09bb02d7867fe01cb7e763c41"
+        },
+        {
+          "d": "2024-05-06",
+          "r": "e09d98c4af30d564ce3fd416c0676d75805828d69df9cd515e20e267d8310088"
+        },
+        {
+          "d": "2024-05-08",
+          "r": "e1620fe102d9d5eb607740e77deb5b621acb3093e8f634cead2e5de5d47086b6"
+        },
+        {
+          "d": "2024-06-12",
+          "r": "e3a35359f21fa98c01e4b82870f682442995ffca40fc74c3cc81f055fa5e48c9"
+        },
+        {
+          "d": "2024-03-15",
+          "r": "e53b3644f41095bc990b0944820439ea9e2ea98b299ebaec1c6d08360a8b0aac"
+        },
+        {
+          "d": "2024-10-07",
+          "r": "e58e05308d68ee3ccf9e5bee872b5a3e17c007b3f5eafc7f7b8abcca231041d5"
+        },
+        {
+          "d": "2024-09-19",
+          "r": "e6961979cd90dbf2c555e80a75b0d46d9a7a413e2abcea7ec52ee2b43cc7aed9"
+        },
+        {
+          "d": "2024-02-15",
+          "r": "e7a14c36ed2604f467ca5d90580264c6c34ab2cc7408d8caf78f4961f9ee7538"
+        },
+        {
+          "d": "2024-12-23",
+          "r": "e9a4cd807793f4f619b94b5d47e96d0f3521fc97a3b5ba287bf4c964d24a6be3"
+        },
+        {
+          "d": "2024-11-05",
+          "r": "e9fa360563c07fd2cf03d3bdea83982b66c60b0909f0e77ee5630309a15032bb"
+        },
+        {
+          "d": "2024-09-12",
+          "r": "ea725502da69e3a4de73029c49a5f1d18707156f72c15839d3f68e743e07e92a"
+        },
+        {
+          "d": "2024-02-14",
+          "r": "eb80e6cca2ce0db2d941934f364278330764ba5b160d49cce83ac4da6c71a427"
+        },
+        {
+          "d": "2024-03-06",
+          "r": "ec01f2f39a83baf393cd78687adfb77787fef6b3f4d7bccf56db6c6e40e15186"
+        },
+        {
+          "d": "2024-04-23",
+          "r": "ec70a46ffe1d1ed6a1629d0ad2323cf8e5add4495f1d0992c3dfc04fe8f4cde2"
+        },
+        {
+          "d": "2024-03-08",
+          "r": "ec8b2b8821a5aeb6d516a64eb75092a93ce96716267c5c0cb5b48966dbfdff70"
+        },
+        {
+          "d": "2024-01-29",
+          "r": "ef0a63eb1748df297fa3043d3e58bd152e2a3a02f73aca0489c86fadde610d99"
+        },
+        {
+          "d": "2024-08-22",
+          "r": "f0836e1ab4f9c102caf82e13429d357eeeedaee7eb7c430b7a63c293d7ad47c0"
+        },
+        {
+          "d": "2024-10-02",
+          "r": "f090832ccef649fc8b843527877c5ea90997d92f767bea6982ade03df67e2cdd"
+        },
+        {
+          "d": "2024-09-20",
+          "r": "f128e3de7d82a0b2555345b801b1fd15671f86e1a703e23bbffdceaf0f19a984"
+        },
+        {
+          "d": "2024-01-30",
+          "r": "f16d54976c30759e696977bc4f69f5fcb50dbea8fa11e6c054e211a454db7d30"
+        },
+        {
+          "d": "2024-07-31",
+          "r": "f1e28479f62f0a3bce8d6fbbdee5c43cbef00bf855383756903b7ccda0c08b10"
+        },
+        {
+          "d": "2024-12-11",
+          "r": "f2c98095de4d525689314c788a2a612f6376be2918b35c83efb63453d43dfac4"
+        },
+        {
+          "d": "2024-03-27",
+          "r": "f468419397ec6b6958f7d1733ec2c310d7a0ef58d94d9ff9631bd9d6644b7df7"
+        },
+        {
+          "d": "2024-01-02",
+          "r": "f60ddc81d90fe861c55b6488cce463e48017c87c662fcbc705881899afb1fae4"
+        },
+        {
+          "d": "2024-05-09",
+          "r": "f787d09aaca92170e08cd38b798022c5d4877426090d1d6a48fd64435a840dda"
+        },
+        {
+          "d": "2024-06-14",
+          "r": "f81f7819b862cc06060d05d4243b72a791163c3806dd16c20e39f6a107d55129"
+        },
+        {
+          "d": "2024-06-25",
+          "r": "f8ad4f992060afe7a919572880e5e0d0530bb1850ab8ce8b7e657fb992a46bbc"
+        },
+        {
+          "d": "2024-04-11",
+          "r": "f8c59245efe9740647b30d61a49c1499b50f6d1d6c7e78a392d04e93755666ba"
+        },
+        {
+          "d": "2024-12-25",
+          "r": "f903a903476238dae55fa33f9a448a2f4bcfb839f878bd181e377729e025a773"
+        },
+        {
+          "d": "2024-05-20",
+          "r": "f912363aa85163e4f0b315288f3ea77a13c5f78fd64cc21c0390d81efd58ce7f"
+        },
+        {
+          "d": "2024-04-12",
+          "r": "fc94db0510cab85978ea10872fa793417960e32cbc36846838e221a15e684846"
+        },
+        {
+          "d": "2024-11-29",
+          "r": "fcc57bbbaabe2758597dc7daeb3cf46759a36f319c7e0bb1391c23c8eebc2d71"
+        },
+        {
+          "d": "2024-06-21",
+          "r": "fd2bec5c6f31623d8504e2c5e91a6bf2ca2624d043fce88cb80082b5ea2385aa"
+        },
+        {
+          "d": "2024-10-08",
+          "r": "feb5df81492386716274bb2917b6b45cbf675916f44129c474dcd638ef45f54d"
+        },
+        {
+          "d": "2024-05-23",
+          "r": "fee149f703fd4d405afac6967ecd4ffa007c1fe032d86d9fe1abcca318ba0ed0"
+        }
+      ],
+      "tested_candidates": [
+        {
+          "date": "2024-01-26",
+          "rank_sha256": "014565d32a56c352c9cbb0f16a50091e6c6e147bdf39291c30d5ec08f9e46dcd",
+          "summary": "available",
+          "missing_stamps": [],
+          "unknown_indices": [],
+          "head_evidence": [
+            {
+              "i": 0,
+              "ts": "2024-01-26T14:15:00Z",
+              "s": "20240126141500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20240126141500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 7107364
+                }
+              ]
+            },
+            {
+              "i": 1,
+              "ts": "2024-01-26T14:30:00Z",
+              "s": "20240126143000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20240126143000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 6137080
+                }
+              ]
+            },
+            {
+              "i": 2,
+              "ts": "2024-01-26T14:45:00Z",
+              "s": "20240126144500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20240126144500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 7693273
+                }
+              ]
+            },
+            {
+              "i": 3,
+              "ts": "2024-01-26T15:00:00Z",
+              "s": "20240126150000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20240126150000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 6304639
+                }
+              ]
+            },
+            {
+              "i": 4,
+              "ts": "2024-01-26T15:15:00Z",
+              "s": "20240126151500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20240126151500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 7589907
+                }
+              ]
+            },
+            {
+              "i": 5,
+              "ts": "2024-01-26T15:30:00Z",
+              "s": "20240126153000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20240126153000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 7896264
+                }
+              ]
+            },
+            {
+              "i": 6,
+              "ts": "2024-01-26T15:45:00Z",
+              "s": "20240126154500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20240126154500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 8130092
+                }
+              ]
+            },
+            {
+              "i": 7,
+              "ts": "2024-01-26T16:00:00Z",
+              "s": "20240126160000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20240126160000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 7806200
+                }
+              ]
+            },
+            {
+              "i": 8,
+              "ts": "2024-01-26T16:15:00Z",
+              "s": "20240126161500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20240126161500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 8073509
+                }
+              ]
+            },
+            {
+              "i": 9,
+              "ts": "2024-01-26T16:30:00Z",
+              "s": "20240126163000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20240126163000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 8197439
+                }
+              ]
+            },
+            {
+              "i": 10,
+              "ts": "2024-01-26T16:45:00Z",
+              "s": "20240126164500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20240126164500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 9130593
+                }
+              ]
+            },
+            {
+              "i": 11,
+              "ts": "2024-01-26T17:00:00Z",
+              "s": "20240126170000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20240126170000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 8308677
+                }
+              ]
+            },
+            {
+              "i": 12,
+              "ts": "2024-01-26T17:15:00Z",
+              "s": "20240126171500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20240126171500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 7901451
+                }
+              ]
+            },
+            {
+              "i": 13,
+              "ts": "2024-01-26T17:30:00Z",
+              "s": "20240126173000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20240126173000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 9239862
+                }
+              ]
+            },
+            {
+              "i": 14,
+              "ts": "2024-01-26T17:45:00Z",
+              "s": "20240126174500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20240126174500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 7346204
+                }
+              ]
+            },
+            {
+              "i": 15,
+              "ts": "2024-01-26T18:00:00Z",
+              "s": "20240126180000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20240126180000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 8477807
+                }
+              ]
+            },
+            {
+              "i": 16,
+              "ts": "2024-01-26T18:15:00Z",
+              "s": "20240126181500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20240126181500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 8311185
+                }
+              ]
+            },
+            {
+              "i": 17,
+              "ts": "2024-01-26T18:30:00Z",
+              "s": "20240126183000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20240126183000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 9080906
+                }
+              ]
+            },
+            {
+              "i": 18,
+              "ts": "2024-01-26T18:45:00Z",
+              "s": "20240126184500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20240126184500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 8009003
+                }
+              ]
+            },
+            {
+              "i": 19,
+              "ts": "2024-01-26T19:00:00Z",
+              "s": "20240126190000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20240126190000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 8147940
+                }
+              ]
+            },
+            {
+              "i": 20,
+              "ts": "2024-01-26T19:15:00Z",
+              "s": "20240126191500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20240126191500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 10035479
+                }
+              ]
+            },
+            {
+              "i": 21,
+              "ts": "2024-01-26T19:30:00Z",
+              "s": "20240126193000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20240126193000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 9652284
+                }
+              ]
+            },
+            {
+              "i": 22,
+              "ts": "2024-01-26T19:45:00Z",
+              "s": "20240126194500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20240126194500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 9810497
+                }
+              ]
+            },
+            {
+              "i": 23,
+              "ts": "2024-01-26T20:00:00Z",
+              "s": "20240126200000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20240126200000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 9224093
+                }
+              ]
+            },
+            {
+              "i": 24,
+              "ts": "2024-01-26T20:15:00Z",
+              "s": "20240126201500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20240126201500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 8880231
+                }
+              ]
+            },
+            {
+              "i": 25,
+              "ts": "2024-01-26T20:30:00Z",
+              "s": "20240126203000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20240126203000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 9415187
+                }
+              ]
+            },
+            {
+              "i": 26,
+              "ts": "2024-01-26T20:45:00Z",
+              "s": "20240126204500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20240126204500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 8748947
+                }
+              ]
+            },
+            {
+              "i": 27,
+              "ts": "2024-01-26T21:00:00Z",
+              "s": "20240126210000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20240126210000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 7620077
+                }
+              ]
+            },
+            {
+              "i": 28,
+              "ts": "2024-01-26T21:15:00Z",
+              "s": "20240126211500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20240126211500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 7969889
+                }
+              ]
+            },
+            {
+              "i": 29,
+              "ts": "2024-01-26T21:30:00Z",
+              "s": "20240126213000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20240126213000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 8344188
+                }
+              ]
+            },
+            {
+              "i": 30,
+              "ts": "2024-01-26T21:45:00Z",
+              "s": "20240126214500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20240126214500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 7779802
+                }
+              ]
+            },
+            {
+              "i": 31,
+              "ts": "2024-01-26T22:00:00Z",
+              "s": "20240126220000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20240126220000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 7923301
+                }
+              ]
+            },
+            {
+              "i": 32,
+              "ts": "2024-01-26T22:15:00Z",
+              "s": "20240126221500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20240126221500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 7145282
+                }
+              ]
+            },
+            {
+              "i": 33,
+              "ts": "2024-01-26T22:30:00Z",
+              "s": "20240126223000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20240126223000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 8613367
+                }
+              ]
+            },
+            {
+              "i": 34,
+              "ts": "2024-01-26T22:45:00Z",
+              "s": "20240126224500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20240126224500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 6729160
+                }
+              ]
+            },
+            {
+              "i": 35,
+              "ts": "2024-01-26T23:00:00Z",
+              "s": "20240126230000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20240126230000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 7912574
+                }
+              ]
+            },
+            {
+              "i": 36,
+              "ts": "2024-01-26T23:15:00Z",
+              "s": "20240126231500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20240126231500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 7078511
+                }
+              ]
+            },
+            {
+              "i": 37,
+              "ts": "2024-01-26T23:30:00Z",
+              "s": "20240126233000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20240126233000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 8091782
+                }
+              ]
+            },
+            {
+              "i": 38,
+              "ts": "2024-01-26T23:45:00Z",
+              "s": "20240126234500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20240126234500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 7426255
+                }
+              ]
+            },
+            {
+              "i": 39,
+              "ts": "2024-01-27T00:00:00Z",
+              "s": "20240127000000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20240127000000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 6411821
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "selected": {
+        "date": "2024-01-26",
+        "rank_sha256": "014565d32a56c352c9cbb0f16a50091e6c6e147bdf39291c30d5ec08f9e46dcd",
+        "timestamps_utc": [
+          "2024-01-26T14:15:00Z",
+          "2024-01-26T14:30:00Z",
+          "2024-01-26T14:45:00Z",
+          "2024-01-26T15:00:00Z",
+          "2024-01-26T15:15:00Z",
+          "2024-01-26T15:30:00Z",
+          "2024-01-26T15:45:00Z",
+          "2024-01-26T16:00:00Z",
+          "2024-01-26T16:15:00Z",
+          "2024-01-26T16:30:00Z",
+          "2024-01-26T16:45:00Z",
+          "2024-01-26T17:00:00Z",
+          "2024-01-26T17:15:00Z",
+          "2024-01-26T17:30:00Z",
+          "2024-01-26T17:45:00Z",
+          "2024-01-26T18:00:00Z",
+          "2024-01-26T18:15:00Z",
+          "2024-01-26T18:30:00Z",
+          "2024-01-26T18:45:00Z",
+          "2024-01-26T19:00:00Z",
+          "2024-01-26T19:15:00Z",
+          "2024-01-26T19:30:00Z",
+          "2024-01-26T19:45:00Z",
+          "2024-01-26T20:00:00Z",
+          "2024-01-26T20:15:00Z",
+          "2024-01-26T20:30:00Z",
+          "2024-01-26T20:45:00Z",
+          "2024-01-26T21:00:00Z",
+          "2024-01-26T21:15:00Z",
+          "2024-01-26T21:30:00Z",
+          "2024-01-26T21:45:00Z",
+          "2024-01-26T22:00:00Z",
+          "2024-01-26T22:15:00Z",
+          "2024-01-26T22:30:00Z",
+          "2024-01-26T22:45:00Z",
+          "2024-01-26T23:00:00Z",
+          "2024-01-26T23:15:00Z",
+          "2024-01-26T23:30:00Z",
+          "2024-01-26T23:45:00Z",
+          "2024-01-27T00:00:00Z"
+        ],
+        "stamps": [
+          "20240126141500",
+          "20240126143000",
+          "20240126144500",
+          "20240126150000",
+          "20240126151500",
+          "20240126153000",
+          "20240126154500",
+          "20240126160000",
+          "20240126161500",
+          "20240126163000",
+          "20240126164500",
+          "20240126170000",
+          "20240126171500",
+          "20240126173000",
+          "20240126174500",
+          "20240126180000",
+          "20240126181500",
+          "20240126183000",
+          "20240126184500",
+          "20240126190000",
+          "20240126191500",
+          "20240126193000",
+          "20240126194500",
+          "20240126200000",
+          "20240126201500",
+          "20240126203000",
+          "20240126204500",
+          "20240126210000",
+          "20240126211500",
+          "20240126213000",
+          "20240126214500",
+          "20240126220000",
+          "20240126221500",
+          "20240126223000",
+          "20240126224500",
+          "20240126230000",
+          "20240126231500",
+          "20240126233000",
+          "20240126234500",
+          "20240127000000"
+        ]
+      },
+      "blocked": false
+    },
+    {
+      "period": "tuning",
+      "year": 2025,
+      "candidate_count": 261,
+      "candidate_order": [
+        {
+          "d": "2025-12-26",
+          "r": "00db0f71a5210ebb18513a075c4442b591f9df652bc127672722b2758c2514aa"
+        },
+        {
+          "d": "2025-12-25",
+          "r": "03720ced3d87fc7c77e4841a80c281eb498f9c9c5c2dc5f0279d42d3f226381c"
+        },
+        {
+          "d": "2025-08-26",
+          "r": "051cdc938dbeefc3e51f5750e7dfc2465b30a08b47b16073c77b45a916e5045a"
+        },
+        {
+          "d": "2025-06-02",
+          "r": "0570048598bcce63f4094dc246c23b49adaafcbc9ae80f8642d45fc12f9e1c2c"
+        },
+        {
+          "d": "2025-01-10",
+          "r": "0570d34e939c06202f97212184445173c14351502082d224d68c8fe927696dd5"
+        },
+        {
+          "d": "2025-04-11",
+          "r": "0621f8a63a4d001833bb79e9d00501e76e0f9d93d3f2d4bda8334adcc21e88e2"
+        },
+        {
+          "d": "2025-02-24",
+          "r": "087b8d7d7badcc129e756d5664dd14c4484419cee78a38effd47ce910dc755e1"
+        },
+        {
+          "d": "2025-07-15",
+          "r": "08e9557e2ed052aeb0a8be1946d479a09182bd5a8575809e4d72cca3ab51b46a"
+        },
+        {
+          "d": "2025-07-03",
+          "r": "0af4191b5a5298cff4d86cb1bd6099e3d0d4f7ca522b452338e212ff7ead765b"
+        },
+        {
+          "d": "2025-04-10",
+          "r": "0b333bf21894fa800f2d1cb9860d8046feb81f5991811ec8129c1944b412f2a6"
+        },
+        {
+          "d": "2025-06-17",
+          "r": "0bf16d82de47d01e49a7fb3205f22b39cd1d007666fd00ac11607f203e2749d9"
+        },
+        {
+          "d": "2025-08-14",
+          "r": "0c01c621ab52e13fe1d30d8d38e37fd48641d82fc3410639a7c54bebd911c07b"
+        },
+        {
+          "d": "2025-03-14",
+          "r": "0c3ebbf1cd16edad170c5a1d6fdda2ef1589dd0cb8a57f857255280c8d698e55"
+        },
+        {
+          "d": "2025-11-18",
+          "r": "0e6e4385aa090aa266be4a2326e85b7566bd1409a3b684acebed14fa5971c955"
+        },
+        {
+          "d": "2025-10-21",
+          "r": "0f14a9187b57901e307d91283c509509660e0db119fb094e591460373fb1449e"
+        },
+        {
+          "d": "2025-05-16",
+          "r": "0f68a0a347013880367d7e83a139b2b4cdea7a06d3d23c710f84b70e36105c9c"
+        },
+        {
+          "d": "2025-02-04",
+          "r": "110fa665ec6f40b7dbaa2e5b8fff9d2899446a9ce8003db453445870c7b9008b"
+        },
+        {
+          "d": "2025-08-05",
+          "r": "136595492f31b44a5e0ff49f22e2157510367d2ddac18c4e50affba495517454"
+        },
+        {
+          "d": "2025-05-29",
+          "r": "13b97c8a84c1075978f74685306576231f51cbfac691170e5d8d28c7be874e03"
+        },
+        {
+          "d": "2025-11-19",
+          "r": "15a2251ebc96f37ab1adcce106cbeb0a7e6d4af77c9adcd29d8b130e76769135"
+        },
+        {
+          "d": "2025-01-23",
+          "r": "16565ed08b1dd603a119db97bc997f3f55190df09b01a72e0c9c17d3a6fc0e98"
+        },
+        {
+          "d": "2025-04-15",
+          "r": "18006b53a7ddace965310b9f63800f7d72b3431e7a57a4e559a61905f6704bc3"
+        },
+        {
+          "d": "2025-10-29",
+          "r": "199102ed88a83a5a9fc424b4a6809bed644ff096e5ece3ec88eadbfdd25a70ca"
+        },
+        {
+          "d": "2025-10-07",
+          "r": "1c774d8272638af873bf35bd281b298c7cbd5d8d42ff6781bcf732fce57d4e3e"
+        },
+        {
+          "d": "2025-01-15",
+          "r": "1d81c0649d16a074d25f84a2961dfe4a4e61758d7f4cf8923a7f421156627948"
+        },
+        {
+          "d": "2025-02-03",
+          "r": "1d8d2e124c33065ae6b59180055536e48b647e1d404390cb55ed0566c2c290af"
+        },
+        {
+          "d": "2025-10-09",
+          "r": "1fca1c1d4c163b05b574fb9136d3d1651ef27a32f3c8c44c9cfa4e881e9d92a8"
+        },
+        {
+          "d": "2025-03-24",
+          "r": "2050664af20a5fd3d04f88bb30711f5bca8aec98e400440ad0696569fbc24852"
+        },
+        {
+          "d": "2025-10-15",
+          "r": "20dea3e8dbb8cbd9e4feb2d383895119ea91d22672b13b2e8718428d350fec6b"
+        },
+        {
+          "d": "2025-01-01",
+          "r": "2122e6ff09ecc30c70015864bedb95fe5e7f498474a91a19e7db48182e367d7f"
+        },
+        {
+          "d": "2025-05-06",
+          "r": "245e6426e147e59f44c14a09c84cfa00133bf564c6d09f6a4d63b969ebdb9a26"
+        },
+        {
+          "d": "2025-07-11",
+          "r": "247f644f16327def43ce294bdb2b176354436b7075f5ab67181a446e15599175"
+        },
+        {
+          "d": "2025-06-03",
+          "r": "2773c9bc3ff5538f103acf4aa4c2d34b4f844aae9d138cd7cf580a1436e77ca9"
+        },
+        {
+          "d": "2025-06-11",
+          "r": "28db3c0792e137b644b4b0ebf87ce6876f6f746735c222c5cdab39612884406a"
+        },
+        {
+          "d": "2025-04-08",
+          "r": "2b5e5694e83080748024295b45f4aa4e4c00b7fa412450831039abcc25ffc3ff"
+        },
+        {
+          "d": "2025-12-11",
+          "r": "2b9d57cf237e6c21fc395be70c05bfb08c6b6bb1b4e927b3fe58d87c6663687b"
+        },
+        {
+          "d": "2025-08-27",
+          "r": "2bada7d1e0019aba0bdc238f6ff13a6948b922721044282b2246012fc4305ec5"
+        },
+        {
+          "d": "2025-04-03",
+          "r": "2d847c7e36fe9f37985c7c36762a689fdbcb7a82092114c11d80c6a75dbbd737"
+        },
+        {
+          "d": "2025-02-26",
+          "r": "2fd8af30ce681140e8f2e7d1a09b077a420a3a059648b96310f942d00cdbe160"
+        },
+        {
+          "d": "2025-11-27",
+          "r": "3003d29e41b3564c64f5265246928717619d86d39127637501e964e8b3a7e9e3"
+        },
+        {
+          "d": "2025-05-20",
+          "r": "308030950580702df9aa9c2e0c0ec33dea8a44e68dccd652235b399e2a80de8a"
+        },
+        {
+          "d": "2025-06-27",
+          "r": "3145e734ad40c8a11ec43e7ff1882d1c09fbacb94049d6bbd6a7c1320547bfbf"
+        },
+        {
+          "d": "2025-05-21",
+          "r": "31d46e291bd6a973003bcb943d0a150a9625d254fe551ffbdee0fb5223388444"
+        },
+        {
+          "d": "2025-06-30",
+          "r": "32663f793daee012519dbabf74058112f631250b921cefa4c573a3b12a100b98"
+        },
+        {
+          "d": "2025-06-19",
+          "r": "354df946b3e86aa4be9f38a6d825663855068a71a39fe18ca141c1740474819c"
+        },
+        {
+          "d": "2025-03-20",
+          "r": "35cf2d57c4383c1b693228d71f558647ab1ebadc834d1709738094f566f32f55"
+        },
+        {
+          "d": "2025-09-05",
+          "r": "372c8d20fa5b3934c07d689f837c58da4333d2e1f5d52431de762d0780828406"
+        },
+        {
+          "d": "2025-11-05",
+          "r": "38f05e8eb0a48cf9453123c97a953937854e4f093a49a5b4b0d62a7c6de47eb7"
+        },
+        {
+          "d": "2025-01-16",
+          "r": "390a09c1b2e3a541428de0c48f4ead84a49cec1ea51aa17ca570c0ba541c024b"
+        },
+        {
+          "d": "2025-07-25",
+          "r": "391e07a82157ac165e58720002288346499382f10f16c2623de59680c94db5b9"
+        },
+        {
+          "d": "2025-01-28",
+          "r": "39de226b7a0559722f957b6ee1ff85bfe213b715b757fd92a8a627f7167f8913"
+        },
+        {
+          "d": "2025-02-11",
+          "r": "3b60f4d588075b557aa30f41fd1df2fddba6f4d3a1ca0cfeba02b8427b546bd9"
+        },
+        {
+          "d": "2025-11-12",
+          "r": "3c3e01df699deee5807f3090ac021fa6e16d606770013e0d4ed1eff55b9f8538"
+        },
+        {
+          "d": "2025-09-09",
+          "r": "3c701d0c7428a73a6fecf0abd46d739b2860b7837b52ce303e9ce758b747c1e2"
+        },
+        {
+          "d": "2025-04-23",
+          "r": "3c72a47d0817aa808ab0ae7b05b23ea5907f3a96a531f8ab9a49bbb0dd6f595d"
+        },
+        {
+          "d": "2025-08-18",
+          "r": "3e782998f96d341277e3c9980a5b0310780ea6d48c078a72cc44fbe18736385a"
+        },
+        {
+          "d": "2025-10-23",
+          "r": "3f7fd6cb43391b8e3e7b23afd1b719203c83705afaf222b2de2359e6c48408b8"
+        },
+        {
+          "d": "2025-12-17",
+          "r": "406c2c35d87fff6b2da6e0960aaaa0640afd5e01661eadfcec47c811cd79418f"
+        },
+        {
+          "d": "2025-01-13",
+          "r": "4130bc23d3a29897baa76c02f600e43ae8b3f5f083df2c6f18dee1814942742e"
+        },
+        {
+          "d": "2025-08-11",
+          "r": "41de2ccd3ee290be9ff6d0a1aedf69b1476725e20797aab08c7f0b2fc523bb00"
+        },
+        {
+          "d": "2025-01-02",
+          "r": "425f226961f6bf859fdc842a0981d17668dfd86a0e4fbaa6af26fc18fa9ab86c"
+        },
+        {
+          "d": "2025-04-01",
+          "r": "42a13e06633c2d89eea5f4b12a551398b2f14d5ec71bfa007fb283541e2d9cdd"
+        },
+        {
+          "d": "2025-01-24",
+          "r": "44d65eeb4759eb922ea989917fb191e235780b8cbb378859965d496570c7db8e"
+        },
+        {
+          "d": "2025-03-26",
+          "r": "4605eeba6d26215d0e828690715e230f18650b07b3570614b1fadcf45eaa0229"
+        },
+        {
+          "d": "2025-08-25",
+          "r": "4745d3af8a363befb5551b28d94082054993415a894742941309504f0741e368"
+        },
+        {
+          "d": "2025-05-19",
+          "r": "48a5dcaacd466c7abb877136bea42392fbba247561320bdb5b74052e225885c0"
+        },
+        {
+          "d": "2025-11-17",
+          "r": "4a2d009d0404b72a7bc88bc2b02a352f5ec2446bf94f204b727778310ebb2173"
+        },
+        {
+          "d": "2025-07-07",
+          "r": "4b33c76ed59a36561df2816edc2fd371e92c4e2f6770aef69917b76bae178299"
+        },
+        {
+          "d": "2025-01-31",
+          "r": "4bb7217a76a3414d1519394d9bc53e00f3052ff53e03a33f3a26c427911c94a3"
+        },
+        {
+          "d": "2025-12-10",
+          "r": "4c22c19e5445edf21a9589c45d2e4cb6e57c3718654becfa4bdf285270ae82f3"
+        },
+        {
+          "d": "2025-03-03",
+          "r": "4c8d3cc271311adaa4835a731438a9a08eb30768f8a390042f84317254860fcd"
+        },
+        {
+          "d": "2025-03-21",
+          "r": "4e029c2aa29925b18f71d3e4f328d519342d980c9162db9a2340efc9c34f227f"
+        },
+        {
+          "d": "2025-09-02",
+          "r": "4e90aa1c6532395f94b1f4864fed16f2495cfd18c10d7b5cf2e5251cb3cb29f6"
+        },
+        {
+          "d": "2025-06-05",
+          "r": "4ee72a73643b3358c0f4a292ffb3ee5956db49a380ae59ab4297062c93236142"
+        },
+        {
+          "d": "2025-04-24",
+          "r": "4f2462a39da538c350ddc585c3c4c34c3e65f64d92f6664c61229524ca405f0f"
+        },
+        {
+          "d": "2025-10-10",
+          "r": "4f30d535fe289a676f7ad21af9b207d6b15dc12f7b9b77f74a93d32e3be28a73"
+        },
+        {
+          "d": "2025-09-01",
+          "r": "4f5e4c0475f966e8879ebf4b448c5ea2552a275abcbb265b42d4b42ad3acf109"
+        },
+        {
+          "d": "2025-02-20",
+          "r": "500abaf99e5e76c959718cc1b02127bb74e63804165a5566b2749fcb64e55b20"
+        },
+        {
+          "d": "2025-08-19",
+          "r": "5227db5520b7590138b469e74222e46a119dc6018dded97defbbd0b10fa13508"
+        },
+        {
+          "d": "2025-02-05",
+          "r": "5263a79c04c712ce2592e0443daa96865e9e6f20b3710d9e4c512501d3fbb22a"
+        },
+        {
+          "d": "2025-06-25",
+          "r": "526ec32dc3c1d19f49a223904c50787d759f5f37292533fc304c649154644a6a"
+        },
+        {
+          "d": "2025-04-02",
+          "r": "568daf5a8de8b011188dc914f2a004c16e750e40e5d51572118fa7523903adaf"
+        },
+        {
+          "d": "2025-11-10",
+          "r": "56dc48993874cdf4191766e7e1f363ec0cf748994e3b6a22e31c036cef0bd407"
+        },
+        {
+          "d": "2025-05-26",
+          "r": "570455390e781df8c680da74efad8eb545b5cb646c3712be6acef9d4eba5636d"
+        },
+        {
+          "d": "2025-12-03",
+          "r": "580571e023bb464d86ffa83943ea748b42e617145ee0545cdb298842631fe911"
+        },
+        {
+          "d": "2025-04-18",
+          "r": "583cb3ad40a411387af318c0467d8ddbe1886da5a44db27929ff4a0f3c29acfd"
+        },
+        {
+          "d": "2025-04-29",
+          "r": "5a2321663ce8f93e6536b738f3169b97af77c1047b9a3bfa6a421bf2368226c7"
+        },
+        {
+          "d": "2025-01-07",
+          "r": "5c773108303557abc8c64e2c618c68525a0a5f99c79f64ddba87c704badcc392"
+        },
+        {
+          "d": "2025-10-02",
+          "r": "5cb90261d36b1446ca0f17dfd61d981a087c1c6bb7e4189108da2c0061722e3b"
+        },
+        {
+          "d": "2025-08-21",
+          "r": "5e4ab651c81d8259ae1ebf5c790f8c7399545b8d644f3b3ea10ef2f5b11715c4"
+        },
+        {
+          "d": "2025-10-28",
+          "r": "5f5c2a9cc57b4396c42aeb5dbea1c22ad3d9e50a23c98bf43d30ea4fcad5970c"
+        },
+        {
+          "d": "2025-06-04",
+          "r": "606a7446a035ff394a10d3d7492b02251ba0e97c49902bd6371d96b32a1f17e6"
+        },
+        {
+          "d": "2025-05-12",
+          "r": "606fc4d167f8c12922a63c0954ab0c0e3c59c878c3263fdd02db044b5267658d"
+        },
+        {
+          "d": "2025-05-28",
+          "r": "60dcec058651e893f62d2693a86dad03814075ffed718210d9fa426c7bf48763"
+        },
+        {
+          "d": "2025-03-12",
+          "r": "616fe20bf64541f44c49d69d42e0e7eeab7118257f0d1a29cad5e893d237252d"
+        },
+        {
+          "d": "2025-10-14",
+          "r": "6246dd9a1c96e74b7a26ef5d66a0756f7a32f8b68ef568d0761c7eec0841df8c"
+        },
+        {
+          "d": "2025-07-16",
+          "r": "62527093d845a41bbc60575f28bf7245a716454269c7169bf130d0a47d854767"
+        },
+        {
+          "d": "2025-12-15",
+          "r": "62b13455a4da41a9ec45a48416eee66aa2f2bb91d0ccafee0254be1a19516702"
+        },
+        {
+          "d": "2025-04-30",
+          "r": "63dc41d757cf35b52bea42e8a034f8d3a0950d58cbf48e0f5cd9128dadc6879d"
+        },
+        {
+          "d": "2025-12-19",
+          "r": "63e4ae311104f232fa8516817c35b64fbf3c17fa2e8c8ae8d090426e6ac8d4c6"
+        },
+        {
+          "d": "2025-03-17",
+          "r": "644ac242a676cb253b84a48f4b171371812c5e86657666f48b3a33721cf60fc2"
+        },
+        {
+          "d": "2025-12-05",
+          "r": "666c4b4b9d7ffdedf9772955c1deb1116f7f716c7e1592828922a9f4ce91d48e"
+        },
+        {
+          "d": "2025-04-07",
+          "r": "67c1c4467e223a28ade08c9659c81839a79db819df91858d6d4141df61f02f24"
+        },
+        {
+          "d": "2025-09-04",
+          "r": "683050dbc9f1eebbfcc34f5094bedc703326cb87762010fb527a06298b91b4a3"
+        },
+        {
+          "d": "2025-06-06",
+          "r": "68999a88a504750512595ae7730cd7aeacd4b5fdf766dd41ed6bbb5b54b934e9"
+        },
+        {
+          "d": "2025-04-17",
+          "r": "6c7ec0487ca6e7516cd49a16dd9fe9241efbc19fd517173b6fb9dc9b9c4675ae"
+        },
+        {
+          "d": "2025-03-07",
+          "r": "6d737633a625f447280d0223a77243fc023af375d8a1afc66129313779179323"
+        },
+        {
+          "d": "2025-09-08",
+          "r": "6f1a3c92c3bd2d2a8aa61cffd84a10033f7c9448e04de2c1e00cc0b703051afc"
+        },
+        {
+          "d": "2025-11-14",
+          "r": "6f8eecb56f276c9ac0f37dfe1ad5f9f98f2614aa0e2d7d949fd59387f1c29c23"
+        },
+        {
+          "d": "2025-09-03",
+          "r": "6fb64924918f86659f22de35be86ddf3ec8b6cc4fb017ec677e5fdebd1736672"
+        },
+        {
+          "d": "2025-11-04",
+          "r": "7161322dbb6815b89421e6b840f05e0c8f3a0ea16ed5c4e735725fec23f73dc8"
+        },
+        {
+          "d": "2025-06-26",
+          "r": "7201f4eac06e6d74a331a2936a8a76465f6612f4d96f89ed4c3fe172e669c64a"
+        },
+        {
+          "d": "2025-02-17",
+          "r": "72ded74060f7681754e40942d118be5ab2bc1f52009d541ade5823243c18a02f"
+        },
+        {
+          "d": "2025-03-31",
+          "r": "733e775bbdf9dd6cae2de9ace5d72fc9c04bfbd7e174f1f8bfb1cceb562835c8"
+        },
+        {
+          "d": "2025-02-25",
+          "r": "73a5fdb8a8cff3ef7099335a654ae172f1bdca553b49050b1d8eb00c82b99d02"
+        },
+        {
+          "d": "2025-10-20",
+          "r": "73c4ad2472e46eac2653a551abaddd5d8e0825b71a01cca32aa57550b719fd6d"
+        },
+        {
+          "d": "2025-11-11",
+          "r": "73f4d8787ec757390ba6c9fb65ac811879656df82468260f121bdbc5bbc58681"
+        },
+        {
+          "d": "2025-05-05",
+          "r": "76150caa99aa44545e2f3606ba3961085f7353a8e2b5f393650d2758817b3daa"
+        },
+        {
+          "d": "2025-08-06",
+          "r": "7636e889026d78a0acfa25f92fadd00a1c35ff4d818c1800e875a019f31d7b4f"
+        },
+        {
+          "d": "2025-08-22",
+          "r": "76b9306bdd93009e9591c72614f666cf05413af2811f5c37747cddf4bb75c4de"
+        },
+        {
+          "d": "2025-05-14",
+          "r": "7736150a94547c8d2bce017348b77f8ebf3f765affca638441b5808505741b18"
+        },
+        {
+          "d": "2025-01-09",
+          "r": "779709d2b432bf0d76f7dd9bed1b953d832ad753440f6adec420ba187e63ea6a"
+        },
+        {
+          "d": "2025-05-02",
+          "r": "79306ac51868678e3b0addb5bd4f0658835a713f9307a4a1aa0ed6d29efee22a"
+        },
+        {
+          "d": "2025-01-14",
+          "r": "7a28decd8e8f0fe6f8fbbef402f5808e42a307d190ef027ba93e1eea4878baef"
+        },
+        {
+          "d": "2025-03-25",
+          "r": "7a5a79475113e4782a45e4bbc8fc1d48d0e1545e8f1e21cd8e65cf4b357c5408"
+        },
+        {
+          "d": "2025-04-14",
+          "r": "7b4ed6f956cdc44f691d7c2ab4da5dedc509cf12a2f7efcf4fdcb96b5d12900b"
+        },
+        {
+          "d": "2025-04-25",
+          "r": "7ced5c7f99456bd9398c234d4a86cf1321e3572c2f9204d0f78efec486efe052"
+        },
+        {
+          "d": "2025-01-17",
+          "r": "7d5a8d50c863e954488f703cf461963f491d7103aae863121b0898df778d2316"
+        },
+        {
+          "d": "2025-09-30",
+          "r": "7e7d4a8ce7164a3176b2996a22805daec7dbee83ddc64bb42384032bb2eaf87c"
+        },
+        {
+          "d": "2025-12-18",
+          "r": "8031de07129b41fd4cb7517862566e9280cf414bf7fc4aec684cb8f47868acfb"
+        },
+        {
+          "d": "2025-01-06",
+          "r": "810564595d2a18b620ea1090e7c92ddcb2415a00c71fe63fc33108d3c437d6a6"
+        },
+        {
+          "d": "2025-06-13",
+          "r": "8292d38cacdc06fb5fb726ed63de8ef740e0679cf4fc76b34614e5ee95685bf4"
+        },
+        {
+          "d": "2025-02-13",
+          "r": "86e43aac6edaf1be3def16a3b40b14fadcdfeb4e0e0ea382e7591bb4c1495938"
+        },
+        {
+          "d": "2025-12-16",
+          "r": "87826a98719252f745cc049e6a9e2e7f17e7f7d1676f83a27cd0cc10ae7240ba"
+        },
+        {
+          "d": "2025-11-24",
+          "r": "8792a87779fe8eababfb17281a84b9a79e473e38e1defeed29aad040762ccb98"
+        },
+        {
+          "d": "2025-06-23",
+          "r": "888a98721d76314ed0bd1557c41ca4f3de0932fec8050133013090689a42758a"
+        },
+        {
+          "d": "2025-05-01",
+          "r": "88b0cbfea05340115598bcf2ccc51bf639124177326e8ced23d1421ef37a6ddc"
+        },
+        {
+          "d": "2025-05-22",
+          "r": "891493adb4e424f1c755f27c0a7925aeed6bb0b11e9f6d0a67299c5b29ab2925"
+        },
+        {
+          "d": "2025-06-09",
+          "r": "89478efff4124f6efe1e75e877a8d11388dd00e5090ba21d1f3b82db88debe57"
+        },
+        {
+          "d": "2025-10-22",
+          "r": "89a3f370f165706224436a7ab8a9b1852c0ca34126c1a36477b5243a6ffbc11a"
+        },
+        {
+          "d": "2025-02-14",
+          "r": "89a5b73ce13e4d9705f8988f642bef8d2f6edfd19cc475744a22e8bbf5321c33"
+        },
+        {
+          "d": "2025-11-25",
+          "r": "8afc38aca3975a3db1081f7063242bd00138c2f8d4031e7e493804701fb1c993"
+        },
+        {
+          "d": "2025-08-12",
+          "r": "8b17e6dde26d71bbe6a71bfda00aa73d57a947c7eff8eb49dac2d6f3399f565d"
+        },
+        {
+          "d": "2025-01-29",
+          "r": "8b3a210e0286a976cd77e0b3116044cf4de26525a60d24fdc2e9c57c8f919e20"
+        },
+        {
+          "d": "2025-03-04",
+          "r": "8cf8a879b607a23983c398fef9fb33a5e20008a26345368b60313598e5fc766f"
+        },
+        {
+          "d": "2025-11-03",
+          "r": "8edcf228d1fce87125db476e22eb8c57458968c94ec90157be5c787638b437c0"
+        },
+        {
+          "d": "2025-08-07",
+          "r": "90f8a85c8f9b7f0441288356fec776163aa3f5eebf83589e611a024cd6c703d6"
+        },
+        {
+          "d": "2025-10-13",
+          "r": "91d8a4f245a239f377eb93e54d6a6d6fce286833c6d5c339e44f28a89e6d4d88"
+        },
+        {
+          "d": "2025-08-13",
+          "r": "91fd8a3029a205bfdd6be255409944a540db140594ee0eac61e2a4362c8dbd3e"
+        },
+        {
+          "d": "2025-02-10",
+          "r": "92861ec1918e38fbd4030863e13f2786df44f185d5650a70beb1575926915a6f"
+        },
+        {
+          "d": "2025-08-29",
+          "r": "928754f8917d1c4d6d3b8dc86e323a43ea0550f19b1d133b4a59c7f52052e49d"
+        },
+        {
+          "d": "2025-07-29",
+          "r": "9498892ee96a0515756bd8f931c543e890a4d376121902a34f76ad3e2da061b3"
+        },
+        {
+          "d": "2025-03-05",
+          "r": "961b6b8355b0da7a64c2e09bb4e5a7e6430125c6ecd66975edcc7e78d8a386fe"
+        },
+        {
+          "d": "2025-07-04",
+          "r": "969a7a04a7d8ee78ecf5f79004ff70ab9aa25a96db55f8a29c21fdf36abdf597"
+        },
+        {
+          "d": "2025-06-24",
+          "r": "969aadfb4358933f2a29e05326a8c16ba71d142861ee935272e9b53b6712e1c6"
+        },
+        {
+          "d": "2025-11-21",
+          "r": "970e49812d1d9dca98c9d69c9eebfc158bc27d3f7fdba8ff3a6e61eb913566f3"
+        },
+        {
+          "d": "2025-10-17",
+          "r": "9745381707e3d9f4b6048409da96f1373adbde64b77eebdabc61092b0905a4a7"
+        },
+        {
+          "d": "2025-03-11",
+          "r": "989608e1e2f4b2e9be4dcf3fd63373fe706c802177f3e63b96c83c81621fd8bf"
+        },
+        {
+          "d": "2025-02-19",
+          "r": "9938b145fbc6769d3af2daae2cff4c5ee36bd9702fe2d5fdeea83f9b2f47e382"
+        },
+        {
+          "d": "2025-07-17",
+          "r": "99845d353c8bcaea42a5599b91aeeac93e4f20e23205fb8a86e7cf4a4349d017"
+        },
+        {
+          "d": "2025-05-15",
+          "r": "99ac220f1c377b334b09ee7d66eb35cf032983158b36f631d30933e332ac048a"
+        },
+        {
+          "d": "2025-07-09",
+          "r": "9a5aef3f60de1d57c03e00d872aad14d7bfaf937165a7f75cecb8fd646bf1205"
+        },
+        {
+          "d": "2025-02-06",
+          "r": "9b3ed849f8c170614baa95c0b1c393b19a6723e713b8ad63c73f3e713b239ab6"
+        },
+        {
+          "d": "2025-04-04",
+          "r": "9cb236f4aa2336dea5ada1cb3d6025edabe367a335094bd4f7bad79e6c9bf053"
+        },
+        {
+          "d": "2025-12-24",
+          "r": "9e00d343e97d48cda2f7badf784bacafc50df613f6be259cb1972a70b95aa348"
+        },
+        {
+          "d": "2025-02-27",
+          "r": "a0a666c7b897c611a61c3036fd603905f3546925db57e2d715f0715262430856"
+        },
+        {
+          "d": "2025-07-24",
+          "r": "a1f0ff942ae29fd85ec4a5933e7fa4029cf56467285963e32f6bf3b7050a1ada"
+        },
+        {
+          "d": "2025-10-30",
+          "r": "a2b1c91c8478ab00514236a6b9ee8a568bd60637e4798f8aae34d8e3f2102099"
+        },
+        {
+          "d": "2025-07-22",
+          "r": "a33eaf1c98b1cb35f8b7b74998cc17d00e62101ed878e4608163dd764880b06e"
+        },
+        {
+          "d": "2025-07-01",
+          "r": "a4436e63005d8e973f072f190bbfdd34c46030015415987f3acdb42d881af8bb"
+        },
+        {
+          "d": "2025-10-06",
+          "r": "a452c0d843a4752631d03102b5efccee7a1bdbf609eed16162eb048b08e9e3af"
+        },
+        {
+          "d": "2025-06-16",
+          "r": "a46e981e556ce08bd7441de9fd24e93b0fccbe9664de253b0f3d836af3d9d45c"
+        },
+        {
+          "d": "2025-10-01",
+          "r": "a58a6dc017099934cb79f450e17747744afaa34cae2d15f810fd9bb0866eef56"
+        },
+        {
+          "d": "2025-06-12",
+          "r": "a65ce9a75022af35e9453de189ac61e9898f74ea1aa4b8a31aca38f7573279c8"
+        },
+        {
+          "d": "2025-11-28",
+          "r": "a696b0e4c17d9455027f7f635b69d138b449071f9a269d7fce77b54197eac652"
+        },
+        {
+          "d": "2025-06-20",
+          "r": "a76ad5a0df97190f0d53d652033712f9e02a3d909121e6ebd9511e85bcfa5b8c"
+        },
+        {
+          "d": "2025-01-21",
+          "r": "a7f04b9052ad372efb4ec86482ef5fc90fb42c8ad596c676c68ff83620084324"
+        },
+        {
+          "d": "2025-10-03",
+          "r": "a81d92eaf1dc7f14197ead02162a16a7b17d0bc38fbe4970fc6a56c9742da00a"
+        },
+        {
+          "d": "2025-07-02",
+          "r": "a85227c2ff3ac0d2f2da8fae5a85f474f1d8f14c116529279667363f0a550084"
+        },
+        {
+          "d": "2025-12-12",
+          "r": "a876daf5475f65d99feb104a13900f8fc623f3b9102716713eab5a5402f68fb8"
+        },
+        {
+          "d": "2025-09-22",
+          "r": "a9b9469825d5ae0ab173f8860794e94924a1d99b432e1cccf85b90d8b54f4729"
+        },
+        {
+          "d": "2025-04-22",
+          "r": "aa0cd5dd657f3196cfaf097d5a732afc631e7492fc658774e84a21c5acd5c389"
+        },
+        {
+          "d": "2025-08-01",
+          "r": "aa25e9e75b202867fbe8a403949eae7b29b42808fa72f78512dd20161a4e619d"
+        },
+        {
+          "d": "2025-07-30",
+          "r": "ab5d34a40c0a2664cbb1a4d9a0f6af4b2605af4653cd7fce989e8a5f409a35c1"
+        },
+        {
+          "d": "2025-05-30",
+          "r": "ada3af69f99ca79b94723baa86105737136d141c670d18cf1e2763394b7849b0"
+        },
+        {
+          "d": "2025-05-27",
+          "r": "ada4627c41b01372c5f36cc73c5f442418aa05c19b6b86f7f1e864e10b0118fe"
+        },
+        {
+          "d": "2025-12-02",
+          "r": "ae9645dd420ef452ab28778928aa4a61ff84c7b285c4f7681689ac19cfe8b5f0"
+        },
+        {
+          "d": "2025-09-18",
+          "r": "aeabd1b14228ee9257eb83469ae736b06a846300295dcf5d7620e538d170840c"
+        },
+        {
+          "d": "2025-07-18",
+          "r": "af0571ea93c752d134b2cfe30c6db5d155ead50fd0fbdac6a149468a7b5f7d14"
+        },
+        {
+          "d": "2025-07-08",
+          "r": "af30d8f99acb36a9cfbb704bae599f23428a4c789abf674b71ed3d0ba86fc6eb"
+        },
+        {
+          "d": "2025-07-10",
+          "r": "b18c4120b7ecc2c5911b7c267c3b40a1187b93a14d29bc2a2a8d7dd183fa9c79"
+        },
+        {
+          "d": "2025-12-04",
+          "r": "b1ed0fee272a0dd0af7b7e9baa4d14005d0f5538847359d008bf1aafcbefd8d4"
+        },
+        {
+          "d": "2025-06-18",
+          "r": "b1f07fc9dfe8a2073a8fe4f617dc2aed812b815aa1d46eeea8a6c697920f9c42"
+        },
+        {
+          "d": "2025-03-10",
+          "r": "b2cdcdace091341e0a59c33bf5214ee3b3e1344bd685ce17902f98982489a5d8"
+        },
+        {
+          "d": "2025-05-09",
+          "r": "b698549e74e19f3348b4d6808703c1a0f3a2ea5395630f190ad92e9745327aea"
+        },
+        {
+          "d": "2025-05-13",
+          "r": "b6d8ff231e8488e735a073a802a9404f4e54561d2cefb7a2674771ac253aa66b"
+        },
+        {
+          "d": "2025-12-23",
+          "r": "b71ae48e9e3e02637ef7d52ce2626e99c4baeff1c17a3921c569ca0edc6e9819"
+        },
+        {
+          "d": "2025-09-15",
+          "r": "ba394454fcb0a7a12c997bb4e60da28f130db0f4c089868c06ad5e49e36f1c6e"
+        },
+        {
+          "d": "2025-09-19",
+          "r": "bbd241e86a5463c51d134eaf1932b926a06f0ed981788346a1823f74649b0892"
+        },
+        {
+          "d": "2025-04-21",
+          "r": "bbe3d97f10496316dc055ee48c8098d4dcb3adf1154271543a34d7521c35210a"
+        },
+        {
+          "d": "2025-01-20",
+          "r": "bc2bbe3559555330f12c104a814ea9490d76d83011025da067ee8383a938276c"
+        },
+        {
+          "d": "2025-12-09",
+          "r": "bcdec5feb4698fb09532d10a7b935439d38d3ad2faa33cd17cc0004fd1fea86b"
+        },
+        {
+          "d": "2025-03-18",
+          "r": "bdab504ec4d0b5be350df0dba606dc6cbae067487da6b701b7a4ebaf512e1647"
+        },
+        {
+          "d": "2025-02-21",
+          "r": "bfb1997347201a76ccefa860b276786f6c1656fb3f40eac39dc60b3466a69f98"
+        },
+        {
+          "d": "2025-08-15",
+          "r": "bfdd6ce260811e7c95ce81a8a20d196636600bfe744416072b9fadc2e78fd12a"
+        },
+        {
+          "d": "2025-08-04",
+          "r": "c0dcc0dddaef9d0642db2fccd90e365e3fa16d881ce7121d836de1fe27a039be"
+        },
+        {
+          "d": "2025-02-28",
+          "r": "c296e7b477734d873755334e8a64d62c2e0522b8177ae394270d22b854b813bd"
+        },
+        {
+          "d": "2025-09-24",
+          "r": "c5f854fa7cad1155de9530c46927196d1199e2cecd50516c4ec294d987cfbf43"
+        },
+        {
+          "d": "2025-09-23",
+          "r": "c78438eda7812aed3d8a373783b903dc29e04f38aa057459ce4e95f19872ccf8"
+        },
+        {
+          "d": "2025-01-03",
+          "r": "c84693fa18f956a7bec4ef943d057f139ef3fb82462b041855b0e3e6b4fc01d7"
+        },
+        {
+          "d": "2025-12-30",
+          "r": "c9bbe3e5c0c561a59b244349299e5131a16cac112cfb5fe6b0ae3fb693c983c1"
+        },
+        {
+          "d": "2025-04-16",
+          "r": "ca97d1566db4aa4f440e979d7ec37729b50b8d084e0a9e0d6fec530fc01f9efb"
+        },
+        {
+          "d": "2025-05-23",
+          "r": "cd9f580d1d7be1c34e2a8eebb565e4768f284f0509a551e19f3f4c265b5255d6"
+        },
+        {
+          "d": "2025-05-08",
+          "r": "ce7a6246191958d819bfc237828143fe4c329e91754871c680dc2ad1c68b1d6c"
+        },
+        {
+          "d": "2025-03-28",
+          "r": "d091732182df90639e44f9c786f40696baf438bbecf5eb5c1104a0d2d595ed6d"
+        },
+        {
+          "d": "2025-11-26",
+          "r": "d0a9d945000d21cb68e97869b25891005348ef3266eab655b58f8ddc21fa660a"
+        },
+        {
+          "d": "2025-09-10",
+          "r": "d15153ada30c2bcdb16eae90a23077789ce2eb740eed90a9a3bf624ad200f820"
+        },
+        {
+          "d": "2025-09-29",
+          "r": "d234c3adaaba144f500416fa9de142904cb66cf3ce2a57500cf7514ab381ea68"
+        },
+        {
+          "d": "2025-02-07",
+          "r": "d27072568e77c4273391dd50be771781c4a0ff415b11d11b236389f687035eed"
+        },
+        {
+          "d": "2025-01-30",
+          "r": "d3a847b1a8d995a6fe6a0ae3dcb98c96d16a865dba6446118152b5841e1e451e"
+        },
+        {
+          "d": "2025-02-12",
+          "r": "d4d6c5c9be3f8bc9b07a51ad526572f6dee5b6fa0ebdc6dcf606b35209b8896a"
+        },
+        {
+          "d": "2025-07-14",
+          "r": "d621740c9a51cfdcc63e7803e4b9fa067e5b4c5064fede736c102542c5b54d04"
+        },
+        {
+          "d": "2025-11-20",
+          "r": "d72c9c70f0a13b1f634d08273e343579c2c0aad7f5e361c2d0a58e94b1f92e99"
+        },
+        {
+          "d": "2025-07-28",
+          "r": "d98196281f720c68101055831e24b216aec64099d110c603a0c54faf81dca493"
+        },
+        {
+          "d": "2025-10-08",
+          "r": "d995f9ef6dc6f79e853b3e2c893a8986ecdab81e590120de31abdd9c89916fd3"
+        },
+        {
+          "d": "2025-09-26",
+          "r": "d9eca931913eb306c4120dde6c8e35b6133214903f53258f45b7433aa266f752"
+        },
+        {
+          "d": "2025-12-31",
+          "r": "da6d2e023eaf9ec7ec9cc155d4ef4794b3a2b4c716cc643558e318e3008da7c8"
+        },
+        {
+          "d": "2025-02-18",
+          "r": "dd4704ec61c79745c7561b0b65d1b92a103b84f1c869472582f7bf5206873d8f"
+        },
+        {
+          "d": "2025-01-27",
+          "r": "de75d1c821c987781171d3adfa35e94371d8f16035113e4838f1119f89479d3f"
+        },
+        {
+          "d": "2025-01-08",
+          "r": "e09a7b56c9d03d5b579933b38bc00ec6f248ed6455cde96aef40ac64bdd1e0ef"
+        },
+        {
+          "d": "2025-06-10",
+          "r": "e14c106f8e4686be469d47b6fffce21ff477c61fc5aa7338f5f05ad15139df6f"
+        },
+        {
+          "d": "2025-04-28",
+          "r": "e2c4507dbe8d636313b5b015438fa43c33a6a06f95fddb00b2962f7fbd7c736b"
+        },
+        {
+          "d": "2025-10-24",
+          "r": "e2c8e0250c0f56c03ea646dc1acb7fe5a3c034a96162b1c7b2fea74ac8ae612f"
+        },
+        {
+          "d": "2025-12-01",
+          "r": "e318422e5fb0398db147198f092db4399e2e63e8e9c9d07e253674a028359fd2"
+        },
+        {
+          "d": "2025-03-27",
+          "r": "e3e9e737bb26959d91145e508022c4653605a9234fffd378967359daf3a0744e"
+        },
+        {
+          "d": "2025-11-06",
+          "r": "e430ef01a91236eae32374a61e011828d3f8157b1f5a175d20066e62647555eb"
+        },
+        {
+          "d": "2025-10-16",
+          "r": "e4f8c3d0dfc079d802f1b79f0d771e924785bd2a6abb1714c5cda0bfe7034980"
+        },
+        {
+          "d": "2025-09-25",
+          "r": "e650abe230ed3d89509fe71d39ca9103cfd54bab1c8074b45483faf3b2965dcd"
+        },
+        {
+          "d": "2025-04-09",
+          "r": "e9e06b5d2d5178f08ceef93679a0723bd59296503f3de1f3ad56547215530f4d"
+        },
+        {
+          "d": "2025-12-22",
+          "r": "eb3a18bd4bf33704cb6ef009688ab35943fed559a2195887d4b1e29d70bfe73f"
+        },
+        {
+          "d": "2025-03-13",
+          "r": "ecd8770178c940ddc222ed4531c8315bb0ae7419fa7cf0deccbff57a25182e1c"
+        },
+        {
+          "d": "2025-11-13",
+          "r": "ee5457df563647b190936d6327d60670eb1a013edc5ace2d289716761b86c555"
+        },
+        {
+          "d": "2025-11-07",
+          "r": "efc16c4db66c0505d701dd70f28e1a3c1eb0e825331c30d25e2a0e808d048957"
+        },
+        {
+          "d": "2025-09-17",
+          "r": "f0b11a3e16bce5639e96752d8dc325d49e60cfdf395a1da22bf5847d123bd2e2"
+        },
+        {
+          "d": "2025-09-16",
+          "r": "f197757bce8194d77420b9b15ceda71e0b759d699539ddd0d2a6f5ced20b7a63"
+        },
+        {
+          "d": "2025-07-21",
+          "r": "f3d6035d3300fa42c96c94a99d60e7e19007e40f21d7362c242f620032485e68"
+        },
+        {
+          "d": "2025-09-12",
+          "r": "f40b5aac70ddfde0bdbab929f1ae58f42959e329fccbbada3e86629373da7f2a"
+        },
+        {
+          "d": "2025-12-08",
+          "r": "f432c0f8f834abbe135dc3dd46ca8647d5556a04e692303bbf17afcd528877f5"
+        },
+        {
+          "d": "2025-05-07",
+          "r": "f47d0bfcd70fbee9177669b20ac8bbc93d1a1a7daeea861baa3b28ae9c571202"
+        },
+        {
+          "d": "2025-10-31",
+          "r": "f4c395d063a380b618703d177f5e459747368c8cef44b07c683d8909b2f15fbe"
+        },
+        {
+          "d": "2025-07-31",
+          "r": "f4e5a27d35e1165f936ffcdeda778f4667e5441bb6020144f86549f2f4e90b55"
+        },
+        {
+          "d": "2025-03-19",
+          "r": "f51b55be79afcb41ca707aea1b36052223294c5d63cd3903ba3dc5d063386fda"
+        },
+        {
+          "d": "2025-01-22",
+          "r": "f6e15957862a3b01bc59a57ffb31c162d8a741ed1135cf2b1cdebaaf3d749204"
+        },
+        {
+          "d": "2025-07-23",
+          "r": "f7e073aa1a874189756ea6106b171afe384fcb566ffe03e3741f919f5f0b246c"
+        },
+        {
+          "d": "2025-09-11",
+          "r": "f8810ec833d5c0ab55f0c8b8c06109c3bf128162b3a81653385632c259ebc65a"
+        },
+        {
+          "d": "2025-12-29",
+          "r": "fb29032c5fed33194659ea1da98860b10d0a8972764ef8f8d576d1b5e371c8a5"
+        },
+        {
+          "d": "2025-08-28",
+          "r": "fbcea760a370d34fb62530cca14f0474e3e630fdc71e30728549672d9381767b"
+        },
+        {
+          "d": "2025-03-06",
+          "r": "fc19b1204756ae82118829c6be692b7a5364ba6b6a0c9233b69832f45fa3af8f"
+        },
+        {
+          "d": "2025-08-20",
+          "r": "fd57fcdee3a6f468d584bb324aefde4b31967a3d56d9b5e5ae2437f2fb4a1516"
+        },
+        {
+          "d": "2025-08-08",
+          "r": "fe7aa18c584f1af9e1b390836d12f6e48d92d0ff5f5644d00745b1b6c0bec174"
+        },
+        {
+          "d": "2025-10-27",
+          "r": "fe7e1e09e20dc6a37e8419090a6c546f9b39f5ad1850bb358ef36a849917563c"
+        }
+      ],
+      "tested_candidates": [
+        {
+          "date": "2025-12-26",
+          "rank_sha256": "00db0f71a5210ebb18513a075c4442b591f9df652bc127672722b2758c2514aa",
+          "summary": "available",
+          "missing_stamps": [],
+          "unknown_indices": [],
+          "head_evidence": [
+            {
+              "i": 0,
+              "ts": "2025-12-26T14:15:00Z",
+              "s": "20251226141500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20251226141500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 3200742
+                }
+              ]
+            },
+            {
+              "i": 1,
+              "ts": "2025-12-26T14:30:00Z",
+              "s": "20251226143000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20251226143000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 4023083
+                }
+              ]
+            },
+            {
+              "i": 2,
+              "ts": "2025-12-26T14:45:00Z",
+              "s": "20251226144500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20251226144500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 4569172
+                }
+              ]
+            },
+            {
+              "i": 3,
+              "ts": "2025-12-26T15:00:00Z",
+              "s": "20251226150000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20251226150000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 4583184
+                }
+              ]
+            },
+            {
+              "i": 4,
+              "ts": "2025-12-26T15:15:00Z",
+              "s": "20251226151500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20251226151500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 5179428
+                }
+              ]
+            },
+            {
+              "i": 5,
+              "ts": "2025-12-26T15:30:00Z",
+              "s": "20251226153000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20251226153000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 4129601
+                }
+              ]
+            },
+            {
+              "i": 6,
+              "ts": "2025-12-26T15:45:00Z",
+              "s": "20251226154500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20251226154500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 4102765
+                }
+              ]
+            },
+            {
+              "i": 7,
+              "ts": "2025-12-26T16:00:00Z",
+              "s": "20251226160000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20251226160000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 5299525
+                }
+              ]
+            },
+            {
+              "i": 8,
+              "ts": "2025-12-26T16:15:00Z",
+              "s": "20251226161500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20251226161500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 4579147
+                }
+              ]
+            },
+            {
+              "i": 9,
+              "ts": "2025-12-26T16:30:00Z",
+              "s": "20251226163000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20251226163000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 5009845
+                }
+              ]
+            },
+            {
+              "i": 10,
+              "ts": "2025-12-26T16:45:00Z",
+              "s": "20251226164500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20251226164500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 4944414
+                }
+              ]
+            },
+            {
+              "i": 11,
+              "ts": "2025-12-26T17:00:00Z",
+              "s": "20251226170000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20251226170000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 4963827
+                }
+              ]
+            },
+            {
+              "i": 12,
+              "ts": "2025-12-26T17:15:00Z",
+              "s": "20251226171500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20251226171500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 5352713
+                }
+              ]
+            },
+            {
+              "i": 13,
+              "ts": "2025-12-26T17:30:00Z",
+              "s": "20251226173000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20251226173000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 4977290
+                }
+              ]
+            },
+            {
+              "i": 14,
+              "ts": "2025-12-26T17:45:00Z",
+              "s": "20251226174500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20251226174500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 4721755
+                }
+              ]
+            },
+            {
+              "i": 15,
+              "ts": "2025-12-26T18:00:00Z",
+              "s": "20251226180000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20251226180000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 5379356
+                }
+              ]
+            },
+            {
+              "i": 16,
+              "ts": "2025-12-26T18:15:00Z",
+              "s": "20251226181500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20251226181500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 4684736
+                }
+              ]
+            },
+            {
+              "i": 17,
+              "ts": "2025-12-26T18:30:00Z",
+              "s": "20251226183000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20251226183000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 5155980
+                }
+              ]
+            },
+            {
+              "i": 18,
+              "ts": "2025-12-26T18:45:00Z",
+              "s": "20251226184500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20251226184500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 4930502
+                }
+              ]
+            },
+            {
+              "i": 19,
+              "ts": "2025-12-26T19:00:00Z",
+              "s": "20251226190000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20251226190000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 5238318
+                }
+              ]
+            },
+            {
+              "i": 20,
+              "ts": "2025-12-26T19:15:00Z",
+              "s": "20251226191500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20251226191500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 4574249
+                }
+              ]
+            },
+            {
+              "i": 21,
+              "ts": "2025-12-26T19:30:00Z",
+              "s": "20251226193000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20251226193000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 3693404
+                }
+              ]
+            },
+            {
+              "i": 22,
+              "ts": "2025-12-26T19:45:00Z",
+              "s": "20251226194500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20251226194500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 5301816
+                }
+              ]
+            },
+            {
+              "i": 23,
+              "ts": "2025-12-26T20:00:00Z",
+              "s": "20251226200000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20251226200000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 3654800
+                }
+              ]
+            },
+            {
+              "i": 24,
+              "ts": "2025-12-26T20:15:00Z",
+              "s": "20251226201500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20251226201500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 4491166
+                }
+              ]
+            },
+            {
+              "i": 25,
+              "ts": "2025-12-26T20:30:00Z",
+              "s": "20251226203000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20251226203000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 4069274
+                }
+              ]
+            },
+            {
+              "i": 26,
+              "ts": "2025-12-26T20:45:00Z",
+              "s": "20251226204500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20251226204500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 3694508
+                }
+              ]
+            },
+            {
+              "i": 27,
+              "ts": "2025-12-26T21:00:00Z",
+              "s": "20251226210000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20251226210000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 3941697
+                }
+              ]
+            },
+            {
+              "i": 28,
+              "ts": "2025-12-26T21:15:00Z",
+              "s": "20251226211500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20251226211500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 3348709
+                }
+              ]
+            },
+            {
+              "i": 29,
+              "ts": "2025-12-26T21:30:00Z",
+              "s": "20251226213000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20251226213000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 3864978
+                }
+              ]
+            },
+            {
+              "i": 30,
+              "ts": "2025-12-26T21:45:00Z",
+              "s": "20251226214500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20251226214500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 5032716
+                }
+              ]
+            },
+            {
+              "i": 31,
+              "ts": "2025-12-26T22:00:00Z",
+              "s": "20251226220000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20251226220000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 3581567
+                }
+              ]
+            },
+            {
+              "i": 32,
+              "ts": "2025-12-26T22:15:00Z",
+              "s": "20251226221500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20251226221500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 3877656
+                }
+              ]
+            },
+            {
+              "i": 33,
+              "ts": "2025-12-26T22:30:00Z",
+              "s": "20251226223000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20251226223000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 4316317
+                }
+              ]
+            },
+            {
+              "i": 34,
+              "ts": "2025-12-26T22:45:00Z",
+              "s": "20251226224500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20251226224500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 3899469
+                }
+              ]
+            },
+            {
+              "i": 35,
+              "ts": "2025-12-26T23:00:00Z",
+              "s": "20251226230000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20251226230000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 3521299
+                }
+              ]
+            },
+            {
+              "i": 36,
+              "ts": "2025-12-26T23:15:00Z",
+              "s": "20251226231500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20251226231500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 3508161
+                }
+              ]
+            },
+            {
+              "i": 37,
+              "ts": "2025-12-26T23:30:00Z",
+              "s": "20251226233000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20251226233000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 3508830
+                }
+              ]
+            },
+            {
+              "i": 38,
+              "ts": "2025-12-26T23:45:00Z",
+              "s": "20251226234500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20251226234500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 3208332
+                }
+              ]
+            },
+            {
+              "i": 39,
+              "ts": "2025-12-27T00:00:00Z",
+              "s": "20251227000000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20251227000000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 3068938
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "selected": {
+        "date": "2025-12-26",
+        "rank_sha256": "00db0f71a5210ebb18513a075c4442b591f9df652bc127672722b2758c2514aa",
+        "timestamps_utc": [
+          "2025-12-26T14:15:00Z",
+          "2025-12-26T14:30:00Z",
+          "2025-12-26T14:45:00Z",
+          "2025-12-26T15:00:00Z",
+          "2025-12-26T15:15:00Z",
+          "2025-12-26T15:30:00Z",
+          "2025-12-26T15:45:00Z",
+          "2025-12-26T16:00:00Z",
+          "2025-12-26T16:15:00Z",
+          "2025-12-26T16:30:00Z",
+          "2025-12-26T16:45:00Z",
+          "2025-12-26T17:00:00Z",
+          "2025-12-26T17:15:00Z",
+          "2025-12-26T17:30:00Z",
+          "2025-12-26T17:45:00Z",
+          "2025-12-26T18:00:00Z",
+          "2025-12-26T18:15:00Z",
+          "2025-12-26T18:30:00Z",
+          "2025-12-26T18:45:00Z",
+          "2025-12-26T19:00:00Z",
+          "2025-12-26T19:15:00Z",
+          "2025-12-26T19:30:00Z",
+          "2025-12-26T19:45:00Z",
+          "2025-12-26T20:00:00Z",
+          "2025-12-26T20:15:00Z",
+          "2025-12-26T20:30:00Z",
+          "2025-12-26T20:45:00Z",
+          "2025-12-26T21:00:00Z",
+          "2025-12-26T21:15:00Z",
+          "2025-12-26T21:30:00Z",
+          "2025-12-26T21:45:00Z",
+          "2025-12-26T22:00:00Z",
+          "2025-12-26T22:15:00Z",
+          "2025-12-26T22:30:00Z",
+          "2025-12-26T22:45:00Z",
+          "2025-12-26T23:00:00Z",
+          "2025-12-26T23:15:00Z",
+          "2025-12-26T23:30:00Z",
+          "2025-12-26T23:45:00Z",
+          "2025-12-27T00:00:00Z"
+        ],
+        "stamps": [
+          "20251226141500",
+          "20251226143000",
+          "20251226144500",
+          "20251226150000",
+          "20251226151500",
+          "20251226153000",
+          "20251226154500",
+          "20251226160000",
+          "20251226161500",
+          "20251226163000",
+          "20251226164500",
+          "20251226170000",
+          "20251226171500",
+          "20251226173000",
+          "20251226174500",
+          "20251226180000",
+          "20251226181500",
+          "20251226183000",
+          "20251226184500",
+          "20251226190000",
+          "20251226191500",
+          "20251226193000",
+          "20251226194500",
+          "20251226200000",
+          "20251226201500",
+          "20251226203000",
+          "20251226204500",
+          "20251226210000",
+          "20251226211500",
+          "20251226213000",
+          "20251226214500",
+          "20251226220000",
+          "20251226221500",
+          "20251226223000",
+          "20251226224500",
+          "20251226230000",
+          "20251226231500",
+          "20251226233000",
+          "20251226234500",
+          "20251227000000"
+        ]
+      },
+      "blocked": false
+    },
+    {
+      "period": "holdout",
+      "year": 2026,
+      "candidate_count": 195,
+      "candidate_order": [
+        {
+          "d": "2026-06-23",
+          "r": "010ceefbbd281734bda8615deb50e6f985dccf02f954cc1ef9d35f6b2af271f8"
+        },
+        {
+          "d": "2026-09-10",
+          "r": "0166f9b4863d518a0084cabad53339b9561d12f5658de22703a9d53dfb7d2c07"
+        },
+        {
+          "d": "2026-08-11",
+          "r": "0197c74ca0d3ec31c255bcf27fc635d1bf6c9545ed49caf0e6da0ae884bf7208"
+        },
+        {
+          "d": "2026-09-29",
+          "r": "02fb3a9d3cb330cfe7222ad2b433b92c4b961b672a611e0ae5ef81b074a27a6a"
+        },
+        {
+          "d": "2026-02-20",
+          "r": "03e7e69e2a4a69bc50a27806bd07f7d60340f292b882364a0050eb1e58f9e4fd"
+        },
+        {
+          "d": "2026-08-12",
+          "r": "05afdedcc8814db1a63a2c9871f4b7ff12017155f0ffee64cb71e96c02be8d88"
+        },
+        {
+          "d": "2026-02-03",
+          "r": "05c5d763a397af38fd5264990ddd48d35a0993bf7694cc089eb392db7b57c0bf"
+        },
+        {
+          "d": "2026-09-21",
+          "r": "07fa208d5e2ee6d3f4ae49ca8da89fd02f07f595532c1a4db70a120694d8f2f8"
+        },
+        {
+          "d": "2026-05-12",
+          "r": "0cbd78776d6d5b0bf531573405c7be3124df13617293ff5f58aacfb6e0590da6"
+        },
+        {
+          "d": "2026-06-10",
+          "r": "0d6bd2a6949a0a24e889a8900c39f82bc1f569906df3876b15cf74a4afcdc48c"
+        },
+        {
+          "d": "2026-05-01",
+          "r": "0ddcd78b8500a9ef200f80eba6faa5542de982b733c4c3093500bc84b91868e2"
+        },
+        {
+          "d": "2026-02-05",
+          "r": "0e713377278a3f64923512061df8c8a81fb081200670bc619e587cec09c6b9de"
+        },
+        {
+          "d": "2026-06-22",
+          "r": "0e8ef3adee433e08082375e37de6ab26ad49fbba55682caa6cd163a085827eec"
+        },
+        {
+          "d": "2026-07-01",
+          "r": "0f13c1a26e469097bab91535010189a9e985c2e84089d153d59439b9a6548e26"
+        },
+        {
+          "d": "2026-01-29",
+          "r": "10319d6fa7b50224c260e0a39f40ed17a57ffbf5898f529861e5f21f6c7e15a5"
+        },
+        {
+          "d": "2026-07-08",
+          "r": "120070a1f69b751456b72014a192b3ea168b3f630e258e6fb2b76b15bf845c3c"
+        },
+        {
+          "d": "2026-01-27",
+          "r": "12a0751c081a5d8f06b58084e97dc993ec02bb9d6a7b0603a54fbc0f46e3c85c"
+        },
+        {
+          "d": "2026-01-02",
+          "r": "12c9db430f9a17b93230b0f63a56313bcd081b6f903cd306f8c918c2da949b2a"
+        },
+        {
+          "d": "2026-03-31",
+          "r": "1521cd412dc73c9a851b170328cc3cd698ff70be7ee32a40d7707d89e1a69203"
+        },
+        {
+          "d": "2026-09-24",
+          "r": "16911c9407938f0c7777f717d94059cc01d4e70ebe5c4ac23b9681866dca9870"
+        },
+        {
+          "d": "2026-01-06",
+          "r": "193cc24360673ecf29594924a49160dcc6a011d2cf59be0cecdc2715a7c5882c"
+        },
+        {
+          "d": "2026-08-19",
+          "r": "1976892bf75c82fc09e16130cc35cb502a2405bc12dab2a22c781a63682d04bf"
+        },
+        {
+          "d": "2026-05-26",
+          "r": "1bb7bc51d52e4d741a17711c066ee70d892e1beeebb8c58b633b3db2f7ed8219"
+        },
+        {
+          "d": "2026-01-08",
+          "r": "1e4727d97d5195b7386276cddb91067e6080f09b5a4cf06198e8603cf656fae7"
+        },
+        {
+          "d": "2026-05-14",
+          "r": "1f514236e9dea515a088b6aa792c8dd2dfb05fb582aa2204e16e7233413eac5f"
+        },
+        {
+          "d": "2026-01-23",
+          "r": "2031805ca590987d6f7fd04105f0466410e87f5f108186795324e9834c9a8ab9"
+        },
+        {
+          "d": "2026-08-14",
+          "r": "2031b01fb509163a2fcd289060816c74b6c645d3800d1f1809707bc3e96f15ec"
+        },
+        {
+          "d": "2026-05-08",
+          "r": "2049760fd896a69220c63a7c5e0dbecfea7057e56a15b22a62573c8a67365dbf"
+        },
+        {
+          "d": "2026-09-09",
+          "r": "2452c0016241dbb5790bd326eab433484e67a573c7c6836808fad33de2595256"
+        },
+        {
+          "d": "2026-03-18",
+          "r": "24702379bf273880701918f2b50ff21328eda8ae73c68a5df67f5d7a1001bbf2"
+        },
+        {
+          "d": "2026-04-06",
+          "r": "27125c9b5792bb9b95f1f929837fc694ff7c9fb8db2b1f0bdaa6c3aa20ca9bc8"
+        },
+        {
+          "d": "2026-04-23",
+          "r": "29182879559df924222ca14d59c380e914c1744913a50ed69768c74c8fd7ac0f"
+        },
+        {
+          "d": "2026-02-18",
+          "r": "2bc06d2e5b8e796c5e439368ba930c3e672100726c41d0ee1b7bf178dbcd15cb"
+        },
+        {
+          "d": "2026-03-06",
+          "r": "2bdf2f7b2928112d4ce2cac30a7eab6c7fc147089b401237d6d9e7bee8a3d559"
+        },
+        {
+          "d": "2026-07-30",
+          "r": "2ca3899a280738e7b1bbec163c0be6d0262642a46e73c76a997103f5e5cc2f70"
+        },
+        {
+          "d": "2026-01-28",
+          "r": "2d49886d55f90b73f8b56437c1807bd5d21f27f0b757e00ac2da84b1a3665590"
+        },
+        {
+          "d": "2026-01-21",
+          "r": "2d5d843fba2a1bb0ff3d2f42c6a0ad6c8069f2a8619f409fac5b4dc624ee772c"
+        },
+        {
+          "d": "2026-06-17",
+          "r": "2ee8b1307d2ad4bb89e897ee7f349874f397f072b8baa78bd0970d1291afa2b5"
+        },
+        {
+          "d": "2026-01-26",
+          "r": "30ae0512d9098831055a93fb438bfeaad98323ffc72aa1b86150f3cb556deac1"
+        },
+        {
+          "d": "2026-02-09",
+          "r": "31fb2257d9e7f2cba24dcc07b2a533e7f294e02a7b8e8ef95d01ee82c8f97eca"
+        },
+        {
+          "d": "2026-03-25",
+          "r": "32e96e0fe0d498fff744ed1e3c4a0493c6dfc05a1d652f1574e728cd1a6fc02e"
+        },
+        {
+          "d": "2026-01-09",
+          "r": "3410c68fc640ade3986abdd2ddc3adfc32b54be38102d6f1beb58bfbdff86a92"
+        },
+        {
+          "d": "2026-07-09",
+          "r": "34b0383bf446305751324f2cfb8adf7eff93a351ce519ccf2b6c94fe81ac7a9f"
+        },
+        {
+          "d": "2026-05-28",
+          "r": "34f970d1012f19d041bd01c69d40821996c88baa247ce8b952ecea0577a52319"
+        },
+        {
+          "d": "2026-07-22",
+          "r": "34fab99d273aae508ce61ddf6ba8023a3e1640ff123d6e4aeb9ef6e18c0ae177"
+        },
+        {
+          "d": "2026-07-24",
+          "r": "3707fb33559ea9f8fcca081a2c88056e7b5b79468698864def46d6223e4e2712"
+        },
+        {
+          "d": "2026-09-15",
+          "r": "388823be8ec129ee8afd59c7444c91999f33929c335b33866e89b28fb79e902e"
+        },
+        {
+          "d": "2026-04-24",
+          "r": "38d77e217f14e4e1a5d8e882d0dd5c1b118f8575e0d7aa8a2981b072a5475c95"
+        },
+        {
+          "d": "2026-09-16",
+          "r": "38fa89b107c73b5ecee6a5de33880aade2308a4c4350bdb1e7e8eb434d01fa39"
+        },
+        {
+          "d": "2026-07-02",
+          "r": "3a8f246440b83ce6eccf27b77487c433e9c503664a5a7eabf62ad8044e705b41"
+        },
+        {
+          "d": "2026-08-10",
+          "r": "3cb69867ead0183db7c708c29874c645083e6bdcc12628076d10bdb6b744ca87"
+        },
+        {
+          "d": "2026-05-05",
+          "r": "3f32cc565d2a1ebb4168e0839bf670136cfff7d3771e1acdf60a87370a03c7ec"
+        },
+        {
+          "d": "2026-08-05",
+          "r": "3fc1c2db7595bd3acb9bcd202ec4afc82852702b258d61357cce23be3bc381fb"
+        },
+        {
+          "d": "2026-02-27",
+          "r": "4081d651a66a2325ef56b97d0c76e1aa8b02b5d0c7163b47f08c2d2265de2b50"
+        },
+        {
+          "d": "2026-06-24",
+          "r": "42060c46317ff266b6582952da700f412078bc233cac2fbc7dd99ad15f22a456"
+        },
+        {
+          "d": "2026-03-10",
+          "r": "486f7ad222c05015d7d19de73ebd3585349623d97755be4a9dd28a60b41fc310"
+        },
+        {
+          "d": "2026-05-21",
+          "r": "4c0a8e13cd521e031e11cc457316687bcada074c0a2ffd950e347909e67225d3"
+        },
+        {
+          "d": "2026-09-04",
+          "r": "4c35be416f7a0139c5467707c598305abb2612cf11a2850bcd80009158066ca3"
+        },
+        {
+          "d": "2026-02-11",
+          "r": "4d2361d18c3abfaca016703f0e9be6f75a94cb37f44e52d238d5675318ded061"
+        },
+        {
+          "d": "2026-08-25",
+          "r": "4e322f1ee19a7fcc4609069dbd8caaf536c8efb9d27cd87fbccaaecdbdc0a5b7"
+        },
+        {
+          "d": "2026-04-07",
+          "r": "4e4eab9977cc8b51eda5f8177d34d03a9cb4e1e47271db302abc539de3902b43"
+        },
+        {
+          "d": "2026-09-25",
+          "r": "4f2f4cdd573279563d523330fb1880a3fbb7320fc0eb95b210924f53c405af2e"
+        },
+        {
+          "d": "2026-06-02",
+          "r": "50648cdfcb30cfa0e56c60175ba006bd5a9641296defd83ab919485a7327bb45"
+        },
+        {
+          "d": "2026-07-16",
+          "r": "52576643be41e07fe94bd9b83e710292818fbf7a7317d0bf5235ea4932c45d20"
+        },
+        {
+          "d": "2026-04-02",
+          "r": "53c7749d93fe1e7f578e04741abaa72f1f29e06859815963bd7069d6f1748d04"
+        },
+        {
+          "d": "2026-02-13",
+          "r": "57863b24c702f73d223b34ccdfb6c9965e947ab0916b99dbb964a81661e906cc"
+        },
+        {
+          "d": "2026-01-16",
+          "r": "589f0abb91c09aa5d2a73f2feb2e1d6216dce65f9f9261467e42905a542b9af9"
+        },
+        {
+          "d": "2026-04-03",
+          "r": "5d78797118ded4c0f5772aa8628d281e70350aff471f7148c054af27d3c72b1f"
+        },
+        {
+          "d": "2026-08-31",
+          "r": "5eaf294037890e6f8f27a081c1e7df9a28a8a3a8854a9b79a7803c7d4758d18b"
+        },
+        {
+          "d": "2026-06-08",
+          "r": "5ebcfeebde08a801583c211b67e9ec4ccdcb9fa98cff0745e4f0c0e4440de287"
+        },
+        {
+          "d": "2026-04-09",
+          "r": "5ef2bf5aa19955ac221f3e67e3fd1581750829e1b20718f37154e979a95cafa4"
+        },
+        {
+          "d": "2026-09-14",
+          "r": "62cb8371fb50c26748b1a500cdfa025158f30d7255aa5567c6c5828a83a019f5"
+        },
+        {
+          "d": "2026-08-26",
+          "r": "64531300c342292b50d96f38d08382fd826e70e815743c4719edc8b139297304"
+        },
+        {
+          "d": "2026-06-30",
+          "r": "64b8c609d019eacc7a1c1c452934d933bfdc657fe2f36acd5131713c1ff8351e"
+        },
+        {
+          "d": "2026-06-19",
+          "r": "658b30fbe5303b05f5f9dddbfd5acc91c0419f9acb6202917098ad8b1dca8e24"
+        },
+        {
+          "d": "2026-06-15",
+          "r": "65af7ea1725a8895ed28f4ab87ed4533232e44fb540f766e5a011f9cdaa6e64e"
+        },
+        {
+          "d": "2026-04-21",
+          "r": "66f37921cfbfa78b040c4fceb87c889c5a92fb949cce76a5c296b8de919dd9d4"
+        },
+        {
+          "d": "2026-02-17",
+          "r": "6762796ee0bfaf68c45bdb62ebd7af857e88951c1570cc43161a230d10b7736d"
+        },
+        {
+          "d": "2026-05-20",
+          "r": "67c2a6d4a66e16335033e325df12e82fb72383b4acbcdb745dc24c645198633c"
+        },
+        {
+          "d": "2026-05-25",
+          "r": "6833815957ac5a452e41e233657d810d105dda1a7981e34c8dc443e564045020"
+        },
+        {
+          "d": "2026-09-17",
+          "r": "6aac83752fd28c4963b8e49968b3e65db40eab02f2e9865c2b29b04a157134ca"
+        },
+        {
+          "d": "2026-07-15",
+          "r": "6d263b8d942f2edac5d541c4927ba8a8cdf26f84f7f96e421ddc4bae708bc7ab"
+        },
+        {
+          "d": "2026-09-03",
+          "r": "6fd7139552a94038c84dd642cd93e7a8bf728a7d06c6f671be176967578298d2"
+        },
+        {
+          "d": "2026-09-08",
+          "r": "70a9a0848e6854a8629e0464ceed2299906cea17404021d0d83e394c7959ae77"
+        },
+        {
+          "d": "2026-04-14",
+          "r": "7173843e07bfe784272bf0c6439c6ec05b3010195245c28e8319e51ce945eefb"
+        },
+        {
+          "d": "2026-09-18",
+          "r": "71d07fb1d45e4bf4971f7409ffed0382f5415bd460a90e744186c58cc897c494"
+        },
+        {
+          "d": "2026-01-05",
+          "r": "74698d8ce06754413901bfc792049591c88ea7528c43c3f4facbcf912b0168e3"
+        },
+        {
+          "d": "2026-01-15",
+          "r": "74c05fa6506cbfd2f8a22664a4c845d3de799eac39da2d3f9fab45d15f1834de"
+        },
+        {
+          "d": "2026-06-01",
+          "r": "76824b62dc1b5445916efee326cecc9c617389756eeb1d3cbdc0eedc24b1e73a"
+        },
+        {
+          "d": "2026-08-27",
+          "r": "7769d993529e39f5feb3e993b5a0a29b30baf79a07e579b4a148a6f8a5fd8049"
+        },
+        {
+          "d": "2026-06-26",
+          "r": "77b7f783f358df61cf9bd62d963e9f357e2f2efc5c29ef98b078df574bd66750"
+        },
+        {
+          "d": "2026-04-10",
+          "r": "79eb8b39af677f43a0d542df28a6b5fdc37b62517076d37a5e6aba195d8feea2"
+        },
+        {
+          "d": "2026-06-18",
+          "r": "79f43142023433efbb53a41f3905870125419cc4204687f8b887ad7223839290"
+        },
+        {
+          "d": "2026-07-10",
+          "r": "7a196ea7aaa9613f4a4c05a41ef52520f9a8a95daff6762f293c726575ab28f6"
+        },
+        {
+          "d": "2026-02-06",
+          "r": "7b7cee01b2deb102f8b453914e475fdc259df89de9232d59aaca4612578ab43c"
+        },
+        {
+          "d": "2026-07-06",
+          "r": "7cb9c7853683a87d8211a2a2c2d25b0aef6879e41e211d75d2ea08f86ecf8b05"
+        },
+        {
+          "d": "2026-08-21",
+          "r": "7da24913a55c260a00ad1dfb0176cc1639654a2247a884928b58958c1e8d6b47"
+        },
+        {
+          "d": "2026-05-22",
+          "r": "81d207154e96d34b0cb804ccda9a3b6ca9d6dc7b7c316519336c31f250d26d13"
+        },
+        {
+          "d": "2026-03-17",
+          "r": "83336b90cd4adb2221df8070c8566f683e2f0445b67bbaa98e60051ab5e6ec67"
+        },
+        {
+          "d": "2026-04-28",
+          "r": "8380d6babad545dba5bccd06618619dd07c82bd4badcae929c1170dc07be742c"
+        },
+        {
+          "d": "2026-08-28",
+          "r": "841c1c03548c07bbbe0e1152f36e91f5d7b3f44843475bed4f84f457fa5841fb"
+        },
+        {
+          "d": "2026-08-07",
+          "r": "85387a78c2d9023383cd716b7d5fbeb7e2e4f0bf14a02c449a25944332c47b91"
+        },
+        {
+          "d": "2026-04-17",
+          "r": "8556b3a9fcd82945fe148fb83a74d772142a266d1e6e383932cbfa0c68355e92"
+        },
+        {
+          "d": "2026-05-29",
+          "r": "85af8b1e7a370ed2d0ce0a864e055846ac0b6a06429be36f2463b2016f3aebf6"
+        },
+        {
+          "d": "2026-06-04",
+          "r": "88440d9bc28f8774d12bbb287b3ed8bfc688d90f505fe2c1d93784a17ba0b7fa"
+        },
+        {
+          "d": "2026-01-12",
+          "r": "8b363bbb2025fd2f4f2745c2cffde474552230bfb8ea2469c31a3134c6cfa13f"
+        },
+        {
+          "d": "2026-04-01",
+          "r": "8d02ba700699eeaa9f9a86acdeea18078c6a759dff2178b7311215de5fa137ce"
+        },
+        {
+          "d": "2026-08-17",
+          "r": "8dee114d7befed85cfad325eed1d1e5be3591c346cc4ddb07c49be9794320c9a"
+        },
+        {
+          "d": "2026-06-12",
+          "r": "8e3bedb7a175e36625e965e7a5f5a31cf044bff06dcb6c614f9667f4f354a3eb"
+        },
+        {
+          "d": "2026-06-05",
+          "r": "8f44d58cda8845067217f6a185cc59d64b4165b6ed4537bab57d93065ebcccfb"
+        },
+        {
+          "d": "2026-09-11",
+          "r": "9203e2e75489e0b42d6a00b92ae8b64759b4c1014184ff25f0935cd1817619a7"
+        },
+        {
+          "d": "2026-05-27",
+          "r": "935245c65d634a685ecf0e26d5208dd6f533f51d2d030708d3cec3808f5c7d5f"
+        },
+        {
+          "d": "2026-08-04",
+          "r": "94236ecf46af5615a8d3884848cd8c3897503652967da11715f12e246547e166"
+        },
+        {
+          "d": "2026-05-07",
+          "r": "95245d9c288b75e80739003c82a98cbd5d3ae053839c1550628f7a403856a1f4"
+        },
+        {
+          "d": "2026-04-16",
+          "r": "9c40f51327e9a197f847dba142ccb5853f54e4d177a35dd378410e48c39bfdad"
+        },
+        {
+          "d": "2026-08-18",
+          "r": "9cbf4161337c351732ae22eb574fd070b1c95336148664893e7ac0b1757844d0"
+        },
+        {
+          "d": "2026-03-19",
+          "r": "9cd8f85a2eaee9533d9965c4192ced397d63a85e25d99fd165127f483fa2d3a3"
+        },
+        {
+          "d": "2026-07-23",
+          "r": "9d3097e96d700dd3a514701569e927585d9b431ab7aeb282b36dd9c875afdaa5"
+        },
+        {
+          "d": "2026-07-27",
+          "r": "9f9197795da21cf4637fe2ced9fed6c279cb851b79662a86539187fc36fffc37"
+        },
+        {
+          "d": "2026-07-17",
+          "r": "9fef0424832a7bc0eb264a79058dd3b28e5f8ac67270dca656718911a3cadbde"
+        },
+        {
+          "d": "2026-03-23",
+          "r": "a1675829b420a3a6da9fc6e1dbbfd0fc4ff20c9e8243e68712df89283a2c234a"
+        },
+        {
+          "d": "2026-06-03",
+          "r": "a2e2cdef7bc25b710440dfd2656461400fac7909da815c47367cbddd1a67a584"
+        },
+        {
+          "d": "2026-06-09",
+          "r": "a532c24fb03f01d5fe2ad4b6a390b9d1b0a92e2a193ac58b00ca7d44ce0f1ffb"
+        },
+        {
+          "d": "2026-09-23",
+          "r": "a54b468571018d9a9ffc2b13c60616b954aa9e739b597bf8456aa70f5524af16"
+        },
+        {
+          "d": "2026-09-28",
+          "r": "a592c91685dee5c5ae396339670f00bcd13877558f43547930f24dfce3bd19a4"
+        },
+        {
+          "d": "2026-07-03",
+          "r": "a901c2893e6a8e167c5b7f0b5d6bfa13d77b839f40d087fc28a93ba9aa4502df"
+        },
+        {
+          "d": "2026-03-12",
+          "r": "a9d25cc697238cf67d9ef444f0a101b7d82cf78b4ba9b298570399848e6801e2"
+        },
+        {
+          "d": "2026-07-29",
+          "r": "aaab6e2ce00cce1f448cf2f6c711f3954a8b641f64a6614ac48a02272fa0445c"
+        },
+        {
+          "d": "2026-04-27",
+          "r": "ab1575e4bccfdc4642a09921bc51b088e0de6ee680a363f6cf26e5ccaf19ddd5"
+        },
+        {
+          "d": "2026-05-04",
+          "r": "abf77d135dfa5a56a382066897d3841f66761cfb80bd72befbb42ecdf581ad17"
+        },
+        {
+          "d": "2026-06-29",
+          "r": "ac1736d4a36e0dc2bbe4819385c061a1aa92d54d2df394d0935d7939285f26d5"
+        },
+        {
+          "d": "2026-04-20",
+          "r": "adad9df948b5ea6feb94253dc6666b9eff8c4f520f9cc49d0dd2e2f16bdc80a2"
+        },
+        {
+          "d": "2026-07-20",
+          "r": "b0a3fe4dfa2d5744eb8c3f3f576ef4fb1646fb84cdfc945d56f45639edbcaa8e"
+        },
+        {
+          "d": "2026-07-07",
+          "r": "b0d9aaabba7108fc5234033e56cb03402388392bf7d419ffab07fa618b038510"
+        },
+        {
+          "d": "2026-07-31",
+          "r": "b242403f7aa65d400b1e7504d846084aecf1bd0ef565b362196d2007f275d404"
+        },
+        {
+          "d": "2026-02-19",
+          "r": "b5d5e2e2cba05fb6a8554c62f0e484e00ce11ed53d66412f1ab4978f3ed17497"
+        },
+        {
+          "d": "2026-03-16",
+          "r": "b68b555d2ec95d61d3fd8238f011379005cebe6f4e3ea870a3cd03b6d91eac43"
+        },
+        {
+          "d": "2026-08-20",
+          "r": "b6d783ddfddd4e7d6b6a0caaa2d9ca7b4eba77ad2ba07114f4673b68b7ecf09e"
+        },
+        {
+          "d": "2026-04-29",
+          "r": "b6dbfb5d0c48bc98df9a4d4b41e6f42c7f78dce98a681d5a434857c3fefca462"
+        },
+        {
+          "d": "2026-05-13",
+          "r": "b7b71707d4dc79144bda25ddb172ec8b91aa8c685de25623a6736af3438aa494"
+        },
+        {
+          "d": "2026-07-21",
+          "r": "b7c8da2ad7a602826719ed87f6bb0a8968b815b1768e889208f7927edecbbfe2"
+        },
+        {
+          "d": "2026-05-11",
+          "r": "b8fae5e24c5703a625d9cf1ffcf20ddc260fb7faad2f3d25fe472d51a4ae15f4"
+        },
+        {
+          "d": "2026-02-12",
+          "r": "b9a44a6c0a79b22d547395d9ad9ff24e3037e9767bc2a7374754886633f98af0"
+        },
+        {
+          "d": "2026-03-24",
+          "r": "ba38858351afe2870bfbdd8be77b453f806b0505dfae62369ee464832f48e799"
+        },
+        {
+          "d": "2026-02-02",
+          "r": "baccde1b0c12afca1fe25313940d4023952ef0f54d52ad8e0310f813adfa1533"
+        },
+        {
+          "d": "2026-09-01",
+          "r": "bb5bd9914c6023bb865caaa73d3f80f6f1e5688e39991ee1c93b8db238a8ec30"
+        },
+        {
+          "d": "2026-09-07",
+          "r": "bc88bca3ffd57521c726c74bd1aae50d9f9b9d3c6b5f3053715c72cbf05f40a2"
+        },
+        {
+          "d": "2026-03-20",
+          "r": "be22f41fb12fb5b2e112f950c0c833ec4cf6f5e52d30da0d91e7c87416cb6c57"
+        },
+        {
+          "d": "2026-01-22",
+          "r": "c09e0891ff250a0a31235811eae422e2badde9015f5fd327bf3dd42d35d3de61"
+        },
+        {
+          "d": "2026-06-16",
+          "r": "c34902601ab13c7f9efd6dafa0e05c7fa5cc2bbc61b96b1072069e95037b62a9"
+        },
+        {
+          "d": "2026-08-13",
+          "r": "c437ff6668336d67d986500d1ab7fdd9f397d0d74ff30f78836b9895cc9969bb"
+        },
+        {
+          "d": "2026-08-03",
+          "r": "c4fc2a12d0ebe8f5e55c0f33f392043c5b3a42d4089e11f0f031c76530371867"
+        },
+        {
+          "d": "2026-03-11",
+          "r": "c60a8ab1aa8d37d6e11766d725f7abf280ab7764285e4b7cb72b74a0f6efa85a"
+        },
+        {
+          "d": "2026-01-07",
+          "r": "c6f64cdea4863c9b7426ca87da602ac05d2ac08fb3d4bff5b3ee7f05e8273ca4"
+        },
+        {
+          "d": "2026-03-13",
+          "r": "c7b5b3bbc584d84b986bc385efee5aad5c971a5e1af9234bc1125d2a6bef5dce"
+        },
+        {
+          "d": "2026-04-13",
+          "r": "c808827a56b500cdaad8d5c3085ce4bb4cc8455680e86c442f314ecdcd27e4e6"
+        },
+        {
+          "d": "2026-05-06",
+          "r": "c8edd42a06ba570e51a5956ca54f4610e7d2709c87b69a54d590f79990326b8c"
+        },
+        {
+          "d": "2026-02-26",
+          "r": "ca3f64908fdc7e9309a3939631c31ee3247175a2fe591d9b02cdb50b2beffbf1"
+        },
+        {
+          "d": "2026-02-25",
+          "r": "cc48d5a6a3541d7a31bec59123a5b4aea04915a30b2c81e214da131e471e9454"
+        },
+        {
+          "d": "2026-05-19",
+          "r": "cc61a74d46e5d7e932151e6f49e01aa9c8daf2f0d92eab49e973eb1368ba9c93"
+        },
+        {
+          "d": "2026-01-20",
+          "r": "cc6b2e82d1a15556a9f5b4ba92439c6c724ffc3c129f3ae2c39f450c8104cf96"
+        },
+        {
+          "d": "2026-01-30",
+          "r": "cf503f143fe1c81ee71b14e5befa3bf2afedf563fe68aeb16fb5f6200faf5914"
+        },
+        {
+          "d": "2026-07-14",
+          "r": "d2d910aa335179480f243fb2c6a64d293144126200bde2224d87ee6ea97216c2"
+        },
+        {
+          "d": "2026-03-26",
+          "r": "d3ee3d8936a4ab3372c7c274a2e66187844f9834db295a83d88691daf05dbc4d"
+        },
+        {
+          "d": "2026-01-13",
+          "r": "d746aa162501e839a5f3aee1273b5c07c73a90389e0490e2739ca027a21f0edf"
+        },
+        {
+          "d": "2026-01-19",
+          "r": "d79e63cb1debd58933e4237a2aa905f7e4ce3bfc6183626aa2c258267beac62d"
+        },
+        {
+          "d": "2026-01-14",
+          "r": "d8f3e5a5bd347eae79702fbc7e6826ef8a12758edad06b30c7ba87ea357f1c8a"
+        },
+        {
+          "d": "2026-03-30",
+          "r": "d964ff2370d6214090fce0bad4aabd9eeb8b1cc1a36c98c30cb27cb64b07f783"
+        },
+        {
+          "d": "2026-02-04",
+          "r": "df8caba803e81b84cc9ce174b4300224a85d148d8758b1f15d5987c2499d8e20"
+        },
+        {
+          "d": "2026-04-08",
+          "r": "e042b00140956146379fccc38ebf14cffbe2fc26049060b3eb24666ce555ab92"
+        },
+        {
+          "d": "2026-02-10",
+          "r": "e0869278aad0b89153b393f9c0970de6c1723776a883ea75f4b7733a01bce370"
+        },
+        {
+          "d": "2026-09-02",
+          "r": "e2ae713e0ab1ce1a3f6b42094ea2257a31ba2a6c3fd8326ef2093a2d70236c2c"
+        },
+        {
+          "d": "2026-08-06",
+          "r": "e3efea85e193dbd557395c2ee3b41ede3fbf4eed13ef842add80127868a2d07e"
+        },
+        {
+          "d": "2026-03-04",
+          "r": "e427753998ccd2e8ee42e261af65fd441b422f814f7a46c4e696dce02fbf754f"
+        },
+        {
+          "d": "2026-08-24",
+          "r": "e4bfbd5641d6a3faddd692896898f4d3ec92f126c28966ed5abc2d917913388f"
+        },
+        {
+          "d": "2026-02-16",
+          "r": "e52a0bef9811fb2a3d956e83f28c395f3e8a090e47b6f90a2f7e0701f1551694"
+        },
+        {
+          "d": "2026-02-23",
+          "r": "e6dc14f3701387f2952697283f92002251768bfef37ab0879098e140fff61573"
+        },
+        {
+          "d": "2026-02-24",
+          "r": "e7469fae9032ae63b433277f251fba37f3dd9338b6db673c5ed3c4c6707ed6a5"
+        },
+        {
+          "d": "2026-05-15",
+          "r": "ea0a2fc56378192479ddd1fd903bd2a6c665b8173b02f92a9540d72f220e4118"
+        },
+        {
+          "d": "2026-09-22",
+          "r": "ea4898542cc732df46ee89cc7d1d81d570922be1f0857346f8bd99864370fbc4"
+        },
+        {
+          "d": "2026-03-02",
+          "r": "eb0b5d6d8f842d65e604d1a8e5c306b68a1fe57304d010284b851ab82783de13"
+        },
+        {
+          "d": "2026-07-28",
+          "r": "eb206b486d0d3fcd7ed7083c1470aa02edbc6f738f15b9ae4e679dc6bd4870ff"
+        },
+        {
+          "d": "2026-03-03",
+          "r": "eb6e634d9f567b8dfda27163d563dccaac76824f42b73a231acca43347eaa16d"
+        },
+        {
+          "d": "2026-04-22",
+          "r": "eb7de02675da63d1a9107ea35c82128f9af87ec3525586054c21ecfb68b53c5b"
+        },
+        {
+          "d": "2026-04-30",
+          "r": "ebdb619ad3759947bf7a11b7ba330904e43d86b132edeca1a2e30896e37497b5"
+        },
+        {
+          "d": "2026-03-09",
+          "r": "edb0aab960d65f026f4e216367eaa394720ae9821df07bf905a1ed79b5e9626f"
+        },
+        {
+          "d": "2026-09-30",
+          "r": "eeb78a814db5a5b7e2dada9de7050e6f547dfaee148fb77e9d1d7a0d4aafd2bc"
+        },
+        {
+          "d": "2026-06-11",
+          "r": "f13bf2489467433785361f6128374cf19b456136f2368f65556530a4930c3790"
+        },
+        {
+          "d": "2026-01-01",
+          "r": "f33b99125f45b22c6ab7619b7d87fc6137d2bedaf0fbe4e3189b40de00c1bda0"
+        },
+        {
+          "d": "2026-06-25",
+          "r": "f976723ef918eb4a26e4c13814ae1c334f47218405055e3e09f82b15b70fdfd5"
+        },
+        {
+          "d": "2026-04-15",
+          "r": "fba1c7e750277df87a45734d65acca1ac2148c62d790954523302708faf74f79"
+        },
+        {
+          "d": "2026-03-27",
+          "r": "fbd5b8f6440c0840dc958c26c2f3fc55ec9870fc69cf3018062376b866d0830d"
+        },
+        {
+          "d": "2026-03-05",
+          "r": "fdb7ad729bbf1fb9239cf5a69f1b0407bb271086de2ff8569d69dedd18ead696"
+        },
+        {
+          "d": "2026-05-18",
+          "r": "fea777e6cd1faab147327e22f77ef85f5de1098b66b383600728483010d1ee78"
+        },
+        {
+          "d": "2026-07-13",
+          "r": "ffab37606a04150da8c5acc20fb3a75c0c553586a332dfef5b711c3a75a0f92a"
+        }
+      ],
+      "tested_candidates": [
+        {
+          "date": "2026-06-23",
+          "rank_sha256": "010ceefbbd281734bda8615deb50e6f985dccf02f954cc1ef9d35f6b2af271f8",
+          "summary": "available",
+          "missing_stamps": [],
+          "unknown_indices": [],
+          "head_evidence": [
+            {
+              "i": 0,
+              "ts": "2026-06-23T14:15:00Z",
+              "s": "20260623141500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20260623141500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 5377356
+                }
+              ]
+            },
+            {
+              "i": 1,
+              "ts": "2026-06-23T14:30:00Z",
+              "s": "20260623143000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20260623143000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 5409498
+                }
+              ]
+            },
+            {
+              "i": 2,
+              "ts": "2026-06-23T14:45:00Z",
+              "s": "20260623144500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20260623144500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 7345771
+                }
+              ]
+            },
+            {
+              "i": 3,
+              "ts": "2026-06-23T15:00:00Z",
+              "s": "20260623150000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20260623150000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 7157551
+                }
+              ]
+            },
+            {
+              "i": 4,
+              "ts": "2026-06-23T15:15:00Z",
+              "s": "20260623151500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20260623151500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 7124943
+                }
+              ]
+            },
+            {
+              "i": 5,
+              "ts": "2026-06-23T15:30:00Z",
+              "s": "20260623153000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20260623153000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 7115984
+                }
+              ]
+            },
+            {
+              "i": 6,
+              "ts": "2026-06-23T15:45:00Z",
+              "s": "20260623154500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20260623154500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 6986181
+                }
+              ]
+            },
+            {
+              "i": 7,
+              "ts": "2026-06-23T16:00:00Z",
+              "s": "20260623160000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20260623160000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 7913220
+                }
+              ]
+            },
+            {
+              "i": 8,
+              "ts": "2026-06-23T16:15:00Z",
+              "s": "20260623161500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20260623161500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 7324190
+                }
+              ]
+            },
+            {
+              "i": 9,
+              "ts": "2026-06-23T16:30:00Z",
+              "s": "20260623163000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20260623163000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 8296407
+                }
+              ]
+            },
+            {
+              "i": 10,
+              "ts": "2026-06-23T16:45:00Z",
+              "s": "20260623164500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20260623164500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 8727315
+                }
+              ]
+            },
+            {
+              "i": 11,
+              "ts": "2026-06-23T17:00:00Z",
+              "s": "20260623170000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20260623170000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 7533245
+                }
+              ]
+            },
+            {
+              "i": 12,
+              "ts": "2026-06-23T17:15:00Z",
+              "s": "20260623171500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20260623171500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 6933748
+                }
+              ]
+            },
+            {
+              "i": 13,
+              "ts": "2026-06-23T17:30:00Z",
+              "s": "20260623173000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20260623173000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 6476388
+                }
+              ]
+            },
+            {
+              "i": 14,
+              "ts": "2026-06-23T17:45:00Z",
+              "s": "20260623174500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20260623174500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 7623945
+                }
+              ]
+            },
+            {
+              "i": 15,
+              "ts": "2026-06-23T18:00:00Z",
+              "s": "20260623180000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20260623180000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 7675578
+                }
+              ]
+            },
+            {
+              "i": 16,
+              "ts": "2026-06-23T18:15:00Z",
+              "s": "20260623181500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20260623181500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 6749259
+                }
+              ]
+            },
+            {
+              "i": 17,
+              "ts": "2026-06-23T18:30:00Z",
+              "s": "20260623183000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20260623183000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 7214033
+                }
+              ]
+            },
+            {
+              "i": 18,
+              "ts": "2026-06-23T18:45:00Z",
+              "s": "20260623184500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20260623184500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 6624229
+                }
+              ]
+            },
+            {
+              "i": 19,
+              "ts": "2026-06-23T19:00:00Z",
+              "s": "20260623190000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20260623190000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 7557084
+                }
+              ]
+            },
+            {
+              "i": 20,
+              "ts": "2026-06-23T19:15:00Z",
+              "s": "20260623191500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20260623191500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 6523417
+                }
+              ]
+            },
+            {
+              "i": 21,
+              "ts": "2026-06-23T19:30:00Z",
+              "s": "20260623193000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20260623193000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 7107594
+                }
+              ]
+            },
+            {
+              "i": 22,
+              "ts": "2026-06-23T19:45:00Z",
+              "s": "20260623194500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20260623194500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 7257299
+                }
+              ]
+            },
+            {
+              "i": 23,
+              "ts": "2026-06-23T20:00:00Z",
+              "s": "20260623200000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20260623200000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 6184071
+                }
+              ]
+            },
+            {
+              "i": 24,
+              "ts": "2026-06-23T20:15:00Z",
+              "s": "20260623201500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20260623201500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 5615819
+                }
+              ]
+            },
+            {
+              "i": 25,
+              "ts": "2026-06-23T20:30:00Z",
+              "s": "20260623203000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20260623203000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 6856292
+                }
+              ]
+            },
+            {
+              "i": 26,
+              "ts": "2026-06-23T20:45:00Z",
+              "s": "20260623204500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20260623204500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 6263046
+                }
+              ]
+            },
+            {
+              "i": 27,
+              "ts": "2026-06-23T21:00:00Z",
+              "s": "20260623210000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20260623210000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 6133387
+                }
+              ]
+            },
+            {
+              "i": 28,
+              "ts": "2026-06-23T21:15:00Z",
+              "s": "20260623211500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20260623211500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 6637299
+                }
+              ]
+            },
+            {
+              "i": 29,
+              "ts": "2026-06-23T21:30:00Z",
+              "s": "20260623213000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20260623213000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 6466698
+                }
+              ]
+            },
+            {
+              "i": 30,
+              "ts": "2026-06-23T21:45:00Z",
+              "s": "20260623214500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20260623214500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 5962767
+                }
+              ]
+            },
+            {
+              "i": 31,
+              "ts": "2026-06-23T22:00:00Z",
+              "s": "20260623220000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20260623220000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 6788198
+                }
+              ]
+            },
+            {
+              "i": 32,
+              "ts": "2026-06-23T22:15:00Z",
+              "s": "20260623221500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20260623221500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 5948316
+                }
+              ]
+            },
+            {
+              "i": 33,
+              "ts": "2026-06-23T22:30:00Z",
+              "s": "20260623223000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20260623223000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 5524476
+                }
+              ]
+            },
+            {
+              "i": 34,
+              "ts": "2026-06-23T22:45:00Z",
+              "s": "20260623224500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20260623224500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 5461802
+                }
+              ]
+            },
+            {
+              "i": 35,
+              "ts": "2026-06-23T23:00:00Z",
+              "s": "20260623230000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20260623230000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 5924446
+                }
+              ]
+            },
+            {
+              "i": 36,
+              "ts": "2026-06-23T23:15:00Z",
+              "s": "20260623231500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20260623231500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 4788878
+                }
+              ]
+            },
+            {
+              "i": 37,
+              "ts": "2026-06-23T23:30:00Z",
+              "s": "20260623233000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20260623233000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 5487102
+                }
+              ]
+            },
+            {
+              "i": 38,
+              "ts": "2026-06-23T23:45:00Z",
+              "s": "20260623234500",
+              "u": "https://data.gdeltproject.org/gdeltv2/20260623234500.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 5723117
+                }
+              ]
+            },
+            {
+              "i": 39,
+              "ts": "2026-06-24T00:00:00Z",
+              "s": "20260624000000",
+              "u": "https://data.gdeltproject.org/gdeltv2/20260624000000.gkg.csv.zip",
+              "classification": "available",
+              "final_status": 200,
+              "attempts": [
+                {
+                  "a": 1,
+                  "k": "http",
+                  "status": 200,
+                  "content_length": 5737833
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "selected": {
+        "date": "2026-06-23",
+        "rank_sha256": "010ceefbbd281734bda8615deb50e6f985dccf02f954cc1ef9d35f6b2af271f8",
+        "timestamps_utc": [
+          "2026-06-23T14:15:00Z",
+          "2026-06-23T14:30:00Z",
+          "2026-06-23T14:45:00Z",
+          "2026-06-23T15:00:00Z",
+          "2026-06-23T15:15:00Z",
+          "2026-06-23T15:30:00Z",
+          "2026-06-23T15:45:00Z",
+          "2026-06-23T16:00:00Z",
+          "2026-06-23T16:15:00Z",
+          "2026-06-23T16:30:00Z",
+          "2026-06-23T16:45:00Z",
+          "2026-06-23T17:00:00Z",
+          "2026-06-23T17:15:00Z",
+          "2026-06-23T17:30:00Z",
+          "2026-06-23T17:45:00Z",
+          "2026-06-23T18:00:00Z",
+          "2026-06-23T18:15:00Z",
+          "2026-06-23T18:30:00Z",
+          "2026-06-23T18:45:00Z",
+          "2026-06-23T19:00:00Z",
+          "2026-06-23T19:15:00Z",
+          "2026-06-23T19:30:00Z",
+          "2026-06-23T19:45:00Z",
+          "2026-06-23T20:00:00Z",
+          "2026-06-23T20:15:00Z",
+          "2026-06-23T20:30:00Z",
+          "2026-06-23T20:45:00Z",
+          "2026-06-23T21:00:00Z",
+          "2026-06-23T21:15:00Z",
+          "2026-06-23T21:30:00Z",
+          "2026-06-23T21:45:00Z",
+          "2026-06-23T22:00:00Z",
+          "2026-06-23T22:15:00Z",
+          "2026-06-23T22:30:00Z",
+          "2026-06-23T22:45:00Z",
+          "2026-06-23T23:00:00Z",
+          "2026-06-23T23:15:00Z",
+          "2026-06-23T23:30:00Z",
+          "2026-06-23T23:45:00Z",
+          "2026-06-24T00:00:00Z"
+        ],
+        "stamps": [
+          "20260623141500",
+          "20260623143000",
+          "20260623144500",
+          "20260623150000",
+          "20260623151500",
+          "20260623153000",
+          "20260623154500",
+          "20260623160000",
+          "20260623161500",
+          "20260623163000",
+          "20260623164500",
+          "20260623170000",
+          "20260623171500",
+          "20260623173000",
+          "20260623174500",
+          "20260623180000",
+          "20260623181500",
+          "20260623183000",
+          "20260623184500",
+          "20260623190000",
+          "20260623191500",
+          "20260623193000",
+          "20260623194500",
+          "20260623200000",
+          "20260623201500",
+          "20260623203000",
+          "20260623204500",
+          "20260623210000",
+          "20260623211500",
+          "20260623213000",
+          "20260623214500",
+          "20260623220000",
+          "20260623221500",
+          "20260623223000",
+          "20260623224500",
+          "20260623230000",
+          "20260623231500",
+          "20260623233000",
+          "20260623234500",
+          "20260624000000"
+        ]
+      },
+      "blocked": false
+    }
+  ]
+}

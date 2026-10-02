@@ -13,9 +13,8 @@ class HistoricalCheckpointV31Tests(unittest.TestCase):
     def test_v31_is_preserved_while_v4_is_active(self):
         state = (ROOT / "current_state.md").read_text(encoding="utf-8")
         decisions = (ROOT / "DECISIONS.md").read_text(encoding="utf-8")
-        self.assertIn("state_id: S10", state)
-        self.assertIn("state: LAB_READY", state)
-        self.assertIn("status: raw_news_arena_v4_design_handoff", state)
+        self.assertIn("Historical v3.1", state)
+        self.assertIn("exploratory/audit evidence only", state)
         self.assertIn("## D-048", decisions)
         self.assertIn("## D-049", decisions)
 
@@ -69,7 +68,8 @@ class HistoricalCheckpointV31Tests(unittest.TestCase):
         self.assertEqual(ollama["selected_model"], "gemma4:12b-it-qat")
         self.assertFalse(payload["semantic_holdout_executed"])
         state = (ROOT / "current_state.md").read_text(encoding="utf-8")
-        self.assertIn("D-048's local Gemma/Ollama direction is superseded", state)
+        self.assertIn("D-048", state)
+        self.assertIn("No local LLM substitution", state)
 
 
 if __name__ == "__main__":

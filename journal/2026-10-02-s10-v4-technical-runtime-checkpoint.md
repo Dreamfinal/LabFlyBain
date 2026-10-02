@@ -1,0 +1,52 @@
+# S10 v4 technical and runtime checkpoint
+
+## Intent and startup
+
+Continue the exact action in repository current_state.md. Read AGENTS, current state, ROADMAP, STATE_MACHINE, LAB_CHARTER, DECISIONS, referenced journals/manifests and CODEX_HANDOFF_V4. Git fetch succeeded; main and origin/main matched startup commit 226a6511e5c35cb34ce97d5dfcb6341c7179761b and the tree was clean. Full unittest suite: 170 tests passed using Python 3.14 with PYTHONPATH=src. External TopTeam context resolved for LabFlyBain; no team coordination files were created in this repository.
+
+## Technical proposal deliverables
+
+- PROTOCOL_V4.md: exact raw-feed boundary/identity, chronology, new coverage-only selection, matching, costs/transforms, gates and stopping rules.
+- ALGORITHM_SPEC_V4.md: explicit Code families and independent Fly sensory/circuit equations, grids, initialization, ties, evidence selection and resource accounting.
+- GOLD_PROMPTS_V4.md: two independent non-Luna high-reasoning reviews plus adjudication; evidence-only gold and blinded semantic matching, process/path isolation.
+- LUNA_PROMPT_V4.md and luna_output_schema_v4.json: causal private state and bounded WATCH/SIGNAL output; no referee intelligence.
+- technical_config_v4.json: machine-readable S10 proposal with source/ledger/topology pins; not frozen.
+- manifests/raw-news-v4-contamination.json: conservative filename/old-manifest-only contamination ledger.
+
+Owner explicitly selected GPT-6 Luna High in this session. D-050 records that choice. Historical news remains the acquisition/replay strategy; HN/live social collection is still deferred, and no new live-news collector was started.
+
+## Evidence and independent checks
+
+A read-only coverage investigation counted 7,857 ZIP filenames / 331 dates, using no new ZIP or sidecar content. Every startup cached date is excluded conservatively. Existing journal evidence shows FNSPID normalized millions of news titles during 2018–2023, so new dates must also avoid those calendar years. The local cache cannot supply an untouched continuous 8-hour scored window; availability checks for new historical archive dates are needed. Proposed windows use 2024/2025/2026-through-September-30 only, with deterministic hash ranking and HEAD-only coverage qualification.
+
+Raw GDELT PAGE_TITLE is available in Extras; the old text_surface is only that title, not a historical article body. V4 text is null rather than filling it with current-page content or derived organizations/themes. The old source|URL|title content dedup and issuer partitions cannot be reused as referee preprocessing. V4 preserves distinct provider records and gives the same unpartitioned raw bytes to all contestants.
+
+Independent protocol review found and corrected: stale Luna version, a Luna-only scoring phase flag, understated chunk call count, an FP loophole for ineligible predictions, ambiguous algorithm equations/evidence selection, missing guard/parser pins, cross-corpus contamination, schema/state limits, and queue-delay gaming. TimeScore now uses operational delay including simulated backlog and actual compute, with raw event delay reported separately. Cheap Code/Fly lexical relation output has an explicit semantic ceiling; judges must not enrich their outputs. Reviews are checks of the proposal, not gold construction or data inspection.
+
+## Runtime investigation and remaining gate
+
+CLI version 0.147.0 is installed and logged in using ChatGPT. Its catalog advertises GPT-6 Luna and High. CLI configuration supports replacement model instructions, no user config, ephemeral isolated cwd, disabled web, and feature disables. App-server dynamicTools=[] does not disable built-in native tools.
+
+External-only offline synthetic capture of the outgoing Responses request confirms gpt-6-luna / high, but the first capture still contains request_user_input and apply_patch definitions. This capture uses a mock local provider with no real inference and no credentials in recorded request bodies. It is not proof of strict tool-off configuration. The runtime investigator is checking a custom model catalog/feature configuration to remove the remaining native definitions; a real synthetic Luna smoke follows only when that preflight passes. No model inference with new news has occurred.
+
+External research artifacts are under the LabFlyBain external workspace artifacts directory, including coverage-v4.json and runtime-investigation/. Only scientific hash/selection metadata is stored here. Effective settings, zero exposed tools, inherited-instruction isolation, actual usage, byte limits and hostile-input behavior must be attested before closing S10.
+
+## State and exact next action
+
+Remain S10 LAB_READY. Complete strict GPT-6 Luna High tool-free/isolated synthetic transport attestation and metadata-only historical archive coverage selection. Resolve any remaining proposal discrepancies, then pin the full protocol/config/prompts/schema/ledger/timestamps, append a freeze decision and transition to S20. Only then implement raw acquisition/replay; S30 blind gold must precede S40 Code + actual Luna baselines, then S50 Fly and S60 fairness before one-shot holdout. Do not skip those gates.
+
+Validation so far: full existing tests 170/170 passed twice; git diff --check passed. No v4 data content, gold, tuning, contestant benchmark or holdout has been opened/run.
+
+## Coverage qualification and runtime audit correction
+
+The first eligible deterministic-ranked date for each split passed HEAD-only availability: development 2024-01-26, tuning 2025-12-26, holdout 2026-06-23. Every split has 40 available archive timestamps (120/120 HTTP 200), 14:15 through next-day 00:00 UTC. No selected ZIP GET, body, headline or v4 gold/result inspection occurred. Full metadata evidence is manifests/raw-news-v4-selection.json; status is still proposed until the S10 exit envelope pins it. Existing 2018/2019/2020 final dates remain excluded.
+
+Subsequent offline configuration removed native tool definitions (tools=[]), but independent review demonstrated that its request input still contained TopTeam AGENTS, the skills catalog, permissions and environment context. Two actual default-provider synthetic ticks had completed before that audit; their request-isolation status must not be reported as passed. The investigator's original external attestation also admitted the union of tick1+tick2 IDs during its tick1 check and hard-coded approximate wall times; it is superseded for qualification by luna-v4-original-smoke-audit.json in the external runtime-investigation directory.
+
+Root independently recomputed JSON Schema/UTF-8 byte limits, cumulative causal evidence (tick1 IDs only for tick1), actual datetime bounds, exact previous-state replay, usage and file hashes. Both observed outputs pass those output checks, and the second invocation replayed the first private state exactly (627 UTF-8 bytes). Observed usage: tick1 input 5,350 / output 500 (reasoning 92 included); tick2 input 5,480 / output 849 (reasoning 256 included), cached input 4,864. These are synthetic unqualified-runtime costs only, never benchmark or feasible-latency claims. No tool-call item appeared; that does not prove tool unavailability on actual calls. Startup fallback metadata for gpt-5.6-luna requires correction/explicit interpretation before qualification; no alternative model is authorized.
+
+Recovery is offline first: sanitize the child process's Desktop bridge/session environment, disable host skill discovery, replace instructions and prove the outgoing request contains only the permitted inference envelope. Another real synthetic check is allowed only after that preflight. Persist actual monotonic elapsed measurements, validate each tick against its own observed prefix, and generate attestation directly from evidence rather than hard-coded placeholders. No scientific state transition occurred.
+
+V4 scientific files now have explicit UTF-8/LF Git attributes to preserve exact pins across Windows checkouts; proposal hashes were refreshed after line-ending normalization. Existing parser/topology content is unchanged. Lifecycle snapshot tests were updated to allow valid subsequent v4 states while retaining historical artifact and owner-intent checks; they must not force every future checkpoint to remain the original S10 design-handoff status.
+
+Corrected original-runtime preflight metadata is preserved as manifests/raw-news-v4-runtime-preflight.json, without inherited instruction bodies, auth, or raw execution logs. The source logs remain external. Root independently recomputed candidate calendars, exclusions and SHA-256 ordering: all three selected dates are the first eligible ranked date of their period. Full suite again passed 170/170 and proposal pins / 120 HEAD records passed integrity checks. These are preparation checks, not scientific performance results.
