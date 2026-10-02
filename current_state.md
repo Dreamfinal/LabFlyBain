@@ -5,7 +5,7 @@ active_experiment: LAB-001-market-loom
 state_id: S10
 state: LAB_READY
 status: d061_round2_running_luna_fresh_code_fly_complete
-last_updated: 2026-10-03T05:39:00+07:00
+last_updated: 2026-10-03T05:47:00+07:00
 repo: Dreamfinal/LabFlyBain
 local_path: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 ---
@@ -27,6 +27,8 @@ Heartbeatเดิม luna-40 เปลี่ยนชื่อ “เฝ้า�
 Heartbeat22:36Z: Lunaยังactiveและทำต่อ11/40,172raw,6IDs,0rejections ล่าสุด22:38:22Z ไม่ต้องกระตุ้น A/Cอ่านครบ213แล้ว runtime/validate_quality_round2.py ตรวจcoverage/duplicate→sameplayerPASSผ่าน แต่ส่งreviewerทวน SIGNAL เฉพาะความสอดคล้องกติกา: พาดหัวที่รายงานสัมพันธ์โดยตรงไม่ต้องพิสูจน์เหตุทางวิทยาศาสตร์; ส่วนเพิ่มบริบทอนุมานต้องWATCH ให้เก็บinitialreviewsnapshotก่อนแก้ ไม่เปลี่ยนrubric/ผลนักกีฬา/นำคุณภาพไปช่วยLuna รอผลทวนแล้วvalidateอีกครั้ง Bยังไม่สร้างก่อนLuna40 cursor45d8723d-6119-4ce6-9ea1-ba574737b493:7
 
 Heartbeat22:41Z: Lunaactive13/40,219raw,8IDs,0rejections กำลัง14 ไม่มีfollowup ทวนA/C SIGNALแล้วและเก็บeditorial-results-initial-ac.json ผลปัจจุบัน A2PASS15DUP2REJECT / C5PASS168DUP21REJECT coverage/duprefsผ่าน213 Reviewerกำลังปรับnotesให้แสดงตัวแทน/ผลปัจจุบันชัด รอBเมื่อLuna40 โดยใช้กติกาเดิมไม่เปลี่ยน ไม่ส่งผลตรวจให้Luna cursor45d8723d-6119-4ce6-9ea1-ba574737b493:8
+
+ล่าสุดheartbeat22:46Z: Lunaactive17/40,295raw,9IDs,1rejectionจากdiscovery_orderรอบ14 นักกีฬาแก้เองและผ่านแล้ว ไม่ส่งfollowup/คำวิเคราะห์ ReviewerA/Cทวนจบ notes/currentcounts/snapshotครบและvalidate213PASS A2/15/2,C5/168/21(PASS/DUP/REJECT) รอBหลังLuna40 cursor45d8723d-6119-4ce6-9ea1-ba574737b493:9
 
 D-060: เจ้าของประกาศว่ายก1ล้มเหลวในฐานะการเปรียบเทียบเพราะผลคนละหน่วย และสั่งจูนทั้ง3ตัวให้เสนอประเด็นข่าวต่อยอดจากข่าวดิบเดียวกัน หนึ่งประเด็นเชื่อม2เหตุการณ์ขึ้นไป อาจเป็น3/4/5/nที่เกี่ยวกันจริง มีหลักฐานทุกส่วน ความสัมพันธ์ เหตุผลที่น่าเขียน และคำถามให้ผู้เขียน ไม่ใช่คู่คำหรือคลัสเตอร์บริษัท
 
