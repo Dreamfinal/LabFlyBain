@@ -5,7 +5,7 @@ active_experiment: LAB-001-market-loom
 state_id: S10
 state: LAB_READY
 status: raw_news_arena_v4_technical_runtime_gate
-last_updated: 2026-10-02T11:29:35+07:00
+last_updated: 2026-10-02T12:16:56+07:00
 repo: Dreamfinal/LabFlyBain
 local_path: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 ---
@@ -34,7 +34,7 @@ Allowed now: finish technical freeze, metadata-only archive availability checks 
 - Coverage-qualified historical dates: development 2024-01-26, tuning 2025-12-26, holdout 2026-06-23. The first deterministic-ranked eligible candidate in each period passed all 40 HEAD checks (120/120 HTTP 200). Exact timestamps and HEAD evidence are in manifests/raw-news-v4-selection.json. No content-based selection or replacement after content.
 - Offline synthetic capture has requested gpt-6-luna, high and tools=[], but independent audit found inherited TopTeam/skills/context. Two real synthetic calls produced schema-valid causal outputs and exact private-state replay; they do NOT qualify the runtime gate. Their tool availability/effective settings and reproducible wall timings remain unresolved. No news was included in these calls.
 - Fresh recovery now passes 15/15 independently rerun offline request-isolation checks: exact gpt-6-luna/high, exact prompt/schema, sole synthetic user input, tools=[], no inherited instruction messages and provider fallback disabled. CLI binary reports 0.159.2; do not mix it with the original 0.147.0 evidence. Scientific metadata: manifests/raw-news-v4-runtime-isolation.json. Actual authenticated inference remains unqualified.
-- Native authentication works through its unchanged standard loader, but its local request builder adds a pinned global AGENTS header. The tested user_instructions override is explicitly ignored. A reviewed exact-header-only transport filter is now an unfrozen S10 proposal; independent static deletion checks preserve all canonical input/state and retained fields. Native upstream verification and fresh guarded mock remain required before actual inference. Audit: manifests/raw-news-v4-native-auth-audit.json.
+- Native authentication works through its unchanged standard loader, but its local request builder adds a pinned global AGENTS header. The tested user_instructions override is explicitly ignored. A reviewed exact-header-only transport filter is now an unfrozen S10 proposal; independent static deletion checks preserve all canonical input/state and retained fields. A fresh loopback mock passes 23 mechanism checks, but independent review requires a complete retained-body template; that fix and a fresh production-mode rerun remain required before actual inference. The unfrozen header pin was corrected to the reproducible 10,978-byte capture. Native authority was wire-denied; full upstream path remains source/config policy, not proven reachability. Audit: manifests/raw-news-v4-native-auth-audit.json.
 
 ## Remaining gates / blockers
 
@@ -46,7 +46,7 @@ Primary scoring remains Recall, Precision, MatrixMatchQuality, F2=5PR/(4P+R), Di
 
 ## Exact next action
 
-1. Complete native upstream verification and reviewed exact-header-only guard mock, then fresh SYNTHETIC-only GPT-6 Luna High no-tool smoke. Wire input must be exact; no news, copied/logged secrets, owner auth/config changes or local-model substitution.
+1. Complete retained-body template validation and per-field mutation checks, rerun the fresh native production guard mock without fixture overrides, obtain independent review, then fresh SYNTHETIC-only GPT-6 Luna High no-tool smoke. Wire input must be exact; no news, copied/logged secrets, owner auth/config changes or local-model substitution.
 2. Retain the completed metadata-only HEAD selection and freeze its exact timestamps with the full S10 envelope.
 3. Resolve any remaining technical proposal discrepancy, freeze all scientific pins, append the freeze decision, update this state to S20, journal/test/commit/push and verify clean main==origin/main.
 4. In S20 implement/acquire/materialize identical raw replay only; keep holdout raw/gold out of tuning access. S30 blind gold precedes S40 baselines; do not repeat the skipped-Luna gate from v3.1.
