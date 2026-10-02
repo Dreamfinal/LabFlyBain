@@ -1,0 +1,1057 @@
+{
+  "detector_outputs_inspected": false,
+  "kind": "historical_core_v3_1_blind_reference_labels",
+  "labeling_method": "blind editorial review of frozen GDELT reference bundles before detector outputs",
+  "market_outcomes_inspected": false,
+  "schema_version": 1,
+  "sec_anchors_inspected": false,
+  "units": [
+    {
+      "reference_bundle_path": "data\\processed\\historical-core-v3-1\\reference\\development\\INTC.json",
+      "reference_bundle_sha256": "97d0fba890d6933f0aaf596a0547b68b665c41b76f3b91c667b40b0792d53955",
+      "split": "development",
+      "stories": [],
+      "story_count": 0,
+      "ticker": "INTC"
+    },
+    {
+      "reference_bundle_path": "data\\processed\\historical-core-v3-1\\reference\\development\\GILD.json",
+      "reference_bundle_sha256": "3f63ff0c0169e024dddfe325b65275c966d8c9db77c0ac8efdce791774e3c8c8",
+      "split": "development",
+      "stories": [],
+      "story_count": 0,
+      "ticker": "GILD"
+    },
+    {
+      "reference_bundle_path": "data\\processed\\historical-core-v3-1\\reference\\development\\GOOG.json",
+      "reference_bundle_sha256": "04e5bd40a4d6de3c8c7c2e24f61c99c51ef174fb3ffd724562035c5cc946632e",
+      "split": "development",
+      "stories": [
+        {
+          "earliest_investigable_tick_utc": "2018-10-17T16:30:00+00:00",
+          "headline": "Google changes Android EU licensing and charges for app access",
+          "label": "WRITE",
+          "last_support_tick_utc": "2018-10-17T23:30:00+00:00",
+          "rationale": "Business-model response to EU antitrust ruling with OEM and revenue implications.",
+          "reference_story_id": "dev-goog-eu-android-fees",
+          "supporting_origin_count": 8,
+          "supporting_source_record_ids": [
+            "gdelt:02916dd0a063a6e95eb1a6ec07a6e8d396276515ccdddc60572f1bf68027ae8b",
+            "gdelt:fbecad8606e74687ef0a2346e067ce69afaf2f1285895ce5d2819b27d0ef40f9",
+            "gdelt:0ec1e1db3876572c1c6b5a79a1a5656cf4230f5fca0ddebcc7fcb3309d30a2da",
+            "gdelt:c061c2489ebe18862c693b04b0dba68d5a4226e02e9bce4e34ad3bb29f3d623f",
+            "gdelt:5e2210e464691fe59956907a769897fdf19f9bd954839dad16d8c5f317c631c3",
+            "gdelt:6dd6f59bf973f4630ec4325adadb9872637ff37b6972cdee283e2e225d95b21a",
+            "gdelt:97347e3ee13c66564286341d83a8f3cc8b70cba9a4520c24603b2cc8d4809211",
+            "gdelt:158e46a8f74bbb5c2129d119043ce1e1788f816cd02d9757b997478c8caec7c8"
+          ]
+        },
+        {
+          "earliest_investigable_tick_utc": "2018-10-17T16:00:00+00:00",
+          "headline": "Google CEO defends exploring return to China / censored search project",
+          "label": "WRITE",
+          "last_support_tick_utc": "2018-10-17T23:00:00+00:00",
+          "rationale": "Strategic market-entry and regulatory/reputation issue.",
+          "reference_story_id": "dev-goog-china-search",
+          "supporting_origin_count": 6,
+          "supporting_source_record_ids": [
+            "gdelt:ebe93c58e0216e4bb446ea5f1396b4cdc078ef52850e7be4207d294bc9fdbb3d",
+            "gdelt:7c015f268e16f681e5aa8643c508f186faa03a0d4004e5daf468b39d0dcbb66c",
+            "gdelt:6ffcba6fae7913ee6913d7fda75d4f4c051931a45301c1b117520d412b8ef180",
+            "gdelt:507c6d4309459ac607770d769058141271d11ca04a84752b24c47a3b3db6527d",
+            "gdelt:4ac9e5241ba0a348ed0edb4810941a2cfd2835a64bcd4542658affe8c4b2eb48",
+            "gdelt:a23186886b8db7910ee8a8cf73ab24b35265f4e54c99eb8274bf846ff5e12d28"
+          ]
+        },
+        {
+          "earliest_investigable_tick_utc": "2018-10-17T16:30:00+00:00",
+          "headline": "Google Shopping Actions expands with major retailers",
+          "label": "INVESTIGATE",
+          "last_support_tick_utc": "2018-10-17T21:00:00+00:00",
+          "rationale": "Material commerce-platform partnership expansion.",
+          "reference_story_id": "dev-goog-shopping-actions",
+          "supporting_origin_count": 2,
+          "supporting_source_record_ids": [
+            "gdelt:7b87e6044dea93734deb3ad1ca3562b4cb202b6951cac6c694d3423d293d5b4c",
+            "gdelt:8534761aaae8fcdde00848cf66e879d621640daa13e32e7b20bfecdbf7fb710f"
+          ]
+        },
+        {
+          "earliest_investigable_tick_utc": "2018-10-17T18:00:00+00:00",
+          "headline": "YouTube recovers from global outage",
+          "label": "INVESTIGATE",
+          "last_support_tick_utc": "2018-10-17T18:15:00+00:00",
+          "rationale": "Large consumer platform operational incident.",
+          "reference_story_id": "dev-goog-youtube-outage",
+          "supporting_origin_count": 2,
+          "supporting_source_record_ids": [
+            "gdelt:7c7f3f33651c4a9a7f0bbe74e9631bc2b645bfa148ac80397699fb83892455ad",
+            "gdelt:f129b6c3b4766530c95ec4af41f4f69e461b6228b31805863969e55c00bd4b93"
+          ]
+        }
+      ],
+      "story_count": 4,
+      "ticker": "GOOG"
+    },
+    {
+      "reference_bundle_path": "data\\processed\\historical-core-v3-1\\reference\\development\\BABA.json",
+      "reference_bundle_sha256": "0b680b15add4489050ccb7937a50b05fcad71af5ba5f75b9ac4421baef83a8dd",
+      "split": "development",
+      "stories": [],
+      "story_count": 0,
+      "ticker": "BABA"
+    },
+    {
+      "reference_bundle_path": "data\\processed\\historical-core-v3-1\\reference\\development\\BA.json",
+      "reference_bundle_sha256": "4797b158d54e07e0ad6c07e8b922e21c0d903249efb96df01ee3189584ee93e8",
+      "split": "development",
+      "stories": [
+        {
+          "earliest_investigable_tick_utc": "2018-10-17T18:00:00+00:00",
+          "headline": "Boeing launches advanced computing and networks organization",
+          "label": "INVESTIGATE",
+          "last_support_tick_utc": "2018-10-17T23:00:00+00:00",
+          "rationale": "New strategic organization focused on advanced computing/AI/network technology.",
+          "reference_story_id": "dev-ba-computing-org",
+          "supporting_origin_count": 6,
+          "supporting_source_record_ids": [
+            "gdelt:680818682882d4cbe9ecf778359d7d3ea338c990c9e2dde1fce8432671025071",
+            "gdelt:62b5530d7facb94ab2852f92bc1f8c4e873ceea8f7276ca6f249c962eb520907",
+            "gdelt:288e5f569ffdfaf7bef87c78364b32f56104db957974ee90fba16d15a2625cd8",
+            "gdelt:bb21c245c56b60547e84d73219e92c72df4114832aa9ab47eee5b1dde0363d05",
+            "gdelt:b6878b56c4d3a5d5f406d2fa2bdb691acb371253746e11b42f048bcbaddaf908",
+            "gdelt:b9b6bbdf3b05f720cba8f61a1cb381f8cb995556d649130c3c39c83fe9f62ae7",
+            "gdelt:4bd492a017cba95e0f70c32781428ba852815f95fde8c672585ebfdb1a1e4184"
+          ]
+        },
+        {
+          "earliest_investigable_tick_utc": "2018-10-17T19:30:00+00:00",
+          "headline": "Boeing KC-46 tanker delivery misses October target",
+          "label": "WRITE",
+          "last_support_tick_utc": "2018-10-17T22:30:00+00:00",
+          "rationale": "Material defense-program schedule delay with multiple independent reports.",
+          "reference_story_id": "dev-ba-kc46-delay",
+          "supporting_origin_count": 3,
+          "supporting_source_record_ids": [
+            "gdelt:8877a39f6dd42655b2ab9716769be9c73bdfad4f3124112e6b41bfae940e9282",
+            "gdelt:7910265df59ab44db9d877987bcc0f0f39a3322e6352e9a7abaeedbee74db979",
+            "gdelt:10a0b2dba9f9becc42434d6da65a9dc74f9a1d653179a4d3dd49344bcaca9a29"
+          ]
+        },
+        {
+          "earliest_investigable_tick_utc": "2018-10-17T18:30:00+00:00",
+          "headline": "Boeing forecasts global air-freight demand roughly doubling",
+          "label": "INVESTIGATE",
+          "last_support_tick_utc": "2018-10-17T19:00:00+00:00",
+          "rationale": "Demand forecast relevant to Boeing commercial-aircraft outlook.",
+          "reference_story_id": "dev-ba-freight-forecast",
+          "supporting_origin_count": 2,
+          "supporting_source_record_ids": [
+            "gdelt:1ab1ac616d97dffeee1adbffe9335ffb927f42beb4d088e4c89ce8a38317554f",
+            "gdelt:1576cc6e3f9bed1a81342fa42bdbdedf17a7bb0c31dca729a418c07bf29768e1"
+          ]
+        }
+      ],
+      "story_count": 3,
+      "ticker": "BA"
+    },
+    {
+      "reference_bundle_path": "data\\processed\\historical-core-v3-1\\reference\\development\\DIS.json",
+      "reference_bundle_sha256": "94b01d03d3a06fc9b576705babbacdeea4af81d008bcb8ee1fe249ba0b2a626d",
+      "split": "development",
+      "stories": [
+        {
+          "earliest_investigable_tick_utc": "2018-10-17T16:15:00+00:00",
+          "headline": "Disney World raises ticket and annual-pass pricing",
+          "label": "WRITE",
+          "last_support_tick_utc": "2018-10-17T21:00:00+00:00",
+          "rationale": "Broad pricing change at a major parks business with direct revenue implications.",
+          "reference_story_id": "dev-dis-ticket-pricing",
+          "supporting_origin_count": 12,
+          "supporting_source_record_ids": [
+            "gdelt:8ce974ab73b4747049d0767a9fea53d573216a5bfabd6939149aadc6040fa5b1",
+            "gdelt:f2f1dda7f4eef6300f8e94d8ee1c944810543353f3bfa42eafddd61ae234beae",
+            "gdelt:11d6628f55e526c380a574d59b9de6a48d9538d42445d4d0f813293281378fdf",
+            "gdelt:444a32ddc0470dab98912e4977b76d6ab78ac62ce187f6cb0bc27bc5b5db001c",
+            "gdelt:a880a7f41b2d5bf15823668a3cf986e1684dc52926c6e54bdadb7aec6e6cf651",
+            "gdelt:a477b0ce19466c662223d8925a7c60162bd67b2d6ddcfc8b30950bb0d3ebab28",
+            "gdelt:bd2d40ba1a9522b3066cab660d0c2cb7f4dd16bb9f34335d934e6d0e120a07d0",
+            "gdelt:50480afa7b52e3b68eeb49f89aaa08cb882115ffa7db7fe3a1838a5b57c2a309",
+            "gdelt:3fc980a7aebe69b62bde64fd1a5a7f282ed5ee9f96494b8278cbb58a53938136",
+            "gdelt:b83ee85ac6b73eec14a36aaf3678cac92b8153e6ed0cbcb1a60ab0a113cbe7a6",
+            "gdelt:968c1f51ae3d781e5ccd46d325fb08f5989679d92762a334e88e1d310be9225a",
+            "gdelt:0c4b9bdbec2755456deaec45940a46bcb2f2a6dbd111f72ef67d71bb1b1093cb"
+          ]
+        }
+      ],
+      "story_count": 1,
+      "ticker": "DIS"
+    },
+    {
+      "reference_bundle_path": "data\\processed\\historical-core-v3-1\\reference\\development\\T.json",
+      "reference_bundle_sha256": "79914b5279812dac3789acc91e1c4344c2042f5ab95f2beb26d667c25af592ab",
+      "split": "development",
+      "stories": [],
+      "story_count": 0,
+      "ticker": "T"
+    },
+    {
+      "reference_bundle_path": "data\\processed\\historical-core-v3-1\\reference\\development\\WMT.json",
+      "reference_bundle_sha256": "f94459742cd9b49738ed8f72feae1c5099ab17a84c022a4dec3a5a0573ed9a11",
+      "split": "development",
+      "stories": [
+        {
+          "earliest_investigable_tick_utc": "2018-10-17T16:30:00+00:00",
+          "headline": "Walmart trims profit forecast after Flipkart deal",
+          "label": "WRITE",
+          "last_support_tick_utc": "2018-10-17T19:15:00+00:00",
+          "rationale": "Forward earnings outlook change tied to major acquisition.",
+          "reference_story_id": "dev-wmt-profit-forecast",
+          "supporting_origin_count": 2,
+          "supporting_source_record_ids": [
+            "gdelt:20cf18c86d73dc5acd472ebfc0d6cac3c30d8c908db51030d065a4f1ab4b66c5",
+            "gdelt:385830d7070022abbe1403031753425179beef4bb03c5cb08afefab55e2deb18",
+            "gdelt:88f76bfe1f733d229743de9266d94e5815d4323c8e37a3fae5d33432f9eccb26",
+            "gdelt:c40e539e621caa32d33adc4f27bd99e48ae1b8de510075440fe4f00abe39931d"
+          ]
+        },
+        {
+          "earliest_investigable_tick_utc": "2018-10-17T16:45:00+00:00",
+          "headline": "Walmart partners with Advance Auto Parts on online specialty store",
+          "label": "INVESTIGATE",
+          "last_support_tick_utc": "2018-10-17T17:00:00+00:00",
+          "rationale": "New commerce partnership expanding automotive offering.",
+          "reference_story_id": "dev-wmt-advance-auto",
+          "supporting_origin_count": 2,
+          "supporting_source_record_ids": [
+            "gdelt:0e677927c93eb22fc44ec95efacb8d955f80b80f628e65134bd4963b2a7745d9",
+            "gdelt:09aada9165e5a31cceb43458029754e413fafcd6b7fa33192ad0993bf2973c4b"
+          ]
+        },
+        {
+          "earliest_investigable_tick_utc": "2018-10-17T17:15:00+00:00",
+          "headline": "Walmart expands wind-energy investment",
+          "label": "INVESTIGATE",
+          "last_support_tick_utc": "2018-10-17T19:00:00+00:00",
+          "rationale": "Material energy/procurement initiative with operating-cost implications.",
+          "reference_story_id": "dev-wmt-wind-investment",
+          "supporting_origin_count": 3,
+          "supporting_source_record_ids": [
+            "gdelt:8506a8e356acd7a38ebf1948b04b9e2db25f36747336d3d47d3b174047abd30f",
+            "gdelt:bb453be23b7974b97288cb0222d3d82b86f4f1eafa9508a7b5d498e95f06cc9d",
+            "gdelt:636337be4f420bb8551124448892556208f8383f145f7a62a0790f4df045b97c"
+          ]
+        },
+        {
+          "earliest_investigable_tick_utc": "2018-10-17T20:45:00+00:00",
+          "headline": "Walmart reaches $65 million California cashier settlement",
+          "label": "INVESTIGATE",
+          "last_support_tick_utc": "2018-10-17T20:45:00+00:00",
+          "rationale": "Material litigation settlement.",
+          "reference_story_id": "dev-wmt-cashier-settlement",
+          "supporting_origin_count": 1,
+          "supporting_source_record_ids": [
+            "gdelt:1e489d61b786fa79217c6ceb015d1b559d7e0b9818eacc57edc70978b8eba5ef"
+          ]
+        }
+      ],
+      "story_count": 4,
+      "ticker": "WMT"
+    },
+    {
+      "reference_bundle_path": "data\\processed\\historical-core-v3-1\\reference\\development\\FDX.json",
+      "reference_bundle_sha256": "55ad05e42c5179ce1722cdadb4721e70aec27a5981792e4db09283e2786d113f",
+      "split": "development",
+      "stories": [],
+      "story_count": 0,
+      "ticker": "FDX"
+    },
+    {
+      "reference_bundle_path": "data\\processed\\historical-core-v3-1\\reference\\development\\MU.json",
+      "reference_bundle_sha256": "7be1414e692bd7f25a8d1538c316dc659d35be7c2e333c3c3fb23a88f5b41a70",
+      "split": "development",
+      "stories": [],
+      "story_count": 0,
+      "ticker": "MU"
+    },
+    {
+      "reference_bundle_path": "data\\processed\\historical-core-v3-1\\reference\\tuning\\INTC.json",
+      "reference_bundle_sha256": "5761d07e4e550792b303fcfaf8b7ca00512d88ebe66650afbd62e757c6638890",
+      "split": "tuning",
+      "stories": [],
+      "story_count": 0,
+      "ticker": "INTC"
+    },
+    {
+      "reference_bundle_path": "data\\processed\\historical-core-v3-1\\reference\\tuning\\GILD.json",
+      "reference_bundle_sha256": "151fbbcf6026195185ee95df2083ac8070577a9bb70228259d75866627ed41b7",
+      "split": "tuning",
+      "stories": [
+        {
+          "earliest_investigable_tick_utc": "2019-08-21T19:45:00+00:00",
+          "headline": "Gilead faces HIV prevention patent dispute involving HHS",
+          "label": "INVESTIGATE",
+          "last_support_tick_utc": "2019-08-21T19:45:00+00:00",
+          "rationale": "Potentially material intellectual-property dispute around HIV prevention.",
+          "reference_story_id": "tun-gild-hiv-patents",
+          "supporting_origin_count": 1,
+          "supporting_source_record_ids": [
+            "gdelt:5413be7798ebdc4d76ec7997be029633b2036d9875506636653535903d59d150"
+          ]
+        }
+      ],
+      "story_count": 1,
+      "ticker": "GILD"
+    },
+    {
+      "reference_bundle_path": "data\\processed\\historical-core-v3-1\\reference\\tuning\\GOOG.json",
+      "reference_bundle_sha256": "fd1987831489e8fa9ae12154c458cd81a1b9f22115667305c1152de2574580a1",
+      "split": "tuning",
+      "stories": [
+        {
+          "earliest_investigable_tick_utc": "2019-08-21T16:00:00+00:00",
+          "headline": "Google, Apple and Mozilla block Kazakhstan surveillance certificate",
+          "label": "WRITE",
+          "last_support_tick_utc": "2019-08-21T22:45:00+00:00",
+          "rationale": "Security/policy response affecting browser/platform trust.",
+          "reference_story_id": "tun-goog-kazakhstan-cert",
+          "supporting_origin_count": 8,
+          "supporting_source_record_ids": [
+            "gdelt:077eaa6aa601b0713c2e2b21f7f713cb3e4d3032f4f598e0954935f951849950",
+            "gdelt:6aa3016411b01e74cb119603009dc15a3d8975242a58ff8ab044cb56edbdd9aa",
+            "gdelt:8fc7ec0164caa6e2fb819beff6c98e2fd078bc4d9781a5cb318314be2fc7e935",
+            "gdelt:09be1ae3b4ae16b2484260537a9ed3b3e0aa6ced85debfe2155168a29a1e703f",
+            "gdelt:f1a578ab9e7e3792f7fecb5e76f266b035dc5bfaf7299bfb8c64508ec1b73f82",
+            "gdelt:ca31ecf2eed8a9adfc2dafc14f24569bce6817ba793ff979ceecedf4e0a35113",
+            "gdelt:453f56f7e870fd6afb0106bbcfea1a2ab0404335b1ad5668f7b7415eb31ea0cd",
+            "gdelt:81a290d512f3b3fcaedbfb4e5c56f67ffedf48d984b4a15dfb6ecc147b55e1b1",
+            "gdelt:fe59c03e33b5a9a3573f532c099ce91539d3e5b16cba53140576c4e572292daa"
+          ]
+        },
+        {
+          "earliest_investigable_tick_utc": "2019-08-21T17:15:00+00:00",
+          "headline": "Infosys expands strategic Google Cloud partnership",
+          "label": "INVESTIGATE",
+          "last_support_tick_utc": "2019-08-21T22:45:00+00:00",
+          "rationale": "Enterprise cloud partnership expansion.",
+          "reference_story_id": "tun-goog-infosys-cloud",
+          "supporting_origin_count": 5,
+          "supporting_source_record_ids": [
+            "gdelt:bf42400fb47f46ac927f098363c9cb99e48b79bd774c430dd0c78400000ce88b",
+            "gdelt:1bd85a408eba946703ffdd7ae33fee11b3b154bc2c4843f5ea5b668fa12b7452",
+            "gdelt:539490f86c6891db0e63e5e352c165fd44bfb53f63cfe274db6394461eb0f056",
+            "gdelt:3a0bf725dd81f0619bbad6dda770d4d5e91288859a9df44c722cabbbb724f66e",
+            "gdelt:c279ec5984f69ce4c88b6897a2316beee2cc6434bf4c53f03cb9746afd015ca8"
+          ]
+        },
+        {
+          "earliest_investigable_tick_utc": "2019-08-21T19:00:00+00:00",
+          "headline": "Google cuts some Android phone data shared with wireless carriers",
+          "label": "INVESTIGATE",
+          "last_support_tick_utc": "2019-08-21T23:00:00+00:00",
+          "rationale": "Privacy/data-sharing policy change with carrier ecosystem implications.",
+          "reference_story_id": "tun-goog-carrier-data",
+          "supporting_origin_count": 2,
+          "supporting_source_record_ids": [
+            "gdelt:62186205d0a127b1d7c94a72052e30f228641a3c18645d1d2ecf0585ba72a70f",
+            "gdelt:f1119238762f1fc4eb8eedd911ae43067bf6f78c455d9a3c5d76144f5102f8bd"
+          ]
+        },
+        {
+          "earliest_investigable_tick_utc": "2019-08-21T19:00:00+00:00",
+          "headline": "DeepMind cofounder Mustafa Suleyman placed on leave",
+          "label": "WRITE",
+          "last_support_tick_utc": "2019-08-21T19:30:00+00:00",
+          "rationale": "Senior leadership event at a strategically important AI unit.",
+          "reference_story_id": "tun-goog-deepmind-leave",
+          "supporting_origin_count": 2,
+          "supporting_source_record_ids": [
+            "gdelt:4a5ec4ee3cc3ef8fa7c80bd963165fe3e8e9e6677181bed1514c9c1c01bb6ffc",
+            "gdelt:7f38b09bb8543e41abcb251f1d72bfd2f4e8839f18c498f898f3e05d3d85393e"
+          ]
+        },
+        {
+          "earliest_investigable_tick_utc": "2019-08-21T18:15:00+00:00",
+          "headline": "Google delays classic Hangouts shutdown",
+          "label": "INVESTIGATE",
+          "last_support_tick_utc": "2019-08-21T23:00:00+00:00",
+          "rationale": "Product migration timeline materially changed for enterprise users.",
+          "reference_story_id": "tun-goog-hangouts-delay",
+          "supporting_origin_count": 6,
+          "supporting_source_record_ids": [
+            "gdelt:8cb954bf80d3e245f3299fa3287f10163215d69e9cac0cfbcdbed4bc6961cb83",
+            "gdelt:686769b835a926d730710836f8d73caf31dff8420f5558caa93aa240ff38e6db",
+            "gdelt:90503e9a0413089da2f28a73830e344476664e2e87b5764104460dfea516ae2d",
+            "gdelt:da1fc113183ccfa6431ca04dd63bc8e09fab04072b6493260a8b437e2548f8d9",
+            "gdelt:5c19b4d85d9c73f7beb85f1373da3977cc7637d20e9f91117bbd5b901c20d15d",
+            "gdelt:8db4b1d0f1594945b364f76217d478ca004ee6686093b153c3fd424767696c3b"
+          ]
+        }
+      ],
+      "story_count": 5,
+      "ticker": "GOOG"
+    },
+    {
+      "reference_bundle_path": "data\\processed\\historical-core-v3-1\\reference\\tuning\\BABA.json",
+      "reference_bundle_sha256": "b541a1055d1b69e70b6e03bb4530f56cb27b7b2dad0019e28a070f85469d61cf",
+      "split": "tuning",
+      "stories": [
+        {
+          "earliest_investigable_tick_utc": "2019-08-21T16:00:00+00:00",
+          "headline": "Alibaba postpones up to $15 billion Hong Kong listing",
+          "label": "WRITE",
+          "last_support_tick_utc": "2019-08-21T18:15:00+00:00",
+          "rationale": "Large capital-markets transaction delayed amid political unrest.",
+          "reference_story_id": "tun-baba-hk-listing-delay",
+          "supporting_origin_count": 5,
+          "supporting_source_record_ids": [
+            "gdelt:a8b86ecc5b4a5f0825b80a9343e5d23522298e5355597fc8a844f0bae118f622",
+            "gdelt:5f5542e84af1899b03abf2b52674164888cf042cb14823c77e261b706ee1a876",
+            "gdelt:66db241ecfc82b6cba95fe3bfcecc2215e8b0d207154201ac5e47461ff83ce9b",
+            "gdelt:17b15860389ed586098f1335a0e6c3c27844fb351db10fb631f37d15adb01a0f",
+            "gdelt:addceb85bf8a4829d205364bb7631aae4451779f2147dc1b7f944d32cdddaeae"
+          ]
+        }
+      ],
+      "story_count": 1,
+      "ticker": "BABA"
+    },
+    {
+      "reference_bundle_path": "data\\processed\\historical-core-v3-1\\reference\\tuning\\BA.json",
+      "reference_bundle_sha256": "727b7be410b26bbf37857af5f88a7b5dd00553546c366f43b4e9a46cfaa7298a",
+      "split": "tuning",
+      "stories": [
+        {
+          "earliest_investigable_tick_utc": "2019-08-21T17:30:00+00:00",
+          "headline": "Boeing hires for 737 MAX return and targets early-Q4 resumption",
+          "label": "WRITE",
+          "last_support_tick_utc": "2019-08-21T22:45:00+00:00",
+          "rationale": "Operational restart timing for the grounded 737 MAX.",
+          "reference_story_id": "tun-ba-max-return",
+          "supporting_origin_count": 4,
+          "supporting_source_record_ids": [
+            "gdelt:d820004159432f140cd7f1bfca939ad0c8f22001714e02224e9015908fe70a58",
+            "gdelt:46df84f1cea21909635e192af91a0458f08ff5dc59d9b1bfa6d099c1d5a88b6f",
+            "gdelt:f006bedc587181ae1f69b802f0f3bb6686d5df1793260bba1d6896f31fb89bc4",
+            "gdelt:263ab6e633de2133b20f7abeb8338301e2ddb1e7cd19f4b5bbf1f2a325f7812f",
+            "gdelt:fef8bbd955912be1206d7aafc4e62d6609f14663b834e0596b2c0946e268fb25"
+          ]
+        },
+        {
+          "earliest_investigable_tick_utc": "2019-08-21T18:15:00+00:00",
+          "headline": "FAA cites sensor-damage risk linked to Boeing crashes",
+          "label": "WRITE",
+          "last_support_tick_utc": "2019-08-21T23:00:00+00:00",
+          "rationale": "Safety/regulatory development directly tied to 737 MAX crisis.",
+          "reference_story_id": "tun-ba-faa-sensor-risk",
+          "supporting_origin_count": 11,
+          "supporting_source_record_ids": [
+            "gdelt:9fbec6f19fc90cb72d929b4ae2baf44255efcf21f2a82c9dd18a4396b35fe108",
+            "gdelt:2cc48b26aa7784f42a4623ece35a670af399ac87a2afe68468a170a3ea2a4681",
+            "gdelt:0773a141ad6b85ea5a877d3e7676f47709597dc9eab1a835071926c2e9f86903",
+            "gdelt:c64902f1f9ea7882942772dba4203965b75d9fc021ff3cad666d349e535152e2",
+            "gdelt:34a08d81ff69ca0f64466f3bdb0596dd9b1d107faf6935872033f2f5f4f3d743",
+            "gdelt:831d9d7733a46671649273b3a3e2ddf0d69576faa65093e9d52df2e090ae5487",
+            "gdelt:72018aae3483a77165519ebb15bc3345a424e866b861323b996047e348da0489",
+            "gdelt:83c95c7c904785edf7d8ea50067db0ba710790970d9373762915566a66fc2cb0",
+            "gdelt:df45151c4469ecbee5295ccbde0e00dc44005d6d0b1eeb58ceac1d756e9cbb73",
+            "gdelt:ee5b2a96d8e5d03d59e44dcb6ab9c9c2fbcfc0aa12d5e680fbaa5038369dc3ca",
+            "gdelt:8344cfa5b989072203d4b913b64dfd3bfefe7f33b43d1e67bcaa0c2fdd555b44"
+          ]
+        },
+        {
+          "earliest_investigable_tick_utc": "2019-08-21T18:15:00+00:00",
+          "headline": "Pentagon ends Boeing kill-vehicle missile-defense contract",
+          "label": "WRITE",
+          "last_support_tick_utc": "2019-08-21T23:30:00+00:00",
+          "rationale": "Loss of major defense program because of technical problems.",
+          "reference_story_id": "tun-ba-kill-vehicle-cancel",
+          "supporting_origin_count": 8,
+          "supporting_source_record_ids": [
+            "gdelt:6ed38a8e7948bd45ad2b4e82a9366c2d638612900a81b2a4e5db87aca64b99c7",
+            "gdelt:28d429f36c1513921daaf169fc117f03757bcd5f33def4b71a05f9c8a479efc9",
+            "gdelt:8e1da7072dcaa99692d6a221dbf910753d2bf993fb5644aa8e56adcf841b4753",
+            "gdelt:82faa7a77b30cb38197a982fb87fa74a7c94107e37ae3a05304afda10c948c72",
+            "gdelt:0e7447f47cd7e2b1e50aa800684baef2afc3a33d3944fb6932baf1fdc988a93a",
+            "gdelt:e3ae9080e120840e4223e6a8a64dc408f852335afc8a9d9d6ce574a00458be89",
+            "gdelt:fc9ff86ee4d77cad3f027df4cf075aeaf07de4ea592b01be9297b9476bfa84f6",
+            "gdelt:3f5675fe74ec407bcc278070c766747614faac3883d32e08ca8cbcf6f6bf39f3",
+            "gdelt:9fc02c635c5b4ba862e6b69ab394abdd016bc223eaaae850419771359b6f98d5",
+            "gdelt:6f070e6b31d9a33c37b6bf95c6f6300e544a1a0172705f749546c6387e580523",
+            "gdelt:81e41ede71003f101e615186ac4b0e419a3ee4e699365057a57f70d1a2523527"
+          ]
+        },
+        {
+          "earliest_investigable_tick_utc": "2019-08-21T21:45:00+00:00",
+          "headline": "Boeing wins roughly $999 million A-10 wing replacement contract",
+          "label": "WRITE",
+          "last_support_tick_utc": "2019-08-21T23:00:00+00:00",
+          "rationale": "Large new defense contract award.",
+          "reference_story_id": "tun-ba-a10-contract",
+          "supporting_origin_count": 4,
+          "supporting_source_record_ids": [
+            "gdelt:14f85c114963110f90a5eb7aa97e7c82517b25dd28293dc330633446ccb7a529",
+            "gdelt:f2bb5f6de3837ee1f9a03d601bca4f1f2b8cda98ebd835df25b6043c9b660eaf",
+            "gdelt:88b0c52ecb90fe86d81e9a5be0265ca2b34cf7b811ad74a75ec7e52f5edaa1b9",
+            "gdelt:8a921bc3bfeaf5b9bfa258cf13ab007aecd1a18d083b06144d5e6a0d47ab1d36",
+            "gdelt:e938c3ffda689f976543dd3d3801e44c0da6b35e40b1c24fb316f17044a06eaa",
+            "gdelt:28041cc1e638c1f5088e620fd77b33e24fc56382a5cff445972187e09fbcfca5"
+          ]
+        },
+        {
+          "earliest_investigable_tick_utc": "2019-08-21T20:00:00+00:00",
+          "headline": "Boeing-Embraer JV antitrust approval said on track",
+          "label": "INVESTIGATE",
+          "last_support_tick_utc": "2019-08-21T21:30:00+00:00",
+          "rationale": "Regulatory milestone for a strategic joint venture.",
+          "reference_story_id": "tun-ba-embraer-jv",
+          "supporting_origin_count": 2,
+          "supporting_source_record_ids": [
+            "gdelt:5ee216f771e6d45ee8004b1aaf49e2b9001d54b49fb70c3656b001d00e12cde4",
+            "gdelt:be4b0f7895cbfc335901a0adb298c9bec81f306827c77f283adcb9f540a83f17"
+          ]
+        }
+      ],
+      "story_count": 5,
+      "ticker": "BA"
+    },
+    {
+      "reference_bundle_path": "data\\processed\\historical-core-v3-1\\reference\\tuning\\DIS.json",
+      "reference_bundle_sha256": "ecc8fe6c2744fd336a688d8ffbcbdf12d1d5a93117743d8be8c8a3b1519614dc",
+      "split": "tuning",
+      "stories": [
+        {
+          "earliest_investigable_tick_utc": "2019-08-21T16:00:00+00:00",
+          "headline": "Disney-Sony Spider-Man deal breaks down",
+          "label": "WRITE",
+          "last_support_tick_utc": "2019-08-21T23:30:00+00:00",
+          "rationale": "Material franchise/content-rights negotiation breakdown.",
+          "reference_story_id": "tun-dis-spiderman-deal",
+          "supporting_origin_count": 20,
+          "supporting_source_record_ids": [
+            "gdelt:a10ac6d6aa1a4d64bd6d94d9c3b153386e5de1944b17e6d14eefbfd35f36a3c6",
+            "gdelt:2570e5ad2cd7fc2627461b156f5e9bd00ad0fea48fa5149f9199a88da787b21c",
+            "gdelt:27a1b50f1efc84fbc11f89c6a62bb190cedeb164adefb54d1737d56108729d27",
+            "gdelt:08fd54357723dadf8358522971e03137a2ea045e7c35ca6a38408ddd47c2faff",
+            "gdelt:6c6d839d64c92eb757eb6145e760cf5346a24af38ddc664682d63a7dfb42ec2f",
+            "gdelt:8e3a87313e4a5dd0ab8429c3156aa363cbf4b5f46d79b607fecd56229979a729",
+            "gdelt:59a0318d994a2f68def5df191648d8f498126ae2ed84b842cccab67af9218179",
+            "gdelt:9a6e3b1783e888db1b4c70322c23ef5a23478e049aa26388dbfc155690f5d6a8",
+            "gdelt:036b4fe0748a85113152ab15ca33c71413e870019336ea1350e189ac7203a512",
+            "gdelt:8145e89bdb8653b6caab801f81ef838e188fd003fce9d1335c94bc229031e491",
+            "gdelt:2d2f42862742b26128c8deaf6934cd03c9c7f6192400218827c4f17bdc203ff7",
+            "gdelt:73d776d51475f7d992cb0290911ef20baba0ae12828acd1c18cf5e85d2449e5a",
+            "gdelt:9499c753423aaf906cc93ce65e3bfab6a4b27dac63e2a67905474868f60f0823",
+            "gdelt:685443bfb9052c886a706c7ca4d695d6f8de7afb72047fb6bea7ddcc95029bd2",
+            "gdelt:d7591f95b30c5256e94366784d2abbb739cff100a0908f7e8bd4cc3dd3198a33",
+            "gdelt:fcefbca871570dc7880695fa6f0d12a54fd7532d7940d2aea5cfe9105d404370",
+            "gdelt:dafe65db6f62df7f0153b1f3ea6508e4b82b7877f233fc8a30a456f4dc427012",
+            "gdelt:9302bd28bfb4b788058bca59864d66a75092b0c513ead77c7f4f945a75688144",
+            "gdelt:0e5459804005987623c7040850f13ecba06fca349c0402418ede234920eede6c",
+            "gdelt:f7ccba6f8c801e30d11402d6aca6629b8a32802a4a5896d98bfb2b4fb7d4fed6",
+            "gdelt:b442cbb7b5e7b150496bf34d12c386001d4222258df336ae31f6348afd0aa7d6",
+            "gdelt:508a26fdcea4d46f0b7a9f80d4eb48ec2fa2aa4b79c6e180f3d49f1154760af3"
+          ]
+        }
+      ],
+      "story_count": 1,
+      "ticker": "DIS"
+    },
+    {
+      "reference_bundle_path": "data\\processed\\historical-core-v3-1\\reference\\tuning\\T.json",
+      "reference_bundle_sha256": "b779f6ee965eeed660a8d9352b3c77712bb999ba72b67a452e2757af154b09c9",
+      "split": "tuning",
+      "stories": [],
+      "story_count": 0,
+      "ticker": "T"
+    },
+    {
+      "reference_bundle_path": "data\\processed\\historical-core-v3-1\\reference\\tuning\\WMT.json",
+      "reference_bundle_sha256": "618dc0ffe0f5dd8b512262297273544f132ae815173a389bfda18e7ac761d272",
+      "split": "tuning",
+      "stories": [
+        {
+          "earliest_investigable_tick_utc": "2019-08-21T16:00:00+00:00",
+          "headline": "Walmart sues Tesla over solar-panel fires",
+          "label": "WRITE",
+          "last_support_tick_utc": "2019-08-21T23:30:00+00:00",
+          "rationale": "High-profile litigation alleging repeated fires at Walmart stores.",
+          "reference_story_id": "tun-wmt-tesla-lawsuit",
+          "supporting_origin_count": 22,
+          "supporting_source_record_ids": [
+            "gdelt:fe91bc9a594d9e70e4f9976798c79675954b39511c547529c135aeab8c466664",
+            "gdelt:1fc19fda3d8f711c64863a00284dae1e557c4b1952290a38d360dde74b8162fd",
+            "gdelt:11ba6f6b2953b31d51726c8f6860113a9a90a00067cddf3dc789d4541259907d",
+            "gdelt:e5c577001b04067ed317b604cc43b60f78eb095848877eaa8085ae9182665e27",
+            "gdelt:8e535cba3d3b23d788589509739655cb43f195a02866d585e6530d2b3348921c",
+            "gdelt:18ab1d0b6377953d70c5a2a673580c4ac9598c3574219e40c889dce9a97fa68c",
+            "gdelt:3717c46097c7efdbccf87229c45f39f82c35055aafc35df898e248797c268445",
+            "gdelt:5a2937199b9326b315330aeb6003cc96bf58ce825ee3bbdc39650ff6d9b644f7",
+            "gdelt:091cd7f85ce59ba48f5b2a6d3be19742f53a2b4c1097c7567d11d19020a8ad14",
+            "gdelt:22335cc8327fc69247ddf8b93539caeb88d3b1dd9b55afdfd92f035ab1f95439",
+            "gdelt:947df82fae28e1cb3eab02afccfc9a43690af3991a93ea44a869678e238f2e11",
+            "gdelt:d470f00493009c55506c2f244df9a789138cb32741ef786c105e8a4ca0d0834a",
+            "gdelt:b3e1e8fd250b668b4fda42b4fd1c19cd37f200202443714d2170962fe9808391",
+            "gdelt:d27d382c0612e65ecec3f9824229ee189be86f50bbc070960cb59cc30ec2f33f",
+            "gdelt:23a7d93729e1a86135f84de7eaedf0daa58de4129c3c800625498dd58c2da595",
+            "gdelt:b17320b134c4c26afde0aac076fb5ac0d40c888dc1c91801f0eb52e4aeec0fd3",
+            "gdelt:0f728d5c9923cb8e03bb9d2c870e118a3a0f376c07ea5c63abe558f664705a45",
+            "gdelt:249092deb4ec7dc080e617d045a8a813c839c971481348a66b7b892ec9d6877b",
+            "gdelt:e0ff7785e7c558f262e66e48beaf82c43b19754c03332d38604fd16cbfec5a7d",
+            "gdelt:6e73b1baf4c4be15d89ba1cbffa46380dcbbfaae7569dd720cee6b13ecb04223",
+            "gdelt:c33c0a07dc8c7a3b66570e616a82e40b2113376e069c7736cd460234fa35fa04",
+            "gdelt:8bd0f549072145e21ba51fd72735725dfd522e0d586955712e5a45f72a982f07"
+          ]
+        },
+        {
+          "earliest_investigable_tick_utc": "2019-08-21T16:45:00+00:00",
+          "headline": "Walmart reevaluates gun sales amid petition and shootings",
+          "label": "WRITE",
+          "last_support_tick_utc": "2019-08-21T23:45:00+00:00",
+          "rationale": "Potential policy change affecting a sensitive retail category.",
+          "reference_story_id": "tun-wmt-gun-sales",
+          "supporting_origin_count": 50,
+          "supporting_source_record_ids": [
+            "gdelt:b50609341d0b1468a5831b64bf89786cd33bea8ce52e31e5aad80ee7fa0ace0a",
+            "gdelt:c15073a3adc6d1a2740b3042d26a0319dc5ea128bf9af77878384448750c024e",
+            "gdelt:3a05e0caf7b143b0c18ab2849b2674d1e36628c4bd878bae124df3dbf3aeba39",
+            "gdelt:42d9a556b514dfb3203769039b3e2dcf5ee615df95e768685d444d97b6d9dbd1",
+            "gdelt:20407a2440ca34fcf20a2501a94a99b7b94104c7af369490db63cc3c54f5b3bc",
+            "gdelt:6a12489077526473cc49b8b794a134c2ec13cbd3ade195c09f942a1159163cb8",
+            "gdelt:4b78bb3949d97ef60a2bced38195e35b3fc20741dd2bac1b6d2acb6517cab45e",
+            "gdelt:91009b22e7a8093b65fd88158ec61b6787cc8e05346c486bb28784d53c14a701",
+            "gdelt:2f0d54beb7f6a795720312d1eb5ae78d3aefd6daa69084cfd8954a9cb34d1e26",
+            "gdelt:0dfb6c4cf18e2b5cfb8ba598646562567cb27ccb0ca45351d7037737f9249770",
+            "gdelt:6e76f96bcacf510a5fb405524c290382682fa345d94c8fddcccbfbf7d8f5db6b",
+            "gdelt:54d49cf965bd3ce5036b08aef6e4f4daa380972689b67544e32d4091e8c81cde",
+            "gdelt:f3fb9a7ce40fa0b02cfcfdbeca521379bb2d63190afe00dec4eb3fef36731d66",
+            "gdelt:91388df634307217e84088bba31cca2066c65adccb5af3f1fe88ae641e52d746",
+            "gdelt:71a91e7844aa0de0ce3efeb8b399aadc0fd64832052d95c85caa309e0606ec57",
+            "gdelt:007729f20655115a62a6f945f12395f657ccf45c134f143e40b19f4677742fdf",
+            "gdelt:c097b37a8ea946ce1888a4568765d3985c38bccba7b3775bab9032c63d0d83f6",
+            "gdelt:e656767ba262328e0e2658cf91c06618886c43553480a7d9a800c89fc0da59c6",
+            "gdelt:ec00e172413e4e69092ed14528820d5b8bf5c60bcfe9bf1bf1c9086bc4933586",
+            "gdelt:60466ede3e00969199150fb0af3058e702d1d675130592cec024376f4c4f8965",
+            "gdelt:f6e09733ce1de63465d894f98353d27e54d50bcd436ed471b33fc08e633d8b75",
+            "gdelt:6802605f9475d46682e074bdd2789f7d65dced86438569abcf19ab5013cc2a53",
+            "gdelt:32d988087da783ef440f80a8bdebe0e75442c84a52891f3cbe1b47ba0b4ef5da",
+            "gdelt:22c939f486215d5085d63d90b08f20ae9e18df10ead45244d273ef749c203f30",
+            "gdelt:57f601f4d4af9e1a067b47d6a5f474c0cc27c8271b018505890a4230970db572",
+            "gdelt:1e98cf804ec9c7a81972225f4b3cdce7e7e739ab4a8072c68e63f09797ccab61",
+            "gdelt:9069694f902d441a33393178d8e820ec34c42fbbea22d9c399373a907ebf6a52",
+            "gdelt:24e92239d6c3fe2c6054f4d1d94ab11628c581d8b768df5a6f5efa41e11b322b",
+            "gdelt:e759476c306a13ab8ccbc7779a436589461ed8d2ea5a65e00bed55307e877e25",
+            "gdelt:ce9b72bb5bf4c62f41d439bbb43ad859fd8d4e0f1166bebe65ecb86adc141cca",
+            "gdelt:97f0dc24669ca4cd590ef0b2c446d2c49bc674eefa7036da388f6e707600fc1b",
+            "gdelt:c6ba67a07e7ba9ab00e70adbf060937053aebe6e4a49f985c3bc87693f7a21bf",
+            "gdelt:c28675969bac12cd65ee88b4e9efd25ac4fa62e52347dd34c86c56698048f510",
+            "gdelt:0750afa477a770ab94a725c71fbc2699d9711e6397c47a93072e5bcac5d0e951",
+            "gdelt:085e6f58fe7b60d479b9adc3484590a4db6521c465f99f148fb818dc24ebccc5",
+            "gdelt:6e4d6004020019ffe434d154fb5b4dd657c937626f96b4580a9935b9105f3e90",
+            "gdelt:fdf549c46aa9e4068ad3338f131aabe9f1ebb6d3063b2b7a945648c24b885af9",
+            "gdelt:e0db97be1906fd622253762ad2b07b015c015a94d7f5ac29424c1d77cd126050",
+            "gdelt:2881a5a5e353de39bf9dbba93b570a9f9b9fbad907bfb27915e7ba3eae767957",
+            "gdelt:b9bc43ad3190598bb1ba15cfaa6d36317ad487da227c84fd63d19f93d129c4be",
+            "gdelt:a8a617781fcdf54ceb735bc04c497cbcdfd3ffcee63d98997af8445b00766f9a",
+            "gdelt:f9d289b8b1bb25b0d80cded7bd747a1e053e630946039b69db63f631915b7b70",
+            "gdelt:f7d8a43a932bb281459bb5c9c3d27331df79dd06047b22ba6d08eed8c2ee6378",
+            "gdelt:f79bfe75ec3a3da293ba885b7f185e4eeff3ef91794db14fde8514375d113e0d",
+            "gdelt:ef16b6e04655d267c0e5dc87261df5e99e07052af308f153d3df9f1b19aa155e",
+            "gdelt:59ce95a6ca242ceee6fa6828b3abf8de5a41b2fd642d9d17f5b1d5817681f685",
+            "gdelt:53d257e876ffdbf2429f9f05d9f6e98df137de06d0ef8395668e83726f08f522",
+            "gdelt:eced58ed9184738c17af1c3e4c53a8b7c5607452e84b75d7cd72dd7acfc56077",
+            "gdelt:ae152ca83899e2631e70ee90f51311aa15305d56e1383fa874386409666e6f2c",
+            "gdelt:3374c7fb47c69837ac4c3751979e3967f30c1c5c32f722ee8ed02e1eb50a9a4e"
+          ]
+        },
+        {
+          "earliest_investigable_tick_utc": "2019-08-21T16:00:00+00:00",
+          "headline": "Walmart chief marketing officer reportedly departing",
+          "label": "INVESTIGATE",
+          "last_support_tick_utc": "2019-08-21T16:00:00+00:00",
+          "rationale": "Senior executive departure.",
+          "reference_story_id": "tun-wmt-cmo",
+          "supporting_origin_count": 1,
+          "supporting_source_record_ids": [
+            "gdelt:bb41e20ecdb12818c7b419a845af18c6d05ae17aed5396b0f5edde7ffd8c76ca"
+          ]
+        }
+      ],
+      "story_count": 3,
+      "ticker": "WMT"
+    },
+    {
+      "reference_bundle_path": "data\\processed\\historical-core-v3-1\\reference\\tuning\\FDX.json",
+      "reference_bundle_sha256": "003000010569e0883feb0cfcb3a159436726fa9d5d9d10256d37c7ec94af3c4b",
+      "split": "tuning",
+      "stories": [
+        {
+          "earliest_investigable_tick_utc": "2019-08-21T16:00:00+00:00",
+          "headline": "FedEx delivery robot begins appearing in Memphis",
+          "label": "INVESTIGATE",
+          "last_support_tick_utc": "2019-08-21T22:30:00+00:00",
+          "rationale": "Visible rollout/testing of autonomous last-mile delivery technology.",
+          "reference_story_id": "tun-fdx-delivery-robot",
+          "supporting_origin_count": 9,
+          "supporting_source_record_ids": [
+            "gdelt:78394e94147ec7e879ff8f8d8da3ee1808266b13ec2d5f9e2b197c2b732bf8b7",
+            "gdelt:6eb4d3c0b9af1d9099dbfa9e739a656fec6876d7c008cb1bdb7dd8abe533a90c",
+            "gdelt:b9cf7fe64389069e46115b70d1fe7fc84bd02f9804fd9c2a8cdfd0ee34472137",
+            "gdelt:427dd2239df3de2fe5dedb4d96694064a6f1fab677db140652e08da573ee4537",
+            "gdelt:9a60aa7391eac7e31ca94dff6e436c927e92b232fd30ccdef71ae43c6b56dc11",
+            "gdelt:8a987c7153d569b0dd3cd426a311b784f8445d42d3c4f1ed6a9a0eb1644cb076",
+            "gdelt:aeb22b9e9a51b6500c2ea7d654d733715a0100b4af51c448220fa2386265e0d6",
+            "gdelt:f5b57019aaf8c923cc7c8494af0e69e2d23278d33d6796164fabfb958f08290d",
+            "gdelt:0b53cacf59aae023586e2f273e8de1f7c1b63dc97f54eb1fef670be1cb208111"
+          ]
+        }
+      ],
+      "story_count": 1,
+      "ticker": "FDX"
+    },
+    {
+      "reference_bundle_path": "data\\processed\\historical-core-v3-1\\reference\\tuning\\MU.json",
+      "reference_bundle_sha256": "3cc214b9add0cd6e90b8c6441b82b31576f26edef2ed8e869238be6ebed0b5a7",
+      "split": "tuning",
+      "stories": [],
+      "story_count": 0,
+      "ticker": "MU"
+    },
+    {
+      "reference_bundle_path": "data\\processed\\historical-core-v3-1\\reference\\holdout\\INTC.json",
+      "reference_bundle_sha256": "30deaa6248b9437dd579209733f8ac722126d35e2a8db30b22c2a7dfecfd6c44",
+      "split": "holdout",
+      "stories": [
+        {
+          "earliest_investigable_tick_utc": "2020-02-18T19:15:00+00:00",
+          "headline": "Intel in talks to sell connectivity unit to MaxLinear",
+          "label": "WRITE",
+          "last_support_tick_utc": "2020-02-18T23:45:00+00:00",
+          "rationale": "Potential asset sale and portfolio restructuring.",
+          "reference_story_id": "hold-intc-connectivity-sale",
+          "supporting_origin_count": 4,
+          "supporting_source_record_ids": [
+            "gdelt:00059697a4627b3fc02cc041b1bcc3e7351a92a8b8a65c9b49385f8ea292d507",
+            "gdelt:3f432be6449cc0fd04b99fe22a5c77455b34caa3f1eae3412b9fd9320b93a76c",
+            "gdelt:cd581ba3bc6650902b358b16e1b588a4a770f32f6ae026138d8169146ffe0a4d",
+            "gdelt:05be0d30c5ef4d0cf103936ed6c60b3e576d8e22534935269c7e7535a1cdd1ba"
+          ]
+        },
+        {
+          "earliest_investigable_tick_utc": "2020-02-18T22:00:00+00:00",
+          "headline": "Intel details Horse Ridge cryogenic quantum-control chip",
+          "label": "INVESTIGATE",
+          "last_support_tick_utc": "2020-02-18T22:00:00+00:00",
+          "rationale": "Strategic quantum-computing technology milestone.",
+          "reference_story_id": "hold-intc-horse-ridge",
+          "supporting_origin_count": 2,
+          "supporting_source_record_ids": [
+            "gdelt:093d9f7b1e8d14262fd13eeee5ce6da6e1db97980e4209c9227b98e116b0a90b",
+            "gdelt:4bb6651fbd96433216d12e3354b00f07f942ff2e75ca93f857f07cbb35089871"
+          ]
+        }
+      ],
+      "story_count": 2,
+      "ticker": "INTC"
+    },
+    {
+      "reference_bundle_path": "data\\processed\\historical-core-v3-1\\reference\\holdout\\GILD.json",
+      "reference_bundle_sha256": "987a1172392ddb783eca51ea0c70fbfcbf42a03ac3b9f24dc798d3800ffbd097",
+      "split": "holdout",
+      "stories": [
+        {
+          "earliest_investigable_tick_utc": "2020-02-18T19:45:00+00:00",
+          "headline": "Gilead COVID-19 drug trial in Wuhan faces recruitment delays",
+          "label": "WRITE",
+          "last_support_tick_utc": "2020-02-18T23:45:00+00:00",
+          "rationale": "Clinical-development execution risk for a closely watched antiviral.",
+          "reference_story_id": "hold-gild-covid-trial",
+          "supporting_origin_count": 3,
+          "supporting_source_record_ids": [
+            "gdelt:0017013550cd612f696bb0e7567c6a8365cb28d27991b791b8c7114acada52c7",
+            "gdelt:02a278113fc384beaacb0f39519b4a4ac848f36628c7541577654ab3cb20cf48",
+            "gdelt:dbc1c0a4da3f692b1c86134eef96f42d3ea8f7687bc0920bddbb9c687f4964fa",
+            "gdelt:28a8fc8c5b404205a85764f877f8301f01589ae642a3f32ceaa0d89344a8d56a"
+          ]
+        }
+      ],
+      "story_count": 1,
+      "ticker": "GILD"
+    },
+    {
+      "reference_bundle_path": "data\\processed\\historical-core-v3-1\\reference\\holdout\\GOOG.json",
+      "reference_bundle_sha256": "c200c9fafdb781d3d595727dfe42ed7c3a0b485a756d0b456b122e016ec5f83a",
+      "split": "holdout",
+      "stories": [
+        {
+          "earliest_investigable_tick_utc": "2020-02-18T17:15:00+00:00",
+          "headline": "Google expands Stadia to many non-Pixel Android phones",
+          "label": "INVESTIGATE",
+          "last_support_tick_utc": "2020-02-18T22:15:00+00:00",
+          "rationale": "Material distribution expansion for Google's cloud-gaming platform.",
+          "reference_story_id": "hold-goog-stadia-expansion",
+          "supporting_origin_count": 20,
+          "supporting_source_record_ids": [
+            "gdelt:e44ffa52ec86eb9d093cf50a7b63d0c139c0c6694511559ca49f6f8a87a78793",
+            "gdelt:23baca12d43a3fb4cc612a3e6c4b6f43cd15a6afc19f78e7f06095c8f61236f5",
+            "gdelt:cc3b33f1260f11741b2a04cdd8f386cfb59726ea5d37ae4379f250b469f3d11c",
+            "gdelt:e70aafff42514f5125ccf84f98640aeee2af8f107bde96e68f2b02463da656cf",
+            "gdelt:5fe4d7e5644d1a5f88bb232a29f6b2fa5220660a59bad748614824b8caad764e",
+            "gdelt:648012a155fd1f36ca084f68cb5cffd811c9c4764a6a9ebac87f9b4d086e720d",
+            "gdelt:05c3205e9d2fa020a0da8b0d560e67a80cf06f90073d8f74b6c1b84f98e2caa7",
+            "gdelt:70cf7d6d77f38ee632de5327d783c0c341d677b3d6c84b0e0751aab1286a2344",
+            "gdelt:c5a19d29d65ce709b08b5880d7955c47e918c2cb09e0c38ab1326d53237832d6",
+            "gdelt:2289fe48d1c2cd93708aeba24bd2f582333d6a4c0f4f718af6cd4fdde542f099",
+            "gdelt:9b902ea115f49e223038e2fc4aeb3b6bf721084d2689f2eb38d306cfc5eba161",
+            "gdelt:e551c7e14d02fd88d6b5a3141bfd8b3493c4821b6f209e9e0097d3aa70b58b2f",
+            "gdelt:b35c5784774b9a723d2c937c011b1bcbd400969e90beff963f1571848179dad7",
+            "gdelt:1c65c559915ffd7bbd4b0901cfa088c22d12a2377ad84a137f504455e75ba236",
+            "gdelt:3cd1e1f52b99c75c5bac98eeb803ac588b1843a7031b8a790fa2d8d50fc59ede",
+            "gdelt:71bd073c9be941ccce658a804b26079f47ba57d1f0d1662c9bad0c4eca4c89dc",
+            "gdelt:a5cb6edc1a3a4366e37842ad7c5b606f8263f63fe5838bb7d3654ad55649e22a",
+            "gdelt:b4ec06823050ec8b36d2afefb06c85045cb5fb8e78866260f3dfab3240f3ae84",
+            "gdelt:85d65f43a528b99ba31620e39cd14f6077ed238b040d322cb0ce3847657e5c13",
+            "gdelt:92bc1f5dd9975113f5c64a10f9bb44b371fa0d8afdc34e062b15303f0c7bdd27"
+          ]
+        },
+        {
+          "earliest_investigable_tick_utc": "2020-02-18T21:30:00+00:00",
+          "headline": "Google Cloud president Tariq Shaukat leaves role",
+          "label": "WRITE",
+          "last_support_tick_utc": "2020-02-18T21:30:00+00:00",
+          "rationale": "Senior leadership departure in a strategically important business.",
+          "reference_story_id": "hold-goog-cloud-president",
+          "supporting_origin_count": 1,
+          "supporting_source_record_ids": [
+            "gdelt:10239aacbe7d0db72984f8a22aade1a3b2da70ce7db5061541a3aec1ddc14d2d"
+          ]
+        },
+        {
+          "earliest_investigable_tick_utc": "2020-02-18T23:00:00+00:00",
+          "headline": "Alphabet shuts down Makani energy-kite unit",
+          "label": "WRITE",
+          "last_support_tick_utc": "2020-02-18T23:30:00+00:00",
+          "rationale": "Alphabet closes an Other Bets project and reallocates capital.",
+          "reference_story_id": "hold-goog-makani",
+          "supporting_origin_count": 2,
+          "supporting_source_record_ids": [
+            "gdelt:9b69839c463eccf2434e708d359afd82098e4e5ee7bff7949e33c667e4cf78f1",
+            "gdelt:a458e37bdeb3f663a9a079432aa6801f44d51edb42ec172c89e7dc5449897499"
+          ]
+        }
+      ],
+      "story_count": 3,
+      "ticker": "GOOG"
+    },
+    {
+      "reference_bundle_path": "data\\processed\\historical-core-v3-1\\reference\\holdout\\BABA.json",
+      "reference_bundle_sha256": "da0d396c2e892a63d4c68824b1c57d235d098a69abcd96eec8317c66f6d6604a",
+      "split": "holdout",
+      "stories": [],
+      "story_count": 0,
+      "ticker": "BABA"
+    },
+    {
+      "reference_bundle_path": "data\\processed\\historical-core-v3-1\\reference\\holdout\\BA.json",
+      "reference_bundle_sha256": "6c3e844f00170c892765987f3b595f79408b415eb035c22954e730713806ebb9",
+      "split": "holdout",
+      "stories": [
+        {
+          "earliest_investigable_tick_utc": "2020-02-18T17:15:00+00:00",
+          "headline": "Air Canada negotiates Boeing settlement over 737 MAX grounding",
+          "label": "WRITE",
+          "last_support_tick_utc": "2020-02-18T21:15:00+00:00",
+          "rationale": "Financial liability/compensation negotiation tied to MAX grounding.",
+          "reference_story_id": "hold-ba-aircanada-settlement",
+          "supporting_origin_count": 3,
+          "supporting_source_record_ids": [
+            "gdelt:f7e5fe52d1c68c3730eeb8b44aa8f57831214be4213dee4e7bfbb08362aad972",
+            "gdelt:280522e60f3bae749b14c0c7ec48f27c37268fd2a6b15750a7efda2e0c9559f2",
+            "gdelt:36590896c778d082eb444a4c94f0ed085595e76a2ea9590a9f43b724746cd733"
+          ]
+        },
+        {
+          "earliest_investigable_tick_utc": "2020-02-18T23:00:00+00:00",
+          "headline": "Boeing finds debris in parked 737 MAX fuel tanks and orders inspections",
+          "label": "WRITE",
+          "last_support_tick_utc": "2020-02-18T23:45:00+00:00",
+          "rationale": "New quality-control issue affecting undelivered 737 MAX aircraft.",
+          "reference_story_id": "hold-ba-max-debris",
+          "supporting_origin_count": 2,
+          "supporting_source_record_ids": [
+            "gdelt:a39f9f658820e18810317a445ba8130794bd77df5c8201a088990e519556aca5",
+            "gdelt:99f82c43ddea02acb2862297ca275c5d5d1fe0e1078ad8c100be6fbed280eb01"
+          ]
+        }
+      ],
+      "story_count": 2,
+      "ticker": "BA"
+    },
+    {
+      "reference_bundle_path": "data\\processed\\historical-core-v3-1\\reference\\holdout\\DIS.json",
+      "reference_bundle_sha256": "1cc77ce0039489828877a6b673d86deb7ebdab2613663f012a5f6cd72864f504",
+      "split": "holdout",
+      "stories": [],
+      "story_count": 0,
+      "ticker": "DIS"
+    },
+    {
+      "reference_bundle_path": "data\\processed\\historical-core-v3-1\\reference\\holdout\\T.json",
+      "reference_bundle_sha256": "7c388461415e60380ab41a7683dc667191e89ccdb6655736546da022599e6552",
+      "split": "holdout",
+      "stories": [
+        {
+          "earliest_investigable_tick_utc": "2020-02-18T19:15:00+00:00",
+          "headline": "AT&T adds 5G service in 13 more markets",
+          "label": "WRITE",
+          "last_support_tick_utc": "2020-02-18T20:30:00+00:00",
+          "rationale": "Network rollout expansion.",
+          "reference_story_id": "hold-t-5g-markets",
+          "supporting_origin_count": 2,
+          "supporting_source_record_ids": [
+            "gdelt:230e57a49ac8ca4e357de3fc3d16ed384c4be0e2a2d58c8244b3373fd9d4bab8",
+            "gdelt:4bf8a219e733ed4bd352357d1cfd3947aea8cab6b9e2e11ffddb0911a029b50c"
+          ]
+        },
+        {
+          "earliest_investigable_tick_utc": "2020-02-18T19:30:00+00:00",
+          "headline": "AT&T, Singtel and Telefonica agree to share cybersecurity information",
+          "label": "INVESTIGATE",
+          "last_support_tick_utc": "2020-02-18T19:30:00+00:00",
+          "rationale": "Strategic cross-carrier cybersecurity collaboration.",
+          "reference_story_id": "hold-t-cyber-sharing",
+          "supporting_origin_count": 1,
+          "supporting_source_record_ids": [
+            "gdelt:c3c00e3ae54c7e0f59fcf3c4b26fccc5171d06faa2838b37a4ab0bfa62d2ac1b"
+          ]
+        }
+      ],
+      "story_count": 2,
+      "ticker": "T"
+    },
+    {
+      "reference_bundle_path": "data\\processed\\historical-core-v3-1\\reference\\holdout\\WMT.json",
+      "reference_bundle_sha256": "a8065629d597168995a5d77c6feda719ac5c90ae95c4e2421d90a302a7f3349f",
+      "split": "holdout",
+      "stories": [
+        {
+          "earliest_investigable_tick_utc": "2020-02-18T16:00:00+00:00",
+          "headline": "Walmart posts weak holiday/Q4 results and slower online-sales outlook",
+          "label": "WRITE",
+          "last_support_tick_utc": "2020-02-18T23:15:00+00:00",
+          "rationale": "Earnings miss and forward e-commerce growth concern.",
+          "reference_story_id": "hold-wmt-q4-miss",
+          "supporting_origin_count": 56,
+          "supporting_source_record_ids": [
+            "gdelt:74bcb483f189b3a6da7e340cc4dd4083d8e31706a46cc1d0150069accdd50494",
+            "gdelt:3b8b4d6f82cba0763b9e0030eb08e606ccf3e0c5bf18398daf2c76b60736f5de",
+            "gdelt:9660d3bde6a71e615f3c37d5b4d9f3743bfc8d7cb972607e3368db60e820c02c",
+            "gdelt:8da572e26f2b41f806fc4ad62e4612a361cc103688bb0dc96e82a53d11429e42",
+            "gdelt:417ad66cea165dced74559f6b5a3e42dd32367a6e9373e5ae53fce4003b23b33",
+            "gdelt:e079b5395f8e4bf473cca25f16d362240029b63bc894e0ab85883d1f46b9dff5",
+            "gdelt:bc628441e5d91ad7ee4b97b7687636c8ab2cb7c2e3c81d1393debc177f69a885",
+            "gdelt:b043db418887f8e417e736ecb3a32cefcfcbdf97765577a92ceec76d25ec8b7b",
+            "gdelt:0789df5e1b8c7f5914b59df3e2c9fc7c13d7d8f48f6d707eba9833f71740f591",
+            "gdelt:9a594418471f0eaff71d6cf916fb5a4c5c9329b74e92418363133447552adab2",
+            "gdelt:974b3e5ad0e8fb4593f57d27584a76c466f1bd8a8dd7e374815a36156b9a5416",
+            "gdelt:89c50e2f81d3c10a2ef00d5e99299ae8004cf8a65e48ea89391cb648d6c6ec63",
+            "gdelt:415773a3a0e21dcdf4963f8213f9c3f60d2d9cdc22383b743f732080f94cf755",
+            "gdelt:fd9efbd6210a53f10d22cb418f4a18ec37ea3c03128d5c8985bd008c749f0f01",
+            "gdelt:da14388bdddfee83ecaa43e56216e05717aac892ecf4729d1b5f6c0592e65de0",
+            "gdelt:45e259691b6ff0ded06e10773946d079e7842f6e252c4160c153a43b621bb6d8",
+            "gdelt:b83ad4363225c99f68e99aa4cfac1e4c8c32bb3f25033b79e3848c8741f542c7",
+            "gdelt:0e45d59b6fa09aa17a4abcc6c0b33e49661be828e6ce294bc04e649723f86c69",
+            "gdelt:236136fd092adc6c21c3c06db0463b4bca2905b03b7565ec64685dcec9a1c14e",
+            "gdelt:afa3adfbe0717a2157bfd4a7332a30d482215d25122576a1ff5d7be0d39098a3",
+            "gdelt:0899ec7cb664960995e70f77a4b1a8e9ea14b8f227518f2fa0596d83736f3769",
+            "gdelt:05ebc1ad0aefc315df2e0658d1176a926f22b155c9e3990b86e677da2bea56b7",
+            "gdelt:ad0c76b081b46074dd43947332ebdb53f1efdc50ab4f4817c7334b8236d78b26",
+            "gdelt:1356b7b7a2172ce1ad999e29e7b915d970df40e9b29398ec67682daaf3a21785",
+            "gdelt:142be5694dce7b588dc41ec85a332501761b3a09bb88b40f5bf616f696875fcf",
+            "gdelt:73d73072063f864e646c967ae7baf4874c98925a6bd50c4937e72a090e990a92",
+            "gdelt:f6bf3094b88a6871d7d6fa67bbd27be8a9aad7104a411fd22c3342ce2abe8e46",
+            "gdelt:66fc879f11790e4fce16016cc9686b517c3ff4a025c7e880a4e3c8c7307b3a9e",
+            "gdelt:370386b081ed800030e7516c71b5534c9f5d827407c0e66d03e96e7c1fbfe21e",
+            "gdelt:8abe1aa02f6069f09ecbb01c6d105202b92a48e0d22c2f6a47ebb38b2aaab903",
+            "gdelt:9509f065bfd6d1eacfb282e872ffad85141ec8e3377e3197d2c3efbd5a904e5c",
+            "gdelt:96f215153b4b566065d1052eb6ae10ba56fd8c48d979cfc60204b694a1808a62",
+            "gdelt:fd829e69b2cb82ef77a84b2524337532f1ea01fc6ebafec237449b96aa46b1bf",
+            "gdelt:976bf851ed90ba8621b3577c35b4d789888f23a82dabd304d7e355a8bb5f2c66",
+            "gdelt:644b0e22dc90c13db572b31146ca162f7a5155a80b59c8bceb569b1342a57274",
+            "gdelt:a28b918a79e62fe9829747f8469e320e61af51c2009962e09ec12178e8408616",
+            "gdelt:f5c01fc234924cdcfb7b6b39af69353757928f4e3f17d8998199869dc7323259",
+            "gdelt:ce44691a66df62b7e321c494729a4ea574f09f83978d7e8128a97fa680ec9434",
+            "gdelt:ad89df513a101f3f0647f044eeeb3e1619411a298ce9c4f1464ed877ebdcf387",
+            "gdelt:4ab7742bdf698b3ece372ea62f6725ece47a5da9445baa95a3309d27d13fb4f0",
+            "gdelt:9398503eef64502aee62c6c15c5f4da3ebd5942d44c0dd991675cea03d539f3e",
+            "gdelt:4e0ca8ed153e3d5e42ac5c17ca619691cad5be2637fd7f56543abeae8012058e",
+            "gdelt:d6e89c2f7f4aea4efd07b224a4b7658b800998edc6ee41cad75bd07e944f6a73",
+            "gdelt:1d6221161c7c0715300fad0a17c467b72a9ea007259ad6a094fe19775a44d5a3",
+            "gdelt:12ec865667bfb2ab904513dc259304822e4228b2ff6f7b58fe15aa3cf090ed5a",
+            "gdelt:9d472ce3a3aaa924cadf742698cff471e8873dc8045002ae29d8341f51e9d533",
+            "gdelt:2567573cfdabce77f3eecaca8367bb6e790cb0e73ed2ee6131a94008ca7c1340",
+            "gdelt:cc23c302f7400369767a7a46c3e3de2f4db29eeffc8461810190e5390cb12bfa",
+            "gdelt:631a02fe09da3b5d9a96c9e8aa57b6237136cff62d0974662bcbc28b0c10d172",
+            "gdelt:7b7e8e1a61f253ab822ebfb17408c043d3325494771ea3b489c7b225c012d8ce",
+            "gdelt:57a2029c5618f1de743e5a2ce168df3626ce9f7284f19e5eb731e4601cb12f9e",
+            "gdelt:d3a84c4b4ca157bdfe08578821f09db23ffb6f7d7faadd7517738ba4719e56d1",
+            "gdelt:70c79ec037e9301bf817852a5e055dcd3bf4e7ba272955190d0d74e04073459f",
+            "gdelt:768a8809ada903521785c3350d6511573c605fa8598df71a44405a4885c3067c",
+            "gdelt:29fda9c78548b305563cc82088fba8dc618c0c919e64a0bf9c6e816c639a81fc",
+            "gdelt:2d2ba7917d8459334f8cfb8ad6cf400c428ecc1063fd9b6559d8337b9e59045c",
+            "gdelt:26d2fd058ac7779ae1d64e62da5676759c55350219c19dcdd6713131fdfdae70",
+            "gdelt:13d5c7b54e27b0a31da55fd9be9caddd1da64348948275e8036eaa5ccc446492",
+            "gdelt:1ab0bbd000bd9a342410176ab57301c12dec59cfcbd1de614f88fb7b3ada0e83",
+            "gdelt:4b6529403d7b32265c8511c71b74175f0ce8988b1aeba2f415f6db7888a2a2a8",
+            "gdelt:87fceee81beb07bf74ebafe3d380aa66e955f4fcae9a55fca51e9eead4313c49",
+            "gdelt:530db88a69d6a4bc926ef5032a5e4543da59aa313df04a5eae0ddf7f5ab420f2",
+            "gdelt:8e239101ece2a43e8c66bc2a75203dc48de9404b36348d31255c99e2e66d8476"
+          ]
+        },
+        {
+          "earliest_investigable_tick_utc": "2020-02-18T16:30:00+00:00",
+          "headline": "Walmart shuts Jetblack personal-shopping service",
+          "label": "INVESTIGATE",
+          "last_support_tick_utc": "2020-02-18T16:30:00+00:00",
+          "rationale": "Closure of an experimental commerce service and strategic retrenchment.",
+          "reference_story_id": "hold-wmt-jetblack",
+          "supporting_origin_count": 1,
+          "supporting_source_record_ids": [
+            "gdelt:f4f9ff236a325b02a557732ac1f0334ad535e52412f75c6ac5109fd4a555095d"
+          ]
+        }
+      ],
+      "story_count": 2,
+      "ticker": "WMT"
+    },
+    {
+      "reference_bundle_path": "data\\processed\\historical-core-v3-1\\reference\\holdout\\FDX.json",
+      "reference_bundle_sha256": "9e03d4ad5c1f28bba1c438f62bd31d2ed08ef97cda4b118d919193b5823584f9",
+      "split": "holdout",
+      "stories": [
+        {
+          "earliest_investigable_tick_utc": "2020-02-18T17:15:00+00:00",
+          "headline": "FedEx expands in Philippines while reducing China dependence",
+          "label": "WRITE",
+          "last_support_tick_utc": "2020-02-18T17:15:00+00:00",
+          "rationale": "Network expansion and supply-chain diversification.",
+          "reference_story_id": "hold-fdx-philippines",
+          "supporting_origin_count": 1,
+          "supporting_source_record_ids": [
+            "gdelt:6c7354b23b0bfb948d4726839e034a280086e1391d3f61bbcfe470c1b6eb73ed"
+          ]
+        }
+      ],
+      "story_count": 1,
+      "ticker": "FDX"
+    },
+    {
+      "reference_bundle_path": "data\\processed\\historical-core-v3-1\\reference\\holdout\\MU.json",
+      "reference_bundle_sha256": "43d215ebc58f5bffcba1656866394971d3c2279e77905262f9326af620fd6fab",
+      "split": "holdout",
+      "stories": [],
+      "story_count": 0,
+      "ticker": "MU"
+    }
+  ]
+}

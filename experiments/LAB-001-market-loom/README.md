@@ -1,51 +1,115 @@
 # LAB-001 — Market Loom Detector
 
-**Status:** S20 — EXPERIMENT_LOCKED / Protocol v3 locked under D-036; implementation v3 frozen under D-037; 24-hour shakedown pending.
+**Status:** S10 — LAB_READY / Raw-News Signal Arena v4 design handoff under D-049.
 
 ## Purpose
 
-Test whether a connectome-constrained fly looming circuit can act as a cheap stream-first attention allocator for investment-information activity, compared fairly with strong classical code and LLM routing paths.
+Test whether a connectome-constrained fly mechanism can discover emerging investment-news signals from ordinary chronological news more effectively on the Cost–Time–Quality frontier than strong classical Code and Luna High.
 
-The business target is the newsroom Cost–Time–Quality frontier for a pipeline intended to scale toward ~2,000 investment-news articles/day.
+Target newsroom scale remains roughly 2,000 investment-news articles/day.
 
-## Active frozen contract
+## Active owner-intent design
 
-- `PROTOCOL_V3.md` — active human-readable stream-first contract.
-- `frozen_config_v3.json` — active machine-readable scientific contract.
-- `IMPLEMENTATION_SPEC_V3.md` / `implementation_config_v3.json` — D-037 frozen S20 collection/replay implementation contract.
-- `S10_SIGNAL_DISCOVERY_REDESIGN_V4.md` / `signal_discovery_redesign_plan_v4.json` — D-035 owner-intent parent artifacts.
-- `PROTOCOL_V2.md` / `frozen_config_v2.json` — audit/reusable infrastructure only; not authorized for future benchmark execution.
+Read:
+- S10_RAW_NEWS_SIGNAL_ARENA_V4.md
+- raw_news_signal_arena_plan_v4.json
+- CODEX_HANDOFF_V4.md
+- repository-root current_state.md
+- DECISIONS.md — D-049
 
-Protocol v3 freezes:
-- a deterministic ten-issuer × 15-minute candidate grid independent of hidden labels;
-- GDELT as the news leg;
-- prospective first-observed Hacker News capture as the bounded community leg;
-- SEC current reports as hidden auxiliary evaluation only;
-- blind all-entity-day editorial-worthiness reference construction;
-- Code, Fly, LLM-everything, Code→LLM, and Fly→LLM comparators;
-- causal features, chronology, Cost-Time-Quality metrics, leakage rules, and numeric decision gates.
+Final intended competitors:
+1. CODE-STRONG-v4
+2. FLY-BIO-v4
+3. Luna High
 
-## S20 boundary
+## Critical fairness rule
 
-Allowed now:
-- use the D-037 frozen S20 collector/replay harness without changing its scientific semantics;
-- after the D-037 checkpoint is committed, initialize the prospective no-backfill HN cursor once;
-- run the excluded 24-hour collector shakedown and integrity checks;
-- after shakedown success only, freeze `collection_epoch_v3.json` and begin the fixed 28-day prospective collection.
+All three contestants receive the same chronological raw historical news.
 
-S20 CLI entry point:
-`PYTHONPATH=src python -m labflybain.poc_cli_v3`
+The referee may transport raw records but must not create the signal intelligence being tested.
 
-The CLI contains collection/integrity commands only; no training or benchmark command exists.
+Do NOT give contestants shared:
+- matrix/entity-pair candidates;
+- topic clusters;
+- N/S/B;
+- SignalScore;
+- baseline;
+- novelty/growth/acceleration;
+- WATCH/SIGNAL/ROUTE states;
+- SEC/market/future information.
 
-Not allowed now:
-- model training or tuning;
-- benchmark execution;
-- holdout model-performance inspection;
-- changing the fixed universe/calendar because of observed outcomes;
-- SEC-conditioned candidate construction;
-- performance/cost claims or a FlyBrain verdict.
+If a contestant uses a matrix, baseline, duplicate grouping, source count, or signal formula, it must derive that internally from the raw news.
 
-Reusable v1/v2 code under `src/labflybain/` is implementation material only where its semantics remain compatible with Protocol v3.
+Same task/feed does not mean same algorithm.
 
-The exact next action is authoritative in the repository-root `current_state.md`.
+## v4 data rule
+
+v4 requires new untouched development/tuning/holdout windows.
+
+Do not reuse v3.1 final dates:
+- 2018-10-17
+- 2019-08-21
+- 2020-02-18
+
+Select new windows from source availability/coverage only before inspecting story content.
+
+All contestants receive the same causal raw-news warm-up before scored periods.
+
+## Luna requirement
+
+The semantic/reasoning competitor is Luna with High reasoning.
+
+Local Ollama/Gemma/Qwen is not an authorized substitute for the final v4 competition.
+
+## v3.1 status
+
+Protocol v3.1 and D-046 are preserved as exploratory/audit evidence.
+
+Preliminary pairwise result:
+- Fly: 13/13 stories, 67 routes
+- Code: 12/13 stories, 88 routes
+- Code materially faster locally
+
+This is not the final LAB-001 result and must not be used to tune/select v4.
+
+## Scoring direction
+
+Raw metrics include:
+- Qty / Recall
+- Quality / Precision
+- MatrixMatchQuality
+- detection delay
+- compute time
+- CPU/RAM or Luna tokens/calls/cost
+
+Primary tied discovery score:
+
+F2 = 5 * Precision * Recall / (4 * Precision + Recall)
+
+DiscoveryScore = 100 * F2 * MatrixMatchQuality
+
+Planned owner-facing composite:
+- DiscoveryScore 70%
+- TimeScore 15%
+- CostScore 15%
+
+Transforms/weights must be frozen before holdout.
+Raw metrics remain authoritative.
+
+## Ownership
+
+This Rex session ends after redesign/checkpoint/push.
+
+Codex owns:
+- remaining S10 technical freeze;
+- v4 implementation;
+- new untouched split selection;
+- Code/Fly autonomous contestants;
+- Luna High runner;
+- blind gold;
+- tuning on development/tuning only;
+- fairness gate;
+- one-shot holdout;
+- final scoring/report.
+
+The exact next action is authoritative in repository-root current_state.md.

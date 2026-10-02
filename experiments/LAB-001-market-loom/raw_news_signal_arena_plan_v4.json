@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "experiment_id": "LAB-001-market-loom",
+  "design_version": "v4-raw-news-signal-arena",
+  "state": "S10",
+  "decision": "D-049",
+  "owner_goal": "Compare autonomous signal discovery from the same raw historical news stream: CODE-STRONG-v4 vs FLY-BIO-v4 vs Luna High.",
+  "fairness": {
+    "same_raw_news": true,
+    "same_release_clock": true,
+    "same_past_information": true,
+    "shared_derived_signal_features": false,
+    "referee_may_supply": [
+      "record_id",
+      "observed_at_utc",
+      "source_identity",
+      "headline_or_title_if_available",
+      "url",
+      "same_reproducible_raw_text_or_snippet_if_available"
+    ],
+    "referee_must_not_supply": [
+      "matrix_candidates",
+      "topic_clusters",
+      "embeddings",
+      "N",
+      "S",
+      "B",
+      "VolumeLift",
+      "SourceFactor",
+      "SignalScore",
+      "novelty",
+      "growth",
+      "acceleration",
+      "WATCH",
+      "SIGNAL",
+      "ROUTE",
+      "SEC",
+      "market_outcomes",
+      "future_data"
+    ]
+  },
+  "contestants": {
+    "CODE_STRONG_V4": {
+      "input": "raw_news_only",
+      "internal_methods_allowed": [
+        "deterministic_text_processing",
+        "lexical_entity_extraction",
+        "internal_dedup",
+        "internal_matrix_discovery",
+        "internal_baseline",
+        "owner_N_S_B_formula_as_internal_candidate",
+        "TFIDF_MinHash",
+        "graph_cooccurrence",
+        "CUSUM",
+        "classical_ML_dev_only"
+      ],
+      "llm_allowed": false
+    },
+    "FLY_BIO_V4": {
+      "input": "raw_news_only",
+      "sensory_frontend": "contestant_internal_deterministic_no_LLM",
+      "biological_core": "FlyWire_v783_LPLC2_to_DNp01_Giant_Fiber",
+      "watch_is_first_class": true,
+      "objective": "discovery_quality_coverage_timeliness_not_min_routes",
+      "per_entity_parameters": false
+    },
+    "LUNA_HIGH_V4": {
+      "input": "raw_news_only",
+      "model": "Luna",
+      "reasoning": "High",
+      "web_tools": false,
+      "local_model_substitution": false,
+      "private_state_from_past_news_only": true
+    }
+  },
+  "output_schema": [
+    "state",
+    "discovery_id",
+    "label",
+    "entities",
+    "relation",
+    "evidence_record_ids",
+    "confidence",
+    "first_detected_at_utc"
+  ],
+  "hidden_gold": {
+    "visible_to_contestants": false,
+    "fields": [
+      "gold_id",
+      "description",
+      "entities",
+      "relation",
+      "earliest_observable_utc",
+      "supporting_record_ids",
+      "last_support_utc",
+      "importance"
+    ],
+    "luna_cannot_be_sole_judge": true,
+    "preferred_process": "two independent blind high-reasoning reviews plus adjudication"
+  },
+  "scoring": {
+    "quantity": "Recall",
+    "quality": [
+      "Precision",
+      "MatrixMatchQuality"
+    ],
+    "F2_formula": "5*Precision*Recall/(4*Precision+Recall)",
+    "discovery_score": "100*F2*MatrixMatchQuality",
+    "overall_weights": {
+      "DiscoveryScore": 0.7,
+      "TimeScore": 0.15,
+      "CostScore": 0.15
+    },
+    "raw_metrics_mandatory": true,
+    "weight_changes_after_holdout": false
+  },
+  "time_metrics": [
+    "median_detection_delay_minutes",
+    "p90_detection_delay_minutes",
+    "detected_within_15m",
+    "detected_within_30m",
+    "detected_within_60m",
+    "wall_time",
+    "cpu_time",
+    "p50_tick_latency",
+    "p95_tick_latency"
+  ],
+  "cost_metrics": {
+    "Luna_High": [
+      "calls",
+      "input_tokens",
+      "output_tokens",
+      "total_tokens",
+      "billed_cost_if_available",
+      "tokens_per_true_discovery"
+    ],
+    "Code": [
+      "cpu_seconds",
+      "peak_rss",
+      "ram_gb_seconds",
+      "compute_per_true_discovery"
+    ],
+    "Fly": [
+      "sensory_plus_circuit_cpu_seconds",
+      "peak_rss",
+      "ram_gb_seconds",
+      "compute_per_true_discovery"
+    ]
+  },
+  "split_rules": {
+    "new_untouched_windows_required": true,
+    "forbidden_v3_1_dates": [
+      "2018-10-17",
+      "2019-08-21",
+      "2020-02-18"
+    ],
+    "choose_from_source_coverage_only": true,
+    "content_based_selection_forbidden": true,
+    "freeze_before_gold_and_tuning": true,
+    "common_warmup_raw_news": true
+  },
+  "v3_1_status": "exploratory_audit_only",
+  "ownership": {
+    "Rex_pre_handoff": [
+      "write_design",
+      "update_state_and_roadmap",
+      "preserve_v3_1",
+      "test_commit_push"
+    ],
+    "Codex": [
+      "finish_S10_freeze",
+      "implement_replay",
+      "select_new_windows",
+      "build_CODE_v4",
+      "build_FLY_v4",
+      "run_Luna_High",
+      "build_blind_gold",
+      "tune_dev_tuning",
+      "fairness_gate",
+      "run_holdout_once",
+      "score_report",
+      "commit_push"
+    ]
+  }
+}

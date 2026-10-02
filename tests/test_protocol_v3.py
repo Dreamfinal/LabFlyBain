@@ -93,15 +93,8 @@ class ProtocolV3Tests(unittest.TestCase):
         self.assertIn("Protocol_v2_benchmark_execution", self.config["prohibited"])
         self.assertIn("No training, tuning, benchmark", self.protocol)
 
-    def test_repository_state_advances_only_to_s20(self):
-        current_state = (ROOT / "current_state.md").read_text(encoding="utf-8")
+    def test_d036_protocol_v3_freeze_is_preserved_as_history(self):
         decisions = (ROOT / "DECISIONS.md").read_text(encoding="utf-8")
-        self.assertIn("state_id: S20", current_state)
-        self.assertIn("state: EXPERIMENT_LOCKED", current_state)
-        self.assertIn(
-            "status: shakedown_ready_not_started",
-            current_state,
-        )
         self.assertIn("## D-036", decisions)
         self.assertIn("S20 authorizes implementation/acquisition only", decisions)
 

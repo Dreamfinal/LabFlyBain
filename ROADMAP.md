@@ -281,12 +281,12 @@ Must lock:
 - dev/tuning/holdout split;
 - numeric go/no-go criteria.
 
-**Status:** completed again under D-036. D-035 returned LAB-001 from S20 to S10 for the stream-first correction; Protocol v3 is now frozen with its candidate grid, source roles, blind reference, competitors, causal features, chronology, metrics, leakage rules, and numeric decision gates.
+**Status:** active again under D-049. The owner rejected referee-supplied signal structure and reset LAB-001 to Raw-News Signal Arena v4: Code, Fly, and Luna High must receive the same chronological raw news and independently discover their own matrices/relations, baseline, WATCH, and SIGNAL. Protocol v3/v3.1 remains audit/exploratory history only.
 
 ### S20 — EXPERIMENT_LOCKED
 Protocol is frozen. Build data/harness exactly to the protocol.
 
-**Status:** current under D-036/D-037. Protocol v3 and its deterministic S20 implementation are frozen. The collection/replay harness exists; the next gate is a real excluded 24-hour prospective HN+GDELT shakedown before `collection_epoch_v3.json` and T0 may exist. Protocol v2 remains audit-only; no training, tuning, benchmark, or holdout performance inspection is authorized in S20.
+**Status:** historical Phase-A S20 completed under D-040/D-041. Protocol v3.1 replaced the prospective HN-blocked path for the core POC with three frozen historical GDELT replay windows; all 120 source bins and 960 entity-ticks were materialized. The prospective HN/social path is deferred Phase B.
 
 ### S30 — DATA_READY
 Dataset, labels, temporal ordering, and split integrity are validated.
@@ -325,17 +325,15 @@ Canonical repository:
 - Local: `C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain`
 
 Current state:
-- **S20 — EXPERIMENT_LOCKED / shakedown_ready_not_started**;
-- D-035 remains the stream-first owner-intent correction and Protocol v2 remains audit-only;
-- D-036 freezes Protocol v3 around the deterministic ten-issuer × 15-minute tick grid;
-- D-037 freezes the deterministic S20 collector/replay implementation, including prospective HN no-backfill semantics, causal GDELT/HN normalization, dual content/provenance feature views, 96-bin warm-up, reference firewall, and shakedown/epoch gates;
-- GDELT is the news input, Hacker News is a prospective first-observed community input, and SEC 302 is hidden auxiliary evaluation evidence only;
-- the official HN scientific cursor and T0 do not exist yet; the next gate is a real excluded 24-hour shakedown after the D-037 checkpoint is committed;
-- the fixed scientific collection is 28 prospective days after that passing shakedown, with development days 1–10, tuning days 11–18, and holdout days 19–28;
-- blind reference labels cover every fixed entity-day and are independent of detector output;
-- Code, Fly, LLM-everything, Code→LLM, and Fly→LLM comparators plus Cost-Time-Quality and numeric stop/continue rules are frozen;
-- no Code/LLM/Fly model has been trained, tuned, or benchmarked;
-- no final performance, latency, quality, or cost claim exists yet.
+- **S10 — LAB_READY / raw_news_arena_v4_design_handoff** under D-049;
+- final intended competitors are CODE-STRONG-v4, FLY-BIO-v4, and Luna High;
+- all three must receive the same chronological raw historical news; the referee may not provide matrix/topic/baseline/N/S/B/SignalScore or other derived signal intelligence;
+- each contestant must independently discover relationships, normality/baseline, WATCH, and SIGNAL from the raw feed;
+- v4 requires new untouched development/tuning/holdout windows selected from source availability only;
+- quantity and quality are tied through Recall, Precision, MatrixMatchQuality, F2, and DiscoveryScore; Time and Cost remain explicit axes with a pre-holdout composite score;
+- v3.1 and D-046 remain preserved exploratory evidence only and cannot select/tune v4 or count as its final holdout;
+- D-048's local Gemma/Ollama execution direction is superseded; Luna High is mandatory;
+- Codex owns remaining S10 freeze and all v4 implementation/execution because it can run Luna High.
 
 The exact next action is always authoritative in `current_state.md`.
 

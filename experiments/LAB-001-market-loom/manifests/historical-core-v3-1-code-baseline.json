@@ -1,0 +1,102 @@
+{
+  "CODE_STRONG": {
+    "kind": "CODE_CUSUM",
+    "params": {
+      "activity_weight": 0.5,
+      "decay": 0.0,
+      "drift": 0.0,
+      "growth_weight": 1.5,
+      "source_weight": 0.5,
+      "threshold": 8.0
+    },
+    "tuning_metrics": {
+      "active_route_fraction": 0.35874439461883406,
+      "active_tick_count": 223,
+      "median_first_route_offset_minutes": 0.0,
+      "negative_routes": 9,
+      "negative_routes_per_100_active_ticks": 4.0358744394618835,
+      "route_count": 80,
+      "route_fraction_all_ticks": 0.25,
+      "story_count": 17,
+      "story_recall": 1.0,
+      "write_story_count": 10,
+      "write_story_recall": 1.0
+    }
+  },
+  "candidates": [
+    {
+      "grid_search_seconds": 1.832369799958542,
+      "kind": "CODE_CUSUM",
+      "latency": {
+        "mean_ms_per_tick": 0.00053409375,
+        "p95_ms_per_tick": 0.000948125
+      },
+      "params": {
+        "activity_weight": 0.5,
+        "decay": 0.0,
+        "drift": 0.0,
+        "growth_weight": 1.5,
+        "source_weight": 0.5,
+        "threshold": 8.0
+      },
+      "tuning_metrics": {
+        "active_route_fraction": 0.35874439461883406,
+        "active_tick_count": 223,
+        "median_first_route_offset_minutes": 0.0,
+        "negative_routes": 9,
+        "negative_routes_per_100_active_ticks": 4.0358744394618835,
+        "route_count": 80,
+        "route_fraction_all_ticks": 0.25,
+        "story_count": 17,
+        "story_recall": 1.0,
+        "write_story_count": 10,
+        "write_story_recall": 1.0
+      }
+    },
+    {
+      "grid_search_seconds": 3.9089773000450805,
+      "kind": "CODE_HGB",
+      "params": {
+        "class_weight": "balanced",
+        "l2_regularization": 0.0,
+        "learning_rate": 0.03,
+        "max_iter": 100,
+        "max_leaf_nodes": 7,
+        "threshold": 0.3
+      },
+      "tuning_metrics": {
+        "active_route_fraction": 0.7713004484304933,
+        "active_tick_count": 223,
+        "median_first_route_offset_minutes": -30.0,
+        "negative_routes": 11,
+        "negative_routes_per_100_active_ticks": 4.932735426008969,
+        "route_count": 172,
+        "route_fraction_all_ticks": 0.5375,
+        "story_count": 17,
+        "story_recall": 1.0,
+        "write_story_count": 10,
+        "write_story_recall": 1.0
+      }
+    }
+  ],
+  "development_rows": 320,
+  "evidence_boundary": {
+    "fly_results_used": false,
+    "holdout_loaded": false,
+    "holdout_performance_inspected": false
+  },
+  "feature_names": [
+    "log_mentions_15m",
+    "log_mentions_60m",
+    "growth_15m",
+    "acceleration_15m",
+    "log_unique_sources_60m",
+    "source_growth_60m"
+  ],
+  "history_ticks": 8,
+  "holdout_rows_loaded": 0,
+  "kind": "historical_core_v3_1_code_baseline_freeze",
+  "schema_version": 1,
+  "tick_training_target": "positive from earliest_investigable_tick through last_support+60m; no pre-event future-derived positive labels",
+  "tuning_rows": 320
+}

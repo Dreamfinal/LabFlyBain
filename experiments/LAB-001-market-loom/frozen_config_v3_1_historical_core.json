@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "experiment_id": "LAB-001-market-loom",
+  "protocol_version": "3.1-historical-core",
+  "decision_refs": ["D-039", "D-040"],
+  "source": {
+    "provider": "GDELT",
+    "stream": "GKG 15-minute files",
+    "community_leg_required": false,
+    "sec_role": "hidden_auxiliary_only"
+  },
+  "universe": ["INTC","GILD","GOOG","BABA","BA","DIS","T","WMT","FDX","MU"],
+  "windows": {
+    "development": {
+      "source_start_utc": "2018-10-17T14:00:00Z",
+      "replay_start_utc": "2018-10-17T16:00:00Z",
+      "replay_end_exclusive_utc": "2018-10-18T00:00:00Z"
+    },
+    "tuning": {
+      "source_start_utc": "2019-08-21T14:00:00Z",
+      "replay_start_utc": "2019-08-21T16:00:00Z",
+      "replay_end_exclusive_utc": "2019-08-22T00:00:00Z"
+    },
+    "holdout": {
+      "source_start_utc": "2020-02-18T14:00:00Z",
+      "replay_start_utc": "2020-02-18T16:00:00Z",
+      "replay_end_exclusive_utc": "2020-02-19T00:00:00Z"
+    }
+  },
+  "candidate_grid": {
+    "cadence_minutes": 15,
+    "replay_ticks_per_issuer_per_split": 32,
+    "issuer_count": 10,
+    "entity_ticks_per_split": 320,
+    "total_entity_ticks": 960,
+    "hidden_label_conditioning_allowed": false
+  },
+  "feature_schema": {
+    "history_ticks": 8,
+    "warmup_bins": 8,
+    "features": [
+      "log_mentions_15m",
+      "log_mentions_60m",
+      "growth_15m",
+      "acceleration_15m",
+      "log_unique_sources_60m",
+      "source_growth_60m"
+    ],
+    "scaling_fit_split": "development"
+  },
+  "reference": {
+    "unit": "issuer_x_replay_window",
+    "unit_count": 30,
+    "labels": ["INVESTIGATE","WRITE"],
+    "detector_outputs_visible": false,
+    "sec_visible": false,
+    "market_outcomes_visible": false
+  },
+  "comparators": [
+    "CODE_CUSUM",
+    "CODE_HGB",
+    "CODE_STRONG",
+    "FLY_BIO",
+    "LLM_EVERYTHING",
+    "CODE_TO_LLM",
+    "FLY_TO_LLM"
+  ],
+  "gates": {
+    "fly_min_holdout_story_recall": 0.70,
+    "fly_max_recall_loss_vs_code": 0.10,
+    "hybrid_min_llm_call_or_cost_reduction": 0.30,
+    "hybrid_max_recall_loss_vs_llm_everything": 0.10,
+    "holdout_min_reference_stories": 6,
+    "holdout_min_reference_issuers": 3
+  },
+  "phase_b": {
+    "social_hn_prospective_deferred": true,
+    "blocks_core_poc": false
+  }
+}

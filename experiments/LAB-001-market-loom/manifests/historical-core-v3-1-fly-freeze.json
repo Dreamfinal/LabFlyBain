@@ -1,0 +1,45 @@
+{
+  "evidence_boundary": {
+    "holdout_loaded": false,
+    "holdout_performance_inspected": false,
+    "market_label_trained_topology": false,
+    "per_issuer_parameters": false
+  },
+  "fly_kind": "FLY_BIO_connectome_constrained_LPLC2_DNp01_abstraction",
+  "fly_spec_path": "experiments\\LAB-001-market-loom\\FLY_SPEC_V3_1.md",
+  "fly_spec_sha256": "34d270d2a3f0e0a356654fdf9fe8805f9804d029761d7f79b2b7d6a3f5a6bad0",
+  "holdout_rows_loaded": 0,
+  "kind": "historical_core_v3_1_fly_freeze",
+  "schema_version": 1,
+  "selected": {
+    "grid_search_seconds": 11.129703399958089,
+    "latency": {
+      "mean_ms_per_tick": 0.00317123125,
+      "p95_ms_per_tick": 0.005005
+    },
+    "params": {
+      "global_excitatory_gain": 0.5,
+      "global_inhibitory_gain": 2.0,
+      "normalization_constant": 0.5,
+      "route_threshold": 0.5,
+      "state_decay": 0.0
+    },
+    "tuning_metrics": {
+      "active_route_fraction": 0.2645739910313901,
+      "active_tick_count": 223,
+      "median_first_route_offset_minutes": 0.0,
+      "negative_routes": 13,
+      "negative_routes_per_100_active_ticks": 5.829596412556054,
+      "route_count": 59,
+      "route_fraction_all_ticks": 0.184375,
+      "story_count": 17,
+      "story_recall": 1.0,
+      "write_story_count": 10,
+      "write_story_recall": 1.0
+    },
+    "watch_threshold": 0.25
+  },
+  "topology_manifest_path": "experiments\\LAB-001-market-loom\\manifests\\flywire-v783-lplc2-gf.json",
+  "topology_manifest_sha256": "551dfb3d91a861afbbf795e699b22e25cae9f4aaec1cbf9675418dc06a0ae7ab",
+  "tuning_rows": 320
+}

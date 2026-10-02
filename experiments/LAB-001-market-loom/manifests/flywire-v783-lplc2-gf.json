@@ -1,0 +1,925 @@
+{
+  "dataset": "FlyWire FAFB v783",
+  "dnp01": {
+    "720575940622838154": {
+      "index": 57521,
+      "relative_fraction": 0.4205607476635514,
+      "signed_synapses": 495
+    },
+    "720575940632499757": {
+      "index": 109258,
+      "relative_fraction": 0.5794392523364486,
+      "signed_synapses": 682
+    }
+  },
+  "edges": [
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 17547,
+      "pre_root_id": "720575940613470947",
+      "signed_synapse_count": 21
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 30426,
+      "pre_root_id": "720575940617289782",
+      "signed_synapse_count": 18
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 22570,
+      "pre_root_id": "720575940615055989",
+      "signed_synapse_count": 16
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 35994,
+      "pre_root_id": "720575940618608177",
+      "signed_synapse_count": 16
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 107372,
+      "pre_root_id": "720575940632080146",
+      "signed_synapse_count": 16
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 25505,
+      "pre_root_id": "720575940615907723",
+      "signed_synapse_count": 13
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 93251,
+      "pre_root_id": "720575940629292785",
+      "signed_synapse_count": 13
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 128709,
+      "pre_root_id": "720575940639895003",
+      "signed_synapse_count": 13
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 138548,
+      "pre_root_id": "720575940655750305",
+      "signed_synapse_count": 13
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 21519,
+      "pre_root_id": "720575940614738444",
+      "signed_synapse_count": 12
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 63086,
+      "pre_root_id": "720575940623827348",
+      "signed_synapse_count": 12
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 5159,
+      "pre_root_id": "720575940607845250",
+      "signed_synapse_count": 11
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 15593,
+      "pre_root_id": "720575940612874536",
+      "signed_synapse_count": 11
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 37281,
+      "pre_root_id": "720575940618927892",
+      "signed_synapse_count": 11
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 40458,
+      "pre_root_id": "720575940619750822",
+      "signed_synapse_count": 11
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 73100,
+      "pre_root_id": "720575940625700739",
+      "signed_synapse_count": 10
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 101269,
+      "pre_root_id": "720575940630831185",
+      "signed_synapse_count": 9
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 118567,
+      "pre_root_id": "720575940635516084",
+      "signed_synapse_count": 9
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 120537,
+      "pre_root_id": "720575940636295019",
+      "signed_synapse_count": 9
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 129632,
+      "pre_root_id": "720575940640302389",
+      "signed_synapse_count": 9
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 13134,
+      "pre_root_id": "720575940612096462",
+      "signed_synapse_count": 8
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 53688,
+      "pre_root_id": "720575940622156799",
+      "signed_synapse_count": 8
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 73068,
+      "pre_root_id": "720575940625695269",
+      "signed_synapse_count": 8
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 76521,
+      "pre_root_id": "720575940626375172",
+      "signed_synapse_count": 8
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 117865,
+      "pre_root_id": "720575940635234478",
+      "signed_synapse_count": 8
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 128663,
+      "pre_root_id": "720575940639878352",
+      "signed_synapse_count": 8
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 136936,
+      "pre_root_id": "720575940648418425",
+      "signed_synapse_count": 8
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 2819,
+      "pre_root_id": "720575940606126438",
+      "signed_synapse_count": 7
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 15232,
+      "pre_root_id": "720575940612766691",
+      "signed_synapse_count": 7
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 16559,
+      "pre_root_id": "720575940613145258",
+      "signed_synapse_count": 7
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 26169,
+      "pre_root_id": "720575940616083345",
+      "signed_synapse_count": 7
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 56629,
+      "pre_root_id": "720575940622680088",
+      "signed_synapse_count": 7
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 68276,
+      "pre_root_id": "720575940624755504",
+      "signed_synapse_count": 7
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 73085,
+      "pre_root_id": "720575940625697772",
+      "signed_synapse_count": 7
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 82426,
+      "pre_root_id": "720575940627368254",
+      "signed_synapse_count": 7
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 131621,
+      "pre_root_id": "720575940641704656",
+      "signed_synapse_count": 7
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 134761,
+      "pre_root_id": "720575940645328436",
+      "signed_synapse_count": 7
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 138169,
+      "pre_root_id": "720575940653666465",
+      "signed_synapse_count": 7
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 14554,
+      "pre_root_id": "720575940612560680",
+      "signed_synapse_count": 6
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 23579,
+      "pre_root_id": "720575940615332502",
+      "signed_synapse_count": 6
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 65380,
+      "pre_root_id": "720575940624208824",
+      "signed_synapse_count": 6
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 66277,
+      "pre_root_id": "720575940624359093",
+      "signed_synapse_count": 6
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 66614,
+      "pre_root_id": "720575940624417584",
+      "signed_synapse_count": 6
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 88430,
+      "pre_root_id": "720575940628395797",
+      "signed_synapse_count": 6
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 97916,
+      "pre_root_id": "720575940630209603",
+      "signed_synapse_count": 6
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 118058,
+      "pre_root_id": "720575940635307639",
+      "signed_synapse_count": 6
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 128677,
+      "pre_root_id": "720575940639884878",
+      "signed_synapse_count": 6
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 427,
+      "pre_root_id": "720575940603989420",
+      "signed_synapse_count": 5
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 8827,
+      "pre_root_id": "720575940610226645",
+      "signed_synapse_count": 5
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 27202,
+      "pre_root_id": "720575940616377817",
+      "signed_synapse_count": 5
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 30447,
+      "pre_root_id": "720575940617294219",
+      "signed_synapse_count": 5
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 33267,
+      "pre_root_id": "720575940617997241",
+      "signed_synapse_count": 5
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 61741,
+      "pre_root_id": "720575940623551684",
+      "signed_synapse_count": 5
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 67157,
+      "pre_root_id": "720575940624531652",
+      "signed_synapse_count": 5
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 71989,
+      "pre_root_id": "720575940625477721",
+      "signed_synapse_count": 5
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 91662,
+      "pre_root_id": "720575940628976956",
+      "signed_synapse_count": 5
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 107055,
+      "pre_root_id": "720575940632009167",
+      "signed_synapse_count": 5
+    },
+    {
+      "post_index": 57521,
+      "post_root_id": "720575940622838154",
+      "pre_index": 117140,
+      "pre_root_id": "720575940635004271",
+      "signed_synapse_count": 5
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 85459,
+      "pre_root_id": "720575940627902979",
+      "signed_synapse_count": 21
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 69063,
+      "pre_root_id": "720575940624903064",
+      "signed_synapse_count": 18
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 102686,
+      "pre_root_id": "720575940631095158",
+      "signed_synapse_count": 18
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 127121,
+      "pre_root_id": "720575940639177449",
+      "signed_synapse_count": 18
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 57154,
+      "pre_root_id": "720575940622769159",
+      "signed_synapse_count": 16
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 113322,
+      "pre_root_id": "720575940633552685",
+      "signed_synapse_count": 16
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 14225,
+      "pre_root_id": "720575940612462307",
+      "signed_synapse_count": 15
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 19311,
+      "pre_root_id": "720575940614067167",
+      "signed_synapse_count": 15
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 20716,
+      "pre_root_id": "720575940614526974",
+      "signed_synapse_count": 15
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 34101,
+      "pre_root_id": "720575940618172509",
+      "signed_synapse_count": 15
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 10256,
+      "pre_root_id": "720575940610953651",
+      "signed_synapse_count": 14
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 121070,
+      "pre_root_id": "720575940636539102",
+      "signed_synapse_count": 14
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 91723,
+      "pre_root_id": "720575940628990214",
+      "signed_synapse_count": 13
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 104267,
+      "pre_root_id": "720575940631397549",
+      "signed_synapse_count": 13
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 105904,
+      "pre_root_id": "720575940631742405",
+      "signed_synapse_count": 13
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 3955,
+      "pre_root_id": "720575940606855554",
+      "signed_synapse_count": 11
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 26482,
+      "pre_root_id": "720575940616166685",
+      "signed_synapse_count": 11
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 40008,
+      "pre_root_id": "720575940619654149",
+      "signed_synapse_count": 11
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 41570,
+      "pre_root_id": "720575940620001718",
+      "signed_synapse_count": 11
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 45700,
+      "pre_root_id": "720575940620783180",
+      "signed_synapse_count": 11
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 115032,
+      "pre_root_id": "720575940634146967",
+      "signed_synapse_count": 11
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 117236,
+      "pre_root_id": "720575940635040357",
+      "signed_synapse_count": 11
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 126464,
+      "pre_root_id": "720575940638922624",
+      "signed_synapse_count": 11
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 136416,
+      "pre_root_id": "720575940647358243",
+      "signed_synapse_count": 11
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 11143,
+      "pre_root_id": "720575940611352234",
+      "signed_synapse_count": 10
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 34733,
+      "pre_root_id": "720575940618307046",
+      "signed_synapse_count": 10
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 39902,
+      "pre_root_id": "720575940619627934",
+      "signed_synapse_count": 10
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 73812,
+      "pre_root_id": "720575940625835278",
+      "signed_synapse_count": 10
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 86292,
+      "pre_root_id": "720575940628039034",
+      "signed_synapse_count": 10
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 103872,
+      "pre_root_id": "720575940631312428",
+      "signed_synapse_count": 10
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 105170,
+      "pre_root_id": "720575940631582751",
+      "signed_synapse_count": 10
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 126308,
+      "pre_root_id": "720575940638857048",
+      "signed_synapse_count": 10
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 4970,
+      "pre_root_id": "720575940607683011",
+      "signed_synapse_count": 9
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 18641,
+      "pre_root_id": "720575940613804906",
+      "signed_synapse_count": 9
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 25726,
+      "pre_root_id": "720575940615967377",
+      "signed_synapse_count": 9
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 46269,
+      "pre_root_id": "720575940620887834",
+      "signed_synapse_count": 9
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 58717,
+      "pre_root_id": "720575940623047629",
+      "signed_synapse_count": 9
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 65571,
+      "pre_root_id": "720575940624244922",
+      "signed_synapse_count": 9
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 67557,
+      "pre_root_id": "720575940624611002",
+      "signed_synapse_count": 9
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 76887,
+      "pre_root_id": "720575940626447848",
+      "signed_synapse_count": 9
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 90985,
+      "pre_root_id": "720575940628849668",
+      "signed_synapse_count": 9
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 96703,
+      "pre_root_id": "720575940629967703",
+      "signed_synapse_count": 9
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 121804,
+      "pre_root_id": "720575940636878682",
+      "signed_synapse_count": 9
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 122091,
+      "pre_root_id": "720575940636999401",
+      "signed_synapse_count": 9
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 9421,
+      "pre_root_id": "720575940610536290",
+      "signed_synapse_count": 8
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 22808,
+      "pre_root_id": "720575940615116731",
+      "signed_synapse_count": 8
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 60437,
+      "pre_root_id": "720575940623333770",
+      "signed_synapse_count": 8
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 87190,
+      "pre_root_id": "720575940628197892",
+      "signed_synapse_count": 8
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 139239,
+      "pre_root_id": "720575940661316993",
+      "signed_synapse_count": 8
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 15866,
+      "pre_root_id": "720575940612944382",
+      "signed_synapse_count": 7
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 26291,
+      "pre_root_id": "720575940616116697",
+      "signed_synapse_count": 7
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 50620,
+      "pre_root_id": "720575940621634913",
+      "signed_synapse_count": 7
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 79239,
+      "pre_root_id": "720575940626873000",
+      "signed_synapse_count": 7
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 90533,
+      "pre_root_id": "720575940628778058",
+      "signed_synapse_count": 7
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 93688,
+      "pre_root_id": "720575940629384271",
+      "signed_synapse_count": 7
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 100198,
+      "pre_root_id": "720575940630650936",
+      "signed_synapse_count": 7
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 122280,
+      "pre_root_id": "720575940637088602",
+      "signed_synapse_count": 7
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 134609,
+      "pre_root_id": "720575940645180196",
+      "signed_synapse_count": 7
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 12163,
+      "pre_root_id": "720575940611740569",
+      "signed_synapse_count": 6
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 69636,
+      "pre_root_id": "720575940625001735",
+      "signed_synapse_count": 6
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 110177,
+      "pre_root_id": "720575940632711052",
+      "signed_synapse_count": 6
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 16085,
+      "pre_root_id": "720575940612994929",
+      "signed_synapse_count": 5
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 23441,
+      "pre_root_id": "720575940615288203",
+      "signed_synapse_count": 5
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 35328,
+      "pre_root_id": "720575940618450496",
+      "signed_synapse_count": 5
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 36416,
+      "pre_root_id": "720575940618711535",
+      "signed_synapse_count": 5
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 89594,
+      "pre_root_id": "720575940628603842",
+      "signed_synapse_count": 5
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 118744,
+      "pre_root_id": "720575940635572592",
+      "signed_synapse_count": 5
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 121989,
+      "pre_root_id": "720575940636950505",
+      "signed_synapse_count": 5
+    },
+    {
+      "post_index": 109258,
+      "post_root_id": "720575940632499757",
+      "pre_index": 138181,
+      "pre_root_id": "720575940653742753",
+      "signed_synapse_count": 5
+    }
+  ],
+  "interpretation_limit": "Market features do not map to individual biological receptive fields. LAB-001 uses the real population-to-GF relative connectivity as a fixed integration constraint; no market label trains topology or per-neuron weights.",
+  "kind": "flywire_v783_lplc2_to_dnp01_manifest",
+  "population": {
+    "all_direct_edges_excitatory": true,
+    "direct_edges": 127,
+    "dnp01_total": 2,
+    "lplc2_direct_to_dnp01": 127,
+    "lplc2_total": 210,
+    "total_signed_synapses": 1177
+  },
+  "schema_version": 1,
+  "source_reference": {
+    "commit": "26672e06427c12c61536ce1bd93dae7442944681",
+    "connectome_bin_sha256": "778138556a1fb0c78c76bd46861f582fb5598c63465940c4ff8b6f5f31cd531e",
+    "documented_primary_source": "https://codex.flywire.ai/api/download",
+    "meta_json_sha256": "0125797a27e4f682a0cf2115248e855c74c83b1c68b34e93426b251dc7ccb1e6",
+    "neurons_bin_sha256": "ec7c654f9119f4df62bc7ac7fbbbae1abcb8e70afa838ada1e0acffb17275dbd",
+    "repository": "https://github.com/vaibhavkedarisetti/fruit-fly-lab"
+  }
+}

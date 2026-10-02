@@ -70,18 +70,13 @@ class ImplementationV3Tests(unittest.TestCase):
         )
         self.assertIn("route", firewall["prohibited_bundle_keys"])
 
-    def test_d037_state_is_shakedown_pending_not_running(self):
-        current_state = (ROOT / "current_state.md").read_text(encoding="utf-8")
+    def test_d037_checkpoint_is_preserved_as_history(self):
         decisions = (ROOT / "DECISIONS.md").read_text(encoding="utf-8")
         self.assertEqual(self.implementation["decision"], "D-037")
         self.assertIn("## D-037", decisions)
         self.assertIn(
-            "status: shakedown_ready_not_started",
-            current_state,
-        )
-        self.assertIn(
-            "official HN scientific cursor is not initialized",
-            current_state,
+            "Scientific/shakedown collection has not started at this checkpoint",
+            decisions,
         )
 
 

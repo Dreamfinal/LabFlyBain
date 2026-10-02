@@ -6,6 +6,7 @@ import json
 import math
 import re
 from collections import defaultdict, deque
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -582,12 +583,17 @@ def load_gdelt_v3_records(
     ticks: Sequence[datetime],
     fetch_missing: bool = False,
     timeout: int = 60,
+    index_workers: int = 4,
 ) -> tuple[tuple[StreamRecordV3, ...], tuple[dict[str, object], ...]]:
     unknown = sorted(set(tickers) - set(ISSUERS))
     if unknown:
         raise ValueError(f"unknown Protocol v3 tickers: {unknown}")
+    if index_workers <= 0 or index_workers > 8:
+        raise ValueError("index_workers must be between 1 and 8")
+
     records: list[StreamRecordV3] = []
     manifest: list[dict[str, object]] = []
+    available: list[tuple[datetime, str, Path]] = []
 
     for raw_tick in _validate_ticks(ticks):
         stamp = gdelt_stamp_for_tick(raw_tick)
@@ -599,7 +605,28 @@ def load_gdelt_v3_records(
         if source_zip is None or status != "available":
             manifest.append({"stamp": stamp, "status": status})
             continue
+        available.append((raw_tick, stamp, source_zip))
 
+    missing_indexes = [
+        (stamp, source_zip)
+        for _, stamp, source_zip in available
+        if not _gdelt_v3_index_path(cache_dir, stamp).exists()
+    ]
+    if missing_indexes:
+        workers = min(index_workers, len(missing_indexes))
+        with ThreadPoolExecutor(max_workers=workers) as executor:
+            list(
+                executor.map(
+                    lambda item: build_gdelt_v3_index(
+                        cache_dir,
+                        item[0],
+                        item[1],
+                    ),
+                    missing_indexes,
+                )
+            )
+
+    for raw_tick, stamp, source_zip in available:
         index = _load_or_build_gdelt_v3_index(cache_dir, stamp, source_zip)
         source_meta = dict(index["source_zip"])
         manifest.append(

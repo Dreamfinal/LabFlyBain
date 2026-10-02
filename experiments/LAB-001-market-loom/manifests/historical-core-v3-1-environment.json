@@ -1,0 +1,29 @@
+{
+  "joblib": "1.6.0",
+  "kind": "historical_core_v3_1_environment",
+  "numpy": "2.5.3",
+  "ollama": {
+    "architecture": "gemma4",
+    "billed_api_usd": 0.0,
+    "context_length": 262144,
+    "generation": {
+      "num_predict": 96,
+      "seed": 20261002,
+      "temperature": 0,
+      "tools_web": false
+    },
+    "listed_model_id": "38044be4f923",
+    "model_blob_sha256": "faff1a63667fac17ac5e777f47114688fcefea96e220e211aaa8d62c2c4561f1",
+    "parameters": "11.9B",
+    "projector_blob_sha256": "e70b0e5cd80323d5d588b4ed06780356b7b1ba03995a4b8164c6ae9db0ff5989",
+    "quantization": "Q4_0",
+    "runtime_version": "0.32.9",
+    "selected_model": "gemma4:12b-it-qat"
+  },
+  "python": "3.13.13",
+  "schema_version": 1,
+  "scikit_learn": "1.9.1",
+  "scipy": "1.18.1",
+  "semantic_holdout_executed": false,
+  "threadpoolctl": "3.7.0"
+}

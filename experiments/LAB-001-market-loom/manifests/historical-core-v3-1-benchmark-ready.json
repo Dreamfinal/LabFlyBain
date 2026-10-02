@@ -1,0 +1,31 @@
+{
+  "active_ticks": 223,
+  "benchmark_spec_sha256": "4b53922015e9ad1814844c49e9596dc56f91d4cfebd80be9ae22cbd44febf6ff",
+  "code_route_mask_length": 320,
+  "dry_run_split": "tuning",
+  "environment": {
+    "numpy": "2.5.3",
+    "python": "3.13.13",
+    "scikit_learn": "1.9.1"
+  },
+  "errors": [],
+  "features_per_tick": 6,
+  "fly_route_mask_length": 320,
+  "holdout_loaded": false,
+  "holdout_performance_inspected": false,
+  "issuers": 10,
+  "kind": "historical_core_v3_1_benchmark_ready",
+  "pins": {
+    "actual": {
+      "code": "5e2de8d45e899bd6e60be0e3a6eca258c94f5f4b6022620020ab2d8407b6c8bc",
+      "dataset": "229ca1045bf1c6b16051950d400549710daf6811c46fda729c7aeea41577e9ab",
+      "fly": "6fd09918a5ede81d14c278e4abe895afa4af5e66eba9894f2d4a2de3b559b19d",
+      "labels": "1edaf4fc8e3e762a4937a93dacff3fb1f6eb6d935c5076eacdd58f36df940642"
+    },
+    "errors": [],
+    "valid": true
+  },
+  "rows": 320,
+  "schema_version": 1,
+  "valid": true
+}

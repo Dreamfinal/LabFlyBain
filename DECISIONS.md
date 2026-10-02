@@ -212,3 +212,102 @@ Append only. Record durable choices that affect interpretation, comparability, a
 **Decision:** `scripts/run_protocol_v3_shakedown.ps1` is the canonical manual foreground launcher. It requires a clean working tree, `local HEAD == origin/main`, and D-037 before it may initialize the zero-backfill HN cursor. If interrupted, rerunning the same launcher resumes rather than restarting the scientific clock.
 **Evidence:** Full unittest suite passes 154/154 after adding supervisor coverage. No HN cursor, shakedown marker, or collection epoch was created while implementing D-038.
 **Reason:** The frozen gate allows at most 60 consecutive minutes without successful HN polling. A resume-safe foreground wrapper reduces accidental restart/reset risk while respecting the requirement that ChatGPT itself not claim asynchronous/background execution.
+
+
+## D-039 — Stop prospective HN from blocking the first LAB-001 result
+**Date:** 2026-10-02
+**Decision:** Owner directs LAB-001 to prioritize getting a real experimental result now using historical news. The prospective Hacker News/social leg, 24-hour shakedown, and 28-day live epoch are deferred to Phase B and must not block the core Fly-vs-Code POC.
+**Decision:** Return the active scientific contract from S20 to S10 because removing the mandatory community leg and replacing prospective chronology with historical replay materially changes source mix, chronology, feature schema, and evaluation scope.
+**Reason:** The project has spent too long preparing infrastructure without producing a FlyBrain experimental result. Historical GDELT already supports causal 15-minute replay and is sufficient to test the core cheap-attention hypothesis first.
+
+## D-040 — Freeze Protocol v3.1 historical-core POC and return to S20
+**Date:** 2026-10-02
+**Decision:** Freeze `PROTOCOL_V3_1_HISTORICAL_CORE.md` and `frozen_config_v3_1_historical_core.json` as the active LAB-001 contract and return to S20 immediately.
+**Decision:** Use GDELT only for Phase A, the fixed ten issuers, and three 8-hour UTC replay windows selected solely by existing cache coverage before inspecting news content, editorial labels, or detector outputs: 2018-10-17 development, 2019-08-21 tuning, and 2020-02-18 holdout. Each split contains 32 unconditional 15-minute ticks per issuer, 320 entity-ticks, and uses eight 15-minute warm-up bins.
+**Decision:** Freeze the six already-tested causal temporal features from Protocol v2, blind issuer-window editorial reference labels, Code/Fly/LLM-everything/Code→LLM/Fly→LLM comparators, simplified POC gates, and strict no-SEC/no-future/no-posthoc-window-selection rules.
+**Decision:** Hacker News/social validation is Phase B only and does not block this historical core POC.
+**Reason:** This is the smallest credible stream-first test that can begin immediately with old news while still answering the business question: can Fly cheaply find where expensive editorial attention should go better than strong code?
+
+
+## D-041 — Historical core dataset passes S20 gate; advance to S30
+**Date:** 2026-10-02
+**Decision:** Protocol v3.1 historical-core data construction completed with all 120 frozen GDELT source bins available, 30 feature files, 960 unconditional issuer×15-minute feature rows, a development-only scaler, and 30 detector-independent reference bundles.
+**Evidence:** `historical-core-v3-1-dataset.json` validates with 0 errors: 120 source bins, 30 feature files, 960 feature rows, and 30 reference units. No detector output, SEC selection, market outcome, model training, or benchmark result was used in construction.
+**Decision:** Transition LAB-001 from S20 — EXPERIMENT_LOCKED to S30 — DATA_READY. S30 work is blind reference labeling and split/label integrity validation only. Detector outputs remain unopened until reference labeling is frozen.
+**Reason:** The reproducible historical dataset/schema required by the S20 exit gate now exists, so continuing to call this preparation would delay the actual experiment without adding scientific value.
+
+
+## D-042 — Freeze blind historical reference labels and advance to S40
+**Date:** 2026-10-02
+**Decision:** Freeze `historical-core-v3-1-reference-labels.json` as the detector-independent editorial reference for Protocol v3.1. All 30 issuer-window units are covered, including zero-story units.
+**Evidence:** Blind review produced 12 development stories across 4 issuers, 17 tuning stories across 7 issuers, and 13 holdout stories across 7 issuers. Holdout sufficiency passes the frozen >=6 stories / >=3 issuers gate. Label validation reports zero schema/chronology/leakage errors.
+**Decision:** Transition LAB-001 from S30 — DATA_READY to S40 — BASELINES_READY work. Strong Code may now be trained on development and selected/tuned on tuning. Holdout detector performance remains unopened.
+**Reason:** Dataset, chronology, blind labels, split coverage, and holdout sufficiency are now frozen before detector outcomes, satisfying the S30 exit gate.
+
+
+## D-043 — Freeze strong Code baseline and FlyWire v783 LPLC2→GF manifest; advance to S50
+**Date:** 2026-10-02
+**Decision:** Freeze `historical-core-v3-1-code-baseline.json` as the Protocol-v3.1 strong classical baseline selected using development/tuning only. Holdout rows were not loaded or inspected.
+**Evidence:** CODE-CUSUM and CODE-HGB both achieved 1.00 tuning reference-story recall on 17 stories. CODE-CUSUM was selected as CODE-STRONG because it required only 80/320 routed ticks (25.0%) versus HGB 172/320 (53.75%) at the same recall. CODE-CUSUM tuning active-route fraction was 0.3587 with 9 reference-negative routes; measured p95 local decision latency was ~0.00095 ms/tick in the local timing loop.
+**Decision:** Freeze `flywire-v783-lplc2-gf.json` before Fly tuning. The pinned FlyWire FAFB v783 derivative contains 210 LPLC2 neurons, 127 with direct DNp01/Giant-Fiber edges, 127 direct edges, and 1,177 signed synapses; all direct edges are excitatory. The two DNp01 targets receive 495 and 682 synapses (relative fractions 0.4205607477 and 0.5794392523). The source reference repo commit and binary SHA-256 hashes are pinned in the manifest.
+**Decision:** Transition LAB-001 from S40 — BASELINES_READY to S50 — FLY_READY work. Fly implementation/tuning may use development/tuning only; topology and per-neuron connectivity are not learned from market labels.
+**Reason:** A serious classical baseline and reproducible biological topology constraint now exist before any Fly fitting, satisfying the S40 exit gate.
+
+
+## D-044 — Freeze FLY-BIO tuning operating point; advance to S60
+**Date:** 2026-10-02
+**Decision:** Freeze `FLY_SPEC_V3_1.md`, the pinned FlyWire v783 LPLC2→DNp01 topology manifest, and `historical-core-v3-1-fly-freeze.json` before holdout access.
+**Evidence:** On tuning only, FLY-BIO achieved 1.00 reference-story recall on all 17 stories and routed 59/320 ticks (18.4375%; active-route fraction 0.2646), versus frozen CODE-STRONG's 80/320 ticks (25.0%; active-route fraction 0.3587) at the same 1.00 story recall. FLY-BIO had 13 reference-negative routes versus Code's 9. Measured local p95 decision latency was ~0.0050 ms/tick versus Code ~0.00095 ms/tick. Holdout rows were not loaded.
+**Decision:** Freeze global Fly parameters: excitatory gain 0.5, inhibitory gain 2.0, state decay 0.0, normalization constant 0.5, ROUTE threshold 0.5, WATCH threshold 0.25. No per-issuer parameters and no market-trained topology.
+**Decision:** Transition LAB-001 from S50 — FLY_READY to S60 — BENCHMARK_READY work. S60 may validate equivalent inputs/instrumentation only; holdout performance remains unopened until S70.
+**Reason:** The Fly path is reproducible, biologically constrained, globally tuned on tuning only, and frozen before holdout.
+
+
+## D-045 — Benchmark fairness gate passes; advance to S70
+**Date:** 2026-10-02
+**Decision:** Freeze `BENCHMARK_SPEC_V3_1.md` and `historical-core-v3-1-benchmark-ready.json` after a tuning-only dry run. Dataset, blind labels, CODE-STRONG, and FLY-BIO hashes exactly match their frozen pins.
+**Evidence:** Both systems consume 320 tuning rows across the same 10 issuers, six scaled causal features, identical tick timestamps/active gating, and each produces a 320-row route mask. The dry run reports zero errors and explicitly records `holdout_loaded=false` and `holdout_performance_inspected=false`.
+**Decision:** Transition LAB-001 from S60 — BENCHMARK_READY to S70 — RUNNING. The frozen local cheap-detector holdout tranche may now execute exactly once without retuning.
+**Boundary:** This local tranche compares CODE-STRONG and FLY-BIO only. Semantic LLM-everything / Code→LLM / Fly→LLM remains pending; therefore the local tranche cannot by itself authorize the final FlyBrain business verdict.
+
+
+## D-046 — First real LAB-001 holdout result: local cheap-detector tranche complete
+**Date:** 2026-10-02
+**Decision:** Preserve `results/historical-core-v3-1-local-holdout.json` as the first frozen holdout execution of Protocol v3.1. No Code/Fly parameter changed after holdout access.
+**Measured holdout evidence:** 320 issuer×ticks, 218 active ticks, 13 frozen reference stories across 10 issuers. CODE-STRONG recalled 12/13 stories (0.9231) and 8/9 WRITE stories (0.8889), routing 88 ticks (27.5% of all ticks; 40.37% of active ticks) with 38 reference-negative routes. FLY-BIO recalled 13/13 stories and 9/9 WRITE stories, routing 67 ticks (20.94% of all ticks; 30.73% of active ticks) with 27 reference-negative routes.
+**Measured tradeoff:** FLY-BIO used 21 fewer routes than CODE-STRONG, a 23.86% route reduction, while holdout story recall was +7.69 percentage points. FLY-BIO p95 local decision latency was ~0.00197 ms/tick versus Code ~0.00040 ms/tick (~4.95× slower), so Code remains materially faster in local compute even though both are tiny in absolute latency.
+**Gate:** The frozen local Fly quality floor passes (Fly recall >=0.70 and recall loss versus Code <=0.10).
+**Boundary:** This is a cheap-detector tranche only. Semantic LLM-everything / Code→LLM / Fly→LLM has not run, so no final Cost-Time-Quality/FlyBrain continue-or-kill verdict is authorized. LAB-001 remains S70 RUNNING.
+
+
+## D-047 — Freeze equivalent semantic input packages; remain S70
+**Date:** 2026-10-02
+**Decision:** Freeze `historical-core-v3-1-semantic-packages.json` as the causal holdout input manifest for the semantic tranche. Every active holdout tick has one canonical package, and the same package bytes are reused by LLM-everything, Code→LLM, and Fly→LLM whenever that path calls the editor.
+**Evidence:** Holdout has 218 active packages. LLM-everything would call the semantic editor 218 times, CODE-STRONG→LLM on 88 frozen Code routes, and FLY-BIO→LLM on 67 frozen Fly routes. Packages contain only same-issuer GDELT evidence causally available in the trailing 60 minutes; they contain no blind reference labels, SEC anchors, or market outcomes.
+**Decision:** Remain in S70 — RUNNING. The semantic editor has not been executed, so final hybrid quality, LLM-token/cost savings, and the LAB-001 continue/kill decision remain pending. No local Code/Fly parameter may be changed.
+**Reason:** The first cheap-detector holdout tranche is complete, and equivalent semantic inputs are now frozen before any semantic-model result or cost is observed.
+
+
+## D-048 — Repair skipped S40 LLM-baseline gate without discarding measured cheap-detector evidence
+**Date:** 2026-10-02
+**Audit finding:** After D-047, a state-machine audit found that the S40 exit gate in `STATE_MACHINE.md` requires both strong classical Code and an LLM baseline to be reproducible/frozen before S50. The historical fast path froze Code and advanced through Fly/fairness before the semantic LLM baseline was implemented. This is a process-order deviation and must not be hidden or retroactively rewritten.
+**Decision:** Preserve D-046 as real measured pairwise CODE-STRONG-vs-FLY-BIO holdout evidence because neither detector used semantic outputs and no detector parameter changed after holdout. However, D-046 is preliminary pairwise evidence only and cannot be treated as the final LAB-001 benchmark/decision.
+**Decision:** Stop further holdout semantic execution and return the active state to S40 to repair the missing semantic baseline gate. Code parameters, Fly topology/parameters, windows, labels, and the already observed cheap-detector holdout result are immutable during this repair.
+**Decision:** Select the semantic baseline by a predeclared environment rule independent of holdout outcomes: use the largest installed standard general-purpose instruction model, excluding custom roleplay/domain/translation/embedding models. The installed standard candidates include Gemma 4 11.9B and Qwen3 8.2B; this rule selects `gemma4:12b-it-qat`.
+**Pinned local semantic model:** Ollama 0.32.9, model `gemma4:12b-it-qat`, listed model ID `38044be4f923`, architecture gemma4, 11.9B parameters, Q4_0, context length 262144. Run locally with temperature 0 and no web/tools. Billed API cost is $0; local wall/CPU/token counts must be measured.
+**Reason:** This repairs the state-machine gate using a free reproducible local semantic baseline, consistent with the owner's priority to start/finish the experiment rather than wait for paid API setup, while keeping the earlier holdout exposure explicitly documented.
+
+
+## D-049 — Owner resets LAB-001 to a raw-news autonomous signal arena
+**Date:** 2026-10-02
+**Owner correction:** The referee must stop manufacturing signal intelligence for the competitors. The final LAB-001 comparison must give CODE-STRONG-v4, FLY-BIO-v4, and Luna High the same chronological raw historical news and require each system to discover its own relations/matrices, baseline/normality, WATCH states, and SIGNAL decisions.
+**Decision:** Return LAB-001 from S40 to S10. This is a material protocol redesign. Protocol v3.1, D-046 pairwise holdout evidence, and all related artifacts remain preserved as exploratory/audit evidence only and cannot count as the final v4 holdout result or select/tune v4 windows.
+**Decision:** Shared referee inputs may contain only transport/integrity fields such as stable record id, causal observed-at timestamp, source identity, headline/title if available, URL, and the same reproducibly available raw text/snippet. The referee must not provide matrix candidates, topic clusters, embeddings, N/S/B, VolumeLift, SourceFactor, SignalScore, novelty/growth/acceleration, precomputed WATCH/SIGNAL/ROUTE states, SEC anchors, market outcomes, or future data.
+**Decision:** If Code wants N/S/B or the owner's simple SignalScore formula, Code must derive those internally from raw news. If Fly wants baselines/relations, Fly must derive them through its own deterministic sensory front-end plus connectome-constrained temporal circuit. Luna High must likewise infer structure itself from the raw news history.
+**Decision:** The required semantic competitor is Luna with High reasoning. D-048's local Ollama/Gemma direction is superseded for active execution. Local Gemma/Qwen/Ollama may remain audit/runtime history but is not an authorized substitute for Luna High in v4.
+**Decision:** v4 requires NEW development/tuning/holdout windows untouched by v3.1. Windows must be selected by source availability/coverage only before story-content inspection, reference construction, tuning, or holdout execution.
+**Decision:** Hidden gold exists only for evaluation and is never supplied to contestants. Gold must be independent of all three competitors; Luna High may not be its own sole judge.
+**Decision:** Primary discovery scoring ties quantity and quality: Recall measures coverage, Precision measures noise, MatrixMatchQuality measures relation/entity/evidence correctness, F2 weights recall more than precision, and DiscoveryScore = 100 × F2 × MatrixMatchQuality. Owner-facing composite is planned as 70% DiscoveryScore, 15% TimeScore, 15% CostScore, with Time/Cost transforms frozen before holdout and raw metrics always reported.
+**Decision:** WATCH is first-class in FLY-BIO-v4. Fly-v4 must not be tuned to minimize routes merely because recall ties; its objective is broad but accurate and early signal discovery.
+**Durable design:** `S10_RAW_NEWS_SIGNAL_ARENA_V4.md`, `raw_news_signal_arena_plan_v4.json`, and `CODEX_HANDOFF_V4.md`.
+**Execution ownership:** This Rex session performs redesign/checkpoint only. Codex owns remaining S10 technical freeze and all implementation/execution because it can run Luna High.

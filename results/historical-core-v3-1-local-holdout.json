@@ -1,0 +1,96 @@
+{
+  "CODE_STRONG": {
+    "metrics": {
+      "active_route_fraction": 0.4036697247706422,
+      "active_tick_count": 218,
+      "median_first_route_offset_minutes": -7.5,
+      "negative_routes": 38,
+      "negative_routes_per_100_active_ticks": 17.431192660550458,
+      "route_count": 88,
+      "route_fraction_all_ticks": 0.275,
+      "story_count": 13,
+      "story_recall": 0.9230769230769231,
+      "write_story_count": 9,
+      "write_story_recall": 0.8888888888888888
+    },
+    "params": {
+      "activity_weight": 0.5,
+      "decay": 0.0,
+      "drift": 0.0,
+      "growth_weight": 1.5,
+      "source_weight": 0.5,
+      "threshold": 8.0
+    },
+    "timing": {
+      "cpu_ms_per_1000_ticks": 0.244140625,
+      "mean_cpu_ms_per_tick": 0.000244140625,
+      "mean_ms_per_tick": 0.0003189234375,
+      "p95_ms_per_tick": 0.0003975
+    }
+  },
+  "FLY_BIO": {
+    "metrics": {
+      "active_route_fraction": 0.3073394495412844,
+      "active_tick_count": 218,
+      "median_first_route_offset_minutes": 0.0,
+      "negative_routes": 27,
+      "negative_routes_per_100_active_ticks": 12.385321100917432,
+      "route_count": 67,
+      "route_fraction_all_ticks": 0.209375,
+      "story_count": 13,
+      "story_recall": 1.0,
+      "write_story_count": 9,
+      "write_story_recall": 1.0
+    },
+    "params": {
+      "global_excitatory_gain": 0.5,
+      "global_inhibitory_gain": 2.0,
+      "normalization_constant": 0.5,
+      "route_threshold": 0.5,
+      "state_decay": 0.0
+    },
+    "timing": {
+      "cpu_ms_per_1000_ticks": 1.46484375,
+      "mean_cpu_ms_per_tick": 0.00146484375,
+      "mean_ms_per_tick": 0.0014647328125,
+      "p95_ms_per_tick": 0.001968125
+    }
+  },
+  "benchmark_scope": "cheap_detector_tranche_only",
+  "environment": {
+    "numpy": "2.5.3",
+    "python": "3.13.13",
+    "scikit_learn": "1.9.1"
+  },
+  "evidence_boundary": {
+    "full_cost_time_quality_verdict": false,
+    "parameters_changed_after_holdout": false,
+    "semantic_llm_tranche_run": false
+  },
+  "full_hybrid_verdict_authorized": false,
+  "holdout_issuers": 10,
+  "holdout_rows": 320,
+  "kind": "historical_core_v3_1_local_holdout_result",
+  "local_quality_gate": {
+    "fly_recall_ge_0_70": true,
+    "fly_recall_loss_vs_code_le_0_10": true
+  },
+  "paired_summary": {
+    "fly_minus_code_route_count": -21,
+    "fly_minus_code_story_recall": 0.07692307692307687,
+    "fly_p95_latency_ratio_vs_code": 4.951257861635219,
+    "fly_route_reduction_fraction_vs_code": 0.23863636363636365
+  },
+  "pins": {
+    "actual": {
+      "code": "5e2de8d45e899bd6e60be0e3a6eca258c94f5f4b6022620020ab2d8407b6c8bc",
+      "dataset": "229ca1045bf1c6b16051950d400549710daf6811c46fda729c7aeea41577e9ab",
+      "fly": "6fd09918a5ede81d14c278e4abe895afa4af5e66eba9894f2d4a2de3b559b19d",
+      "labels": "1edaf4fc8e3e762a4937a93dacff3fb1f6eb6d935c5076eacdd58f36df940642"
+    },
+    "errors": [],
+    "valid": true
+  },
+  "reference_story_count": 13,
+  "schema_version": 1
+}
