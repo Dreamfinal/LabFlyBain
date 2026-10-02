@@ -130,7 +130,8 @@ def main():
     chunks, state = load_run()
     failed_path = RUN / 'failed.json'
     if args.action != 'status' and failed_path.exists():
-        if not strict(failed_path.read_bytes()).get('identity_copy_correction_allowed', False):
+        rejection = strict(failed_path.read_bytes())
+        if not rejection.get('format_correction_allowed', rejection.get('identity_copy_correction_allowed', False)):
             raise ValueError('run_previously_rejected')
     if args.action == 'next':
         next_input(chunks, state)
@@ -140,9 +141,9 @@ def main():
         try:
             submit(chunks, state, args.answer)
         except (ValueError, OSError, jsonschema.ValidationError) as error:
-            correction = isinstance(error, jsonschema.ValidationError) and error.validator == 'pattern' and 'evidence_record_ids' in error.absolute_path
+            correction = isinstance(error, json.JSONDecodeError) or (isinstance(error, jsonschema.ValidationError) and error.validator == 'pattern' and 'evidence_record_ids' in error.absolute_path)
             rejection = {'round': state['index'] + 1, 'rejected_at_utc': utc(),
-                'reason': str(error), 'identity_copy_correction_allowed': correction}
+                'reason': str(error), 'format_correction_allowed': correction}
             save(failed_path, rejection)
             archive = RUN / 'rejections'
             archive.mkdir(exist_ok=True)
