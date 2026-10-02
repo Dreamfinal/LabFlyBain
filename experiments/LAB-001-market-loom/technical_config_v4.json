@@ -333,7 +333,7 @@
     "src/labflybain/gdelt_probe.py": "9c68a331f6d856a3b8c27659af0f224f4328ca15c1bbbe6556e0d06a52b96ce3",
     "experiments/LAB-001-market-loom/manifests/flywire-v783-lplc2-gf.json": "551dfb3d91a861afbbf795e699b22e25cae9f4aaec1cbf9675418dc06a0ae7ab",
     "experiments/LAB-001-market-loom/manifests/raw-news-v4-contamination.json": "209d7b2a9c1d2da037645deb280a1208af9976640715679ae0e0053490e89496",
-    "experiments/LAB-001-market-loom/PROTOCOL_V4.md": "61de9c1dc9696a3ff12452517a6450df5e01c99ba2ccb3acd536d53ce27f0b65",
+    "experiments/LAB-001-market-loom/PROTOCOL_V4.md": "70565a7352099e07f145f72db07d7467747d461e652375a716b6e4f2a451e240",
     "experiments/LAB-001-market-loom/ALGORITHM_SPEC_V4.md": "680c70073d924e558b41c2a3ea9814ef1dfdb02ddae2e99cc76e6e5dc07d5c0d",
     "experiments/LAB-001-market-loom/GOLD_PROMPTS_V4.md": "441e737c2962786270a0f42698697d433afdcbeb98bee3b61ad07665c2329748",
     "experiments/LAB-001-market-loom/LUNA_PROMPT_V4.md": "f162bb495f40ea1500d132505eb35e7dc9cd12297e5bc0ca4f9b48555925d422",
@@ -342,7 +342,7 @@
     "experiments/LAB-001-market-loom/manifests/raw-news-v4-native-real-attempt.json": "b1e48588f470e828d92235e4d65cc45bc24879c2cb5015366d15e8c3fba332df",
     "experiments/LAB-001-market-loom/manifests/raw-news-v4-offline-recovery.json": "efd86bc03828686709ec78e0db35b1431d93f941e097e026f6172f15c5ca35c2",
     "experiments/LAB-001-market-loom/manifests/raw-news-v4-selection.json": "0e9bc4f507189121694429bc2283b7b2e83b6531a7951d2373f2e59746c83438",
-    "experiments/LAB-001-market-loom/manifests/raw-news-v4-direct-runtime.json": "8e53ac9b48b84ba24aa8f54bbed1cfcd893f17c84864b69aaafd2ced4ea1c7a0",
+    "experiments/LAB-001-market-loom/manifests/raw-news-v4-direct-runtime.json": "02c164a96eecdfb416ae5e19717183df5c0d2b8c4220dcf8ab0dc45fd6af1628",
     "experiments/LAB-001-market-loom/SIMPLE_PLAN_V4.md": "ebddd6a8fac6406c7126561326f8443342c6e4a20b7fa606c958e8043aa0a2f0"
   }
 }

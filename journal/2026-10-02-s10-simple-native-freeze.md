@@ -15,3 +15,5 @@ Artifacts: experiments/LAB-001-market-loom/manifests/raw-news-v4-direct-runtime.
 Next: acquire fixed raw bins, materialize canonical six-field feeds/chunks with strict integrity, keep holdout details outside tuning, validate S20 then blind gold in S30. No v4 benchmark or quality result exists yet.
 
 Completion checks: all 170 existing unittest tests pass; git diff --check passes. Seventeen envelope pins and fourteen configuration pins are verified. No selected news content was opened before freeze. This checkpoint is committed/pushed before acquisition.
+
+Before any archive content, Git-byte verification found newly written protocol/config/runtime JSON had CRLF while their existing attributes specify LF. Normalized these files to LF, refreshed dependent pins and recorded the original envelope hash. Existing parser/common/topology exact CRLF pins now have explicit cross-host checkout attributes. Scientific content/date selection is unchanged. The corrected envelope has 18 pins including .gitattributes.

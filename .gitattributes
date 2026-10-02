@@ -5,3 +5,9 @@ experiments/LAB-001-market-loom/GOLD_PROMPTS_V4.md text eol=lf
 experiments/LAB-001-market-loom/LUNA_PROMPT_V4.md text eol=lf
 experiments/LAB-001-market-loom/*_v4.json text eol=lf
 experiments/LAB-001-market-loom/manifests/raw-news-v4-*.json text eol=lf
+
+# Existing source/topology pins use exact CRLF checkout bytes on every host.
+src/labflybain/gdelt_probe.py text eol=crlf
+src/labflybain/common.py text eol=crlf
+experiments/LAB-001-market-loom/manifests/flywire-v783-lplc2-gf.json text eol=crlf
+experiments/LAB-001-market-loom/SIMPLE_PLAN_V4.md text eol=lf
