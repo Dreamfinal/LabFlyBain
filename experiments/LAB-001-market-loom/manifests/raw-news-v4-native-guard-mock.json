@@ -1,0 +1,134 @@
+{
+  "status": "MOCK_INDEPENDENT_REVIEW_PASSED_REAL_QUALIFICATION_PENDING",
+  "scientific_state": "S10",
+  "inference_performed": false,
+  "real_provider_contacted": false,
+  "actual_calls_in_this_guard_attestation": 0,
+  "provider_reported_model": null,
+  "provider_reported_effort": null,
+  "provider_usage": null,
+  "model_requested": "gpt-6-luna",
+  "effort_requested": "high",
+  "tools": [],
+  "header_utf8_bytes": 10978,
+  "header_text_sha256": "21c7453862839eb59828385714d1a72a9966e7705a991a18609af487c56625c7",
+  "checks": {
+    "direct_invariant_checks": {
+      "production_pin_accepts_fresh_capture": true,
+      "exact_only_input0_deletion": true,
+      "mutation_wrong_header_metadata": true,
+      "mutation_additional_tool": true,
+      "mutation_future_history": true,
+      "mutation_header_text": true,
+      "mutation_unknown_field": true,
+      "mutation_alternate_model": true,
+      "mutation_untrusted_valid_turn_uuid": true,
+      "mutation_store": true,
+      "mutation_include": true,
+      "mutation_tool_choice": true,
+      "mutation_parallel_tool_calls": true,
+      "mutation_prompt_cache_key": true,
+      "mutation_unknown_client_metadata_key": true,
+      "mutation_mcp_attribution": true,
+      "mutation_client_session_binding": true,
+      "mutation_unknown_turn_metadata_key": true,
+      "mutation_turn_metadata_model": true,
+      "mutation_turn_metadata_session_binding": true,
+      "mutation_context_window_binding": true,
+      "mutation_stream_start_binding": true,
+      "mutation_turn_started_binding": true,
+      "native_capture_binding_evidence": true,
+      "telemetry_fallback_positive": true,
+      "telemetry_stale_anchor_rejected": true,
+      "telemetry_future_context_rejected": true,
+      "telemetry_future_stream_start_plus_one_rejected": true,
+      "telemetry_future_turn_started_plus_one_rejected": true,
+      "telemetry_future_context_plus_one_rejected": true,
+      "telemetry_reused_context_rejected": true,
+      "strict_trusted_telemetry_missing_pin_rejected": true,
+      "explicit_production_telemetry_fallback_constructs": true,
+      "mutation_other_upstream_rejected": true
+    },
+    "network_guard_checks": {
+      "authorized_forward_mock": true,
+      "unauthorized_client_rejected": true,
+      "wrong_path_rejected": true,
+      "unknown_completion_rejected": true,
+      "additional_input_rejected_before_forward": true,
+      "additional_input_rejected_after_forward": true,
+      "reconnect_rejected": true,
+      "redirect_rejected_without_target_connect": true
+    }
+  },
+  "native_integration": {
+    "status": "PASS_NATIVE_THROUGH_GUARD_MOCK",
+    "guard_binding_method": "windows_tcp_owner_pid",
+    "upstream_message_count": 1,
+    "sanitized_input_count": 1,
+    "forwarded_body_sha256": "16ba3d682e0c7bb049b8f9ca5bb805cfea3ca3d2af4ba2f74c24279e96c81d8f",
+    "real_provider_contacted": false,
+    "prewarm_frames_observed": 0,
+    "optional_prewarm_policy": "zero_or_one; if_seen_reject_before_upstream"
+  },
+  "native_upstream_evidence": {
+    "authority": "chatgpt.com:443",
+    "authority_observation": "denied_CONNECT_before_turn_start",
+    "full_uri": "wss://chatgpt.com/backend-api/codex/responses",
+    "full_uri_evidence": "local_source_and_config_policy_only_not_provider_reachability"
+  },
+  "guard_hash": "9a798463da35f5e34d111520696382d4890d310fa06d01b0ef0a3961cd49855e",
+  "source_hashes": {
+    "guard_source_sha256": "9a798463da35f5e34d111520696382d4890d310fa06d01b0ef0a3961cd49855e",
+    "mock_test_source_sha256": "39d55350bb6b672f8d31a9d9e359f0b9a99227e9493441cb576e3fbdf0079d99",
+    "native_mock_source_sha256": "1ff226fcc47934ff708b71fb74aa4a275b554cc9e50de5619e947ea4ff288773",
+    "fresh_native_capture_sha256": "14d5f03185b85989ee0ce8eb299ec15d5ae9060be7069e5892da330586b0bf87",
+    "stale_native_capture_sha256": "5d0ff2527311c18c4ab1e060b559ab834b69dc38692d3946b0a8dc2e1a16a55d",
+    "fresh_capture_script_sha256": "3f98b19b2a7d4d1d77305479d2213ddb60daa9ef4968e1a69ead93fe73dbde22",
+    "instructions_sha256": "4028e83f78b26728bf7a0563270af973b183dbce7a77d6e61958e8fb134f1995",
+    "schema_sha256": "1b8eb578bdda86ebaf3c96c9a8ce5d7198410b02b4350f664011edff0141de53",
+    "catalog_sha256": "16c9b90a3ea6282eead585113bca1a12993852ca5904f0e74f2d985839cd6424",
+    "binary_sha256": "fcd5eafefb4ff4a607f244e099e0974f66e17966b6ffda6948de2ef3a7a79530",
+    "native_guarded_script_sha256": "bff1dd78e1e1608466579c428857d126ee27e3e9741ec0788d8aa6a628159c1d",
+    "native_guarded_result_sha256": "c9144e021d14c37c6b3cd1e10afa4ebb2ef62497faa1d8eb7f7b68408ca533a6"
+  },
+  "integration_source_hashes": {
+    "guard_source_sha256": "9a798463da35f5e34d111520696382d4890d310fa06d01b0ef0a3961cd49855e",
+    "script_sha256": "bff1dd78e1e1608466579c428857d126ee27e3e9741ec0788d8aa6a628159c1d",
+    "native_capture_script_sha256": "3f98b19b2a7d4d1d77305479d2213ddb60daa9ef4968e1a69ead93fe73dbde22",
+    "binary_sha256": "fcd5eafefb4ff4a607f244e099e0974f66e17966b6ffda6948de2ef3a7a79530"
+  },
+  "external_evidence_directory": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\guarded-luna-native",
+  "evidence_hashes": {
+    "guard-mock-passing-report.json": "39e861c7e1615b96a9ca08d6116b64b3e6a2c04abaf42b1bdee9b8116fb51882",
+    "native-guarded-mock-result.json": "c9144e021d14c37c6b3cd1e10afa4ebb2ef62497faa1d8eb7f7b68408ca533a6",
+    "native_through_guard_mock.py": "bff1dd78e1e1608466579c428857d126ee27e3e9741ec0788d8aa6a628159c1d",
+    "native-fallback-timing-evidence.json": "8211e71d57d36238b4b32c5dbf4abb055ba03e7f6a71a1210121297d244a907e"
+  },
+  "qualification_limits": "Loopback only; final source-bound independent review and two fresh synthetic causal/state/usage/monotonic checks still required. Earlier unqualified real calls are excluded.",
+  "independent_review": {
+    "status": "PASS",
+    "source_hash": "9a798463da35f5e34d111520696382d4890d310fa06d01b0ef0a3961cd49855e",
+    "retained_body_mutations_rejected": true,
+    "native_integration_reviewed": true,
+    "future_skew_milliseconds": 0,
+    "production_condition": "Python API; allow_native_prewarm=True; allow_loopback_mock=False; require_trusted_telemetry=False; exact RPC five IDs; three telemetry fields structurally fresh only."
+  },
+  "telemetry": {
+    "rpc_verified_fields": [
+      "turn_id",
+      "session_id",
+      "thread_id",
+      "installation_id",
+      "window_id"
+    ],
+    "native_observed_unverified_fields": [
+      "context_window_id",
+      "x-codex-ws-stream-request-start-ms",
+      "turn_started_at_unix_ms"
+    ],
+    "max_launch_age_seconds": 900,
+    "max_mutual_delta_seconds": 60,
+    "future_skew_milliseconds": 0,
+    "not_inference_identity_or_timing": true
+  }
+}
