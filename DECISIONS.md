@@ -410,3 +410,12 @@ Append only. Record durable choices that affect interpretation, comparability, a
 ตรึง ROUND2_FREEZE_V2.json/ROUND2_QUALITY_RULES_V2.md ก่อนรับข่าว โมดูล/schema/contract/config D060คงเดิม เปลี่ยนเฉพาะtransport --phase round2 และbrief40รอบ ผลซ้อม/ยก1ไม่แก้ ไม่จูนระหว่างแข่ง รอบนี้ต้องนับมุมบก.ผ่านหลังตรวจข้อเท็จจริง ความสัมพันธ์ คำถาม และมุมซ้ำ แยกจำนวนID/emissionsออก ไม่ฝืน2–4เท่า
 
 เริ่ม LunaHigh fresh projectless chat01a0feb8-8d0b-7753-92d1-5fab8b527245 ไม่fork ไม่รับคำตอบ/stateเดิม Code/Fly freshprocessจบ40แล้ว เฝ้าLunaจน40 เก็บtoken/cached/uncached/output/reasoning subsetจากrolloutจริงและเวลา รายงานไทย external artifacts/round2-v2
+
+
+### D-061 ผลปิดยก 2
+
+40/686ครบทั้งสามและตรึงโจทย์ร่วมตามเดิม คุณภาพAIนิรนาม+rootconsistencycheck finalCode5/Fly2/Luna14มุมผ่านไม่ซ้ำจาก194/19/16ID ไม่ถือเป็นพร้อมเผยแพร่/humangold/formalprecisionrecall/winnerหรือเพิ่ม2–4เท่าที่พิสูจน์แล้ว เก็บทุกrevisionsและผลก่อนทวน การตีความSIGNALreportedrelationและsingle-event/bagตรวจตามกติกาเดิม ไม่แก้athlete/sourceหรือช่วยLunaขณะแข่ง
+
+Lunaactual20,605,191tokens cache19,997,696 uncached451,818 output155,677 reason35,252subset เวลาactive54m7.638s fullinit54m28.277s Code/Fly1.468167/.808025s0inferenceต่างresource_scope บิล/totalR&Dunknown บันทึก177usageeventsซ้ำยอดสะสม1จึงนับ176 ไม่ใช้timestampduplicateรวมต้นทุนซ้ำ Freshnewchatไม่เท่ากับprovidercachemiss
+
+ครบรายงานไทยROUND2_REPORT_V2.md/ROUND2_RESULTS_V2.jsonและcheckpointแล้วปิดheartbeatluna-40 คงS10 exploratorydevelopment/holdoutsealed ผลยก1/ซ้อมคงเดิม งานต่อคือเจ้าของทวนผล/ข้อผิดพลาดและฐานประเด็น ก่อนการจูนหรือทดลองชุดใหม่ ไม่เริ่มยก3อัตโนมัติ

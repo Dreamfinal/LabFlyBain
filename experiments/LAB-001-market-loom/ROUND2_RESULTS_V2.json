@@ -1,0 +1,248 @@
+{
+  "mode": "round2_development_comparison_not_holdout",
+  "decision": "D-061",
+  "completed_at_utc": "2026-10-02T23:28:46.612284+00:00",
+  "raw_records": 686,
+  "rounds_per_contestant": 40,
+  "feed_sha256": "9378f74796f37b6e69ff20997889391e1ee0fdcba500dd8f4797aa3d939359f7",
+  "quality_method": "anonymous AI editorial assessment with root consistency checks under pre-run frozen rubric; not human gold or formal precision/recall",
+  "raw_editorial_baseline": null,
+  "expansion_ratio": null,
+  "billed_usd": null,
+  "holdout_opened": false,
+  "contestants": {
+    "code": {
+      "accepted_rounds": 40,
+      "raw_records": 686,
+      "candidate_angles": 194,
+      "emissions": 216,
+      "all_candidate_states": {
+        "SIGNAL": 12,
+        "WATCH": 182
+      },
+      "all_candidate_evidence_groups": {
+        "2": 173,
+        "3": 13,
+        "4": 6,
+        "5": 2
+      },
+      "editorial_verdict_counts": {
+        "PASS": 5,
+        "DUPLICATE": 168,
+        "REJECT": 21
+      },
+      "accepted_lead_states": {
+        "WATCH": 4,
+        "SIGNAL": 1
+      },
+      "accepted_lead_evidence_groups": {
+        "5": 1,
+        "2": 4
+      },
+      "accepted_leads_per_raw_record": 0.007288629737609329,
+      "unique_accepted_fraction_of_candidates": 0.02577319587628866,
+      "rejections": 0,
+      "rejection_reasons": {},
+      "integrity_checks": "PASS",
+      "billed_usd": null,
+      "resources": {
+        "wall_seconds": 1.4681664999807253,
+        "cpu_seconds": 1.375,
+        "peak_sampled_rss_bytes": 40615936,
+        "resource_scope": "replay plus validation/file I/O; imports/startup and between-tick RSS peaks excluded",
+        "inference_tokens": 0
+      }
+    },
+    "fly": {
+      "accepted_rounds": 40,
+      "raw_records": 686,
+      "candidate_angles": 19,
+      "emissions": 20,
+      "all_candidate_states": {
+        "SIGNAL": 6,
+        "WATCH": 13
+      },
+      "all_candidate_evidence_groups": {
+        "2": 17,
+        "3": 2
+      },
+      "editorial_verdict_counts": {
+        "PASS": 2,
+        "DUPLICATE": 15,
+        "REJECT": 2
+      },
+      "accepted_lead_states": {
+        "WATCH": 1,
+        "SIGNAL": 1
+      },
+      "accepted_lead_evidence_groups": {
+        "2": 2
+      },
+      "accepted_leads_per_raw_record": 0.0029154518950437317,
+      "unique_accepted_fraction_of_candidates": 0.10526315789473684,
+      "rejections": 0,
+      "rejection_reasons": {},
+      "integrity_checks": "PASS",
+      "billed_usd": null,
+      "resources": {
+        "wall_seconds": 0.80802490003407,
+        "cpu_seconds": 0.703125,
+        "peak_sampled_rss_bytes": 39092224,
+        "resource_scope": "replay plus validation/file I/O; imports/startup and between-tick RSS peaks excluded",
+        "inference_tokens": 0
+      }
+    },
+    "luna": {
+      "accepted_rounds": 40,
+      "raw_records": 686,
+      "candidate_angles": 16,
+      "emissions": 39,
+      "all_candidate_states": {
+        "WATCH": 16
+      },
+      "all_candidate_evidence_groups": {
+        "2": 5,
+        "3": 4,
+        "4": 4,
+        "6": 3
+      },
+      "editorial_verdict_counts": {
+        "PASS": 14,
+        "DUPLICATE": 0,
+        "REJECT": 2
+      },
+      "accepted_lead_states": {
+        "WATCH": 14
+      },
+      "accepted_lead_evidence_groups": {
+        "6": 2,
+        "3": 4,
+        "2": 4,
+        "4": 4
+      },
+      "accepted_leads_per_raw_record": 0.02040816326530612,
+      "unique_accepted_fraction_of_candidates": 0.875,
+      "rejections": 4,
+      "rejection_reasons": {
+        "discovery_order": 1,
+        "evidence_order": 1,
+        "first_detection_time": 2
+      },
+      "integrity_checks": "PASS",
+      "billed_usd": null,
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 19997696,
+        "cumulative_equals_unique_last_usage_sum": true,
+        "deduplication": "distinct full cumulative token vector; repeated timestamped cumulative snapshot is counted once",
+        "every_distinct_cumulative_delta_matches_last_usage": true,
+        "input_tokens": 20449514,
+        "output_tokens": 155677,
+        "reasoning_output_tokens": 35252,
+        "repeated_cumulative_snapshots": 1,
+        "scope": "full round2 interactive chat including tools/setup/feedback/rejections; not news-only inference",
+        "snapshots": 176,
+        "timestamp_snapshot_sum_matches": false,
+        "token_count_events": 177,
+        "total_tokens": 20605191,
+        "uncached_input_tokens": 451818
+      },
+      "timing": {
+        "active_task_seconds": 3247.638,
+        "incomplete_task_count": 0,
+        "intervals": [
+          {
+            "end": "2026-10-02T23:19:10.812000+00:00",
+            "seconds": 3247.638,
+            "start": "2026-10-02T22:25:03.174000+00:00"
+          }
+        ],
+        "scope": "interactive workflow including file tools/validation/retries; not pure inference latency",
+        "workflow_first_task_to_last_complete_seconds": 3247.638,
+        "workflow_init_to_task_complete_seconds": 3268.277249
+      },
+      "models": [
+        "gpt-6-luna"
+      ],
+      "efforts": [
+        "high"
+      ]
+    }
+  },
+  "artifacts": {
+    "code/progress.json": {
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\round2-v2\\code\\progress.json",
+      "sha256": "619fb622fce5fb88fb5ac932f8e81763e2763cd0cce72bac1bee7abcdfe09a32"
+    },
+    "code/integrity-audit.json": {
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\round2-v2\\code\\integrity-audit.json",
+      "sha256": "8bf1281ffbfbeb7845d21d1b6c62361ec4eaefbd49da630b69e89cb38c22ef04"
+    },
+    "code/discovery-index.json": {
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\round2-v2\\code\\discovery-index.json",
+      "sha256": "74ac49abd307b78033031e57c5e630fbf4c45b8a52750bf94aa839ee631de88d"
+    },
+    "fly/progress.json": {
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\round2-v2\\fly\\progress.json",
+      "sha256": "dba01571599f849c6ded2a6b490d358dc698e477ce5b181588fd80a3dd1d4a12"
+    },
+    "fly/integrity-audit.json": {
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\round2-v2\\fly\\integrity-audit.json",
+      "sha256": "9ced0c4aefe4339714da01d183b1198659c69b07976d380c3da6fc3478a4d9e6"
+    },
+    "fly/discovery-index.json": {
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\round2-v2\\fly\\discovery-index.json",
+      "sha256": "b8123f3cae939c972f51d464baa17cd8d0b2a491464462d845d1cee9aa9770f9"
+    },
+    "luna/progress.json": {
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\round2-v2\\luna\\progress.json",
+      "sha256": "ab7a7f8e6cc82e8cd10a1552b76c9c16d399fc0f9566e225e6916132cede7134"
+    },
+    "luna/integrity-audit.json": {
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\round2-v2\\luna\\integrity-audit.json",
+      "sha256": "2fe485993410af30b5e08a33e490f16b17f8f8ed175fd38111a4e52d16a21e25"
+    },
+    "luna/discovery-index.json": {
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\round2-v2\\luna\\discovery-index.json",
+      "sha256": "5e828a526546a6c3751e6aeca5b66d60bacd6d10681c63d154f100b9a2bd9514"
+    },
+    "quality-review/editorial-results.json": {
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\round2-v2\\quality-review\\editorial-results.json",
+      "sha256": "fc00dea80349c6979edc180b23af1383e70896dc1df1e7ace3c37e0a695b59f1"
+    },
+    "quality-review/editorial-results-initial-ac.json": {
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\round2-v2\\quality-review\\editorial-results-initial-ac.json",
+      "sha256": "632f072f0beb834e9ca152afe81f7195fb30de9919f41cd6334ada344018095e"
+    },
+    "quality-review/editorial-results-ac-before-b.json": {
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\round2-v2\\quality-review\\editorial-results-ac-before-b.json",
+      "sha256": "fc729956299b284cc8351421af9918a31f9de4f23442448823f72f8953ef1d0f"
+    },
+    "quality-review/editorial-results-before-b-consistency.json": {
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\round2-v2\\quality-review\\editorial-results-before-b-consistency.json",
+      "sha256": "bfbbb3a2ad199a2759f2185d5e00140211505d78fb7b3d4181a5c12db93ab3aa"
+    },
+    "quality-review/editorial-notes.md": {
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\round2-v2\\quality-review\\editorial-notes.md",
+      "sha256": "a148c26422429d09eff85cd8c2f4c9428ce28d7430e076f76d9bbb1467cfec8c"
+    },
+    "quality-review/private-mapping.json": {
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\round2-v2\\quality-review\\private-mapping.json",
+      "sha256": "30e6792fd01ac65a1f9bac97987b49eac41f2caab99978939e174d93491f1eec"
+    },
+    "quality-review/review-integrity.json": {
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\round2-v2\\quality-review\\review-integrity.json",
+      "sha256": "2b6e2a62b0c5fb7e2ba702001eebaffe81c6bd1b12f51e2be7ac0ea510e5072c"
+    }
+  },
+  "clean_luna_session": {
+    "thread_id": "01a0feb8-8d0b-7753-92d1-5fab8b527245",
+    "fresh_projectless": true,
+    "forked": false,
+    "old_answers_or_state_supplied": false,
+    "global_instructions_and_empty_topteam_bootstrap_present": true,
+    "automatic_compactions": 1,
+    "provider_cache_miss_guaranteed": false
+  },
+  "cost_scope": "athlete execution only; development/root coordination/editorial-review cost excluded and not fully tallied; zero Code/Fly inference does not mean zero compute/R&D cost"
+}
