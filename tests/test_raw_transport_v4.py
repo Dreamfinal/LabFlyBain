@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import csv
 import contextlib
+import base64
 import hashlib
 import io
 import json
@@ -16,6 +17,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from labflybain.raw_news_v4 import (  # noqa: E402
     ArchiveSpec,
+    FIELD_QUARANTINE_READER_POLICY,
     RawNewsError,
     _chunk_tick,
     archive_specs_from_freeze,
@@ -52,6 +54,12 @@ def write_archive(path: Path, rows: list[list[str]], *, invalid_utf8: bool = Fal
         payload = handle.getvalue().encode("utf-8")
     with zipfile.ZipFile(path, "w", compression=zipfile.ZIP_DEFLATED) as archive:
         archive.writestr(member or "20240126141500.gkg.csv", payload)
+
+
+def write_raw_archive(path: Path, lines: list[bytes], *, member: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(path, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+        archive.writestr(member, b"".join(lines))
 
 
 class RawTransportV4Tests(unittest.TestCase):
@@ -95,6 +103,30 @@ class RawTransportV4Tests(unittest.TestCase):
         manifest_path.write_bytes(canonical_json_bytes(manifest))
         return result
 
+    def amended_freeze(self) -> tuple[Path, str]:
+        envelope = json.loads(FREEZE.read_text(encoding="utf-8"))
+        envelope.update(
+            {
+                "kind": "complete_S10_scientific_freeze_amendment",
+                "decision": "D-054",
+                "selected_content_opened_before_freeze": True,
+                "raw_reader_policy": FIELD_QUARANTINE_READER_POLICY,
+                "original_freeze_sha256": FREEZE_SHA256,
+                "acquisition_manifest_sha256": hashlib.sha256(
+                    (self.root / "out" / "acquisition" / "manifest.json").read_bytes()
+                ).hexdigest(),
+            }
+        )
+        envelope["pins"]["src/labflybain/raw_news_v4.py"] = hashlib.sha256(
+            (ROOT / "src" / "labflybain" / "raw_news_v4.py").read_bytes()
+        ).hexdigest()
+        envelope["pins"]["experiments/LAB-001-market-loom/RAW_READER_AMENDMENT_V4.md"] = hashlib.sha256(
+            (ROOT / "experiments" / "LAB-001-market-loom" / "RAW_READER_AMENDMENT_V4.md").read_bytes()
+        ).hexdigest()
+        path = self.root / "amended-freeze.json"
+        path.write_bytes(canonical_json_bytes(envelope))
+        return path, hashlib.sha256(path.read_bytes()).hexdigest()
+
     def test_freeze_pins_and_exact_record_shape(self):
         verified = verify_frozen_pins(ROOT, FREEZE, expected_freeze_sha256=FREEZE_SHA256)
         self.assertEqual(verified["decision"], "D-052")
@@ -126,6 +158,76 @@ class RawTransportV4Tests(unittest.TestCase):
             with self.assertRaisesRegex(RawNewsError, code):
                 verify_frozen_pins(ROOT, candidate, expected_freeze_sha256=expected)
             envelope = json.loads(FREEZE.read_text(encoding="utf-8"))
+
+    def test_original_freeze_remains_strict_and_amendment_is_explicit(self):
+        with self.assertRaisesRegex(RawNewsError, "freeze_manifest_not_D054"):
+            verify_frozen_pins(
+                ROOT,
+                FREEZE,
+                expected_freeze_sha256=FREEZE_SHA256,
+                parser_policy=FIELD_QUARANTINE_READER_POLICY,
+            )
+        self.archive_map()
+        amended, digest = self.amended_freeze()
+        verified = verify_frozen_pins(
+            ROOT,
+            amended,
+            expected_freeze_sha256=digest,
+            parser_policy=FIELD_QUARANTINE_READER_POLICY,
+        )
+        self.assertEqual(verified["decision"], "D-054")
+        self.assertEqual(verified["parser_policy"], FIELD_QUARANTINE_READER_POLICY)
+
+    def test_field_reader_quarantines_bad_required_rows_and_keeps_opaque_extras(self):
+        archives = self.archive_map()
+        spec = self.specs[0]
+        valid = make_row(" provider-field ", "Intel reports growth")
+        valid[26] = "<PAGE_TITLE>Intel reports growth</PAGE_TITLE><UNUSED>" + "\xff"
+        valid_line = "\t".join(valid).encode("utf-8", "surrogatepass")
+        # The invalid byte belongs to an opaque, unused field and must not be decoded.
+        valid_line = b"\t".join(
+            [
+                b" provider-field ",
+                *([b""] * 2),
+                b"Example Source",
+                b"https://example.test/intel",
+                *([b""] * 21),
+                b"<PAGE_TITLE>Intel reports growth</PAGE_TITLE><UNUSED>\xff",
+            ]
+        ) + b"\n"
+        malformed_line = b"broken\trow\n"
+        invalid_title = make_row("provider-bad-title", "Intel bad")
+        invalid_title[26] = "<PAGE_TITLE>".encode() + b"\xff</PAGE_TITLE>"
+        invalid_title_line = b"\t".join(
+            [field.encode("utf-8") if isinstance(field, str) else field for field in invalid_title]
+        ) + b"\n"
+        write_raw_archive(
+            archives[spec.stamp],
+            [valid_line, malformed_line, invalid_title_line],
+            member=f"{spec.stamp}.gkg.csv",
+        )
+        acquisition = json.loads((self.root / "out" / "acquisition" / "manifest.json").read_text(encoding="utf-8"))
+        acquisition["archives"][0]["sha256"] = hashlib.sha256(archives[spec.stamp].read_bytes()).hexdigest()
+        (self.root / "out" / "acquisition" / "manifest.json").write_bytes(canonical_json_bytes(acquisition))
+        amended, digest = self.amended_freeze()
+        manifest = materialize_split(
+            split="development",
+            archive_paths=archives,
+            freeze_manifest=amended,
+            repo_root=ROOT,
+            data_root=self.root / "out",
+            expected_freeze_sha256=digest,
+            parser_policy=FIELD_QUARANTINE_READER_POLICY,
+        )
+        self.assertEqual(manifest["parser_policy"], FIELD_QUARANTINE_READER_POLICY)
+        self.assertEqual(manifest["quarantine_count"], 2)
+        quarantine = [
+            json.loads(line)
+            for line in (self.root / "out" / "development" / "quarantine.jsonl").read_bytes().splitlines()
+        ]
+        self.assertEqual({entry["reason"] for entry in quarantine}, {"malformed_structure", "invalid_required_utf8"})
+        provenance = json.loads((self.root / "out" / "development" / "provenance.jsonl").read_text(encoding="utf-8"))
+        self.assertEqual(base64.b64decode(provenance["original_line_base64"]), valid_line)
 
     def test_archive_member_and_acquisition_hash_are_bound(self):
         spec = self.specs[0]
