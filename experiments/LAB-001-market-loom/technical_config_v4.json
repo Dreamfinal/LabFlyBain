@@ -120,7 +120,7 @@
       "input_output_usage"
     ],
     "native_instruction_filter": {
-      "status": "independent_mock_pass_pending_actual_qualification",
+      "status": "mock_pass_actual_handshake_failed_uri_verification_required",
       "operation": "delete_exact_pinned_input_0_only",
       "original_user_items": 2,
       "result_user_items": 1,
@@ -355,6 +355,7 @@
     "experiments/LAB-001-market-loom/GOLD_PROMPTS_V4.md": "441e737c2962786270a0f42698697d433afdcbeb98bee3b61ad07665c2329748",
     "experiments/LAB-001-market-loom/LUNA_PROMPT_V4.md": "4028e83f78b26728bf7a0563270af973b183dbce7a77d6e61958e8fb134f1995",
     "experiments/LAB-001-market-loom/luna_output_schema_v4.json": "1b8eb578bdda86ebaf3c96c9a8ce5d7198410b02b4350f664011edff0141de53",
-    "experiments/LAB-001-market-loom/manifests/raw-news-v4-native-guard-mock.json": "ae3708f24c9637aae2c9abba6c32feb336247d449a1eb741696b94a4eb4cb359"
+    "experiments/LAB-001-market-loom/manifests/raw-news-v4-native-guard-mock.json": "ae3708f24c9637aae2c9abba6c32feb336247d449a1eb741696b94a4eb4cb359",
+    "experiments/LAB-001-market-loom/manifests/raw-news-v4-native-real-attempt.json": "b1e48588f470e828d92235e4d65cc45bc24879c2cb5015366d15e8c3fba332df"
   }
 }
