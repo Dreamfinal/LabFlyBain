@@ -5,7 +5,7 @@ active_experiment: LAB-001-market-loom
 state_id: S10
 state: LAB_READY
 status: raw_news_arena_v4_technical_runtime_gate
-last_updated: 2026-10-02T10:40:23+07:00
+last_updated: 2026-10-02T10:46:00+07:00
 repo: Dreamfinal/LabFlyBain
 local_path: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 ---
@@ -37,6 +37,7 @@ Allowed now: finish technical freeze, metadata-only archive availability checks 
 ## Remaining gates / blockers
 
 - Correct inherited-context injection and recapture the exact zero-tool request offline before another actual synthetic call. Real smoke must then record effective requested model/effort, complete schema/causality, exact state, usage and persisted monotonic wall timings. The earlier passed attestation is superseded by the independent audit; no absence-of-tool-events shortcut.
+- Two further offline recovery diagnostics did not qualify: sanitized CLI still injected skills/permissions/environment (tools=[]); app-server removed environment/permissions but still injected skills and exposed four native tools. A fresh Astra-medium recovery is investigating a supported suppression or direct transport; no extra real inference occurred. See the journal for exact evidence paths.
 - Freeze exact qualified timestamps BEFORE reading selected raw content. No qualified date may be replaced based on stories/results.
 - Pin complete final protocol/config/prompts/schema/ledger/runtime/selection hashes and record the S10 exit decision. Until this passes, state stays S10.
 
