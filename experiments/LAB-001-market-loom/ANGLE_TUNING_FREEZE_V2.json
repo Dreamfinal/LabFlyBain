@@ -1,0 +1,52 @@
+{
+  "mode": "initial_development_tuning_checkpoint_not_official_round2",
+  "decision": "D-060",
+  "date": "2026-10-03",
+  "feed_sha256": "9378f74796f37b6e69ff20997889391e1ee0fdcba500dd8f4797aa3d939359f7",
+  "common_limits": {
+    "max_discoveries": 128,
+    "max_response_utf8_bytes": 256000,
+    "max_private_state_utf8_bytes": 6000,
+    "evidence_groups_min": 2,
+    "evidence_groups_max": null
+  },
+  "sources_sha256": {
+    "experiments/LAB-001-market-loom/ANGLE_CONTRACT_V2.md": "94cbbc43a06a87b78b161f7334eb10ce983bd0043325b998bd53f60429369f2f",
+    "experiments/LAB-001-market-loom/angle_output_schema_v2.json": "4c034ec54cf67f5909f41271cc22b5f28b22dfb3176933282045ea5c59c3ce83",
+    "experiments/LAB-001-market-loom/LUNA_ANGLE_BRIEF_V2.md": "7ed5bf9c7ecf7bce75e87d266d0252478971be295f70c81f3fbcb5fa14c93658",
+    "experiments/LAB-001-market-loom/angle_arena_v2.py": "1823d6c9da810118e90255dc8ad1170b454a7932eea7088a95192c70c58b224f",
+    "experiments/LAB-001-market-loom/angle_tuning_audit.py": "4e03b35547a1002444912525a0e21ccc888632a65dfe56103edda0687ae6bce5",
+    "src/labflybain/code_angles_v2.py": "4d40ea43b90ed4237ff3b90887e40bc27da1e4d56bda72a8a65b3ca49a99503a",
+    "src/labflybain/fly_angles_v2.py": "b93f9638bcd04b11d7646c65f83ab87aaf347207749f47fd18613e291e773166",
+    "src/labflybain/gdelt_probe.py": "9c68a331f6d856a3b8c27659af0f224f4328ca15c1bbbe6556e0d06a52b96ce3",
+    "experiments/LAB-001-market-loom/manifests/flywire-v783-lplc2-gf.json": "551dfb3d91a861afbbf795e699b22e25cae9f4aaec1cbf9675418dc06a0ae7ab"
+  },
+  "fly_config": {
+    "global_excitatory_gain": 2.75,
+    "global_inhibitory_gain": 0.7,
+    "state_decay": 0.68,
+    "normalization_constant": 1.4,
+    "signal_threshold": 0.08,
+    "watch_ratio": 0.55,
+    "history_ticks": 8,
+    "max_discoveries": 128
+  },
+  "luna": {
+    "model": "gpt-6-luna",
+    "effort": "high",
+    "thread_id": "01a0fe53-bb1f-7c82-bd99-b98ef769a9ac",
+    "run": "luna-tune-a",
+    "rounds": 8,
+    "contract_changed_during_tuning": true,
+    "fresh_clean_session_required_for_official_round2": true
+  },
+  "final_local_trials": {
+    "code": "code-tune-d",
+    "fly": "fly-tune-f"
+  },
+  "test_count": 259,
+  "editor_accepted_angles": null,
+  "expansion_ratio": null,
+  "billed_usd": null,
+  "holdout_opened": false
+}
