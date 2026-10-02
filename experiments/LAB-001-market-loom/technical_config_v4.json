@@ -118,7 +118,23 @@
       "zero_exposed_tools",
       "no_inherited_instructions",
       "input_output_usage"
-    ]
+    ],
+    "native_instruction_filter": {
+      "status": "proposal_pending_guard_mock_and_actual_qualification",
+      "operation": "delete_exact_pinned_input_0_only",
+      "original_user_items": 2,
+      "result_user_items": 1,
+      "header_utf8_bytes": 11023,
+      "header_text_sha256": "dc8e2c6e4238de5e510f29134ea78af6b4bfc7f0dff64af183900a6202030814",
+      "complete_header_structure_pin_required": true,
+      "canonical_payload_unchanged": true,
+      "all_other_body_fields_unchanged": true,
+      "credential_copy_or_owner_config_edit": false,
+      "upstream": "fixed_verified_normal_native_only",
+      "client_binding": "launched_process_or_one_shot_session_nonce",
+      "unknown_completion_retry": false,
+      "dynamic_metadata_validation": "current_turn_UUID_binding_unique_message_UUID_valid_creation_time; full_observed_hash_without_normalization"
+    }
   },
   "gold": {
     "model": "gpt-6-astra",
@@ -308,7 +324,7 @@
     "src/labflybain/gdelt_probe.py": "9c68a331f6d856a3b8c27659af0f224f4328ca15c1bbbe6556e0d06a52b96ce3",
     "experiments/LAB-001-market-loom/manifests/flywire-v783-lplc2-gf.json": "551dfb3d91a861afbbf795e699b22e25cae9f4aaec1cbf9675418dc06a0ae7ab",
     "experiments/LAB-001-market-loom/manifests/raw-news-v4-contamination.json": "209d7b2a9c1d2da037645deb280a1208af9976640715679ae0e0053490e89496",
-    "experiments/LAB-001-market-loom/PROTOCOL_V4.md": "7bf815c02d5014a0190579662fc4a87dca82250d318d59513beddd810fef401d",
+    "experiments/LAB-001-market-loom/PROTOCOL_V4.md": "6d7345764892bf09ad766df5b0c0a545b43251ba92bfedb2b92b7e50db0170e6",
     "experiments/LAB-001-market-loom/ALGORITHM_SPEC_V4.md": "680c70073d924e558b41c2a3ea9814ef1dfdb02ddae2e99cc76e6e5dc07d5c0d",
     "experiments/LAB-001-market-loom/GOLD_PROMPTS_V4.md": "441e737c2962786270a0f42698697d433afdcbeb98bee3b61ad07665c2329748",
     "experiments/LAB-001-market-loom/LUNA_PROMPT_V4.md": "4028e83f78b26728bf7a0563270af973b183dbce7a77d6e61958e8fb134f1995",

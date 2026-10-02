@@ -1,0 +1,52 @@
+{
+  "status": "REJECTED_NATIVE_AUTH_CONTEXT_INHERITANCE",
+  "actual_provider_calls": 0,
+  "upstream_forwarding_implemented": false,
+  "authentication_handled_by": "unmodified native Codex credential loader using existing CODEX_HOME",
+  "authorization_header_present": true,
+  "credential_values_copied_logged_or_loaded_by_harness": false,
+  "native_transport": "websocket",
+  "native_local_path": "/v1/responses",
+  "requested_model": "gpt-6-luna",
+  "client_effective_model": "gpt-6-luna",
+  "provider_reported_model": null,
+  "requested_effort": "high",
+  "client_effective_effort": "high",
+  "provider_reported_effort": null,
+  "provider_usage": null,
+  "actual_inference_elapsed_seconds": null,
+  "checks": {
+    "requested_model_exact": true,
+    "requested_effort_high": true,
+    "tools_empty": true,
+    "instructions_exact": true,
+    "schema_exact": true,
+    "sole_user_input": false,
+    "sole_synthetic_input": false,
+    "instruction_sources_empty": false,
+    "no_unknown_setting": false
+  },
+  "tools": [],
+  "input_roles": [
+    "user",
+    "user"
+  ],
+  "instruction_sources": [
+    "C:\\Users\\Topkisser\\.codex\\AGENTS.override.md"
+  ],
+  "cli_version": "0.159.2",
+  "user_instructions_probe_result": "Installed runtime explicitly ignores this unrecognized setting; global AGENTS user message remains.",
+  "supported_next_action": "User performs native login in a dedicated isolated CODEX_HOME; no login initiated here. Re-run native mock there before forwarding any synthetic request.",
+  "alternatives": "Separately authorized public Responses credentials. No existing Codex token compatibility is assumed.",
+  "hashes": {
+    "native_mock.py": "451fb7c243d5a8a327e4b9c9edd03a561d3e2944e7ab25cbec68992b1208962d",
+    "native_mock_ws.py": "1ff226fcc47934ff708b71fb74aa4a275b554cc9e50de5619e947ea4ff288773",
+    "native_user_override_probe.py": "b19f3db3036101ce02fa31983e70f13bbbb51b2d89a63d9ee6a58ef93e6763d6",
+    "verified-request-capture.json": "d8e9c405cdc1a39ee917e2b5abcafbaa88712538ebbd63f845c88b1b5e0140b5",
+    "verified-rpc-sent.jsonl": "de833fc1244706cf849723f550977d4b39fe7aebf205b080cc3de97ebcda67dc",
+    "verified-events.jsonl": "ffcef407b33b765fba1d686890aab1cfb93d2bddae02d1e7ea1f92b87fc17259",
+    "official-config-schema.json": "7ce31bde1ed6ef15c53a96ba460bb1d0fb7b99fd9ab719b567c94c474f62b023",
+    "native-transport-metadata.json": "3b8e95ed6f4651ff7179a70e65f92c467f5000f02b8f3f615ded0ec6742c5fbe"
+  },
+  "next_action_superseded_by": "Explicit exact-header-only native transport filter proposal, pending guarded mock/native endpoint verification/actual synthetic qualification. No user reauthentication requested."
+}
