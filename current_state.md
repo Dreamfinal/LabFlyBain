@@ -5,7 +5,7 @@ active_experiment: LAB-001-market-loom
 state_id: S30
 state: DATA_READY
 status: owner_round1_three_contestants_complete_untuned_frozen_v4_gold_incomplete
-last_updated: 2026-10-03T02:49:27+07:00
+last_updated: 2026-10-03T03:05:46+07:00
 repo: Dreamfinal/LabFlyBain
 local_path: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 ---
@@ -19,6 +19,8 @@ D-049: compare CODE-STRONG-v4, FLY-BIO-v4 and actual GPT-6 Luna High on identica
 Owner asks for simple execution and progress. D-057 now selects a new ordinary Luna High session reading a repository brief and submitting answers through a file arena. Stop native recovery as the critical path. The distinct development session trial is authorized before frozen v4 gold completes; it does not advance the frozen v4 scientific gates.
 
 ## Verified complete
+
+- ตามคำขอเจ้าของงาน รายงานรวมยก 1 รายงาน Code/แมลงวัน/Luna และแผนยก 2 เป็นภาษาไทยแล้ว ตัวเลขในตารางและแฮชตรงฉบับเดิม ลิงก์ผ่าน ไม่มีรันใหม่หรือจูน ดู journal/2026-10-03-report-thai.md
 
 - D-059 owner-designated round1 now includes preserved Luna and untuned Code/Fly. Both local contestants completed the same686-record/40-tick development feed once in fresh subprocesses. Code356IDs(latestWATCH330/SIGNAL26),460emissions,0.679109s wall; Fly1079IDs(allSIGNAL),1280emissions,120.384147s wall. Both use0inference tokens; CPU/RAM nonzero and measured with explicitly partial CPU/RSS evidence. Fly fills32-output cap everytick, allconfidence1;70383candidateversions omitted, notdistinctstories. Feed/hash/causal/evidence-order/firstdate audits pass.217tests pass. No tuning/grid/gold/holdout/news rerun. Reports ROUND1_REPORT.md, CODE_ROUND1_REPORT.md, FLY_ROUND1_REPORT.md; external artifacts/round1-v1. Round2 is plan only.
 

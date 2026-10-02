@@ -1,39 +1,45 @@
-# Code — untuned round 1
+# Code — ผลยก 1 ก่อนจูน
 
-D-059 owner-directed development run completed **40/40 ticks, 686 records**, once in a fresh isolated Python process. No parameter search, tuning feed, gold, holdout or LLM call. Defaults were locked before seeing results: Jaccard .5, lift, SIGNAL 2, WATCH ratio .5. This is the untuned lift baseline, not a grid-selected strongest Code configuration.
+รันตามคำสั่งเจ้าของงาน D-059 สำเร็จ **40/40 รอบ จากข่าว 686 รายการ** โดยเปิดโปรแกรม Python ใหม่แยกหนึ่งครั้ง ไม่มีการค้นหาค่าตั้ง อ่านชุดจูน ชุดคำตอบอ้างอิง ชุดทดสอบสุดท้าย หรือเรียก LLM ล็อกค่าก่อนเห็นผล: Jaccard 0.5, วิธี lift, เกณฑ์ SIGNAL 2 และสัดส่วน WATCH 0.5 นี่เป็นค่าตั้งต้นที่ยังไม่จูน ยังไม่ได้เลือก Code ที่ดีที่สุดจากการลองหลายชุดค่า
 
-| Measurement | Result |
+| รายการที่วัด | ผล |
 |---|---:|
-| Whole subprocess wall, including initialization and exit polling | 0.679109 s |
-| CPU user+kernel, snapshot before final stdout/exit | 0.562500 s |
-| Last live sampled CPU, a later lower bound | 0.578125 s |
-| Tick p50 / p95, linear empirical quantiles | 8.163 / 14.976 ms |
-| Sum of measured tick paths | 0.348126 s |
-| Sampled peak process-tree RSS | 35.152 MiB |
-| Observed RSS integral | 0.016209 GiB·s |
-| RSS samples / observed span | 6 / 0.559201 s |
-| Uncovered startup/exit wall | 0.119908 s |
-| Inference input / output / total tokens | 0 / 0 / 0 |
-| Distinct prediction IDs | 356 |
-| Latest WATCH / SIGNAL IDs | 330 / 26 |
-| WATCH / SIGNAL emissions | 373 / 87 |
-| Total emissions | 460 |
-| WATCH → SIGNAL IDs | 16 |
-| Distinct raw IDs cited across all versions | 474 |
-| One-record / one-source first predictions | 351 / 352 |
-| Candidate versions omitted by output caps | 0 |
+| เวลาโปรแกรมรวมเริ่มต้นและตรวจว่าจบแล้ว | 0.679109 วินาที |
+| เวลา CPU รวมส่วนโปรแกรมและระบบ วัดก่อนเขียนผลสุดท้าย/ออก | 0.562500 วินาที |
+| เวลา CPU ที่วัดครั้งสุดท้ายขณะยังทำงาน — ค่าต่ำสุดที่ยืนยันได้ภายหลัง | 0.578125 วินาที |
+| เวลาต่อรอบ p50 / p95 โดยประมาณค่าระหว่างจุดแบบเส้นตรง | 8.163 / 14.976 มิลลิวินาที |
+| รวมเวลาประมวลผลรอบที่วัด | 0.348126 วินาที |
+| หน่วยความจำ RSS สูงสุดที่พบ รวมโปรแกรมและโปรแกรมลูก | 35.152 MiB |
+| การใช้ RSS สะสมตามเวลา เฉพาะช่วงที่วัดได้ | 0.016209 GiB·วินาที |
+| จำนวนตัวอย่าง RSS / ช่วงเวลาที่มีตัวอย่าง | 6 / 0.559201 วินาที |
+| ช่วงเริ่มและจบที่ไม่ได้วัด | 0.119908 วินาที |
+| โทเคนเรียกโมเดล: ขาเข้า / ขาออก / รวม | 0 / 0 / 0 |
+| รหัสผลแจ้งที่ต่างกัน | 356 |
+| รหัสที่มีสถานะล่าสุด WATCH / SIGNAL | 330 / 26 |
+| รายการส่ง WATCH / SIGNAL | 373 / 87 |
+| จำนวนรายการที่ส่งรวมทุกครั้ง | 460 |
+| รหัสที่ยกระดับ WATCH → SIGNAL | 16 |
+| รหัสข่าวดิบต่างกันที่ถูกอ้าง รวมทุกเวอร์ชัน | 474 |
+| รหัสที่อ้างข่าวเดียว / แหล่งเดียว ตอนแจ้งครั้งแรก | 351 / 352 |
+| ผลผู้สมัครที่ถูกตัดออกเพราะเพดานผล | 0 |
 
-The CPU snapshots omit some final write/teardown time; they are not certified full-process CPU totals. RSS sampling is nominally 100 ms, with actual timestamps saved. Its sampled peak can miss transients and the integral covers only adjacent observed samples. Full memory cost qualification is **false** because gaps are left unknown. No dollar charge or cost-per-useful-event is inferred. Zero inference tokens does not mean free computing. Local measured paths include feed read/decode, features, state/output JSON round trips, schema validation and input/output writes; whole process wall additionally charges imports/init/receipts. Setup and source acquisition are excluded from competitive runtime.
+WATCH คือประเด็นที่ควรเฝ้าดู ส่วน SIGNAL คือประเด็นที่ผ่านเกณฑ์แจ้ง RSS คือหน่วยความจำที่ระบบปฏิบัติการรายงานว่าโปรแกรมใช้อยู่จริง
 
-Independent artifact audit finds no input/output hash, causal-prefix, evidence-order or first-date error. Every saved input line equals the original feed line. Maximum full JSON response was 11,092 bytes. Final state had 357 persistent lexical clusters; the empty-token cluster did not emit. No failed news attempt or replay occurred. Code and Fly used byte-identical replay harness/config/schema/spec sources, separately reading the same feed.
+การวัด CPU ยังขาดเวลาบางส่วนที่ใช้เขียนผลสุดท้ายและปิดโปรแกรม จึงไม่ใช่ยอด CPU ครบทั้งงาน เก็บตัวอย่าง RSS โดยตั้งช่วงห่าง 100 มิลลิวินาทีและบันทึกเวลาจริง ค่าสูงสุดที่เห็นอาจพลาดยอดที่เกิดสั้น ๆ ส่วนการใช้หน่วยความจำสะสมคำนวณเฉพาะระหว่างตัวอย่างที่ติดกัน ยังไม่ผ่านเกณฑ์วัดต้นทุนหน่วยความจำครบทั้งงาน เพราะช่วงที่ไม่ได้วัดยังคงเป็นข้อมูลไม่ทราบ
 
-Manual quality inspection uses first 10 and last 10 IDs by first round/id, reviewing their first emission and all cited title/URL evidence. It is a deterministic **nonrandom, nonblind 20-item development sample**, not a precision estimate. Findings:
+ยังไม่ได้คำนวณเงินที่เรียกเก็บหรือต้นทุนต่อข่าวที่มีประโยชน์ ใช้โทเคนเป็นศูนย์ยังมีต้นทุนเครื่อง การจับเวลาต่อรอบรวมอ่านและถอดข้อมูลข่าว สร้างลักษณะข้อมูล แปลงสถานะ/ผลเป็น JSON และอ่านกลับ ตรวจรูปแบบ เขียนข่าวเข้าและผลออก เวลาทั้งโปรแกรมยังรวมโหลดส่วนประกอบ เริ่มต้น และเขียนใบรับผลด้วย การเตรียมงานและการได้มาของแหล่งข่าวไม่นับในเวลารันแข่งขัน
 
-- The outputs correctly surface literal terms for Chrome Arm support, Intel results and Boeing events, but do not produce the coherent event explanations seen in Luna's sample. Most initial predictions cite one record, consistent with the default WATCH threshold admitting singletons.
-- URL-path vocabulary enters the permitted algorithm: `article284719621`, `a24a1e3a9b` and `c85045ee80b7b3` appear in relations. This is observed noise under the frozen tokenizer, not an unknown/future citation. It should not be interpreted as a meaningful news relation.
-- Generic terms such as `but`, `after`, `can` and `everyone` occupy top-term slots. Keyword co-occurrence is supported by raw text but often unhelpful for an editor.
-- Two separate late predictions cover differently worded reports about a child at Walmart in freezing weather. IDs do not imply two independent news events, and issuer mentions alone do not establish investment relevance. The dating-app and shopping-item predictions show the same relevance limitation.
+การตรวจผลแยกจากตัวรันไม่พบแฮชข่าวเข้า/ผลออกผิด การอ้างข่าวอนาคต ลำดับหลักฐานผิด หรือวันที่แจ้งครั้งแรกผิด ข่าวเข้าที่เก็บทุกบรรทัดตรงกับต้นฉบับ ผล JSON ทั้งก้อนใหญ่ที่สุด 11,092 ไบต์ สถานะท้ายมี 357 กลุ่มคำ กลุ่มที่ไม่มีคำใช้ได้ไม่แจ้งผล ไม่มีรันข่าวที่ล้มเหลวหรือรันซ้ำ Code กับแมลงวันใช้ตัวรัน ค่าตั้ง รูปแบบข้อมูล และข้อกำหนดร่วมที่มีไบต์ตรงกัน โดยอ่านข่าวชุดเดียวกันแยกกัน
 
-These examples and raw citations are saved in `quality-sample.json` and `quality-review-notes.json`. No blind reference exists for recall or trader-story precision. Do not treat 356 IDs or 474 cited records as 356 useful stories or a recall score. No results were repaired or used to adjust thresholds after the run.
+ตรวจคุณภาพด้วยมือจาก 10 รหัสแรกและ 10 รหัสท้าย เรียงตามรอบที่แจ้งครั้งแรกแล้วตามรหัส ตรวจผลแจ้งครั้งแรกกับหัวข่าว/URL ที่อ้างทั้งหมด เป็น **ตัวอย่าง 20 รายการที่เลือกด้วยกฎตายตัว ไม่ได้สุ่ม และผู้ตรวจรู้ผลคู่ชกแล้ว** จึงใช้ประมาณความแม่นยำทั้งสนามไม่ได้ สิ่งที่พบ:
 
-Evidence directory: `C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-72eb84f3ee/artifacts/round1-v1/code/`. Contains all 40 inputs/outputs/receipts, summary, pre-run source/config hashes, RSS samples, discovery index, integrity audit, sample and extra statistics. Feed SHA256 `9378f74796f37b6e69ff20997889391e1ee0fdcba500dd8f4797aa3d939359f7`. See [combined report](ROUND1_REPORT.md) and [next-round plan](ROUND2_PLAN.md).
+- จับคำเกี่ยวกับ Chrome รองรับ Arm, ผลประกอบการ Intel และเหตุการณ์ Boeing ได้ แต่ยังไม่ได้อธิบายเหตุการณ์ต่อเนื่องเหมือนตัวอย่าง Luna ผลแรกส่วนใหญ่อ้างข่าวเดียว สอดคล้องกับเกณฑ์ WATCH ตั้งต้นที่รับข่าวเดี่ยวได้
+- คำจากเส้นทาง URL เข้ามาในผลตามอัลกอริทึมที่อนุญาต เช่น `article284719621`, `a24a1e3a9b` และ `c85045ee80b7b3` เป็นคำรบกวนจากข้อมูลที่รับแล้ว ไม่ใช่หลักฐานไม่รู้จักหรือข่าวอนาคต แต่ยังไม่ใช่ความสัมพันธ์ข่าวที่มีสาระ
+- คำทั่วไปอย่าง `but`, `after`, `can` และ `everyone` กินตำแหน่งคำเด่น แม้พบร่วมกันจริงในข้อมูล แต่บ่อยครั้งไม่ช่วยบรรณาธิการคัดข่าว
+- ผลท้ายสองรหัสเป็นข่าวเด็กที่ Walmart ในอากาศหนาว ซึ่งเขียนคนละแบบ จำนวนรหัสไม่ได้ยืนยันว่ามีสองเหตุการณ์อิสระ และการเอ่ยชื่อบริษัทไม่ได้ยืนยันความสำคัญต่อการลงทุน ข่าวแอปหาคู่และสินค้าช้อปปิ้งแสดงข้อจำกัดด้านความเกี่ยวข้องแบบเดียวกัน
+
+เก็บตัวอย่างและหลักฐานไว้ใน `quality-sample.json` กับ `quality-review-notes.json` ยังไม่มีชุดอ้างอิงที่ตรวจโดยไม่เห็นคำตอบสำหรับวัดสัดส่วนข่าวสำคัญที่จับได้หรือความแม่นยำต่อข่าวที่เทรดเดอร์ควรอ่าน จำนวน 356 รหัสหรือ 474 ข่าวที่อ้างยังไม่เท่ากับ 356 ข่าวที่มีประโยชน์ ไม่มีการซ่อมผลหรือปรับเกณฑ์ตามผลหลังรัน
+
+หลักฐานอยู่ที่ `C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-72eb84f3ee/artifacts/round1-v1/code/` เก็บข่าวเข้า ผลออก และใบรับผลครบ 40 รอบ พร้อมสรุป แฮชโค้ด/ค่าตั้งก่อนรัน ตัวอย่าง RSS ดัชนีผลแจ้ง ผลตรวจความครบถ้วน ตัวอย่างคุณภาพ และสถิติเพิ่มเติม แฮชข่าว SHA256: `9378f74796f37b6e69ff20997889391e1ee0fdcba500dd8f4797aa3d939359f7`
+
+อ่าน [รายงานรวม](ROUND1_REPORT.md) และ [แผนยก 2](ROUND2_PLAN.md)

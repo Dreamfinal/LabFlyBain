@@ -1,37 +1,49 @@
-# Round 1 — all three competitors complete, no tuning
+# ผลยก 1 — ครบทั้งสามคู่ชก ยังไม่จูน
 
-Owner D-059 designates the preserved Luna session as round 1 and adds fresh-state Code/Fly replays on the **same 686 raw records / 40 chronological ticks**. Code and Fly each ran once with pre-result defaults from `ROUND1_CONFIG.json`; no search or outcome-selected thresholds. All original Luna faults and its coaching/serialization costs remain in its result. No tuning or round-2 execution has started. Formal v4 remains S30 with incomplete blind gold and sealed holdout.
+ตามคำสั่งเจ้าของงานใน D-059 ให้นับผล Luna เดิมเป็นยก 1 และให้ Code กับแมลงวันลงสนามด้วยสถานะเริ่มต้นใหม่ โดยใช้ **ข่าวดิบชุดเดียวกัน 686 รายการ / 40 รอบ ตามลำดับเวลา** Code และแมลงวันรันคนละหนึ่งครั้งด้วยค่าที่ล็อกไว้ก่อนเห็นผลใน `ROUND1_CONFIG.json` ไม่มีการค้นหาหรือเลือกค่าจากคะแนนที่ได้ ข้อผิดพลาดและต้นทุนการช่วยแก้รูปแบบคำตอบของ Luna ยังรวมอยู่ในผลเดิมทั้งหมด ยังไม่เริ่มจูนหรือรันยก 2
 
-| Measured result | Luna High | Code lift | Fly |
+การทดลองมาตรฐาน v4 ยังอยู่ขั้น S30: ชุดคำตอบอ้างอิงที่ตรวจแบบไม่เห็นคำตอบคู่ชกยังไม่ครบ และชุดทดสอบสุดท้ายยังปิดไว้ ผลยกนี้เป็นการทดลองเบื้องต้นตามคำสั่งเจ้าของงาน
+
+| ผลที่วัดได้ | Luna High | Code แบบ lift | แมลงวัน |
 |---|---:|---:|---:|
-| Accepted/completed ticks | 40 | 40 | 40 |
-| Distinct prediction IDs | 53 | 356 | 1079 |
-| Latest WATCH / SIGNAL IDs | 37 / 16 | 330 / 26 | 0 / 1079 |
-| Emissions | 141 | 460 | 1280 |
-| Distinct cited raw IDs | 241 | 474 | 420 |
-| Inference input tokens | 21,709,932 | 0 | 0 |
-| Cached-input subset | 21,296,896 | 0 | 0 |
-| Uncached-input difference | 413,036 | 0 | 0 |
-| Output tokens | 127,754 | 0 | 0 |
-| Reasoning subset of output | 45,382 | — | — |
-| Total inference tokens | 21,837,686 | 0 | 0 |
-| Measured whole workflow/process wall | 59m51s | 0.679s | 120.384s |
-| Last live sampled CPU lower bound | unavailable | 0.578s | 119.297s |
-| Sampled peak RSS | unavailable | 35.152 MiB | 94.160 MiB |
-| Observed partial RSS integral | unavailable | 0.016209 GiB·s | 8.958599 GiB·s |
+| รอบที่รับคำตอบหรือรันสำเร็จ | 40 | 40 | 40 |
+| รหัสผลแจ้งที่ต่างกัน | 53 | 356 | 1,079 |
+| รหัสที่มีสถานะล่าสุด WATCH / SIGNAL | 37 / 16 | 330 / 26 | 0 / 1,079 |
+| จำนวนรายการที่ส่งรวมทุกครั้ง | 141 | 460 | 1,280 |
+| รหัสข่าวดิบต่างกันที่ถูกอ้าง | 241 | 474 | 420 |
+| โทเคนขาเข้าจากการเรียกโมเดล | 21,709,932 | 0 | 0 |
+| โทเคนขาเข้าจากแคช — รวมอยู่ในขาเข้าแล้ว | 21,296,896 | 0 | 0 |
+| โทเคนขาเข้าที่ไม่ใช่แคช | 413,036 | 0 | 0 |
+| โทเคนขาออก | 127,754 | 0 | 0 |
+| โทเคนใช้เหตุผล — รวมอยู่ในขาออกแล้ว | 45,382 | — | — |
+| รวมโทเคนขาเข้าและขาออก | 21,837,686 | 0 | 0 |
+| เวลารวมของงานหรือโปรแกรม | 59 นาที 51 วินาที | 0.679 วินาที | 120.384 วินาที |
+| เวลา CPU ที่วัดครั้งสุดท้ายขณะโปรแกรมยังทำงาน — ค่าต่ำสุดที่ยืนยันได้ | ไม่มีข้อมูล | 0.578 วินาที | 119.297 วินาที |
+| หน่วยความจำ RSS สูงสุดที่พบจากการเก็บตัวอย่าง | ไม่มีข้อมูล | 35.152 MiB | 94.160 MiB |
+| การใช้ RSS สะสมตามเวลา เฉพาะช่วงที่วัดได้ | ไม่มีข้อมูล | 0.016209 GiB·วินาที | 8.958599 GiB·วินาที |
 
-**Timing scopes differ:** Luna is a full interactive session including setup, tools, coaching, retries and pauses (active task47m41s); Code/Fly are local processes including initialization and their own read/process/JSON/validation/output paths. Table is measured operational experience, not a pure LLM-vs-algorithm speedup or formal cost score. Code/Fly share the same replay harness hash and conventions. CPU misses final teardown, memory has explicit unmeasured startup/exit gaps; full memory cost qualification is false. Billed dollars, local compute tariffs and cost per useful story are not established. Root orchestration and worker/reviewer implementation/model usage are excluded from **contestant execution**; this table is not the total R&D project bill.
+WATCH หมายถึงประเด็นที่ควรเฝ้าดู ส่วน SIGNAL หมายถึงประเด็นที่ผ่านเกณฑ์แจ้งของคู่ชกนั้น RSS คือหน่วยความจำที่โปรแกรมใช้อยู่จริงตามที่ระบบปฏิบัติการรายงาน
 
-ID and citation counts measure output volume, not semantic event deduplication, useful coverage or recall. Confidence has different meanings across contestants and is not calibrated. No common blind reference exists to declare a quality winner.
+**ขอบเขตการจับเวลาไม่เหมือนกัน:** Luna เป็นแชตทำงานจริงทั้งงาน รวมเตรียมตัว ใช้เครื่องมือ รับคำแนะนำ แก้คำตอบ ลองส่งใหม่ และช่วงพัก โดยมีช่วงที่งานทำงานรวม 47 นาที 41 วินาที ส่วน Code และแมลงวันเป็นโปรแกรมในเครื่อง รวมเริ่มโปรแกรม อ่านข่าว ประมวลผล แปลง JSON ตรวจรูปแบบ และเขียนผล ตารางนี้สะท้อนเวลาการใช้งานที่วัดได้ จึงยังใช้สรุปอัตราความเร็วของตัวโมเดลเทียบกับอัลกอริทึมล้วนไม่ได้
 
-What round 1 exposes:
+Code และแมลงวันใช้ตัวรันและหลักการวัดเดียวกัน เวลา CPU ยังขาดช่วงเขียนผลสุดท้ายและปิดโปรแกรม การวัดหน่วยความจำยังมีช่วงเริ่มและจบที่ไม่ถูกเก็บตัวอย่าง จึงยังไม่ผ่านเกณฑ์วัดต้นทุนหน่วยความจำครบทั้งงาน ยังไม่มีค่าใช้จ่ายที่เรียกเก็บจริง อัตราค่าเครื่อง หรือค่าใช้จ่ายต่อข่าวที่มีประโยชน์ ต้นทุนการประสานงานและการใช้โมเดลเพื่อเขียนหรือตรวจโค้ดไม่รวมอยู่ใน **เวลารันของคู่ชก** ตารางนี้จึงไม่ใช่ค่าใช้จ่ายวิจัยและพัฒนาทั้งโครงการ
 
-- **Luna:** The existing 20-item review shows coherent headline/event explanations, with a wrong extra evidence citation and timing/causal overreach. Round13 reused round12's file and round18 reused round17's after build errors. Seven rejections and root format help remain disclosed. Accepted40 is not40 clean independent analyses. Cache constituted98.10% of input and is counted within reported input, not subtracted from total usage.
-- **Code:** Fastest of the two measured local implementations. Its output often gives single-headline lexical fragments, generic vocabulary and URL identifiers. Two differently worded Walmart-child reports produce separate IDs. Many issuer mentions have weak investment relevance. It performs detection/co-occurrence rather than Luna's event explanation.
-- **Fly:** Every tick fills the32-output cap. All1280 delivered emissions have confidence1 and SIGNAL, including weak pairs and many pairs from the same story. 70,383 candidate versions are omitted across ticks; this is not a distinct missed-story count. Source inspection identifies costly repeated diagnostic JSON shrinking as a candidate bottleneck, but it was not profiled or fixed in this round. No biological advantage is established.
+จำนวนรหัสและหลักฐานที่อ้างเป็นปริมาณผลส่งออก ยังไม่ได้พิสูจน์ว่ากำจัดข่าวซ้ำตามความหมายแล้ว หรือครอบคลุมข่าวสำคัญมากน้อยเพียงใด ค่าความมั่นใจของทั้งสามตัวมีความหมายต่างกันและยังไม่ผ่านการสอบเทียบ ยังไม่มีชุดอ้างอิงกลางแบบไม่เห็นคำตอบคู่ชกสำหรับตัดสินผู้ชนะด้านคุณภาพ
 
-All40 Code/Fly input lines and receipt hashes match the frozen feed; independent causal/evidence/date audit has zero structural problems. Rejected/failed news runs: none for either local competitor. Their implementation tests and repository regression suite pass **217 tests**. Independent pre-run review checked Code/config/first dates and identified a Fly cap-policy difference; it was repaired against the common specification before Fly's first news input. Display clipping and schema/cap fixes were pre-run transport fixes, not outcome tuning. No source/config changed after its contestant news replay.
+ข้อผิดพลาดที่ยก 1 ทำให้เห็น:
 
-Reports: [Luna original result](LUNA_SESSION_REPORT_V1.md), [Code](CODE_ROUND1_REPORT.md), [Fly](FLY_ROUND1_REPORT.md). A deterministic first10/last10 ID evidence sample is stored for each contestant. Manual remarks are exploratory and nonblind; do not extrapolate the sample to precision or declare a formal winner. Full local raw outputs stay outside Git under `C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-72eb84f3ee/artifacts/round1-v1/`. Machine-readable source/config/resource manifests and audits accompany each run. Original Luna directory remains unchanged.
+- **Luna:** การตรวจตัวอย่าง 20 รายการพบคำอธิบายที่เชื่อมประเด็นข่าวได้ แต่มีการอ้างหลักฐานผิดเพิ่มหนึ่งรหัส และสรุปเรื่องเวลา/เหตุและผลเกินหลักฐาน รอบ 13 ใช้ไฟล์รอบ 12 และรอบ 18 ใช้ไฟล์รอบ 17 หลังสร้างคำตอบใหม่ไม่สำเร็จ การส่งที่ถูกปฏิเสธ 7 ครั้งและการช่วยแก้รูปแบบยังเปิดเผยไว้ครบ รับคำตอบ 40 รอบไม่ได้แปลว่าเป็นการวิเคราะห์ใหม่สะอาดครบ 40 รอบ แคชคิดเป็น 98.10% ของโทเคนขาเข้า และนับรวมอยู่ในยอดขาเข้าแล้ว
+- **Code:** เร็วที่สุดในสองโปรแกรมที่รันในเครื่อง ผลส่วนใหญ่เป็นกลุ่มคำจากหัวข่าวเดี่ยว มีคำทั่วไปและรหัสจาก URL ปะปน ข่าวเด็กที่ Walmart ซึ่งเขียนต่างกันถูกแยกเป็นคนละรหัส การมีชื่อบริษัทในข่าวหลายรายการยังไม่แสดงความสำคัญต่อการลงทุน ผลที่ได้เป็นการตรวจกลุ่มคำที่ปรากฏร่วมกัน ยังไม่ได้อธิบายเหตุการณ์แบบ Luna
+- **แมลงวัน:** ส่งเต็มเพดาน 32 รายการทุกครั้ง ทั้ง 1,280 รายการเป็น SIGNAL และมีความมั่นใจเท่ากับ 1 รวมคู่คำที่มีสาระน้อยและหลายคู่จากข่าวเดียวกัน มีผลผู้สมัครถูกตัดออกรวม 70,383 เวอร์ชันเมื่อรวมทุกรอบ ตัวเลขนี้ไม่ใช่จำนวนข่าวสำคัญที่พลาดแบบไม่ซ้ำ การอ่านโค้ดพบการย่อ JSON ซ้ำ ๆ ที่อาจเป็นคอขวด แต่ยังไม่ได้วัดสัดส่วนเวลาหรือแก้ในยกนี้ ยังไม่มีหลักฐานความได้เปรียบจากวงจรชีวภาพ
 
-Next is [the round-2 plan](ROUND2_PLAN.md): diagnose these faults, predefine shared quality assessment, tune with a logged scope, freeze and replay in fresh states. The owner hypothesis is that all three improve; the report must retain any mixed/negative outcome. A new Luna High chat must carry no prior conversation/answers/state. A new chat does not establish zero provider caching; report actual cached/uncached usage and optionally a clearly labeled uncached-rate normalization if valid pricing becomes available. OpenAI explains matching-prefix reuse and implicit caching in its [official documentation](https://developers.openai.com/api/docs/guides/prompt-caching); this does not establish a Desktop cache-off switch or actual billed cost.
+ตรวจข่าวเข้า Code และแมลงวันครบ 40 ชุด รวมทั้งแฮชในใบรับผล พบว่าตรงกับข่าวที่ล็อกไว้ การตรวจลำดับเวลา หลักฐาน และวันที่แจ้งครั้งแรกไม่พบข้อผิดพลาดเชิงโครงสร้าง ทั้งสองตัวไม่มีรันข่าวที่ล้มเหลวหรือการส่งข่าวใหม่หลังเห็นผล ชุดทดสอบผ่าน **217 ข้อ**
+
+การตรวจอิสระก่อนลงสนามพบว่าทั้งสองตัวจัดการเพดานขนาดผลต่างกัน จึงแก้แมลงวันให้ตรงข้อกำหนดร่วมก่อนอ่านข่าวจริงครั้งแรก การแก้ความยาวข้อความ รูปแบบข้อมูล และเพดานผลเป็นการแก้การส่งข้อมูลก่อนรัน ไม่ใช่การจูนตามผลงาน ไม่มีการแก้โค้ดหรือค่าตั้งหลังรันข่าวของคู่ชกนั้น
+
+รายงานแยก: [Luna](LUNA_SESSION_REPORT_V1.md), [Code](CODE_ROUND1_REPORT.md), [แมลงวัน](FLY_ROUND1_REPORT.md) แต่ละตัวมีตัวอย่าง 10 รหัสแรกและ 10 รหัสท้ายที่เลือกด้วยกฎเดียวกัน การตรวจด้วยมือเป็นการสำรวจที่รู้ผลคู่ชกแล้ว และไม่ใช่การสุ่ม จึงใช้ประมาณความแม่นยำทั้งสนามหรือประกาศผู้ชนะอย่างเป็นทางการไม่ได้
+
+ผลดิบของ Code และแมลงวันอยู่ภายนอก Git ที่ `C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-72eb84f3ee/artifacts/round1-v1/` แต่ละรันเก็บข่าวเข้า ผลออก ใบรับผล ค่าตั้ง แฮชโค้ด สถิติทรัพยากร และผลตรวจครบ ส่วนผล Luna เดิมไม่ได้เปลี่ยน
+
+ขั้นต่อไปอยู่ใน [แผนยก 2](ROUND2_PLAN.md): วิเคราะห์ข้อผิดพลาด กำหนดเกณฑ์คุณภาพร่วม จูนพร้อมบันทึกสิ่งที่เปลี่ยน ล็อกค่าก่อนรัน และเริ่มทุกคู่ชกด้วยสถานะใหม่ สมมติฐานของเจ้าของงานคือทั้งสามตัวควรดีขึ้น หากผลจริงดีขึ้นเพียงบางด้านหรือแย่ลง ต้องรายงานตามนั้น
+
+Luna High ต้องเปิดแชตใหม่ที่ไม่มีประวัติ คำตอบ หรือสถานะเดิม แชตใหม่ยังไม่รับประกันว่าแคชฝั่งบริการเป็นศูนย์ จึงต้องแยกโทเคนที่ใช้แคชและไม่ใช้แคชตามค่าจริง หากมีราคาที่ตรวจสอบได้ อาจเพิ่มตัวเลขสมมติที่คิดโทเคนขาเข้าทั้งหมดด้วยราคาปกติ โดยแยกจากยอดเรียกเก็บจริง OpenAI อธิบายการใช้แคชเมื่อส่วนต้นของบริบทตรงกันไว้ใน [เอกสารทางการ](https://developers.openai.com/api/docs/guides/prompt-caching) เอกสารนี้ยังไม่ใช่หลักฐานว่ามีปุ่มปิดแคชในแอป Desktop หรือยืนยันราคาที่บัญชีนี้ถูกเรียกเก็บ

@@ -1,37 +1,49 @@
-# Fly — untuned round 1
+# แมลงวัน — ผลยก 1 ก่อนจูน
 
-D-059 owner-directed development run completed **40/40 ticks, 686 records**, once in a fresh isolated Python process. No tuning, grid search, tuning feed, gold, holdout or LLM call. Pre-result defaults: EG4, IG1, decay .5, normalization1, SIGNAL .05, WATCH ratio .5. The independent frontend builds lexical pairs and its own title/source histories. It uses the pinned **127 direct presynaptic neurons → 2 DNp01 targets, 1177 signed synapses** per-edge topology; this is a sensory abstraction, not a full fly-brain language model. No Code token/clustering/source/statistical helpers are imported.
+รันตามคำสั่งเจ้าของงาน D-059 สำเร็จ **40/40 รอบ จากข่าว 686 รายการ** โดยเปิดโปรแกรม Python ใหม่แยกหนึ่งครั้ง ไม่มีการจูน ค้นหาค่าตั้ง อ่านชุดจูน ชุดคำตอบอ้างอิง ชุดทดสอบสุดท้าย หรือเรียก LLM
 
-| Measurement | Result |
+ค่าที่ล็อกก่อนเห็นผล: แรงขยายกระตุ้น EG 4, แรงยับยั้ง IG 1, การคงสถานะจากรอบก่อน 0.5, ค่าปรับขนาดสัญญาณ 1, เกณฑ์ SIGNAL 0.05 และสัดส่วน WATCH 0.5 ตัวรับข้อมูลสร้างคู่คำและประวัติหัวข่าว/แหล่งข่าวของตัวเอง ใช้การเชื่อมต่อจริงตามแผนผังที่ล็อกไว้ **เซลล์ประสาทต้นทางโดยตรง 127 ตัว → DNp01 2 ตัว น้ำหนักไซแนปส์มีเครื่องหมายรวม 1,177** คำนวณตามเส้นเชื่อมแต่ละเส้น เป็นการย่อวงจรรับสัญญาณมาใช้กับข้อมูล ยังไม่ใช่สมองแมลงวันทั้งชุดที่เข้าใจภาษา ไม่ใช้ตัวช่วยแยกคำ จัดกลุ่ม แหล่งข่าว หรือสถิติของ Code
+
+| รายการที่วัด | ผล |
 |---|---:|
-| Whole subprocess wall, including initialization and exit polling | 120.384147 s |
-| CPU user+kernel, snapshot before final stdout/exit | 119.250000 s |
-| Last live sampled CPU, a later lower bound | 119.296875 s |
-| Tick p50 / p95, linear empirical quantiles | 3.179983 / 6.140286 s |
-| Sum of measured tick paths | 119.984508 s |
-| Sampled peak process-tree RSS | 94.160 MiB |
-| Observed RSS integral | 8.958599 GiB·s |
-| RSS samples / observed span | 1072 / 120.258957 s |
-| Uncovered startup/exit wall | 0.125190 s |
-| Inference input / output / total tokens | 0 / 0 / 0 |
-| Distinct prediction IDs | 1079 |
-| Latest WATCH / SIGNAL IDs | 0 / 1079 |
-| WATCH / SIGNAL emissions | 0 / 1280 |
-| One-record / one-source first predictions | 965 / 985 |
-| Distinct raw IDs cited across all versions | 420 |
-| Rounds reaching 32 delivered predictions | 40 of 40 |
-| Candidate versions omitted by output caps, summed per tick | 70,383 |
-| Emissions with confidence exactly 1 | 1280 of 1280 |
-| Final internal lexical patterns | 15,541 |
+| เวลาโปรแกรมรวมเริ่มต้นและตรวจว่าจบแล้ว | 120.384147 วินาที |
+| เวลา CPU รวมส่วนโปรแกรมและระบบ วัดก่อนเขียนผลสุดท้าย/ออก | 119.250000 วินาที |
+| เวลา CPU ที่วัดครั้งสุดท้ายขณะยังทำงาน — ค่าต่ำสุดที่ยืนยันได้ภายหลัง | 119.296875 วินาที |
+| เวลาต่อรอบ p50 / p95 โดยประมาณค่าระหว่างจุดแบบเส้นตรง | 3.179983 / 6.140286 วินาที |
+| รวมเวลาประมวลผลรอบที่วัด | 119.984508 วินาที |
+| หน่วยความจำ RSS สูงสุดที่พบ รวมโปรแกรมและโปรแกรมลูก | 94.160 MiB |
+| การใช้ RSS สะสมตามเวลา เฉพาะช่วงที่วัดได้ | 8.958599 GiB·วินาที |
+| จำนวนตัวอย่าง RSS / ช่วงเวลาที่มีตัวอย่าง | 1,072 / 120.258957 วินาที |
+| ช่วงเริ่มและจบที่ไม่ได้วัด | 0.125190 วินาที |
+| โทเคนเรียกโมเดล: ขาเข้า / ขาออก / รวม | 0 / 0 / 0 |
+| รหัสผลแจ้งที่ต่างกัน | 1,079 |
+| รหัสที่มีสถานะล่าสุด WATCH / SIGNAL | 0 / 1,079 |
+| รายการส่ง WATCH / SIGNAL | 0 / 1,280 |
+| รหัสที่อ้างข่าวเดียว / แหล่งเดียว ตอนแจ้งครั้งแรก | 965 / 985 |
+| รหัสข่าวดิบต่างกันที่ถูกอ้าง รวมทุกเวอร์ชัน | 420 |
+| รอบที่ส่งผลเต็ม 32 รายการ | 40 จาก 40 |
+| ผลผู้สมัครที่ถูกตัดออกเพราะเพดาน รวมเวอร์ชันจากทุกรอบ | 70,383 |
+| รายการที่ส่งโดยมีความมั่นใจเท่ากับ 1 | 1,280 จาก 1,280 |
+| จำนวนคู่คำที่เก็บภายในเมื่อจบ | 15,541 |
 
-All delivered emissions were SIGNAL and their confidence saturated at 1. Therefore the confidence/id sorting used the ID tie-break among delivered top candidates; it is not a meaningful calibrated ranking of trader relevance. WATCH exists in the implementation, but this default run did not deliver WATCH predictions. The omitted count is candidate **versions summed over ticks**, not 70,383 distinct missed stories. No negative outputs were discarded from the saved run.
+WATCH คือประเด็นที่ควรเฝ้าดู ส่วน SIGNAL คือประเด็นที่ผ่านเกณฑ์แจ้ง RSS คือหน่วยความจำที่ระบบปฏิบัติการรายงานว่าโปรแกรมใช้อยู่จริง
 
-Independent audit finds no input/output hash, causal-prefix, evidence-order or first-date error. Maximum full JSON response was 23,397 bytes. Both contestants read exactly the same canonical feed. Per-run manifest pins topology SHA256 `551dfb3d91a861afbbf795e699b22e25cae9f4aaec1cbf9675418dc06a0ae7ab`. No failed news attempt or replay occurred.
+ผลที่ส่งทั้งหมดเป็น SIGNAL และความมั่นใจชนค่าสูงสุดที่ 1 การเรียงตามความมั่นใจแล้วตามรหัสจึงใช้รหัสตัดสินลำดับเมื่อคะแนนเท่ากัน ยังไม่ใช่ลำดับความสำคัญต่อเทรดเดอร์ที่สอบเทียบแล้ว โปรแกรมรองรับ WATCH แต่ค่าตั้งต้นในรันนี้ไม่ส่ง WATCH ออกมา จำนวนที่ถูกตัดเป็น **เวอร์ชันของผลผู้สมัครรวมจากแต่ละรอบ** ไม่ใช่ข่าวที่พลาดแบบไม่ซ้ำ 70,383 เรื่อง ผลที่ไม่ดีไม่ได้ถูกลบออกจากหลักฐานรัน
 
-Manual quality review uses the same first10/last10 unique-ID rule as Code and Luna, examining all first-emission raw citations. This nonrandom, nonblind 20-item sample is not precision/recall. Literal pairs such as Boeing/restricts and Amazon/investigates retain useful terms, but generic pairs such as `aircraft/how`, `but/mixed`, `full/selfies` and `big/while` also receive SIGNAL. Multiple pairs come from the same underlying headline; 1079 IDs are not 1079 events. Pairs supported by the URL path can be absent from the displayed title: Boeing/grounded is such an example; its claim is literal title/path co-occurrence, not independent verification of grounding. No story-level inference should be read into it.
+การตรวจผลแยกจากตัวรันไม่พบแฮชข่าวเข้า/ผลออกผิด การอ้างข่าวอนาคต ลำดับหลักฐานผิด หรือวันที่แจ้งครั้งแรกผิด ผล JSON ทั้งก้อนใหญ่ที่สุด 23,397 ไบต์ ทั้งสองคู่ชกอ่านข่าวต้นฉบับเดียวกัน แฮชแผนผังวงจร SHA256 ที่บันทึกก่อนรัน: `551dfb3d91a861afbbf795e699b22e25cae9f4aaec1cbf9675418dc06a0ae7ab` ไม่มีรันข่าวที่ล้มเหลวหรือรันซ้ำ
 
-Fly is substantially slower than Code **for these two measured local implementations**. Increasing pattern history and repeated diagnostic serialization are plausible contributors. In particular, source inspection shows `_private_state` repeatedly rebuilding JSON while shrinking a diagnostic list to 6000 bytes, even though the v4 private-state limit only applies to Luna. This unnecessary Fly diagnostic cap is preserved as a round-1 implementation defect/optimization candidate. It was not profiled in this run, so its share of the 120 seconds is unknown; do not attribute all overhead to connectome math or claim a measured optimization gain. No correction or tuning is applied after observing results.
+ตรวจคุณภาพด้วยกฎ 10 รหัสแรก/10 รหัสท้ายเหมือน Code และ Luna โดยดูหลักฐานทั้งหมดตอนแจ้งครั้งแรก เป็นตัวอย่าง 20 รายการที่ไม่ได้สุ่มและผู้ตรวจรู้ผลคู่ชกแล้ว จึงยังวัดความแม่นยำหรือสัดส่วนข่าวสำคัญที่จับได้ทั้งสนามไม่ได้
 
-CPU snapshots are incomplete at final write/teardown. Nominal100ms RSS samples have real timestamps; sampled peak may miss transients. Integral excludes startup/exit gaps, making full memory cost qualification **false**. Zero inference tokens leaves nonzero CPU/RAM cost, and billing remains unknown. Timing charges this implementation's feed decoding, sensory/pattern/state computations, JSON, validation and file writes; source acquisition and root/worker implementation effort are outside competitive runtime.
+คู่คำอย่าง Boeing/restricts และ Amazon/investigates เก็บคำที่มีสาระไว้ได้ แต่คู่คำทั่วไปอย่าง `aircraft/how`, `but/mixed`, `full/selfies` และ `big/while` ก็ได้ SIGNAL เช่นกัน หลายคู่มาจากหัวข่าวเดียวกัน จึงยังนับ 1,079 รหัสเป็น 1,079 เหตุการณ์ไม่ได้ บางคู่มีคำรองรับใน URL แต่ไม่อยู่ในหัวข่าวที่แสดง เช่น Boeing/grounded ผลนี้บอกเพียงว่าคำปรากฏร่วมกันในหัวข่าวหรือเส้นทาง URL ยังไม่ใช่การตรวจยืนยันเหตุการณ์หยุดบินอย่างอิสระ และไม่ควรอ่านเป็นข้อสรุประดับเรื่องข่าว
 
-Evidence directory: `C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-72eb84f3ee/artifacts/round1-v1/fly/`. Contains all 40 inputs/outputs/receipts, summary, pre-run hashes, RSS samples, discovery index, integrity audit, sample and extra statistics. Feed SHA256 `9378f74796f37b6e69ff20997889391e1ee0fdcba500dd8f4797aa3d939359f7`. See [combined report](ROUND1_REPORT.md) and [next-round plan](ROUND2_PLAN.md).
+แมลงวันช้ากว่า Code มาก **สำหรับโปรแกรมสองตัวที่วัดในเครื่องครั้งนี้** ประวัติคู่คำที่เพิ่มขึ้นและการแปลงข้อมูลตรวจสถานะซ้ำอาจมีส่วน การอ่านโค้ดพบว่า `_private_state` สร้าง JSON ใหม่ซ้ำขณะย่อรายการตรวจสถานะให้เหลือ 6,000 ไบต์ ทั้งที่ข้อจำกัดนี้ใน v4 ใช้กับ Luna เท่านั้น
+
+ข้อจำกัดพิเศษที่ไม่จำเป็นของแมลงวันนี้เก็บไว้เป็นข้อบกพร่องยก 1 และจุดที่อาจแก้เพื่อเพิ่มประสิทธิภาพ ยังไม่ได้จับเวลาแยกว่าส่วนนี้กินเวลาเท่าไรใน 120 วินาที จึงยังยกเวลาทั้งหมดให้การคำนวณวงจรประสาทหรืออ้างว่ารู้ผลการเร่งโปรแกรมไม่ได้ ไม่มีการแก้หรือจูนหลังเห็นผลยกนี้
+
+การวัด CPU ยังขาดช่วงเขียนผลสุดท้ายและปิดโปรแกรม เก็บตัวอย่าง RSS โดยตั้งช่วงห่าง 100 มิลลิวินาทีพร้อมบันทึกเวลาจริง ค่าสูงสุดที่เห็นอาจพลาดยอดที่เกิดสั้น ๆ การใช้หน่วยความจำสะสมไม่รวมช่องว่างช่วงเริ่มและจบ จึงยังไม่ผ่านเกณฑ์วัดต้นทุนหน่วยความจำครบทั้งงาน โทเคนเป็นศูนย์ยังมีต้นทุน CPU/RAM และยังไม่ทราบเงินที่เรียกเก็บจริง
+
+เวลาที่วัดรวมอ่านข่าว สร้างคู่คำและสัญญาณ คำนวณสถานะ แปลง JSON ตรวจรูปแบบ และเขียนไฟล์ การได้มาของแหล่งข่าวและงานเขียนโปรแกรมของผู้ประสานงาน/ผู้ช่วยอยู่นอกเวลารันแข่งขัน
+
+หลักฐานอยู่ที่ `C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-72eb84f3ee/artifacts/round1-v1/fly/` เก็บข่าวเข้า ผลออก และใบรับผลครบ 40 รอบ พร้อมสรุป แฮชก่อนรัน ตัวอย่าง RSS ดัชนีผลแจ้ง ผลตรวจความครบถ้วน ตัวอย่างคุณภาพ และสถิติเพิ่มเติม แฮชข่าว SHA256: `9378f74796f37b6e69ff20997889391e1ee0fdcba500dd8f4797aa3d939359f7`
+
+อ่าน [รายงานรวม](ROUND1_REPORT.md) และ [แผนยก 2](ROUND2_PLAN.md)
