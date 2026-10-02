@@ -39,7 +39,7 @@ Do not skip: S20 acquisition/replay → S30 blind gold → S40 Code + actual Lun
 
 ## Exact next action
 
-1. Owner completed supported native re-login successfully; account/read still fails. Do not ask for another login. Qualify the supported codex exec entry offline with identical scientific instructions, tools off and isolated input before one distinct synthetic request. Recovery evidence is raw-news-v4-s30-routing-recovery.json. No custom guard/proxy or endpoint reverse engineering.
+1. D-056 CLI recovery was isolated offline, then its single actual synthetic diagnostic failed with the same routing error after 12.6644571 s. Its exception is consumed. Both native entrypoints remain blocked; no additional model call, login or gold restart is authorized under D-056. Preserve reports and pursue a supported native/account-routing repair in fresh recovery context. Recovery evidence is raw-news-v4-s30-routing-recovery.json. No custom guard/proxy or endpoint reverse engineering.
 2. Preserve uncertain first gold request and marker; do not rerun/resume news or alter semantic prompts, gold rubric, dates or selected news based on failure. A future scientific reset must be explicit/documented. No new owner data-policy choice is pending: D-054 approval persists.
 3. S30 remains incomplete. Only after valid independent gold may the sequence continue: Code + actual Luna (S40), independent Fly (S50), fairness (S60), one holdout (S70), analysis (S80), decision (S90).
 

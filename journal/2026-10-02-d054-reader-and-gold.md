@@ -48,3 +48,12 @@ Supported `account/read` with refreshToken false and true fails with the same me
 Public technical evidence: `experiments/LAB-001-market-loom/manifests/raw-news-v4-s30-routing-recovery.json`. External diagnostic reports are under `artifacts/astra-recovery-diagnostic`; credential files are excluded. One news-gold attempt and two distinct synthetic diagnostics have occurred in total. All returned no usable Astra answer/usage; cost remains unknown. Holdout stays sealed. Any Code preparation remains an external prototype until S40 is allowed.
 
 Owner completed re-login; native exit0 Successfully logged in. Fresh account/read stillfails. No furtherloginrequired. Official openai/codex issue49827 reports sameversion appserverfailed/execsuccess, supporting boundedalternative-entrytest (notproof oflocalfix). External exec-recovery offline qualification inprogress. No realnewsrerun orscientificresetapproval. Loginprocesscompleted, loginIABtabclosed.
+
+
+## D-056 result — native CLI also blocked
+
+The offline native exec capture passes isolation: unchanged gold instruction body after native terminal-newline trimming, exact model/high/schema, zero tools, no inherited markers and only a synthetic user payload. Pin report SHA3130ef34bc56e20ef23700c96c9ee572d48282a42472304d58f340d4176e7283.
+
+Exactly one actual D-056 synthetic exec invocation was performed through the default provider and supported authenticated profile, with a new exclusive marker. It failed exit1 after12.6644571seconds with workspace_routing_discovery_failed, ten native error notifications and no completed answer/usage. Hostattempts1; native internal notifications are separately counted. Provider completion and cost remain unknown; no benchmark claim. Raw native errors/IDs/credentials were not persisted by this launcher. Sources, input, marker and safe report remain external under artifacts/exec-recovery/actual-synthetic-one. The independent production qualification does not pass. Do not retry under the consumed exception or start fresh gold. Both app-server and exec fail at the same native routing stage despite successful re-login. The original incomplete gold and all freezes remain preserved; fixed news is ready and sealed holdout untouched.
+
+Code preparation is external only (artifacts/code-v4-preparatory), five focused synthetic tests passed, not integrated or qualified as S40. Repo code and the scientific envelope remain unchanged.

@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "stage": "S30",
-  "status": "ACCOUNT_ROUTING_RECOVERY_PENDING",
+  "status": "BLOCKED_NATIVE_ACCOUNT_ROUTING",
   "native_terminal_message": "workspace routing discovery failed",
   "upstream_http_status": null,
   "underlying_remote_cause_proven": false,
-  "separate_synthetic_diagnostic_attempts_total": 2,
+  "separate_synthetic_diagnostic_attempts_total": 3,
   "news_gold_attempts_total": 1,
   "latest_synthetic_elapsed_ns": 13148175300,
   "diagnostic_report_sha256": "062c1a4701a23263809b4d3bc366b7e7423afa83d1b8a39c17e367fc118f0ce0",
@@ -22,6 +22,19 @@
   "scientific_freeze_changed": false,
   "usage": null,
   "billed_usd": null,
-  "candidate_recovery": "supported_codex_exec_entry_pending_offline_isolation",
-  "upstream_similar_reproducer": "https://github.com/openai/codex/issues/49827"
+  "candidate_recovery": "supported_codex_exec_failed_same_routing_error",
+  "upstream_similar_reproducer": "https://github.com/openai/codex/issues/49827",
+  "exec_diagnostic": {
+    "status": "FAILED",
+    "exit_code": 1,
+    "error_category": "workspace_routing_discovery_failed",
+    "elapsed_perf_counter_ns": 12664457100,
+    "native_error_notifications": 10,
+    "report_sha256": "c5f8e609b03e49ff9f0719137dd01709574f9e36dd518e3af4c8f54db2b88931",
+    "host_attempts": 1,
+    "usage": null,
+    "billed_usd": null
+  },
+  "d056_exception_consumed": true,
+  "fresh_gold_restart_performed": false
 }
