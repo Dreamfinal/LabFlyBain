@@ -28,7 +28,7 @@ Heartbeat22:36Z: Lunaยังactiveและทำต่อ11/40,172raw,6IDs,0r
 
 Heartbeat22:41Z: Lunaactive13/40,219raw,8IDs,0rejections กำลัง14 ไม่มีfollowup ทวนA/C SIGNALแล้วและเก็บeditorial-results-initial-ac.json ผลปัจจุบัน A2PASS15DUP2REJECT / C5PASS168DUP21REJECT coverage/duprefsผ่าน213 Reviewerกำลังปรับnotesให้แสดงตัวแทน/ผลปัจจุบันชัด รอBเมื่อLuna40 โดยใช้กติกาเดิมไม่เปลี่ยน ไม่ส่งผลตรวจให้Luna cursor45d8723d-6119-4ce6-9ea1-ba574737b493:8
 
-ล่าสุดheartbeat22:46Z: Lunaactive17/40,295raw,9IDs,1rejectionจากdiscovery_orderรอบ14 นักกีฬาแก้เองและผ่านแล้ว ไม่ส่งfollowup/คำวิเคราะห์ ReviewerA/Cทวนจบ notes/currentcounts/snapshotครบและvalidate213PASS A2/15/2,C5/168/21(PASS/DUP/REJECT) รอBหลังLuna40 cursor45d8723d-6119-4ce6-9ea1-ba574737b493:9
+ล่าสุดheartbeat23:06Z: Lunaactive30/40,566raw,15IDs,2rejections discovery_orderรอบ14/evidence_orderรอบ28 นักกีฬาแก้เองและผ่านแล้ว กำลัง31 ไม่ส่งfollowup/คำวิเคราะห์ ReviewerA/Cทวนจบ notes/currentcounts/snapshotครบและvalidate213PASS A2/15/2,C5/168/21(PASS/DUP/REJECT) รอBหลังLuna40 cursor45d8723d-6119-4ce6-9ea1-ba574737b493:13
 
 D-060: เจ้าของประกาศว่ายก1ล้มเหลวในฐานะการเปรียบเทียบเพราะผลคนละหน่วย และสั่งจูนทั้ง3ตัวให้เสนอประเด็นข่าวต่อยอดจากข่าวดิบเดียวกัน หนึ่งประเด็นเชื่อม2เหตุการณ์ขึ้นไป อาจเป็น3/4/5/nที่เกี่ยวกันจริง มีหลักฐานทุกส่วน ความสัมพันธ์ เหตุผลที่น่าเขียน และคำถามให้ผู้เขียน ไม่ใช่คู่คำหรือคลัสเตอร์บริษัท
 
