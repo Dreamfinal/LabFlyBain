@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "gate_version": "atomic-qualification-v1-d066",
+  "decision": "D-066",
+  "assessment_kind": "source_and_prior_evidence_review_not_new_evaluation",
+  "baseline_commit": "1be6959e1b247c35f844debab1ea4bf0101b0d5a",
+  "baseline_source_sha256": {
+    "src/labflybain/atomic_facts_v4.py": "0a6d7ccf45668e851f77711e38ae0951e8c8a439e90f31cfc85f9668ec3ead4c",
+    "src/labflybain/angle_graph_v4.py": "3d0511316e587c30d5572bb4ebffc2cfc96a4b29511f73345c4c9d051ef1882b",
+    "tests/test_atomic_facts_v4.py": "e9b48846d38f5c26164320c9fd044e031943b57a87749bbf5dc88eba1d749900",
+    "experiments/LAB-001-market-loom/atomic_probe_v4.py": "c924953ee6845f3d026a058a7fd41d109c09ba754530c0b2d09faeaaa6cb2274"
+  },
+  "frozen_sample": {
+    "artifact": "atomic-shadow-v4/d065-sample1/sample.json",
+    "sha256": "5350d28d0d698e813d0b903e959ff42932a49e22fdbd1f2aea2605f973d9845e",
+    "distinct_titles": 46,
+    "role": "evaluation_only_known_development_not_runtime_input"
+  },
+  "promotion": {
+    "stage": "SHADOW_ONLY",
+    "extractor_qualified": false,
+    "extractor_frozen": false,
+    "semantic_consumer_enabled": false,
+    "allowed_semantic_scopes": [],
+    "required_gate_statuses": {"A": "PASS", "B": "PASS", "C": "PASS", "D": "PASS"},
+    "gate_scope": "all_evaluated_assertions_and_negatives_plus_each_proposed_supported_identity_scope",
+    "requires_nonempty_evidenced_supported_scope": true,
+    "requires_implemented_fail_closed_consumer_before_activation": true,
+    "consumer_excluded_statuses": ["PARTIAL", "UNSUPPORTED"],
+    "unknown_class_or_scope_policy": "ABSTAIN",
+    "fact_count_target": null,
+    "corpus_coverage_percentage_target": null,
+    "mechanism_tuning_during_extractor_changes": false,
+    "freeze_manifest_required": ["gate_hash", "source_dependency_hashes", "actor_alias_config_hashes", "sample_casebook_adjudication_hashes", "evaluator_version", "per_case_results", "class_scope_statuses", "allowed_semantic_scopes", "excluded_unresolved_scopes", "review_limitations"]
+  },
+  "baseline_dimensions": {
+    "A": {"status": "FAIL", "blockers": ["quantities_have_no_individual_field_bindings", "quantity_to_measured_variable_review_missing"], "unresolved": ["forecast_class_boundary", "partial_catalyst_recall"]},
+    "B": {"status": "UNRESOLVED", "blockers": ["nonmarket_rewrite_scope_not_qualified", "reaction_identity_only_availability_day_proxy", "grounded_common_session_and_unknown_identity_controls_missing"]},
+    "C": {"status": "UNRESOLVED", "blockers": ["required_adversarial_casebook_family_mapping_incomplete", "guide_with_asserted_event_positive_control_unqualified"]},
+    "D": {"status": "PASS", "scope": "explicit_inventory_and_policy_only_no_qualified_consumer", "unsupported_classes_do_not_impose_minimum_coverage": true}
+  },
+  "required_evidence_records": {
+    "quantity": ["quantity_id", "fact_id", "source_record_id", "literal_span", "normalized_magnitude_or_unknown", "unit_or_unknown", "normalization_rule", "measured_variable_field_span_reference_or_unknown", "clause_bounds", "quantity_role", "direction_predicate_reference_or_none"],
+    "quantity_unknown_measurement_policy": "retain_literal_diagnostic_amount_but_exclude_as_bound_quantitative_relation_premise",
+    "common_event_link": ["source_fact_record_ids", "link_kind", "discriminating_attributes", "literal_spans_or_permitted_raw_field_paths_values", "generic_derivation_rule", "positive_and_near_miss_case_ids"],
+    "common_event_link_kinds": ["EXPLICIT_EVENT_REFERENCE", "REPORTED_UPDATE", "SUPPORTED_EVENT_SIGNATURE"],
+    "forbidden_link_basis_alone": ["actor_metric_date_equality", "availability_day", "publisher", "url_host"],
+    "qualified_scope": ["scope_id", "class", "status", "grammar_identity_boundaries", "abstain_boundaries", "positive_case_ids", "negative_case_ids", "rewrite_group_ids", "separation_control_ids", "real_witness_ids", "source_config_hash", "casebook_hash", "adjudication_hash", "result_hash", "A_B_C_verdicts"],
+    "casebook_manifest": ["path", "version", "sha256", "family_case_ids", "expected_permitted_facts_abstentions", "positive_controls", "dated_adjudication_rationale_hash"]
+  },
+  "qualified_scope_records": [],
+  "supplemental_casebook_manifest": null,
+  "class_inventory": [
+    {"class": "DISCLOSURE", "status": "PARTIAL", "diagnostic_scope": "bound_financial_change_value_reporting_and_validated_comma_ellipsis", "unresolved": ["quantity_bindings", "nonmarket_rewrites", "class_and_metric_scope_review"]},
+    {"class": "FORECAST_EXPECTATION", "status": "PARTIAL", "diagnostic_scope": "bound_outlook_guidance_forecast_predicates_with_local_period", "unresolved": ["forecast_class_caveat", "quantity_bindings", "nonmarket_rewrites"]},
+    {"class": "MARKET_REACTION", "status": "PARTIAL", "diagnostic_scope": "bound_equity_or_index_movement_with_optional_phase_and_retained_text_context", "unresolved": ["quantity_bindings", "session_grounding_and_safe_unknown_identity", "catalyst_fact_coverage"]},
+    {"class": "EXPECTATION_COMPARISON", "status": "PARTIAL", "diagnostic_scope": "bound_estimate_comparison_distinct_from_metric_direction", "unresolved": ["quantity_bindings", "comparison_metric_binding", "nonmarket_rewrites"]},
+    {"class": "SUPPLY_CAPACITY", "status": "PARTIAL", "diagnostic_scope": "bound_production_capacity_deliveries_output_predicates", "unresolved": ["quantity_bindings", "frozen_real_field_review", "nonmarket_rewrites"]},
+    {"class": "PRODUCT_CHANGE", "status": "PARTIAL", "diagnostic_scope": "finite_release_launch_support_predicate_with_grounded_product_object", "unresolved": ["guide_positive_and_negative_controls", "frozen_real_field_review", "nonmarket_rewrites"]},
+    {"class": "LEGAL_ACTION", "status": "PARTIAL", "diagnostic_scope": "direct_actor_files_settles_drops_lawsuit_or_complaint", "unresolved": ["quantity_bindings", "party_and_object_scope", "nonmarket_rewrites"]},
+    {"class": "REGULATORY_ACTION", "status": "PARTIAL", "diagnostic_scope": "explicit_regulator_or_rule_with_restricted_action_object", "unresolved": ["regulator_and_target_binding", "frozen_real_field_review", "nonmarket_rewrites"]},
+    {"class": "WORKFORCE", "status": "PARTIAL", "diagnostic_scope": "direct_actor_jobs_headcount_layoff_action", "unresolved": ["quantity_bindings", "frozen_real_field_review", "nonmarket_rewrites"]},
+    {"class": "ANALYST_VIEW", "status": "UNSUPPORTED", "diagnostic_scope": null, "unresolved": ["no_atomic_rule_or_qualified_scope"]},
+    {"class": "CUSTOMER_BEHAVIOR", "status": "UNSUPPORTED", "diagnostic_scope": null, "unresolved": ["no_atomic_rule_or_qualified_scope"]},
+    {"class": "OPERATIONAL_CHANGE", "status": "UNSUPPORTED", "diagnostic_scope": null, "unresolved": ["no_general_atomic_rule_beyond_separate_supply_product_workforce_classes"]}
+  ],
+  "casebook_state": "REQUIRED_TO_FREEZE_BEFORE_NEXT_EXTRACTOR_EDIT",
+  "required_casebook_families": ["literal_field_and_quantity_local_binding", "direction_vs_sentiment_and_comparison", "valid_vs_invalid_coordination_and_catalyst_inheritance", "publisher_rewrites_and_negative_identity_separations", "disclosure_forecast_reaction_class_separation", "evidenced_session_magnitude_versions_and_catalyst_retention", "different_session_instrument_subject_period_direction_separation", "unknown_session_no_day_proxy_claim", "conditional_negated_rumor_question_vs_real_forecast", "guide_comparison_imperative_vs_asserted_product_change", "joint_actor_ticker_possessive_vs_independent_clauses"],
+  "new_shadow_scans": 0,
+  "new_code_fly_full_replays": 0,
+  "new_matrix_regressions": 0,
+  "usable_angle_count": null,
+  "luna_and_holdout": "PAUSED"
+}

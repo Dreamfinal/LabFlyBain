@@ -4,7 +4,7 @@ lab: LabFlyBain
 active_experiment: LAB-001-market-loom
 state_id: S10
 state: LAB_READY
-status: d065_atomic_shadow_binding_improved_qualification_unresolved
+status: d066_four_dimension_gate_recorded_atomic_shadow_unqualified
 last_updated: 2026-10-04
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -12,7 +12,7 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # สถานะปัจจุบัน
 
-Active route คือ **Raw EventGraph V4**, S10 development บนข่าวเดิม 686 records. ล่าสุด D-065 ต่อจาก clean 9d1f7fd ทำ Atomic shadow field binding/qualification โดยยังไม่เปิด semantic consumer. อ่าน [journal D-065](journal/2026-10-04-d065-atomic-shadow-qualification.md), [qualification checklist](experiments/LAB-001-market-loom/ATOMIC_QUALIFICATION_V4.md), [AtomicFact plan](experiments/LAB-001-market-loom/ATOMIC_FACT_PROPOSAL_V4.md) และ [D-064 full-replay history](journal/2026-10-04-d064-raw-v4-quality-checkpoint.md).
+Active route คือ **Raw EventGraph V4**, S10 development บนข่าวเดิม 686 records. ล่าสุด D-066 ต่อจาก clean 1be6959 บันทึก qualification gate 4 ด้าน **ก่อนแก้ extractor ต่อ**; ไม่แก้ runtime/source/tests และยัง SHADOW_ONLY. อ่าน [journal D-066](journal/2026-10-04-d066-atomic-four-dimension-gate.md), [gate v1](experiments/LAB-001-market-loom/ATOMIC_QUALIFICATION_V4.md), [class/gate ledger](experiments/LAB-001-market-loom/ATOMIC_QUALIFICATION_GATE_V4.json), [D-065 shadow evidence](journal/2026-10-04-d065-atomic-shadow-qualification.md), [AtomicFact plan](experiments/LAB-001-market-loom/ATOMIC_FACT_PROPOSAL_V4.md) และ [D-064 full-replay history](journal/2026-10-04-d064-raw-v4-quality-checkpoint.md).
 
 news-matrix-v11 เป็นครูฝึก/regression หลัง replay เท่านั้น ห้ามส่ง question/regex/lens/hypothesis/expected answer เข้า runtime. Luna/native/API/holdout ยังพัก; ไม่ใช่ยก 3 หรือ unseen benchmark.
 
@@ -40,12 +40,14 @@ Code/Fly ใช้ EventGraphV4 ร่วมเป็น development scaffold �
 
 ## คอขวดและ exact next action
 
+D-066 gate: **A FAIL** ตามข้อกำหนดใหม่เรื่อง literal binding ราย quantity/ตัวแปรที่วัด; **B/C UNRESOLVED** เรื่อง nonmarket rewrite/session uncertainty และ casebook families; **D PASS เฉพาะ inventory policy** มี9 PARTIAL/3 UNSUPPORTED/0 SUPPORTED. ไม่มี scope ที่อนุญาตเข้า semantic consumer. ไม่ใช้ fact count หรือ %coverage ตัดสิน promote; class ที่ไม่รองรับไม่ต้องฝืนเพิ่มให้ครบ. Unknown session คงunknown แต่ day-proxy clusterห้ามถือเป็นdefinitiveidentity. ตรึงgateแล้ว **ยังไม่freeze/qualifyextractor**.
+
 Market recaps ยังแตกเป็น title-events หลายตัว, polarity ไม่ bind subject/metric, actor-role compatibility ยังไม่สร้าง mechanism/verification target ที่เฉพาะ และ triplet เพิ่ม recap/context. Cap24 คุม raw record แต่ไม่คุม event-cluster/entity hub: latest Intel 558, Google 552, Boeing 361/362 card occurrences (ทับกันได้).
 
 เจ้าของส่งคำแนะนำ GPT และ **อนุมัติ AtomicFact เป็นโครงสร้างภายในโดยคงอย่างน้อย 2 raw records / 2 พาดหัวต่างกันต่อมุม**. หลาย facts จากพาดหัวเดียวห้ามแทนเงื่อนไขสองข่าว. Single-headline angle เก็บ diagnostic/ข้อเสนอเท่านั้นจนออก decision ใหม่. ไม่เปลี่ยน contract/schema/validator. แผน staged อยู่ ATOMIC_FACT_PROPOSAL_V4.md.
 
-1. คง **SHADOW_ONLY**. ใช้ frozen46 sample/reviewer miss categoriesและgeneric syntheticsแก้asserted subject/predicate/object/period coverage; qualify nonmarket rewrite/session/catalyst identities. Literal/negative checksผ่านไม่เท่ากับpromotion: unknownsession, class boundaryและabsent/unsupportedclassesยังunresolved. ห้ามส่งreviewlabels/matrixเข้าextractor.
-2. เมื่อextractor/identityผ่านครบจึง structured mechanism_family/source_fact_ids/affected_party/decision_variable/verification_target/relation_status ก่อนrender. Generic “เกี่ยวกันไหม” ไม่ผ่าน. จากนั้น structural drop-oneเทียบกลไก/party/decision/phase/contradiction;roleใหม่หรือwordingอย่างเดียวไม่ใช่novelty.
+1. คง **SHADOW_ONLY**. ก่อนแก้sourceครั้งถัดไป freeze supplemental generic counterexample/identity casebook ตาม11familiesในledger พร้อมpositive/negative/expectedabstentionและhash. คงfrozen46 sample/rawreview;แก้quantity provenance/local binding, nonmarket rewritesและsafe unknown-session identityตามgate แล้วประเมินทุกassertedfield/แต่ละcase/แต่ละclassscope. Positivewitnessesป้องกันblanketabstention;ไม่มีminimum%coverage. PARTIAL/UNSUPPORTED/unknownscopeยังไม่เป็นrelationpremise. ห้ามส่งreviewlabels/matrixเข้าextractor.
+2. เมื่อA/B/Cผ่านสำหรับscopesที่เสนอและDมีSUPPORTEDพร้อมevidence/allowlist จึง **freeze qualified extractor+dependencies/config hashes ก่อนเริ่มmechanism**. ต้องมีtested fail-closedconsumerก่อนactivate. จากนั้นstructured mechanism_family/source_fact_ids/affected_party/decision_variable/verification_target/relation_statusก่อนrender. ห้ามจูนextractorกับmechanismพร้อมกัน;ถ้าพบextractorbugให้หยุดmechanismกลับshadowแล้วfreezeรุ่นใหม่. Generic “เกี่ยวกันไหม” ไม่ผ่าน. จากนั้นstructural drop-oneเทียบกลไก/party/decision/phase/contradiction;roleใหม่หรือwordingอย่างเดียวไม่ใช่novelty.
 3. ใช้ tests+shadow sampleระหว่างจูน ไม่full replayทุกการแก้เล็ก. เมื่อcoherent semantic checkpointพร้อมจึง fresh audited40/686cap24ชื่อใหม่ →actualcards/false positives/duplicates/hubs→separatepost-runregression. แยกintentionalmiss/bug/unresolvedด้วยเหตุผล.
 4. เมื่อคุณภาพเริ่มนิ่ง จึง review ทุก ID ที่จะนับ พร้อม semantic duplicate references ภายในแต่ละ player และสรุป distinct relationships → angles/relationship → PASS. ห้ามใช้ signature representatives/evidence-set count แทน.
 5. Luna/holdout คงพักจนผ่าน gate. Formal experimental question ต้องขอ owner ก่อนเปลี่ยนความหมายของ contestant.
