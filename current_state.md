@@ -4,13 +4,17 @@ lab: LabFlyBain
 active_experiment: LAB-001-market-loom
 state_id: S10
 state: LAB_READY
-status: d061_round2_complete_ai_editorial_review_done
-last_updated: 2026-10-03T06:33:00+07:00
+status: d062_shared_matrix_probe_complete_expansion_target_unmet_luna_paused
+last_updated: 2026-10-03
 repo: Dreamfinal/LabFlyBain
 local_path: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 ---
 
 # สถานะปัจจุบัน
+
+D-062 พักการจูน/ทดสอบ Luna ตามเจ้าของ จูน Code/แมลงวันก่อนให้แต่ละตัวมีมุมใช้ได้ไม่ซ้ำอย่างน้อย687 ตามคำสั่งเพิ่มเติมทำโพยร่วมจาก development686ก่อนจับsignalแล้ว: news-matrix-v5 มี10×12ช่อง/55ช่องพบพาดหัว/22คำถามตั้งต้น ครอบคลุม362rawrecords อีก324ยังไม่เข้าช่อง ไม่ใช่แผนที่ครบทุกมุม ทั้งสองใช้runtime-priorไฟล์เดียว รันprocessใหม่ครบ40/686 ได้22WATCHต่อหนึ่งตัว ความเห็นAIตรวจครบ Code22PASS/Fly22PASS ไม่มีซ้ำภายในตัว; ไม่บวกเป็น44มุมต่างกัน ไม่ใช่human goldหรือยืนยันเหตุเป็นผล เป้า687ยังไม่ถึง Lunaยังพัก คงS10 ไม่ใช่ยก3/holdout ผลและfreezeยก2เดิมไม่แก้ อ่าน MATRIX_SIGNAL_REPORT_V1.md, SHARED_NEWS_MATRIX_V1.md และ journal/2026-10-03-d062-code-fly-expansion.md ต่อ
+
+CodeMatrix replay1.4278716sCPU1.40625s FlyMatrix.8466689sCPU.84375s ทั้งสอง0inferenceเฉพาะreplay ไม่รวมผู้คุมตีsemanticโพย/จูน/reviewer ค่าเตรียมและbillingไม่ทราบ ทั้ง22คำถามมาจากโพย จึงเป็นการตรวจพบหลักฐานของมุมตั้งต้น ยังไม่พิสูจน์การสร้างมุมเพิ่มเอง Targeted75checksผ่าน; prefix/ID/title/date/hash/bindingและreviewcoverageผ่าน
 
 D-061 ยก2จบครบ40/686ทั้งสามตามคำสั่งเริ่มของเจ้าของ ใช้ข่าวดิบและโจทย์ร่วม: มุมข่าวเชื่อม2ถึงnเหตุการณ์ที่เกี่ยวกันจริง พร้อมหลักฐาน ความสัมพันธ์ เหตุผลข่าวและคำถามให้ผู้เขียน ตรึงกติกา/schema/source/configก่อนfirstnews ไม่มีจูนระหว่างแข่ง ไม่มีผู้คุมเติมความหมายให้Code/Flyหรือช่วยคิดข่าวให้Luna
 
@@ -42,6 +46,8 @@ journal/2026-10-03-d061-round2.md บันทึกทั้งเริ่ม 
 
 ## งานถัดไปและข้อจำกัด
 
-รายงานยก2ครบและcommit/pushแล้ว heartbeatluna-40ยืนยันPAUSEDผ่านapp toolและautomation.toml ความจำภายนอกอัปเดตและเตรียมfreshhandoffเมื่อปิดmilestoneแล้ว ห้ามinit/rerun/เปลี่ยนผลยกนี้ งานถัดไปคือทวนมุม/ข้อผิดพลาดกับเจ้าของ ใช้semanticdedupและสะพานทุกส่วนเป็นโจทย์จูนถัดไป พร้อมฐานประเด็นดิบและชุดทดสอบที่ไม่ใช้จูนก่อนอ้างอัตราขยาย ยังไม่ได้เริ่มยก3หรือเปิดholdout
+ยก2ปิดและheartbeatluna-40PAUSED ห้ามinit/rerun/เปลี่ยนผลยกนี้ งานD062ต่อไป: อ่าน relationship-table.csv และ unmapped-headlines.csv ในexternal artifacts/news-matrix-v5 ขยายโพยด้วยเหตุการณ์/ผู้ได้รับผล/คำถามที่ต่างกันจริง โดยเฉพาะ324recordsที่ยังไม่เข้าช่อง จากนั้นสร้างรุ่นโพยใหม่และtrialใหม่ทั้งสองผ่าน angle_probe_v3.py --matrix ใช้priorเดียวกันและตรวจคุณภาพ/ซ้ำทุกID รันเร็วแล้วแก้จากข้อผิดพลาดจริง ไม่เปลี่ยนผลเก่า ไม่เพิ่มทุกคู่/ทุกชุดย่อยเพื่อเติม687 ไม่จูน/เรียกLunaจนทั้งสองผ่านเป้า
+
+โมดูลv3ก่อนเปลี่ยนวิธีเสนอ Code1768/Fly1201candidateIDs แต่ยังไม่ได้ตรวจครบ จึงไม่ผ่าน687จากตัวเลขนั้น โมดูลMatrixV1คือimplementation ส่วนโพยv1–v5คือrevision เก็บทุกtrial/failureนอกrepo Read MATRIX_SIGNAL_REPORT_V1.md เพื่อขอบเขตคุณภาพ/ต้นทุน/เวลา และ journalD062เพื่อประวัติแก้
 
 ประวัติยก1ใช้จัดอันดับไม่ได้ตามคำตัดสินเจ้าของ (คนละกีฬา/หน่วย); รายงานROUND1_REPORT.mdและcommit72f9260/e4db324คงเดิม D060จูนแรก154e6be259testsผ่าน D061เปลี่ยนtransportเลือกphase+brief40ก่อนfreeze42targetedtestsผ่าน ไม่แก้โมดูล/schema/contractเดิม
