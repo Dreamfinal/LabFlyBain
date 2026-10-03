@@ -437,3 +437,17 @@ Lunaactual20,605,191tokens cache19,997,696 uncached451,818 output155,677 reason3
 ขยายsemanticcatalogร่วมก่อนทดสอบ Code/Flyเดิม ไม่ปรับโมดูล/วงจรรอบนี้ แยกtaxonomy coverageจากจำนวนมุมเสนอ/ความเห็นบก. ได้v11จัดหมวด668/686และ40seedquestions ทั้งสองfresh40/686ได้40WATCH/AI40PASSต่อหนึ่งตัว คงเป้า687ที่ยังไม่ผ่าน ไม่ใช้80รวมเป็นunique ไม่ใช้coverage684ผิดของv10 ผลรุ่นก่อน/ทุกfailure/sourcefreezeเก็บตามเดิม
 
 ความเห็นAI v8ทุก80cardsใช้กับv11ได้หลังผู้ตรวจและrootยืนยันactualcardobjectsเหมือนทุกfield/ID/prefix ไม่อ้างเป็นsemanticreviewใหม่หรือgold ผลดีขึ้นคือชุดโพย+signal ไม่ใช่การพิสูจน์การคิดข่าวเองหรือunseenadvantage ค่าเตรียมโพยและreviewไม่รวมruntime0inference Lunaยังพัก อ่าน MATRIX_EXPANSION_REPORT_V2.md
+
+## D-063 — ย้ายโพยเป็น training/regression และส่งต่อ Raw EventGraph V4 ให้ Codex (2026-10-03)
+
+**คำสั่งเจ้าของ:** ผลแบบ matrix ที่เหลือหลักสิบผิดจากเป้าหมายธุรกิจ เจ้าของอนุญาต replan เต็มที่ และยืนยันว่าโพยเดิมมีไว้เพื่อช่วย “จูน” Code/Fly ไม่ได้ตั้งใจให้เป็นสมองตอน runtime. หลัง Rex ทดลองเส้นทาง raw V4 เจ้าของสั่งหยุดเพราะ workflow ของ session timeout บ่อย และให้บันทึกงานทั้งหมดลง Git เพื่อให้ Codex รับต่อ.
+
+**Decision:** คง S10 development. เลิกใช้ news-matrix-v11 เป็น runtime input ของ Code/Fly ในเส้นทาง active; เก็บ v11, 40 PASS cards, DUP/REJECT เดิม และ reviewer reasons เป็น training/regression evidence เท่านั้น. นักกีฬาต้องรับ raw chronological news แล้วสร้าง event/relation/angle จาก implementation ของตัวเอง. Matrix route เดิมยังเก็บเพื่อ audit ไม่ลบผลเก่า.
+
+**Measured raw-V4 development evidence:** บน development 40 ticks/686 records และไม่ใช้ matrix runtime, trial แรก Code/Fly สร้าง unique emitted angles 3,355/3,394 จาก EventGraph semantic candidates 6,204. หลังลด automatic lens inflation และปรับ semantic-key dedup, r3 ได้ Code 3,008 และ Fly 3,010 unique emitted angles; multi-event 227/221; ใช้ raw record 205/208; EventGraph 217 events, 3,150 edges, 3,188 semantic candidates. ตัวเลขทั้งหมดเป็น generation evidence ไม่ใช่ editor-accepted usable angles.
+
+**Regression evidence:** เมื่อนำ 40 PASS จาก matrix-v11 มาใช้เป็นข้อสอบฝึกภายหลังโดยไม่ป้อน matrix เข้า runtime, Code r3 recover ชุด headline anchors ครบ 25/40 และ Fly 19/40; ทั้งคู่เห็นอย่างน้อยหนึ่ง anchor 39/40. จึงพิสูจน์ได้ว่าปริมาณไม่ใช่คอขวดแล้ว แต่ relation coverage/quality ยังต้องจูนต่อ.
+
+**Known problem and unfinished change:** r3 ยังมี hub concentration; headline บางชิ้นถูก reuse ราว 80+ มุม. Rex เพิ่ม canonical one-lens-per-evidence/family, stable semantic-key dedup และทดลอง max_angles_per_event=24 diversity budget ทั้ง Code/Fly พร้อม runner instrumentation/event-index/candidate-index. Targeted tests ผ่าน แต่ **ยังไม่มี full 686 replay ที่รับรองหลัง diversity cap ล่าสุด**. ห้ามอ้าง cap24 เป็นผลสำเร็จหรืออ้างถึง 687 usable.
+
+**Execution ownership:** Codex รับช่วงต่อ. ก่อนรันให้ตรวจ existing artifacts/code-fly-expansion-v4/*r4* เพราะชื่อ trial บางชื่อมีอยู่แล้วและ runner ตั้งใจไม่ overwrite. ใช้ชื่อใหม่เมื่อจำเป็นและรักษาทุก artifact เดิม. Luna/holdout ยังพัก. เป้าผ่านยังเป็นแต่ละ Code/Fly ≥687 usable nonduplicate angles หลัง editorial review ไม่ใช่จำนวน candidate/emission.

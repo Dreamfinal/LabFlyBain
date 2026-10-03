@@ -1,6 +1,8 @@
 # LabFlyBain — เป้าหมายและความคืบหน้าสำหรับผู้รับช่วงต่อ
 
-อัปเดต 3 ตุลาคม 2026 จากงานทดลองที่บันทึกถึง commit `2fdd876` เอกสารนี้สรุปสถานะโครงการ ไม่ได้เริ่มทดลองชุดใหม่ อ่าน [current_state.md](current_state.md) เป็นจุดเริ่มงานเสมอ
+> **D-063 update (3 ตุลาคม 2026):** active development เปลี่ยนจาก matrix-runtime ไปเป็น raw EventGraph V4; matrix-v11 เหลือบทบาท training/regression เท่านั้น และ Codex เป็นผู้รับช่วงต่อ. อ่าน [current_state.md](current_state.md) และ [CODEX_HANDOFF_RAW_GRAPH_V4.md](experiments/LAB-001-market-loom/CODEX_HANDOFF_RAW_GRAPH_V4.md) ก่อนใช้รายละเอียดเก่าด้านล่าง.
+
+เนื้อหาด้านล่างเก็บประวัติถึง matrix checkpoint เดิมเพื่อ audit; หากขัดกับ D-063/current_state ให้ยึด D-063/current_state.
 
 ## เป้าหมายที่เจ้าของกำหนด
 
