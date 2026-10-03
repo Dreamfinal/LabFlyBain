@@ -281,7 +281,7 @@ Must lock:
 - dev/tuning/holdout split;
 - numeric go/no-go criteria.
 
-**Status:** active again under D-049. The owner rejected referee-supplied signal structure and reset LAB-001 to Raw-News Signal Arena v4: Code, Fly, and Luna High must receive the same chronological raw news and independently discover their own matrices/relations, baseline, WATCH, and SIGNAL. Protocol v3/v3.1 remains audit/exploratory history only.
+**Status:** active under D-060–D-062 for owner-authorized development on the known 686-record feed. The current task is editorial angles from 2..n related events. D-062 permits a shared semantic matrix/cheat sheet for Code and Fly before signal detection; Luna tuning/testing is paused. This supersedes independent raw-only matrix discovery for this development work, without opening holdout or satisfying formal benchmark gates. Protocol v3/v3.1 and the D-049 v4 plan remain historical references.
 
 ### S20 — EXPERIMENT_LOCKED
 Protocol is frozen. Build data/harness exactly to the protocol.
@@ -325,15 +325,18 @@ Canonical repository:
 - Local: `C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain`
 
 Current state:
-- **S10 — LAB_READY / raw_news_arena_v4_design_handoff** under D-049;
-- final intended competitors are CODE-STRONG-v4, FLY-BIO-v4, and Luna High;
-- all three must receive the same chronological raw historical news; the referee may not provide matrix/topic/baseline/N/S/B/SignalScore or other derived signal intelligence;
-- each contestant must independently discover relationships, normality/baseline, WATCH, and SIGNAL from the raw feed;
-- v4 requires new untouched development/tuning/holdout windows selected from source availability only;
-- quantity and quality are tied through Recall, Precision, MatrixMatchQuality, F2, and DiscoveryScore; Time and Cost remain explicit axes with a pre-holdout composite score;
-- v3.1 and D-046 remain preserved exploratory evidence only and cannot select/tune v4 or count as its final holdout;
-- D-048's local Gemma/Ollama execution direction is superseded; Luna High is mandatory;
-- Codex owns remaining S10 freeze and all v4 implementation/execution because it can run Luna High.
+- **S10 — LAB_READY / shared-matrix development, target unmet** under D-060–D-062 (updated 2026-10-03);
+- the owner's current goal is at least **687 usable, semantically distinct editorial angles per Code and Fly** from the known 686 raw records, linking 2..n genuinely related events with source evidence, a specific relationship, newsworthiness and writer questions;
+- the longer-term expectation of 2–4 times more story angles is a hypothesis; no editor-accepted raw-story baseline exists yet;
+- round 1 was rejected as a comparison of different tasks. Round 2 finished 40/686 for all three on one frozen angle contract; AI review found Code 5, Fly 2 and Luna 14 nonduplicate follow-up angles. These are development results, not human gold or an unseen benchmark;
+- D-062 explicitly authorizes preparing a **shared semantic prior from the known development feed**, then giving the same prior to Code/Fly. Runtime evidence must still come from the chronological prefix actually received;
+- selected matrix v11 has 15×15 axes, 78 nonempty cells, 668/686 records classified and 40 supplied seed questions. Both fresh processes produced 40 WATCH cards judged worth editorial follow-up by AI. Classification coverage and emitted updates are not angle counts; both use the same 40 questions, so their counts do not add to 80 globally distinct angles;
+- **687 is unmet. Luna tuning/testing and the old heartbeat are paused. No round 3 has started.** The next development step is meaningful new relationships/questions, not arbitrary pairs or renamed duplicates;
+- preparation/root/reviewer costs must be separated from runtime costs. Code/Fly runtime inference is zero, but the whole pipeline is not measured as zero LLM cost. Fresh Luna chats do not guarantee provider cache misses;
+- holdout/future data remains closed. Do not rerun or modify frozen round-2 results, return to native/API/login work, or promote development outputs to formal benchmark scores;
+- future news/holdout evaluation needs a separately frozen protocol and appropriate state gates. Earlier v4 plans are preserved history, not instructions to restart that path during D-062.
+
+Read [PROJECT_PROGRESS_TH.md](PROJECT_PROGRESS_TH.md) for the Thai owner-goal summary, completed work, current limitations, source/artifact locations and continuation plan. Detailed results: [MATRIX_EXPANSION_REPORT_V2.md](experiments/LAB-001-market-loom/MATRIX_EXPANSION_REPORT_V2.md).
 
 The exact next action is always authoritative in `current_state.md`.
 
