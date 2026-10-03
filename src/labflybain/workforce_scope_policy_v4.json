@@ -1,0 +1,15 @@
+{
+  "policy_version": "workforce-scope-policy-v1",
+  "allowed_scopes": [
+    {
+      "scope_id": "WORKFORCE_DIRECT_REDUCTION_V1",
+      "class": "WORKFORCE",
+      "status": "SUPPORTED",
+      "extractor_version": "workforce-direct-reduction-v1"
+    }
+  ],
+  "source_sha256": {
+    "src/labflybain/atomic_facts_v4.py": "c78c6b71ee1a24eafe5211dd033f9868493462876d9d6d58dc60532e0c6ed6b7",
+    "src/labflybain/workforce_scope_v4.py": "f8832aaa28c28a3cd3106cb468288f55fbdd4ea5336f6176cf15dafb804e510b"
+  }
+}

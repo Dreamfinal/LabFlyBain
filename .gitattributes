@@ -12,3 +12,12 @@ src/labflybain/gdelt_probe.py text eol=crlf
 src/labflybain/common.py text eol=crlf
 experiments/LAB-001-market-loom/manifests/flywire-v783-lplc2-gf.json text eol=crlf
 experiments/LAB-001-market-loom/SIMPLE_PLAN_V4.md text eol=lf
+
+# Qualified workforce scope source/config/evaluation bundle pins use LF bytes.
+src/labflybain/atomic_facts_v4.py text eol=lf
+src/labflybain/workforce_scope_v4.py text eol=lf
+src/labflybain/workforce_scope_policy_v4.json text eol=lf
+experiments/LAB-001-market-loom/atomic_casebook_probe_v4.py text eol=lf
+experiments/LAB-001-market-loom/workforce_scope_probe_v4.py text eol=lf
+tests/test_workforce_scope_v4.py text eol=lf
+tests/test_workforce_scope_probe_v4.py text eol=lf

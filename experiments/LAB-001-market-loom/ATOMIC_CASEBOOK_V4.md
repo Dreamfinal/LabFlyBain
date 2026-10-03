@@ -61,3 +61,32 @@ See [D-067 journal](../../journal/2026-10-04-d067-atomic-casebook-quantity.md),
 [assessment ledger](ATOMIC_QUALIFICATION_GATE_V4.json). All classes remain
 PARTIAL or UNSUPPORTED; no semantic scopes are allowed, no extractor is
 qualified/frozen, and no mechanism work or full Code/Fly replay is enabled.
+
+## D-068 narrow workforce books and qualified bundle
+
+General D-067 books above remain immutable and unqualified for general semantic
+use. Workforce controls are separate versions, evaluated only by
+[workforce probe](workforce_scope_probe_v4.py); raw labels/IDs stay external.
+
+| Book | Freeze UTC | Cases / positives / identities | SHA256 |
+|---|---|---|---|
+| d068-workforce-casebook-v1 | 2026-10-03T22:01:31.367317+00:00 | 89 /27 /10 | 95416eb00dfa016f70e9761657d553578f1d122f78422b83dbe48449d1a171ab |
+| d068-workforce-casebook-v2 | 2026-10-03T22:22:33.237608+00:00 | 120 /29 /10 | 2f2fb847a979ee2f7c04fa89a75e5f87261fe0e90958a5eef41b8d2b531f3f3d |
+
+V1 manifest1dda4bb757b539c92b9802ca46a5fc697461c36ebbfdb57bc337e1b98017887e;
+v2 manifestae51adf1628ecc78a3d5ece0cca3158092f44b5439b0e8948591e65900d20fbe.
+V1 freezes clean746f8df before the new source. V2 freezes dirty41038b source
+before wrapper/tail/delimiter corrections. Original89 judgments unchanged,
+family positive controls extended. New31 controls do not repair answers.
+Each includes closed permitted facts AND required abstentions, rationale,
+immutable IDs/rawinputs and literal spans. Same North rawinput intentionally
+reused,89cases88records/v2120cases119records;9realcontrols/1realpositive.
+
+Freeze qualified isolated bundle only after review/API guard:
+d068-workforce-qualified-bundle1, 2026-10-03T22:38:30.639270+00:00,
+manifest SHAe3ff4ab15f73c3d8bf773ac8cb691eaf98f9cfb91bb9d54fcfc422f87d4a9f3c. Bounded A/B/C/D PASS,
+source/config/evaluation/interpreterpins and evidence references; general shadow
+and unqualified identity diagnostics remain excluded. Current probe qualified2
+120closed/10identityPASS, not population precision, semantic discovery or angles.
+See [D-068 journal](../../journal/2026-10-04-d068-workforce-supported-scope.md)
+and [scope boundaries](WORKFORCE_SCOPE_V4.md). Choose fresh artifact names.

@@ -21,7 +21,9 @@
     "extractor_qualified": false,
     "extractor_frozen": false,
     "semantic_consumer_enabled": false,
-    "allowed_semantic_scopes": [],
+    "allowed_semantic_scopes": [
+      "WORKFORCE_DIRECT_REDUCTION_V1"
+    ],
     "required_gate_statuses": {
       "A": "PASS",
       "B": "PASS",
@@ -50,7 +52,10 @@
       "allowed_semantic_scopes",
       "excluded_unresolved_scopes",
       "review_limitations"
-    ]
+    ],
+    "qualified_scope_extractor_frozen": true,
+    "qualification_scope": "Isolated bounded workforce module only. General extractor remains unqualified shadow.",
+    "implemented_fail_closed_scope_api": true
   },
   "baseline_dimensions": {
     "A": {
@@ -146,7 +151,211 @@
       "dated_adjudication_rationale_hash"
     ]
   },
-  "qualified_scope_records": [],
+  "qualified_scope_records": [
+    {
+      "scope_id": "WORKFORCE_DIRECT_REDUCTION_V1",
+      "class": "WORKFORCE",
+      "status": "SUPPORTED",
+      "extractor_version": "workforce-direct-reduction-v1",
+      "A": "PASS",
+      "B": "PASS",
+      "C": "PASS",
+      "D": "PASS",
+      "scope_boundaries": {
+        "syntax": "Initial single finite literal proper-name subject/action/count-or-percent/workforce object clause, optionally after bounded nonassertive editorial colon wrapper. Later clauses not parsed.",
+        "actions": [
+          "cuts N jobs",
+          "eliminates N positions",
+          "lays off N workers/employees/people",
+          "laid off N workers/employees/people",
+          "reduces workforce by X%"
+        ],
+        "count_bounds": [
+          "EQ",
+          "more than/over GT"
+        ],
+        "percent_bounds": [
+          "EQ positive <=100"
+        ],
+        "year_safety": "Bare ungrouped calendar-shaped19xx/20xx count outside scope; grouped2,024jobs admitted.",
+        "identity": "Requires exact literal actor, normalized amount/operator/unit, explicit Qn YYYY period AND literal restructuring round N. Bare count/date equality never definitive merge.",
+        "future_example_resolution": "Owner excludes planned/forecast action: to eliminate is a negative; finite eliminates is positive rewrite.",
+        "actor_namespace": "Exactly one literal proper name of1..4 uppercase-initial tokens (letters/digits/&/hyphen); no aliases or parent/subsidiary inference. Function words, possessive/apostrophe, slash, joint actor, ticker/parentheses and lowercase unit phrases abstain. Acme North/South remain different literal names.",
+        "wrapper": "Optional <=40-character <=4-token plain alphabetic editorial label, ending AM/PM/brief/briefing/roundup/digest/update/edition. No numbers, quotes, parentheses, finite event/attribution/future/epistemic words. Otherwise colon header is not discarded.",
+        "clause_split": "Parse only initial body clause. Structural comma excluding numeric grouping, semicolon or colon ends it; word conjunction never splits into a new permitted subject. Later clauses are excluded and cannot donate fields.",
+        "time_boundary": "Explicit Qn YYYY begins no later than valid raw observed UTC date; future quarter start abstains. No date/session inferred from availability.",
+        "epistemic_wrapper_safety": "Forecast/expected/projected/anticipated/prediction/future/estimated wrappers are outside nonassertive editorial grammar; must abstain, not discard modality.",
+        "actor_identity_normalization": "Literal spelling casefold and whitespace normalization only; no aliases or parent/subsidiary inference.",
+        "tail_safety": "Later comma/semicolon clauses only independent capitalized other-subject story labels; modifier/epistemic/temporal/pronominal/common-conjunction or repeated initial-subject tails abstain. No later-clause field donation."
+      },
+      "positive_case_ids": [
+        "WFQ1-001",
+        "WFQ1-002",
+        "WFQ1-003",
+        "WFQ1-004",
+        "WFQ1-005",
+        "WFQ1-006",
+        "WFQ1-007",
+        "WFQ1-008",
+        "WFQ1-009",
+        "WFQ1-010",
+        "WFQ1-011",
+        "WFQ1-012",
+        "WFQ1-013",
+        "WFQ1-014",
+        "WFQ1-015",
+        "WFQ1-016",
+        "WFQ1-066",
+        "WFQ1-067",
+        "WFQ1-068",
+        "WFQ1-069",
+        "WFQ1-070",
+        "WFQ1-071",
+        "WFQ1-072",
+        "WFQ1-073",
+        "WFQ1-074",
+        "WFQ1-075",
+        "WFQ1-084",
+        "WFQ2-099",
+        "WFQ2-120"
+      ],
+      "negative_case_ids": [
+        "WFQ1-017",
+        "WFQ1-018",
+        "WFQ1-019",
+        "WFQ1-020",
+        "WFQ1-021",
+        "WFQ1-022",
+        "WFQ1-023",
+        "WFQ1-024",
+        "WFQ1-025",
+        "WFQ1-026",
+        "WFQ1-027",
+        "WFQ1-028",
+        "WFQ1-029",
+        "WFQ1-030",
+        "WFQ1-031",
+        "WFQ1-032",
+        "WFQ1-033",
+        "WFQ1-034",
+        "WFQ1-035",
+        "WFQ1-036",
+        "WFQ1-037",
+        "WFQ1-038",
+        "WFQ1-039",
+        "WFQ1-040",
+        "WFQ1-041",
+        "WFQ1-042",
+        "WFQ1-043",
+        "WFQ1-044",
+        "WFQ1-045",
+        "WFQ1-046",
+        "WFQ1-047",
+        "WFQ1-048",
+        "WFQ1-049",
+        "WFQ1-050",
+        "WFQ1-051",
+        "WFQ1-052",
+        "WFQ1-053",
+        "WFQ1-054",
+        "WFQ1-055",
+        "WFQ1-056",
+        "WFQ1-057",
+        "WFQ1-058",
+        "WFQ1-059",
+        "WFQ1-060",
+        "WFQ1-061",
+        "WFQ1-062",
+        "WFQ1-063",
+        "WFQ1-064",
+        "WFQ1-065",
+        "WFQ1-076",
+        "WFQ1-077",
+        "WFQ1-078",
+        "WFQ1-079",
+        "WFQ1-080",
+        "WFQ1-081",
+        "WFQ1-082",
+        "WFQ1-083",
+        "WFQ1-085",
+        "WFQ1-086",
+        "WFQ1-087",
+        "WFQ1-088",
+        "WFQ1-089",
+        "WFQ2-090",
+        "WFQ2-091",
+        "WFQ2-092",
+        "WFQ2-093",
+        "WFQ2-094",
+        "WFQ2-095",
+        "WFQ2-096",
+        "WFQ2-097",
+        "WFQ2-098",
+        "WFQ2-100",
+        "WFQ2-101",
+        "WFQ2-102",
+        "WFQ2-103",
+        "WFQ2-104",
+        "WFQ2-105",
+        "WFQ2-106",
+        "WFQ2-107",
+        "WFQ2-108",
+        "WFQ2-109",
+        "WFQ2-110",
+        "WFQ2-111",
+        "WFQ2-112",
+        "WFQ2-113",
+        "WFQ2-114",
+        "WFQ2-115",
+        "WFQ2-116",
+        "WFQ2-117",
+        "WFQ2-118",
+        "WFQ2-119"
+      ],
+      "rewrite_group_ids": [
+        "WF-ID-001",
+        "WF-ID-010"
+      ],
+      "separation_control_ids": [
+        "WF-ID-002",
+        "WF-ID-003",
+        "WF-ID-004",
+        "WF-ID-005",
+        "WF-ID-006",
+        "WF-ID-007",
+        "WF-ID-008",
+        "WF-ID-009"
+      ],
+      "real_witness_ids": [
+        "ad94268ec4a112e91dcc33a0c6690d39c2e7b31df701d45743a76fa28f8ffcef"
+      ],
+      "real_controls": 9,
+      "case_counts": {
+        "positive": 29,
+        "negative": 91,
+        "identity_groups": 10
+      },
+      "bundle_manifest": "atomic-shadow-v4/d068-workforce-qualified-bundle1/freeze-manifest.json",
+      "bundle_manifest_sha256": "e3ff4ab15f73c3d8bf773ac8cb691eaf98f9cfb91bb9d54fcfc422f87d4a9f3c",
+      "source_config_sha256": {
+        "src/labflybain/atomic_facts_v4.py": "c78c6b71ee1a24eafe5211dd033f9868493462876d9d6d58dc60532e0c6ed6b7",
+        "src/labflybain/workforce_scope_v4.py": "f8832aaa28c28a3cd3106cb468288f55fbdd4ea5336f6176cf15dafb804e510b",
+        "src/labflybain/workforce_scope_policy_v4.json": "035398f5e4de5f61dedf414d7accbbbffded6fe479e2470dbd49c517d8964042",
+        "experiments/LAB-001-market-loom/atomic_casebook_probe_v4.py": "a0d4526a1d09f14e18fd2933f3d96ada5cfda9faf9d967fe7a9c3bba0fde1cb6",
+        "experiments/LAB-001-market-loom/workforce_scope_probe_v4.py": "4e1c07b6678edffa536d53ebc3b6f6a50dbdb957f60c4831621ff90e3a6a228b",
+        "tests/test_workforce_scope_v4.py": "620ed2ab04fd7326332a790eb40e2722c125c0c4790ca43d6098612182eae293",
+        "tests/test_workforce_scope_probe_v4.py": "e0de534d71097c3ffdccfc87855c02164e34a11bc3d54997b58ec144b9072da8",
+        ".gitattributes": "ffafd306d14374512c56fe4303303ca1f858bd20cd0cc55c2163e7f2f7269e50",
+        "experiments/LAB-001-market-loom/ATOMIC_QUALIFICATION_V4.md": "2a49423aacf67986d7b74926f0f951c1107775f423ebe04c703d20d846740852",
+        "experiments/LAB-001-market-loom/WORKFORCE_SCOPE_V4.md": "885b5ebb6b482e760030b6e959e74c145f6e5a2d9e5050517a0535ce65852c25"
+      },
+      "casebook_sha256": "2f2fb847a979ee2f7c04fa89a75e5f87261fe0e90958a5eef41b8d2b531f3f3d",
+      "casebook_manifest_sha256": "ae51adf1628ecc78a3d5ece0cca3158092f44b5439b0e8948591e65900d20fbe",
+      "result_sha256": "cfe3d73cacbd25e8421c249bfb2a228a8592549ef85a1a5c5cbfd0f205e537bf",
+      "review_sha256": "7954bd0b265e9d22098ecb8bec6bbccdc5db5496d2e3edcea112260d7c291dbd",
+      "qualification_limit": "Context-exposed AI code/entailment review. One real positive witness; no real positive known-occurrence rewrite. Identity positives synthetic explicit-round controls. Not blind/human gold/unseen/coverage/population precision/usable angles."
+    }
+  ],
   "supplemental_casebook_manifest": {
     "version": "atomic-casebook-v2-d067",
     "path": "atomic-shadow-v4/d067-casebook-v2/casebook.json",
@@ -392,9 +601,10 @@
       "status": "PARTIAL",
       "diagnostic_scope": "direct_actor_jobs_headcount_layoff_action",
       "unresolved": [
-        "quantity_bindings",
-        "frozen_real_field_review",
-        "nonmarket_rewrites"
+        "Other workforce grammar and general nonmarket identity remain unqualified; no fallback to legacy AtomicFact."
+      ],
+      "qualified_scope_ids": [
+        "WORKFORCE_DIRECT_REDUCTION_V1"
       ]
     },
     {
@@ -741,32 +951,32 @@
         ]
       },
       "expected_permitted_facts_abstentions": "complete_closed_outputs_in_each_case"
+    },
+    {
+      "decision": "D-068",
+      "version": "workforce-direct-reduction-casebook-v1-d068",
+      "artifact": "atomic-shadow-v4/d068-workforce-casebook-v1/casebook.json",
+      "sha256": "95416eb00dfa016f70e9761657d553578f1d122f78422b83dbe48449d1a171ab",
+      "manifest_sha256": "1dda4bb757b539c92b9802ca46a5fc697461c36ebbfdb57bc337e1b98017887e",
+      "freeze_utc": "2026-10-03T22:01:31.367317+00:00",
+      "case_count": 89,
+      "role": "evaluation_only_narrow_workforce_controls"
+    },
+    {
+      "decision": "D-068",
+      "version": "workforce-direct-reduction-casebook-v2-d068",
+      "artifact": "atomic-shadow-v4/d068-workforce-casebook-v2/casebook.json",
+      "sha256": "2f2fb847a979ee2f7c04fa89a75e5f87261fe0e90958a5eef41b8d2b531f3f3d",
+      "manifest_sha256": "ae51adf1628ecc78a3d5ece0cca3158092f44b5439b0e8948591e65900d20fbe",
+      "freeze_utc": "2026-10-03T22:22:33.237608+00:00",
+      "case_count": 120,
+      "role": "evaluation_only_narrow_workforce_controls"
     }
   ],
   "current_assessment": {
-    "decision": "D-067",
+    "decision": "D-068",
     "date": "2026-10-04",
-    "kind": "frozen_closed_casebook_plus_quantity_shadow_review",
-    "source_sha256": {
-      "src/labflybain/atomic_facts_v4.py": "1bd731613f1d1aaf4b7c08a927bcb83b07e05720a8151eebc37efc7b4970dc53",
-      "src/labflybain/angle_graph_v4.py": "3d0511316e587c30d5572bb4ebffc2cfc96a4b29511f73345c4c9d051ef1882b",
-      "experiments/LAB-001-market-loom/atomic_casebook_probe_v4.py": "a0d4526a1d09f14e18fd2933f3d96ada5cfda9faf9d967fe7a9c3bba0fde1cb6",
-      "experiments/LAB-001-market-loom/atomic_probe_v4.py": "c924953ee6845f3d026a058a7fd41d109c09ba754530c0b2d09faeaaa6cb2274"
-    },
-    "casebook_results": "atomic-shadow-v4/d067-casebook-v2-quantity1/summary.json",
-    "casebook_results_sha256": "3c08c7d7db53baeff6fe8a41cbcb1ad3764aaf1dba24a68931c9c343a4b4a64b",
-    "closed_output_checks": {
-      "PASS": 66,
-      "FAIL": 0
-    },
-    "identity_diagnostic_checks": {
-      "PASS": 7,
-      "FAIL": 2,
-      "UNRESOLVED": 2
-    },
-    "real_shadow": "atomic-shadow-v4/d067-quantity-shadow2",
-    "quantity_review": "atomic-shadow-v4/d067-quantity-review2/results.json",
-    "quantity_review_sha256": "ec1d8d9dcd515505379b71eb7848bd2211a550a5794325ecd441bab622567184",
+    "kind": "bounded_workforce_qualification_with_general_extractor_quarantined",
     "dimensions": {
       "A": {
         "status": "UNRESOLVED",
@@ -802,13 +1012,146 @@
         "UNSUPPORTED": 3
       }
     },
-    "qualified_scopes": [],
-    "consumer_allowlist_implemented": false,
+    "dimensions_scope": "General D-067 extractor; preserved unresolved/failed diagnostics, not claims about qualified narrow module.",
+    "narrow_scope_dimensions": {
+      "A": {
+        "status": "PASS",
+        "scope_id": "WORKFORCE_DIRECT_REDUCTION_V1"
+      },
+      "B": {
+        "status": "PASS",
+        "scope_id": "WORKFORCE_DIRECT_REDUCTION_V1"
+      },
+      "C": {
+        "status": "PASS",
+        "scope_id": "WORKFORCE_DIRECT_REDUCTION_V1"
+      },
+      "D": {
+        "status": "PASS",
+        "scope_id": "WORKFORCE_DIRECT_REDUCTION_V1"
+      }
+    },
+    "scope_inventory": {
+      "SUPPORTED": 1,
+      "global_classes_PARTIAL": 9,
+      "global_classes_UNSUPPORTED": 3
+    },
+    "qualified_scopes": [
+      "WORKFORCE_DIRECT_REDUCTION_V1"
+    ],
+    "consumer_allowlist_implemented": true,
+    "consumer_allowlist_configuration": "src/labflybain/workforce_scope_policy_v4.json",
+    "semantic_consumer_enabled": false,
+    "candidate_integration": false,
     "extractor_qualified": false,
     "extractor_frozen": false,
-    "next_action": "B identity/session and C scope controls; qualify narrow scope with witnesses, then tested fail-closed allowlist and dependency/config freeze before mechanism",
+    "qualified_scope_extractor_frozen": true,
+    "bundle_manifest_sha256": "e3ff4ab15f73c3d8bf773ac8cb691eaf98f9cfb91bb9d54fcfc422f87d4a9f3c",
+    "source_sha256": {
+      "src/labflybain/atomic_facts_v4.py": "c78c6b71ee1a24eafe5211dd033f9868493462876d9d6d58dc60532e0c6ed6b7",
+      "src/labflybain/workforce_scope_v4.py": "f8832aaa28c28a3cd3106cb468288f55fbdd4ea5336f6176cf15dafb804e510b",
+      "src/labflybain/workforce_scope_policy_v4.json": "035398f5e4de5f61dedf414d7accbbbffded6fe479e2470dbd49c517d8964042",
+      "experiments/LAB-001-market-loom/atomic_casebook_probe_v4.py": "a0d4526a1d09f14e18fd2933f3d96ada5cfda9faf9d967fe7a9c3bba0fde1cb6",
+      "experiments/LAB-001-market-loom/workforce_scope_probe_v4.py": "4e1c07b6678edffa536d53ebc3b6f6a50dbdb957f60c4831621ff90e3a6a228b",
+      "tests/test_workforce_scope_v4.py": "620ed2ab04fd7326332a790eb40e2722c125c0c4790ca43d6098612182eae293",
+      "tests/test_workforce_scope_probe_v4.py": "e0de534d71097c3ffdccfc87855c02164e34a11bc3d54997b58ec144b9072da8",
+      ".gitattributes": "ffafd306d14374512c56fe4303303ca1f858bd20cd0cc55c2163e7f2f7269e50",
+      "experiments/LAB-001-market-loom/ATOMIC_QUALIFICATION_V4.md": "2a49423aacf67986d7b74926f0f951c1107775f423ebe04c703d20d846740852",
+      "experiments/LAB-001-market-loom/WORKFORCE_SCOPE_V4.md": "885b5ebb6b482e760030b6e959e74c145f6e5a2d9e5050517a0535ce65852c25"
+    },
+    "casebook_results": "atomic-shadow-v4/d068-workforce-qualified2/summary.json",
+    "casebook_results_sha256": "cfe3d73cacbd25e8421c249bfb2a228a8592549ef85a1a5c5cbfd0f205e537bf",
+    "closed_output_checks": {
+      "PASS": 120,
+      "FAIL": 0
+    },
+    "narrow_identity_checks": {
+      "PASS": 10,
+      "FAIL": 0
+    },
+    "qualified_api_raw_matches_diagnostic": true,
+    "real_positive_witnesses": 1,
+    "real_frozen_records": 9,
+    "targeted_tests_passed": 114,
+    "review_limits": "Context-exposed AI code/entailment review. One real positive witness; no real positive known-occurrence rewrite. Identity positives synthetic explicit-round controls. Not blind/human gold/unseen/coverage/population precision/usable angles.",
+    "next_action": "Verify immutable narrow bundle first. Use its A/B/C evidence/guard/freeze template for a separately bounded second scope and freeze new controls before edits; never tune extractor and mechanisms together.",
     "count_or_coverage_promotion": false,
     "new_full_code_fly_replays": 0,
-    "new_matrix_regressions": 0
+    "new_matrix_regressions": 0,
+    "usable_angle_count": null
+  },
+  "assessment_history": [
+    {
+      "decision": "D-067",
+      "date": "2026-10-04",
+      "kind": "frozen_closed_casebook_plus_quantity_shadow_review",
+      "source_sha256": {
+        "src/labflybain/atomic_facts_v4.py": "1bd731613f1d1aaf4b7c08a927bcb83b07e05720a8151eebc37efc7b4970dc53",
+        "src/labflybain/angle_graph_v4.py": "3d0511316e587c30d5572bb4ebffc2cfc96a4b29511f73345c4c9d051ef1882b",
+        "experiments/LAB-001-market-loom/atomic_casebook_probe_v4.py": "a0d4526a1d09f14e18fd2933f3d96ada5cfda9faf9d967fe7a9c3bba0fde1cb6",
+        "experiments/LAB-001-market-loom/atomic_probe_v4.py": "c924953ee6845f3d026a058a7fd41d109c09ba754530c0b2d09faeaaa6cb2274"
+      },
+      "casebook_results": "atomic-shadow-v4/d067-casebook-v2-quantity1/summary.json",
+      "casebook_results_sha256": "3c08c7d7db53baeff6fe8a41cbcb1ad3764aaf1dba24a68931c9c343a4b4a64b",
+      "closed_output_checks": {
+        "PASS": 66,
+        "FAIL": 0
+      },
+      "identity_diagnostic_checks": {
+        "PASS": 7,
+        "FAIL": 2,
+        "UNRESOLVED": 2
+      },
+      "real_shadow": "atomic-shadow-v4/d067-quantity-shadow2",
+      "quantity_review": "atomic-shadow-v4/d067-quantity-review2/results.json",
+      "quantity_review_sha256": "ec1d8d9dcd515505379b71eb7848bd2211a550a5794325ecd441bab622567184",
+      "dimensions": {
+        "A": {
+          "status": "UNRESOLVED",
+          "quantity_subcheck": "66_closed_cases_pass_pending_other_scope_qualification",
+          "unresolved": [
+            "class_boundary_and_catalyst_coverage",
+            "unqualified_grammar_outside_frozen_controls",
+            "supported_scope_bundle_missing"
+          ]
+        },
+        "B": {
+          "status": "FAIL",
+          "scope": "provisional_identity_controls_not_full_qualification",
+          "blockers": [
+            "positive_nonmarket_rewrite_group_fails",
+            "explicit_different_sessions_collapse_in_proxy",
+            "unknown_and_common_session_groups_unresolved",
+            "common_event_link_implementation_unqualified"
+          ]
+        },
+        "C": {
+          "status": "UNRESOLVED",
+          "closed_frozen_case_check": "PASS_66_required_and_extra_outputs",
+          "unresolved": [
+            "per_scope_real_entailment_and_negative_safety_qualification_missing"
+          ]
+        },
+        "D": {
+          "status": "PASS",
+          "scope": "inventory_and_policy_only",
+          "SUPPORTED": 0,
+          "PARTIAL": 9,
+          "UNSUPPORTED": 3
+        }
+      },
+      "qualified_scopes": [],
+      "consumer_allowlist_implemented": false,
+      "extractor_qualified": false,
+      "extractor_frozen": false,
+      "next_action": "B identity/session and C scope controls; qualify narrow scope with witnesses, then tested fail-closed allowlist and dependency/config freeze before mechanism",
+      "count_or_coverage_promotion": false,
+      "new_full_code_fly_replays": 0,
+      "new_matrix_regressions": 0
+    }
+  ],
+  "narrow_scope_casebook_manifest": {
+    "artifact": "atomic-shadow-v4/d068-workforce-casebook-v2/freeze-manifest.json",
+    "sha256": "ae51adf1628ecc78a3d5ece0cca3158092f44b5439b0e8948591e65900d20fbe"
   }
 }
