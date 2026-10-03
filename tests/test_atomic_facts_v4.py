@@ -1,6 +1,7 @@
 from __future__ import annotations
 import hashlib
 import unittest
+from unittest.mock import patch
 from labflybain.atomic_facts_v4 import extract_atomic_facts, AtomicFactIndex
 from labflybain.code_angles_v4 import CodeAnglesV4
 from labflybain.fly_angles_v4 import FlyAnglesV4
@@ -98,5 +99,150 @@ class AtomicFactsV4Tests(unittest.TestCase):
             result=engine.process_tick({'tick_id':tick,'observed_at_utc':tick,'final_chunk':True,'records':[raw]})
             self.assertGreaterEqual(len(engine.graph.atomic_index.facts),2)
             self.assertEqual(result['discoveries'],[])
+
+    def test_nominal_release_and_foreign_subjects_do_not_create_facts(self):
+        for title in [
+            "Acme's upcoming browser release could be useful",
+            "A performer returns with Acme's latest release Orion",
+            'Acme rival launches a new browser',
+            'Acme supplier revenue rises 10%',
+            'Acme shares cut across investor opinions',
+            'Acme strong outlook and weak rivals',
+            'Acme will release a new browser',
+            'Acme does not launch a new browser',
+            'Will Acme launch a browser?',
+            'Acme launches nothing for software users',
+            'Acme releases no new browser',
+            'If Acme releases a browser, rivals may suffer',
+            'Analysts expect Acme releases a browser',
+            'Rumors: Acme launches a new browser',
+        ]:
+            self.assertEqual(facts(title),(),title)
+
+    def test_evidence_bindings_are_local_literal_spans(self):
+        title='Acme (NYSE:ACME) releases Q1 2025 earnings guidance'
+        result=facts(title)
+        self.assertEqual(len(result),1)
+        fact=result[0]
+        self.assertEqual(fact.fact_class,'FORECAST_EXPECTATION')
+        self.assertEqual(fact.period,'Q1 2025')
+        self.assertEqual(fact.object_text,'guidance')
+        self.assertEqual(fact.direction,0)
+        for evidence in fact.bindings.values():
+            self.assertEqual(title[evidence.start:evidence.end],evidence.text)
+        self.assertEqual(fact.bindings['subject'].text,'Acme')
+        self.assertEqual(fact.bindings['predicate'].text,'releases')
+
+    def test_product_object_and_scope_are_separate(self):
+        fact=facts('Acme rolls out a new browser for ARM devices')[0]
+        self.assertEqual(fact.fact_class,'PRODUCT_CHANGE')
+        self.assertIsNone(fact.metric)
+        self.assertEqual(fact.object_text,'a new browser')
+        self.assertEqual(fact.scope_text,'for ARM devices')
+        self.assertNotIn('metric',fact.bindings)
+
+    def test_positive_sentiment_cannot_reverse_bound_financial_direction(self):
+        fact=facts('Acme revenue falls 5% despite strong demand')[0]
+        self.assertEqual(fact.direction,-1)
+        self.assertEqual(fact.metric,'revenue')
+        self.assertIsNone(fact.object_text)
+
+    def test_workforce_quantity_is_not_a_year(self):
+        fact=facts('Acme cuts 2024 jobs')[0]
+        self.assertEqual(fact.fact_class,'WORKFORCE')
+        self.assertEqual(fact.direction,-1)
+        self.assertIsNone(fact.period)
+        self.assertEqual(fact.quantities,('2024',))
+        self.assertEqual(fact.object_text,'jobs')
+
+    def test_unverified_market_session_stays_unknown_and_phase_is_separate(self):
+        index=AtomicFactIndex()
+        index.ingest(facts('Acme shares fall 3% premarket',1))
+        index.ingest(facts('Acme stocks decline 7% after-hours',2))
+        self.assertEqual(len(index.clusters),2)
+        self.assertEqual({f.temporal_phase for f in index.facts.values()},{'premarket','after-hours'})
+        self.assertTrue(all(f.market_session is None for f in index.facts.values()))
+
+    def test_catalyst_cannot_be_taken_from_a_later_unrelated_clause(self):
+        result=facts('Acme shares fall and Contoso shares rise after sales surprise',actors=('Acme','Contoso'))
+        self.assertEqual(result[0].catalyst_spans,())
+        self.assertEqual(result[1].catalyst_spans,('after sales surprise',))
+        result=facts('Acme shares fall after weak demand and Contoso releases a browser',actors=('Acme','Contoso'))
+        self.assertEqual(result[0].catalyst_spans,('after weak demand',))
+
+    def test_publisher_rewrites_keep_reaction_versions_and_forecast_distinct(self):
+        index=AtomicFactIndex()
+        index.ingest(facts('Acme cuts revenue outlook and shares fall 3% after weak demand',1))
+        index.ingest(facts('Acme stock plunges 7% after weak demand',2))
+        reactions=[f for f in index.facts.values() if f.fact_class=='MARKET_REACTION']
+        self.assertEqual(len(reactions),2)
+        self.assertEqual(len({f.event_identity for f in reactions}),1)
+        self.assertEqual(sum(f.fact_class=='FORECAST_EXPECTATION' for f in index.facts.values()),1)
+        self.assertEqual(len(index.cluster_rows()),2)
+
+    def test_subject_cannot_be_inherited_across_unvalidated_coordination(self):
+        self.assertEqual(facts('Acme discusses suppliers and revenue rises'),())
+
+    def test_joint_subjects_cannot_be_reduced_to_last_company(self):
+        for connector in [' and ',' or ',' & ', ', ', '/', ' versus ']:
+            self.assertEqual(facts('Acme'+connector+'Contoso revenue rises',actors=('Acme','Contoso')),())
+        result=facts('Acme revenue falls and Contoso revenue rises',actors=('Acme','Contoso'))
+        self.assertEqual([(f.subject,f.direction) for f in result],[('Acme',-1),('Contoso',1)])
+
+    def test_secondary_financial_values_use_validated_ellipsis_only(self):
+        result=facts('Acme reports revenue of $3 bn in Q1, profit reaches $1 bn')
+        self.assertEqual(len(result),2)
+        self.assertEqual([(f.subject,f.metric) for f in result],[('Acme','revenue'),('Acme','profit')])
+        self.assertEqual(result[1].quantities,('$1 bn',))
+        self.assertIsNone(result[1].period)
+        self.assertEqual(facts('Acme discusses costs, profit reaches $1 bn'),())
+        self.assertEqual(len(facts('Acme reports revenue of $3 bn, suppliers profit reaches $1 bn')),1)
+
+    def test_estimate_comparison_is_not_metric_direction(self):
+        result=facts('Acme posts earnings results, misses estimates by $0.05 EPS')
+        self.assertEqual(len(result),2)
+        self.assertEqual(result[1].fact_class,'EXPECTATION_COMPARISON')
+        self.assertEqual(result[1].comparison_status,'BELOW')
+        self.assertEqual(result[1].direction,0)
+        self.assertIsNone(result[1].metric)
+        self.assertEqual(result[1].object_text,'estimates')
+        self.assertEqual(result[1].quantities,('$0.05',))
+        fact=facts('Acme sales fall short of estimates')[0]
+        self.assertEqual(fact.fact_class,'EXPECTATION_COMPARISON')
+        self.assertEqual(fact.metric,'sales')
+        self.assertEqual(fact.direction,0)
+        self.assertEqual(fact.comparison_status,'BELOW')
+
+    def test_no_causal_subject_inheritance_from_a_market_reaction(self):
+        result=facts('Acme shares plunge as sales fall short of estimates')
+        self.assertEqual([f.fact_class for f in result],['MARKET_REACTION'])
+        self.assertEqual(result[0].catalyst_spans,('as sales fall short of estimates',))
+
+    def test_contrast_context_is_preserved_without_inventing_causality(self):
+        index=AtomicFactIndex()
+        index.ingest(facts('Acme shares fall despite a Contoso deal',1,actors=('Acme','Contoso')))
+        index.ingest(facts('Acme stock drops although Contoso demand rises',2,actors=('Acme','Contoso')))
+        reactions=[f for f in index.facts.values() if f.fact_class=='MARKET_REACTION']
+        self.assertEqual(len(reactions),2)
+        self.assertEqual(len({f.event_identity for f in reactions}),1)
+        self.assertTrue(all(f.evidence_span in {'shares fall','stock drops'} for f in reactions))
+        self.assertTrue(all(f.catalyst_spans==() for f in reactions))
+        self.assertEqual(len(index.cluster_rows()[0]['context_annotations']),2)
+
+    def test_shadow_facts_do_not_supply_candidate_features(self):
+        tick='2024-01-01T12:00:00Z'
+        titles=['Intel cuts revenue outlook and shares fall 8%','Intel reports earnings results']
+        rows=[{'record_id':hashlib.sha256(str(i).encode()).hexdigest(),'observed_at_utc':tick,
+               'source':'news.example','title':title,'url':'https://news.example/'+str(i),'text':None}
+              for i,title in enumerate(titles)]
+        payload={'tick_id':tick,'observed_at_utc':tick,'final_chunk':True,'records':rows}
+        for engine_type in [CodeAnglesV4,FlyAnglesV4]:
+            enabled=engine_type();normal=enabled.process_tick(payload)
+            with patch('labflybain.angle_graph_v4.extract_atomic_facts',return_value=()):
+                disabled=engine_type();shadow_off=disabled.process_tick(payload)
+            self.assertEqual(normal['discoveries'],shadow_off['discoveries'])
+            self.assertEqual(set(enabled.graph.candidates),set(disabled.graph.candidates))
+            self.assertGreater(len(enabled.graph.atomic_index.facts),0)
+            self.assertEqual(len(disabled.graph.atomic_index.facts),0)
 
 if __name__=='__main__':unittest.main()

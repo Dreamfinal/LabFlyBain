@@ -4,7 +4,7 @@ lab: LabFlyBain
 active_experiment: LAB-001-market-loom
 state_id: S10
 state: LAB_READY
-status: d064_raw_v4_quality_diagnosed_internal_atomic_scaffold
+status: d065_atomic_shadow_binding_improved_qualification_unresolved
 last_updated: 2026-10-04
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -12,7 +12,7 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # สถานะปัจจุบัน
 
-Codex รับช่วงจาก cd662d7 ทำ mandatory startup, fetch และยืนยัน clean main == origin/main ก่อนแก้. Active route คือ **Raw EventGraph V4**, S10 development บนข่าวเดิม 686 records. อ่าน [journal D-064](journal/2026-10-04-d064-raw-v4-quality-checkpoint.md) และ [ข้อเสนอ AtomicFact](experiments/LAB-001-market-loom/ATOMIC_FACT_PROPOSAL_V4.md) ต่อจาก D-063/handoff เดิม.
+Active route คือ **Raw EventGraph V4**, S10 development บนข่าวเดิม 686 records. ล่าสุด D-065 ต่อจาก clean 9d1f7fd ทำ Atomic shadow field binding/qualification โดยยังไม่เปิด semantic consumer. อ่าน [journal D-065](journal/2026-10-04-d065-atomic-shadow-qualification.md), [qualification checklist](experiments/LAB-001-market-loom/ATOMIC_QUALIFICATION_V4.md), [AtomicFact plan](experiments/LAB-001-market-loom/ATOMIC_FACT_PROPOSAL_V4.md) และ [D-064 full-replay history](journal/2026-10-04-d064-raw-v4-quality-checkpoint.md).
 
 news-matrix-v11 เป็นครูฝึก/regression หลัง replay เท่านั้น ห้ามส่ง question/regex/lens/hypothesis/expected answer เข้า runtime. Luna/native/API/holdout ยังพัก; ไม่ใช่ยก 3 หรือ unseen benchmark.
 
@@ -29,12 +29,12 @@ Code/Fly ใช้ EventGraphV4 ร่วมเป็น development scaffold �
 - ตรวจ preserved V4 artifacts 1,762 files รวม r1..r4 และพบถึง r8/current1/channel1; graph snapshot ทุก raw trial เดิมต่างจาก cd662d7. ไม่ overwrite/delete; hash audit หลังงานตรงครบ.
 - Fresh baseline *-raw-v4-codex-d064-baseline1: 40/686 ทั้งคู่, 220 events / 2,608 edges / 3,115 candidates; emitted IDs 1,692/1,692, max record reuse 24.
 - จูน generic guard เรื่อง actor-only product/content bridge, comparison/conditional tutorial และ numeric/passive ownership parsing. ไม่เพิ่ม generator, ไม่ปรับ cap24, ไม่ copy matrix answers.
-- ล่าสุด code-raw-v4-codex-d064-atomic4 / fly-raw-v4-codex-d064-atomic4: 40/686, 218 legacy title-events / 2,333 edges / 2,807 candidates; emitted IDs **1,554/1,555**, pair 1,323/1,323, multi-event 231/232; อ้าง 210 raw IDs/ตัว; max reuse 24. ไม่ใช่ usable count.
-- AtomicFact foundation เก็บ literal spans, bound predicate/metric, version/catalyst annotations เป็น diagnostic ภายใน: **24 fact versions / 18 diagnostic clusters จาก 24 records**. Coverage แคบและยังไม่เปลี่ยน candidate machinery; cluster ตาม availability-day เป็น proxy ไม่ใช่ verified market session. ยังไม่แก้ semantic discovery ด้วยชั้นนี้.
-- Runtime-read audits ของ fresh replay ไม่พบ/ไม่อนุญาต matrix reads. ตรวจ 240 round commits ของ baseline/quality และ 80 ของ atomic4 พร้อม source snapshots, two-record/two-headline guard และ preserved artifact hashes. atomic2/atomic3 เก็บไว้ก่อนแก้ review findings.
-- Baseline sample 100 actual representatives/player: root AI opinion 11 PASS / 15 DUPLICATE / 74 REJECT แต่ละตัว. Latest sample 40 signatures มี Code 39/Fly 40 actual cards: **4 PASS / 2 DUPLICATE / 33 REJECT** และ **4/2/34**. Samples ต่างกัน/stratified; ห้าม extrapolate หรืออ้าง quality improvement/full PASS.
-- Latest post-run 40-PASS regression: same-card headline-anchor sets Code 24/40, Fly 18/40; anchor recovery ไม่ใช่ relation/question PASS. Baseline 26/19. Miss categories แยกใน artifacts; ไม่ถือทุก miss เป็น bug.
-- Targeted tests ล่าสุด 53/53 ผ่าน; ไม่อ้าง full repository suite. quality_probe_v4 เก็บการ์ดจริงแต่ละ player แล้ว. atomic4 ใช้ root opinion เดิมหลังตรวจ actual card objects ทุก field เท่ากับ quality2; ไม่อ้าง fresh/blind editorial review.
+- Last full source/replays ที่ **9d1f7fd**, code/fly-raw-v4-codex-d064-atomic4: 40/686, 218 legacy title-events / 2,333 edges / 2,807 candidates; emitted IDs **1,554/1,555**, pair 1,323/1,323, multi-event 231/232; อ้าง 210 raw IDs/ตัว; max reuse 24. ไม่ใช่ usable count และไม่ใช่ผล full ของ source D-065.
+- D-064 Atomic foundation เคยได้24 facts/18clusters/24records. D-065เพิ่ม per-field literal provenance, object/scope/instrument/unknown session, tighter subject/negative guards, catalyst/contrast preservation และ generic financial secondary/comparison facts. ไม่ใช้เพิ่มfactcountเป็นtarget.
+- D-065ตรึง real-news sample46 distinct titles/8 lexical strata ก่อนแก้. Latest `artifacts/atomic-shadow-v4/d065-shadow4` diagnostic scan686: **17 fact versions/11 diagnostic clusters/13records**; sample7 factsจาก5/46records. AI field-review17facts:15field-clean,1class caveat,1partial catalyst recall; ไม่พบ false bound fields ในชุดที่review แต่ coverage/identityยังไม่qualified. ไม่ใช่ precisionทั้งชุดหรือusableangles.
+- D-064 runtime-read audits/320 audited round commitsและsource snapshotsเก็บตามเดิม. D-065 shadow CLI auditไม่พบmatrix reads;ไม่มี Code/Fly full replayใหม่หรือ matrix regressionใหม่. Guardเป็นCPython open ไม่ครอบคลุมOS/native/programmatic run.
+- Last angle sample D-06440 signatures/Code39Fly40cards: **4 PASS / 2 DUP / 33 REJECT**, **4/2/34** เป็น root AI opinion. Last post-run headline-anchor regression Code24/40Fly18/40ไม่ใช่ relation/question PASS. ไม่ extrapolate/force40/40; missอาจintentional. ผลเดิมไม่รับรองsemanticqualityของsourceใหม่.
+- Targeted testsล่าสุด **71/71** ผ่าน;ไม่อ้าง full repository suite. Synthetic shadow-on/off candidate/discovery invarianceผ่านทั้งสองระบบ. Field review3ใช้กับshadow4หลังตรวจactualfact/sampleobjectsทุกfieldเท่ากัน;ไม่อ้างblind/human goldหรือsemanticreviewใหม่.
 
 รายละเอียด/commands/source hashes/เวลา/ตัวอย่าง/ข้อจำกัดอยู่ journal และ external artifacts. Full editorial review ยังไม่ทำเพราะ sample แสดงว่า quality ยังไม่นิ่ง; **687 ยังไม่พิสูจน์**.
 
@@ -44,8 +44,8 @@ Market recaps ยังแตกเป็น title-events หลายตัว,
 
 เจ้าของส่งคำแนะนำ GPT และ **อนุมัติ AtomicFact เป็นโครงสร้างภายในโดยคงอย่างน้อย 2 raw records / 2 พาดหัวต่างกันต่อมุม**. หลาย facts จากพาดหัวเดียวห้ามแทนเงื่อนไขสองข่าว. Single-headline angle เก็บ diagnostic/ข้อเสนอเท่านั้นจนออก decision ใหม่. ไม่เปลี่ยน contract/schema/validator. แผน staged อยู่ ATOMIC_FACT_PROPOSAL_V4.md.
 
-1. ขยาย conservative atomic extraction/subject-period-instrument binding และ event identity ด้วย synthetic counterexamples; แยก session/unknown และ catalyst facts ให้ชัดก่อนใช้ cluster ใน semantic discovery. Foundation ปัจจุบันเป็น diagnostic เท่านั้น.
-2. พัฒนา structured mechanism/verification target → drop-one novelty ตาม proposal ภายใต้ two-news gate; ไม่ขยาย combinations และไม่จูน cap จากจำนวน.
-3. Fresh audited 40/686 cap24 ชื่อใหม่, sample actual cards, ตรวจ false positives/duplicates/hubs แล้ว post-run regression; แยก intentional miss/bug/unresolved ด้วยเหตุผล.
+1. คง **SHADOW_ONLY**. ใช้ frozen46 sample/reviewer miss categoriesและgeneric syntheticsแก้asserted subject/predicate/object/period coverage; qualify nonmarket rewrite/session/catalyst identities. Literal/negative checksผ่านไม่เท่ากับpromotion: unknownsession, class boundaryและabsent/unsupportedclassesยังunresolved. ห้ามส่งreviewlabels/matrixเข้าextractor.
+2. เมื่อextractor/identityผ่านครบจึง structured mechanism_family/source_fact_ids/affected_party/decision_variable/verification_target/relation_status ก่อนrender. Generic “เกี่ยวกันไหม” ไม่ผ่าน. จากนั้น structural drop-oneเทียบกลไก/party/decision/phase/contradiction;roleใหม่หรือwordingอย่างเดียวไม่ใช่novelty.
+3. ใช้ tests+shadow sampleระหว่างจูน ไม่full replayทุกการแก้เล็ก. เมื่อcoherent semantic checkpointพร้อมจึง fresh audited40/686cap24ชื่อใหม่ →actualcards/false positives/duplicates/hubs→separatepost-runregression. แยกintentionalmiss/bug/unresolvedด้วยเหตุผล.
 4. เมื่อคุณภาพเริ่มนิ่ง จึง review ทุก ID ที่จะนับ พร้อม semantic duplicate references ภายในแต่ละ player และสรุป distinct relationships → angles/relationship → PASS. ห้ามใช้ signature representatives/evidence-set count แทน.
 5. Luna/holdout คงพักจนผ่าน gate. Formal experimental question ต้องขอ owner ก่อนเปลี่ยนความหมายของ contestant.
