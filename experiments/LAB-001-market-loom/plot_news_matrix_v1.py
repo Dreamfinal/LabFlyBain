@@ -11,12 +11,17 @@ DEST = WORKSPACE/f'artifacts/news-matrix-v{parser.parse_args().version}'
 data = json.loads((DEST/'matrix.json').read_text(encoding='utf-8'))
 font_path = 'C:/Windows/Fonts/tahoma.ttf'
 font = lambda n: ImageFont.truetype(font_path,n)
-image = Image.new('RGB',(1550,1040),'#f7f8fa')
+left,top,cw,rh = 345,165,96,62
+legend_y=top+len(data['rows'])*rh+28
+height=max(1040,legend_y+((len(data['columns'])+2)//3)*34+95)
+image = Image.new('RGB',(max(1550,left+len(data['columns'])*cw+40),height),'#f7f8fa')
 draw = ImageDraw.Draw(image)
 draw.text((40,25),'โพยจับความสัมพันธ์จากข่าว 686 ชิ้น',font=font(38),fill='#183047')
 draw.text((40,86),'ตัวเลข = พาดหัวไม่ซ้ำที่พบเรื่องและประเด็นร่วมกัน • ยังไม่ใช่จำนวนมุมข่าวที่ผ่าน',font=font(25),fill='#445366')
-left,top,cw,rh = 345,165,96,62
-short = ['งบ','หุ้น','ลูกค้า','ผลิต','กฎ','เทค','พันธมิตร','งาน','เชื่อมั่น','ข้อมูล','ประเทศ','สื่อ']
+short_labels=dict(zip(['finance','market','customers','supply','regulation','technology','partners','workers','reliability','privacy','geography','content'],
+                      ['งบ','หุ้น','ลูกค้า','ผลิต','กฎ','เทค','พันธมิตร','งาน','เชื่อมั่น','ข้อมูล','ประเทศ','สื่อ']))
+short_labels.update(community='ชุมชน',education='ศึกษา',energy='พลังงาน')
+short = [short_labels.get(c['id'],c['label']) for c in data['columns']]
 for i,label in enumerate(short):
     draw.text((left+i*cw+cw/2,top-40),label,anchor='mm',font=font(22),fill='#23364b')
 maximum = max(c['unique_titles'] for c in data['cells'])
@@ -31,11 +36,10 @@ for ri,row in enumerate(data['rows']):
         x=left+ci*cw
         draw.rectangle((x+2,y+2,x+cw-2,y+rh-2),fill=color)
         draw.text((x+cw/2,y+rh/2),str(count) if count else '—',anchor='mm',font=font(27),fill='#ffffff' if ratio>.55 else '#23435a')
-legend_y=top+10*rh+28
 for i,col in enumerate(data['columns']):
     x=40+(i%3)*490
     y=legend_y+(i//3)*34
     draw.text((x,y),short[i]+' = '+col['label'],font=font(22),fill='#445366')
-draw.text((40,1000),'ช่องว่าง = ยังไม่พบพาดหัวรองรับในชุดนี้ | มุมต้องมีเหตุการณ์ต่างกันและคำถามเฉพาะก่อนส่ง บก.',font=font(23),fill='#23364b')
+draw.text((40,height-40),'ช่องว่าง = ยังไม่พบพาดหัวรองรับในชุดนี้ | มุมต้องมีเหตุการณ์ต่างกันและคำถามเฉพาะก่อนส่ง บก.',font=font(23),fill='#23364b')
 image.save(DEST/'matrix.png')
 print(DEST/'matrix.png')

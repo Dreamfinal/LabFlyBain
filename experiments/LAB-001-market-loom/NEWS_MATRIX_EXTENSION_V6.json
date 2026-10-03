@@ -1,0 +1,450 @@
+{
+  "version": 6,
+  "scope": "Owner-authorized shared semantic preparation on known development; additional taxonomy coverage is not matched-news or angle count.",
+  "rows": [
+    {
+      "id": "entertainment",
+      "label": "สื่อ / ภาพยนตร์รวม",
+      "pattern": "movies?|film|theaters|marvel|star wars|avengers|daredevil|thrawn|grammy|choir"
+    },
+    {
+      "id": "device-ecosystem",
+      "label": "PC / Android / จอภาพ",
+      "pattern": "windows on arm|linux|webcam|ultra hdr|android apps|nebula|capsule 3|mars 3|100.inch tv"
+    },
+    {
+      "id": "society",
+      "label": "สังคม / ครอบครัว",
+      "pattern": "couples.*divorce|brink of divorce"
+    },
+    {
+      "id": "travel-search",
+      "label": "เดินทาง / ค้นหาเที่ยวบิน",
+      "pattern": "kayak|points path|google flights"
+    },
+    {
+      "id": "tech-industry",
+      "label": "อุตสาหกรรมเทค / ภาพรวม",
+      "pattern": "\\bbig tech\\b|tech.*media.*(?:job cuts|layoffs)|media.*layoffs|tech layoffs"
+    }
+  ],
+  "columns": [
+    {
+      "id": "community",
+      "label": "ชุมชน / เหตุในพื้นที่",
+      "pattern": "\\b(?:arson|charges?|shoot\\w*|horse|buggy|crash\\w*|toddler|diaper|revolver|gun|deputies|couples|divorce)\\b|parking lot|medical emergency"
+    },
+    {
+      "id": "education",
+      "label": "การศึกษา / ทักษะ",
+      "pattern": "schools?|education|students?|training|inventors|hall of fame|innovators|problem.solvers"
+    },
+    {
+      "id": "energy",
+      "label": "พลังงาน / สิ่งแวดล้อม",
+      "pattern": "natural gas|hot water|burn pit|soil|energy|emissions"
+    }
+  ],
+  "row_pattern_additions": {
+    "google": "\\bandroid\\b|windows on arm|points path|nebula|capsule 3|mars 3",
+    "disney": "young woman.*sea|country bear|magic kingdom|princess tiana|tiana.*bayou adventure"
+  },
+  "column_pattern_additions": {
+    "market": "tumbles?|fall[; ,]|rises?|rally|s&p|futures|premarket|wall street|options activity|stock position|shareholder|\\b(?:falls|climbs|movers)\\b",
+    "customers": "\\bfly\\b|flights?|jets?|seats?|how to tell|how to know|foldable|shopping|shoppers?|sale|discount|% off|under \\$|slashed|points path",
+    "technology": "redesign|thermometer|cameras?|hdr|webcam|open.source linux|power tool|mirror|luggage|sideload|windows on arm|projectors?|renders|pixel 9|\\b(?:apps?|bard|messages|datacenter|desktop|motherboard|satcom|seo|branding|ecosystem)\\b",
+    "workers": "laying off|cuts.*innovation lab",
+    "supply": "factories|retrofitt",
+    "regulation": "wheel|blowout|whistleblower|nlrb|unions|inspection|medical emergency|federal charge|\\b(?:suit|monopoly|antitrust)\\b",
+    "reliability": "return.*service|back in service|wheel comes|loses.*wheel|restores|tensions|737.*(?:safe|wrong)|returning.*air|flying.*boeing|boeing.*(?:fiasco|disaster|woes|troubles)|max.*back.*skies|exclude.*search results",
+    "geography": "kenya|tourism|serviceontario",
+    "content": "theaters|film|jamboree|character|sweetheart|tiara|tumblers|television|tv assets|linear assets|wish.*song|young woman.*sea|magic kingdom|streaming|netflix|\\b(?:docu|docuseries|documentary|musical|series|ice|song|games?|movies?|film|thrawn|avengers|marvel|star wars|lorcana|lightsaber|star|doodle)\\b|disney.*charity|charity.*disney",
+    "finance": "\\b(?:loss|losses)\\b"
+  },
+  "lens_pattern_overrides": {
+    "intel-manufacturing": [
+      "(?:intel.*umc|umc.*intel).*(?:join forces|12.nanometer|12.nm)",
+      "lunar lake.*samsung|samsung.*(?:lunar lake|lpddr5x)"
+    ]
+  },
+  "lenses": [
+    {
+      "lens_id": "google-crypto-ad-readiness",
+      "row": "google",
+      "column": "reliability",
+      "writer_question": "Google เตรียมอนุญาตโฆษณาคริปโต ขณะที่มีข่าวผู้ลงโฆษณาเข้า Google Ads ไม่ได้ ปัญหานี้มีขอบเขตใดและกระทบการเตรียมแคมเปญหรือไม่?",
+      "relationship_kind": "POSSIBLE_LINK",
+      "relationship_hypothesis": "การเปิดหมวดโฆษณาคริปโตและข่าวปัญหาเข้าระบบอยู่ในกระบวนการโฆษณาของ Google เดียวกัน แต่ยังไม่รู้ว่าปัญหาครอบคลุมผู้ลงโฆษณาคริปโตหรือช่วงเปิดหมวดนั้นหรือไม่",
+      "affected_parties": "ผู้ลงโฆษณาคริปโตและเอเจนซีที่เตรียมแคมเปญ",
+      "why_newsworthy": "ต้องแยกสิทธิลงโฆษณาจากความพร้อมเข้าระบบและตรวจเวลา/ขอบเขตของปัญหาก่อนวางแผนแคมเปญ",
+      "new_question_distinction_th": "ต่างจากมุม Incognito และ Chrome ซึ่งถามข้อมูลผู้ใช้ มุมนี้ถามความพร้อมปฏิบัติการของผู้ลงโฆษณา",
+      "fact_patterns": [
+        {
+          "role": "fact_1",
+          "pattern": "google.*(?:crypto ads|bitcoin etfs.*ads)"
+        },
+        {
+          "role": "fact_2",
+          "pattern": "advertisers.*unable.*access.*google ads"
+        }
+      ]
+    },
+    {
+      "lens_id": "google-ai-investment-open-access",
+      "row": "google",
+      "column": "regulation",
+      "writer_question": "เมื่อ FTC ตรวจการลงทุน AI ของบริษัทใหญ่ โครงการ Google Cloud–Hugging Face มีโครงสร้างการเข้าถึงและการลงทุนต่างจากรูปแบบที่ถูกตรวจอย่างไร?",
+      "relationship_kind": "POSSIBLE_LINK",
+      "relationship_hypothesis": "ข่าว FTC ดูการลงทุน AI กับการร่วมงานเพื่อ open-source AI ทำให้ต้องแยกความร่วมมือด้านการเข้าถึงออกจากการลงทุน ไม่ยืนยันว่า Hugging Face อยู่ในขอบเขตการสอบสวน",
+      "affected_parties": "นักพัฒนา AI และผู้ติดตามการแข่งขันแพลตฟอร์ม",
+      "why_newsworthy": "โครงสร้างการเข้าถึงและการลงทุนต่างกันอาจมีประเด็นการแข่งขันต่างกัน ต้องตรวจขอบเขตโครงการและการสอบสวนจากแหล่งต้นทาง",
+      "new_question_distinction_th": "ต่างจากมุม Cloud–Lumiere ที่ถามการเข้าถึงเครื่องมือ มุมนี้ถามการลงทุนและขอบเขตกำกับการแข่งขัน",
+      "fact_patterns": [
+        {
+          "role": "fact_1",
+          "pattern": "ftc.*(?:google|alphabet|microsoft)|(?:google|alphabet|microsoft).*ftc"
+        },
+        {
+          "role": "fact_2",
+          "pattern": "google cloud.*hugging face|hugging face.*google"
+        }
+      ]
+    },
+    {
+      "lens_id": "intel-factory-energy-expansion",
+      "row": "intel",
+      "column": "energy",
+      "writer_question": "Intel ใช้น้ำร้อนลดก๊าซในโรงงาน ขณะที่อีกข่าวกล่าวถึงการขยายโรงงานล่าช้าเพราะข้อร้องเรียน โรงงานและช่วงเวลาของสองเรื่องตรงกันหรือไม่ และเป็นข้อจำกัดคนละด้านอย่างไร?",
+      "relationship_kind": "POSSIBLE_LINK",
+      "relationship_hypothesis": "มาตรการลดใช้ก๊าซกับข้อร้องเรียนที่ทำให้ขยายโรงงานล่าช้าเป็นประเด็นพลังงานและชุมชนของกิจการโรงงานเดียวกันในระดับบริษัท แต่ยังต้องตรวจสถานที่และช่วงเวลา ไม่ยืนยันว่ามาตรการหนึ่งแก้ข้อจำกัดอีกด้านได้",
+      "affected_parties": "ทีมโรงงาน Intel ชุมชนในพื้นที่ และผู้ซื้อชิป",
+      "why_newsworthy": "การตัดสินใจด้านพลังงานกับความล่าช้าของโครงการโรงงานแตะทั้งต้นทุนการผลิตและความสัมพันธ์กับชุมชน จึงควรตรวจว่ามาตรการหนึ่งชดเชยอีกข้อจำกัดได้จริงหรือไม่",
+      "fact_patterns": [
+        {
+          "role": "fact_1",
+          "pattern": "\\bintel\\b.*(?:hot water|natural gas).*factories"
+        },
+        {
+          "role": "fact_2",
+          "pattern": "(?:\\bintel\\b.*plant expansion.*delayed|farmer.*complaints.*intel plant expansion)"
+        }
+      ],
+      "new_question_distinction_th": "ต่างจากเลนส์ Intel เดิมที่จับยอดขาย AI ผลประกอบการ หรือข้อตกลงชิป เพราะถามการเดินโรงงานและข้อจำกัดจากชุมชน"
+    },
+    {
+      "lens_id": "intel-ai-segment-allocation",
+      "row": "intel",
+      "column": "technology",
+      "writer_question": "เมื่อ Intel ระบุทั้ง PC, data center และ foundry เป็นทางไปสู่ AI ขณะที่เส้นทาง data center ยังยาก บริษัทควรจัดลำดับการลงทุนและผู้ซื้อกลุ่มใดก่อน?",
+      "relationship_kind": "POSSIBLE_LINK",
+      "relationship_hypothesis": "การประกาศใช้ AI ครอบคลุมหลายธุรกิจแต่ความยากของ data center อาจบังคับให้ Intel เลือกตลาดนำร่องแทนการกระจายทรัพยากรเท่ากัน",
+      "affected_parties": "ทีมผลิตภัณฑ์ Intel ผู้ซื้อองค์กร ลูกค้าโรงงานรับผลิต และผู้ลงทุน",
+      "why_newsworthy": "คำถามนี้เชื่อมคำประกาศกลยุทธ์กับอุปสรรคของตลาด data center โดยตรวจการเลือกตลาดและการใช้เงินลงทุน ไม่ใช่เพียงวัดยอดขาย AI",
+      "fact_patterns": [
+        {
+          "role": "fact_1",
+          "pattern": "intel.*(?:PCs, data center or foundry|capitalize on AI)"
+        },
+        {
+          "role": "fact_2",
+          "pattern": "intel.*datacenter|datacenter.*intel"
+        }
+      ],
+      "new_question_distinction_th": "ต่างจาก Intel AI gap เดิม เพราะเน้นการจัดลำดับธุรกิจและการลงทุนระหว่าง PC, data center และ foundry ไม่ใช่ยอดขายกับคู่แข่ง"
+    },
+    {
+      "lens_id": "boeing-supplier-confidence-delivery",
+      "row": "boeing",
+      "column": "supply",
+      "writer_question": "ความเชื่อมั่นของซัพพลายเออร์และผู้โดยสารที่ถดถอยเชื่อมกับคำวิจารณ์ของสายการบินและความล่าช้าการส่งมอบ Boeing อย่างไร?",
+      "relationship_kind": "POSSIBLE_LINK",
+      "relationship_hypothesis": "ความเชื่อมั่นที่ลดลงอาจทำให้ความกังวลเรื่องการส่งมอบกลายเป็นการตัดสินใจด้านซัพพลายและตารางฝูงบินของสายการบิน",
+      "affected_parties": "ผู้ส่งชิ้นส่วน Boeing สายการบิน ผู้โดยสาร และผู้วางแผนฝูงบิน",
+      "why_newsworthy": "ประเด็นนี้ตามผลจากความเชื่อมั่นไปสู่การส่งมอบและการวางแผนฝูงบิน ซึ่งต่างจากการบอกเพียงว่าบริษัทเสียชื่อเสียง",
+      "fact_patterns": [
+        {
+          "role": "fact_1",
+          "pattern": "boeing.*supplier and passenger faith"
+        },
+        {
+          "role": "fact_2",
+          "pattern": "airlines sharpen boeing criticism.*delivery delays"
+        }
+      ],
+      "new_question_distinction_th": "ต่างจาก Boeing supply เดิมที่เริ่มจากอัตราผลิตและช่องส่งมอบ เพราะเริ่มจากความเชื่อมั่นของผู้มีส่วนได้เสียและผลต่อการวางแผนส่งมอบ"
+    },
+    {
+      "lens_id": "boeing-certification-capacity",
+      "row": "boeing",
+      "column": "regulation",
+      "writer_question": "ความคืบหน้าการรับรอง MAX 10 กับข้อจำกัดการผลิต MAX กระทบการวางแผนกำลังฝูงบินของสายการบินอินเดียและลูกค้ารายใหญ่อย่างไร?",
+      "relationship_kind": "POSSIBLE_LINK",
+      "relationship_hypothesis": "การรับรองรุ่นใหม่และเพดานการผลิตเป็นคอขวดคนละจุดที่อาจทำให้กำหนดการเพิ่มฝูงบินไม่แน่นอนพร้อมกัน",
+      "affected_parties": "Avolon สายการบินอินเดีย ทีมผลิตภัณฑ์ Boeing และผู้กำกับการบิน",
+      "why_newsworthy": "การรับรอง MAX 10 เป็นเงื่อนไขตลาดระยะถัดไป ส่วนการจำกัดอัตราผลิตกระทบเครื่องที่มีอยู่ การเชื่อมสองจุดนี้ช่วยแยกความเสี่ยงด้านกฎระเบียบออกจากกำลังผลิต",
+      "fact_patterns": [
+        {
+          "role": "fact_1",
+          "pattern": "avolon.*(?:737 max 10|certification)"
+        },
+        {
+          "role": "fact_2",
+          "pattern": "restrictions on boeing 737 max manufacturing.*indian carriers"
+        }
+      ],
+      "new_question_distinction_th": "ต่างจาก Boeing supply และ geography เดิม เพราะจับการรับรองรุ่น MAX 10 กับแผนฝูงบินอินเดีย ไม่ใช่การส่งมอบจีนหรืออัตราผลิตทั่วไป"
+    },
+    {
+      "lens_id": "boeing-civil-defense-priorities",
+      "row": "boeing",
+      "column": "partners",
+      "writer_question": "Boeing ถูกเลือกในขั้นแรกของโครงการ SATCOM ขณะที่ธุรกิจ MAX มีข้อจำกัดจาก FAA พอร์ตงานและความเสี่ยงของธุรกิจสองด้านต่างกันอย่างไร?",
+      "relationship_kind": "POSSIBLE_LINK",
+      "relationship_hypothesis": "Boeing อาจมีความต่อเนื่องของงานภาครัฐขณะธุรกิจเครื่องบินพาณิชย์เผชิญการกำกับที่เข้มขึ้น ทำให้การจัดสรรความสนใจและความรับผิดชอบต่างกัน",
+      "affected_parties": "กองทัพอากาศสหรัฐ ทีมธุรกิจป้องกันประเทศ Boeing สายการบิน และ FAA",
+      "why_newsworthy": "สองข่าวเป็นการตัดสินใจคนละตลาดของบริษัทเดียวกัน จึงเปิดคำถามเรื่องการกำกับความเสี่ยงและทรัพยากรระหว่าง defense contract กับ commercial aviation",
+      "fact_patterns": [
+        {
+          "role": "fact_1",
+          "pattern": "air force picks lockheed.*boeing.*satcom"
+        },
+        {
+          "role": "fact_2",
+          "pattern": "faa.*(?:resume.*flying|planned expansion|production|manufactur|freez|halt)"
+        }
+      ],
+      "new_question_distinction_th": "ต่างจาก Boeing accountability เดิม เพราะเปรียบเทียบพอร์ต defense กับ commercial aviation และผลของกฎ FAA ต่อการจัดลำดับความเสี่ยง"
+    },
+    {
+      "lens_id": "samsung-device-stack",
+      "row": "samsung",
+      "column": "technology",
+      "writer_question": "ข่าว Chrome บน Galaxy Book แบบ Arm กับหน่วยความจำ Samsung ใน Intel Lunar Lake สะท้อนบทบาทซอฟต์แวร์และส่วนประกอบคนละแพลตฟอร์มอย่างไร ผู้ซื้อและผู้ลงทุนต้องตรวจอะไรเพิ่ม?",
+      "relationship_kind": "POSSIBLE_LINK",
+      "relationship_hypothesis": "Samsung ปรากฏในข่าวอุปกรณ์ Arm ที่รองรับเบราว์เซอร์และข่าวจัดหาหน่วยความจำแพลตฟอร์ม Intel คนละผลิตภัณฑ์ จึงตั้งคำถามถึงบทบาทในตลาดโน้ตบุ๊กหลายแพลตฟอร์มได้ ไม่สรุปข้อได้เปรียบด้านประสิทธิภาพ",
+      "affected_parties": "ทีมอุปกรณ์ Samsung ผู้ซื้อโน้ตบุ๊ก Intel ผู้ใช้ Chrome และผู้ผลิต PC",
+      "why_newsworthy": "สองข่าวแสดงอำนาจคนละชั้นของห่วงโซ่อุปกรณ์ คือหน่วยความจำที่อยู่ภายในชิปและซอฟต์แวร์ที่ผู้ใช้เห็น จึงช่วยตรวจว่าความร่วมมือสร้างผลต่อผู้ซื้ออย่างไร",
+      "fact_patterns": [
+        {
+          "role": "fact_1",
+          "pattern": "arm-powered samsung galaxy books.*native google chrome"
+        },
+        {
+          "role": "fact_2",
+          "pattern": "intel's lunar lake cpus.*samsung lpddr5x memory"
+        }
+      ],
+      "new_question_distinction_th": "ต่างจาก Samsung market partner เดิมที่ถาม Baidu กับ Wear OS เพราะเชื่อมบทบาทซอฟต์แวร์บน Galaxy Book กับการจัดหาหน่วยความจำให้แพลตฟอร์ม Intel"
+    },
+    {
+      "lens_id": "disney-immersive-capex",
+      "row": "disney",
+      "column": "technology",
+      "writer_question": "นวัตกรรม VR ของ Disney กับการปิดและปรับโฉม Country Bear Jamboree สะท้อนการลงทุนประสบการณ์ผู้ชมแบบดิจิทัลและสถานที่จริงต่างกันอย่างไร?",
+      "relationship_kind": "POSSIBLE_LINK",
+      "relationship_hypothesis": "Disney กำลังปรับพอร์ตประสบการณ์ทั้งด้วยเทคโนโลยี immersive และการเปลี่ยนเครื่องเล่นเดิม ซึ่งอาจตอบผู้ชมและต้นทุนคนละแบบ",
+      "affected_parties": "ผู้เที่ยวสวนสนุก Disney ทีมสร้างสรรค์ ผู้ดำเนินการสวนสนุก และพันธมิตร VR",
+      "why_newsworthy": "การตัดสินใจลงทุนใน VR กับการปิดปรับเครื่องเล่นมีผลต่อประสบการณ์ ค่าใช้จ่าย และเวลาคืนทุนต่างกัน จึงควรตรวจกลยุทธ์พอร์ตประสบการณ์",
+      "fact_patterns": [
+        {
+          "role": "fact_1",
+          "pattern": "disney.*invention.*vr"
+        },
+        {
+          "role": "fact_2",
+          "pattern": "country bear jamboree.*(?:close|transformation)|(?:close|transformation).*country bear jamboree"
+        }
+      ],
+      "new_question_distinction_th": "ต่างจาก Disney parks เดิมที่ถามโรงแรมกับเครื่องเล่น/การแสดง เพราะเพิ่มการเปรียบเทียบเทคโนโลยี immersive กับการแปลงเครื่องเล่นจริง"
+    },
+    {
+      "lens_id": "disney-india-rights-release",
+      "row": "disney",
+      "column": "partners",
+      "writer_question": "ข้อพิพาท Disney Star–ZEEL กับการเปิดตัวซีรีส์บน Disney Hotstar ทำให้กลยุทธ์สิทธิ์พันธมิตรและการเผยแพร่ในอินเดียต้องตรวจประเด็นใด?",
+      "relationship_kind": "POSSIBLE_LINK",
+      "relationship_hypothesis": "Disney อาจต้องบริหารทั้งความเสี่ยงสัญญาพันธมิตรที่แตกหักและการเดินหน้าคอนเทนต์ท้องถิ่นผ่านแพลตฟอร์มของตน",
+      "affected_parties": "Disney Star ZEEL ผู้ชม Disney Hotstar และผู้สร้างเนื้อหาอินเดีย",
+      "why_newsworthy": "ข่าวหนึ่งสะท้อนความเสี่ยงจากคู่สัญญา อีกข่าวสะท้อนการรักษาช่องทางคอนเทนต์ จึงช่วยตรวจว่าการเติบโตในตลาดเดียวกันพึ่งพันธมิตรและแพลตฟอร์มอย่างไร",
+      "fact_patterns": [
+        {
+          "role": "fact_1",
+          "pattern": "disney star mulls legal action against zeel.*1\\.4 bn"
+        },
+        {
+          "role": "fact_2",
+          "pattern": "disney hotstar's latest release karmma calling"
+        }
+      ],
+      "new_question_distinction_th": "ต่างจาก Disney release channel เดิมที่เปรียบเทียบโรงหนังกับ Disney+ เพราะเน้นความเสี่ยงคู่สัญญาและการรักษาคอนเทนต์ท้องถิ่นในอินเดีย"
+    },
+    {
+      "lens_id": "walmart-retail-search-controls",
+      "row": "walmart",
+      "column": "customers",
+      "writer_question": "การค้นหาแบบสร้างด้วย AI และนโยบายล็อกสินค้าของ Walmart เปลี่ยนส่วนใดของความสะดวกในการซื้อและแรงเสียดทานของลูกค้า และผู้ค้าปลีกควรวัดความแลกเปลี่ยนนี้กับสินค้ากลุ่มใด",
+      "relationship_kind": "POSSIBLE_LINK",
+      "relationship_hypothesis": "หัวข้อหนึ่งรายงานการทดสอบการค้นหาด้วย AI แบบสร้างเนื้อหา ขณะที่อีกหัวข้อรายงานการควบคุมการหยิบสินค้าที่เข้มงวดขึ้น ทั้งสองเป็นข้อเท็จจริงคนละเหตุการณ์ที่ตั้งคำถามแบบ WATCH ได้ว่าเปลี่ยนการค้นพบสินค้าและการซื้อให้เสร็จหรือไม่ โดยยังไม่สรุปว่าเหตุการณ์หนึ่งทำให้อีกเหตุการณ์เกิดขึ้น",
+      "affected_parties": "ผู้ซื้อของ Walmart พนักงานร้าน ผู้จัดหา และทีมเทคโนโลยีค้าปลีก",
+      "why_newsworthy": "การเปลี่ยนแปลงค้าปลีกที่เป็นรูปธรรมสองเรื่องแตะทั้งเส้นทางลูกค้าและการปฏิบัติงานในร้าน นักเขียนตรวจสอบขอบเขตการเปิดใช้ หมวดสินค้าที่ได้รับผล และพฤติกรรมลูกค้าก่อนสรุปผลทางธุรกิจได้",
+      "fact_patterns": [
+        {
+          "role": "fact_1",
+          "pattern": "walmart.*(?:gen ai|ai[- ]powered).*search|(?:gen ai|ai[- ]powered).*search.*walmart"
+        },
+        {
+          "role": "fact_2",
+          "pattern": "(?:walmart|customers).*\\b(?:lock|locked)\\b.*items|items.*\\b(?:lock|locked)\\b.*walmart"
+        }
+      ],
+      "new_question_distinction_th": "มุมใหม่ของ Walmart ที่ถามความต่างระหว่างนวัตกรรมค้นหาสินค้ากับแรงเสียดทานจากการล็อกสินค้าในเส้นทางซื้อ ไม่ใช่ข่าวอาชญากรรมหรือคดีแรงงานในร้าน"
+    },
+    {
+      "lens_id": "walmart-innovation-shift",
+      "row": "walmart",
+      "column": "technology",
+      "writer_question": "การลดห้องปฏิบัติการนวัตกรรมของ Walmart เกิดควบคู่กับการหันไปเน้นนวัตกรรมด้านของชำและระดับร้านหรือไม่ และหลักฐานด้านงบประมาณหรือการดำเนินงานใดจะยืนยันการเปลี่ยนจุดเน้นนี้",
+      "relationship_kind": "POSSIBLE_LINK",
+      "relationship_hypothesis": "หัวข้อหนึ่งรายงานการลดบทบาทห้องปฏิบัติการนวัตกรรม ขณะที่อีกหัวข้อรายงานการเติบโตของของชำและแนวทางนวัตกรรมใหม่ ข้อเท็จจริงที่แยกกันนี้รองรับคำถามแบบ WATCH ว่า Walmart วางทรัพยากรนวัตกรรมไว้ที่ใด โดยไม่อ้างว่าเหตุการณ์หนึ่งทำให้อีกเหตุการณ์เกิดขึ้น",
+      "affected_parties": "ทีมเทคโนโลยีของ Walmart ผู้จัดหาสินค้าของชำ ผู้ดำเนินงานร้าน และนักลงทุน",
+      "why_newsworthy": "การเปลี่ยนจุดที่องค์กรวางนวัตกรรมอาจกระทบการลงทุนเทคโนโลยีค้าปลีกและกลยุทธ์ผู้จัดหา นักเขียนควรตรวจสอบงบประมาณ โปรแกรม และลำดับเวลา เพราะพาดหัวข่าวเพียงอย่างเดียวไม่พิสูจน์การปรับโครงสร้าง",
+      "fact_patterns": [
+        {
+          "role": "fact_1",
+          "pattern": "walmart.*(?:cuts|cut).*innovation lab|innovation lab.*walmart"
+        },
+        {
+          "role": "fact_2",
+          "pattern": "(?:nationwide grocery growth|walmart.*approach to innovation|approach to innovation.*walmart)"
+        }
+      ],
+      "new_question_distinction_th": "มุมนี้ถามการจัดวางทรัพยากรนวัตกรรมระดับองค์กรกับการเติบโตค้าปลีก ต่างจากมุมค้นหา/ล็อกสินค้าและไม่ใช่การสร้างคู่ผู้มีส่วนได้เสียเพิ่มเอง"
+    },
+    {
+      "lens_id": "google-search-publisher-advertiser",
+      "row": "google",
+      "column": "partners",
+      "writer_question": "การเปลี่ยนคำแนะนำ SEO ของ Google และปัญหาการเข้าถึงของผู้ลงโฆษณากระทบเส้นทางที่ผู้เผยแพร่กับผู้ลงโฆษณาใช้เข้าถึงผู้ชมอย่างไร และแต่ละกลุ่มควรตรวจสอบอะไร",
+      "relationship_kind": "POSSIBLE_LINK",
+      "relationship_hypothesis": "คำแนะนำการค้นหาที่ Google เผยแพร่กับปัญหาการเข้าถึง Google Ads ที่มีรายงานเป็นเส้นทางเข้าถึงผู้ชมคนละแบบ ทั้งสองรองรับคำถามแบบ WATCH เรื่องการพึ่งพาของผู้เผยแพร่และผู้ลงโฆษณา โดยไม่ถือว่าเป็นเหตุการณ์เดียวกันหรือมีความสัมพันธ์เชิงเหตุผลที่พิสูจน์แล้ว",
+      "affected_parties": "ผู้เผยแพร่ ผู้ลงโฆษณา ทีมการตลาด และธุรกิจขนาดเล็ก",
+      "why_newsworthy": "การมองเห็นแบบออร์แกนิกกับการเข้าถึงโฆษณาแบบชำระเงินเป็นจุดพึ่งพาการดำเนินงานคนละด้าน นักเขียนตรวจสอบได้ว่าคำแนะนำหรือปัญหาการเข้าถึงเปลี่ยนทราฟฟิก การส่งแคมเปญ หรือทางเลือกผู้ให้บริการของธุรกิจที่ได้รับผลหรือไม่",
+      "fact_patterns": [
+        {
+          "role": "fact_1",
+          "pattern": "google.*seo.*(?:starter guide|branding)|(?:seo starter guide|branding in).*google"
+        },
+        {
+          "role": "fact_2",
+          "pattern": "(?:advertisers|advertiser).*?(?:access|unable).*google ads|google ads.*(?:access|unable)"
+        }
+      ],
+      "new_question_distinction_th": "มุมใหม่แยกเส้นทาง SEO กับการเข้าถึง Google Ads ของผู้เผยแพร่และผู้ลงโฆษณา ไม่ซ้ำกับ Chrome privacy, Assistant หรือ AI platform"
+    },
+    {
+      "lens_id": "travel-search-decisions",
+      "row": "travel-search",
+      "column": "customers",
+      "writer_question": "การกรองเครื่องบินบน Kayak และการเปรียบเทียบเงินสดกับไมล์รางวัลใน Google Flights เปลี่ยนเที่ยวบินที่นักเดินทางพิจารณาหรือไม่ และข้อมูลการจองใดจะแยกความกังวลออกจากกิจกรรมค้นหาตามปกติได้",
+      "relationship_kind": "POSSIBLE_LINK",
+      "relationship_hypothesis": "การใช้งานตัวกรอง Boeing 737 Max ที่เพิ่มขึ้นกับส่วนขยายเปรียบเทียบค่าโดยสารของ Google Flights เป็นพฤติกรรมค้นหาเที่ยวบินที่สังเกตได้คนละแบบ ทั้งสองรองรับคำถามแบบ WATCH ว่าเครื่องมือมีบทบาทต่อการเลือกเครื่องบินและราคาอย่างไร โดยไม่อ้างว่าเครื่องมือใดเปลี่ยนการจองแล้ว",
+      "affected_parties": "ผู้โดยสาร สายการบิน แพลตฟอร์มท่องเที่ยว และผู้ใช้โปรแกรมสะสมไมล์",
+      "why_newsworthy": "ตัวกรองค้นหาและการเปรียบเทียบค่าโดยสารเกิดขึ้นก่อนการตัดสินใจจองและอาจเปลี่ยนการแข่งขันเพื่อให้สายการบินถูกพิจารณา นักเขียนควรตรวจสอบตัวหาร สัดส่วนเส้นทาง และข้อมูลการเปลี่ยนจากการค้นหาเป็นการจอง",
+      "fact_patterns": [
+        {
+          "role": "fact_1",
+          "pattern": "(?:boeing|737 max).*filter.*kayak|kayak.*(?:737|max).*filter"
+        },
+        {
+          "role": "fact_2",
+          "pattern": "points path.*(?:cash|award).*google flights|google flights.*points path"
+        }
+      ],
+      "new_question_distinction_th": "หัวข้อใหม่ว่าด้วยเครื่องมือค้นหาเที่ยวบินและพฤติกรรมก่อนจอง ใช้ row ใหม่เพราะไม่ใช่ความเชื่อมั่นของ MAX 9 หรือแผนส่งมอบ Boeing"
+    },
+    {
+      "lens_id": "google-pixel-upgrade-cycle",
+      "row": "google",
+      "column": "customers",
+      "writer_question": "ผู้ซื้อ Pixel ควรชั่งน้ำหนักข่าวลือการเปลี่ยนฮาร์ดแวร์ของ Pixel 9 เทียบกับฟีเจอร์ดรอปเดือนมกราคมสำหรับเจ้าของเครื่องเดิมอย่างไร และข้อเท็จจริงด้านการรองรับหรือการอัปเกรดใดยังต้องตรวจสอบ",
+      "relationship_kind": "POSSIBLE_LINK",
+      "relationship_hypothesis": "รายงานการออกแบบ Pixel 9 กับฟีเจอร์ดรอปของ Pixel เดือนมกราคมเป็นจุดคนละช่วงในวงจรฮาร์ดแวร์และฐานผู้ใช้เดิม ทั้งสองรองรับคำถามแบบ WATCH เรื่องคุณค่าของการอัปเกรด โดยไม่ถือว่าข่าวหลุดเป็นสเปกสินค้าที่ได้รับการยืนยัน",
+      "affected_parties": "ผู้ซื้อ Pixel เจ้าของเครื่องเดิม นักพัฒนาแอป และผู้ค้าปลีกมือถือ",
+      "why_newsworthy": "ความคาดหวังด้านฮาร์ดแวร์และการสนับสนุนซอฟต์แวร์อาจมีผลต่อจังหวะการอัปเกรดและการรักษาลูกค้า นักเขียนควรแยกข่าวหลุด ฟีเจอร์ที่ประกาศแล้ว และการวางจำหน่ายจริงออกจากกัน",
+      "fact_patterns": [
+        {
+          "role": "fact_1",
+          "pattern": "pixel 9.*(?:render|leak|design)|(?:render|leak|design).*pixel 9"
+        },
+        {
+          "role": "fact_2",
+          "pattern": "(?:january).*pixel.*feature drop|pixel owners.*feature drop"
+        }
+      ],
+      "new_question_distinction_th": "มุมนี้ถามวงจรเครื่องรุ่นใหม่เทียบคุณค่าซอฟต์แวร์สำหรับเจ้าของเดิม ต่างจากมุม Pixel อัปเดตเสียหายกับแอปวัดอุณหภูมิที่มีอยู่แล้ว"
+    },
+    {
+      "lens_id": "alibaba-ai-market-narrative",
+      "row": "alibaba",
+      "column": "market",
+      "writer_question": "หลักฐานใดจะแสดงว่าเครื่องมือทำสไลด์ด้วย AI ราคาต่ำของ Alibaba กำลังก่อตัวเป็นเรื่องผลิตภัณฑ์ที่มีนัยสำคัญ ขณะที่หุ้นจีนสูญเสียแรงส่งจากมาตรการกระตุ้น",
+      "relationship_kind": "POSSIBLE_LINK",
+      "relationship_hypothesis": "การเปิดตัวเครื่องมือทำสไลด์ด้วย AI ของ Alibaba กับการปรับตัวลงของหุ้นจีนในวงกว้างเป็นข้อเท็จจริงด้านผลิตภัณฑ์และตลาดคนละเรื่อง ทั้งสองรองรับคำถามแบบ WATCH ว่าจะประเมินการสร้างรายได้จากผลิตภัณฑ์ท่ามกลางความเชื่อมั่นตลาดที่อ่อนลงได้อย่างไร โดยไม่อ้างว่าผลิตภัณฑ์ทำให้ราคาหุ้นเปลี่ยน",
+      "affected_parties": "ผู้ใช้ Alibaba ผู้ซื้อซอฟต์แวร์องค์กร นักลงทุนเทคโนโลยีจีน และคู่แข่ง",
+      "why_newsworthy": "ราคาผลิตภัณฑ์ที่ระบุชัดกับการเปลี่ยนแปลงความเชื่อมั่นตลาดทำให้เกิดคำถามตรวจสอบได้ระหว่างผลิตภัณฑ์กับมูลค่า นักเขียนต้องมีข้อมูลรายได้ การใช้งาน และคำแนะนำของบริษัทก่อนสรุปเชิงลงทุน",
+      "fact_patterns": [
+        {
+          "role": "fact_1",
+          "pattern": "alibaba.*(?:ai[- ]powered presentation|presentation tool|slide[- ]deck)|(?:presentation tool|slide[- ]deck).*alibaba"
+        },
+        {
+          "role": "fact_2",
+          "pattern": "alibaba.*(?:stocks|stimulus).*slump|stimulus rally.*(?:steam|loses)"
+        }
+      ],
+      "new_question_distinction_th": "มุมใหม่ของ Alibaba แยกการเปิดตัวสินค้าราคาเฉพาะกับบรรยากาศหุ้นจีน ไม่ใช่การเติมคู่หุ้น AI แบบรายชื่อหรือสรุปว่าผลิตภัณฑ์ทำให้ราคาหุ้นเปลี่ยน"
+    },
+    {
+      "lens_id": "disney-ip-products",
+      "row": "disney",
+      "column": "technology",
+      "writer_question": "Disney นำ Atlantis เข้า Lorcana ขณะมีข่าวสิ่งประดิษฐ์ VR รูปแบบผลิตภัณฑ์และการใช้ IP ต่างกันอย่างไร และมีหลักฐานว่าโครงการ VR ใช้ IP หรือร่วมแผนกับเกมหรือไม่?",
+      "relationship_kind": "POSSIBLE_LINK",
+      "relationship_hypothesis": "ข่าวขยาย IP ผ่านเกม Lorcana และข่าวสิ่งประดิษฐ์ VR เป็นพัฒนาการสินค้าคนละส่วนของ Disney ยังไม่ทราบว่า VR ใช้ตัวละครหรือมีแผนการค้าร่วมกับเกม จึงต้องตรวจแยก",
+      "affected_parties": "ผู้เล่น Lorcana ผู้ชมและผู้ใช้ VR ผู้สร้างสรรค์ ผู้รับใบอนุญาต และพันธมิตรเทคโนโลยีแบบสมจริง",
+      "why_newsworthy": "ผลิตภัณฑ์สองรูปแบบเปิดประเด็นด้านผู้ชม การสร้างรายได้ และสถานะการพาณิชย์คนละแบบ นักเขียนควรตรวจสอบสิทธิ์ IP สถานะการเปิดตัว ใบอนุญาต และการใช้งานจริง โดยไม่เติมข้อสรุปว่าเทคโนโลยี VR ใช้ Atlantis หรือเป็นส่วนหนึ่งของกลยุทธ์เดียวกัน",
+      "fact_patterns": [
+        {
+          "role": "fact_1",
+          "pattern": "disney lorcana.*(?:atlantis|legendary)|atlantis.*(?:lorcana|lost empire)"
+        },
+        {
+          "role": "fact_2",
+          "pattern": "disney.*(?:invention).*vr|vr experiences.*disney"
+        }
+      ],
+      "new_question_distinction_th": "มุมใหม่ของ Disney ว่าด้วยการนำ IP ไปสู่เกมสะสมกับ VR ต่างจากมุมช่องฉาย Disney+ โรงแรมหรือการปรับสวนสนุก"
+    },
+    {
+      "lens_id": "gilead-institutional-positioning",
+      "row": "gilead",
+      "column": "market",
+      "writer_question": "เหตุใดรายงานการถือครอง Gilead ของสถาบันจึงเคลื่อนไหวสวนทางกัน และนักเขียนควรเปรียบเทียบวันที่ยื่นเอกสาร วันที่อ้างอิง (as-of) จำนวนการถือครอง และสมมติฐานทางธุรกิจใด",
+      "relationship_kind": "CONTRAST",
+      "relationship_hypothesis": "รายงาน Larson เพิ่มการถือครอง Gilead กับ MGO ขายหุ้นเป็นการเปลี่ยนแปลงคนละผู้ถือ ต้องตรวจวันที่ยื่นเอกสาร วันที่อ้างอิงและจำนวนหุ้นก่อนเทียบ ไม่สมมุติว่าเกิดพร้อมกันหรือทำนายธุรกิจได้",
+      "affected_parties": "นักลงทุน Gilead ผู้จัดการกองทุนสถาบัน และผู้ถือหุ้น",
+      "why_newsworthy": "รายงานการเปลี่ยนสถานะคนละทิศทางเป็นเหตุผลที่ตรวจสอบวันยื่นเอกสาร วันอ้างอิง บริบทของพอร์ต และเอกสารการถือครองได้ ข้อมูลเหล่านี้ช่วยทำข่าวตลาดโดยยังเปิดไว้ว่าแรงจูงใจของผู้จัดการคืออะไร",
+      "fact_patterns": [
+        {
+          "role": "fact_1",
+          "pattern": "gilead.*(?:position lifted|stock position lifted)|(?:position lifted).*gilead"
+        },
+        {
+          "role": "fact_2",
+          "pattern": "mgo one seven.*(?:sells|shares).*gilead|gilead.*sells 781"
+        }
+      ],
+      "new_question_distinction_th": "มุมใหม่ใช้เหตุการณ์การถือครองของสถาบันสองด้านเป็น CONTRAST ต่างจากการสรุปผลประกอบการหรือสร้างเหตุผลซื้อขายจากจำนวนหุ้นเพียงอย่างเดียว"
+    }
+  ]
+}

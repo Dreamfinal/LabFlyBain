@@ -35,7 +35,7 @@ CodeMatrixV1/FlyMatrixV1รับruntime-priorเดียวกันและ�
 
 นี่คือการพัฒนาที่รู้จักข้อมูลทั้งชุดเพื่อเตรียมsemanticprior ไม่ใช่การพิสูจน์ประสิทธิภาพบนข่าวใหม่ ผลเตรียมโพย/ความเห็นAIแยกจากต้นทุนreplayของนักกีฬา ไม่มีการเรียกนักกีฬาLuna ไม่มีnative/API/เปิดholdout และผลเดิมไม่แก้
 
-## รุ่นที่ใช้ต่อ
+## รุ่นที่ใช้ ณ checkpoint แรก
 
 รุ่นที่ทวนและเชื่อมกับตัวจับsignalล่าสุดคือ **artifacts/news-matrix-v5** (ชื่อโมดูล MatrixV1 คือรุ่นimplementation ส่วน1–5คือรุ่นโพยที่เก็บประวัติการแก้) ช่องตาราง10×12คงเดิม ไม่เปลี่ยนrawfeed แก้ชุดregexที่พาดหัวเข้าได้หลายกลุ่ม และเพิ่ม relationship_hypothesis/affected_parties/why_newsworthyเฉพาะเรื่องในprior ทั้งสองตัวต้องส่งต่อความหมายนี้พร้อมหลักฐานจริง ไม่ให้relationเป็นเพียงชื่อคู่คำ
 
@@ -44,3 +44,11 @@ CodeMatrixV1/FlyMatrixV1รับruntime-priorเดียวกันและ�
 `angle_probe_v3.py --player code|fly --trial <ชื่อใหม่> --matrix <absolute-runtime-prior.json>` ใช้processใหม่ทั้ง40รอบ ตรวจv2schema/prefix/title/ID/date/order/byte limits และบันทึกhashโพยเดียวกันในmanifest การรันprototypeมีเพียง22คำถามตั้งต้น จึงยังไม่ทดสอบความสามารถขยาย687มุมตามเป้า ต้องขยายโพย/มุมที่มีเหตุผลต่อ ไม่ใช้repeat/updateหรือcellcountเติมยอด
 
 ผลล่าสุดอ่าน MATRIX_SIGNAL_REPORT_V1.md ส่วนตารางใช้งานอยู่ external artifacts/news-matrix-v5/relationship-table.csv: เรื่องหลัก/ด้านที่เชื่อม/ผู้เกี่ยวข้อง/ข้อเท็จจริงที่ต้องพบ/คำถาม/ผลตรวจAIรายนักกีฬา มีทั้ง2และ3กลุ่ม ไม่จำกัดที่สองเรื่อง unmapped-headlines.csv แสดงพาดหัวที่ยังไม่เข้าช่อง และ coverage.json เปิดเผยขอบเขต โพย editor-lenses.csv ดั้งเดิมบันทึกสถานะก่อนตรวจ ผลตรวจใหม่แยก review/matrix-signal-review-v2.json ไม่แก้ไฟล์หรือผลเก่า
+
+## รุ่นล่าสุดหลังเจ้าของสั่งพัฒนาต่อ
+
+ใช้ **artifacts/news-matrix-v11** อ่าน MATRIX_EXPANSION_REPORT_V2.md ขยาย15กลุ่ม×15ด้าน/78ช่องพบพาดหัว/40คำถาม มีหลักฐานครบตามกฎทั้ง40 จัดหมวด668จาก686records อีก18ยังไม่เข้าช่อง ตัวเลขนี้ไม่ใช่ข่าวจับคู่สำเร็จ ทั้งสองfresh40รอบได้40WATCHต่อหนึ่งตัว ผู้ตรวจAIเห็นควรส่งต่อครบ40 แต่ไม่ใช่human gold/พร้อมเผยแพร่/ถึง687 โมดูลMatrixV1เดิมไม่เปลี่ยน
+
+Catalog NEWS_MATRIX_EXTENSION_V6.json เก็บหัวข้อ/regex/คำถามเพิ่มโดยไม่มีrawIDs/พาดหัวต้นทางเต็ม ชื่อV6คือจุดเริ่มชุดextension ส่วนรุ่นโพยที่คงประวัติไปถึงv11 บันทึกsource-snapshotทุกrevision ใช้preflightตรวจฟิลด์ข้อความ/label≤500/ไม่มีfullheadlineในprior/กฎแกนไม่จับข้อความว่าง beforewrite การแก้คำเช่นLarson≠arson/Mailgun≠gunช่วยลดช่องผิด ต้องดูความหมาย ไม่ใช้เพิ่มcellcountเป็นมุมข่าว
+
+ไฟล์relationship-table.csv/ภาพ/coverageเป็นสถานะโพยตอนสร้าง ผลคุณภาพจริงแยกreview/review-application-v1.json ซึ่งผู้ตรวจยืนยันการ์ดv11เหมือน80cardsv8ที่ตรวจความหมายแล้วทุกfield เก็บเหตุผลต้นฉบับv8 ไม่อ้างตรวจความหมายใหม่ซ้ำ ใช้priorเดียวทั้งสอง มีแต่กฎค้นหาและคำถาม หลักฐานคำตอบยังต้องมาจากprefixจริง Lunaยังพัก

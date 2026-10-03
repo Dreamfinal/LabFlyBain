@@ -134,18 +134,40 @@ def build(version=1):
         raise ValueError('matrix_v1_exists_preserve_it_and_version_next')
     rows = [r for c in arena.load_feed() for r in c['records']]
     ids = {r['record_id']:r for r in rows}
+    row_defs, col_defs, catalog = list(ROWS), list(COLS), list(LENSES)
+    extension = {}
+    extension_path = BASE/'NEWS_MATRIX_EXTENSION_V6.json'
+    if version >= 6:
+        extension = json.loads(extension_path.read_text(encoding='utf-8'))
+        for definitions, additions, key in ((row_defs, extension['rows'], 'row_pattern_additions'),
+                                           (col_defs, extension['columns'], 'column_pattern_additions')):
+            definitions[:] = [(ident,label,pattern+'|'+extension[key][ident] if ident in extension[key] else pattern)
+                              for ident,label,pattern in definitions]
+            definitions.extend((x['id'],x['label'],x['pattern']) for x in additions)
+            if len({x[0] for x in definitions}) != len(definitions):
+                raise ValueError('duplicate_matrix_axis_id')
+        catalog.extend((x['lens_id'],x['row'],x['column'],x['writer_question'],
+                        [g['pattern'] for g in x['fact_patterns']]) for x in extension['lenses'])
+        if len({x[0] for x in catalog}) != len(catalog):
+            raise ValueError('duplicate_matrix_lens_id')
+        for ident,row,col,question,patterns in catalog:
+            if row not in {x[0] for x in row_defs} or col not in {x[0] for x in col_defs} or len(patterns)<2:
+                raise ValueError('invalid_extension_lens')
+    extra_lenses = {x['lens_id']:x for x in extension.get('lenses',[])}
+    if any(re.search(pattern,'',re.I) is not None for _,_,pattern in row_defs+col_defs):
+        raise ValueError('matrix_axis_pattern_matches_empty_text')
     cells = []
-    for row_id,label,pattern in ROWS:
+    for row_id,label,pattern in row_defs:
         subject = [r for r in rows if re.search(pattern,r['title'],re.I)]
-        for col_id,col_label,col_pattern in COLS:
+        for col_id,col_label,col_pattern in col_defs:
             witnesses = [r for r in subject if re.search(col_pattern,r['title'],re.I)]
-            lenses = [x[0] for x in LENSES if x[1]==row_id and x[2]==col_id]
+            lenses = [x[0] for x in catalog if x[1]==row_id and x[2]==col_id]
             cells.append({'row':row_id,'column':col_id,'raw_mentions':len(witnesses),
                           'unique_titles':len({canonical(r['title']) for r in witnesses}),
                           'evidence_record_ids':[r['record_id'] for r in witnesses],
                           'lens_ids':lenses,'status':'HEADLINE_WITNESS' if witnesses else 'NO_HEADLINE_WITNESS'})
     tracks = []
-    for ident,row_id,col_id,question,patterns in LENSES:
+    for ident,row_id,col_id,question,patterns in catalog:
         groups = []
         if version >= 2:
             repairs = {
@@ -177,6 +199,8 @@ def build(version=1):
                           r'google.*assistant.*android auto|android auto.*assistant']
             if version>=5 and ident=='att-customer-finance':
                 patterns=[patterns[0],r'at&t.*earnings',r'at&t.*verizon|verizon.*at&t']
+        if ident in extension.get('lens_pattern_overrides',{}):
+            patterns=extension['lens_pattern_overrides'][ident]
         for number,pattern in enumerate(patterns,1):
             members = [r['record_id'] for r in rows if re.search(pattern,r['title'],re.I)]
             groups.append({'role':f'fact_{number}','pattern':pattern,'matching_record_ids':members,
@@ -193,7 +217,7 @@ def build(version=1):
         can_disjoint = all(g['matching_record_ids'] for g in groups)
         if version==1:
             can_disjoint = can_disjoint and any(a!=b for a in groups[0]['matching_record_ids'] for b in groups[1]['matching_record_ids'])
-        audience,decision=AUDIENCES[ident]
+        audience,decision=AUDIENCES.get(ident,(extra_lenses.get(ident,{}).get('affected_parties',''),''))
         tracks.append({'lens_id':ident,'row':row_id,'column':col_id,'writer_question':question,
                        'relationship_hypothesis':f'ข้อเท็จจริงหลายส่วนทำให้ตั้งข้อสงสัยเฉพาะเรื่องว่า {question} ยังไม่ยืนยันเหตุเป็นผล',
                        'affected_parties':audience,
@@ -203,27 +227,55 @@ def build(version=1):
                        'readiness_scope':'different IDs only; NOT distinct verified events or editor acceptance',
                        'ambiguous_multi_role_record_ids':sorted(overlap),
                        'distinct_events_verified':False,'editorial_pass':None})
+        if ident in extra_lenses:
+            for key in ('relationship_kind','relationship_hypothesis','affected_parties','why_newsworthy',
+                        'new_question_distinction_th'):
+                tracks[-1][key]=extra_lenses[ident][key]
+    for track in tracks:
+        for key in ('writer_question','relationship_hypothesis','affected_parties','why_newsworthy'):
+            if not isinstance(track[key],str) or not track[key].strip():
+                raise ValueError('matrix_semantic_field_invalid:'+track['lens_id']+':'+key)
+        # Fly's identifying label includes the hypothesis and question. Validate
+        # the existing output contract here, before creating a new map folder.
+        if len(track['relationship_hypothesis']+': '+track['writer_question'])>500:
+            raise ValueError('matrix_label_too_long:'+track['lens_id'])
+    runtime_strings=[]
+    for track in tracks:
+        runtime_strings.extend(track[k].casefold() for k in ('writer_question','relationship_hypothesis',
+                                                            'affected_parties','why_newsworthy'))
+        runtime_strings.extend(g[k].casefold() for g in track['fact_patterns']
+                               for k in ('pattern','exclude_pattern') if k in g)
+    if any(len(r['title'])>20 and any(r['title'].casefold() in s for s in runtime_strings) for r in rows):
+        raise ValueError('runtime_prior_contains_full_source_headline')
     matrix = {'version':version,'mode':'shared_semantic_prior_from_known_development_not_unseen',
               'owner_authorization':'D062 follow-up: build matrix cheat sheet from686news then Code/Fly observe signals',
               'feed_sha256':arena.FEED_SHA,'raw_records':len(rows),
               'normal_unique_titles':len({canonical(r['title']) for r in rows}),
-              'prepared_at_utc':arena.now(),'rows':[{'id':a,'label':b,'pattern':c} for a,b,c in ROWS],
-              'columns':[{'id':a,'label':b,'pattern':c} for a,b,c in COLS],
+              'prepared_at_utc':arena.now(),'rows':[{'id':a,'label':b,'pattern':c} for a,b,c in row_defs],
+              'columns':[{'id':a,'label':b,'pattern':c} for a,b,c in col_defs],
               'cells':cells,'lenses':tracks,
               'rules':{'cell_is_candidate_map_not_causal_proof':True,'same_cheat_sheet_for_both':True,
                        'runtime_require_observed_prefix_ids':True,'minimum_distinct_events':2,
                        'all_groups_need_specific_bridge':True,'multievent_allowed':True,
                        'no_cartesian_pair_count_as_angles':True,'luna_paused':True},
               'semantic_preparation_inference_cost':None,'athlete_replay_inference_tokens':0}
+    covered={rid for c in cells for rid in c['evidence_record_ids']}
+    matrix['coverage']={'raw_records_scanned':len(rows),'raw_records_in_at_least_one_matrix_cell':len(covered),
+                        'raw_records_not_mapped':len(rows)-len(covered),
+                        'normal_unique_titles_in_matrix':len({canonical(ids[rid]['title']) for rid in covered}),
+                        'normal_unique_titles_not_mapped':len({canonical(r['title']) for r in rows if r['record_id'] not in covered}),
+                        'scope':'topic/issue taxonomy coverage only, not paired-news or editorial-angle count'}
+    if extension:
+        matrix['extension_catalog_sha256']=hashlib.sha256(extension_path.read_bytes()).hexdigest()
     DEST.mkdir(parents=True)
     arena.save(DEST/'matrix.json',matrix)
     # Raw witnesses remain external and are never committed to the project.
     arena.save(DEST/'witnesses.json',ids)
     with (DEST/'matrix.csv').open('w',encoding='utf-8-sig',newline='') as f:
         writer=csv.writer(f)
-        writer.writerow(['เรื่อง / ประเด็น']+[b for _,b,_ in COLS])
-        for row_id,label,_ in ROWS:
-            writer.writerow([label]+[next(c['unique_titles'] for c in cells if c['row']==row_id and c['column']==col_id) for col_id,_,_ in COLS])
+        writer.writerow(['เรื่อง / ประเด็น']+[b for _,b,_ in col_defs])
+        for row_id,label,_ in row_defs:
+            writer.writerow([label]+[next(c['unique_titles'] for c in cells if c['row']==row_id and c['column']==col_id) for col_id,_,_ in col_defs])
     with (DEST/'editorial-lenses.csv').open('w',encoding='utf-8-sig',newline='') as f:
         writer=csv.writer(f)
         writer.writerow(['lens_id','เรื่อง','ประเด็น','คำถามตั้งต้น','จำนวนกลุ่มข้อเท็จจริง','จำนวนหลักฐานแต่ละกลุ่ม','มีIDต่างกัน','ผ่านบก.'])
@@ -240,7 +292,24 @@ def build(version=1):
                      'fact_patterns':[{k:g[k] for k in g if k!='matching_record_ids'} for g in l['fact_patterns']]}
                     for l in tracks if l['development_evidence_ready']]
     arena.save(DEST/'runtime-prior.json',prior)
-    print(json.dumps({'path':str(DEST),'raw_records':len(rows),'rows':len(ROWS),'columns':len(COLS),'cells':len(cells),
+    arena.save(DEST/'coverage.json',matrix['coverage'])
+    with (DEST/'relationship-table.csv').open('w',encoding='utf-8-sig',newline='') as f:
+        writer=csv.writer(f)
+        writer.writerow(['lens_id','เรื่อง','ด้านที่เชื่อม','ผู้เกี่ยวข้อง','สมมุติฐานความสัมพันธ์','คำถามให้บก.',
+                         'พาดหัวตัวอย่างแต่ละกลุ่ม','จำนวนกลุ่ม','มีหลักฐานครบตามกฎ','ผลคุณภาพ'])
+        for t in tracks:
+            examples=' | '.join(g['role']+': '+(ids[g['matching_record_ids'][0]]['title'] if g['matching_record_ids'] else 'ยังไม่มีหลักฐาน') for g in t['fact_patterns'])
+            writer.writerow([t['lens_id'],t['row'],t['column'],t['affected_parties'],t['relationship_hypothesis'],
+                             t['writer_question'],examples,len(t['fact_patterns']),t['development_evidence_ready'],'ยังไม่ตรวจ'])
+    with (DEST/'unmapped-headlines.csv').open('w',encoding='utf-8-sig',newline='') as f:
+        writer=csv.writer(f); writer.writerow(['พาดหัวต้นทาง','จำนวนrawrecords','record_ids'])
+        unmapped={}
+        for r in rows:
+            if r['record_id'] not in covered:
+                unmapped.setdefault(canonical(r['title']),[]).append(r)
+        for members in sorted(unmapped.values(),key=lambda xs:(-len(xs),xs[0]['title'])):
+            writer.writerow([members[0]['title'],len(members),'|'.join(x['record_id'] for x in members)])
+    print(json.dumps({'path':str(DEST),'raw_records':len(rows),'rows':len(row_defs),'columns':len(col_defs),'cells':len(cells),
                      'nonempty_cells':sum(c['unique_titles']>0 for c in cells),'editorial_lenses':len(tracks),
                      'lenses_with_distinct_ids':sum(t['development_evidence_ready'] for t in tracks),
                      'map_sha256':hashlib.sha256((DEST/'matrix.json').read_bytes()).hexdigest()},ensure_ascii=False))
