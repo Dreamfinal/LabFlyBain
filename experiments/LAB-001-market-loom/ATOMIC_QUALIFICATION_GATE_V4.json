@@ -22,53 +22,793 @@
     "extractor_frozen": false,
     "semantic_consumer_enabled": false,
     "allowed_semantic_scopes": [],
-    "required_gate_statuses": {"A": "PASS", "B": "PASS", "C": "PASS", "D": "PASS"},
+    "required_gate_statuses": {
+      "A": "PASS",
+      "B": "PASS",
+      "C": "PASS",
+      "D": "PASS"
+    },
     "gate_scope": "all_evaluated_assertions_and_negatives_plus_each_proposed_supported_identity_scope",
     "requires_nonempty_evidenced_supported_scope": true,
     "requires_implemented_fail_closed_consumer_before_activation": true,
-    "consumer_excluded_statuses": ["PARTIAL", "UNSUPPORTED"],
+    "consumer_excluded_statuses": [
+      "PARTIAL",
+      "UNSUPPORTED"
+    ],
     "unknown_class_or_scope_policy": "ABSTAIN",
     "fact_count_target": null,
     "corpus_coverage_percentage_target": null,
     "mechanism_tuning_during_extractor_changes": false,
-    "freeze_manifest_required": ["gate_hash", "source_dependency_hashes", "actor_alias_config_hashes", "sample_casebook_adjudication_hashes", "evaluator_version", "per_case_results", "class_scope_statuses", "allowed_semantic_scopes", "excluded_unresolved_scopes", "review_limitations"]
+    "freeze_manifest_required": [
+      "gate_hash",
+      "source_dependency_hashes",
+      "actor_alias_config_hashes",
+      "sample_casebook_adjudication_hashes",
+      "evaluator_version",
+      "per_case_results",
+      "class_scope_statuses",
+      "allowed_semantic_scopes",
+      "excluded_unresolved_scopes",
+      "review_limitations"
+    ]
   },
   "baseline_dimensions": {
-    "A": {"status": "FAIL", "blockers": ["quantities_have_no_individual_field_bindings", "quantity_to_measured_variable_review_missing"], "unresolved": ["forecast_class_boundary", "partial_catalyst_recall"]},
-    "B": {"status": "UNRESOLVED", "blockers": ["nonmarket_rewrite_scope_not_qualified", "reaction_identity_only_availability_day_proxy", "grounded_common_session_and_unknown_identity_controls_missing"]},
-    "C": {"status": "UNRESOLVED", "blockers": ["required_adversarial_casebook_family_mapping_incomplete", "guide_with_asserted_event_positive_control_unqualified"]},
-    "D": {"status": "PASS", "scope": "explicit_inventory_and_policy_only_no_qualified_consumer", "unsupported_classes_do_not_impose_minimum_coverage": true}
+    "A": {
+      "status": "FAIL",
+      "blockers": [
+        "quantities_have_no_individual_field_bindings",
+        "quantity_to_measured_variable_review_missing"
+      ],
+      "unresolved": [
+        "forecast_class_boundary",
+        "partial_catalyst_recall"
+      ]
+    },
+    "B": {
+      "status": "UNRESOLVED",
+      "blockers": [
+        "nonmarket_rewrite_scope_not_qualified",
+        "reaction_identity_only_availability_day_proxy",
+        "grounded_common_session_and_unknown_identity_controls_missing"
+      ]
+    },
+    "C": {
+      "status": "UNRESOLVED",
+      "blockers": [
+        "required_adversarial_casebook_family_mapping_incomplete",
+        "guide_with_asserted_event_positive_control_unqualified"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "scope": "explicit_inventory_and_policy_only_no_qualified_consumer",
+      "unsupported_classes_do_not_impose_minimum_coverage": true
+    }
   },
   "required_evidence_records": {
-    "quantity": ["quantity_id", "fact_id", "source_record_id", "literal_span", "normalized_magnitude_or_unknown", "unit_or_unknown", "normalization_rule", "measured_variable_field_span_reference_or_unknown", "clause_bounds", "quantity_role", "direction_predicate_reference_or_none"],
+    "quantity": [
+      "quantity_id",
+      "fact_id",
+      "source_record_id",
+      "literal_span",
+      "normalized_magnitude_or_unknown",
+      "unit_or_unknown",
+      "normalization_rule",
+      "measured_variable_field_span_reference_or_unknown",
+      "clause_bounds",
+      "quantity_role",
+      "direction_predicate_reference_or_none"
+    ],
     "quantity_unknown_measurement_policy": "retain_literal_diagnostic_amount_but_exclude_as_bound_quantitative_relation_premise",
-    "common_event_link": ["source_fact_record_ids", "link_kind", "discriminating_attributes", "literal_spans_or_permitted_raw_field_paths_values", "generic_derivation_rule", "positive_and_near_miss_case_ids"],
-    "common_event_link_kinds": ["EXPLICIT_EVENT_REFERENCE", "REPORTED_UPDATE", "SUPPORTED_EVENT_SIGNATURE"],
-    "forbidden_link_basis_alone": ["actor_metric_date_equality", "availability_day", "publisher", "url_host"],
-    "qualified_scope": ["scope_id", "class", "status", "grammar_identity_boundaries", "abstain_boundaries", "positive_case_ids", "negative_case_ids", "rewrite_group_ids", "separation_control_ids", "real_witness_ids", "source_config_hash", "casebook_hash", "adjudication_hash", "result_hash", "A_B_C_verdicts"],
-    "casebook_manifest": ["path", "version", "sha256", "family_case_ids", "expected_permitted_facts_abstentions", "positive_controls", "dated_adjudication_rationale_hash"]
+    "common_event_link": [
+      "source_fact_record_ids",
+      "link_kind",
+      "discriminating_attributes",
+      "literal_spans_or_permitted_raw_field_paths_values",
+      "generic_derivation_rule",
+      "positive_and_near_miss_case_ids"
+    ],
+    "common_event_link_kinds": [
+      "EXPLICIT_EVENT_REFERENCE",
+      "REPORTED_UPDATE",
+      "SUPPORTED_EVENT_SIGNATURE"
+    ],
+    "forbidden_link_basis_alone": [
+      "actor_metric_date_equality",
+      "availability_day",
+      "publisher",
+      "url_host"
+    ],
+    "qualified_scope": [
+      "scope_id",
+      "class",
+      "status",
+      "grammar_identity_boundaries",
+      "abstain_boundaries",
+      "positive_case_ids",
+      "negative_case_ids",
+      "rewrite_group_ids",
+      "separation_control_ids",
+      "real_witness_ids",
+      "source_config_hash",
+      "casebook_hash",
+      "adjudication_hash",
+      "result_hash",
+      "A_B_C_verdicts"
+    ],
+    "casebook_manifest": [
+      "path",
+      "version",
+      "sha256",
+      "family_case_ids",
+      "expected_permitted_facts_abstentions",
+      "positive_controls",
+      "dated_adjudication_rationale_hash"
+    ]
   },
   "qualified_scope_records": [],
-  "supplemental_casebook_manifest": null,
+  "supplemental_casebook_manifest": {
+    "version": "atomic-casebook-v2-d067",
+    "path": "atomic-shadow-v4/d067-casebook-v2/casebook.json",
+    "sha256": "51c78fcb986a98595807f80640a351238f647766b0a6fbee29c54f67e5d39e22",
+    "freeze_manifest_sha256": "fdd935d5a8520775e088c8bb2bd0f8b5ad60d61880c0737a62fb3f8fa8b5db4d",
+    "freeze_utc": "2026-10-03T20:53:55.998924+00:00",
+    "case_count": 66,
+    "identity_group_count": 11,
+    "family_case_ids": {
+      "literal_field_and_quantity_local_binding": [
+        "AFQ1-001",
+        "AFQ1-002",
+        "AFQ1-003",
+        "AFQ1-004",
+        "AFQ1-005",
+        "AFQ1-006",
+        "AFQ1-008",
+        "AFQ1-009",
+        "AFQ1-010",
+        "AFQ1-011",
+        "AFQ1-012",
+        "AFQ1-013",
+        "AFQ1-014",
+        "AFQ1-015",
+        "AFQ1-016",
+        "AFQ1-017",
+        "AFQ1-036",
+        "AFQ1-042",
+        "AFQ1-043",
+        "AFQ1-044",
+        "AFQ1-046",
+        "AFQ1-047",
+        "AFQ1-048",
+        "AFQ1-049",
+        "AFQ1-050",
+        "AFQ1-051",
+        "AFQ1-052",
+        "AFQ1-057",
+        "AFQ2-058",
+        "AFQ2-059",
+        "AFQ2-060",
+        "AFQ2-061",
+        "AFQ2-062",
+        "AFQ2-063",
+        "AFQ2-064",
+        "AFQ2-065",
+        "AFQ2-066"
+      ],
+      "direction_vs_sentiment_and_comparison": [
+        "AFQ1-001",
+        "AFQ1-002",
+        "AFQ1-014",
+        "AFQ1-015",
+        "AFQ1-016",
+        "AFQ1-017",
+        "AFQ1-018",
+        "AFQ1-019",
+        "AFQ1-020",
+        "AFQ1-021",
+        "AFQ1-047",
+        "AFQ1-052",
+        "AFQ2-058",
+        "AFQ2-059",
+        "AFQ2-060",
+        "AFQ2-061",
+        "AFQ2-062",
+        "AFQ2-063",
+        "AFQ2-064",
+        "AFQ2-065",
+        "AFQ2-066"
+      ],
+      "valid_vs_invalid_coordination_and_catalyst_inheritance": [
+        "AFQ1-005",
+        "AFQ1-006",
+        "AFQ1-007",
+        "AFQ1-008",
+        "AFQ1-011",
+        "AFQ1-012",
+        "AFQ1-016",
+        "AFQ1-023",
+        "AFQ1-035",
+        "AFQ1-036",
+        "AFQ1-045",
+        "AFQ1-049",
+        "AFQ1-057"
+      ],
+      "publisher_rewrites_and_negative_identity_separations": [
+        "AFQ1-037",
+        "AFQ1-038",
+        "AFQ1-039",
+        "AFQ1-054",
+        "AFQ1-055",
+        "AFQ1-056"
+      ],
+      "disclosure_forecast_reaction_class_separation": [
+        "AFQ1-030",
+        "AFQ1-045",
+        "AFQ1-046"
+      ],
+      "evidenced_session_magnitude_versions_and_catalyst_retention": [
+        "AFQ1-040",
+        "AFQ1-041",
+        "AFQ1-042",
+        "AFQ1-043",
+        "AFQ1-044"
+      ],
+      "different_session_instrument_subject_period_direction_separation": [
+        "AFQ1-037",
+        "AFQ1-038",
+        "AFQ1-039",
+        "AFQ1-042",
+        "AFQ1-043",
+        "AFQ1-044",
+        "AFQ1-047",
+        "AFQ1-048",
+        "AFQ1-054",
+        "AFQ1-055",
+        "AFQ1-056"
+      ],
+      "unknown_session_no_day_proxy_claim": [
+        "AFQ1-040",
+        "AFQ1-041"
+      ],
+      "conditional_negated_rumor_question_vs_real_forecast": [
+        "AFQ1-001",
+        "AFQ1-003",
+        "AFQ1-004",
+        "AFQ1-019",
+        "AFQ1-022",
+        "AFQ1-023",
+        "AFQ1-024",
+        "AFQ1-025",
+        "AFQ1-028",
+        "AFQ1-029",
+        "AFQ1-030",
+        "AFQ1-050",
+        "AFQ1-051",
+        "AFQ1-053"
+      ],
+      "guide_comparison_imperative_vs_asserted_product_change": [
+        "AFQ1-024",
+        "AFQ1-025",
+        "AFQ1-026",
+        "AFQ1-027",
+        "AFQ1-028",
+        "AFQ1-056"
+      ],
+      "joint_actor_ticker_possessive_vs_independent_clauses": [
+        "AFQ1-006",
+        "AFQ1-007",
+        "AFQ1-008",
+        "AFQ1-031",
+        "AFQ1-032",
+        "AFQ1-033",
+        "AFQ1-034"
+      ]
+    },
+    "expected_permitted_facts_abstentions": "complete_closed_outputs_in_each_case"
+  },
   "class_inventory": [
-    {"class": "DISCLOSURE", "status": "PARTIAL", "diagnostic_scope": "bound_financial_change_value_reporting_and_validated_comma_ellipsis", "unresolved": ["quantity_bindings", "nonmarket_rewrites", "class_and_metric_scope_review"]},
-    {"class": "FORECAST_EXPECTATION", "status": "PARTIAL", "diagnostic_scope": "bound_outlook_guidance_forecast_predicates_with_local_period", "unresolved": ["forecast_class_caveat", "quantity_bindings", "nonmarket_rewrites"]},
-    {"class": "MARKET_REACTION", "status": "PARTIAL", "diagnostic_scope": "bound_equity_or_index_movement_with_optional_phase_and_retained_text_context", "unresolved": ["quantity_bindings", "session_grounding_and_safe_unknown_identity", "catalyst_fact_coverage"]},
-    {"class": "EXPECTATION_COMPARISON", "status": "PARTIAL", "diagnostic_scope": "bound_estimate_comparison_distinct_from_metric_direction", "unresolved": ["quantity_bindings", "comparison_metric_binding", "nonmarket_rewrites"]},
-    {"class": "SUPPLY_CAPACITY", "status": "PARTIAL", "diagnostic_scope": "bound_production_capacity_deliveries_output_predicates", "unresolved": ["quantity_bindings", "frozen_real_field_review", "nonmarket_rewrites"]},
-    {"class": "PRODUCT_CHANGE", "status": "PARTIAL", "diagnostic_scope": "finite_release_launch_support_predicate_with_grounded_product_object", "unresolved": ["guide_positive_and_negative_controls", "frozen_real_field_review", "nonmarket_rewrites"]},
-    {"class": "LEGAL_ACTION", "status": "PARTIAL", "diagnostic_scope": "direct_actor_files_settles_drops_lawsuit_or_complaint", "unresolved": ["quantity_bindings", "party_and_object_scope", "nonmarket_rewrites"]},
-    {"class": "REGULATORY_ACTION", "status": "PARTIAL", "diagnostic_scope": "explicit_regulator_or_rule_with_restricted_action_object", "unresolved": ["regulator_and_target_binding", "frozen_real_field_review", "nonmarket_rewrites"]},
-    {"class": "WORKFORCE", "status": "PARTIAL", "diagnostic_scope": "direct_actor_jobs_headcount_layoff_action", "unresolved": ["quantity_bindings", "frozen_real_field_review", "nonmarket_rewrites"]},
-    {"class": "ANALYST_VIEW", "status": "UNSUPPORTED", "diagnostic_scope": null, "unresolved": ["no_atomic_rule_or_qualified_scope"]},
-    {"class": "CUSTOMER_BEHAVIOR", "status": "UNSUPPORTED", "diagnostic_scope": null, "unresolved": ["no_atomic_rule_or_qualified_scope"]},
-    {"class": "OPERATIONAL_CHANGE", "status": "UNSUPPORTED", "diagnostic_scope": null, "unresolved": ["no_general_atomic_rule_beyond_separate_supply_product_workforce_classes"]}
+    {
+      "class": "DISCLOSURE",
+      "status": "PARTIAL",
+      "diagnostic_scope": "bound_financial_change_value_reporting_and_validated_comma_ellipsis",
+      "unresolved": [
+        "quantity_bindings",
+        "nonmarket_rewrites",
+        "class_and_metric_scope_review"
+      ]
+    },
+    {
+      "class": "FORECAST_EXPECTATION",
+      "status": "PARTIAL",
+      "diagnostic_scope": "bound_outlook_guidance_forecast_predicates_with_local_period",
+      "unresolved": [
+        "forecast_class_caveat",
+        "quantity_bindings",
+        "nonmarket_rewrites"
+      ]
+    },
+    {
+      "class": "MARKET_REACTION",
+      "status": "PARTIAL",
+      "diagnostic_scope": "bound_equity_or_index_movement_with_optional_phase_and_retained_text_context",
+      "unresolved": [
+        "quantity_bindings",
+        "session_grounding_and_safe_unknown_identity",
+        "catalyst_fact_coverage"
+      ]
+    },
+    {
+      "class": "EXPECTATION_COMPARISON",
+      "status": "PARTIAL",
+      "diagnostic_scope": "bound_estimate_comparison_distinct_from_metric_direction",
+      "unresolved": [
+        "quantity_bindings",
+        "comparison_metric_binding",
+        "nonmarket_rewrites"
+      ]
+    },
+    {
+      "class": "SUPPLY_CAPACITY",
+      "status": "PARTIAL",
+      "diagnostic_scope": "bound_production_capacity_deliveries_output_predicates",
+      "unresolved": [
+        "quantity_bindings",
+        "frozen_real_field_review",
+        "nonmarket_rewrites"
+      ]
+    },
+    {
+      "class": "PRODUCT_CHANGE",
+      "status": "PARTIAL",
+      "diagnostic_scope": "finite_release_launch_support_predicate_with_grounded_product_object",
+      "unresolved": [
+        "guide_positive_and_negative_controls",
+        "frozen_real_field_review",
+        "nonmarket_rewrites"
+      ]
+    },
+    {
+      "class": "LEGAL_ACTION",
+      "status": "PARTIAL",
+      "diagnostic_scope": "direct_actor_files_settles_drops_lawsuit_or_complaint",
+      "unresolved": [
+        "quantity_bindings",
+        "party_and_object_scope",
+        "nonmarket_rewrites"
+      ]
+    },
+    {
+      "class": "REGULATORY_ACTION",
+      "status": "PARTIAL",
+      "diagnostic_scope": "explicit_regulator_or_rule_with_restricted_action_object",
+      "unresolved": [
+        "regulator_and_target_binding",
+        "frozen_real_field_review",
+        "nonmarket_rewrites"
+      ]
+    },
+    {
+      "class": "WORKFORCE",
+      "status": "PARTIAL",
+      "diagnostic_scope": "direct_actor_jobs_headcount_layoff_action",
+      "unresolved": [
+        "quantity_bindings",
+        "frozen_real_field_review",
+        "nonmarket_rewrites"
+      ]
+    },
+    {
+      "class": "ANALYST_VIEW",
+      "status": "UNSUPPORTED",
+      "diagnostic_scope": null,
+      "unresolved": [
+        "no_atomic_rule_or_qualified_scope"
+      ]
+    },
+    {
+      "class": "CUSTOMER_BEHAVIOR",
+      "status": "UNSUPPORTED",
+      "diagnostic_scope": null,
+      "unresolved": [
+        "no_atomic_rule_or_qualified_scope"
+      ]
+    },
+    {
+      "class": "OPERATIONAL_CHANGE",
+      "status": "UNSUPPORTED",
+      "diagnostic_scope": null,
+      "unresolved": [
+        "no_general_atomic_rule_beyond_separate_supply_product_workforce_classes"
+      ]
+    }
   ],
-  "casebook_state": "REQUIRED_TO_FREEZE_BEFORE_NEXT_EXTRACTOR_EDIT",
-  "required_casebook_families": ["literal_field_and_quantity_local_binding", "direction_vs_sentiment_and_comparison", "valid_vs_invalid_coordination_and_catalyst_inheritance", "publisher_rewrites_and_negative_identity_separations", "disclosure_forecast_reaction_class_separation", "evidenced_session_magnitude_versions_and_catalyst_retention", "different_session_instrument_subject_period_direction_separation", "unknown_session_no_day_proxy_claim", "conditional_negated_rumor_question_vs_real_forecast", "guide_comparison_imperative_vs_asserted_product_change", "joint_actor_ticker_possessive_vs_independent_clauses"],
-  "new_shadow_scans": 0,
+  "casebook_state": "FROZEN_V2_BEFORE_NEXT_QUANTITY_SOURCE_EDIT_V1_PRESERVED",
+  "required_casebook_families": [
+    "literal_field_and_quantity_local_binding",
+    "direction_vs_sentiment_and_comparison",
+    "valid_vs_invalid_coordination_and_catalyst_inheritance",
+    "publisher_rewrites_and_negative_identity_separations",
+    "disclosure_forecast_reaction_class_separation",
+    "evidenced_session_magnitude_versions_and_catalyst_retention",
+    "different_session_instrument_subject_period_direction_separation",
+    "unknown_session_no_day_proxy_claim",
+    "conditional_negated_rumor_question_vs_real_forecast",
+    "guide_comparison_imperative_vs_asserted_product_change",
+    "joint_actor_ticker_possessive_vs_independent_clauses"
+  ],
+  "new_shadow_scans": 2,
   "new_code_fly_full_replays": 0,
   "new_matrix_regressions": 0,
   "usable_angle_count": null,
-  "luna_and_holdout": "PAUSED"
+  "luna_and_holdout": "PAUSED",
+  "casebook_history": [
+    {
+      "version": "atomic-casebook-v1-d067",
+      "path": "atomic-shadow-v4/d067-casebook-v1/casebook.json",
+      "sha256": "e46e7022dfd9b8d8cd29aed1ae4da036ea03777eb8b938ddd139b4f23584aa06",
+      "freeze_manifest_sha256": "2144ca31fa3c9ca731f894f0defa014944c6eb0cd15215eded4093eec6783c86",
+      "freeze_utc": "2026-10-03T20:28:01.736098+00:00",
+      "case_count": 57,
+      "identity_group_count": 11,
+      "family_case_ids": {
+        "literal_field_and_quantity_local_binding": [
+          "AFQ1-001",
+          "AFQ1-002",
+          "AFQ1-003",
+          "AFQ1-004",
+          "AFQ1-005",
+          "AFQ1-006",
+          "AFQ1-008",
+          "AFQ1-009",
+          "AFQ1-010",
+          "AFQ1-011",
+          "AFQ1-012",
+          "AFQ1-013",
+          "AFQ1-014",
+          "AFQ1-015",
+          "AFQ1-016",
+          "AFQ1-017",
+          "AFQ1-036",
+          "AFQ1-042",
+          "AFQ1-043",
+          "AFQ1-044",
+          "AFQ1-046",
+          "AFQ1-047",
+          "AFQ1-048",
+          "AFQ1-049",
+          "AFQ1-050",
+          "AFQ1-051",
+          "AFQ1-052",
+          "AFQ1-057"
+        ],
+        "direction_vs_sentiment_and_comparison": [
+          "AFQ1-001",
+          "AFQ1-002",
+          "AFQ1-014",
+          "AFQ1-015",
+          "AFQ1-016",
+          "AFQ1-017",
+          "AFQ1-018",
+          "AFQ1-019",
+          "AFQ1-020",
+          "AFQ1-021",
+          "AFQ1-047",
+          "AFQ1-052"
+        ],
+        "valid_vs_invalid_coordination_and_catalyst_inheritance": [
+          "AFQ1-005",
+          "AFQ1-006",
+          "AFQ1-007",
+          "AFQ1-008",
+          "AFQ1-011",
+          "AFQ1-012",
+          "AFQ1-016",
+          "AFQ1-023",
+          "AFQ1-035",
+          "AFQ1-036",
+          "AFQ1-045",
+          "AFQ1-049",
+          "AFQ1-057"
+        ],
+        "publisher_rewrites_and_negative_identity_separations": [
+          "AFQ1-037",
+          "AFQ1-038",
+          "AFQ1-039",
+          "AFQ1-054",
+          "AFQ1-055",
+          "AFQ1-056"
+        ],
+        "disclosure_forecast_reaction_class_separation": [
+          "AFQ1-030",
+          "AFQ1-045",
+          "AFQ1-046"
+        ],
+        "evidenced_session_magnitude_versions_and_catalyst_retention": [
+          "AFQ1-040",
+          "AFQ1-041",
+          "AFQ1-042",
+          "AFQ1-043",
+          "AFQ1-044"
+        ],
+        "different_session_instrument_subject_period_direction_separation": [
+          "AFQ1-037",
+          "AFQ1-038",
+          "AFQ1-039",
+          "AFQ1-042",
+          "AFQ1-043",
+          "AFQ1-044",
+          "AFQ1-047",
+          "AFQ1-048",
+          "AFQ1-054",
+          "AFQ1-055",
+          "AFQ1-056"
+        ],
+        "unknown_session_no_day_proxy_claim": [
+          "AFQ1-040",
+          "AFQ1-041"
+        ],
+        "conditional_negated_rumor_question_vs_real_forecast": [
+          "AFQ1-001",
+          "AFQ1-003",
+          "AFQ1-004",
+          "AFQ1-019",
+          "AFQ1-022",
+          "AFQ1-023",
+          "AFQ1-024",
+          "AFQ1-025",
+          "AFQ1-028",
+          "AFQ1-029",
+          "AFQ1-030",
+          "AFQ1-050",
+          "AFQ1-051",
+          "AFQ1-053"
+        ],
+        "guide_comparison_imperative_vs_asserted_product_change": [
+          "AFQ1-024",
+          "AFQ1-025",
+          "AFQ1-026",
+          "AFQ1-027",
+          "AFQ1-028",
+          "AFQ1-056"
+        ],
+        "joint_actor_ticker_possessive_vs_independent_clauses": [
+          "AFQ1-006",
+          "AFQ1-007",
+          "AFQ1-008",
+          "AFQ1-031",
+          "AFQ1-032",
+          "AFQ1-033",
+          "AFQ1-034"
+        ]
+      },
+      "expected_permitted_facts_abstentions": "complete_closed_outputs_in_each_case"
+    },
+    {
+      "version": "atomic-casebook-v2-d067",
+      "path": "atomic-shadow-v4/d067-casebook-v2/casebook.json",
+      "sha256": "51c78fcb986a98595807f80640a351238f647766b0a6fbee29c54f67e5d39e22",
+      "freeze_manifest_sha256": "fdd935d5a8520775e088c8bb2bd0f8b5ad60d61880c0737a62fb3f8fa8b5db4d",
+      "freeze_utc": "2026-10-03T20:53:55.998924+00:00",
+      "case_count": 66,
+      "identity_group_count": 11,
+      "family_case_ids": {
+        "literal_field_and_quantity_local_binding": [
+          "AFQ1-001",
+          "AFQ1-002",
+          "AFQ1-003",
+          "AFQ1-004",
+          "AFQ1-005",
+          "AFQ1-006",
+          "AFQ1-008",
+          "AFQ1-009",
+          "AFQ1-010",
+          "AFQ1-011",
+          "AFQ1-012",
+          "AFQ1-013",
+          "AFQ1-014",
+          "AFQ1-015",
+          "AFQ1-016",
+          "AFQ1-017",
+          "AFQ1-036",
+          "AFQ1-042",
+          "AFQ1-043",
+          "AFQ1-044",
+          "AFQ1-046",
+          "AFQ1-047",
+          "AFQ1-048",
+          "AFQ1-049",
+          "AFQ1-050",
+          "AFQ1-051",
+          "AFQ1-052",
+          "AFQ1-057",
+          "AFQ2-058",
+          "AFQ2-059",
+          "AFQ2-060",
+          "AFQ2-061",
+          "AFQ2-062",
+          "AFQ2-063",
+          "AFQ2-064",
+          "AFQ2-065",
+          "AFQ2-066"
+        ],
+        "direction_vs_sentiment_and_comparison": [
+          "AFQ1-001",
+          "AFQ1-002",
+          "AFQ1-014",
+          "AFQ1-015",
+          "AFQ1-016",
+          "AFQ1-017",
+          "AFQ1-018",
+          "AFQ1-019",
+          "AFQ1-020",
+          "AFQ1-021",
+          "AFQ1-047",
+          "AFQ1-052",
+          "AFQ2-058",
+          "AFQ2-059",
+          "AFQ2-060",
+          "AFQ2-061",
+          "AFQ2-062",
+          "AFQ2-063",
+          "AFQ2-064",
+          "AFQ2-065",
+          "AFQ2-066"
+        ],
+        "valid_vs_invalid_coordination_and_catalyst_inheritance": [
+          "AFQ1-005",
+          "AFQ1-006",
+          "AFQ1-007",
+          "AFQ1-008",
+          "AFQ1-011",
+          "AFQ1-012",
+          "AFQ1-016",
+          "AFQ1-023",
+          "AFQ1-035",
+          "AFQ1-036",
+          "AFQ1-045",
+          "AFQ1-049",
+          "AFQ1-057"
+        ],
+        "publisher_rewrites_and_negative_identity_separations": [
+          "AFQ1-037",
+          "AFQ1-038",
+          "AFQ1-039",
+          "AFQ1-054",
+          "AFQ1-055",
+          "AFQ1-056"
+        ],
+        "disclosure_forecast_reaction_class_separation": [
+          "AFQ1-030",
+          "AFQ1-045",
+          "AFQ1-046"
+        ],
+        "evidenced_session_magnitude_versions_and_catalyst_retention": [
+          "AFQ1-040",
+          "AFQ1-041",
+          "AFQ1-042",
+          "AFQ1-043",
+          "AFQ1-044"
+        ],
+        "different_session_instrument_subject_period_direction_separation": [
+          "AFQ1-037",
+          "AFQ1-038",
+          "AFQ1-039",
+          "AFQ1-042",
+          "AFQ1-043",
+          "AFQ1-044",
+          "AFQ1-047",
+          "AFQ1-048",
+          "AFQ1-054",
+          "AFQ1-055",
+          "AFQ1-056"
+        ],
+        "unknown_session_no_day_proxy_claim": [
+          "AFQ1-040",
+          "AFQ1-041"
+        ],
+        "conditional_negated_rumor_question_vs_real_forecast": [
+          "AFQ1-001",
+          "AFQ1-003",
+          "AFQ1-004",
+          "AFQ1-019",
+          "AFQ1-022",
+          "AFQ1-023",
+          "AFQ1-024",
+          "AFQ1-025",
+          "AFQ1-028",
+          "AFQ1-029",
+          "AFQ1-030",
+          "AFQ1-050",
+          "AFQ1-051",
+          "AFQ1-053"
+        ],
+        "guide_comparison_imperative_vs_asserted_product_change": [
+          "AFQ1-024",
+          "AFQ1-025",
+          "AFQ1-026",
+          "AFQ1-027",
+          "AFQ1-028",
+          "AFQ1-056"
+        ],
+        "joint_actor_ticker_possessive_vs_independent_clauses": [
+          "AFQ1-006",
+          "AFQ1-007",
+          "AFQ1-008",
+          "AFQ1-031",
+          "AFQ1-032",
+          "AFQ1-033",
+          "AFQ1-034"
+        ]
+      },
+      "expected_permitted_facts_abstentions": "complete_closed_outputs_in_each_case"
+    }
+  ],
+  "current_assessment": {
+    "decision": "D-067",
+    "date": "2026-10-04",
+    "kind": "frozen_closed_casebook_plus_quantity_shadow_review",
+    "source_sha256": {
+      "src/labflybain/atomic_facts_v4.py": "1bd731613f1d1aaf4b7c08a927bcb83b07e05720a8151eebc37efc7b4970dc53",
+      "src/labflybain/angle_graph_v4.py": "3d0511316e587c30d5572bb4ebffc2cfc96a4b29511f73345c4c9d051ef1882b",
+      "experiments/LAB-001-market-loom/atomic_casebook_probe_v4.py": "a0d4526a1d09f14e18fd2933f3d96ada5cfda9faf9d967fe7a9c3bba0fde1cb6",
+      "experiments/LAB-001-market-loom/atomic_probe_v4.py": "c924953ee6845f3d026a058a7fd41d109c09ba754530c0b2d09faeaaa6cb2274"
+    },
+    "casebook_results": "atomic-shadow-v4/d067-casebook-v2-quantity1/summary.json",
+    "casebook_results_sha256": "3c08c7d7db53baeff6fe8a41cbcb1ad3764aaf1dba24a68931c9c343a4b4a64b",
+    "closed_output_checks": {
+      "PASS": 66,
+      "FAIL": 0
+    },
+    "identity_diagnostic_checks": {
+      "PASS": 7,
+      "FAIL": 2,
+      "UNRESOLVED": 2
+    },
+    "real_shadow": "atomic-shadow-v4/d067-quantity-shadow2",
+    "quantity_review": "atomic-shadow-v4/d067-quantity-review2/results.json",
+    "quantity_review_sha256": "ec1d8d9dcd515505379b71eb7848bd2211a550a5794325ecd441bab622567184",
+    "dimensions": {
+      "A": {
+        "status": "UNRESOLVED",
+        "quantity_subcheck": "66_closed_cases_pass_pending_other_scope_qualification",
+        "unresolved": [
+          "class_boundary_and_catalyst_coverage",
+          "unqualified_grammar_outside_frozen_controls",
+          "supported_scope_bundle_missing"
+        ]
+      },
+      "B": {
+        "status": "FAIL",
+        "scope": "provisional_identity_controls_not_full_qualification",
+        "blockers": [
+          "positive_nonmarket_rewrite_group_fails",
+          "explicit_different_sessions_collapse_in_proxy",
+          "unknown_and_common_session_groups_unresolved",
+          "common_event_link_implementation_unqualified"
+        ]
+      },
+      "C": {
+        "status": "UNRESOLVED",
+        "closed_frozen_case_check": "PASS_66_required_and_extra_outputs",
+        "unresolved": [
+          "per_scope_real_entailment_and_negative_safety_qualification_missing"
+        ]
+      },
+      "D": {
+        "status": "PASS",
+        "scope": "inventory_and_policy_only",
+        "SUPPORTED": 0,
+        "PARTIAL": 9,
+        "UNSUPPORTED": 3
+      }
+    },
+    "qualified_scopes": [],
+    "consumer_allowlist_implemented": false,
+    "extractor_qualified": false,
+    "extractor_frozen": false,
+    "next_action": "B identity/session and C scope controls; qualify narrow scope with witnesses, then tested fail-closed allowlist and dependency/config freeze before mechanism",
+    "count_or_coverage_promotion": false,
+    "new_full_code_fly_replays": 0,
+    "new_matrix_regressions": 0
+  }
 }

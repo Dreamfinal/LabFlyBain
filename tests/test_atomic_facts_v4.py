@@ -245,4 +245,95 @@ class AtomicFactsV4Tests(unittest.TestCase):
             self.assertGreater(len(enabled.graph.atomic_index.facts),0)
             self.assertEqual(len(disabled.graph.atomic_index.facts),0)
 
+    def test_quantities_bind_to_own_variable_clause_and_fact(self):
+        title='Acme revenue rises 5% to $5 bn while Contoso profit falls 2% to $1 bn'
+        result=facts(title,actors=('Acme','Contoso'))
+        self.assertEqual(len(result),2)
+        for fact in result:
+            self.assertEqual([q.measured_variable.text for q in fact.quantity_evidence],[fact.metric]*2)
+            self.assertEqual([q.role for q in fact.quantity_evidence],['RELATIVE_CHANGE','RESULTING_LEVEL'])
+            for quantity in fact.quantity_evidence:
+                self.assertEqual(quantity.fact_id,fact.fact_id)
+                self.assertEqual(quantity.source_record_id,fact.record_id)
+                span=quantity.literal_span;clause=quantity.clause_span
+                self.assertEqual(title[span.start:span.end],span.text)
+                self.assertLessEqual(clause.start,span.start)
+                self.assertLessEqual(span.end,clause.end)
+                self.assertEqual(fact.bindings[quantity.measured_variable_field],quantity.measured_variable)
+            self.assertEqual(fact.quantity_evidence[0].direction_predicate,fact.bindings['predicate'])
+            self.assertIsNone(fact.quantity_evidence[1].direction_predicate)
+
+    def test_prior_and_resulting_amounts_remain_separate(self):
+        fact=facts('Acme revenue falls 5% to $5 bn from $6 bn')[0]
+        self.assertEqual([q.role for q in fact.quantity_evidence],['RELATIVE_CHANGE','RESULTING_LEVEL','PRIOR_LEVEL'])
+        self.assertEqual([q.normalized_magnitude for q in fact.quantity_evidence],['5','5000000000','6000000000'])
+        self.assertEqual([q.unit for q in fact.quantity_evidence],['PERCENT','USD','USD'])
+
+    def test_eps_gap_is_literal_and_unknown_gap_does_not_inherit_eps(self):
+        result=facts('Acme posts earnings results, misses estimates by $0.05 EPS')
+        quantity=result[-1].quantity_evidence[0]
+        self.assertEqual(quantity.measured_variable.text,'EPS')
+        self.assertEqual(quantity.unit,'USD_PER_SHARE')
+        self.assertEqual(quantity.role,'ESTIMATE_GAP')
+        self.assertIsNone(quantity.direction_predicate)
+        quantity=facts('Acme posts earnings results, misses estimates by $0.05')[-1].quantity_evidence[0]
+        self.assertIsNone(quantity.measured_variable)
+        self.assertIsNone(quantity.measured_variable_field)
+        self.assertEqual(quantity.unit,'USD')
+
+    def test_calendar_date_digits_not_quantities_or_invented_session(self):
+        fact=facts('Acme shares fall 3% in session 2024-01-02 regular')[0]
+        self.assertEqual(fact.quantities,('3%',))
+        self.assertIsNone(fact.period)
+        self.assertIsNone(fact.market_session)
+        self.assertIn('proxy',fact.identity_basis)
+
+    def test_decimal_normalization_is_exact_and_invalid_grouping_abstains(self):
+        value='123456789012345678901234567890.50'
+        quantity=facts('Acme EPS reaches $'+value)[0].quantity_evidence[0]
+        self.assertEqual(quantity.normalized_magnitude,value)
+        self.assertEqual(quantity.unit,'USD_PER_SHARE')
+        quantity=facts('Acme revenue reaches $1,20')[0].quantity_evidence[0]
+        self.assertIsNone(quantity.normalized_magnitude)
+        self.assertIsNone(quantity.unit)
+        self.assertEqual(quantity.normalization_rule,'unsupported_numeric_format_abstain')
+
+    def test_amount_for_intervening_variable_not_assigned_to_revenue(self):
+        fact=facts('Acme revenue rises 5% to $5 bn with profit of $1 bn')[0]
+        self.assertEqual(fact.quantities,('5%','$5 bn'))
+        self.assertTrue(all(q.measured_variable.text=='revenue' for q in fact.quantity_evidence))
+
+    def test_quantity_bound_is_independent_of_decline_direction(self):
+        for qualifier,operator in [('over','GT'),('more than','GT'),('less than','LT'),('about','APPROX')]:
+            title=f'Acme shares fall {qualifier} 10%'
+            fact=facts(title)[0];quantity=fact.quantity_evidence[0]
+            self.assertEqual(fact.direction,-1)
+            self.assertEqual(quantity.comparison_operator,operator)
+            self.assertEqual(quantity.qualifier_span.text,qualifier)
+            self.assertEqual(title[quantity.qualifier_span.start:quantity.qualifier_span.end],qualifier)
+        self.assertEqual(facts('Acme shares fall 10%')[0].quantity_evidence[0].comparison_operator,'EQ')
+
+    def test_monthly_denominator_retained_without_inventing_price_variable(self):
+        quantity=facts('Acme launches a $2.66/Month presentation tool')[0].quantity_evidence[0]
+        self.assertEqual(quantity.unit,'USD_PER_MONTH')
+        self.assertEqual(quantity.denominator_span.text,'/Month')
+        self.assertIsNone(quantity.measured_variable)
+        self.assertEqual(quantity.role,'UNKNOWN_MEASUREMENT')
+        plain=facts('Acme launches a $2.66 presentation tool')[0].quantity_evidence[0]
+        self.assertEqual(plain.unit,'USD');self.assertIsNone(plain.denominator_span)
+
+    def test_ticker_colon_and_forecast_year_do_not_corrupt_quantity_clause(self):
+        title='Acme (NYSE:ACME) revenue rises 5%'
+        self.assertEqual(facts(title)[0].quantity_evidence[0].clause_span.text,title)
+        fact=facts('Acme cuts 2024 revenue outlook')[0]
+        self.assertEqual(fact.period,'2024');self.assertEqual(fact.quantities,())
+        self.assertEqual(facts('Acme cuts 2024 jobs')[0].quantity_evidence[0].normalized_magnitude,'2024')
+
+    def test_stock_price_levels_and_revenue_levels_keep_different_units(self):
+        for metric,unit in [('shares','USD_PER_SHARE'),('revenue','USD')]:
+            result=facts(f'Acme {metric} fall from $10 to $8')[0]
+            self.assertEqual([q.unit for q in result.quantity_evidence],[unit,unit])
+            self.assertEqual([q.role for q in result.quantity_evidence],['PRIOR_LEVEL','RESULTING_LEVEL'])
+            self.assertTrue(all(q.direction_predicate is None for q in result.quantity_evidence))
+
 if __name__=='__main__':unittest.main()

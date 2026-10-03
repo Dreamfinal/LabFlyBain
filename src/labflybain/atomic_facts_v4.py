@@ -6,6 +6,7 @@ Evidence spans and all versions/catalyst annotations survive clustering.
 """
 from __future__ import annotations
 from dataclasses import dataclass, field
+from decimal import Decimal, InvalidOperation, localcontext
 import hashlib
 import re
 from typing import Iterable, Mapping
@@ -15,16 +16,17 @@ _UP = r"rises?|rose|gains?|climbs?|rallies|rebounds?|raises?|increases?|expands?
 _MOVE = rf"(?:{_DOWN}|{_UP})"
 _MARKET_MOVE = r"falls?|fell|drops?|dropped|slumps?|plunges?|tumbles?|declines?|sinks?|slips?|slides?|rises?|rose|gains?|climbs?|rallies|rebounds?"
 _MARKET = re.compile(rf"\b(?P<metric>shares?|stocks?|equities|index)\s+(?:price\s+)?(?P<predicate>{_MARKET_MOVE})\b", re.I)
-_FINANCIAL = re.compile(rf"\b(?P<metric>revenue|earnings|profits?|sales|margin|income)\s+(?P<predicate>{_MOVE})\b(?!\s+short\b)", re.I)
-_FINANCIAL_VALUE = re.compile(r"\b(?P<metric>revenue|earnings|profits?|sales|margin|income)\s+(?P<predicate>reaches?|totals?)\s+\$?\d+(?:[,.]\d+)*\s*(?:%|percent|billion|million|bn)?",re.I)
+_FINANCIAL_METRIC = r"revenue|earnings per share|EPS|earnings|profits?|sales|margin|income"
+_FINANCIAL = re.compile(rf"\b(?P<metric>{_FINANCIAL_METRIC})\s+(?P<predicate>{_MOVE})\b(?!\s+short\b)", re.I)
+_FINANCIAL_VALUE = re.compile(rf"\b(?P<metric>{_FINANCIAL_METRIC})\s+(?P<predicate>reaches?|totals?)\s+\$?\d+(?:[,.]\d+)*\s*(?:%|percent|billion|million|bn)?",re.I)
 _ESTIMATE = re.compile(r"\b(?P<predicate>misses|missed|beats|beat|meets|met)\s+(?P<object>estimates?|expectations?)\b",re.I)
-_SHORTFALL = re.compile(r"\b(?P<metric>revenue|earnings|profits?|sales|margin|income)\s+(?P<predicate>falls? short of)\s+(?P<object>estimates?|expectations?)\b",re.I)
+_SHORTFALL = re.compile(rf"\b(?P<metric>{_FINANCIAL_METRIC})\s+(?P<predicate>falls? short of)\s+(?P<object>estimates?|expectations?)\b",re.I)
 _FORECAST = re.compile(rf"\b(?P<predicate>{_MOVE}|maintains?|reaffirms?|releases?|issues|issued|updates?|revises?|provides?)\s+(?:(?:its|the|Q[1-4]|20\d{{2}}|revenue|sales|earnings|profit)\s+){{0,5}}(?P<metric>outlook|forecast|guidance)\b", re.I)
 _CLAUSE_WORDS = r"and|but|while|whereas|after(?![- ]hours\b)|because|due to|following|amid|as|despite|although"
 _STRUCTURAL = r"(?<!\d)[,:]|[,:](?!\d)|\s[-–—]\s|[;|]"
 _CLAUSE = re.compile(rf"\b(?:{_CLAUSE_WORDS})\b|{_STRUCTURAL}", re.I)
 _SUBJECT_RESET = re.compile(rf"\b(?:but|while|whereas|after(?![- ]hours\b)|because|due to|following|amid|as|despite|although)\b|{_STRUCTURAL}", re.I)
-_DISCLOSURE = re.compile(rf"\b(?P<predicate>reports?|posts?|discloses?)\b(?:(?!\b(?:{_CLAUSE_WORDS})\b|{_STRUCTURAL}).){{0,90}}?\b(?P<metric>revenue|earnings|profit|results|sales)\b", re.I)
+_DISCLOSURE = re.compile(rf"\b(?P<predicate>reports?|posts?|discloses?)\b(?:(?!\b(?:{_CLAUSE_WORDS})\b|{_STRUCTURAL}).){{0,90}}?\b(?P<metric>{_FINANCIAL_METRIC}|results)\b", re.I)
 _CAPACITY = re.compile(rf"\b(?P<metric>production|capacity|deliveries|output)\s+(?P<predicate>{_MOVE})\b|\b(?P<action>{_MOVE})\s+(?:its\s+)?(?P<object>production|capacity|deliveries|output)\b", re.I)
 _PRODUCT = re.compile(r"\b(?P<predicate>launches|launched|releases|released|unveils|unveiled|introduces|introduced|rolls out|rolled out|adds support)\b", re.I)
 _PRODUCT_OBJECT = re.compile(r"\b(?:software|hardware|tools?|services?|features?|updates?|versions?|builds?|models?|platforms?|devices?|phones?|chips?|processors?|browsers?|support|operating system|apps?|cameras?)\b",re.I)
@@ -34,6 +36,11 @@ _REGULATORY = re.compile(r"\b(?P<predicate>approves?|restricts?|bans?|certifies|
 _CATALYST = re.compile(r"\b(?:after(?![- ]hours\b)|because|due to|following|amid|as)\b", re.I)
 _CONTEXT = re.compile(r"\b(?:after(?![- ]hours\b)|because|due to|following|amid|as|despite|although)\b",re.I)
 _QUANTITY = re.compile(r"(?<!\w)\$?\d+(?:[,.]\d+)*\s*(?:%|percent|billion|million|bn)?", re.I)
+_QUANTITY_VALUE = re.compile(r"(?P<currency>\$)?(?P<number>\d+(?:[,.]\d+)*)\s*(?P<suffix>%|percent|billion|million|bn)?",re.I)
+_QUANTITY_BOUND = re.compile(r'\b(?P<qualifier>more than|less than|over|about)\s*$',re.I)
+_QUANTITY_DENOMINATOR = re.compile(r'(?:/\s*[A-Za-z]+|\s+per\s+[A-Za-z]+)\b',re.I)
+_CALENDAR_DATE = re.compile(r"(?<!\d)\d{4}-\d{2}-\d{2}(?!\d)")
+_MEASURE = re.compile(rf"\b(?:{_FINANCIAL_METRIC}|price target|shares?|stocks?|jobs?|positions?|headcount|workforce|employees?|workers?|staff)\b",re.I)
 _PERIOD = re.compile(r"\b(?:Q[1-4](?:\s+20\d{2})?|20\d{2}|first quarter|second quarter|third quarter|fourth quarter)\b", re.I)
 _UNCERTAIN = re.compile(r"\b(?:could|would|may|might|will|plans? to|set to|expected to|upcoming|should|not|never|no|whether)\b",re.I)
 _NONASSERTED_PREFIX = re.compile(r"\b(?:if|unless|whether|assuming|expects?|predicts?|hopes?|rumors?|rumoured|rumored|how to)\b",re.I)
@@ -46,6 +53,25 @@ class EvidenceSpan:
     start: int
     end: int
     text: str
+
+@dataclass(frozen=True)
+class QuantityEvidence:
+    quantity_id: str
+    fact_id: str
+    source_record_id: str
+    literal_span: EvidenceSpan
+    normalized_magnitude: str | None
+    unit: str | None
+    normalization_rule: str
+    measured_variable: EvidenceSpan | None
+    measured_variable_field: str | None
+    clause_span: EvidenceSpan
+    role: str
+    direction_predicate: EvidenceSpan | None
+    comparison_operator: str | None
+    qualifier_span: EvidenceSpan | None
+    denominator_span: EvidenceSpan | None
+    unit_rule: str
 
 def _span(title: str, start: int, end: int) -> EvidenceSpan:
     return EvidenceSpan(start,end,title[start:end])
@@ -89,6 +115,93 @@ class AtomicFact:
     context_annotations: tuple[EvidenceSpan, ...] = ()
     context_kind: str | None = None
     comparison_status: str | None = None
+    quantity_evidence: tuple[QuantityEvidence, ...] = ()
+
+def _quantity_provenance(title: str, *, start: int, end: int, clause_start: int,
+                         period_span: EvidenceSpan | None, fact_id: str,
+                         record_id: str, kind: str, direction: int,
+                         bindings: dict[str,EvidenceSpan]) -> tuple[QuantityEvidence,...]:
+    """Local measurement provenance, never nearest-number/previous-clause binding.
+
+    Ambiguous measurement remains unknown. Calendar date digits are not amounts.
+    Each quantity points to its own fact/source and a literal measured variable.
+    """
+    date_ranges=[match.span() for match in _CALENDAR_DATE.finditer(title,clause_start,end)]
+    result=[];previous_end=start
+    for match in _QUANTITY.finditer(title,start,end):
+        text=match.group(0).rstrip();qstart=match.start();qend=qstart+len(text)
+        if period_span and qstart<period_span.end and qend>period_span.start:continue
+        if any(qstart<right and qend>left for left,right in date_ranges):continue
+        variable=None;variable_field=None
+        metric=bindings.get('metric')
+        if kind in {'DISCLOSURE','WORKFORCE','MARKET_REACTION','SUPPLY_CAPACITY'}:
+            variable=metric;variable_field='metric' if metric else None
+        elif kind=='EXPECTATION_COMPARISON':
+            variable=metric;variable_field='metric' if metric else None
+        elif kind=='FORECAST_EXPECTATION':
+            # Forecast quantity measures an explicit revenue/EPS/etc qualifier,
+            # not an invented realized value of the abstract word "outlook".
+            qualifier=next(_MEASURE.finditer(title,start,metric.start if metric else end),None)
+            if qualifier:
+                variable=_span(title,*qualifier.span())
+        # An intervening measured variable cannot donate its amount to this fact.
+        if variable:
+            intervening=[m for m in _MEASURE.finditer(title,variable.end,qstart)]
+            if any(_normal(m.group(0))!=_normal(variable.text) for m in intervening):continue
+        # EPS after an estimate gap is literal per-share measurement evidence.
+        suffix=re.match(r'\s+(EPS|earnings per share)\b',title[qend:end],re.I)
+        if kind=='EXPECTATION_COMPARISON' and suffix:
+            variable=_span(title,qend+suffix.start(1),qend+suffix.end(1));variable_field=None
+        value=_QUANTITY_VALUE.fullmatch(text)
+        magnitude=None;unit=None;rule='unsupported_numeric_format_abstain';unit_rule='unknown_unit_abstain'
+        prefix=title[previous_end:qstart]
+        bound=_QUANTITY_BOUND.search(prefix)
+        qualifier_span=(_span(title,previous_end+bound.start('qualifier'),previous_end+bound.end('qualifier')) if bound else None)
+        operator=({'over':'GT','more than':'GT','less than':'LT','about':'APPROX'}[_normal(bound['qualifier'])] if bound else 'EQ')
+        denominator=_QUANTITY_DENOMINATOR.match(title,qend,end)
+        denominator_span=_span(title,*denominator.span()) if denominator else None
+        if value:
+            number=value['number'];suffix_name=_normal(value['suffix'] or '')
+            valid=re.fullmatch(r'(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?',number)
+            if valid:
+                try:
+                    scale=Decimal('1000000000') if suffix_name in {'bn','billion'} else Decimal('1000000') if suffix_name=='million' else Decimal(1)
+                    with localcontext() as context:
+                        context.prec=max(28,len(number)+12)
+                        magnitude=format(Decimal(number.replace(',',''))*scale,'f')
+                    rule='decimal_grouping_and_literal_scale_v1'
+                except InvalidOperation:pass
+                if suffix_name in {'%','percent'}:unit='PERCENT';unit_rule='literal_percent'
+                elif value['currency']:
+                    if denominator_span:
+                        if re.fullmatch(r'(?:/\s*|\s+per\s+)month',denominator_span.text,re.I):
+                            unit='USD_PER_MONTH';unit_rule='literal_currency_denominator'
+                        else:unit_rule='unsupported_denominator_abstain'
+                    elif variable and _normal(variable.text) in {'eps','earnings per share','share','shares','stock','stocks'}:
+                        unit='USD_PER_SHARE';unit_rule='bound_per_share_metric'
+                    else:unit='USD';unit_rule='literal_currency'
+                elif kind=='WORKFORCE' and variable:unit='COUNT';unit_rule='bound_workforce_count'
+        role_prefix=prefix[:bound.start()] if bound else prefix
+        if re.search(r'\bfrom\s*$',role_prefix,re.I):role='PRIOR_LEVEL'
+        elif re.search(r'\b(?:to|at)\s*$',role_prefix,re.I):role='RESULTING_LEVEL'
+        elif kind=='EXPECTATION_COMPARISON' and re.search(r'\bby\s*$',role_prefix,re.I):role='ESTIMATE_GAP'
+        elif direction and variable:role='RELATIVE_CHANGE' if unit=='PERCENT' else 'ABSOLUTE_CHANGE'
+        elif variable:role='ABSOLUTE_LEVEL'
+        else:role='UNKNOWN_MEASUREMENT'
+        index=len(result)
+        evidence=_span(title,qstart,qend)
+        bindings[f'quantity_{index}']=evidence
+        if qualifier_span:bindings[f'quantity_qualifier_{index}']=qualifier_span
+        if denominator_span:bindings[f'quantity_denominator_{index}']=denominator_span
+        if variable and variable_field is None:
+            variable_field=f'quantity_metric_{index}';bindings[variable_field]=variable
+        predicate=bindings['predicate'] if direction and role in {'RELATIVE_CHANGE','ABSOLUTE_CHANGE'} else None
+        result.append(QuantityEvidence(_sha(f'{fact_id}|quantity|{qstart}|{qend}'),fact_id,record_id,
+                                      evidence,magnitude,unit,rule,variable,variable_field,
+                                      _span(title,clause_start,end),role,predicate,
+                                      operator,qualifier_span,denominator_span,unit_rule))
+        previous_end=qend
+    return tuple(result)
 
 def extract_atomic_facts(title: str, *, record_id: str, observed_at_utc: str,
                          actors: Iterable[str] = (), actor_aliases: Mapping[str, Iterable[str]] | None = None) -> tuple[AtomicFact, ...]:
@@ -155,7 +268,8 @@ def extract_atomic_facts(title: str, *, record_id: str, observed_at_utc: str,
         metric=data.get('metric') or (data.get('object') if kind!='EXPECTATION_COMPARISON' else None)
         # Restrict/clear only qualify as regulatory facts when a regulator
         # is named or the surrounding title explicitly identifies a rule.
-        clause_start=max([nearest[0],*(m.end() for m in _CLAUSE.finditer(title,0,match.start()))])
+        clause_start=max([nearest[0],*(m.end() for m in _CLAUSE.finditer(title,0,match.start())
+                                      if not any(left<=m.start()<right for left,right in ticker_ranges))])
         # The span covers the bound predicate and its local qualifier/amount;
         # retain other clauses separately instead of swallowing their facts.
         start=match.start()
@@ -189,12 +303,11 @@ def extract_atomic_facts(title: str, *, record_id: str, observed_at_utc: str,
                     catalyst=tuple(s.text for s in catalyst_evidence)
         period_match=next((m for m in _PERIOD.finditer(title,clause_start,end)
                            if not re.fullmatch(r'20\d{2}',m.group(0)) or
+                           (kind=='FORECAST_EXPECTATION' and match.start()<=m.start()<match.start('metric')) or
                            re.search(r'\b(?:in|for|during|by|through|of|since|FY)\s*$',title[clause_start:m.start()],re.I)),None)
         period=period_match.group(0) if period_match else None
         day=observed_at_utc[:10]
         direction=_direction(predicate) if kind in {'MARKET_REACTION','FORECAST_EXPECTATION','DISCLOSURE','SUPPLY_CAPACITY','WORKFORCE'} else 0
-        quantities=tuple(m.group(0).strip() for m in _QUANTITY.finditer(span)
-                         if not period_match or not (start+m.start()<period_match.end() and start+m.end()>period_match.start()))
         predicate_group='predicate' if data.get('predicate') else 'action'
         metric_group='metric' if data.get('metric') else ('object' if data.get('object') and kind!='EXPECTATION_COMPARISON' else None)
         bindings={'subject':_span(title,nearest[0],nearest[1]),
@@ -231,6 +344,11 @@ def extract_atomic_facts(title: str, *, record_id: str, observed_at_utc: str,
             comparison_status=('BELOW' if re.fullmatch(r'misses|missed|falls? short of',predicate,re.I) else
                                'ABOVE' if re.fullmatch(r'beats|beat',predicate,re.I) else 'MEETS')
             bindings['comparison_status']=bindings['predicate']
+        fact_id=_sha('|'.join((record_id,kind,str(start),str(end))))
+        quantity_evidence=_quantity_provenance(title,start=start,end=end,clause_start=clause_start,
+                         period_span=bindings.get('period'),fact_id=fact_id,record_id=record_id,
+                         kind=kind,direction=direction,bindings=bindings)
+        quantities=tuple(item.literal_span.text for item in quantity_evidence)
         if kind=='MARKET_REACTION':
             basis='availability_day_proxy_not_verified_market_session'
             # Quantity changes are versions, not new reaction identities.
@@ -244,12 +362,11 @@ def extract_atomic_facts(title: str, *, record_id: str, observed_at_utc: str,
         else:
             basis='bound_fact_content_and_period_conservative'
             identity='|'.join((kind,subject,_normal(metric or ''),str(direction),_normal(period or ''),_normal(span)))
-        fact_id=_sha('|'.join((record_id,kind,str(start),str(end))))
         accepted.append(AtomicFact(fact_id,_sha(identity),record_id,kind,subject,metric,predicate,direction,
                                   quantities,period,day,basis,start,end,title[start:end],catalyst,
                                   object_text,instrument,phase,bindings,scope_text=scope_text,
                                   context_annotations=context_evidence,context_kind=context_kind,
-                                  comparison_status=comparison_status))
+                                  comparison_status=comparison_status,quantity_evidence=quantity_evidence))
     return tuple(sorted({f.fact_id:f for f in accepted}.values(),key=lambda f:(f.span_start,f.fact_class)))
 
 @dataclass
