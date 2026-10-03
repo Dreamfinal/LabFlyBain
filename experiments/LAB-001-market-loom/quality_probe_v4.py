@@ -126,6 +126,8 @@ def _sample(reps: list[dict[str, Any]], limit: int) -> list[dict[str, Any]]:
 
 
 def replay(code_trial: str, fly_trial: str, name: str, sample_size: int = 100) -> dict[str, Any]:
+    if type(sample_size) is not int or sample_size < 1:
+        raise ValueError("sample_size_invalid")
     if not name or any(ch not in "abcdefghijklmnopqrstuvwxyz0123456789-" for ch in name):
         raise ValueError("invalid_name")
     dest = arena.WORKSPACE / "artifacts" / "code-fly-expansion-v4" / name
@@ -165,6 +167,9 @@ def replay(code_trial: str, fly_trial: str, name: str, sample_size: int = 100) -
             "core_entities": list(meta["core_entities"]),
             "players": sorted(row["players"]),
             "cluster_sizes": row["cluster_sizes"],
+            # A shared coarse signature does not imply equal evidence or
+            # quality. Keep each player's actual representative for review.
+            "cards": row["cards"],
             "angle": preferred["angle"],
             "writer_question": preferred["writer_question"],
             "why_newsworthy": preferred["why_newsworthy"],
@@ -180,7 +185,7 @@ def replay(code_trial: str, fly_trial: str, name: str, sample_size: int = 100) -
     arena.save(dest / "representatives.json", compact)
     arena.save(dest / "sample.json", sampled)
     summary = {
-        "method": "deterministic_editorial_signature_sampling_v1",
+        "method": "deterministic_editorial_signature_sampling_v2_per_player_cards",
         "code_trial": code_trial,
         "fly_trial": fly_trial,
         "feed_sha256": code_summary["feed_sha256"],
@@ -197,6 +202,7 @@ def replay(code_trial: str, fly_trial: str, name: str, sample_size: int = 100) -
             for family in {item["family"] for item in sampled}
         )),
         "semantic_verdicts": None,
+        "review_scope": "Review cards[player] separately; compact fields describe the preferred card only. Signature groups are diagnostics, not semantic duplicate verdicts. Family round-robin sampling is not a population precision estimate.",
         "interpretation": "Sampling only; PASS/DUPLICATE/REJECT requires a separate semantic review.",
     }
     arena.save(dest / "summary.json", summary)

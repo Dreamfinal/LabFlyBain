@@ -4,46 +4,48 @@ lab: LabFlyBain
 active_experiment: LAB-001-market-loom
 state_id: S10
 state: LAB_READY
-status: d063_raw_event_graph_v4_handoff_to_codex_unfrozen
-last_updated: 2026-10-03
+status: d064_raw_v4_quality_diagnosed_internal_atomic_scaffold
+last_updated: 2026-10-04
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 ---
 
 # สถานะปัจจุบัน
 
-เจ้าของหยุดเส้นทาง matrix-runtime และให้ Codex รับช่วง Raw EventGraph V4 หลัง Rex replan. อ่าน [CODEX_HANDOFF_RAW_GRAPH_V4.md](experiments/LAB-001-market-loom/CODEX_HANDOFF_RAW_GRAPH_V4.md) และ [journal D-063](journal/2026-10-03-d063-raw-event-graph-replan.md) ก่อนเปลี่ยนงาน.
+Codex รับช่วงจาก cd662d7 ทำ mandatory startup, fetch และยืนยัน clean main == origin/main ก่อนแก้. Active route คือ **Raw EventGraph V4**, S10 development บนข่าวเดิม 686 records. อ่าน [journal D-064](journal/2026-10-04-d064-raw-v4-quality-checkpoint.md) และ [ข้อเสนอ AtomicFact](experiments/LAB-001-market-loom/ATOMIC_FACT_PROPOSAL_V4.md) ต่อจาก D-063/handoff เดิม.
 
-ยังคง S10 development บนข่าวเดิม 686 records. ไม่ใช่ยก 3, unseen benchmark หรือ holdout. Luna/native/API/holdout ยังพัก.
+news-matrix-v11 เป็นครูฝึก/regression หลัง replay เท่านั้น ห้ามส่ง question/regex/lens/hypothesis/expected answer เข้า runtime. Luna/native/API/holdout ยังพัก; ไม่ใช่ยก 3 หรือ unseen benchmark.
 
-## เป้าหมาย
+## เป้าหมายและหน่วยนับ
 
-Code และ Fly แต่ละตัวต้องสร้างมุมข่าวที่เชื่อม 2 ถึง n เหตุการณ์จาก raw chronological news และผ่าน editorial review ≥687 usable nonduplicate angles. หนึ่งข่าวใช้ได้หลายมุมเมื่อ relation / affected party / decision / mechanism / writer question ต่างกันจริง.
+ตอบว่าหลังตัดซ้ำและขยะ พบ **ความสัมพันธ์ต่างกันจริงกี่เรื่อง และแต่ละเรื่องแตกเป็นมุมที่มีเหตุผลกี่มุม**. เป้าต่อ Code/Fly ยัง ≥687 usable nonduplicate angles หลัง review ทุก ID ที่นับ. ห้ามเติม quota ด้วย combinations/wording หรือเรียก generation count ว่า usable.
 
-news-matrix-v11 ยังคงเป็นหลักฐานฝึก/regression เท่านั้น ไม่ใช่ runtime semantic prior ของ active route.
-## หลักฐานที่วัดแล้ว
+แยก raw news → accepted events → relation candidates → emitted angles → semantic unique angles → editor PASS. Accepted events เป็นของ extractor ไม่ใช่ editorial gold; semantic unique/usable ทั้งชุดยัง **ไม่ทราบ**.
 
-- raw V4 r1 no-matrix: Code 3,355 / Fly 3,394 unique emitted angles; EventGraph 6,204 semantic candidates.
-- r3 หลังลด lens inflation + semantic-key dedup: Code 3,008 / Fly 3,010; graph 217 events / 3,150 edges / 3,188 semantic candidates; multi-event 227/221.
-- r3 อ้าง raw records 205/208. ตัวเลขเป็น generation evidence ไม่ใช่ editor-accepted count.
-- 40-PASS matrix regression หลังรัน: Code recover headline-anchor sets 25/40, Fly 19/40; ทั้งคู่มีอย่างน้อยหนึ่ง anchor 39/40.
-- r3 ยังมี hub concentration; raw headline บางชิ้นรองรับประมาณ 80+ emitted angles.
+Code/Fly ใช้ EventGraphV4 ร่วมเป็น development scaffold และต่างที่ ranking/attention. **ห้ามอ้าง independent semantic discovery หรือผู้ชนะ.** ก่อนแข่งจริง owner ต้องเลือก attention-vs-ranking หรือ independent discovery; ยังไม่ได้เลือกและไม่มีการเปลี่ยนกติกาแข่ง.
 
-## โค้ดล่าสุดที่ยังไม่ freeze
+## Checkpoint ที่วัดแล้ว
 
-เพิ่ม canonical one-lens-per-evidence/family, stable semantic-key dedup, max_angles_per_event=24 diversity budget, mark_resolved และ runner instrumentation/event-index/candidate-index. Targeted tests ผ่าน แต่ **ยังไม่มี full 686 replay ที่รับรองหลัง cap24 ล่าสุด**.
+- ตรวจ preserved V4 artifacts 1,762 files รวม r1..r4 และพบถึง r8/current1/channel1; graph snapshot ทุก raw trial เดิมต่างจาก cd662d7. ไม่ overwrite/delete; hash audit หลังงานตรงครบ.
+- Fresh baseline *-raw-v4-codex-d064-baseline1: 40/686 ทั้งคู่, 220 events / 2,608 edges / 3,115 candidates; emitted IDs 1,692/1,692, max record reuse 24.
+- จูน generic guard เรื่อง actor-only product/content bridge, comparison/conditional tutorial และ numeric/passive ownership parsing. ไม่เพิ่ม generator, ไม่ปรับ cap24, ไม่ copy matrix answers.
+- ล่าสุด code-raw-v4-codex-d064-atomic4 / fly-raw-v4-codex-d064-atomic4: 40/686, 218 legacy title-events / 2,333 edges / 2,807 candidates; emitted IDs **1,554/1,555**, pair 1,323/1,323, multi-event 231/232; อ้าง 210 raw IDs/ตัว; max reuse 24. ไม่ใช่ usable count.
+- AtomicFact foundation เก็บ literal spans, bound predicate/metric, version/catalyst annotations เป็น diagnostic ภายใน: **24 fact versions / 18 diagnostic clusters จาก 24 records**. Coverage แคบและยังไม่เปลี่ยน candidate machinery; cluster ตาม availability-day เป็น proxy ไม่ใช่ verified market session. ยังไม่แก้ semantic discovery ด้วยชั้นนี้.
+- Runtime-read audits ของ fresh replay ไม่พบ/ไม่อนุญาต matrix reads. ตรวจ 240 round commits ของ baseline/quality และ 80 ของ atomic4 พร้อม source snapshots, two-record/two-headline guard และ preserved artifact hashes. atomic2/atomic3 เก็บไว้ก่อนแก้ review findings.
+- Baseline sample 100 actual representatives/player: root AI opinion 11 PASS / 15 DUPLICATE / 74 REJECT แต่ละตัว. Latest sample 40 signatures มี Code 39/Fly 40 actual cards: **4 PASS / 2 DUPLICATE / 33 REJECT** และ **4/2/34**. Samples ต่างกัน/stratified; ห้าม extrapolate หรืออ้าง quality improvement/full PASS.
+- Latest post-run 40-PASS regression: same-card headline-anchor sets Code 24/40, Fly 18/40; anchor recovery ไม่ใช่ relation/question PASS. Baseline 26/19. Miss categories แยกใน artifacts; ไม่ถือทุก miss เป็น bug.
+- Targeted tests ล่าสุด 53/53 ผ่าน; ไม่อ้าง full repository suite. quality_probe_v4 เก็บการ์ดจริงแต่ละ player แล้ว. atomic4 ใช้ root opinion เดิมหลังตรวจ actual card objects ทุก field เท่ากับ quality2; ไม่อ้าง fresh/blind editorial review.
 
-ไฟล์ V4 prototype ถูก checkpoint เข้า repo เพื่อให้ Codex review/รับต่อ. quality_probe_v4.py และ test_v4_engines.py มีอยู่ใน working tree ก่อน checkpoint และ provenance ต้องทวนก่อนใช้อ้างผล.
+รายละเอียด/commands/source hashes/เวลา/ตัวอย่าง/ข้อจำกัดอยู่ journal และ external artifacts. Full editorial review ยังไม่ทำเพราะ sample แสดงว่า quality ยังไม่นิ่ง; **687 ยังไม่พิสูจน์**.
 
-## งานถัดไปแบบบังคับ
+## คอขวดและ exact next action
 
-1. ทำ AGENTS.md startup sequence และอ่าน D-063/handoff/journal นี้.
-2. ตรวจ external artifacts/code-fly-expansion-v4 โดยเฉพาะชื่อ r4 ที่มีอยู่แล้ว; ห้าม overwrite/delete.
-3. รัน targeted V4 tests ก่อน.
-4. รัน fresh Code/Fly 40/686 ด้วยชื่อใหม่และ cap24; ยืนยัน no matrix runtime input.
-5. ทำ deterministic quality sampling + editorial review และ regression กับ 40 PASS เดิมหลังรัน.
-6. จูน generic event/edge/ranking/diversity rules เท่านั้น; ห้าม hardcode headline/record ID/expected answer.
-7. นับ success เฉพาะ usable nonduplicate หลัง review. ถ้ายังไม่ถึง 687 ให้รายงานคอขวดตรง ๆ.
-8. Luna/holdout ยังพักจน Code และ Fly ต่างผ่าน gate.
+Market recaps ยังแตกเป็น title-events หลายตัว, polarity ไม่ bind subject/metric, actor-role compatibility ยังไม่สร้าง mechanism/verification target ที่เฉพาะ และ triplet เพิ่ม recap/context. Cap24 คุม raw record แต่ไม่คุม event-cluster/entity hub: latest Intel 558, Google 552, Boeing 361/362 card occurrences (ทับกันได้).
 
-รายละเอียดทั้งหมดอยู่ใน [CODEX_HANDOFF_RAW_GRAPH_V4.md](experiments/LAB-001-market-loom/CODEX_HANDOFF_RAW_GRAPH_V4.md).
+เจ้าของส่งคำแนะนำ GPT และ **อนุมัติ AtomicFact เป็นโครงสร้างภายในโดยคงอย่างน้อย 2 raw records / 2 พาดหัวต่างกันต่อมุม**. หลาย facts จากพาดหัวเดียวห้ามแทนเงื่อนไขสองข่าว. Single-headline angle เก็บ diagnostic/ข้อเสนอเท่านั้นจนออก decision ใหม่. ไม่เปลี่ยน contract/schema/validator. แผน staged อยู่ ATOMIC_FACT_PROPOSAL_V4.md.
+
+1. ขยาย conservative atomic extraction/subject-period-instrument binding และ event identity ด้วย synthetic counterexamples; แยก session/unknown และ catalyst facts ให้ชัดก่อนใช้ cluster ใน semantic discovery. Foundation ปัจจุบันเป็น diagnostic เท่านั้น.
+2. พัฒนา structured mechanism/verification target → drop-one novelty ตาม proposal ภายใต้ two-news gate; ไม่ขยาย combinations และไม่จูน cap จากจำนวน.
+3. Fresh audited 40/686 cap24 ชื่อใหม่, sample actual cards, ตรวจ false positives/duplicates/hubs แล้ว post-run regression; แยก intentional miss/bug/unresolved ด้วยเหตุผล.
+4. เมื่อคุณภาพเริ่มนิ่ง จึง review ทุก ID ที่จะนับ พร้อม semantic duplicate references ภายในแต่ละ player และสรุป distinct relationships → angles/relationship → PASS. ห้ามใช้ signature representatives/evidence-set count แทน.
+5. Luna/holdout คงพักจนผ่าน gate. Formal experimental question ต้องขอ owner ก่อนเปลี่ยนความหมายของ contestant.

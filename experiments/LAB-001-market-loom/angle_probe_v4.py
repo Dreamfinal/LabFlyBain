@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from dataclasses import asdict
 import hashlib
 import importlib.util
 from collections import Counter
@@ -38,6 +39,7 @@ def replay(player: str, name: str, rounds: int = 40) -> dict:
     sources = [
         module_path,
         ROOT / "src/labflybain/angle_graph_v4.py",
+        ROOT / "src/labflybain/atomic_facts_v4.py",
         ROOT / "src/labflybain/fly_angles_v2.py",
         BASE / "angle_arena_v2.py",
         BASE / "angle_output_schema_v2.json",
@@ -191,6 +193,10 @@ def replay(player: str, name: str, rounds: int = 40) -> dict:
     }
 
     if graph is not None:
+        arena.save(dest / "atomic-fact-index.json", [
+            asdict(fact) for fact in graph.atomic_index.facts.values()
+        ])
+        arena.save(dest / "atomic-cluster-index.json", graph.atomic_index.cluster_rows())
         arena.save(dest / "event-index.json", [{
             "record_id": event.record_id,
             "observed_at_utc": event.observed_at_utc,

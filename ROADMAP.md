@@ -281,7 +281,7 @@ Must lock:
 - dev/tuning/holdout split;
 - numeric go/no-go criteria.
 
-**Status:** active under D-060–D-062 for owner-authorized development on the known 686-record feed. The current task is editorial angles from 2..n related events. D-062 permits a shared semantic matrix/cheat sheet for Code and Fly before signal detection; Luna tuning/testing is paused. This supersedes independent raw-only matrix discovery for this development work, without opening holdout or satisfying formal benchmark gates. Protocol v3/v3.1 and the D-049 v4 plan remain historical references.
+**Status:** active under D-063–D-064 for owner-authorized Raw EventGraph V4 development on the known 686-record feed. Matrix v11 is training/post-run regression only and cannot enter Code/Fly runtime. AtomicFact is approved as an internal representation; emitted/countable angles still require at least two distinct raw records and two distinct headlines. Shared semantic discovery remains a development scaffold; a formal attention-versus-ranking or independent-discovery question requires the owner's decision before competition. Luna/holdout remain paused. Protocol v3/v3.1, D-049 v4 and D-062 matrix-runtime development are preserved history.
 
 ### S20 — EXPERIMENT_LOCKED
 Protocol is frozen. Build data/harness exactly to the protocol.
@@ -325,18 +325,18 @@ Canonical repository:
 - Local: `C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain`
 
 Current state:
-- **S10 — LAB_READY / shared-matrix development, target unmet** under D-060–D-062 (updated 2026-10-03);
+- **S10 — LAB_READY / Raw EventGraph V4 development, target unmet** under D-063–D-064 (updated 2026-10-04);
 - the owner's current goal is at least **687 usable, semantically distinct editorial angles per Code and Fly** from the known 686 raw records, linking 2..n genuinely related events with source evidence, a specific relationship, newsworthiness and writer questions;
 - the longer-term expectation of 2–4 times more story angles is a hypothesis; no editor-accepted raw-story baseline exists yet;
 - round 1 was rejected as a comparison of different tasks. Round 2 finished 40/686 for all three on one frozen angle contract; AI review found Code 5, Fly 2 and Luna 14 nonduplicate follow-up angles. These are development results, not human gold or an unseen benchmark;
-- D-062 explicitly authorizes preparing a **shared semantic prior from the known development feed**, then giving the same prior to Code/Fly. Runtime evidence must still come from the chronological prefix actually received;
-- selected matrix v11 has 15×15 axes, 78 nonempty cells, 668/686 records classified and 40 supplied seed questions. Both fresh processes produced 40 WATCH cards judged worth editorial follow-up by AI. Classification coverage and emitted updates are not angle counts; both use the same 40 questions, so their counts do not add to 80 globally distinct angles;
+- D-063 supersedes matrix-runtime use. The earlier D-062 matrix v11 (668 classified records and 40 seeded WATCH cards per player) is preserved as training evidence, with reviewed PASS/DUP/REJECT applied only after raw replay;
+- D-064 audits fresh 40/686 cap24 runs and separates emitted IDs from semantic uniqueness/editorial PASS. The latest generic guards emit 1,554/1,555 IDs; sample quality remains unstable and full usable counts are unknown. The first AtomicFact foundation is diagnostic only; mechanism/verification and drop-one novelty remain next stages;
 - **687 is unmet. Luna tuning/testing and the old heartbeat are paused. No round 3 has started.** The next development step is meaningful new relationships/questions, not arbitrary pairs or renamed duplicates;
 - preparation/root/reviewer costs must be separated from runtime costs. Code/Fly runtime inference is zero, but the whole pipeline is not measured as zero LLM cost. Fresh Luna chats do not guarantee provider cache misses;
 - holdout/future data remains closed. Do not rerun or modify frozen round-2 results, return to native/API/login work, or promote development outputs to formal benchmark scores;
-- future news/holdout evaluation needs a separately frozen protocol and appropriate state gates. Earlier v4 plans are preserved history, not instructions to restart that path during D-062.
+- future news/holdout evaluation needs a separately frozen protocol and appropriate state gates. The repeatedly inspected 686 records are development data; they cannot establish unseen/generalization results.
 
-Read [PROJECT_PROGRESS_TH.md](PROJECT_PROGRESS_TH.md) for the Thai owner-goal summary, completed work, current limitations, source/artifact locations and continuation plan. Detailed results: [MATRIX_EXPANSION_REPORT_V2.md](experiments/LAB-001-market-loom/MATRIX_EXPANSION_REPORT_V2.md).
+Read [current_state.md](current_state.md) and [D-064 journal](journal/2026-10-04-d064-raw-v4-quality-checkpoint.md) for the active route, limitations and exact continuation. [PROJECT_PROGRESS_TH.md](PROJECT_PROGRESS_TH.md) and [MATRIX_EXPANSION_REPORT_V2.md](experiments/LAB-001-market-loom/MATRIX_EXPANSION_REPORT_V2.md) retain the earlier D-062 matrix-route history.
 
 The exact next action is always authoritative in `current_state.md`.
 

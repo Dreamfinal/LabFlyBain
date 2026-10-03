@@ -18,6 +18,52 @@ def record(number: int, tick: str, title: str, source: str = "news.example") -> 
 
 
 class EventGraphV4Tests(unittest.TestCase):
+    def test_numeric_and_passive_share_trades_are_ownership_not_market(self) -> None:
+        graph = EventGraphV4()
+        graph.ingest([
+            record(209, "2024-01-01T00:00:00Z", "Acme Financial Partners buys 123 shares of Google"),
+            record(210, "2024-01-01T00:00:00Z", "Intel shares bought by Example Capital"),
+        ], tick=0)
+        self.assertEqual(len(graph.events), 2)
+        for event in graph.events:
+            self.assertIn("ownership", event.roles)
+            self.assertFalse(event.roles & {"financial", "market", "investment", "partnership"})
+
+    def test_share_trade_with_actual_earnings_fact_retains_financial_role(self) -> None:
+        graph = EventGraphV4()
+        graph.ingest([record(211, "2024-01-01T00:00:00Z", "Example Capital buys 123 shares of Google after earnings outlook")], tick=0)
+        self.assertIn("ownership", graph.events[0].roles)
+        self.assertIn("financial", graph.events[0].roles)
+
+    def test_generic_actor_product_roles_without_fact_bridge_are_rejected(self) -> None:
+        graph = EventGraphV4()
+        graph.ingest([record(201, "2024-01-01T00:00:00Z", "Acme Systems unveils AI hardware for mining")], tick=0)
+        graph.ingest([record(202, "2024-01-01T00:15:00Z", "Acme Systems releases streaming content for schools")], tick=1)
+        self.assertEqual(len(graph.events), 2)
+        self.assertFalse(graph.candidates)
+
+    def test_same_actor_content_releases_need_more_than_role_compatibility(self) -> None:
+        graph = EventGraphV4()
+        graph.ingest([record(203, "2024-01-01T00:00:00Z", "Acme Media releases movie about mountains")], tick=0)
+        graph.ingest([record(204, "2024-01-01T00:15:00Z", "Acme Media launches streaming series about oceans")], tick=1)
+        self.assertEqual(len(graph.events), 2)
+        self.assertFalse(graph.candidates)
+
+    def test_topic_supported_actor_product_relation_remains_eligible(self) -> None:
+        graph = EventGraphV4()
+        graph.ingest([record(205, "2024-01-01T00:00:00Z", "Acme Systems unveils AI hardware for mining")], tick=0)
+        graph.ingest([record(206, "2024-01-01T00:15:00Z", "Acme Systems launches cloud software for mining")], tick=1)
+        self.assertEqual(len(graph.events), 2)
+        self.assertTrue(graph.candidates)
+
+    def test_comparison_and_conditional_howto_do_not_become_product_events(self) -> None:
+        graph = EventGraphV4()
+        graph.ingest([
+            record(207, "2024-01-01T00:00:00Z", "Galaxy S24 vs Pixel 8"),
+            record(208, "2024-01-01T00:00:00Z", "Your Android phone could have a macro camera - how to find out"),
+        ], tick=0)
+        self.assertFalse(graph.events)
+
     def test_company_name_alone_does_not_make_unrelated_edge(self) -> None:
         graph = EventGraphV4()
         graph.ingest([record(1, "2024-01-01T00:00:00Z", "Boeing launches employee art contest")], tick=0)
@@ -99,13 +145,12 @@ class EventGraphV4Tests(unittest.TestCase):
         self.assertEqual(len(candidates), 1)
         self.assertEqual(candidates[0].role_labels, ("market", "product"))
 
-    def test_same_actor_distribution_and_availability_can_form_experience_angle(self) -> None:
+    def test_different_venues_need_more_than_actor_distribution_availability(self) -> None:
         graph = EventGraphV4()
         graph.ingest([record(74, "2024-01-01T00:00:00Z", "Disney opens new Paris hotel")], tick=0)
         graph.ingest([record(75, "2024-01-01T00:15:00Z", "Disney closes Country Bear attraction for transformation", "two.example")], tick=1)
         candidates = list(graph.candidates.values())
-        self.assertEqual(len(candidates), 1)
-        self.assertEqual(candidates[0].role_labels, ("availability", "distribution"))
+        self.assertEqual(len(candidates), 0)
 
     def test_exact_duplicate_headline_does_not_multiply_candidates(self) -> None:
         graph = EventGraphV4()

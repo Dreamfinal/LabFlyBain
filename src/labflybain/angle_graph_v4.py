@@ -28,6 +28,8 @@ import unicodedata
 from dataclasses import dataclass, field
 from typing import Any, Iterable, Mapping
 
+from .atomic_facts_v4 import AtomicFactIndex, extract_atomic_facts
+
 
 _WORD = re.compile(r"[a-z0-9]+")
 _HEX64 = re.compile(r"^[0-9a-f]{64}$")
@@ -354,14 +356,12 @@ _ACTOR_ONLY_NO_TOPIC = frozenset(
     for pair in (
         ("financial", "market"), ("financial", "analyst"), ("market", "analyst"),
         ("market", "ownership"), ("regulation", "safety"), ("regulation", "supply"),
-        ("safety", "availability"), ("supply", "production"), ("product", "technology"),
-        ("product", "demand"), ("technology", "privacy"), ("workforce", "investment"),
-        ("content", "distribution"), ("content", "technology"), ("pricing", "demand"),
+        ("safety", "availability"), ("supply", "production"), ("workforce", "investment"),
+        ("pricing", "demand"),
         ("technology", "market"), ("product", "market"), ("partnership", "distribution"),
         ("regulation", "partnership"), ("workforce", "market"), ("ownership", "workforce"),
         ("reliability", "financial"), ("reliability", "competition"), ("product", "reliability"),
-        ("technology", "availability"), ("product", "availability"),
-        ("distribution", "availability"), ("governance", "financial"),
+        ("governance", "financial"),
     )
 )
 
@@ -430,6 +430,7 @@ _LOW_EVENT_PHRASES = (" phones coverage", " stock coverage", " coverage |", "pri
 _LOW_EVENT_PATTERNS = (
     re.compile(r"^what .* should know(?: about)?\b"),
     re.compile(r"\bwhich\b.*\bbest\b"),
+    re.compile(r"^your\b.*\b(?:could|how)\b"),
 )
 _HIGH_EVENT_ROLES = frozenset({
     "financial", "market", "analyst", "ownership", "regulation", "safety", "supply",
@@ -525,7 +526,10 @@ def _roles(title: str) -> frozenset[str]:
     # Institutional holding/filing headlines often contain organization names
     # with words such as "Investment", "Capital" or "Partners".  Those words
     # describe the fund name, not a corporate investment/partnership event.
-    ownership_action = any(
+    ownership_action = bool(re.search(
+        r"\b(?:buys|bought|sells|sold)\s+(?:[0-9][0-9,.]*\s+)?shares\b|"
+        r"\bshares\s+(?:bought|sold)\s+by\b", surface
+    )) or any(
         _contains(surface, term)
         for term in (
             "holdings", "stock holdings", "stake", "position", "filing",
@@ -533,9 +537,14 @@ def _roles(title: str) -> frozenset[str]:
             "trimmed", "trims", "lifted",
         )
     )
-    if "ownership" in roles and ownership_action:
+    if ownership_action:
+        roles.add("ownership")
         roles.discard("investment")
         roles.discard("partnership")
+        # "Financial" in a holder's organization name is not an earnings
+        # fact. Preserve financial roles only with a separate financial term.
+        if not any(_contains(surface, term) for term in _ROLE_TERMS["financial"] if term != "financial"):
+            roles.discard("financial")
         market_action = any(
             _contains(surface, term)
             for term in (
@@ -683,6 +692,11 @@ def _eventful(
     if any(surface.startswith(_normal(prefix)) for prefix in _LOW_EVENT_PREFIXES):
         return False
     if any(pattern.search(surface) for pattern in _LOW_EVENT_PATTERNS):
+        return False
+    # Product comparisons can contain many recognized objects/roles without
+    # reporting any change. Financial/regulatory comparisons remain eligible
+    # when they carry event roles; object recognition alone is insufficient.
+    if re.search(r"\b(?:vs|versus)\b", surface) and not roles & _HIGH_EVENT_ROLES:
         return False
     action = any(_contains(surface, term) for term in _EVENT_ACTION_TERMS + _EVENT_NOUN_TERMS)
     if any(_normal(phrase) in surface for phrase in _LOW_EVENT_PHRASES) and not action:
@@ -1150,6 +1164,9 @@ class EventGraphV4:
             raise ValueError("actor_edge_cap_per_role_invalid")
         self.actor_edge_cap_per_role = actor_edge_cap_per_role
         self.events: list[Event] = []
+        # Internal provenance/identity scaffold only. Candidate/output units
+        # remain distinct title events from at least two raw records.
+        self.atomic_index = AtomicFactIndex()
         self._seen_record_ids: set[str] = set()
         self._seen_title_keys: set[str] = set()
         self._edges: dict[str, Edge] = {}
@@ -1174,6 +1191,12 @@ class EventGraphV4:
             if not isinstance(record_id, str) or record_id in self._seen_record_ids:
                 raise ValueError("duplicate_record_id")
             self._seen_record_ids.add(record_id)
+            self.atomic_index.ingest(extract_atomic_facts(
+                str(raw.get("title") or ""), record_id=record_id,
+                observed_at_utc=str(raw.get("observed_at_utc") or ""),
+                actors=_actors(str(raw.get("title") or "")),
+                actor_aliases=dict(_ACTOR_ALIASES),
+            ))
             event = make_event(raw, order=len(self.events) + len(new_events), tick=tick)
             if event is None:
                 self.rejected_roleless += 1
@@ -1302,6 +1325,7 @@ class EventGraphV4:
             "actor_edge_cap_per_role": self.actor_edge_cap_per_role,
             "actor_edges_pruned": self.actor_edges_pruned,
             "triplet_candidate_versions": self.triplets_created,
+            **self.atomic_index.diagnostics(),
         }
 
 
