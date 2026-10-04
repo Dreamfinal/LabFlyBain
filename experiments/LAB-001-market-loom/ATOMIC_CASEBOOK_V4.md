@@ -90,3 +90,31 @@ and unqualified identity diagnostics remain excluded. Current probe qualified2
 120closed/10identityPASS, not population precision, semantic discovery or angles.
 See [D-068 journal](../../journal/2026-10-04-d068-workforce-supported-scope.md)
 and [scope boundaries](WORKFORCE_SCOPE_V4.md). Choose fresh artifact names.
+
+## D-069 isolated Product casebooks and immutable bundle
+
+| Artifact | Freeze UTC | cases/positive/identity | SHA256 |
+|---|---|---|---|
+| d069-product-casebook-v1 | 2026-10-04T01:37:07.155032+00:00 | 141/43/19 | 11e553a5952e1f63d3d6b0b4f2440361e59397ee7d746942504c1bf20018bec7 |
+| d069-product-casebook-v2 | 2026-10-04T01:55:10.725908+00:00 | 329/47/19 | 1d854f88b667b69a5d3e873b2f04080a73391c815109d394e69b9a8c829cb2b3 |
+
+V1 manifest5e9732c8553aeb6faa37745ee5839c2ca30844b13a287498b2a851db7e3d0821;
+v2 manifestbed73be582d9561ffea46092b0014b2a02fed4af3166a8b41605511b61c6a71e.
+V1 froze before source creation; v2 freezes existing diagnostic source before
+capitalized-context/typed-marker corrections. Fourteen v1 identity judgments
+are explicitly superseded under NEW IDs/raw marker headlines, dated rationale
+and judgment-hash lineage. Old frozen v1 remains historical/unqualified; other
+prior judgments remain exact. Cases include permitted AND required abstentions.
+Record IDs distinguish synthetic observation controls even when URL is shared.
+
+Product qualified bundle freeze2026-10-04T02:03:52.033531+00:00,
+d069-product-qualified-bundle1 manifest
+9f3a476784120befe04aa6205223559548c271ae2014816306566ed45cd0af20.
+329closed/19identityPASS, actual qualifiedAPI/raw equality,134targetedPASS;
+only one real positive in22controls, synthetic identity positives, not precision.
+All ten original Workforce-pinned files/evidence exact; original bundle and
+seven fresh result files unchanged. Two separate narrow SUPPORTED modules;
+generalAtomicFact SHADOW_ONLY, semanticconsumer/candidate/mechanism OFF.
+Verify BOTH complete immutable manifests/config seals before reuse.
+See [D-069 journal](../../journal/2026-10-04-d069-product-supported-scope.md)
+and [Product scope](PRODUCT_SCOPE_V4.md). Never overwrite old trial artifacts.

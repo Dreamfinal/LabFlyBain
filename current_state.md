@@ -4,7 +4,7 @@ lab: LabFlyBain
 active_experiment: LAB-001-market-loom
 state_id: S10
 state: LAB_READY
-status: d068_one_narrow_workforce_scope_supported_general_shadow
+status: d069_two_isolated_narrow_scopes_supported_general_shadow
 last_updated: 2026-10-04
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -12,30 +12,100 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # สถานะปัจจุบัน
 
-Active route **Raw EventGraph V4**, S10 development บน known686. ล่าสุด D-068ต่อจาก746f8df qualify/freezeเฉพาะ **WORKFORCE_DIRECT_REDUCTION_V1**; generalAtomicFactยัง **SHADOW_ONLY/unqualified**, maincandidateconsumerOFF. อ่าน [D-068 journal](journal/2026-10-04-d068-workforce-supported-scope.md), [scope/API boundaries](experiments/LAB-001-market-loom/WORKFORCE_SCOPE_V4.md), [gate ledger](experiments/LAB-001-market-loom/ATOMIC_QUALIFICATION_GATE_V4.json), [criteria v1](experiments/LAB-001-market-loom/ATOMIC_QUALIFICATION_V4.md), [casebook registry](experiments/LAB-001-market-loom/ATOMIC_CASEBOOK_V4.md) ก่อนต่อ. [D-067 quantity](journal/2026-10-04-d067-atomic-casebook-quantity.md) และ [D-064 replay](journal/2026-10-04-d064-raw-v4-quality-checkpoint.md) เป็นhistory.
+Active route **Raw EventGraph V4**, S10 development บน known686. ล่าสุด D-069
+ต่อจาก0eb895d qualify/freeze **PRODUCT_CHANGE_DIRECT_RELEASE_V1** ในโมดูลแยก
+โดยรักษา **WORKFORCE_DIRECT_REDUCTION_V1 / D-068 bundle** ทุก byte/hash เดิม.
+General AtomicFact ยัง **SHADOW_ONLY/unqualified**, semantic consumer และ
+main candidate integration OFF.
+
+เริ่มจาก [D-069 journal](journal/2026-10-04-d069-product-supported-scope.md),
+[Product scope](experiments/LAB-001-market-loom/PRODUCT_SCOPE_V4.md),
+[ledger](experiments/LAB-001-market-loom/ATOMIC_QUALIFICATION_GATE_V4.json),
+[casebook registry](experiments/LAB-001-market-loom/ATOMIC_CASEBOOK_V4.md).
+[D-068 Workforce](journal/2026-10-04-d068-workforce-supported-scope.md) และ
+[criteria](experiments/LAB-001-market-loom/ATOMIC_QUALIFICATION_V4.md) ยัง immutable
+ตาม Workforce bundle. [D-064 replay](journal/2026-10-04-d064-raw-v4-quality-checkpoint.md)
+เป็นผล full replay ล่าสุด.
 
 ## เป้าหมายและข้อห้าม
 
-ตอบว่าหลังตัดซ้ำและขยะพบความสัมพันธ์ต่างกันจริงกี่เรื่อง และแต่ละเรื่องแตกเป็นมุมมีเหตุผลได้กี่มุม. ต่อ Code/Fly ≥687 usable nonduplicate anglesหลังeditorialreviewทุกIDที่นับ; **ยังไม่พิสูจน์**. แยก raw news → accepted events → relation candidates → emitted angles → semantic unique → editor PASS. ห้ามเติมquotaด้วยcombinations/wording,ไม่เรียกfact/candidate/emissionว่าusable.
+ตอบว่าหลังตัดซ้ำและขยะ พบความสัมพันธ์ต่างกันจริงกี่เรื่อง และแต่ละเรื่องแตก
+เป็นมุมมีเหตุผลได้กี่มุม. ต่อ Code/Fly >=687usable nonduplicate angles หลัง
+editorial review ทุก ID ที่นับ: **ยังไม่พิสูจน์**.
+แยก raw news -> accepted events -> relation candidates -> emitted angles ->
+semantic unique -> editor PASS. Fact/test/candidate/emission count ไม่ใช่ usable.
+ห้ามเติม quota ด้วยทุก combinations หรือเปลี่ยน wording.
 
-ทุกมุมต้อง ≥2distinct raw records AND2distinctheadlines. หลายfactsจากข่าวเดียวแทนสองข่าวไม่ได้;singleheadlineangleเป็นdiagnosticจนownerdecisionใหม่. Matrix-v11เป็นteacher/training/regressionหลังreplayเท่านั้น;question/regex/lens/hypothesis/answerห้ามruntime. Regressionmissอาจintentional,ไม่force40PASSด้วยexception.
+ทุกมุมต้อง >=2distinct raw records AND2distinct headlines. หลาย facts จาก
+ข่าวเดียวแทนสองข่าวไม่ได้. Matrix-v11 เป็น teacher/training/regression
+หลัง replay เท่านั้น; question/regex/lens/hypothesis/expected answer ห้าม runtime.
+Regression miss อาจ intentional; ห้ามเขียน exceptions ให้ครบ40PASS.
 
-Code/Fly sharedEventGraphเป็นdevelopment scaffold,ต่างranking/attention. Formalattention-vs-rankingหรือindependentdiscoveryต้องownerfreezeก่อนแข่ง;ห้ามอ้างdiscoverywinner/unseen/generalization. Known686คือdevelopment. Luna/holdout/native/APIยังพัก.
+Code/Fly shared EventGraph เป็น development scaffold ต่าง ranking/attention.
+Formal attention-vs-ranking หรือ independent discovery ต้อง owner freeze
+ก่อนแข่ง; known686 ไม่ใช่ unseen/generalization/benchmark.
+Luna/holdout/native/API ยังพัก.
 
 ## Checkpoint ที่วัดแล้ว
 
-- D-068freezev1ก่อนsource89cases,แก้colonboundary→89PASS. Unit/reviewerพบforecast-wrapper/tail/dashfalsefactsจึงfreezeNEWv2ก่อนแก้ต่อ,คงv1judgments/failedrunsทั้งหมด. V2baseline95PASS25FAIL→latest **120closedPASS/10identityPASS**,29positivecontrols/91negatives. CasebookIDs/expectedoutputsเป็นevaluation-only, extractorรับrawtitle/record/time.
-- Narrow finitegrammarlays/laid offNworkers/employees/people,cutsNjobs,eliminatesNpositions,reducesworkforcebyX%;localliteralquantity/object/predicate/period,unsupportedabstain. PhaseHEADLINE_ASSERTED_REDUCTIONไม่อ้างverifiedcompletion. Identityknownต้องactor(case/whitespaceonly)+quantity/unit/bound+explicitQ/year+restructuringround;unknownoccurrenceไม่definitivemerge/dateproxy.
-- ScopeA/B/C/**D PASS** พร้อมread-onlyreview4, testedfail-closedAPI/explicitallowlistและ **qualified bundle freeze**: artifacts/atomic-shadow-v4/d068-workforce-qualified-bundle1,manifestSHAe3ff4ab15f73c3d8bf773ac8cb691eaf98f9cfb91bb9d54fcfc422f87d4a9f3c. OnlyoneSUPPORTEDscope insideWORKFORCEPARTIAL;global9PARTIAL/3UNSUPPORTED. Othergrammar/legacyfactsexcluded,ไม่fallback. Generalatomic EOL-only normalization/graph byte-identicalD067;source/configdriftปิดAPI.
-- Known686 diagnostic scanได้เพียง **1scopefact/1rawrecord** ใน9frozenrealcontrols;ไม่ใช้countหรือcoveragepromote. หนึ่งrealpositivewitnessไม่ใช่populationprecision;known-occurrencepositiveidentityเป็นsynthetic. ActualqualifiedAPIผ่าน120cases10identityและrawoutputsตรงdiagnostic. ไม่ใช่accepteduniqueevents/usableangles.
-- Targeted **114/114 tests** ผ่าน (25workforce+89prior),ไม่ใช่fullsuite. CPython-openauditไม่พบmatrixreadsหลังstartupimports,ไม่ครอบคลุมOS/native/programmatic. No newCodeFlyreplay/matrixregression/mechanism. AllpriorV4/atomicartifacts preserved/hashchecked;LFcheckoutpins/review/source/config/test/adjudicationhashesในjournal/bundle/checkpointaudit.
-- D-067generalv2ยัง66closedPASS/identity7PASS2FAIL2UNRESOLVED;generalA/Cunresolved,BdiagnosticFAIL. Financialrewriteไม่merge,explicitmarket-sessiondifferentถูกproxycollapse;unknown/common-sessionunresolved. Generalshadow17facts/13records/11provisionalclusters,46sample7facts5recordsเป็นhistory ไม่qualifyด้วยscopeใหม่.
-- LastfullCode/Fly9d1f7fd/D064atomic4:40/686cap24,218legacytitleevents/2333edges/2807candidates, **1554/1555 emitted IDs**. AI sample4PASS2DUP33/34REJECT;postrunheadlineanchors24/40Code18/40Flyไม่ใช่mechanismPASS. Fullrelationships/semanticunique/editorPASSยังไม่ทราบ;cap24ยังhypothesis,hubreuse/falsegenericquestionsยังปัญหา.
+- Product v1 freezes141two-sided casesก่อนsource. Diagnostic140PASS1FAIL
+  (Finally กลืนเป็น actor) ->141PASS19identityPASS หลังแก้ generic binding.
+  Independent/adversarial review พบ capitalized context/attribution leaks.
+- FreezeNEWv2ก่อน correction. เพิ่ม exact reserved-token controls และแก้
+ 14historical identity judgmentsด้วยNEWIDs/typed-marker headlines+dated hash
+ lineage; v1 bytes และ failed runsคงเดิม. Bare for/in ไม่พิสูจน์ platform/
+ geography; require literal for platform / in region.
+- V2 baseline151PASS178FAIL -> **329closedPASS /19identityPASS**,
+ 47positive282negative. Actual qualified API ผ่านเท่ากัน/raw outputsตรง
+ diagnostic. A/B/C/D PASS เฉพาะ narrow grammar. 22real controlsมี1positive
+ witness; known-episode identity positivesเป็นsynthetic. ไม่ใช่ population
+ precision, coverage, accepted unique events หรือ usable angles.
+- Product finite actions+grounded category/object; release verbs alone phase
+ unknown, unveils ANNOUNCEMENT, adds support SUPPORT_CHANGE; GAต้อง literal
+ qualifier. Unknown slotsคงUNKNOWN_EPISODE/ห้ามdefinitive merge. Full identity
+ ต้องactor/object/category/version/platform/region/phase/calendar/episode.
+ Preorder/expansion/discontinuation/modality/guide/compound tails abstain.
+- Product immutable bundle atomic-shadow-v4/d069-product-qualified-bundle1,
+ manifestSHA **9f3a476784120befe04aa6205223559548c271ae2014816306566ed45cd0af20**,
+ 10source/config/test/attribute files +65evidence refs/interpreter/adjudication/
+ independentfreeze-review. FinalpolicySHAcb6770b43635e41156f8511aca82516c7c39d443944a139c0a13be49cf3beef2.
+- Workforce bundleSHA **e3ff4ab15f73c3d8bf773ac8cb691eaf98f9cfb91bb9d54fcfc422f87d4a9f3c**
+ unchanged:10protectedrepo hashes/16evidence refs exact. Fresh original API
+ 120closedPASS10identityPASS;7result files byte-identicalD068 qualified2.
+ ไม่มีrequalification/hashrollforward. Maingraph/sharedextractorไม่แก้.
+- Targeted134/134 methodsผ่าน (20Product+25Workforce+89prior); final policy
+ rerunเฉพาะ20Productผ่าน. Checkout/index/working bytesตรงทุก10Productbundlefiles.
+ CPython open auditก่อนproject importsไม่พบmatrix reads แต่ไม่ครอบคลุมOS/native.
+ All old artifacts preserved/hashchecked; no fullCodeFly replay/regression/mechanism.
+- Global9PARTIAL/3UNSUPPORTEDยังเดิม;2narrowSUPPORTEDscopesไม่promotewholeclasses.
+ GeneralD067ยัง66closedPASS/identity7PASS2FAIL2UNRESOLVED;generalA/Cunresolved,
+ BdiagnosticFAIL. Market-session proxy/financial rewriteยังไม่qualify.
+- Last fullCode/Fly9d1f7fd/D064:40/686cap24,218legacytitleevents/2333edges/
+ 2807candidates, **1554/1555emitted IDs**;AI sample4PASS2DUP33/34REJECT.
+ Postrun anchors24/40Code18/40Flyไม่ใช่mechanismPASS. Fullrelationships/
+ semanticunique/editorPASSยังไม่ทราบ;cap24hypothesis,hubs/falsegenericquestionsยังปัญหา.
 
 ## Exact next action
 
-1. Verify frozen narrowbundle bytes/source/configก่อนreuse. ใช้A/B/C+two-sidedcontrols+allowlist+freezeเป็นtemplateสำหรับscopeที่สองแบบแยกnarrowgrammar โดยfreezeNEWexpectedjudgmentsก่อนsourceedit. ไม่ขยาย12classesพร้อมกัน/ไม่ใช้factcountหรือ%coverage. ห้ามแก้bundle/casebookเดิมเงียบ ๆ;extension/correctionต้องversionใหม่+datedrationale.
-2. ไม่เริ่มmechanismพร้อมจูนextractor. เมื่อเลือกใช้immutablequalifiedbundleเท่านั้นจึงพัฒนาstructuredmechanism_family/source_fact_ids/affected_party/decision_variable/verification_target/relation_statusก่อนrender, specificverificationหรือreject. GeneralPARTIAL/UNSUPPORTED/unknownscopeห้ามrelationpremise. Defectที่qualifiedscopeต้องหยุดconsumerกลับshadow/newqualificationfreeze. รอบนี้ยังไม่เริ่มlayerนี้.
-3. จากนั้นstructuraldrop-one ABvsABC mechanism/party/decision/phase/contradiction;newrole/wording/IDs/contextไม่ใช่novelty. ไม่enumerateทุกpair/subset.
-4. Fullreplayเฉพาะcoherentsemanticcheckpoint: fresh audited40/686cap24ชื่อใหม่→actualcardquality/dedup/hubs→separatepostrunmatrixregression/categories(event/edge/ranking/dedup/budget/intentional). ไม่replayทุกedit.
-5. Qualityนิ่งแล้วreviewทุกIDที่จะนับ semanticdupภายในแต่ละระบบและ distinctrelationships→angles/relationship→PASS. Luna/holdoutยังพักจนgateผ่าน. เปลี่ยนgoal/contract/meaningcontestantต้องถามownerก่อน.
+1. Verifyทั้งสอง immutable manifest hashesและทุก source/config/evidence/
+ interpreter byteก่อนreuse. Policy-byte sealภายนอกต้องตรวจควบคู่APIguard.
+ ห้ามแก้frozen dependency/config/test/probe/attributesแล้วถือว่าqualifiedต่อ.
+ ถ้าต้องแก้sharedfoundationจริง:oldbundlesเป็นhistoricalและrequalifyทุก
+ supported scopeในNEWbundleก่อนsemanticconsumer;ห้ามsilently roll hashes.
+2. Audit reusable qualification/interfacesแบบread-only;เตรียม narrow third-scope
+ proposalเช่น SUPPLY_CAPACITY_DIRECT_CONSTRAINT_V1 พร้อมtwo-sidedcontrols,
+ positive/negative/rewrite/separation/realwitnessและindependentreview;
+ freezeก่อนsourceedit. ไม่ทำgeneralextractorใหญ่ขึ้น/ไม่ใช้factcountหรือ%coverage.
+ Ownerต้องการหลักฐานจาก2–3scopeต่างธรรมชาติก่อนmechanism;รอบนี้layerนั้นยังOFF.
+3. ภายหลังเมื่อใช้เฉพาะverifiedfrozenqualifiedbundles จึงทำ structured
+ mechanism_family/source_fact_ids/affected_party/decision_variable/
+ verification_target/relation_statusก่อนrender. Specific verificationไม่ได้
+ ให้reject. Unknown/PARTIAL/UNSUPPORTEDscopeห้ามเป็นsemanticpremise.
+ ไม่จูนextractorและmechanismพร้อมกัน.
+4. Structuraldrop-one ABvsABCวัดmechanism/party/decision/phase/contradiction;
+ role/wording/context/IDใหม่ไม่ใช่novelty. ไม่enumerateทุกpair/subset.
+5. Fullreplayเฉพาะcoherentsemanticcheckpoint:ชื่อใหม่audited40/686cap24 ->
+ actualquality/dedup/hubs -> postrunmatrixregression/failurecategories
+ (event/edge/ranking/dedup/budget/intentional). Qualityนิ่งแล้วreviewทุกIDที่จะนับ
+ distinctrelationships -> angles/relationship -> semanticunique -> editorPASS.
+ Luna/holdoutยังพักจนgateผ่าน. เปลี่ยนgoal/contract/athletemeaningต้องถามowner.

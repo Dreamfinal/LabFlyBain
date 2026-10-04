@@ -1,0 +1,16 @@
+{
+  "policy_version": "product-scope-policy-v1",
+  "semantic_consumer_enabled": false,
+  "allowed_scopes": [
+    {
+      "scope_id": "PRODUCT_CHANGE_DIRECT_RELEASE_V1",
+      "class": "PRODUCT_CHANGE",
+      "extractor_version": "product-change-direct-release-v1",
+      "status": "SUPPORTED"
+    }
+  ],
+  "source_sha256": {
+    "src/labflybain/atomic_facts_v4.py": "c78c6b71ee1a24eafe5211dd033f9868493462876d9d6d58dc60532e0c6ed6b7",
+    "src/labflybain/product_scope_v4/__init__.py": "d57dcaf797f3dfef83bec98a26ce2c15de0bffd64d46812940b16240ac6c768c"
+  }
+}
