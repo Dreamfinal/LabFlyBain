@@ -562,3 +562,31 @@ later Code is a new version requiring a fresh paired run.
 Read journal/2026-10-04-d070-characterization-dedup-replan.md,
 experiments/LAB-001-fly-characterization/CHARACTERIZATION_PLAN_V1.md
 and experiments/LAB-001-fly-characterization/DEDUP_NOVELTY_PLAN_V1.md.
+
+## D-071 — Record an A5-Fly model proposal; no protocol freeze (2026-10-04)
+
+Owner authorized research/protocol work after A5 R2, with implementation,
+contestant edits, harness and benchmarks prohibited. Record coherent research
+outcome A: propose `A5-Fly-AL2020`, Shen–Dasgupta–Navlakha's published 2020
+antennal-lobe negative-image reduced model. Exact candidate, primary evidence,
+paper/source audit, allowed engineering and remaining freeze gates are in
+[A5 research proposal](experiments/LAB-001-fly-characterization/A5_FLY_CONTESTANT_RESEARCH_V1.md).
+
+This records a proposal, not owner adoption, biological validation, reproduction,
+comparative advantage or protocol approval. Model plasticity/recovery has an
+independent published basis, but its exact law is a reduced modeling assumption;
+sensory mapping, clock, readout/request and scheduler remain engineering.
+Shared SensoryEventV1 is feasible in principle and remains unfrozen. Do not add
+episode memory or task-specific adaptation and credit it as biological Fly.
+
+Existing frozen LPLC2→DNp01 v3.1 has `state_decay=0.0`; its pinned topology does
+not establish habituation/recovery. Preserve it as optional reference/negative
+control. `A5-Engineered` remains separate and is not a silently added contestant.
+If owner requires an actual pinned connectome rather than the proposed reduced
+model, park A5 and propose A2 fixed attention budget with disclosed input mapping.
+
+Stay S10. Owner review plus schema/model/readout/Code/budget/label/split/metric/
+numeric freeze gates remain before execution. All prior A5 numbers are provisional.
+No source/config, harness, tests, data or benchmark changed or ran. D-070 pauses
+on Code/EventGraph angle development and Luna remain binding. Read
+[D-071 journal](journal/2026-10-04-d071-a5-fly-model-research.md).
