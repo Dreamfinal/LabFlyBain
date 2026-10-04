@@ -776,3 +776,42 @@ change or extra contestant. Timings are quantized local diagnostics, no comparat
 advantage or S70 claim. Rex/GPT independent review precedes separate S50 work.
 See [journal](journal/2026-10-05-d077-a5-s40-code-baseline-freeze.md) and
 [checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s40-d077/checkpoint.json).
+
+
+## D-078 — Independently accept D-077 Code freeze; remain S50 FLY_READY (2026-10-05)
+
+Rex/GPT independently audited GitHub/local D-077 commit
+`1fb9d81e273a133b555aae512edb999171e2d028`. Frozen A5 Protocol V1, D-074 and
+D-076 artifacts are unchanged. Every D-077 committed-evidence pin and source/config
+pin matches actual bytes. Fresh CPython 3.14.4 focused tests pass **14/14** and the
+Code grid exactly equals the frozen 32 tuples.
+
+Independent re-ranking of all committed objective evidence reproduces exactly
+3,824 candidates / 568 qualified candidates and the frozen winner config21:
+`(0.05,0.10,0.05,0.90,0.50)`, theta
+`0x1.64b1e5e797e9ap+1` = 2.786679018099517,
+CALIBRATION_QUALIFIED, dev R=1, L=0.9880952380952381, Q=0,
+J=0.996031746031746. Post-freeze verification rederives all32 threshold pools,
+scheduler objective and total tie order without new selection.
+A new selected replay with suffix `rex-d078` runs through the original D-077
+AppContainer broker only; no calibration is repeated. It is byte-identical to the
+frozen config21 calibration scores (SHA-256
+`7402aa842fc4872915499fcfce3f673a48bd2464a5c828a06ebe827c3ffd9c57`),
+with intrinsic state hash
+`47bacea0c1587bd7dbfcc9f95259e03f507db31ca603b23c3f35d75035c1cb44`
+and full quality hash
+`561e6944b8aec623c796680e514e209ef2a8f8b4da859d332bf3d67ee46e7fcd`.
+The fresh process again reports AppContainer token, zero capabilities, no inherited
+handles, one-process job, single-core affinity and 27/27 native ACCESS_DENIED=5
+for forbidden locked/evaluator/label/repository paths; numeric violations=0.
+
+Windows process CPU timing is quantized at 15.625 ms, so D-078 accepts S40
+reproducibility/freeze but makes no speed/comparative claim; measurement validity
+remains S60/S70 work.
+
+**Decision:** no D-077 blocker. S40 exit stays PASS and canonical state remains
+**S50 — FLY_READY**. Code config/theta is immutable. Next work is a new S50 session
+implementing only A5-Fly-AL2020-PN24-V1 on dev; no second Code calibration and no
+locked Code/Fly outcomes before S70. Read
+[journal](journal/2026-10-05-d078-independent-d077-code-review.md) and
+[review checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s40-d077-review-d078/checkpoint.json).

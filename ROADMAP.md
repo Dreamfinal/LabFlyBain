@@ -342,8 +342,9 @@ Luna remains paused. See D-077 checkpoint and journal.
 ### S50 — FLY_READY
 Implement the selected fly/connectome path and freeze encoding/parameters without touching holdout outcomes.
 
-**Status:** canonical after D-077; Rex/GPT independent Code-checkpoint review first,
-then separate S50 Fly implementation. No Fly implementation exists yet.
+**Status:** canonical S50 after D-077; D-078 independently accepted the frozen
+Code checkpoint. Next is a separate S50 Fly implementation session. No Fly
+implementation exists yet.
 
 ### S60 — BENCHMARK_READY
 Prove all systems receive fair inputs and all Cost/Time/Quality instrumentation is working.
@@ -373,7 +374,7 @@ Canonical repository:
 - Local: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 
 Current state:
-- **S50 — FLY_READY / D-077 Code reproducible and frozen; review then Fly work pending**;
+- **S50 — FLY_READY / D-078 independent Code review passed; Fly work pending**;
 - **A5 Habituation/Re-novelty is the sole active protocol/experiment**;
 - its approved pair is A5-Fly-AL2020-PN24-V1 vs A5-Code-Adaptive24-V1;
   A5-Engineered is not a contestant; LPLC2 v3.1 is not main A5-Fly;
@@ -392,6 +393,8 @@ Current state:
   reproducibility remains unproven and no comparative advantage is claimed.
 
 Read current_state.md,
+journal/2026-10-05-d078-independent-d077-code-review.md,
+experiments/LAB-001-fly-characterization/manifests/a5-s40-d077-review-d078/checkpoint.json,
 journal/2026-10-05-d077-a5-s40-code-baseline-freeze.md,
 experiments/LAB-001-fly-characterization/manifests/a5-s40-d077/checkpoint.json,
 journal/2026-10-05-d076-a5-s30-data-validation-s40-transition.md,

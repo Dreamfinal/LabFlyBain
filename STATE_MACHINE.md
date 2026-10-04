@@ -121,3 +121,25 @@ Rex/GPT D-077 review before a separate S50 Fly implementation session. Code rema
 immutable; no new calibration/selection, no locked controller outcomes before
 S70, no Luna/extra contestant/Dedup/angle route. S50/S60/S70 sequential gates remain.
 Local quantized S40 timings do not replace locked resource/measurement gates.
+
+
+## LAB-001 D-078 independent D-077 review
+
+Rex/GPT independently reviewed D-077 from remote/local commit
+`1fb9d81e273a133b555aae512edb999171e2d028`. Frozen protocol/S20/S30 bytes are
+unchanged; all D-077 evidence/source pins match. Fresh 14/14 conformance tests,
+independent re-ranking of all 3,824 threshold candidates, post-freeze threshold
+pool/scheduler verification and a new selected AppContainer replay all reproduce
+the frozen config21/theta/state/quality evidence with zero numeric violations.
+
+The new replay again proves zero-capability AppContainer execution, no inherited
+handles, one-process/single-core confinement and native ACCESS_DENIED=5 on all 27
+forbidden locked/evaluator/label/repository probes. Windows process CPU timing
+remains quantized, so no speed/comparative claim is accepted here; S60/S70 retain
+measurement-validity/resource duties.
+
+**D-077 S40 exit remains accepted. State stays S50 — FLY_READY.** D-078 performs
+no new transition. Exact next work is a separate S50 implementation/freeze of
+A5-Fly-AL2020-PN24-V1 on dev only. D-077 Code is immutable; no Code recalibration
+or selection, no locked controller outcomes before S70, and all paused scopes
+remain paused.
