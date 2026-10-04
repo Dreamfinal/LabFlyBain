@@ -590,3 +590,31 @@ numeric freeze gates remain before execution. All prior A5 numbers are provision
 No source/config, harness, tests, data or benchmark changed or ran. D-070 pauses
 on Code/EventGraph angle development and Luna remain binding. Read
 [D-071 journal](journal/2026-10-04-d071-a5-fly-model-research.md).
+
+## D-072 — Accept AL2020 meaning in principle; propose A5 Protocol Candidate V1 (2026-10-04)
+
+Owner/GPT approved `A5-Fly-AL2020` contestant meaning in principle after D-071:
+published Drosophila circuit-derived reduced model, not FlyWire simulation, exact
+biological LN1→PN validation, old LPLC2 v3.1 or semantic news dedup evidence.
+This owner decision supersedes D-071's pending-meaning status, **not** its pending
+protocol/implementation gate. A5-Engineered remains separate; no implicit third
+contestant. Luna and angle route remain paused.
+
+Record [A5 Protocol Candidate V1](experiments/LAB-001-fly-characterization/A5_PROTOCOL_CANDIDATE_V1.md)
+for final owner/GPT freeze review. It specifies exact byte-equivalent normalized
+integer input/representation-loss audit; fixed bins and explicit silence/unknown
+quarantine; PN24 published recurrence edition with .05/.01, binary64/order/reset,
+engineering dev-only readout and KC OFF; strong two-sided adaptive Code with 32
+predeclared configurations and one independent delivery-aware dev cycle; 13-family
+deterministic split recipe; intrinsic/request/delivery metrics, 4/64 attention,
+resource budgets and numeric safety/advantage/inconclusive gates. Decreases,
+absolute/relative amplitude, overlap, gaps and interference are retained, not
+discarded based on Fly behavior. No added Fly adaptation/episode memory.
+
+Numbers/settings above are **proposed for freeze**, not approved protocol or
+measured results. Stay S10. Remaining gate: exact candidate approval with explicit
+A5-only scope of the first S20 transition; D-070 arena B Dedup/Novelty remains
+unfrozen separately. No implementation/harness, contestant edits, stream generation,
+model execution, tests, benchmarks or subagents this checkpoint. Future data/source/
+runtime seals and conformance follow sequential states after approval. Read
+[D-072 journal](journal/2026-10-04-d072-a5-protocol-candidate-v1.md).

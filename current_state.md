@@ -4,7 +4,7 @@ lab: LabFlyBain
 active_experiment: LAB-001-fly-characterization
 state_id: S10
 state: LAB_READY
-status: d071_a5_fly_model_proposed_not_approved_not_frozen
+status: d072_a5_protocol_candidate_v1_awaiting_owner_freeze
 last_updated: 2026-10-04
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -12,25 +12,31 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # สถานะปัจจุบัน
 
-ล่าสุด **D-071 เป็น research/protocol checkpoint เท่านั้น**: เสนอทาง A ด้วย
-`A5-Fly-AL2020` — published circuit-derived reduced model ของ
-Shen–Dasgupta–Navlakha (2020), inhibitory LN1→PN negative-image dynamics.
-มีสมการ habituation/recovery และ source ของผู้เขียนที่ตรวจแบบ read-only แล้ว;
-**ยังไม่ใช่ contestant ที่ owner อนุมัติ, ยังไม่ freeze และยังไม่ reproduce/run**.
-ไม่ใช่ pinned FlyWire simulation และไม่ใช่ LPLC2→DNp01 v3.1 เดิม.
+ล่าสุด **D-072 เป็น A5 Protocol Candidate V1 พร้อม final freeze review**.
+Owner/GPT อนุมัติความหมาย `A5-Fly-AL2020` ในหลักการแล้ว: published Drosophila
+circuit-derived reduced model; ไม่ใช่ FlyWire/connectome simulation หรือ
+หลักฐานว่า exact biological LN1→PN dynamics เป็นจริงทั้งหมด และไม่ใช่ v3.1 เดิม.
+**ยังไม่อนุมัติ protocol freeze/implementation และยังไม่ reproduce/run**.
 
-อ่าน [D-071 journal](journal/2026-10-04-d071-a5-fly-model-research.md) และ
+อ่าน [D-072 journal](journal/2026-10-04-d072-a5-protocol-candidate-v1.md) และ
+[A5 Protocol Candidate V1](experiments/LAB-001-fly-characterization/A5_PROTOCOL_CANDIDATE_V1.md)
+ก่อน; จากนั้นอ่าน [D-071 journal](journal/2026-10-04-d071-a5-fly-model-research.md) และ
 [A5-Fly research proposal v1](experiments/LAB-001-fly-characterization/A5_FLY_CONTESTANT_RESEARCH_V1.md)
 พร้อม active docs ของ D-070 ด้านล่าง. ข้อแก้ A5 R2 คงอยู่:
 adaptation traces/recovery/episode memory ที่เติมให้ Fly เดิมเป็น engineering ใหม่.
 v3.1 `state_decay=0.0` ใช้เป็น optional reference/negative control เท่านั้น;
 `A5-Engineered` แยก attribution และยังไม่เป็น third contestant โดยปริยาย.
 
-**คง S10**. รอบนี้เปลี่ยนเฉพาะ proposal/journal/handoff docs;
+**คง S10**. รอบ D-072 เปลี่ยนเฉพาะ candidate/journal/handoff docs;
 ไม่มี implementation, contestant code/config, harness, tests หรือ benchmark.
-SensoryEventV1 mapping/clock/readout, Code baseline, budgets, labels/splits และ
-numeric gates ยังเป็น blocker ก่อน freeze. รับ input เดียวกันทำได้ในหลักการ
-แต่ยังไม่พิสูจน์ semantic material novelty/dedup หรือ measurable advantage.
+เสนอครบแล้ว: exact shared post-normalization payload/representation-loss audit,
+fixed clock/silence/unknown quarantine, PN24 execution edition (KC OFF),
+strong two-sided adaptive Code, dev-only calibration, 13-family stream recipe,
+intrinsic/request/delivery metrics, resource budgets และ numeric gates.
+ไม่มี specification choice ที่ตั้งใจปล่อยให้ implementation ตัดสินแทน.
+Blocker ปัจจุบันคือ owner/GPT freeze candidate พร้อม scope A5-only สำหรับ S20;
+Dedup/Novelty B ยังไม่ freeze. Runtime/data/source hashes และ conformance ยังเป็น
+งานอนาคตตาม state ไม่ใช่ผลพิสูจน์แล้ว. A5 เป็น sensory characterization เท่านั้น.
 
 D-070 เปลี่ยน active route จากการขยาย Raw EventGraph/AtomicFact สำหรับหา angle
 ไปเป็น **Fly Characterization + Dedup/Novelty** เพื่อกลับมาตอบคำถามหลักว่า
@@ -134,17 +140,20 @@ Historical runs เป็นเพียงแรงจูงใจ/หลัก
 
 อยู่ S10 ต่อและ **อย่าเริ่ม implementation ก่อน freeze protocol แรก**.
 
-1. Owner review ของ A5-Fly-AL2020 proposal: ยอมรับความหมาย published reduced
-   model และ edition ที่ระบุหรือไม่; ห้ามถือ D-071 เป็น approval/freeze.
-2. ถ้ารับ model นี้ ให้ freeze `SensoryEventV1`, stateless mapping/normalization,
-   clock, model parameters/state/reset และ engineering readout/request boundary
-   ตาม proposal โดยไม่เติม task-specific habituation/episode memory.
-3. แยก intrinsic response, request, budget grant/denial และ delivery ใน metrics.
-   Freeze strong bounded Code หนึ่ง calibration cycle, controls และ budgets.
-4. Freeze dev/locked streams, independent labels/materiality, unknown policy,
-   metrics และ numeric go/no-go; ตัวเลข A5 เดิมยัง provisional.
-5. ถ้า owner ต้องการ actual pinned connectome โดยไม่รับ reduced model,
-   พัก A5 และเสนอ A2 fixed attention budget กับ Fly ปัจจุบันต่อใน S10.
+1. Owner/GPT final review ของ A5 Protocol Candidate V1 ทั้ง 4 จุด:
+   representation/observability, clock, exact PN24 edition และ strong Code/evaluation.
+   ความหมาย AL2020 ผ่านในหลักการแล้ว; ไม่ขอ approval เรื่องเดิมซ้ำ.
+2. บันทึก explicit protocol freeze/version และ scope A5-only ของ S20 ถ้าอนุมัติ;
+   ตอนนี้ยังห้าม implementation/harness/benchmark. ถ้าขอแก้ให้ version candidate
+   ใน S10 ก่อน ไม่ใช้ implementation workaround หรือเปลี่ยน recipe เงียบ ๆ.
+3. หลัง freeze เท่านั้น: S20 harness/acquisition -> S30 data/schema/label checks
+   -> S40 Code dev/freeze -> S50 PN24/dev threshold/freeze -> S60 dev conformance
+   -> S70 locked paired execution. ไม่มี Luna และห้ามข้าม state.
+4. Code/Fly รับ bytes เดียวกัน; ไม่มี raw amplitude/label leakage. Absolute
+   amplitude aliases/degenerate encoding และ unknown suffix รายงานแยก.
+5. ถ้า strong Code match/dominate หรือ Fly ไม่ผ่าน usable safety ให้ตัดสินตาม
+   gates โดยไม่ cull decrease/overlap/gaps/interference หรือเติม engineered adaptation;
+   A2 เป็น next-arena proposal หลังหลักฐาน ไม่ใช่ automatic switch วันนี้.
 6. Dedup Layer-0/taxonomy/action mapping ยังต้อง freeze แยก;
    sensory habituation ไม่ใช่หลักฐานว่า semantic dedup ผ่านแล้ว.
 7. ไม่เปลี่ยน S10 -> S20 หรือเริ่ม implementation/harness จน protocol ได้รับ
