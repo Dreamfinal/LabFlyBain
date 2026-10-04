@@ -95,101 +95,112 @@ Experiments should normally distinguish these paths:
 
 A biological solution has no business value merely because it is interesting. If simpler code is cheaper, faster, and at least as good in quality, prefer the simpler system.
 
-## 5. LAB-001 — Market Loom Detector
+## 5. LAB-001 — Fly Characterization Program
 
 ### Purpose
 
-This is intentionally the easiest/highest-potential field for the fly approach.
+D-070 returns LAB-001 to the first research question before more angle-pipeline
+engineering:
 
-Question:
+> Under equal structured sensory input and equal resource budgets, where does a
+> Fly/connectome controller outperform, degrade more gracefully than, or add
+> useful non-overlapping detections to bounded deterministic Code?
 
-> Can a fly looming/reflex-style circuit continuously scan a noisy investment-information stream, discover emerging signals worth editorial attention, and route them to expensive reasoning at a useful Cost–Time–Quality tradeoff?
+The previous looming/market-stream idea remains a useful biological analogy, but
+it is now one possible temporal-attention regime rather than the only active test.
 
-The analogy is:
-- a physical object rapidly expanding toward a fly = a market/news event rapidly growing across sources;
-- biological reflex activation = alert/watch/escalate;
-- expensive semantic reasoning occurs only after the cheap detector decides attention is warranted.
+### Arena A — Characterization
 
-### Candidate inputs
+Authorized hypotheses include:
+- weak temporal signal accumulation;
+- fixed attention-budget selection;
+- robustness to noise, duplicates, missing and out-of-order stimuli;
+- unseen combinations without combination-specific rules;
+- habituation and re-novelty;
+- bounded-memory long-stream behavior;
+- Code/Fly complementarity;
+- latency and throughput.
 
-LAB-001 should avoid requiring the fly path to understand raw language semantics.
+Both contestants receive the same online structured sensory stream. Raw-language
+understanding is not the test, and EventGraph-generated candidate relations cannot
+be passed in as answers.
 
-Candidate structured temporal features include:
-- mentions per time window;
-- rate of growth;
-- acceleration;
-- number of independent sources;
-- unique account/source growth;
-- cross-platform/source spread;
-- repetition/repost ratio;
-- novelty;
-- appearance of authoritative/official sources.
+### Arena B — Dedup / Novelty
 
-Protocol v1.0 and Protocol v2 are preserved for audit only. D-035 invalidates Protocol v2 for future benchmark execution because SEC-conditioned episode sampling preselects where the detector should look. Protocol v3 must freeze a stream-first candidate unit, causal feature schema, hidden editorial-worthiness/reference protocol, source mix, competitors, and Cost–Time–Quality criteria before S20.
+The newsroom has a direct business problem: independent scouts/writers can create
+the same story more than once.
 
-### Planned outputs
+The contest asks whether a new item should be:
+- SUPPRESS;
+- UPDATE;
+- NEW_STORY;
+- UNCERTAIN.
 
-A small operational state such as:
-- IGNORE;
-- WATCH;
-- ALERT / SEND_TO_REASONER.
+Trivial exact duplicates may be removed by a shared deterministic Layer 0. The
+actual contest focuses on gray-zone cases such as paraphrase same-event,
+same-event new number/catalyst/phase, same-topic different event, and
+related-but-new-angle.
 
-The v1.0/v2 operational outputs and alert rules remain audit reference only. Protocol v3 must freeze the stream-first IGNORE/WATCH/ROUTE semantics before S20.
+False Suppress and duplicate leakage are separate business losses.
 
-### Planned competitors
+### Competitors
 
-Protocol v3 must compare equivalent permitted inputs across:
-- strong classical temporal/change detector;
-- fly biological/connectome or fly-inspired detector;
-- LLM-everything semantic reference path;
-- Code → LLM hybrid;
-- Fly → LLM hybrid.
+D-070 compares:
+- bounded strong Classical Code;
+- Fly / Connectome;
+- deterministic Code+Fly combination for complementarity.
 
-A reduced fly-inspired path may be added only if protocol rules make the comparison interpretable.
+**Luna is paused and is not a D-070 contestant.**
 
-### Critical fairness rules
+A Code baseline gets one declared development/calibration cycle and is then frozen.
+Do not endlessly improve it after seeing Fly evaluation outcomes. A stronger later
+Code is a new baseline version and requires a fresh paired run.
 
-- Equivalent permitted information must be defined before benchmarking.
-- No future price movement or post-event evidence may leak into detection inputs.
-- Development/tuning data must be separate from the final holdout.
-- Parameters and thresholds must be frozen before final benchmark.
-- Costs for every system, including CPU/GPU overhead, must be measured rather than assumed.
+### Fairness rules
+
+- Equivalent permitted information and temporal order.
+- No future leakage or hidden answer fields.
+- Equal explicit attention/memory budgets when the arena uses them.
+- Separate development/calibration and locked evaluation.
+- Freeze Code and Fly parameters before the paired run.
+- Material schema/rule changes create a new protocol version.
+- Measure Cost, Time, Quality and complementarity rather than forcing a single
+  technology to win every axis.
 
 ### Stop / continue principle
 
-If strong classical code dominates the fly system on **Cost, Time, and Quality** under equivalent inputs, stop expansion into harder FlyBrain labs.
+Continue a Fly role only if it creates a non-dominated point or useful
+complementarity versus strong Code in a regime that plausibly fits Fly.
 
-If fly or hybrid produces a non-dominated operating point — for example similar recall at much lower LLM cost or faster useful detection — continue.
+If Code matches or dominates Fly on quality, latency and resource use in those
+best-fit regimes, record the negative result and do not force Fly into that job.
 
-Protocol v1.0/v2 thresholds are audit context only. D-036 freezes the active Protocol v3 continuation, kill, and inconclusive thresholds before re-entering S20.
+Detailed active plans:
+- Characterization Plan v1: experiments/LAB-001-fly-characterization/CHARACTERIZATION_PLAN_V1.md
+- Dedup / Novelty Plan v1: experiments/LAB-001-fly-characterization/DEDUP_NOVELTY_PLAN_V1.md
 
-## 6. Conditional LAB-002 — Investment-angle triage
+## 6. Paused angle-generation development route
 
-LAB-002 is **not authorized yet**. It occurs only if LAB-001 produces enough evidence to justify continuing.
+D-063–D-069 Raw EventGraph/AtomicFact angle work is preserved as historical
+development, not the active next action.
 
-Harder question:
+What it established:
+- the deterministic angle pipeline can generate many emissions, but emission count
+  is not usable-angle quality;
+- D-068/D-069 produced two immutable narrow qualified scopes
+  (Workforce and Product);
+- the last full D-064 angle sample still showed weak editorial quality;
+- the >=687 usable-angle target remains unproven.
 
-> After candidate investment implications already exist, can a fly/fly-inspired attention mechanism cheaply shortlist which angles deserve expensive investigation?
+D-070 pauses:
+- third scope / Supply expansion;
+- general extractor expansion;
+- relation mechanism tuning;
+- structural drop-one work;
+- full 686 angle replay.
 
-Important boundary:
-
-FlyBrain is not expected to independently understand a statement like "gold rose" and invent economic implications such as effects on households, currency, miners, inflation, or manufacturers. That requires semantic/world knowledge from an LLM or knowledge system.
-
-Possible hybrid:
-
-```text
-source event
-   ↓
-cheap/LLM semantic system generates candidate angles
-   ↓
-code / fly attention-selection competition
-   ↓
-small shortlist
-   ↓
-high-reasoning LLM investigates and writes
-```
-
-LAB-002 would compare whether a biological/neural attention mechanism reduces reasoning work without losing valuable story angles.
+The paused route can be reopened only by an owner decision after characterization
+clarifies where Fly should sit in the newsroom architecture.
 
 ## 7. Longer-term path if the research succeeds
 
@@ -281,7 +292,15 @@ Must lock:
 - dev/tuning/holdout split;
 - numeric go/no-go criteria.
 
-**Status:** active under D-063–D-069 for owner-authorized Raw EventGraph V4 development on the known 686-record feed. Matrix v11 is training/post-run regression only and cannot enter Code/Fly runtime. AtomicFact remains shadow under four qualification dimensions: field correctness, event identity, negative safety and explicit class/scope status, with no fact-count or corpus-coverage-percentage gate. Two isolated narrow scopes are qualified; complete manifests/configuration seals must verify before reuse. D-069 Product preserves all D-068 Workforce dependencies and evidence. Shared dependency changes require every supported scope requalify under a new bundle; never silently roll forward hashes. Owner requests evidence from 2–3 different scope natures before mechanism work; do not tune both together. Consumer/candidate integration remains OFF. Unsupported/partial scopes cannot enter a semantic consumer. Emitted/countable angles still require at least two distinct raw records and two distinct headlines. Shared semantic discovery remains a development scaffold; a formal attention-versus-ranking or independent-discovery question requires the owner's decision before competition. Luna/holdout remain paused. Protocol v3/v3.1, D-049 v4 and D-062 matrix-runtime development are preserved history.
+**Status:** active under **D-070** for Fly characterization and newsroom
+dedup/novelty protocol design. D-063–D-069 angle-generation development is paused
+historical work; Workforce/Product qualified bundles remain immutable evidence.
+The Supply third-scope WIP is preserved off main on
+archive/d069-supply-scope-wip-pre-d070 and is not active. No angle mechanism,
+third scope, or full replay is authorized. Code is no longer a moving target
+during paired characterization. Luna is paused and excluded from both D-070
+arenas. The state remains S10 until sensory contracts, contestant definitions,
+datasets/labels, resource budgets, metrics and numeric go/no-go rules are frozen.
 
 ### S20 — EXPERIMENT_LOCKED
 Protocol is frozen. Build data/harness exactly to the protocol.
@@ -318,27 +337,39 @@ Preserve final evidence and decisions.
 
 ## 10. Current position
 
-The lab infrastructure exists and is checkpointed.
+The lab infrastructure and D-063–D-069 angle-development evidence are preserved.
 
 Canonical repository:
-- GitHub: `Dreamfinal/LabFlyBain`
-- Local: `C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain`
+- GitHub: Dreamfinal/LabFlyBain
+- Local: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 
 Current state:
-- **S10 — LAB_READY / Raw EventGraph V4 development, target unmet** under D-063–D-069 (updated 2026-10-04);
-- the owner's current goal is at least **687 usable, semantically distinct editorial angles per Code and Fly** from the known 686 raw records, linking 2..n genuinely related events with source evidence, a specific relationship, newsworthiness and writer questions;
-- the longer-term expectation of 2–4 times more story angles is a hypothesis; no editor-accepted raw-story baseline exists yet;
-- round 1 was rejected as a comparison of different tasks. Round 2 finished 40/686 for all three on one frozen angle contract; AI review found Code 5, Fly 2 and Luna 14 nonduplicate follow-up angles. These are development results, not human gold or an unseen benchmark;
-- D-063 supersedes matrix-runtime use. The earlier D-062 matrix v11 (668 classified records and 40 seeded WATCH cards per player) is preserved as training evidence, with reviewed PASS/DUP/REJECT applied only after raw replay;
-- D-064 source9d1f7fd full 40/686 cap24 emits 1,554/1,555 IDs; sample quality remains unstable and full usable counts are unknown. D-065 adds shadow field-binding/negative guards and fixed real-news review; D-066 records the four-dimensional gate/class ledger; D-067 freezes two-sided casebooks before quantity provenance edits (latest66 closed checks/89 targeted tests pass, identity still fails/unresolved). D-068 qualifies/freezes isolated WORKFORCE_DIRECT_REDUCTION_V1 with120closed/10identityPASS. D-069 qualifies PRODUCT_CHANGE_DIRECT_RELEASE_V1 separately with329closed/19identityPASS and134targetedtests, literal typed qualifiers, fail-closed allowlist and immutable bundle; Workforce ten dependencies/evidence and seven result files remain exact. Each scope has only one real positive witness; identity positives synthetic. GeneralAtomicFact remains unqualified shadow, mainconsumerOFF; no coverage/precision/angle claim. Owner requests 2–3 different scope natures/architecture evidence before structured mechanism/verification, then structural drop-one novelty. No D-065–D-069 contestant full replay; full replay only at coherent semantic checkpoints;
-- **687 is unmet. Luna tuning/testing and the old heartbeat are paused. No round 3 has started.** The next development step is meaningful new relationships/questions, not arbitrary pairs or renamed duplicates;
-- preparation/root/reviewer costs must be separated from runtime costs. Code/Fly runtime inference is zero, but the whole pipeline is not measured as zero LLM cost. Fresh Luna chats do not guarantee provider cache misses;
-- holdout/future data remains closed. Do not rerun or modify frozen round-2 results, return to native/API/login work, or promote development outputs to formal benchmark scores;
-- future news/holdout evaluation needs a separately frozen protocol and appropriate state gates. The repeatedly inspected 686 records are development data; they cannot establish unseen/generalization results.
+- **S10 — LAB_READY / D-070 characterization + dedup replan**;
+- the active research goal is to identify where Fly has measurable advantage or
+  complementary value over bounded strong Code;
+- Arena A tests temporal accumulation, attention budget, noise robustness, unseen
+  combinations, habituation/re-novelty, bounded memory, complementarity and
+  local latency/throughput;
+- Arena B tests pre-write gray-zone duplicate suppression while protecting
+  material UPDATE/NEW_STORY items;
+- **Luna is not a contestant** in either active arena;
+- D-063–D-069 angle generation is paused. The >=687 usable-angle target remains
+  unresolved business history and is not a D-070 success metric;
+- D-068 Workforce and D-069 Product bundles remain immutable historical assets;
+- no third scope, mechanism layer, structural drop-one or 686 angle replay is
+  active;
+- Supply WIP discovered during replan is preserved on branch
+  archive/d069-supply-scope-wip-pre-d070, commit d65216c;
+- no new characterization/dedup benchmark result has been run yet.
 
-Read [current_state.md](current_state.md), [D-069 Product journal](journal/2026-10-04-d069-product-supported-scope.md), [Product scope](experiments/LAB-001-market-loom/PRODUCT_SCOPE_V4.md), [D-068 Workforce journal](journal/2026-10-04-d068-workforce-supported-scope.md), [Workforce scope](experiments/LAB-001-market-loom/WORKFORCE_SCOPE_V4.md), [casebook registry](experiments/LAB-001-market-loom/ATOMIC_CASEBOOK_V4.md), [qualification gate](experiments/LAB-001-market-loom/ATOMIC_QUALIFICATION_V4.md) and [class ledger](experiments/LAB-001-market-loom/ATOMIC_QUALIFICATION_GATE_V4.json) for the active route/next action. D-065/D-066/D-067 journals retain general shadow/gate history; [D-064 journal](journal/2026-10-04-d064-raw-v4-quality-checkpoint.md) records prior full replays. [PROJECT_PROGRESS_TH.md](PROJECT_PROGRESS_TH.md) and [MATRIX_EXPANSION_REPORT_V2.md](experiments/LAB-001-market-loom/MATRIX_EXPANSION_REPORT_V2.md) retain the earlier D-062 matrix-route history.
+Read current_state.md,
+journal/2026-10-04-d070-characterization-dedup-replan.md,
+experiments/LAB-001-fly-characterization/CHARACTERIZATION_PLAN_V1.md
+and experiments/LAB-001-fly-characterization/DEDUP_NOVELTY_PLAN_V1.md.
 
-The exact next action is always authoritative in `current_state.md`.
+Historical D-063–D-069 journals, Atomic qualification artifacts, matrix artifacts
+and qualified scope bundles remain available for audit but are not the active
+handoff path.
 
 ## 11. Rules for future sessions
 

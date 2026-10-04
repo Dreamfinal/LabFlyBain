@@ -1,110 +1,120 @@
-# LabFlyBain — เป้าหมายและความคืบหน้าสำหรับผู้รับช่วงต่อ
+# LabFlyBain — สถานะสำหรับผู้รับช่วงต่อหลัง D-070
 
-> **D-063 update (3 ตุลาคม 2026):** active development เปลี่ยนจาก matrix-runtime ไปเป็น raw EventGraph V4; matrix-v11 เหลือบทบาท training/regression เท่านั้น และ Codex เป็นผู้รับช่วงต่อ. อ่าน [current_state.md](current_state.md) และ [CODEX_HANDOFF_RAW_GRAPH_V4.md](experiments/LAB-001-market-loom/CODEX_HANDOFF_RAW_GRAPH_V4.md) ก่อนใช้รายละเอียดเก่าด้านล่าง.
+> อัปเดต 4 ตุลาคม 2026. เอกสารนี้สรุป **active route ปัจจุบัน**.
+> รายละเอียดประวัติ D-063–D-069 และ matrix route อยู่ใน Git history, DECISIONS
+> และ journal เดิม ไม่ใช่ next action.
 
-เนื้อหาด้านล่างเก็บประวัติถึง matrix checkpoint เดิมเพื่อ audit; หากขัดกับ D-063/current_state ให้ยึด D-063/current_state.
+## ตอนนี้กำลังตอบคำถามอะไร
 
-## เป้าหมายที่เจ้าของกำหนด
+เรา **พักการเข็น Code/EventGraph สำหรับ angle generation ไว้ที่ D-069** ก่อน
+เพราะแม้ Code จะพัฒนาเร็วขึ้น แต่ยังไม่ได้ตอบคำถามสำคัญว่า Fly มีความสามารถ
+เฉพาะด้านอะไรที่ Code ทำได้ยากกว่า แพงกว่า เปราะกว่า หรือทำคนละแบบที่ช่วยกันได้.
 
-จากข่าวดิบชุดเดียวกัน 686 รายการ ให้ระบบหา signal และเชื่อม **2 ถึง n เหตุการณ์ที่เกี่ยวกันจริง** จนได้มุมข่าวที่มีแววเขียนได้ แล้วส่งให้ บก./นักเขียนสืบต่อ หนึ่งข่าวใช้สนับสนุนหลายมุมได้เมื่อความสัมพันธ์ ผู้ได้รับผล การตัดสินใจ หรือคำถามต่างกันจริง
+D-070 เปิดสองสนาม:
 
-เจ้าของยกตัวอย่างทองลดเร็วกับการพูดถึงการซื้อในกลุ่มแม่บ้าน: ระบบควรเสนอคำถามว่าราคาที่ลดลงสัมพันธ์กับความตื่นตัวของผู้ซื้ออย่างไร พร้อมหลักฐานทั้งด้านราคาและด้านผู้ซื้อ ตัวอย่างทอง–แม่บ้าน/รถ/ปูนเป็นคำอธิบายแนวคิด ไม่ใช่ข้ออ้างว่าเหตุการณ์เหล่านี้ปรากฏในชุดข้อมูลจริง
+1. **Fly Characterization** — Code vs Fly บน temporal/attention/state problems
+   เช่น weak-signal accumulation, attention budget, noise robustness, unseen
+   combinations, habituation/re-novelty, bounded memory และ complementarity.
+2. **Dedup / Novelty** — ปัญหาธุรกิจจริงของห้องข่าว: scout/writer แยกกันทำงาน
+   จึงมีโอกาสเขียนเรื่องเดียวกันซ้ำ. ต้องแยก SUPPRESS ออกจาก UPDATE/NEW_STORY
+   โดยเฉพาะข่าวที่คล้ายเรื่องเดิมแต่มีข้อมูลใหม่จริง.
 
-ผลที่ส่งต่อหนึ่งมุมต้องมี:
+**Luna พักและไม่เป็นนักมวยใน D-070 ทั้งสองสนาม.**
 
-- เหตุการณ์และหลักฐานต้นทางแต่ละส่วน ย้อนกลับไปตรวจข่าวได้
-- ความสัมพันธ์เฉพาะที่เชื่อมส่วนเหล่านั้น พร้อมแยกข้อเท็จจริงจากสมมุติฐาน
-- ใครได้รับผล เหตุใดน่าเขียน และคำถามที่นักเขียนต้องตรวจต่อ
-- ความต่างจากมุมอื่นอย่างมีสาระ ไม่ใช่เปลี่ยนชื่อหรือถ้อยคำ
+## สิ่งที่หยุดไว้
 
-ปลายทางที่คาดหวังคือมีประเด็นให้เขียนมากกว่าข่าวตั้งต้น อาจ 2–4 เท่าหรือมากกว่า **ยังเป็นสมมุติฐาน ไม่ใช่ผลที่พิสูจน์แล้ว** ต้องมีฐานประเด็นเดิมที่ บก. ยอมรับก่อนอ้างอัตราขยาย
+- ไม่มี third AtomicFact scope บน main.
+- ไม่ขยาย general extractor.
+- ไม่ทำ mechanism/drop-one/full 686 angle replay.
+- ไม่เข็น Code baseline ต่อหลังเห็นผล Fly ใน benchmark เดียวกัน.
+- เป้า >=687 usable angles ยังไม่พิสูจน์และเป็นเป้าธุรกิจของ route เก่า
+  ไม่ใช่ metric ของ D-070.
 
-คำสั่งปัจจุบันคือพักการจูนและทดสอบ Luna เพราะใช้เวลานาน แล้วพัฒนา **Code และแมลงวันให้แต่ละตัวได้อย่างน้อย 687 มุมที่ใช้ได้และไม่ซ้ำ** ก่อนกลับไปจูน/ทดสอบ Luna การนับ ID จำนวนคู่ข่าว ช่องตาราง หรืออัปเดตซ้ำไม่ถือว่าผ่านเป้า และไม่ได้รับประกันว่าจะสร้างมุมคุณภาพถึงยอดนี้ได้จากพาดหัวเท่านั้น
+D-068 Workforce และ D-069 Product qualified bundles ยังเก็บ immutable เป็น
+หลักฐานเดิม.
 
-ระยะยาวโครงการสนับสนุนห้องข่าวลงทุนประมาณ 2,000 บทความต่อวัน โดยเปรียบเทียบต้นทุน เวลา และคุณภาพ ถ้า code แบบเรียบง่ายเพียงพอ ให้เลือกวิธีนั้น ไม่ต้องทำให้แมลงวันชนะ
+Supply-scope WIP ที่เริ่มต่อจาก D-069 ถูก preserve แยกบน branch
+`archive/d069-supply-scope-wip-pre-d070`, commit `d65216c`, ไม่อยู่ใน active main.
 
-## งานที่ทำแล้วและบทเรียน
+## หลักแฟร์ของสนามใหม่
 
-1. **ยก 1:** ทดลองครบ แต่เจ้าของตัดสินว่าล้มเหลวในการเปรียบเทียบ เพราะแต่ละระบบแข่งคนละโจทย์/หน่วยผลลัพธ์ ผลเดิมเก็บไว้และไม่ใช้จัดอันดับ
-2. **ปรับโจทย์ร่วมและยก 2:** ทำ contract/schema สำหรับมุมจาก 2 ถึง n เหตุการณ์ ตรึงกติกาและโมดูลก่อนแข่ง ทั้ง Code, Fly, Luna รับข่าวเดิม 40 รอบ/686 รายการ ใช้สถานะใหม่ทั้งหมด Luna ใช้แชตใหม่ ตรวจต้นทุนจาก log จริง
-3. **ตรวจคุณภาพยก 2:** ตรวจมุมเสนอทุก ID ด้วยเกณฑ์เดียวกัน แยกผ่านไม่ซ้ำ/ซ้ำ/ไม่ผ่าน ได้ผลต่ำกว่าที่เจ้าของคาดหวัง จึงยังไม่อ้างความสำเร็จในการขยายมุม
-4. **พัฒนา Code/Fly ก่อน:** รุ่นก่อนใช้โพยเคยเสนอ Code 1,768 / Fly 1,201 ID แต่ยังไม่มีการตรวจครบว่าทุกมุมใช้ได้และไม่ซ้ำ จึงไม่ใช่หลักฐานว่าถึงเป้า
-5. **เปลี่ยนเป็นโพยร่วมตามคำสั่งเจ้าของ:** สำรวจข่าว 686 รายการ ทำตารางเรื่อง × ด้านผลกระทบ พร้อมรูปแบบเหตุการณ์ ความสัมพันธ์ และคำถาม แล้วให้ทั้งสองระบบใช้โพยไฟล์เดียวกันจับ signal จากข่าวที่รับจริง
-6. **ขยายโพยล่าสุด v11:** เพิ่มจาก 22 เป็น 40 คำถามตั้งต้น ปรับหมวดและกฎค้นหา สร้าง CSV/ภาพ/หลักฐาน ตรวจข้อผิดพลาดและรันทั้งสองด้วย process ใหม่ โมดูล CodeMatrixV1/FlyMatrixV1 และวงจรแมลงวันไม่ได้เปลี่ยนในงานขยายรอบล่าสุด
+- Code/Fly รับ structured online sensory input ชุดเดียวกันและเวลาเดียวกัน.
+- EventGraph ห้ามส่ง candidate relation ที่เตรียมคำตอบไว้ให้ contestant.
+- ไม่มี future leakage/teacher answer/matrix question.
+- ถ้าสนามใช้ attention หรือ memory budget ต้องให้เท่ากัน.
+- Code baseline มี development/calibration cycle ที่ประกาศไว้แล้ว freeze.
+- Fly encoder/circuit/config freeze ก่อน paired evaluation.
+- เปลี่ยนกติกาสำคัญ = protocol/version ใหม่และต้องรันคู่ใหม่.
+- วัด Cost, Time, Quality และความ complementarity แยกกัน.
 
-## ผลที่ตรวจแล้ว
+## สนาม A — Fly Characterization
 
-ผลยก 2 ตาม [รายงานยก 2](experiments/LAB-001-market-loom/ROUND2_REPORT_V2.md):
+สมมติฐานที่ยัง **ไม่ได้พิสูจน์แบบ clean paired benchmark**:
 
-| ระบบ | มุมเสนอ ID | AI ผ่านไม่ซ้ำ | ซ้ำ | ไม่ผ่าน |
-|---|---:|---:|---:|---:|
-| Code | 194 | 5 | 168 | 21 |
-| แมลงวัน | 19 | 2 | 15 | 2 |
-| Luna High | 16 | 14 | 0 | 2 |
+- Fly สะสม weak signals ตามเวลาได้ดีกว่า/ต่างจาก Code;
+- Fly เลือกสิ่งที่ควรสนใจภายใต้ budget จำกัดได้ดี;
+- Fly ทน duplicate/noise/missing/out-of-order stream;
+- Fly ตอบสนองต่อ unseen combinations โดยไม่เพิ่ม rule เฉพาะ combination;
+- Fly habituate ของซ้ำแล้วกลับมาตื่นเมื่อมี novelty;
+- Fly ใช้ bounded state/memory ได้คุ้ม;
+- Fly มี unique-correct cases ที่ทำให้ Code+Fly ดีกว่า Code เดี่ยว;
+- latency/throughput ของ Fly เทียบ Code ภายใต้งานเดียวกันเป็นอย่างไร.
 
-ผลพัฒนาโพยร่วมล่าสุดตาม [รายงานขยายโพย](experiments/LAB-001-market-loom/MATRIX_EXPANSION_REPORT_V2.md):
+สมมติฐานเดิมว่า Fly ช้ากว่า Code แต่เร็วกว่า Luna เก็บเป็น historical
+expectation เท่านั้น; D-070 ไม่ rerun Luna.
 
-| สิ่งที่วัด | โพยแรก v5 | โพยล่าสุด v11 |
-|---|---:|---:|
-| ตารางกลุ่มเรื่อง × ด้าน | 10 × 12 | 15 × 15 |
-| ช่องที่มีพาดหัวรองรับ | 55 | 78 |
-| ข่าวดิบที่จัดเข้าตารางได้ | 362 / 686 | 668 / 686 |
-| คำถามตั้งต้น | 22 | 40 |
-| WATCH ที่ AI เห็นควรตรวจต่อ ต่อระบบ | 22 | 40 |
+อ่าน:
+`experiments/LAB-001-fly-characterization/CHARACTERIZATION_PLAN_V1.md`
 
-**668 คือข่าวที่จัดหมวดได้ ไม่ใช่ 668 มุมข่าวหรือข่าวที่จับคู่สำเร็จ** อีก 18 รายการยังไม่เข้ากฎแกนตาราง มีทั้งข้อมูลไม่พอและข่าวที่อาจใช้ต่อได้ ชุดทั้งหมดมี 415 พาดหัวหลังปรับรูปแบบ ไม่ใช่ 415 เหตุการณ์ที่ตรวจแยกแล้ว
+## สนาม B — Dedup / Novelty
 
-ล่าสุด Code/Fly ได้ 40 WATCH ต่อระบบ ไม่มีซ้ำภายในระบบตามความเห็น AI ทั้งสองใช้ 40 คำถามชุดเดียวกัน จึงไม่บวกเป็น 80 มุมต่างกัน ทั้ง 40 คำถามถูกเตรียมไว้ในโพยแล้ว ผลนี้ยังไม่แสดงว่าระบบคิดมุมใหม่เองนอกโพย
+Shared Layer 0 สามารถตัดของที่ชัดมาก เช่น byte/hash/URL duplicate ได้ก่อน.
+การแข่งขันอยู่ใน gray zone:
 
-AI อ่าน 80 การ์ดของ v8 และให้เหตุผลรายมุม จากนั้นผู้ตรวจและ root ยืนยันว่าการ์ดจริงที่ v11 สร้างใหม่เหมือน v8 ทุก ID/ทุก field จึงใช้ความเห็นเดิมกับการ์ดที่เหมือนกัน ไม่ได้รีวิวความหมายใหม่อีก 80 ครั้ง PASS หมายถึงมีมุมให้สืบต่อ ไม่ใช่ human gold พร้อมเผยแพร่ หรือยืนยันเหตุเป็นผล ข้อมูลส่วนเนื้อข่าวยังเป็น `text=null`
+- paraphrase/syndicated same event;
+- same event + new number;
+- same event + new catalyst;
+- same event + new phase;
+- same topic แต่คนละ event;
+- related but new angle;
+- unrelated.
 
-ตัวอย่างคำถามใหม่: Walmart ค้นหาด้วย AI กับการล็อกสินค้าเกี่ยวกับความสะดวกคนละช่วงอย่างไร; Intel ลดก๊าซในโรงงานกับข้อร้องเรียนการขยายโรงงานเป็นโรงงาน/ช่วงเวลาเดียวกันหรือไม่ ต้องตรวจเนื้อข่าวก่อนเขียน
+Contestant output:
 
-## ต้นทุน เวลา และข้อจำกัด
+- SUPPRESS
+- UPDATE
+- NEW_STORY
+- UNCERTAIN
 
-ล่าสุด Code replay 2.4088557 วินาที / CPU 2.265625 วินาที; Fly replay 1.5608468 วินาที / CPU 1.453125 วินาที ทั้งสองครบ 40 รอบ/686 รายการ รวม validation/hash/file I/O ไม่รวมเริ่ม interpreter/harness แยก import/init และ RAM เป็นตัวอย่างหลังรอบ ไม่ใช่ peak ทั้งกระบวนการ
+ต้องวัด **False Suppress** แยกจาก duplicate leakage เพราะทิ้งข่าวใหม่กับปล่อย
+ข่าวซ้ำเป็นความเสียหายคนละชนิด.
 
-ทั้งสองใช้ 0 inference tokens **เฉพาะตอน runtime** ค่าเตรียมความหมายในโพย การจูน root/worker และ AI reviewer ยังแยกรวมไม่ได้ ค่าเงินจริงไม่ทราบ ห้ามอ้างว่าระบบทั้งหมดไม่มีต้นทุน LLM
+อ่าน:
+`experiments/LAB-001-fly-characterization/DEDUP_NOVELTY_PLAN_V1.md`
 
-Luna ยก 2 ใช้เวลา active 54 นาที 7.638 วินาที และ 20,605,191 tokens: input 20,449,514 (cached 19,997,696 / uncached 451,818) + output 155,677 ซึ่งรวม reasoning 35,252 อยู่แล้ว แชตใหม่ไม่รับประกัน cache miss เวลา chat workflow กับ local replay มีขอบเขตต่างกัน จึงไม่จัดอันดับความเร็วอัลกอริทึมจากตัวเลขนี้โดยตรง
+## หลักฐานเดิมที่ยังสำคัญ
 
-โพยเรียนจากชุด development ที่รู้จักแล้ว ผลทั้งหมดนี้เป็นงานพัฒนาใน S10 ตาม D-060/D-062 ไม่ใช่ผลบนข้อมูลใหม่ holdout หรือการแข่งขันยก 3 ยังไม่มี baseline ประเด็นดิบที่ บก. ยอมรับ จึงยังพิสูจน์การขยาย 2–4 เท่าไม่ได้
+D-064 full angle replay เคยได้ emission จำนวนมากแต่ AI sample คุณภาพต่ำ;
+D-068/D-069 พิสูจน์ว่าทำ narrow qualified scopes แบบ immutable/fail-closed ได้
+สองชนิด แต่มี real positive witness น้อยและยังไม่พิสูจน์ relation quality หรือ
+>=687 usable angles.
 
-## สิ่งที่ต้องทำต่อ
+จึงไม่ตีความว่า Fly แพ้หรือ Code ชนะทั้งระบบจาก route เดิม; shared EventGraph
+ทำ semantic/candidate work ไปมากก่อนถึง Code/Fly.
 
-1. อ่านเอกสารนี้, `current_state.md`, รายงานขยายโพย, D-060 ถึง D-062 ใน `DECISIONS.md` และ journal D-062 ก่อนเปลี่ยนงาน
-2. ใช้ตาราง v11 และหลักฐานจริงสำรวจความสัมพันธ์ที่ยังขาด คอขวดหลักคือ **40 คำถามตั้งต้น** มากกว่าจำนวนข่าวที่เข้าหมวด ตรวจอีก 18 รายการที่กฎตารางพลาดด้วย
-3. เพิ่มมุมจากผู้ได้รับผล การตัดสินใจ และคำถามที่ต่างกันจริง พร้อมกลุ่มเหตุการณ์/หลักฐาน ห้ามทำทุกคู่ ทุกชุดย่อย หรือเปลี่ยนถ้อยคำเพื่อเติมยอด 687
-4. สร้างโพยรุ่นใหม่ในโฟลเดอร์ใหม่ ทั้งสองใช้ prior เดียวกัน แล้วรัน process ใหม่ข่าวเดิม 40 รอบ เก็บ source/config/prior/feed hashes, input/output, การปฏิเสธ, เวลา CPU/RAM และผลคุณภาพครบ ห้ามแก้ผลเก่า
-5. ตรวจความหมายและมุมซ้ำ **ทุก ID ที่จะนับ** แยกเสนอ/ผ่านไม่ซ้ำ/ซ้ำ/ไม่ผ่าน ถ้าใช้ AI reviewer ให้เปิดเผยข้อจำกัดเดิม ถ้าถึงยอดไม่ได้ ให้รายงานเหตุผลและหลักฐาน ไม่แต่งจำนวน
-6. กลับไปจูนและทดสอบ Luna หลัง Code และ Fly ต่างถึงเป้าที่ตรวจคุณภาพแล้ว ใช้แชตใหม่และวัด cached/uncached จริงอีกครั้ง ตอนนี้ Luna และ heartbeat `luna-40` ยังพัก
-7. การทดลองยก 3 หรือทดสอบข่าวใหม่ต้องมีแผนและ freeze ใหม่ก่อนเริ่ม คง holdout ปิด งานระยะยาวคือพิสูจน์คุณภาพบนข่าวใหม่และวัดต้นทุนรวม ก่อนเชื่อม editor/writer หรือ production
+## Exact next action
 
-## ไฟล์ที่คนรับช่วงต่อจำเป็นต้องรู้
+ยังอยู่ **S10 — LAB_READY**. Session ใหม่ต้อง:
 
-| ไฟล์ใน repo | หน้าที่ |
-|---|---|
-| [ROADMAP.md](ROADMAP.md), [STATE_MACHINE.md](STATE_MACHINE.md), [LAB_CHARTER.md](LAB_CHARTER.md) | เป้าหมายธุรกิจและขอบเขตงานที่อนุญาต |
-| [DECISIONS.md](DECISIONS.md) | คำสั่ง/การเปลี่ยนแนวทาง โดยเฉพาะ D-060–D-062 |
-| [ANGLE_CONTRACT_V2.md](experiments/LAB-001-market-loom/ANGLE_CONTRACT_V2.md) และ [ROUND2_QUALITY_RULES_V2.md](experiments/LAB-001-market-loom/ROUND2_QUALITY_RULES_V2.md) | หน่วยมุมข่าวและเกณฑ์คุณภาพ |
-| [SHARED_NEWS_MATRIX_V1.md](experiments/LAB-001-market-loom/SHARED_NEWS_MATRIX_V1.md) | วิธีใช้โพยร่วมและประวัติรุ่น |
-| [NEWS_MATRIX_EXTENSION_V6.json](experiments/LAB-001-market-loom/NEWS_MATRIX_EXTENSION_V6.json) | catalog เพิ่มเติม ชื่อ V6 คือจุดเริ่มชุด extension; โพยที่เลือกปัจจุบันคือ v11 |
-| [build_news_matrix_v1.py](experiments/LAB-001-market-loom/build_news_matrix_v1.py), [plot_news_matrix_v1.py](experiments/LAB-001-market-loom/plot_news_matrix_v1.py) | สร้างและพลอตโพย |
-| [angle_probe_v3.py](experiments/LAB-001-market-loom/angle_probe_v3.py) | replay ใหม่ผ่าน `--player code\|fly --trial <ชื่อใหม่> --matrix <absolute-prior-path>` |
-| [code_matrix_v1.py](src/labflybain/code_matrix_v1.py), [fly_matrix_v1.py](src/labflybain/fly_matrix_v1.py) | implementation ตัวจับ signal ที่รับโพย |
-| [journal D-062](journal/2026-10-03-d062-code-fly-expansion.md) | การแก้จริง ผลทดลอง และความผิดพลาดที่ห้ามทำซ้ำ |
+1. อ่าน AGENTS.md → current_state.md → ROADMAP.md → STATE_MACHINE.md →
+   LAB_CHARTER.md → DECISIONS.md → D-070 journal.
+2. Freeze `SensoryEventV1` + online contestant interface.
+3. เลือก characterization protocol เล็กหนึ่งอันก่อน เช่น
+   A5 habituation/re-novelty หรือ A2 fixed attention budget.
+4. Freeze Dedup Layer-0 boundary + label/action taxonomy.
+5. วาง dev vs locked evaluation split, budgets, Code Baseline V1 และ Fly rules.
+6. Freeze metrics/numeric go-no-go ก่อนเปลี่ยน S10 → S20.
+7. ยังไม่รัน Luna และยังไม่กลับไป third scope/angle mechanism.
 
-ข้อมูลข่าวดิบ ผลการ์ดเต็ม ภาพ/CSV ที่มีหลักฐาน และ runtime artifacts อยู่ภายนอก repo ตามนโยบายข้อมูล ไม่ส่งขึ้น GitHub การ clone repo อย่างเดียวจึงยังรันซ้ำไม่ได้ ต้องมีชุดข้อมูลและ artifacts ที่ได้รับอนุญาต ไม่สร้างข่าวทดแทนหรือโหลดชุดใหม่แล้วเรียกว่าผลเดิม
-
-ตำแหน่งบนเครื่องเจ้าของ:
-
-```text
-C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-72eb84f3ee/
-  artifacts/news-matrix-v11/                 # matrix, CSV, PNG, prior, witnesses, audit, review application
-  artifacts/news-matrix-v8/review/          # เหตุผลตรวจความหมาย 80 การ์ดต้นฉบับ
-  artifacts/code-fly-expansion-v3/code-matrix-v11-r1/
-  artifacts/code-fly-expansion-v3/fly-matrix-v11-r1/
-  artifacts/round2-v2/                      # ผลยก 2 ที่ตรึงและปิดแล้ว
-```
-
-hash ของ feed/map/prior และวิธีตรวจอยู่ในรายงานขยายโพย รักษาผลยก 1/2 ทุก trial และ source freeze เดิม ไม่เปิด holdout/future ไม่กลับ native/API/login และไม่เริ่ม Luna อัตโนมัติ
+อ่าน checkpoint หลัก:
+`journal/2026-10-04-d070-characterization-dedup-replan.md`

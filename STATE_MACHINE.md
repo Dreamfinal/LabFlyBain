@@ -24,6 +24,20 @@ The lab lifecycle is sequential. `current_state.md` stores the single active sta
 - A failed prerequisite blocks transition; record it in `current_state.md`.
 - Results must distinguish measured facts from interpretation.
 
-## LAB-001 stopping rule
+## LAB-001 D-070 characterization rule
 
-Exact numeric thresholds will be frozen at S20. Structural rule: if a strong classical-code baseline is better than the fly system on Cost, Time, and Quality under equivalent inputs, stop fly expansion rather than proceeding to harder labs.
+D-070 remains in S10 until the active characterization/dedup protocol freezes
+equivalent inputs, contestant definitions, labels, resource budgets, metrics and
+numeric go/no-go criteria.
+
+During D-070:
+- Luna is not a contestant;
+- the D-063–D-069 angle route is paused;
+- Code and Fly must consume equivalent permitted online sensory input;
+- a Code baseline is frozen before the paired evaluation rather than continually
+  improved after observing Fly results.
+
+Structural stop rule: if strong bounded Code matches or dominates Fly on Cost,
+Time, Quality and resource use in the regimes selected as Fly's best-fit tasks,
+stop forcing Fly into that role. Continue only for a non-dominated point or useful
+Code+Fly complementarity.

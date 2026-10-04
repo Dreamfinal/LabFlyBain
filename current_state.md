@@ -1,10 +1,10 @@
 ---
 schema_version: 1
 lab: LabFlyBain
-active_experiment: LAB-001-market-loom
+active_experiment: LAB-001-fly-characterization
 state_id: S10
 state: LAB_READY
-status: d069_two_isolated_narrow_scopes_supported_general_shadow
+status: d070_characterization_and_dedup_replan_code_angle_route_paused
 last_updated: 2026-10-04
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -12,100 +12,115 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # สถานะปัจจุบัน
 
-Active route **Raw EventGraph V4**, S10 development บน known686. ล่าสุด D-069
-ต่อจาก0eb895d qualify/freeze **PRODUCT_CHANGE_DIRECT_RELEASE_V1** ในโมดูลแยก
-โดยรักษา **WORKFORCE_DIRECT_REDUCTION_V1 / D-068 bundle** ทุก byte/hash เดิม.
-General AtomicFact ยัง **SHADOW_ONLY/unqualified**, semantic consumer และ
-main candidate integration OFF.
+D-070 เปลี่ยน active route จากการขยาย Raw EventGraph/AtomicFact สำหรับหา angle
+ไปเป็น **Fly Characterization + Dedup/Novelty** เพื่อกลับมาตอบคำถามหลักว่า
+Fly มี operating regime ไหนที่ดีกว่า/ทนกว่า/เสริม Code ได้จริงหรือไม่.
 
-เริ่มจาก [D-069 journal](journal/2026-10-04-d069-product-supported-scope.md),
-[Product scope](experiments/LAB-001-market-loom/PRODUCT_SCOPE_V4.md),
-[ledger](experiments/LAB-001-market-loom/ATOMIC_QUALIFICATION_GATE_V4.json),
-[casebook registry](experiments/LAB-001-market-loom/ATOMIC_CASEBOOK_V4.md).
-[D-068 Workforce](journal/2026-10-04-d068-workforce-supported-scope.md) และ
-[criteria](experiments/LAB-001-market-loom/ATOMIC_QUALIFICATION_V4.md) ยัง immutable
-ตาม Workforce bundle. [D-064 replay](journal/2026-10-04-d064-raw-v4-quality-checkpoint.md)
-เป็นผล full replay ล่าสุด.
+อ่านตามลำดับ:
 
-## เป้าหมายและข้อห้าม
+1. [D-070 journal](journal/2026-10-04-d070-characterization-dedup-replan.md)
+2. [Characterization Plan v1](experiments/LAB-001-fly-characterization/CHARACTERIZATION_PLAN_V1.md)
+3. [Dedup / Novelty Plan v1](experiments/LAB-001-fly-characterization/DEDUP_NOVELTY_PLAN_V1.md)
+4. [ROADMAP.md](ROADMAP.md) และ [LAB_CHARTER.md](LAB_CHARTER.md)
 
-ตอบว่าหลังตัดซ้ำและขยะ พบความสัมพันธ์ต่างกันจริงกี่เรื่อง และแต่ละเรื่องแตก
-เป็นมุมมีเหตุผลได้กี่มุม. ต่อ Code/Fly >=687usable nonduplicate angles หลัง
-editorial review ทุก ID ที่นับ: **ยังไม่พิสูจน์**.
-แยก raw news -> accepted events -> relation candidates -> emitted angles ->
-semantic unique -> editor PASS. Fact/test/candidate/emission count ไม่ใช่ usable.
-ห้ามเติม quota ด้วยทุก combinations หรือเปลี่ยน wording.
+D-063–D-069 angle-generation route เป็น **paused historical work**. D-068
+WORKFORCE_DIRECT_REDUCTION_V1 และ D-069 PRODUCT_CHANGE_DIRECT_RELEASE_V1
+ยังเป็น immutable qualified bundles/history แต่ไม่ใช่ active next action.
 
-ทุกมุมต้อง >=2distinct raw records AND2distinct headlines. หลาย facts จาก
-ข่าวเดียวแทนสองข่าวไม่ได้. Matrix-v11 เป็น teacher/training/regression
-หลัง replay เท่านั้น; question/regex/lens/hypothesis/expected answer ห้าม runtime.
-Regression miss อาจ intentional; ห้ามเขียน exceptions ให้ครบ40PASS.
+## สิ่งที่หยุดไว้โดย D-070
 
-Code/Fly shared EventGraph เป็น development scaffold ต่าง ranking/attention.
-Formal attention-vs-ranking หรือ independent discovery ต้อง owner freeze
-ก่อนแข่ง; known686 ไม่ใช่ unseen/generalization/benchmark.
-Luna/holdout/native/API ยังพัก.
+- หยุด third AtomicFact scope / Supply scope บน main.
+- หยุด general extractor expansion.
+- หยุด mechanism layer, structural drop-one และ 686 angle full replay.
+- หยุดการเข็น Code/EventGraph angle pipeline ต่อระหว่าง characterization.
+- Luna ไม่เป็น contestant ในทั้งสองสนามและยังพัก.
+- >=687 usable angles ยังเป็น business target ที่ **ไม่พิสูจน์** ของ route เดิม
+  แต่ไม่ใช่ metric ของ D-070.
 
-## Checkpoint ที่วัดแล้ว
+Supply-scope WIP ที่พบระหว่าง replan ไม่ได้ลบ:
+preserve อยู่ branch `archive/d069-supply-scope-wip-pre-d070`,
+commit `d65216c`. ห้าม resume โดยปริยาย.
 
-- Product v1 freezes141two-sided casesก่อนsource. Diagnostic140PASS1FAIL
-  (Finally กลืนเป็น actor) ->141PASS19identityPASS หลังแก้ generic binding.
-  Independent/adversarial review พบ capitalized context/attribution leaks.
-- FreezeNEWv2ก่อน correction. เพิ่ม exact reserved-token controls และแก้
- 14historical identity judgmentsด้วยNEWIDs/typed-marker headlines+dated hash
- lineage; v1 bytes และ failed runsคงเดิม. Bare for/in ไม่พิสูจน์ platform/
- geography; require literal for platform / in region.
-- V2 baseline151PASS178FAIL -> **329closedPASS /19identityPASS**,
- 47positive282negative. Actual qualified API ผ่านเท่ากัน/raw outputsตรง
- diagnostic. A/B/C/D PASS เฉพาะ narrow grammar. 22real controlsมี1positive
- witness; known-episode identity positivesเป็นsynthetic. ไม่ใช่ population
- precision, coverage, accepted unique events หรือ usable angles.
-- Product finite actions+grounded category/object; release verbs alone phase
- unknown, unveils ANNOUNCEMENT, adds support SUPPORT_CHANGE; GAต้อง literal
- qualifier. Unknown slotsคงUNKNOWN_EPISODE/ห้ามdefinitive merge. Full identity
- ต้องactor/object/category/version/platform/region/phase/calendar/episode.
- Preorder/expansion/discontinuation/modality/guide/compound tails abstain.
-- Product immutable bundle atomic-shadow-v4/d069-product-qualified-bundle1,
- manifestSHA **9f3a476784120befe04aa6205223559548c271ae2014816306566ed45cd0af20**,
- 10source/config/test/attribute files +65evidence refs/interpreter/adjudication/
- independentfreeze-review. FinalpolicySHAcb6770b43635e41156f8511aca82516c7c39d443944a139c0a13be49cf3beef2.
-- Workforce bundleSHA **e3ff4ab15f73c3d8bf773ac8cb691eaf98f9cfb91bb9d54fcfc422f87d4a9f3c**
- unchanged:10protectedrepo hashes/16evidence refs exact. Fresh original API
- 120closedPASS10identityPASS;7result files byte-identicalD068 qualified2.
- ไม่มีrequalification/hashrollforward. Maingraph/sharedextractorไม่แก้.
-- Targeted134/134 methodsผ่าน (20Product+25Workforce+89prior); final policy
- rerunเฉพาะ20Productผ่าน. Checkout/index/working bytesตรงทุก10Productbundlefiles.
- CPython open auditก่อนproject importsไม่พบmatrix reads แต่ไม่ครอบคลุมOS/native.
- All old artifacts preserved/hashchecked; no fullCodeFly replay/regression/mechanism.
-- Global9PARTIAL/3UNSUPPORTEDยังเดิม;2narrowSUPPORTEDscopesไม่promotewholeclasses.
- GeneralD067ยัง66closedPASS/identity7PASS2FAIL2UNRESOLVED;generalA/Cunresolved,
- BdiagnosticFAIL. Market-session proxy/financial rewriteยังไม่qualify.
-- Last fullCode/Fly9d1f7fd/D064:40/686cap24,218legacytitleevents/2333edges/
- 2807candidates, **1554/1555emitted IDs**;AI sample4PASS2DUP33/34REJECT.
- Postrun anchors24/40Code18/40Flyไม่ใช่mechanismPASS. Fullrelationships/
- semanticunique/editorPASSยังไม่ทราบ;cap24hypothesis,hubs/falsegenericquestionsยังปัญหา.
+## สนาม A — Fly Characterization
+
+เป้าหมายคือหา operating regime ที่ Fly มี measurable advantage หรือ
+complementary value เหนือ bounded deterministic Code โดยไม่สร้างสนามเพื่อบังคับ
+ให้ Fly ชนะ.
+
+Hypotheses ที่ยังต้องพิสูจน์แบบ paired protocol:
+
+- weak-signal temporal accumulation;
+- fixed attention-budget selection;
+- robustness ต่อ duplicate/noise/missing/out-of-order stimuli;
+- unseen combinations โดยไม่เพิ่ม combination-specific rule;
+- habituation แล้วกลับมาตื่นเมื่อมี material novelty;
+- bounded-memory / long-stream behavior;
+- Code/Fly complementarity;
+- latency/throughput ภายใต้งานเดียวกัน.
+
+Common input ต้องเป็น structured online sensory stream เดียวกัน. ห้ามส่ง
+EventGraph-generated candidate relations ให้ contestant.
+
+## สนาม B — Dedup / Novelty
+
+Business question:
+
+> ข่าวใหม่คล้ายของเดิมจนควร SUPPRESS หรือมีข้อมูลใหม่พอเป็น UPDATE/NEW_STORY?
+
+Shared exact Layer-0 อาจตัด hash/URL/byte-identical duplicates ก่อน. การแข่งจริง
+อยู่ gray zone เช่น paraphrase same event, same-event new number/catalyst/phase,
+same-topic different event และ related-but-new-angle.
+
+Outputs:
+- SUPPRESS
+- UPDATE
+- NEW_STORY
+- UNCERTAIN
+
+ต้องวัด False Suppress แยกจาก duplicate leakage เพราะการฆ่าข่าวใหม่กับการปล่อย
+ข่าวซ้ำเป็นความเสียหายคนละชนิด.
+
+## Competitors / fairness
+
+D-070 ใช้ **Code vs Fly**; deterministic Code+Fly policy ใช้วัด complementarity ได้.
+ไม่มี Luna.
+
+แต่ละสนามสร้าง bounded strong Code baseline ได้หนึ่ง development/calibration cycle
+แล้ว freeze ก่อน paired evaluation. ห้ามปรับ Code ต่อหลังเห็นว่า Fly ทำอะไรได้ดี/
+พลาดอะไร. Code รุ่นที่แข็งกว่าในภายหลังต้องเป็น baseline version ใหม่และ rerun คู่.
+
+ทั้งคู่ต้อง:
+- รับข้อมูลที่อนุญาตเท่ากันและเรียงเวลาเดียวกัน;
+- ไม่มี future leakage;
+- ใช้ budget เดียวกันเมื่อสนามกำหนด attention/memory budget;
+- freeze thresholds/config ก่อน locked evaluation;
+- ไม่ tune จาก evaluation failures.
+
+## Evidence ณ D-070
+
+D-070 เป็น replan/protocol checkpoint; **ยังไม่มี benchmark ใหม่**.
+
+ยังไม่พิสูจน์อย่างเป็นทางการว่า:
+- Fly ช้ากว่า Code;
+- Fly เร็วกว่า Luna;
+- Fly เก่งกว่า Code ใน weak-signal/attention/noise/habituation/memory;
+- Fly ช่วย dedup/update ได้ดีกว่า Code;
+- Code+Fly ดีกว่า Code เดี่ยว;
+- >=687 usable angles.
+
+Historical runs เป็นเพียงแรงจูงใจ/หลักฐานเก่า ไม่ยกระดับเป็น claim ใหม่.
 
 ## Exact next action
 
-1. Verifyทั้งสอง immutable manifest hashesและทุก source/config/evidence/
- interpreter byteก่อนreuse. Policy-byte sealภายนอกต้องตรวจควบคู่APIguard.
- ห้ามแก้frozen dependency/config/test/probe/attributesแล้วถือว่าqualifiedต่อ.
- ถ้าต้องแก้sharedfoundationจริง:oldbundlesเป็นhistoricalและrequalifyทุก
- supported scopeในNEWbundleก่อนsemanticconsumer;ห้ามsilently roll hashes.
-2. Audit reusable qualification/interfacesแบบread-only;เตรียม narrow third-scope
- proposalเช่น SUPPLY_CAPACITY_DIRECT_CONSTRAINT_V1 พร้อมtwo-sidedcontrols,
- positive/negative/rewrite/separation/realwitnessและindependentreview;
- freezeก่อนsourceedit. ไม่ทำgeneralextractorใหญ่ขึ้น/ไม่ใช้factcountหรือ%coverage.
- Ownerต้องการหลักฐานจาก2–3scopeต่างธรรมชาติก่อนmechanism;รอบนี้layerนั้นยังOFF.
-3. ภายหลังเมื่อใช้เฉพาะverifiedfrozenqualifiedbundles จึงทำ structured
- mechanism_family/source_fact_ids/affected_party/decision_variable/
- verification_target/relation_statusก่อนrender. Specific verificationไม่ได้
- ให้reject. Unknown/PARTIAL/UNSUPPORTEDscopeห้ามเป็นsemanticpremise.
- ไม่จูนextractorและmechanismพร้อมกัน.
-4. Structuraldrop-one ABvsABCวัดmechanism/party/decision/phase/contradiction;
- role/wording/context/IDใหม่ไม่ใช่novelty. ไม่enumerateทุกpair/subset.
-5. Fullreplayเฉพาะcoherentsemanticcheckpoint:ชื่อใหม่audited40/686cap24 ->
- actualquality/dedup/hubs -> postrunmatrixregression/failurecategories
- (event/edge/ranking/dedup/budget/intentional). Qualityนิ่งแล้วreviewทุกIDที่จะนับ
- distinctrelationships -> angles/relationship -> semanticunique -> editorPASS.
- Luna/holdoutยังพักจนgateผ่าน. เปลี่ยนgoal/contract/athletemeaningต้องถามowner.
+อยู่ S10 ต่อและ **อย่าเริ่ม implementation ก่อน freeze protocol แรก**.
+
+1. นิยาม `SensoryEventV1` และ online contestant interface ที่ทั้ง Code/Fly ใช้ร่วมกัน.
+2. Freeze characterization protocol เล็กหนึ่งสนามก่อน — แนะนำ
+   **A5 habituation/re-novelty** หรือ **A2 fixed attention budget**.
+3. Freeze Dedup Layer-0 boundary + label taxonomy + action mapping.
+4. สร้าง dev vs locked evaluation plan และกำหนด attention/memory/time budgets.
+5. นิยาม bounded Code Baseline V1 และ Fly config/encoder rules โดยห้าม moving target.
+6. Freeze metrics และ numeric go/no-go ก่อนเปลี่ยน S10 -> S20.
+7. เมื่อ protocol พร้อมแล้วค่อย implement harness; ยังไม่เรียก Luna.
+
+ถ้าต้องเปลี่ยน goal/contestant meaning/กลับไป angle route ให้ถาม owner ก่อน.

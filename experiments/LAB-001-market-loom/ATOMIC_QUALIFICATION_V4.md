@@ -1,5 +1,13 @@
 # Atomic qualification gate v1 — four independent dimensions
 
+> **D-070 route status (2026-10-04): PAUSED / HISTORICAL.**
+> This qualification contract and the D-068/D-069 bundles remain preserved
+> evidence. Do not continue third-scope qualification, mechanism work, or angle
+> replay from this document unless the owner explicitly reopens the angle route.
+> Active work is defined by current_state.md and the D-070 characterization /
+> dedup plans.
+
+
 2026-10-04, D-066, superseding D-065's provisional checklist. Recorded **before
 further extractor edits**. This is a development qualification contract, not a
 competition protocol or evidence of a pass. The companion [gate ledger](ATOMIC_QUALIFICATION_GATE_V4.json)

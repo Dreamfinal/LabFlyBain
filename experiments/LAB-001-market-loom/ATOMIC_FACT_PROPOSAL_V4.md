@@ -1,5 +1,10 @@
 # Atomic fact / event identity plan — approved internal boundary
 
+> **D-070 status: PAUSED / HISTORICAL.** This file documents the old angle route.
+> Do not resume it as the active handoff. Read current_state.md and the D-070
+> characterization/dedup plans first.
+
+
 2026-10-04, following D-064 quality diagnosis. The owner approved internal AtomicFact development while retaining the existing output contract. GPT's advice was relayed by the owner in this session; it is design advice, not measured evidence.
 
 ## Recorded owner boundary

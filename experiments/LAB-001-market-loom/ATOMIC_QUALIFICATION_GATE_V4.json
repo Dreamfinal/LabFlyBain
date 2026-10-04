@@ -1614,7 +1614,9 @@
     "new_matrix_regressions": 0,
     "count_or_coverage_promotion": false,
     "usable_angle_count": null,
-    "next_action": "Verify both immutable bundles including policy seals before reuse. Read-only architecture/interface audit; prepare separately bounded third-scope proposal/controls, freeze before source edit. Owner requests 2–3 different scope natures before mechanism. No general extractor expansion or silent shared dependency roll-forward."
+    "next_action": "PAUSED_BY_D070; see current_state.md and LAB-001-fly-characterization plans",
+    "d069_next_action_at_checkpoint": "Verify both immutable bundles including policy seals before reuse. Read-only architecture/interface audit; prepare separately bounded third-scope proposal/controls, freeze before source edit. Owner requests 2–3 different scope natures before mechanism. No general extractor expansion or silent shared dependency roll-forward.",
+    "route_status": "HISTORICAL_PAUSED_BY_D070"
   },
   "assessment_history": [
     {
@@ -1808,5 +1810,13 @@
     "d069-product-v2-baseline1",
     "d069-product-v2-diagnostic1",
     "d069-product-qualified1"
-  ]
+  ],
+  "active_route_status": {
+    "decision": "D-070",
+    "status": "PAUSED_HISTORICAL",
+    "active_next_action": "See current_state.md and experiments/LAB-001-fly-characterization/",
+    "third_scope_authorized": false,
+    "mechanism_authorized": false,
+    "angle_full_replay_authorized": false
+  }
 }

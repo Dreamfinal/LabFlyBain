@@ -1,5 +1,10 @@
 # Codex Handoff — Raw EventGraph V4 development
 
+> **D-070 status: PAUSED / HISTORICAL.** This file documents the old angle route.
+> Do not resume it as the active handoff. Read current_state.md and the D-070
+> characterization/dedup plans first.
+
+
 คุณกำลังรับช่วง LabFlyBain หลังเจ้าของหยุด Rex session เพราะ local workflow timeout บ่อย. อย่า reconstruct จาก chat; ใช้ repository เป็น source of truth และเริ่มจาก AGENTS.md.
 
 ## Owner goal

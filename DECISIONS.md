@@ -521,3 +521,44 @@ Freeze isolated Product bundle atomic-shadow-v4/d069-product-qualified-bundle1 a
 Two narrow SUPPORTED scopes inside PARTIAL classes; generalAtomicFact remains SHADOW_ONLY/unqualified,global9PARTIAL/3UNSUPPORTED. Consumer/candidate/mechanism OFF. Product22frozenrealcontrols have onepositive; fullknown686 diagnostic onefact, identitypositives synthetic, no real known-episode rewrite. AIcontext-exposed judgments/review, not blind/human gold/population precision/unseen/coverage or usable angles. No newCodeFlyfullreplay/matrixregression/Luna/holdout. >=2distinctrawrecords AND2headlines per angle, matrixteacherpostrunonly, shareddevelopmentscaffold/ownerfreezeformalcontestquestion, known686development and687usableunproven remain unchanged.
 
 Nextverifybothimmutablebundles; read-only reusablearchitecture/interface audit and boundedthird-scope proposal/controls before implementation. Owner wants2–3different scope natures before structuredmechanism/verification/drop-one layers. Do not grow generalextractor or tune mechanisms alongside extractor. Read [D-069 journal](journal/2026-10-04-d069-product-supported-scope.md), [Product scope](experiments/LAB-001-market-loom/PRODUCT_SCOPE_V4.md), [ledger](experiments/LAB-001-market-loom/ATOMIC_QUALIFICATION_GATE_V4.json) and [casebook registry](experiments/LAB-001-market-loom/ATOMIC_CASEBOOK_V4.md).
+
+## D-070 — Freeze angle expansion; characterize Fly and test dedup/novelty (2026-10-04)
+
+Owner decision: Code leading the current angle route is not a failure and a future
+newsroom may use Code+Fly+Luna. The immediate research priority is to stop moving
+the deterministic angle baseline and answer the earlier untested question: where,
+if anywhere, does Fly provide measurable advantage or complementary value over
+bounded strong Code?
+
+Active D-070 arenas are (A) Fly Characterization — weak temporal accumulation,
+attention budget, noise robustness, unseen combinations, habituation/re-novelty,
+bounded memory, complementarity and local latency/throughput — and (B) newsroom
+Dedup/Novelty — suppress paraphrase/syndicated repetitions without rigidly killing
+same-event material updates or new stories.
+
+D-070 uses Code vs Fly, with deterministic Code+Fly allowed for complementarity.
+**Luna remains paused and is not a contestant in either arena.** EventGraph may not
+hand contestants prebuilt candidate relations; both must receive the same minimal
+structured online sensory stream. Raw-language understanding is outside this
+characterization question.
+
+D-063–D-069 angle-generation development is paused historical work. No third
+AtomicFact scope, general extractor expansion, mechanism/drop-one work, or 686
+angle replay is active. D-068 Workforce and D-069 Product bundles remain immutable
+evidence. >=687 usable angles remains unresolved business history, not a D-070
+metric.
+
+During replan, untracked in-progress Supply-scope files from the previous D-069
+next action were discovered. They were preserved, not deleted, on branch
+archive/d069-supply-scope-wip-pre-d070, commit d65216c, and removed from active
+main. Resume requires an explicit owner decision.
+
+Stay S10 until the first characterization and dedup protocols freeze sensory
+schemas, contestant definitions, dev/evaluation data, labels, resource budgets,
+metrics and numeric go/no-go criteria. A Code baseline gets one declared
+development/calibration cycle and is then frozen for paired evaluation; a stronger
+later Code is a new version requiring a fresh paired run.
+
+Read journal/2026-10-04-d070-characterization-dedup-replan.md,
+experiments/LAB-001-fly-characterization/CHARACTERIZATION_PLAN_V1.md
+and experiments/LAB-001-fly-characterization/DEDUP_NOVELTY_PLAN_V1.md.
