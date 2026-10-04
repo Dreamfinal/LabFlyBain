@@ -59,3 +59,24 @@ Structural stop rule: if strong bounded Code matches or dominates Fly on Cost,
 Time, Quality and resource use in the regimes selected as Fly's best-fit tasks,
 stop forcing Fly into that role. Continue only for a non-dominated point or useful
 Code+Fly complementarity.
+
+
+## LAB-001 D-075 S20 exit review and S30 transition
+
+D-075 independently revalidated D-074 against the exact frozen A5 Protocol V1:
+protocol/runtime/source pins, sealed split registry, exact recipe/normalization,
+contestant/evaluator boundary, whole-file regeneration and allowed-prefix target
+consistency all pass. The S20 exit gate, **reproducible dataset/schema available**,
+is satisfied. Canonical A5 state is therefore **S30 — DATA_READY**.
+
+S30 is limited to data quality and integrity work: final evaluator-label
+adjudication, 128-known-OBS stable-context eligibility, materiality/raw-loss
+accounting, UNKNOWN history, family/gap/twin weighting, minimum evidence and
+dev/locked split integrity. No Code/Fly implementation, threshold selection,
+calibration, controller execution or locked outcomes are authorized in S30.
+
+The sealed bundle's dev-only Python accessor is not an OS/process sandbox.
+Locked-data process isolation must be proven before calibration/runtime use; this
+later gate does not invalidate the completed S20 reproducibility/schema exit.
+Any contradiction with frozen V1 blocks progression and requires documented
+versioned protocol work rather than a silent repair.

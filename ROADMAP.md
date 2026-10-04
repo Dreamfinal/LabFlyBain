@@ -111,10 +111,12 @@ main A5 contestant or another active test at D-073.
 
 ### Arena A — Characterization
 
-D-073 current scope: **A5 Habituation/Re-novelty is the sole active experiment**,
-canonical **S20 — EXPERIMENT_LOCKED**, under
+D-075 current scope: **A5 Habituation/Re-novelty is the sole active experiment**,
+canonical **S30 — DATA_READY**, under
 [frozen A5 Protocol V1](experiments/LAB-001-fly-characterization/manifests/a5-protocol-v1-freeze.json).
-The broader hypotheses below remain program backlog, not additional active states.
+D-075 independently passed the D-074 S20 reproducibility/schema exit gate; final
+labels/stable-context/split integrity are now the active S30 work. The broader
+hypotheses below remain program backlog, not additional active states.
 
 Program backlog hypotheses include:
 - weak temporal signal accumulation;
@@ -303,7 +305,8 @@ Must lock:
 - numeric go/no-go criteria.
 
 **Status:** A5 S10 exit completed at **D-073** by owner-approved exact protocol
-freeze. Canonical state is now S20 for A5 only. Dedup is planned/deferred and
+freeze. D-073 advanced A5 to S20; after D-075 the canonical state is S30.
+Dedup is planned/deferred and
 unfrozen, not simultaneously active S10; reopening requires fresh S10 protocol
 work. Angle work and Luna remain paused; historical qualified bundles and Supply
 archive remain preserved. Freeze alone is not a benchmark or reproducibility result.
@@ -311,17 +314,22 @@ archive remain preserved. Freeze alone is not a benchmark or reproducibility res
 ### S20 — EXPERIMENT_LOCKED
 Protocol is frozen. Build data/harness exactly to the protocol.
 
-**Status:** **active for frozen A5 Protocol V1 only**. D-074 completes deterministic
-S20 generator/schema/materialization and two identical sealed builds: 312 dev/832
-locked primary runs plus 24/64 F11 jitter twins. S20 remains canonical for this
-owner-scoped checkpoint; final labels/stable-context/splits await the next recorded
-S30 transition. No contestant/calibration/benchmark has run. No implementation
-occurred in the D-073 freeze session.
+**Status:** **completed for frozen A5 Protocol V1 at D-075**. D-074 built the
+deterministic generator/schema/materialization and two identical sealed builds:
+312 dev/832 locked primary runs plus 24/64 F11 jitter twins. D-075 independently
+revalidated the sealed data, exact regeneration, protocol/runtime/source pins,
+payload boundary and allowed-prefix target consistency, satisfying the S20 exit
+gate. No contestant/calibration/benchmark has run.
 Historical Phase-A S20 under D-040/D-041 and its v3.1 GDELT materialization remain
 history, not the A5 dataset or main contestant. Prospective HN/social work is deferred.
 
 ### S30 — DATA_READY
 Dataset, labels, temporal ordering, and split integrity are validated.
+
+**Status:** **active for A5 Protocol V1 after D-075**. Validate final evaluator
+labels, 128-known-OBS stable-context eligibility, materiality/raw-loss accounting,
+UNKNOWN history, family/gap/twin weighting and dev/locked split integrity. No
+Code/Fly implementation, calibration or locked controller execution in S30.
 
 ### S40 — BASELINES_READY
 Build/freeze strong Code and LLM baselines first. The fly system must beat a serious alternative, not a weak strawman.
@@ -357,7 +365,7 @@ Canonical repository:
 - Local: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 
 Current state:
-- **S20 — EXPERIMENT_LOCKED / D-074 reproducible dataset, S30 pending**;
+- **S30 — DATA_READY / D-075 independent S20 audit passed; S30 validation pending**;
 - **A5 Habituation/Re-novelty is the sole active protocol/experiment**;
 - its approved pair is A5-Fly-AL2020-PN24-V1 vs A5-Code-Adaptive24-V1;
   A5-Engineered is not a contestant; LPLC2 v3.1 is not main A5-Fly;
@@ -376,6 +384,7 @@ Current state:
   reproducibility remains unproven and no comparative advantage is claimed.
 
 Read current_state.md,
+journal/2026-10-05-d075-a5-s20-independent-audit-s30-transition.md,
 journal/2026-10-05-d074-a5-s20-data-materialization.md,
 journal/2026-10-05-d073-a5-protocol-v1-freeze.md and
 experiments/LAB-001-fly-characterization/manifests/a5-protocol-v1-freeze.json,

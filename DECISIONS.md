@@ -673,3 +673,38 @@ A5-Engineered/subagents; no advantage/reproduction claim. All D-073 scope/pauses
 remain. Next authorized state records S20 -> S30 before sequential S40/S50/S60/S70.
 See [D-074 journal](journal/2026-10-05-d074-a5-s20-data-materialization.md) and
 [checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s20-d074/checkpoint.json).
+
+
+## D-075 — Independently audit D-074; advance A5 to S30 DATA_READY (2026-10-05)
+
+Rex/GPT independently rechecked D-074 from the canonical repository and sealed
+external bundles rather than accepting the Codex report. Frozen D-072 commit/blob/
+SHA-256/34,270-byte identity remains exact; CPython 3.14.4 exists with the pinned
+106,328-byte interpreter SHA-256. The ambient `python` command is 3.13.13, so
+reference commands must use explicit 3.14; build/validation already fail closed
+on runtime drift.
+
+On CPython 3.14.4 the focused suite reruns **9/9 PASS**. Sealed build1 independently
+revalidates all 1,232 streams / 1,261,568 ticks with exact recipe/normalization,
+wire firewall, per-payload/stream hashes, jitter invariance and zero allowed-history
+primary-target conflicts. Build1 and build2 compare byte-identical across all
+4,932 files. The prefix audit reruns all 1,261,568 prefixes / 1,080,796 unique
+histories with zero conflicts. Registry, manifest, validation, seal and audit-source
+hashes match the D-074 checkpoint.
+The dev accessor emits only stored `v,k,kind,q` bytes, preserves F11 jitter
+equality and rejects a locked-range identity. The external bundle contains both
+dev and locked trees, so this accessor is not proof of OS/process isolation; hard
+locked-data isolation remains mandatory before calibration and later S60 runtime
+conformance. No calibration exists yet, so this is not an S20 blocker.
+
+No protocol drift, retry/seed replacement, contestant implementation, calibration,
+controller output or benchmark was found. The S20 exit gate — reproducible
+dataset/schema available — is satisfied. Canonical state transitions
+**S20 -> S30 — DATA_READY** for A5 only.
+
+S30 must now independently validate final labels, 128-known-OBS stable-context
+eligibility, materiality/raw-loss accounting, UNKNOWN suffix rules,
+family/gap/twin weighting, minimum evidence and dev/locked split integrity.
+No Code/Fly implementation or tuning before the S30 gate passes. Any contradiction
+with frozen V1 requires documented versioned rollback, never a silent repair.
+Read [D-075 journal](journal/2026-10-05-d075-a5-s20-independent-audit-s30-transition.md).
