@@ -1,0 +1,6 @@
+{
+  "policy_version": "supply-scope-policy-v1",
+  "allowed_scopes": [],
+  "semantic_consumer_enabled": false,
+  "source_sha256": {}
+}
