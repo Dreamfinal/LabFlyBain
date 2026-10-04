@@ -111,12 +111,12 @@ main A5 contestant or another active test at D-073.
 
 ### Arena A — Characterization
 
-D-075 current scope: **A5 Habituation/Re-novelty is the sole active experiment**,
-canonical **S30 — DATA_READY**, under
+D-076 current scope: **A5 Habituation/Re-novelty is the sole active experiment**,
+canonical **S40 — BASELINES_READY**, under
 [frozen A5 Protocol V1](experiments/LAB-001-fly-characterization/manifests/a5-protocol-v1-freeze.json).
-D-075 independently passed the D-074 S20 reproducibility/schema exit gate; final
-labels/stable-context/split integrity are now the active S30 work. The broader
-hypotheses below remain program backlog, not additional active states.
+D-076 independently passed final S30 labels/stable-context/split integrity and
+minimum-evidence checks. Active work is now the frozen Code baseline on dev only;
+Fly remains prohibited until S50. The broader hypotheses below remain backlog.
 
 Program backlog hypotheses include:
 - weak temporal signal accumulation;
@@ -326,13 +326,18 @@ history, not the A5 dataset or main contestant. Prospective HN/social work is de
 ### S30 — DATA_READY
 Dataset, labels, temporal ordering, and split integrity are validated.
 
-**Status:** **active for A5 Protocol V1 after D-075**. Validate final evaluator
-labels, 128-known-OBS stable-context eligibility, materiality/raw-loss accounting,
-UNKNOWN history, family/gap/twin weighting and dev/locked split integrity. No
-Code/Fly implementation, calibration or locked controller execution in S30.
+**Status:** **completed for A5 Protocol V1 at D-076**. Independent final labels,
+128-known-OBS stable-context eligibility, materiality/raw-loss accounting, UNKNOWN
+history, family/gap/twin weighting, minimum evidence and dev/locked split integrity
+all pass on both sealed D-074 builds with byte-identical S30 outputs.
 
 ### S40 — BASELINES_READY
 Build/freeze strong Code and LLM baselines first. The fly system must beat a serious alternative, not a weak strawman.
+
+**Status:** **active for A5 Protocol V1 after D-076**. For this frozen A5 edition,
+S40 means A5-Code-Adaptive24-V1 only; Luna remains paused. Implement the exact
+32-config Code grid, calibrate/select once on dev only under locked-data isolation,
+and freeze the reproducible Code baseline before S50 Fly work.
 
 ### S50 — FLY_READY
 Implement the selected fly/connectome path and freeze encoding/parameters without touching holdout outcomes.
@@ -365,7 +370,7 @@ Canonical repository:
 - Local: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 
 Current state:
-- **S30 — DATA_READY / D-075 independent S20 audit passed; S30 validation pending**;
+- **S40 — BASELINES_READY / D-076 S30 data-quality gate passed; Code baseline pending**;
 - **A5 Habituation/Re-novelty is the sole active protocol/experiment**;
 - its approved pair is A5-Fly-AL2020-PN24-V1 vs A5-Code-Adaptive24-V1;
   A5-Engineered is not a contestant; LPLC2 v3.1 is not main A5-Fly;
@@ -384,6 +389,7 @@ Current state:
   reproducibility remains unproven and no comparative advantage is claimed.
 
 Read current_state.md,
+journal/2026-10-05-d076-a5-s30-data-validation-s40-transition.md,
 journal/2026-10-05-d075-a5-s20-independent-audit-s30-transition.md,
 journal/2026-10-05-d074-a5-s20-data-materialization.md,
 journal/2026-10-05-d073-a5-protocol-v1-freeze.md and

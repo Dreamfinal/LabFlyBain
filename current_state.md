@@ -3,9 +3,9 @@ schema_version: 1
 lab: LabFlyBain
 active_experiment: LAB-001-A5-habituation-renovelty
 active_protocol: A5_PROTOCOL_V1
-state_id: S30
-state: DATA_READY
-status: d075_s20_independent_audit_pass_s30_validation_pending
+state_id: S40
+state: BASELINES_READY
+status: d076_s30_data_quality_pass_s40_code_pending
 last_updated: 2026-10-05
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,83 +13,90 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-**D-075: independent D-074 audit passed; canonical transition S20 -> S30 — DATA_READY.**
-The frozen A5 Protocol V1 data implementation, protocol/runtime/source pins,
-sealed registry, exact build reproducibility, payload firewall and allowed-prefix
-target semantics were independently rechecked from the repository and materialized
-D-074 bundles. No frozen contradiction or S20 blocker was found.
+**D-076: S30 independent label/split validation passed; canonical transition
+S30 -> S40 — BASELINES_READY.** Final controller labels, 128-known-OBS
+stable-context eligibility, materiality/raw-loss accounting, UNKNOWN semantics,
+family/gap/twin weighting, minimum evidence and dev/locked split integrity were
+independently validated on both sealed D-074 builds with byte-identical results.
 
-**D-074 remains the sealed S20 construction checkpoint.** It produced the
-deterministic generator/schema/materialization, 312 dev/832 locked primary runs
-plus 24/64 F11 jitter twins, source/config/schema/runtime pins and byte seals.
-D-075 does not open controller outcomes and does not complete the S30 exit gate.
-
-**D-073 remains the exact protocol freeze authority.** A5 Habituation/Re-novelty
-is the sole active experiment/protocol. Dedup/Novelty B is planned/deferred +
-unfrozen; Luna and the Code/EventGraph angle route remain paused.
+No Code/Fly contestant, threshold search, calibration, controller output or
+locked benchmark exists yet.
 
 After mandatory startup, read:
 
-1. [D-075 journal](journal/2026-10-05-d075-a5-s20-independent-audit-s30-transition.md)
-2. [D-074 journal](journal/2026-10-05-d074-a5-s20-data-materialization.md)
-3. [D-074 data checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s20-d074/checkpoint.json)
-4. [D-073 journal](journal/2026-10-05-d073-a5-protocol-v1-freeze.md)
-5. [A5 Protocol V1 freeze manifest](experiments/LAB-001-fly-characterization/manifests/a5-protocol-v1-freeze.json)
-6. [Exact frozen content](experiments/LAB-001-fly-characterization/A5_PROTOCOL_CANDIDATE_V1.md)
+1. [D-076 journal](journal/2026-10-05-d076-a5-s30-data-validation-s40-transition.md)
+2. [D-076 checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s30-d076/checkpoint.json)
+3. [D-076 validation report](experiments/LAB-001-fly-characterization/manifests/a5-s30-d076/s30-validation.json)
+4. [D-075 journal](journal/2026-10-05-d075-a5-s20-independent-audit-s30-transition.md)
+5. [D-074 checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s20-d074/checkpoint.json)
+6. [D-073 freeze manifest](experiments/LAB-001-fly-characterization/manifests/a5-protocol-v1-freeze.json)
+7. [Exact frozen content](experiments/LAB-001-fly-characterization/A5_PROTOCOL_CANDIDATE_V1.md)
 
-Exact D-072 commit `9672f30f2fcbb3bb89c29af6dcc5a510a22a1884`, blob
+Exact frozen protocol remains D-072 commit
+`9672f30f2fcbb3bb89c29af6dcc5a510a22a1884`, blob
 `606ff3c418b1dd3bcb75d3cf348ae3c38352854d`, SHA-256
 `797fc65bdd50e917424e8e56a114ad3723a2a637eff213d1a2aac4d492ecb739`,
-34,270 UTF-8/LF bytes. D-075 independently reverified these pins without changing
-the original protocol.
+34,270 UTF-8/LF bytes.
 
 ## Complete / incomplete / risks
 
-- Complete S20: D-075 independently reran the 9 focused tests on CPython 3.14.4,
-  revalidated sealed build1, compared build1/build2 byte-for-byte across all
-  4,932 files, reran the 1,261,568-prefix consistency audit, verified critical
-  registry/manifest/validation/seal/test hashes and exercised the dev-only stored
-  byte accessor. S20 exit criterion is satisfied.
-- Pending S30: final evaluator labels, 128-known-OBS stable-context eligibility,
-  prototype distance/materiality/raw-loss accounting, UNKNOWN prefix/suffix
-  rules, family/gap/twin weighting, minimum-evidence counts and dev/locked split
-  integrity. Constructor evidence is not the completed S30 gate.
-- Isolation caveat: the data bundle physically contains dev and locked trees.
-  `dev_payloads` exposes only dev stored bytes and rejects locked identities, but
-  it is not an OS sandbox. Before S40 calibration, locked streams/labels must be
-  inaccessible to the calibration process. No calibration exists yet, so this is
-  not an S20 blocker.
-- **No controller, threshold selection, calibration, locked outcome or benchmark
-  exists. AL2020 local reproduction and comparative advantage remain unproven.**
-- Any contradiction with frozen V1 stops the experiment path for documented
-  versioned rollback; never repair a frozen choice silently.
+- Complete S20: sealed deterministic generator/schema/data, 1,232 streams /
+  1,261,568 ticks, byte-identical dual builds, protocol/source/runtime/registry
+  pins and payload firewall.
+- Complete S30: independent validator
+  `tests/a5_v1/check_s30.py` (24,504 LF bytes,
+  SHA-256 `945662100ab995e25f0c2606682ab4859f921847368a7e1841a8d2589c14358e`)
+  generated byte-identical label/report results from both builds. S30 report
+  SHA-256 is
+  `8aa579e14c037f465c56c20ab0aaf60aeb8c71c56e6f1ae9284472198c963f19`.
+- Locked material evidence passes: F02/F03/F04/F06/F07/F11 each 128 onsets,
+  F10 192; minimum required 32.
+- Locked stable evidence passes all F01-F12; smallest denominator is F12 at
+  12,534 ticks versus required 512.
+- F09 has 16 locked regular runs in each gap stratum 1/16/64/256.
+- F05/F13 have zero observable material onsets and 128 locked representation-loss
+  transitions each; F13 controller denominator is zero.
+- Split integrity passes. 64 cross-split exact stream collisions are all
+  representation-only F13; non-representation cross-split collisions = 0 and
+  identical-stream controller-label conflicts = 0.
+- **Pending S40:** implement/calibrate/freeze A5-Code-Adaptive24-V1 on dev only.
+  No Fly work before S50 and no locked controller outcomes before S70.
+
+## Label isolation boundary
+
+Final full labels remain external, not committed per-run in the repo.
+
+- dev labels: 336 lines / 330,024 bytes,
+  SHA-256 `07cfc3084468b62df33c0fb4cd397002ef0936aaa6102312b64d3c325d0be4df`;
+- locked audit-only labels: 896 lines / 883,272 bytes,
+  SHA-256 `a27995be11c762d7367b90a8c0f00770cb247031ce16291da06439c41f9913b2`.
+
+Exact paths are pinned by the D-076 checkpoint. The locked label file and D-074
+locked streams/evaluator artifacts must be inaccessible to the S40 calibration
+process. Aggregate S30 locked counts are validation evidence and may not become
+optimization feedback.
 
 ## Binding scope and pauses
 
-- Main pair remains A5-Fly-AL2020-PN24-V1 vs A5-Code-Adaptive24-V1.
-  A5-Engineered is not a contestant; LPLC2 v3.1 is not main A5-Fly or a third
-  contestant; frozen V1 has no reference/fusion comparison.
-- Luna and Code/EventGraph angle work stay paused. D-068/D-069 bundles remain
-  immutable history. Supply WIP remains on
-  `archive/d069-supply-scope-wip-pre-d070` / `d65216c`.
-- Dedup/Novelty and other characterization arenas remain deferred planning, not
-  S30 work.
+- S40 approved path is **A5-Code-Adaptive24-V1 only**. Generic state-machine LLM
+  wording does not activate Luna; Luna remains paused.
+- A5-Fly-AL2020-PN24-V1 implementation remains prohibited until S50.
+- A5-Engineered, LPLC2 v3.1, reference/fusion contestants, Dedup/Novelty and the
+  Code/EventGraph angle route remain outside active S40 work.
+- Any contradiction with frozen V1 requires documented versioned rollback, never
+  a silent algorithm/label/budget/metric repair.
 
 ## Exact next action
 
-Perform **S30 data validation only** against the already frozen/generated data:
+Perform **S40 Code baseline only**:
 
-1. Independently derive and adjudicate final evaluator labels from allowed
-   histories, including D thresholds, initial/reappearance classes,
-   representation loss/ambiguity and UNKNOWN-history semantics.
-2. Validate the 128-consecutive-known-OBS stable-context rule and stable
-   repeat/nuisance eligibility without using controller outputs.
-3. Validate dev/locked namespace and split integrity, all F01-F13 members, F09
-   gap strata, F11 twin non-double-weighting, F13 denominator exclusion and
-   minimum-evidence counts. Preserve unfavorable families.
-4. Record an S30 validation report and evidence. Only if the S30 exit gate passes
-   may the state advance to S40 Code development/freeze. Do not implement/tune
-   Code or Fly in S30.
-
-S60 later proves equivalent permitted runtime inputs/process isolation; S70 alone
-opens locked paired controller execution.
+1. Mandatory startup and verify D-076/D-074 pins.
+2. Create a calibration execution boundary exposing only sealed dev contestant
+   bytes and pinned dev labels; deny access to locked data/labels.
+3. Implement exact frozen A5-Code-Adaptive24-V1 binary64 recurrence and all 32
+   predeclared parameter configurations.
+4. Run the single frozen dev score/threshold selection procedure only; retain all
+   searched configs/objectives and qualification status.
+5. Freeze selected Code config/threshold/source/runtime evidence reproducibly.
+6. Transition to S50 only if the Code baseline is reproducible/frozen. Do not
+   implement Fly or inspect locked controller outcomes in S40.

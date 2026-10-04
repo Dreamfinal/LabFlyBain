@@ -80,3 +80,29 @@ Locked-data process isolation must be proven before calibration/runtime use; thi
 later gate does not invalidate the completed S20 reproducibility/schema exit.
 Any contradiction with frozen V1 blocks progression and requires documented
 versioned protocol work rather than a silent repair.
+
+
+## LAB-001 D-076 S30 exit review and S40 transition
+
+D-076 independently validated final A5 Protocol V1 evaluator labels and split
+semantics on both sealed D-074 builds. The S30 validator derives materiality from
+stationary regime prototypes, applies the 128-consecutive-known-OBS stable-context
+rule, preserves known-gap reappearance and UNKNOWN-history semantics, audits
+representation loss/ambiguity, and verifies all family/gap/twin weighting and
+minimum-evidence requirements.
+
+Both builds produce byte-identical final label overlays and validation reports.
+All seven main material families exceed the >=32 locked-onset minimum; all twelve
+stable families exceed the >=512 eligible locked-tick minimum; F09 has 16 locked
+regular runs in each declared gap stratum. F05/F13 remain zero-material
+representation tests; F13 has zero controller denominator. No identical allowed
+stream has conflicting controller labels.
+
+The S30 exit gate, **data quality checks pass**, is satisfied. Canonical A5 state
+is therefore **S40 — BASELINES_READY**.
+
+For frozen A5 V1, S40 authorizes A5-Code-Adaptive24-V1 only. Luna remains paused
+despite the generic S40 table wording. Calibration must run on dev only inside a
+boundary that exposes sealed dev contestant bytes and pinned dev labels while
+making D-074 locked data and D-076 locked audit labels inaccessible. No Fly
+implementation before S50 and no locked controller outcome before S70.

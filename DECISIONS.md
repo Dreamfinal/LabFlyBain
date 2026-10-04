@@ -708,3 +708,49 @@ family/gap/twin weighting, minimum evidence and dev/locked split integrity.
 No Code/Fly implementation or tuning before the S30 gate passes. Any contradiction
 with frozen V1 requires documented versioned rollback, never a silent repair.
 Read [D-075 journal](journal/2026-10-05-d075-a5-s20-independent-audit-s30-transition.md).
+
+
+## D-076 — Pass S30 data-quality gate; advance A5 to S40 BASELINES_READY (2026-10-05)
+
+Rex/GPT independently validated the sealed D-074 data under frozen A5 Protocol V1
+with new standard-library checker `tests/a5_v1/check_s30.py`, independent of the
+generator/S20 validator/contestants/controllers. Final LF checker pin: 24,504 bytes,
+SHA-256 `945662100ab995e25f0c2606682ab4859f921847368a7e1841a8d2589c14358e`.
+
+Both D-074 builds produce byte-identical S30 outputs: 1,232-line final label
+overlay, 1,213,296 bytes,
+SHA-256 `a9a6f073373d3fc28118925e120f601c59a2cda4102cd11e5a7ec1a1da9c2fac`;
+aggregate report 10,259 bytes,
+SHA-256 `8aa579e14c037f465c56c20ab0aaf60aeb8c71c56e6f1ae9284472198c963f19`.
+The report is committed under
+`experiments/LAB-001-fly-characterization/manifests/a5-s30-d076/`.
+
+Final labels use stationary-regime D, preserve separate known-gap reappearance,
+apply the 128-consecutive-known-OBS stable-context rule, quarantine UNKNOWN
+suffixes, and independently recheck S20 transition/raw/representation evidence.
+F09 reappearance final prototype D is 0; D-074 adjacent SILENCE-to-A D remains
+construction evidence, not the final S30 regime-prototype D.
+Locked material onset counts pass the >=32 gate: F02/F03/F04/F06/F07/F11=128,
+F10=192. All F01-F12 stable denominators pass >=512; the smallest is F12=12,534.
+F09 has exactly 16 locked regular runs in each gap 1/16/64/256. F05/F13 have zero
+observable material onsets and 128 locked representation-loss transitions each;
+F13 controller denominator is zero.
+
+There are 175 exact whole-stream collisions, fully accounted for by 88 intended
+F11 regular/jitter equal-byte pairs and 87 repeated F13 all-zero streams. The 64
+cross-split exact collisions are all F13 representation-only; non-representation
+cross-split collisions=0 and identical-stream controller-label conflicts=0.
+
+Full per-run labels remain external. A dev-only label file (336 lines / 330,024
+bytes, SHA-256 `07cfc3084468b62df33c0fb4cd397002ef0936aaa6102312b64d3c325d0be4df`)
+is separated from a locked audit-only file (896 lines / 883,272 bytes, SHA-256
+`a27995be11c762d7367b90a8c0f00770cb247031ce16291da06439c41f9913b2`).
+Locked labels/streams must be inaccessible to S40 calibration; aggregate locked
+validation counts may not become optimization feedback.
+
+S30 exit `DATA_QUALITY_CHECKS_PASS`; canonical transition
+**S30 -> S40 — BASELINES_READY**. S40 authorizes only frozen
+A5-Code-Adaptive24-V1 dev implementation/calibration/freeze. Luna stays paused,
+Fly remains prohibited until S50, and locked controller outcomes stay closed
+until S70. Read [D-076 journal](journal/2026-10-05-d076-a5-s30-data-validation-s40-transition.md)
+and [checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s30-d076/checkpoint.json).

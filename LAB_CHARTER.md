@@ -17,11 +17,11 @@ controller** without unacceptable quality loss?
 FlyBrain is not assumed to understand raw language or to beat Code. A negative
 result is valid.
 
-## D-075 active scope and D-070 planning background
+## D-076 active scope and D-070 planning background
 
 **A5 Habituation/Re-novelty is the sole active experiment/protocol** at canonical
-**S30 — DATA_READY** after D-075 passed the independent S20 audit, with exact
-content pinned by the
+**S40 — BASELINES_READY** after D-076 passed independent S30 label/split validation,
+with exact content pinned by the
 [A5 Protocol V1 freeze manifest](experiments/LAB-001-fly-characterization/manifests/a5-protocol-v1-freeze.json).
 Only A5-Fly-AL2020-PN24-V1 versus A5-Code-Adaptive24-V1 is in frozen V1;
 A5-Engineered is not a contestant and LPLC2 v3.1 is not main A5-Fly. Other
@@ -100,10 +100,10 @@ This isolates the controller question from raw-language understanding.
 
 ## State discipline
 
-D-073 superseded D-070's earlier combined S10 scope and froze A5 Protocol V1,
-advancing A5 to S20. D-074 built/sealed the deterministic S20 data path; D-075
-independently revalidated that evidence and satisfied the S20 exit gate. The sole
-canonical state is now **S30 — DATA_READY** for A5.
+D-073 froze A5 Protocol V1 and advanced A5 to S20. D-074 built/sealed the
+reproducible data path; D-075 independently passed the S20 exit review; D-076
+independently validated final labels/stable-context/splits and passed the S30 exit
+gate. The sole canonical state is now **S40 — BASELINES_READY** for A5.
 
 The A5 protocol freeze locks the following, without rewriting D-072 content:
 - input/schema;
@@ -113,9 +113,10 @@ The A5 protocol freeze locks the following, without rewriting D-072 content:
 - dev/evaluation split;
 - metrics and numeric go/no-go interpretation.
 
-S30 authorizes final label/stable-context/split validation only, not Code/Fly
-contestant implementation, calibration or benchmark execution. Keep all later
-sequential state gates.
+S40 authorizes the frozen A5-Code-Adaptive24-V1 baseline only: implement the
+predeclared 32 Code configurations, perform the single dev-only calibration cycle
+under locked-data isolation, and freeze the reproducible Code result. Luna remains
+paused and Fly implementation remains prohibited until S50. Keep all later gates.
 Any substantive contradiction/change requires documented versioned protocol work;
 do not repair it through silent algorithm, recipe, threshold, budget or metric changes.
 
