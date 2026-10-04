@@ -106,3 +106,18 @@ despite the generic S40 table wording. Calibration must run on dev only inside a
 boundary that exposes sealed dev contestant bytes and pinned dev labels while
 making D-074 locked data and D-076 locked audit labels inaccessible. No Fly
 implementation before S50 and no locked controller outcome before S70.
+
+
+## LAB-001 D-077 S40 exit and S50 transition
+
+One isolated dev-only A5-Code-Adaptive24-V1 cycle covers all32 frozen tuples and
+336 streams. Exact selection, qualified baseline, source/config/runtime/input
+pins, two selected score/state/quality replays, numeric and measured resource
+acceptance satisfy **Code baseline reproducible and frozen**. Canonical sole A5
+state transitions **S40 -> S50 — FLY_READY**. Read the D-077 checkpoint/journal.
+
+Fly was not implemented in the S40-only session. Exact next action is independent
+Rex/GPT D-077 review before a separate S50 Fly implementation session. Code remains
+immutable; no new calibration/selection, no locked controller outcomes before
+S70, no Luna/extra contestant/Dedup/angle route. S50/S60/S70 sequential gates remain.
+Local quantized S40 timings do not replace locked resource/measurement gates.

@@ -754,3 +754,25 @@ A5-Code-Adaptive24-V1 dev implementation/calibration/freeze. Luna stays paused,
 Fly remains prohibited until S50, and locked controller outcomes stay closed
 until S70. Read [D-076 journal](journal/2026-10-05-d076-a5-s30-data-validation-s40-transition.md)
 and [checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s30-d076/checkpoint.json).
+
+
+## D-077 — Freeze dev-only Code baseline; advance A5 to S50 FLY_READY (2026-10-05)
+
+Exact A5-Code-Adaptive24-V1 completes one frozen dev calibration/selection cycle
+inside separate AppContainer scorer/evaluator boundaries. All32 configs and336
+streams are accepted with exact pins, native locked-data denial and zero numeric
+violations. 3,824 candidates/568 qualified; selected config21 tuple
+(0.05,0.10,0.05,0.90,0.50), theta 0x1.64b1e5e797e9ap+1,
+CALIBRATION_QUALIFIED; dev macro R=1, L=0.9880952380952381, Q=0,
+J=0.996031746031746. Code source/config/runtime/dev-input and all search evidence
+are frozen. Two fresh-process selected replays match calibration scores and each
+other's complete state/quality trace. Independent selected causal scheduler,
+all24 jitter pairs, SILENCE/UNKNOWN, numeric and measured resource checks PASS.
+
+S40 exit **Code baseline reproducible and frozen** PASS; canonical sole A5 state
+transitions **S40 -> S50 — FLY_READY**. This S40-only session implements no Fly and
+reads/runs no locked controller outcomes. No second tuning, protocol/label/budget
+change or extra contestant. Timings are quantized local diagnostics, no comparative
+advantage or S70 claim. Rex/GPT independent review precedes separate S50 work.
+See [journal](journal/2026-10-05-d077-a5-s40-code-baseline-freeze.md) and
+[checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s40-d077/checkpoint.json).

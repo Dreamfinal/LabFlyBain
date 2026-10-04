@@ -17,17 +17,20 @@ controller** without unacceptable quality loss?
 FlyBrain is not assumed to understand raw language or to beat Code. A negative
 result is valid.
 
-## D-076 active scope and D-070 planning background
+## D-077 active scope and D-070 planning background
 
 **A5 Habituation/Re-novelty is the sole active experiment/protocol** at canonical
-**S40 — BASELINES_READY** after D-076 passed independent S30 label/split validation,
+**S50 — FLY_READY** after D-077 froze reproducible Code on dev only; D-076
+independent S30 label/split validation remains intact,
 with exact content pinned by the
 [A5 Protocol V1 freeze manifest](experiments/LAB-001-fly-characterization/manifests/a5-protocol-v1-freeze.json).
 Only A5-Fly-AL2020-PN24-V1 versus A5-Code-Adaptive24-V1 is in frozen V1;
 A5-Engineered is not a contestant and LPLC2 v3.1 is not main A5-Fly. Other
 characterization hypotheses below are backlog. No reference/fusion contestant is
 silently added. Freeze is not a benchmark result or local reproduction proof;
-there is no comparative advantage claim.
+there is no comparative advantage claim. D-077 Code selected replay reproduction
+is proven on dev only. Rex/GPT independent review comes before separate S50 Fly
+implementation. Code remains frozen and locked controller outcomes closed until S70.
 
 ### Arena A — Fly Characterization
 
