@@ -1,8 +1,15 @@
 # Fly Characterization Plan v1
 
 Decision: **D-070**
-State: **S10 — LAB_READY / protocol design only**
+Historical design state at D-070: **S10 — LAB_READY / protocol design only**
 Competitors in this phase: **Classical Code vs Fly**. Luna is paused.
+
+Current scope at D-073: A5 Habituation/Re-novelty is the **sole active experiment,
+canonical S20 — EXPERIMENT_LOCKED**, under the
+[exact A5 Protocol V1 freeze](manifests/a5-protocol-v1-freeze.json).
+This broad D-070 plan is background/history, not a second active state or authority
+to implement other hypotheses. Other arenas remain backlog; frozen A5 choices
+are unchanged. No implementation occurs in the D-073 freeze session.
 
 ## 1. Why this plan exists
 

@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "protocol_id": "A5_PROTOCOL_V1",
+  "status": "FROZEN",
+  "freeze_decision": "D-073",
+  "freeze_date": "2026-10-05",
+  "timezone": "Asia/Bangkok",
+  "approval": "Owner/GPT final review passed; exact D-072 candidate accepted without substantive changes",
+  "content": {
+    "repository": "Dreamfinal/LabFlyBain",
+    "commit": "9672f30f2fcbb3bb89c29af6dcc5a510a22a1884",
+    "path": "experiments/LAB-001-fly-characterization/A5_PROTOCOL_CANDIDATE_V1.md",
+    "git_object_format": "sha1",
+    "git_blob_sha1": "606ff3c418b1dd3bcb75d3cf348ae3c38352854d",
+    "sha256": "797fc65bdd50e917424e8e56a114ad3723a2a637eff213d1a2aac4d492ecb739",
+    "byte_count": 34270,
+    "encoding": "UTF-8",
+    "line_endings": "LF",
+    "authority": "Exact Git blob bytes; no rewritten protocol copy"
+  },
+  "lifecycle": {
+    "sole_active_experiment": "LAB-001-A5-habituation-renovelty",
+    "canonical_state_id": "S20",
+    "canonical_state": "EXPERIMENT_LOCKED",
+    "dedup_novelty_B": "PLANNED_DEFERRED_UNFROZEN; no active canonical state; reopening requires new S10 protocol work",
+    "historical_status_notice": "D-073 supersedes candidate/pending-approval/S10 lifecycle wording only; every substantive protocol choice remains the pinned D-072 content"
+  },
+  "checkpoint_boundary": "Documentation/state freeze only; no implementation in the D-073 session; next S20 work starts in a new Codex session",
+  "evidence_status": {
+    "benchmark_result": false,
+    "local_AL2020_reproducibility_proven": false,
+    "comparative_advantage_claim": false
+  }
+}

@@ -618,3 +618,31 @@ unfrozen separately. No implementation/harness, contestant edits, stream generat
 model execution, tests, benchmarks or subagents this checkpoint. Future data/source/
 runtime seals and conformance follow sequential states after approval. Read
 [D-072 journal](journal/2026-10-04-d072-a5-protocol-candidate-v1.md).
+
+## D-073 — Freeze exact A5 Protocol V1; sole-active S20 (2026-10-05)
+
+Owner/GPT final review passed and explicitly approved the exact D-072 candidate
+from commit `9672f30f2fcbb3bb89c29af6dcc5a510a22a1884` as **A5 Protocol V1**.
+[Freeze manifest](experiments/LAB-001-fly-characterization/manifests/a5-protocol-v1-freeze.json)
+pins Git blob `606ff3c418b1dd3bcb75d3cf348ae3c38352854d`, 34,270 UTF-8/LF bytes,
+SHA-256 `797fc65bdd50e917424e8e56a114ad3723a2a637eff213d1a2aac4d492ecb739`.
+The original content is unchanged; no algorithm/recipe/calibration/threshold/budget/
+metric/gate is revised. D-073 supersedes its candidate/pending/S10 lifecycle metadata
+only, without rewriting the frozen protocol.
+
+Canonical transition **S10 -> S20 — EXPERIMENT_LOCKED**, scoped solely to
+**A5 Habituation/Re-novelty**, the one active protocol/experiment. Dedup/Novelty B
+is planned/deferred + unfrozen with no simultaneous active state. Reopening Dedup
+requires owner selection and new canonical S10 protocol work. Other hypotheses
+are backlog, not additional S20 permissions. This explicitly supersedes D-070's
+combined-arena gate. Luna and angle route remain paused; A5-Engineered is not a
+contestant, LPLC2 v3.1 is not main A5-Fly or an added third contestant.
+
+Freeze is **not** a benchmark result; AL2020 local reproducibility is unproven;
+no comparative advantage or semantic dedup claim. D-073 is documentation/state
+only. No implementation/harness/generator/contestant/calibration/test/benchmark
+work or subagents this session. Owner requires ending after coherent commit/push
+and clean main==origin/main. Exact next in a **new Codex session**: S20 deterministic
+generator/schema/harness per frozen protocol, no protocol choice changes, no
+contestant implementation and no skipped states. Read
+[D-073 journal](journal/2026-10-05-d073-a5-protocol-v1-freeze.md).

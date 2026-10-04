@@ -1,9 +1,16 @@
 # Dedup / Novelty Arena Plan v1
 
 Decision: **D-070**
-State: **S10 — LAB_READY / protocol design only**
+Lifecycle at D-073: **PLANNED / DEFERRED + UNFROZEN; no active canonical state**
 Contestants: **Classical Code vs Fly**, plus a deterministic Code+Fly combination.
 Luna is paused.
+
+This is the historical D-070 planning proposal, not a frozen/active experiment.
+A5 Habituation/Re-novelty is the sole active protocol at canonical S20 under
+[D-073 freeze](manifests/a5-protocol-v1-freeze.json). Dedup does not retain an
+active S10 alongside A5. Reopening Dedup requires an owner decision and new
+protocol work from canonical S10. The candidate contestants and S10 exit work
+below are deferred planning, not current execution permissions.
 
 ## 1. Business problem
 

@@ -17,7 +17,16 @@ controller** without unacceptable quality loss?
 FlyBrain is not assumed to understand raw language or to beat Code. A negative
 result is valid.
 
-## Active D-070 research arenas
+## D-073 active scope and D-070 planning background
+
+**A5 Habituation/Re-novelty is the sole active experiment/protocol** at canonical
+**S20 — EXPERIMENT_LOCKED**, with exact content pinned by the
+[A5 Protocol V1 freeze manifest](experiments/LAB-001-fly-characterization/manifests/a5-protocol-v1-freeze.json).
+Only A5-Fly-AL2020-PN24-V1 versus A5-Code-Adaptive24-V1 is in frozen V1;
+A5-Engineered is not a contestant and LPLC2 v3.1 is not main A5-Fly. Other
+characterization hypotheses below are backlog. No reference/fusion contestant is
+silently added. Freeze is not a benchmark result or local reproduction proof;
+there is no comparative advantage claim.
 
 ### Arena A — Fly Characterization
 
@@ -34,6 +43,10 @@ attention rather than symbolic language reasoning:
 - latency and throughput under the same task.
 
 ### Arena B — Dedup / Novelty
+
+Status: **planned/deferred + unfrozen**, with no active canonical state. Returning
+to Dedup requires an owner decision and new S10 protocol work; it is not active
+S10 alongside A5 S20. The following is planning background only.
 
 Test whether Fly-like familiarity/novelty dynamics can help answer the newsroom
 decision:
@@ -86,15 +99,23 @@ This isolates the controller question from raw-language understanding.
 
 ## State discipline
 
-D-070 is back in **S10 — LAB_READY** for protocol design.
+D-073 supersedes D-070's earlier combined S10 scope. Owner-approved A5 Protocol V1
+meets the S10 exit gate; the sole canonical state is **S20 — EXPERIMENT_LOCKED**
+for A5. D-073 is documentation/state only. End its session after commit/push;
+S20 generator/schema/harness implementation starts in a new Codex session.
 
-No benchmark implementation/claim is authorized until the active arena freezes:
+The A5 protocol freeze locks the following, without rewriting D-072 content:
 - input/schema;
 - contestant definitions;
 - labels/reference outcomes;
 - budgets;
 - dev/evaluation split;
 - metrics and numeric go/no-go interpretation.
+
+S20 authorizes harness/acquisition only, not Code/Fly contestant implementation,
+calibration or benchmark execution. Keep all later sequential state gates.
+Any substantive contradiction/change requires documented versioned protocol work;
+do not repair it through silent algorithm, recipe, threshold, budget or metric changes.
 
 The old >=687 usable-angle target remains an unresolved business target of the
 paused angle route, not a D-070 qualification metric.

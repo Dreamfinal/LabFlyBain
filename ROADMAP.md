@@ -106,12 +106,17 @@ engineering:
 > Fly/connectome controller outperform, degrade more gracefully than, or add
 > useful non-overlapping detections to bounded deterministic Code?
 
-The previous looming/market-stream idea remains a useful biological analogy, but
-it is now one possible temporal-attention regime rather than the only active test.
+The previous looming/market-stream idea remains biological background, not the
+main A5 contestant or another active test at D-073.
 
 ### Arena A — Characterization
 
-Authorized hypotheses include:
+D-073 current scope: **A5 Habituation/Re-novelty is the sole active experiment**,
+canonical **S20 — EXPERIMENT_LOCKED**, under
+[frozen A5 Protocol V1](experiments/LAB-001-fly-characterization/manifests/a5-protocol-v1-freeze.json).
+The broader hypotheses below remain program backlog, not additional active states.
+
+Program backlog hypotheses include:
 - weak temporal signal accumulation;
 - fixed attention-budget selection;
 - robustness to noise, duplicates, missing and out-of-order stimuli;
@@ -126,6 +131,10 @@ understanding is not the test, and EventGraph-generated candidate relations cann
 be passed in as answers.
 
 ### Arena B — Dedup / Novelty
+
+**Planned/deferred + unfrozen under D-073; no active canonical state.** Reopening
+requires an owner decision and new protocol work from S10. A5's S20 does not
+authorize Dedup work or freeze its semantic taxonomy.
 
 The newsroom has a direct business problem: independent scouts/writers can create
 the same story more than once.
@@ -175,7 +184,8 @@ complementarity versus strong Code in a regime that plausibly fits Fly.
 If Code matches or dominates Fly on quality, latency and resource use in those
 best-fit regimes, record the negative result and do not force Fly into that job.
 
-Detailed active plans:
+Current frozen protocol and background/deferred plans:
+- A5 Protocol V1 exact freeze: experiments/LAB-001-fly-characterization/manifests/a5-protocol-v1-freeze.json
 - Characterization Plan v1: experiments/LAB-001-fly-characterization/CHARACTERIZATION_PLAN_V1.md
 - Dedup / Novelty Plan v1: experiments/LAB-001-fly-characterization/DEDUP_NOVELTY_PLAN_V1.md
 
@@ -292,20 +302,20 @@ Must lock:
 - dev/tuning/holdout split;
 - numeric go/no-go criteria.
 
-**Status:** active under **D-070** for Fly characterization and newsroom
-dedup/novelty protocol design. D-063–D-069 angle-generation development is paused
-historical work; Workforce/Product qualified bundles remain immutable evidence.
-The Supply third-scope WIP is preserved off main on
-archive/d069-supply-scope-wip-pre-d070 and is not active. No angle mechanism,
-third scope, or full replay is authorized. Code is no longer a moving target
-during paired characterization. Luna is paused and excluded from both D-070
-arenas. The state remains S10 until sensory contracts, contestant definitions,
-datasets/labels, resource budgets, metrics and numeric go/no-go rules are frozen.
+**Status:** A5 S10 exit completed at **D-073** by owner-approved exact protocol
+freeze. Canonical state is now S20 for A5 only. Dedup is planned/deferred and
+unfrozen, not simultaneously active S10; reopening requires fresh S10 protocol
+work. Angle work and Luna remain paused; historical qualified bundles and Supply
+archive remain preserved. Freeze alone is not a benchmark or reproducibility result.
 
 ### S20 — EXPERIMENT_LOCKED
 Protocol is frozen. Build data/harness exactly to the protocol.
 
-**Status:** historical Phase-A S20 completed under D-040/D-041. Protocol v3.1 replaced the prospective HN-blocked path for the core POC with three frozen historical GDELT replay windows; all 120 source bins and 960 entity-ticks were materialized. The prospective HN/social path is deferred Phase B.
+**Status:** **active at D-073 for frozen A5 Protocol V1 only**. Next session builds
+its deterministic generator/schema/harness without changing protocol choices;
+implementation has not started. No implementation in the D-073 freeze session.
+Historical Phase-A S20 under D-040/D-041 and its v3.1 GDELT materialization remain
+history, not the A5 dataset or main contestant. Prospective HN/social work is deferred.
 
 ### S30 — DATA_READY
 Dataset, labels, temporal ordering, and split integrity are validated.
@@ -344,15 +354,14 @@ Canonical repository:
 - Local: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 
 Current state:
-- **S10 — LAB_READY / D-070 characterization + dedup replan**;
-- the active research goal is to identify where Fly has measurable advantage or
-  complementary value over bounded strong Code;
-- Arena A tests temporal accumulation, attention budget, noise robustness, unseen
-  combinations, habituation/re-novelty, bounded memory, complementarity and
-  local latency/throughput;
-- Arena B tests pre-write gray-zone duplicate suppression while protecting
-  material UPDATE/NEW_STORY items;
-- **Luna is not a contestant** in either active arena;
+- **S20 — EXPERIMENT_LOCKED / D-073 exact A5 Protocol V1 freeze**;
+- **A5 Habituation/Re-novelty is the sole active protocol/experiment**;
+- its approved pair is A5-Fly-AL2020-PN24-V1 vs A5-Code-Adaptive24-V1;
+  A5-Engineered is not a contestant; LPLC2 v3.1 is not main A5-Fly;
+- Arena B Dedup/Novelty is planned/deferred + unfrozen, with no active state;
+  reopening requires new protocol work from canonical S10;
+- other characterization hypotheses remain backlog;
+- **Luna is paused and not a contestant**;
 - D-063–D-069 angle generation is paused. The >=687 usable-angle target remains
   unresolved business history and is not a D-070 success metric;
 - D-068 Workforce and D-069 Product bundles remain immutable historical assets;
@@ -360,12 +369,13 @@ Current state:
   active;
 - Supply WIP discovered during replan is preserved on branch
   archive/d069-supply-scope-wip-pre-d070, commit d65216c;
-- no new characterization/dedup benchmark result has been run yet.
+- no new characterization/dedup benchmark result has been run yet; AL2020 local
+  reproducibility remains unproven and no comparative advantage is claimed.
 
 Read current_state.md,
-journal/2026-10-04-d070-characterization-dedup-replan.md,
-experiments/LAB-001-fly-characterization/CHARACTERIZATION_PLAN_V1.md
-and experiments/LAB-001-fly-characterization/DEDUP_NOVELTY_PLAN_V1.md.
+journal/2026-10-05-d073-a5-protocol-v1-freeze.md and
+experiments/LAB-001-fly-characterization/manifests/a5-protocol-v1-freeze.json,
+then the exact pinned D-072 content. D-070 plans are background/deferred history.
 
 Historical D-063–D-069 journals, Atomic qualification artifacts, matrix artifacts
 and qualified scope bundles remain available for audit but are not the active
