@@ -311,9 +311,12 @@ archive remain preserved. Freeze alone is not a benchmark or reproducibility res
 ### S20 — EXPERIMENT_LOCKED
 Protocol is frozen. Build data/harness exactly to the protocol.
 
-**Status:** **active at D-073 for frozen A5 Protocol V1 only**. Next session builds
-its deterministic generator/schema/harness without changing protocol choices;
-implementation has not started. No implementation in the D-073 freeze session.
+**Status:** **active for frozen A5 Protocol V1 only**. D-074 completes deterministic
+S20 generator/schema/materialization and two identical sealed builds: 312 dev/832
+locked primary runs plus 24/64 F11 jitter twins. S20 remains canonical for this
+owner-scoped checkpoint; final labels/stable-context/splits await the next recorded
+S30 transition. No contestant/calibration/benchmark has run. No implementation
+occurred in the D-073 freeze session.
 Historical Phase-A S20 under D-040/D-041 and its v3.1 GDELT materialization remain
 history, not the A5 dataset or main contestant. Prospective HN/social work is deferred.
 
@@ -354,7 +357,7 @@ Canonical repository:
 - Local: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 
 Current state:
-- **S20 — EXPERIMENT_LOCKED / D-073 exact A5 Protocol V1 freeze**;
+- **S20 — EXPERIMENT_LOCKED / D-074 reproducible dataset, S30 pending**;
 - **A5 Habituation/Re-novelty is the sole active protocol/experiment**;
 - its approved pair is A5-Fly-AL2020-PN24-V1 vs A5-Code-Adaptive24-V1;
   A5-Engineered is not a contestant; LPLC2 v3.1 is not main A5-Fly;
@@ -373,6 +376,7 @@ Current state:
   reproducibility remains unproven and no comparative advantage is claimed.
 
 Read current_state.md,
+journal/2026-10-05-d074-a5-s20-data-materialization.md,
 journal/2026-10-05-d073-a5-protocol-v1-freeze.md and
 experiments/LAB-001-fly-characterization/manifests/a5-protocol-v1-freeze.json,
 then the exact pinned D-072 content. D-070 plans are background/deferred history.

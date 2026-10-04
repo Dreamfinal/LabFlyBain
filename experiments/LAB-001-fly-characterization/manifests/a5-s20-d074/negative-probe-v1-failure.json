@@ -1,0 +1,1 @@
+{"status":"PROBE_HARNESS_FAILURE","reason":"Rehashed stream test did not update per-payload hash file; validator correctly rejected per-payload hash mismatch before recipe comparison","original_source":"check_negative.py","remedy":"New v2 probe and new directories; original probe artifacts retained; generator/validator unchanged"}

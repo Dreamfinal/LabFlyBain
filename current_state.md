@@ -5,13 +5,18 @@ active_experiment: LAB-001-A5-habituation-renovelty
 active_protocol: A5_PROTOCOL_V1
 state_id: S20
 state: EXPERIMENT_LOCKED
-status: d073_a5_protocol_v1_frozen_implementation_not_started
+status: d074_a5_s20_dataset_sealed_reproducible_s30_pending
 last_updated: 2026-10-05
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 ---
 
 # Current state
+
+**D-074: S20 deterministic data construction is complete and sealed; remain S20.**
+Two full builds regenerate identical bytes, with independent recipe/wire validation.
+S30 final label/stable-context/split validation remains pending. No contestant,
+calibration, controller outcome or benchmark exists from this checkpoint.
 
 **D-073: owner/GPT final review passed; A5 Protocol V1 is FROZEN.**
 Canonical transition **S10 -> S20 — EXPERIMENT_LOCKED** is scoped to
@@ -22,9 +27,11 @@ it is not active S10 alongside A5 S20. Other characterization hypotheses are bac
 
 After mandatory startup, read:
 
-1. [D-073 journal](journal/2026-10-05-d073-a5-protocol-v1-freeze.md)
-2. [A5 Protocol V1 freeze manifest](experiments/LAB-001-fly-characterization/manifests/a5-protocol-v1-freeze.json)
-3. [Exact frozen content](experiments/LAB-001-fly-characterization/A5_PROTOCOL_CANDIDATE_V1.md)
+1. [D-074 journal](journal/2026-10-05-d074-a5-s20-data-materialization.md)
+2. [D-074 data checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s20-d074/checkpoint.json)
+3. [D-073 journal](journal/2026-10-05-d073-a5-protocol-v1-freeze.md)
+4. [A5 Protocol V1 freeze manifest](experiments/LAB-001-fly-characterization/manifests/a5-protocol-v1-freeze.json)
+5. [Exact frozen content](experiments/LAB-001-fly-characterization/A5_PROTOCOL_CANDIDATE_V1.md)
 
 Exact D-072 commit `9672f30f2fcbb3bb89c29af6dcc5a510a22a1884`, blob
 `606ff3c418b1dd3bcb75d3cf348ae3c38352854d`, SHA-256
@@ -36,13 +43,17 @@ metric and gate remains exactly the pinned content.
 
 ## Complete / incomplete / risks
 
-- Complete: exact owner-approved protocol freeze, immutable content pin, sole-active
-  scope, canonical S20 transition and documentation/state checkpoint.
-- Not started: generator/schema/harness implementation, materialized dataset/seals,
-  label validation, Code/Fly implementation/calibration and runtime conformance.
+- Complete: immutable protocol pins; S20 generator/bin builder/wire schema,
+  independent construction validator, dev-only bytes accessor, 312 dev/832 locked
+  primary runs plus 24/64 F11 jitter twins; exact stream/per-payload hashes,
+  source/config/schema/runtime pins, frozen split registry and byte seals; two
+  byte-identical full builds; payload firewall/allowed-prefix checks and S20 tests.
+- Pending: S30 final labels, stable-context eligibility and split integrity
+  validation; S40 Code, S50 Fly, S60 runtime/controller conformance, S70 execution.
+  Constructor evidence is not a completed S30 gate. No controller was executed.
 - **Freeze is not a benchmark result. AL2020 local reproducibility is unproven;
   no comparative advantage or semantic news dedup claim.**
-- Protocol approval is no longer a blocker. Future feasibility/data/runtime checks
+- No frozen-protocol contradiction or S20 blocker was found. Future data/runtime checks
   remain their state deliverables; contradictions require documented versioned
   protocol work, never a silent change to frozen choices.
 
@@ -58,23 +69,23 @@ metric and gate remains exactly the pinned content.
   d65216c; no implicit resume. The >=687 usable-angle target is unproven history,
   not an A5 metric. Dedup and other arenas are deferred planning, not S20 work.
 
-## Exact next action — new Codex session only
+## Exact next action
 
-**End the D-073 session after commit/push, clean tree and local main==origin/main.**
-No implementation is allowed in this freeze-checkpoint session.
+This owner-scoped session performs **S20 only**; D-074 does not transition states.
+S20 exit evidence is ready for the next recorded **S20 -> S30** transition.
 
-In a **new Codex session**, perform S20: **build the deterministic generator/schema/
-harness according to frozen A5 Protocol V1 only, without changing protocol choices**.
-
-1. Mandatory startup, then verify the frozen commit/blob/SHA-256/byte count before
-   use. The exact Git blob is authoritative if checkout newline conversion differs;
-   do not treat rewritten/normalized content as a silently changed protocol edition.
-2. Implement only S20 acquisition/generator/schema/harness and prescribed split
-   registry/seals. Keep raw exposures/labels outside the permitted shared payload.
-   No Code/Fly contestant implementation/calibration or benchmark in S20.
-3. S20 exit: reproducible dataset/schema. Then S30 labels/splits validation,
-   S40 Code dev/freeze, S50 PN24/dev threshold/freeze, S60 dev conformance,
-   S70 locked paired execution. No skipped states or locked-outcome tuning.
+1. Mandatory startup, then verify original protocol pins and the D-074 checkpoint,
+   source/config/schema/interpreter hashes, registry and dataset seal. Materialized
+   data live externally at the exact paths in `checkpoint.json`; regenerate to a
+   new directory if unavailable, never rewrite sealed outputs or substitute seeds.
+2. When beginning the next authorized state, record S20 -> S30 and independently
+   validate final evaluator labels, 128-known-OBS stable-context eligibility,
+   prototype-distance/materiality/raw-loss accounting, unknown-prefix/suffix rules,
+   family/gap/twin weighting and dev/locked split integrity. Preserve all families.
+   No controller, thresholds, calibration or locked outcomes in S30.
+3. Only after S30 passes: S40 Code dev/freeze, S50 independent PN24/dev threshold/
+   freeze, S60 dev conformance, S70 locked paired execution. No skipped states.
+   Contradictions stop the experiment and require versioned protocol work.
 
 Provenance/history only: [D-072 journal](journal/2026-10-04-d072-a5-protocol-candidate-v1.md),
 [D-071 research](experiments/LAB-001-fly-characterization/A5_FLY_CONTESTANT_RESEARCH_V1.md),

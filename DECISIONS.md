@@ -646,3 +646,30 @@ and clean main==origin/main. Exact next in a **new Codex session**: S20 determin
 generator/schema/harness per frozen protocol, no protocol choice changes, no
 contestant implementation and no skipped states. Read
 [D-073 journal](journal/2026-10-05-d073-a5-protocol-v1-freeze.md).
+
+## D-074 — Seal reproducible A5 dataset/schema; remain S20 (2026-10-05)
+
+Owner authorizes this new session's S20 generator/schema/acquisition/scaffolding
+only, with all exact A5 Protocol V1 choices unchanged. Original D-072 commit/blob/
+SHA-256/34,270 UTF-8/LF byte pins pass, startup clean main==origin/main at D-073.
+Implement an isolated standard-library data package and independent SHA/recipe/
+normalization oracle. Keep exact `v,k,kind,q` wire bytes separate from raw exposures,
+arrivals, evaluator labels and family/split metadata; no replacement seeds,
+overwrites, retries or silent protocol repair. Reference CPython 3.14.4 is pinned.
+
+Two full builds pass and all 4,932 files/582,938,427 bytes regenerate identically:
+312 dev/832 locked primary runs plus 24/64 jitter twins, 1,261,568 payload ticks,
+frozen split registry, per-stream/per-payload hashes, source/config/schema/runtime
+pins and seals. Focused tests 9/9 pass; independent allowed-prefix audit reports
+zero conflicting primary targets across 1,080,796 unique histories; hash/rehash
+leakage probes fail closed. Preserve an external probe-harness failure (stale
+per-payload hashes) and its corrected v2 probe; data/protocol unchanged.
+
+S20 reproducible dataset/schema exit evidence is available, but **no state
+transition in this S20-only session**. S30 final labels/stable-context/splits remain
+pending; technical constructor validation is not that completed gate. No contestant,
+calibration, controller outputs/locked outcomes or benchmark. No Luna/angle/dedup/
+A5-Engineered/subagents; no advantage/reproduction claim. All D-073 scope/pauses
+remain. Next authorized state records S20 -> S30 before sequential S40/S50/S60/S70.
+See [D-074 journal](journal/2026-10-05-d074-a5-s20-data-materialization.md) and
+[checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s20-d074/checkpoint.json).

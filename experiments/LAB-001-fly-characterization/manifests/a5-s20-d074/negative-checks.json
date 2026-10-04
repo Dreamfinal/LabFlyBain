@@ -1,0 +1,1 @@
+{"checks":[{"check":"exclusive_destination_no_overwrite","status":"PASS"},{"check":"hash_tamper","rejection":"artifact hash mismatch: dev/contestant/F01-0-regular.jsonl","status":"PASS"},{"check":"rehashed_evaluator_field","rejection":"recipe/wire mismatch: F01-0-regular/0","status":"PASS"}],"status":"PASS"}

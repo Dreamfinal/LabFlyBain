@@ -1,0 +1,15 @@
+{
+  "protocol_id": "A5_PROTOCOL_V1",
+  "protocol_sha256": "797fc65bdd50e917424e8e56a114ad3723a2a637eff213d1a2aac4d492ecb739",
+  "recipe_namespace": "A5-PCV1",
+  "ticks": 1024,
+  "channels": 24,
+  "normalized_total": 240000000,
+  "splits": {"dev": 24, "locked": 64},
+  "families": ["F01", "F02", "F03", "F04", "F05", "F06", "F07", "F08", "F09", "F10", "F11", "F12", "F13"],
+  "extra_jitter_family": "F11",
+  "gap_lengths": [1, 16, 64, 256],
+  "draw": "first eight SHA-256 bytes, unsigned big-endian modulo m; no retry",
+  "clock_storage": "exact integer micro-units for recipe arrivals; one bin [k,k+1) per payload line",
+  "reference_python": "3.14.4"
+}
