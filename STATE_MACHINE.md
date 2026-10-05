@@ -291,3 +291,28 @@ Evidence: [checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s60
 [conformance](experiments/LAB-001-fly-characterization/manifests/a5-s60-d084/conformance.json),
 [external artifact pins](experiments/LAB-001-fly-characterization/manifests/a5-s60-d084/external-artifact-pins.json),
 and [execution source freeze](experiments/LAB-001-fly-characterization/manifests/a5-s60-d084/execution-source-freeze.json).
+
+
+## LAB-001 D-085 independent D-084 S60 exit review
+
+Rex/GPT independently reviewed D-084 commit
+`524f78fcfb70865661473f1aa03b8ac36d5bed37` from a clean fetched
+`main == origin/main`. Frozen Protocol V1, D-077 Code, D-079 Fly, dataset,
+labels, thresholds, metrics, budgets and gates remain byte-unchanged. Fresh
+CPython 3.14.4 conformance passes 54/54 tests, and the retained Final3 stage has
+the expected 336 x 5 x 2 = 3,360 fresh process identities.
+
+**S60 exit FAILS on the partial-run isolation clean-start gate.** D-084 records
+Final2 SID/profile cleanup before Smoke3/Final3, but raw external artifact times
+show Final3 began at 10:22:52 +07:00 while the cleanup script/log/receipt were
+created around 10:48, after at least 1,263 Final3 launches. The cleanup script
+requires the Final2 AppContainer profile mapping to exist at invocation and
+deletes it only during that later run. Current ACL/profile state is clean, but
+that does not prove the required clean state before Final3 launch.
+
+Canonical state therefore remains **S60 — BENCHMARK_READY**. S70 is not opened,
+no locked controller is executed, and no winner exists. Exact next work is a
+new dev-only S60 final run from a demonstrably clean pre-launch isolation state,
+followed by full verifier/conformance rerun and a new independent S60 exit
+review. No recalibration, timer substitution, protocol change or contestant
+repair is authorized.

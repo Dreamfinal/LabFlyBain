@@ -37,9 +37,11 @@ host. Frozen Section 9 already calls resolution-limited timing INCONCLUSIVE.
 D-083 records the owner's explicit business priority that this timer limitation
 must not stop the experiment; seconds-class full wall time remains operationally
 interesting. D-084 records completion of the dev-only shared fair-input/conformance/
-measurement harness under unchanged V1. Both baselines stay frozen; canonical state
-remains S60 — BENCHMARK_READY pending a new independent Rex/GPT S60 exit review,
-and locked controller outcomes stay closed until that review passes.
+measurement harness under unchanged V1, but D-085 independently rejects Final3
+as the certifying S60 run because the Final2 SID/profile cleanup occurred after
+Final3 had already started. Both baselines stay frozen; canonical state remains
+S60 — BENCHMARK_READY, and locked controller outcomes stay closed pending a new
+clean dev-only S60 final run and another independent exit review.
 
 ### Arena A — Fly Characterization
 
@@ -119,8 +121,9 @@ advanced to S50; D-078 independently accepted D-077; D-079 froze reproducible
 Fly and advanced to S60; D-080 independently accepted D-079; D-082 independently
 validated D-081's timer diagnosis and rejected it as a standalone execution
 blocker; D-083 made that non-blocking treatment the explicit owner business
-priority; D-084 completed the dev-only shared harness. The sole canonical state
-remains **S60 — BENCHMARK_READY** pending independent Rex/GPT exit review.
+priority; D-084 completed the dev-only shared harness, and D-085 independently
+found a Final3 isolation clean-start ordering blocker. The sole canonical state
+remains **S60 — BENCHMARK_READY**; S70 remains closed.
 
 The A5 protocol freeze locks the following, without rewriting D-072 content:
 - input/schema;
@@ -172,6 +175,28 @@ runtime, parser, guard, and logger memory. Protocol V1 and the Code/Fly source,
 parameters, calibration history, and search pool remain frozen. No tuning,
 recalibration, locked run, S70 work, or winner claim is opened.
 
-Canonical state remains S60 — BENCHMARK_READY pending the next independent
-Rex/GPT S60 exit review. Internal review and verifier output are not that
-approval. S70 remains closed.
+D-085 supersedes the pending-review disposition above: independent review found
+that Final3 began before the documented Final2 SID/profile cleanup. Final3 is
+therefore not accepted as the certifying S60 run. Canonical state remains
+S60 — BENCHMARK_READY and S70 remains closed.
+
+
+## D-085 independent S60 exit boundary
+
+D-085 independently reviews D-084 without opening locked data or executing an
+S70 controller. Fresh CPython 3.14.4 conformance passes 54/54 and frozen
+Protocol/Code/Fly pins remain unchanged.
+
+The S60 exit nevertheless fails. Raw artifact/process times show Final3 first
+launch at 10:22:52 +07:00, but the Final2 SID/profile cleanup script was created
+at 10:48:19 and its revoke log/receipt around 10:48:52–10:48:54, after at least
+1,263 Final3 launches. The cleanup script itself requires the stale Final2
+profile mapping to exist before deleting it. Current after-the-fact ACL/profile
+state is clean, but Final3 did not begin from the required demonstrably clean
+post-cleanup isolation state.
+
+Keep exact A5 Protocol V1, D-077 Code, D-079 Fly, dataset, labels, thresholds,
+budgets, metrics and `process_time_ns` unchanged. Run a new dev-only S60 final
+stage only after a pinned pre-launch ACL/profile audit proves the stale Final2
+state absent. Then rerun full verification and request a new independent S60
+exit review. S70 remains closed and no Code/Fly winner exists.

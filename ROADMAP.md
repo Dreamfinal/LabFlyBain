@@ -351,12 +351,15 @@ cycle,CALIBRATION_QUALIFIED and two semantically verified frozen replays.
 ### S60 — BENCHMARK_READY
 Prove all systems receive fair inputs and all Cost/Time/Quality instrumentation is working.
 
-**Status:** D-084 completes the dev-only shared input/guard/scheduler/logging/
-replay/isolation/resource/timing-order harness. Canonical state remains S60
-pending the next independent Rex/GPT S60 exit review. Frozen
-`process_time_ns`, the 10ms p99/100ms ceilings, Section 9 INCONCLUSIVE handling,
-and separate full wall-time reporting remain unchanged. S70 stays closed until
-the independent review accepts the fair-input gates.
+**Status:** D-085 independently reviews D-084 and **fails S60 exit** on the
+partial-run isolation clean-start gate. Raw timestamps show Final3 started at
+10:22:52 +07:00, while the Final2 SID/profile cleanup script/log/receipt were
+created around 10:48, after at least 1,263 Final3 launches. Current cleanup state
+is clean, but it was not clean before Final3 started as required. Canonical state
+therefore remains S60. Frozen `process_time_ns`, the 10ms p99/100ms ceilings,
+INCONCLUSIVE handling, separate full wall reporting, Protocol V1, and both frozen
+controllers remain unchanged. S70 stays closed pending a new clean dev-only S60
+final run and another independent exit review.
 
 ### S70 — RUNNING
 Execute the frozen final benchmark.
@@ -383,7 +386,7 @@ Canonical repository:
 - Local: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 
 Current state:
-- **S60 — BENCHMARK_READY / D-084 shared harness complete; pending independent Rex/GPT S60 exit review**;
+- **S60 — BENCHMARK_READY / D-085 independent D-084 review FAIL; Final3 isolation clean-start ordering blocker; S70 closed**;
 - **A5 Habituation/Re-novelty is the sole active protocol/experiment**;
 - its approved pair is A5-Fly-AL2020-PN24-V1 vs A5-Code-Adaptive24-V1;
   A5-Engineered is not a contestant; LPLC2 v3.1 is not main A5-Fly;
@@ -398,11 +401,15 @@ Current state:
   active;
 - Supply WIP discovered during replan is preserved on branch
   archive/d069-supply-scope-wip-pre-d070, commit d65216c;
-- D-084 shared-harness dev completion is recorded; no locked characterization
-  benchmark or comparative advantage claim exists; PN24 selected dev replay
-  reproducibility remains proven at D-079.
+- D-084 shared-harness dev completion remains mechanics evidence, but D-085
+  rejects Final3 as the certifying S60 run because Final2 SID/profile cleanup
+  occurred after Final3 began; no locked characterization benchmark or
+  comparative advantage claim exists; PN24 selected dev replay reproducibility
+  remains proven at D-079.
 
 Read current_state.md,
+journal/2026-10-05-d085-independent-d084-s60-exit-review.md,
+experiments/LAB-001-fly-characterization/manifests/a5-s60-d084-review-d085/checkpoint.json,
 journal/2026-10-05-d083-owner-s60-business-priority-replan.md,
 experiments/LAB-001-fly-characterization/manifests/a5-s60-d083/checkpoint.json,
 journal/2026-10-05-d082-independent-d081-s60-review.md,

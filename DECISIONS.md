@@ -1011,3 +1011,31 @@ Evidence: [checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s60
 [conformance](experiments/LAB-001-fly-characterization/manifests/a5-s60-d084/conformance.json),
 [external artifact pins](experiments/LAB-001-fly-characterization/manifests/a5-s60-d084/external-artifact-pins.json),
 and [execution source freeze](experiments/LAB-001-fly-characterization/manifests/a5-s60-d084/execution-source-freeze.json).
+
+
+## D-085 — Independent D-084 S60 exit FAIL on Final3 isolation clean-start ordering (2026-10-05)
+
+Rex/GPT independently reviewed remote/local D-084 commit
+`524f78fcfb70865661473f1aa03b8ac36d5bed37` after a clean fetch with
+`main == origin/main` and divergence 0/0. D-083 -> D-084 changes no frozen
+Protocol V1, dataset/labels, D-077 Code, D-079 Fly, selected thresholds, metrics,
+budgets or gates. Twenty-seven frozen source/config/protocol pins rehash with
+zero mismatches. Fresh CPython 3.14.4 conformance passes **54/54**.
+
+Decision: **S60 exit FAIL; remain S60 — BENCHMARK_READY.** The blocker is the
+partial-run cleanup chronology. D-084 records Final2 SID/profile cleanup before
+Smoke3/Final3, but raw evidence shows Final3 first launch at 10:22:52 +07:00
+while the cleanup script/log/receipt were created around 10:48, after at least
+1,263 Final3 launches. The cleanup script requires the Final2 AppContainer
+profile mapping to exist at invocation and deletes it only during that later
+run. Current ACL/profile state is clean after the fact, but Final3 did not start
+from the required demonstrably clean post-cleanup isolation state.
+
+No locked controller was executed in D-085. S70 has not begun; no winner exists.
+Timer resolution remains INCONCLUSIVE and is not the blocker. Preserve exact V1
+and both frozen controllers without recalibration or repair. Next: prove/pin
+absence of the stale Final2 SID/profile/grants before preflight, run a new
+dev-only S60 final stage in a new external destination, rerun full verifier plus
+54-test conformance, then request a new independent S60 exit review. Read the
+[D-085 journal](journal/2026-10-05-d085-independent-d084-s60-exit-review.md) and
+[review checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s60-d084-review-d085/checkpoint.json).
