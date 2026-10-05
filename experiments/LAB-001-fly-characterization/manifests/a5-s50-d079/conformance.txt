@@ -1,0 +1,18 @@
+test_analytic_constant_input_converges_to_five_sixths (test_fly.FlyConformance.test_analytic_constant_input_converges_to_five_sixths) ... ok
+test_binary64_no_fma_and_ties_to_even_probes (test_fly.FlyConformance.test_binary64_no_fma_and_ties_to_even_probes) ... ok
+test_clock_guard_reset_and_deterministic_state_serialization (test_fly.FlyConformance.test_clock_guard_reset_and_deterministic_state_serialization) ... ok
+test_direct_boundary_rejects_wrong_version_order_and_extra_keys (test_fly.FlyConformance.test_direct_boundary_rejects_wrong_version_order_and_extra_keys) ... ok
+test_exact_decimal_oracle_and_ascending_left_sum (test_fly.FlyConformance.test_exact_decimal_oracle_and_ascending_left_sum) ... ok
+test_fresh_replay_is_byte_exact_and_threshold_is_not_feedback (test_fly.FlyConformance.test_fresh_replay_is_byte_exact_and_threshold_is_not_feedback) ... ok
+test_frozen_constants_are_fixed_and_oracle_is_independent (test_fly.FlyConformance.test_frozen_constants_are_fixed_and_oracle_is_independent) ... ok
+test_known_zero_input_decay_is_sequential (test_fly.FlyConformance.test_known_zero_input_decay_is_sequential) ... ok
+test_numeric_failures_are_reported_without_repair (test_fly.FlyConformance.test_numeric_failures_are_reported_without_repair) ... ok
+test_strict_threshold_silence_and_threshold_no_feedback (test_fly.FlyConformance.test_strict_threshold_silence_and_threshold_no_feedback) ... ok
+test_unknown_taints_suffix_without_numeric_update (test_fly.FlyConformance.test_unknown_taints_suffix_without_numeric_update) ... ok
+test_all_objectives_against_full_causal_scheduler (test_fly_harness.FlyThresholdConformance.test_all_objectives_against_full_causal_scheduler) ... ok
+test_pool_qualification_and_every_tie (test_fly_harness.FlyThresholdConformance.test_pool_qualification_and_every_tie) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.063s
+
+OK

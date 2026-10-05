@@ -111,12 +111,11 @@ main A5 contestant or another active test at D-073.
 
 ### Arena A — Characterization
 
-D-077 current scope: **A5 Habituation/Re-novelty is the sole active experiment**,
-canonical **S50 — FLY_READY**, under
-[frozen A5 Protocol V1](experiments/LAB-001-fly-characterization/manifests/a5-protocol-v1-freeze.json).
-D-076 passed S30; D-077 completed one dev-only 32-config Code cycle and froze the
-reproducible selected baseline. Rex/GPT review is next before separate S50 Fly
-implementation; Fly remains unimplemented. The broader hypotheses remain backlog.
+D-079 current scope: **A5 Habituation/Re-novelty is the sole active experiment**,
+canonical **S60 — BENCHMARK_READY**, under frozen A5_PROTOCOL_V1. D-077/D-078
+Code remains immutable; D-079 qualified/froze reproducible PN24 Fly on dev only.
+Independent Rex/GPT review is next before new S60 dev-only fair-input/conformance/
+measurement work. No locked benchmark or comparative result exists.
 
 Program backlog hypotheses include:
 - weak temporal signal accumulation;
@@ -335,19 +334,21 @@ all pass on both sealed D-074 builds with byte-identical S30 outputs.
 Build/freeze strong Code and LLM baselines first. The fly system must beat a serious alternative, not a weak strawman.
 
 **Status:** **completed for A5 Protocol V1 at D-077**. One isolated dev-only
-32-config Code cycle selected/froze CALIBRATION_QUALIFIED config21; two selected
+32-config Code cycle selected/froze CALIBRATION_QUALIFIED config 21; two selected
 replays and numeric/resource checks pass. S40 exit is reproducible/frozen Code;
 Luna remains paused. See D-077 checkpoint and journal.
 
 ### S50 — FLY_READY
 Implement the selected fly/connectome path and freeze encoding/parameters without touching holdout outcomes.
 
-**Status:** canonical S50 after D-077; D-078 independently accepted the frozen
-Code checkpoint. Next is a separate S50 Fly implementation session. No Fly
-implementation exists yet.
+**Status:** completed D-079: exact PN24, .05/.01,KC OFF,one isolated dev threshold
+cycle,CALIBRATION_QUALIFIED and two semantically verified frozen replays.
 
 ### S60 — BENCHMARK_READY
 Prove all systems receive fair inputs and all Cost/Time/Quality instrumentation is working.
+
+**Status:** canonical after D-079; independent review before NEW dev-only S60 work.
+Locked controller execution stays S70.
 
 ### S70 — RUNNING
 Execute the frozen final benchmark.
@@ -374,7 +375,7 @@ Canonical repository:
 - Local: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 
 Current state:
-- **S50 — FLY_READY / D-078 independent Code review passed; Fly work pending**;
+- **S60 — BENCHMARK_READY / D-079 Fly frozen; review then dev-only harness work pending**;
 - **A5 Habituation/Re-novelty is the sole active protocol/experiment**;
 - its approved pair is A5-Fly-AL2020-PN24-V1 vs A5-Code-Adaptive24-V1;
   A5-Engineered is not a contestant; LPLC2 v3.1 is not main A5-Fly;
@@ -389,10 +390,12 @@ Current state:
   active;
 - Supply WIP discovered during replan is preserved on branch
   archive/d069-supply-scope-wip-pre-d070, commit d65216c;
-- no new characterization/dedup benchmark result has been run yet; AL2020 local
-  reproducibility remains unproven and no comparative advantage is claimed.
+- no new characterization/dedup benchmark result has been run yet; PN24 selected dev replay
+  reproducibility is proven at D-079 and no comparative advantage is claimed.
 
 Read current_state.md,
+journal/2026-10-05-d079-a5-s50-fly-baseline-freeze.md,
+experiments/LAB-001-fly-characterization/manifests/a5-s50-d079/checkpoint.json,
 journal/2026-10-05-d078-independent-d077-code-review.md,
 experiments/LAB-001-fly-characterization/manifests/a5-s40-d077-review-d078/checkpoint.json,
 journal/2026-10-05-d077-a5-s40-code-baseline-freeze.md,

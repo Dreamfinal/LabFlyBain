@@ -143,3 +143,18 @@ no new transition. Exact next work is a separate S50 implementation/freeze of
 A5-Fly-AL2020-PN24-V1 on dev only. D-077 Code is immutable; no Code recalibration
 or selection, no locked controller outcomes before S70, and all paused scopes
 remain paused.
+
+
+## LAB-001 D-079 S50 exit and S60 transition
+
+Exact PN24 Fly with frozen .05/.01,KC OFF completes one isolated dev threshold
+cycle and freezes qualified selection/source/runtime/pins. Two fresh selected
+state/score/quality replays,full semantic diagnostics,all candidate causal
+objectives,conformance/numeric/resources and SILENCE/UNKNOWN/jitter PASS.
+**Fly path reproducible and frozen** satisfies S50 exit; canonical
+**S50 -> S60 — BENCHMARK_READY**. Code D077/D078 remains completely immutable.
+
+No S60 work or S70 locked execution in this S50 session. Rex/GPT independent
+D079 review is next, before NEW S60 dev-only fair-input/conformance/measurement
+work. No calibration repeat,Code/Fly repair,KC or extra contestant. Locked
+outcomes stay closed until S70. No comparative win follows from passing S50.

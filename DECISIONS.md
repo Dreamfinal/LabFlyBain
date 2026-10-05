@@ -815,3 +815,24 @@ implementing only A5-Fly-AL2020-PN24-V1 on dev; no second Code calibration and n
 locked Code/Fly outcomes before S70. Read
 [journal](journal/2026-10-05-d078-independent-d077-code-review.md) and
 [review checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s40-d077-review-d078/checkpoint.json).
+
+
+## D-079 — Freeze dev-only PN24 Fly; advance A5 to S60 (2026-10-05)
+
+Exact A5-Fly-AL2020-PN24-V1 alpha=.05, beta=.01,KC OFF completes one isolated
+dev score/threshold cycle,110 candidates / 26 qualified. Theta
+0x1.b27a5bdadee8fp-3=0.2121474434060144,CALIBRATION_QUALIFIED;
+devR=1,L=0.9484126984126985,Q=0,J=0.9828042328042329.
+Two selected fresh replay scores/state/full quality match;688,128 quality rows and
+all candidate objectives independently verified.13 synthetic 3.14.4 tests,numeric,
+SILENCE/UNKNOWN/24 jitter and measured resources PASS. Every actual process proves
+locked/Code internal denials and bootstrap metadata revocation/host-owned release.
+F10 delivery losses and short-gap misses retained; no comparative advantage claim.
+
+S50 exit **Fly path reproducible and frozen** PASS; canonical
+**S50 -> S60 — BENCHMARK_READY**. Code D077/D078 and protocol/data/labels/budgets
+unchanged; no Code execution/calibration or second Fly tuning,KC/extra contestant.
+No S60 work or S70 locked execution here. Rex/GPT independent D079 review precedes
+new S60 dev-only conformance/fair-input/measurement work. Read
+[journal](journal/2026-10-05-d079-a5-s50-fly-baseline-freeze.md) and
+[checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s50-d079/checkpoint.json).
