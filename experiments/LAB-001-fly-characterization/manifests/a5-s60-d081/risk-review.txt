@@ -1,0 +1,69 @@
+S60 D081 synthetic timer probe independent review
+Date: 2026-10-05
+
+Scope
+Read-only review of scripts/a5_s60/a5_s60_timer_probe.py,
+scripts/a5_s60/a5_s60_timer_worker.py, tests/a5_v1/test_s60_timer.py,
+and reused scripts/a5_s50/a5_s50_windows.py / a5_s50_probe.py. No Code/Fly,
+dataset, label, or locked-content execution was performed.
+
+Verification
+Exact command:
+C:\Users\Topkisser\AppData\Local\Python\pythoncore-3.14-64\python.exe -I -S -B C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain\tests\a5_v1\test_s60_timer.py
+Result: 5 tests passed.
+
+Fresh external artifact reviewed:
+C:\Users\Topkisser\Desktop\Top_Team4_ZeroFootprint_DesktopBridge_v2\workspaces\LabFlyBain-72eb84f3ee\artifacts\a5-s60-d081-timer-probe1\timer-resolution.json
+
+All five fresh processes exited 0, used affinity mask 1, and reported
+GetProcessTimes() with advertised resolution 100 ns. The empirical positive
+step/GCD was 15,625,000 ns in every run. The 24-operation bracket was zero in
+four runs and one 15.625 ms jump in the fifth; the 2400-operation bracket had
+26-36 positive jumps out of 4096. Enclosed CPU deltas exceeded QPC wall
+envelopes in every report. Every report and the aggregate were BLOCKED.
+
+Interpretation
+This is evidence that the selected Windows process CPU clock cannot support
+the planned per-tick CPU attribution at a 10 ms ceiling. It is a timer and
+attribution prerequisite failure only. It does not measure, rank, or disqualify
+Code/Fly controller quality and must not be reported as a comparative result.
+
+Findings
+
+1. Major: failure-path double-close in scripts/a5_s60/a5_s60_timer_probe.py
+lines 135-168, interacting with a5_s50_windows.py lines 165-174. finished()
+closes process/thread/job handles and deletes attrs before the caller sets
+completed=True. If the worker exits nonzero or exits before release, the assert
+at line 156 raises, finally sees not completed, and closes/deletes the same
+resources again. This can mask the original isolation/timer error and can close
+a reused handle. Make ownership explicit: set completion/cleanup state before
+assertion, or make finished return ownership without closing on an error path.
+
+2. Major if full source/runtime pinning is claimed: timer_probe.py lines 79-87
+and 106-109 hash the copied runtime and then only compare it to hashes generated
+from the current runtime. The frozen manifest pins python.exe bytes, but DLL,
+Lib, and DLLs files are self-pinned rather than checked against trusted expected
+hashes. A modified stdlib or DLL could alter the measurement. The checkpoint and
+manifest JSON files are also loaded as trust roots without a known D077/D079
+identity hash. Pin the complete runtime and manifests to trusted expected bytes,
+or narrow the integrity claim.
+
+3. Moderate latent fail-open: timer_worker.py lines 49-56 blocks on
+min_positive_delta_ns >= 10 ms, not on a p99 criterion. A distribution with
+rare fine positive readings but a 10 ms-or-worse p99 would return
+REQUIRES_FURTHER_VALIDATION. Current evidence remains blocked, but add a direct
+p99/quantization test and gate if this is intended as a general prerequisite.
+
+4. Moderate reporting mismatch: the BLOCKED reason is named
+OBSERVED_CPU_QUANTUM_AT_OR_ABOVE_10MS_P99_CEILING, but every raw_p99_ns in the
+fresh artifact is 0 because the positive 15.625 ms jumps are sparse among zero
+readings. The evidence supports a coarse minimum positive quantum and failed
+enclosed attribution; it does not support the literal claim that measured p99
+CPU intervals are >=10 ms. Rename the reason or compute the intended statistic
+before publishing the report.
+
+Readiness verdict
+The diagnostic itself is ready enough to establish the observed timer failure
+and block S60->S70 for this environment. The final shared S60 harness is not
+certified; fix the failure-path ownership issue and clarify/trust-pin runtime
+inputs before treating this launcher as reusable infrastructure.

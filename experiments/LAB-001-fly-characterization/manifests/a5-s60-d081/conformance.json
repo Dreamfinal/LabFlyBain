@@ -1,0 +1,1 @@
+{"command":"CPython3.14.4 -I -S -B tests/a5_v1/test_s60_timer.py","evidence":"risk-review-v3.txt; independent reviewer actual execution","failed":0,"passed":7,"scope":"synthetic clock rejection tests only; no controller or data","version":"3.14.4"}

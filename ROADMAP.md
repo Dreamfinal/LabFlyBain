@@ -111,12 +111,14 @@ main A5 contestant or another active test at D-073.
 
 ### Arena A — Characterization
 
-D-080 current scope: **A5 Habituation/Re-novelty is the sole active experiment**,
+D-081 current scope: **A5 Habituation/Re-novelty is the sole active experiment**,
 canonical **S60 — BENCHMARK_READY**, under frozen A5_PROTOCOL_V1. D-077/D-078
 Code remains immutable; D-079 qualified/froze reproducible PN24 Fly on dev only.
-D-080 independently accepted the D-079 Fly freeze. Next is a NEW S60 dev-only
-fair-input/conformance/measurement-harness session. No locked benchmark or
-comparative result exists.
+D-080 independently accepted the D-079 Fly freeze. D-081's isolated synthetic
+timing prerequisite observes 15.625ms process CPU accounting and blocks S60 ->
+S70 on local measurement validity. Final fair-input/conformance/controller
+harness remains incomplete; both baselines remain immutable. No locked benchmark
+or comparative result exists.
 
 Program backlog hypotheses include:
 - weak temporal signal accumulation;
@@ -348,8 +350,10 @@ cycle,CALIBRATION_QUALIFIED and two semantically verified frozen replays.
 ### S60 — BENCHMARK_READY
 Prove all systems receive fair inputs and all Cost/Time/Quality instrumentation is working.
 
-**Status:** canonical after D-079; independent review before NEW dev-only S60 work.
-Locked controller execution stays S70.
+**Status:** canonical after D-079/D-080; D-081 blocks transition on local CPU
+timer validity. Rex/GPT independent D-081 review and resolution of the frozen
+Section8 measurement prerequisite precede completion of the dev-only final
+shared harness. Locked controller execution stays S70.
 
 ### S70 — RUNNING
 Execute the frozen final benchmark.
@@ -376,7 +380,7 @@ Canonical repository:
 - Local: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 
 Current state:
-- **S60 — BENCHMARK_READY / D-080 independent Fly review passed; dev-only harness work pending**;
+- **S60 — BENCHMARK_READY / D-081 local CPU timing prerequisite blocked; final shared harness pending**;
 - **A5 Habituation/Re-novelty is the sole active protocol/experiment**;
 - its approved pair is A5-Fly-AL2020-PN24-V1 vs A5-Code-Adaptive24-V1;
   A5-Engineered is not a contestant; LPLC2 v3.1 is not main A5-Fly;
@@ -395,6 +399,8 @@ Current state:
   reproducibility is proven at D-079 and no comparative advantage is claimed.
 
 Read current_state.md,
+journal/2026-10-05-d081-a5-s60-timing-blocker.md,
+experiments/LAB-001-fly-characterization/manifests/a5-s60-d081/checkpoint.json,
 journal/2026-10-05-d080-independent-d079-fly-review.md,
 experiments/LAB-001-fly-characterization/manifests/a5-s50-d079-review-d080/checkpoint.json,
 journal/2026-10-05-d079-a5-s50-fly-baseline-freeze.md,

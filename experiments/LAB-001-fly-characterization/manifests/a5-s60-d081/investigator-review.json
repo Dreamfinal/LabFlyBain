@@ -1,0 +1,142 @@
+{
+  "report": "A5 S60 D081 investigator review",
+  "date": "2026-10-05",
+  "repository": "C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain",
+  "head": "2ae4eca8944d44d2782b9e2d6936ff740e28030c",
+  "scope": {
+    "read_only": true,
+    "locked_content_opened": false,
+    "controller_executed": false,
+    "repository_edited": false,
+    "hashing_only_for_evidence_artifacts": true
+  },
+  "pin_audit": {
+    "method_note": "Introducing-commit checks use the commit that introduced each D074/D076/D077/D079 artifact set. Current-checkout checks hash the actual HEAD bytes. Introducing lifecycle hashes validate historical lifecycle bytes only; they are not claims about current lifecycle files.",
+    "introducing_commit_checks": {
+      "total": 134,
+      "pass": 134,
+      "mismatch": 0,
+      "commits": {
+        "D074": "f5ddd89",
+        "D076": "24611fd",
+        "D077": "1fb9d81",
+        "D079": "33fbd00",
+        "D080_protocol": "2ae4eca"
+      },
+      "categories": {
+        "D074 artifact": 9,
+        "D074 audit source": 2,
+        "D076 pin": 3,
+        "D077 evidence": 47,
+        "D077 source/config": 12,
+        "D077 lifecycle": 7,
+        "D079 evidence": 19,
+        "D079 immutable Code": 12,
+        "D079 source/config/protocol": 15,
+        "D079 lifecycle": 7,
+        "D080 protocol": 1
+      }
+    },
+    "current_checkout_checks": {
+      "total": 134,
+      "pass": 124,
+      "mismatch": 10,
+      "immutable_source_config_evidence_total": 120,
+      "immutable_source_config_evidence_pass": 120,
+      "immutable_source_config_evidence_mismatch": 0,
+      "lifecycle_pass": 4,
+      "lifecycle_mismatch": 10,
+      "lifecycle_mismatch_paths": [
+        {
+          "checkpoint": "D077",
+          "path": "DECISIONS.md",
+          "expected_bytes": 141985,
+          "expected_sha256": "a64ae4ee6a52bdaec39d331b220f3b8b28f970d4129a5c36580960292a1c67bd",
+          "actual_bytes": 147726,
+          "actual_sha256": "f11d017217034bd5c51d442577345e435c9e4a0e451ff1904818020a16c49746"
+        },
+        {
+          "checkpoint": "D077",
+          "path": "LAB_CHARTER.md",
+          "expected_bytes": 5702,
+          "expected_sha256": "0431e404b280a5369212d4a5b7caa2aab3b965461cde8ab6e8a9a5b9edc529f6",
+          "actual_bytes": 5972,
+          "actual_sha256": "d08e01420b117f2edb91278babc3c742d42a479dd86774e00fa854fb203c26d6"
+        },
+        {
+          "checkpoint": "D077",
+          "path": "ROADMAP.md",
+          "expected_bytes": 16537,
+          "expected_sha256": "460daac96030c24ba7112ed5e102f6c95108c040d758c553914781ed778fef2b",
+          "actual_bytes": 17071,
+          "actual_sha256": "e79a686f69aa88503615db64b6238d5721bbd94ead5a7716b8015e6eaff8bea2"
+        },
+        {
+          "checkpoint": "D077",
+          "path": "STATE_MACHINE.md",
+          "expected_bytes": 7229,
+          "expected_sha256": "890bdf24ce696b55415dd06f72e6189f3991022d4a157892e37e44448898a123",
+          "actual_bytes": 10564,
+          "actual_sha256": "b8178f820991955a8d0eb1088b34c66737f0fe5de28536d1ffa91654c8388d74"
+        },
+        {
+          "checkpoint": "D077",
+          "path": "current_state.md",
+          "expected_bytes": 5269,
+          "expected_sha256": "d9cae9c0b750d166ef0868fa6e9125ea2735ec1bc5a729ccba63b11742619ac7",
+          "actual_bytes": 5168,
+          "actual_sha256": "41f5cb671de4049655b5a52eb61309aa5ca79b8c5914c248ff5d34a55a66cd1d"
+        },
+        {
+          "checkpoint": "D079",
+          "path": "DECISIONS.md",
+          "expected_bytes": 145495,
+          "expected_sha256": "5d4f5aa885686f0844adc08ffcc90a985a0c3206343b4fdabe7c3f925f7f2458",
+          "actual_bytes": 147726,
+          "actual_sha256": "f11d017217034bd5c51d442577345e435c9e4a0e451ff1904818020a16c49746"
+        },
+        {
+          "checkpoint": "D079",
+          "path": "LAB_CHARTER.md",
+          "expected_bytes": 5890,
+          "expected_sha256": "76a3d170ccbff52a6eb899e3ccc7b7f8bb368663e6bf0b4572d8846f05ed6fa7",
+          "actual_bytes": 5972,
+          "actual_sha256": "d08e01420b117f2edb91278babc3c742d42a479dd86774e00fa854fb203c26d6"
+        },
+        {
+          "checkpoint": "D079",
+          "path": "ROADMAP.md",
+          "expected_bytes": 16887,
+          "expected_sha256": "e472c20f280f232aa261a91b3428561f2dcc540ae92282f52af96ec244bd89bd",
+          "actual_bytes": 17071,
+          "actual_sha256": "e79a686f69aa88503615db64b6238d5721bbd94ead5a7716b8015e6eaff8bea2"
+        },
+        {
+          "checkpoint": "D079",
+          "path": "STATE_MACHINE.md",
+          "expected_bytes": 9246,
+          "expected_sha256": "067fc6e4ec3d9b83fbd08f8a933835ab403c0da9b6dccc39ae0006a15e628a9d",
+          "actual_bytes": 10564,
+          "actual_sha256": "b8178f820991955a8d0eb1088b34c66737f0fe5de28536d1ffa91654c8388d74"
+        },
+        {
+          "checkpoint": "D079",
+          "path": "current_state.md",
+          "expected_bytes": 4459,
+          "expected_sha256": "237f1c74c4ce511a6bcee1aaa04b8de778e5d0f50c79368884f20efa6e6cb80d",
+          "actual_bytes": 5168,
+          "actual_sha256": "41f5cb671de4049655b5a52eb61309aa5ca79b8c5914c248ff5d34a55a66cd1d"
+        }
+      ]
+    },
+    "review_checkpoint_direct_refs": {
+      "D078_d077_pins": {"total": 6, "pass": 6, "mismatch": 0, "method": "actual current checkout"},
+      "D080_d079_pins": {"total": 7, "pass": 7, "mismatch": 0, "method": "actual current checkout"},
+      "paths": "D078 direct refs: D077 checkpoint, selected-code-config, selection, reproducibility, code.py, test_code.py. D080 direct refs: D079 checkpoint, selected-fly-config, selection, reproducibility, fly.py, test_fly.py, test_fly_harness.py."
+    }
+  },
+  "current_byte_mismatch_count": 0,
+  "current_byte_mismatch_scope": "immutable source/config/protocol/evidence plus D078/D080 direct review references",
+  "timing_finding": "Existing committed metadata reports cpu_p99_ns=0 and cpu_max_ns=15625000 under process_time_ns/GetProcessTimes behavior. Advertised resolution is 100 ns but empirical effective accounting is approximately 15.625 ms; Section 8 p99<=10 ms cannot yet be treated as reliable evidence.",
+  "next_experiment": "Fresh synthetic AppContainer timer probes only; no controller, dataset, repository, or locked-content import. Compare process_time_ns and direct GetProcessTimes deltas across known busy intervals and sums of narrow intervals."
+}

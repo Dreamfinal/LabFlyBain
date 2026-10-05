@@ -873,3 +873,28 @@ new dev-only S60 harness/conformance/measurement session. No recalibration or
 locked Code/Fly controller outcomes before S70. Read
 [journal](journal/2026-10-05-d080-independent-d079-fly-review.md) and
 [review checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s50-d079-review-d080/checkpoint.json).
+
+
+## D-081 — Hold S60 on local CPU measurement validity (2026-10-05)
+
+Five fresh isolated synthetic probes on the complete D-079-pinned CPython3.14.4
+runtime observe 15.625ms positive process CPU steps despite advertised100ns.
+Raw p99=0 does not qualify per-tick p99<=10ms; CPU deltas exceed enclosing wall
+intervals, preventing narrow update/request cost attribution. Independent offline
+verification reconstructs 2,628,838 rows and170 native ACCESS_DENIED=5 probes.
+Seven synthetic rejection tests pass. Source/isolation review accepts the final
+diagnostic for a measurement blocker only; no controller ceiling failure inferred.
+
+Decision: **S60 -> S70 BLOCKED; remain S60 — BENCHMARK_READY.** Exact V1 and
+both D-077/D-079 baselines/configs/thetas stay immutable. No recalibration,
+tuning, Code/Fly execution, dataset replay, locked contents/outcomes or comparative
+claim. Final shared input/scheduler/logging/resources/warm-up/order/controller
+conformance remains NOT_RUN/NOT_FROZEN. No timer substitution or versioned rollback
+is silently enacted. Historical D-078/D-080 acceptance remains intact.
+
+Next: Rex/GPT independently review D-081 evidence/source and resolve measurement
+validity under unchanged Section8 before finishing the dev-only harness. If no
+reference runtime supports it, seek an explicit versioned S10 protocol/runtime
+decision. Do not start locked controllers. See
+[journal](journal/2026-10-05-d081-a5-s60-timing-blocker.md) and
+[checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s60-d081/checkpoint.json).

@@ -182,3 +182,19 @@ are immutable. Next work is a NEW S60 dev-only fair-input/conformance/measuremen
 harness session; no recalibration/selection and no locked controller outcomes
 before S70. Windows process CPU timing remains quantized, so no speed/comparative
 claim is accepted from S50 evidence.
+
+## LAB-001 D-081 local S60 timer prerequisite blocker
+
+Five fresh zero-capability/single-core synthetic diagnostic processes on the
+complete D-079-pinned CPython3.14.4 runtime observe 15.625ms positive CPU steps
+despite advertised100ns resolution. Sparse raw p99=0 does not qualify the frozen
+10ms per-tick limit, and CPU deltas exceed enclosing wall intervals. This is a
+measurement validity failure on this host, not a Code/Fly ceiling/quality failure.
+
+**State remains S60 — BENCHMARK_READY; S60 -> S70 is BLOCKED.** No controller,
+dataset or locked execution occurs in D-081. Final shared input/runtime/scheduler/
+logging/controller replay/resource/timing-order conformance is incomplete and
+unfrozen. Both accepted baseline freezes and exact Protocol V1 remain immutable.
+Independent Rex/GPT D-081 review is next. Resolve the unchanged Section8 method
+before finishing the dev-only harness; if unsupported, seek explicit versioned
+S10 protocol/runtime handling instead of silently substituting a timer or retuning.

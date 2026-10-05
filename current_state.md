@@ -5,13 +5,25 @@ active_experiment: LAB-001-A5-habituation-renovelty
 active_protocol: A5_PROTOCOL_V1
 state_id: S60
 state: BENCHMARK_READY
-status: d080_independent_fly_review_pass_s60_harness_pending
+status: d081_s60_blocked_local_cpu_timer_resolution
 last_updated: 2026-10-05
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 ---
 
 # Current state
+
+**D-081: S60 -> S70 is BLOCKED on local CPU measurement validity. State remains
+S60 — BENCHMARK_READY.** Five fresh isolated synthetic probes using the complete
+D-079-pinned runtime observe 15.625ms CPU accounting steps despite advertised
+100ns resolution. Raw zero p99 cannot certify the 10ms limit or narrow numeric
+cost attribution. No Code/Fly controller or dataset is executed in D-081.
+
+Read the [D-081 journal](journal/2026-10-05-d081-a5-s60-timing-blocker.md) and
+[checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s60-d081/checkpoint.json)
+first, then the accepted baseline references below. Final shared S60 controller
+harness/conformance remains incomplete and unfrozen. This is measurement
+inability on this host, not controller ceiling failure or comparative evidence.
 
 **D-080: Rex/GPT independently reviewed D-079 and accepts the frozen Fly
 baseline. State remains S60 — BENCHMARK_READY.** D-079's S50 -> S60 transition
@@ -82,20 +94,17 @@ excluded.
 
 ## Exact next action
 
-Start **S60 in a new dev-only session**. S60 is harness/conformance work, not the
-locked benchmark.
-
-1. Verify all D-080 through D-073 pins and both immutable baseline freezes.
-2. Build/freeze the final shared runtime contract so Code and Fly consume
-   equivalent permitted stored dev bytes through the same decoder/guard.
-3. Validate request→scheduler→delivery instrumentation and deterministic quality
-   logs for both baselines without changing controller state.
-4. Validate S70 measurement methodology: warm-up/reset, fresh process, process
-   affinity/order, CPU/RSS timing boundaries and resolution handling.
-5. Prove locked streams/labels/outcomes remain inaccessible.
-6. Dry-run/conformance on dev only. **No tuning, calibration or threshold change.**
-7. Transition to S70 only if all systems consume equivalent permitted inputs and
-   the measurement harness is ready.
+1. Rex/GPT independently review D-081 final probe source/pins and raw timing/
+   isolation evidence. Offline verifier must reconstruct 2,628,838 rows and
+   170 native denials. Keep S60; do not interpret verifier PASS as S60 PASS.
+2. Resolve measurement validity under the unchanged Section8 reference rules.
+   If unavailable, seek an explicit versioned S10 protocol/runtime decision.
+   No QPC/thread/cycle-time substitution, batching, or silent repair.
+3. Only after that prerequisite is resolved, finish the dev-only shared decoder/
+   guard/reset/input, scheduler/logging, byte equivalence and frozen-output
+   replays, RSS/resources, warm-up/reset/five-repetition/order conformance.
+4. Both baselines remain immutable. No calibration/tuning/threshold change.
+   Transition to S70 only after all fair-input and measurement gates pass.
 
 Locked controller execution begins only at S70. Luna, A5-Engineered,
 LPLC2/reference/fusion, Dedup/Novelty and Code/EventGraph angle work remain

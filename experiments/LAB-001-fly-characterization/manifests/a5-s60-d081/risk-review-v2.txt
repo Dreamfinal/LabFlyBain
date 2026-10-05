@@ -1,0 +1,62 @@
+S60 D081 final synthetic timer probe independent review
+Date: 2026-10-05
+
+Verification
+Exact command:
+C:\Users\Topkisser\AppData\Local\Python\pythoncore-3.14-64\python.exe -I -S -B C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain\tests\a5_v1\test_s60_timer.py
+Result: 6 tests passed.
+
+Final external artifact reviewed:
+C:\Users\Topkisser\Desktop\Top_Team4_ZeroFootprint_DesktopBridge_v2\workspaces\LabFlyBain-72eb84f3ee\artifacts\a5-s60-d081-timer-probe2
+
+timer-resolution.json reports five fresh AppContainer processes, affinity mask 1,
+CPython 3.14.4, GetProcessTimes(), BLOCKED prerequisite, and all controller /
+locked-content / cost-advantage flags false. Every process had a 15,625,000 ns
+positive step/GCD. The independent verifier passed and reconstructed 2,727,308
+raw rows and 170 native denials. Per-process CPU-delta-over-QPC-wall counts were
+40, 43, 39, 44, and 44. This establishes timer/attribution inability for the
+planned per-tick CPU metric only; it says nothing about Code/Fly quality,
+performance, or superiority.
+
+Resolved from prior review
+
+- Broker now retains native handle ownership until one finally block and no
+  longer calls the old finished() cleanup path.
+- D077/D079 checkpoint and D074 dataset-manifest trust roots, selected config
+  pins, and the complete frozen D079 runtime catalog are checked.
+- The coarse reason no longer claims measured p99; raw p99 remains explicit.
+- A negative unit fixture covers a fine group beside a coarse group.
+
+Remaining findings
+
+1. Moderate trust-root gap in a5_s60_timer_probe.py:60-79. forbidden_paths()
+   loads D074 checkpoint.json and D076 checkpoint.json to construct the probe
+   list, but frozen_inputs() does not pin either checkpoint. A modified
+   checkpoint could remove locked/dev paths or redirect the paths to other
+   existing objects while all current trust-root checks pass. The verifier then
+   validates the reduced config it receives. Pin these two checkpoint files (or
+   derive the path list from a pinned artifact) before calling the diagnostic.
+
+2. Moderate latent gate weakness in a5_s60_timer_worker.py:51-58. The new gate
+   uses each group's positive-delta GCD, not a p99 or a robust quantization
+   statistic. A group containing many 15,625,000 ns readings and one rare 1 ns
+   reading has GCD 1 and will not trigger the coarse block even though its
+   p99 remains coarse. The current probe2 evidence is unaffected and correctly
+   blocks, but the general prerequisite should use a conservative quantile or
+   reject mixed/coarse distributions. Add a fixture for rare fine readings
+   within one group.
+
+3. Low-to-moderate concurrency integrity gap in a5_s60_timer_probe.py:125-134.
+   The broker verifies source_pins, then copies source files, but line 134
+   compares each copied file with a fresh pin(source), not the already verified
+   expected source_pins value. A concurrent source edit between verification and
+   copy can therefore run changed worker code while the recorded source pin
+   remains the older value. Copy verified bytes or compare the staged file to
+   source_pins[relative] after copying.
+
+Readiness verdict
+
+Probe2 is ready to support the environment-specific measurement blocker and
+does not certify the final shared S60 harness. The remaining issues do not
+invalidate this completed blocked result, but should be fixed or explicitly
+scoped before reusing the broker as general diagnostic infrastructure.

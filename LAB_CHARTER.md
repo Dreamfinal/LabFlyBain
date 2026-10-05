@@ -17,7 +17,7 @@ controller** without unacceptable quality loss?
 FlyBrain is not assumed to understand raw language or to beat Code. A negative
 result is valid.
 
-## D-080 active scope and D-070 planning background
+## D-081 active scope and D-070 planning background
 
 **A5 Habituation/Re-novelty is the sole active experiment/protocol** at canonical
 **S60 — BENCHMARK_READY** after D-079 froze reproducible Fly on dev only; D-076
@@ -31,8 +31,9 @@ silently added. Protocol freeze alone establishes neither a benchmark result nor
 there is no comparative advantage claim. D-077 Code selected replay reproduction
 is proven on dev only and D-078 independently accepts that freeze. D-079 PN24
 selected dev replay reproduction is proven and D-080 independently accepts that
-freeze. New S60 dev-only harness work may now begin; both baselines stay frozen
-and locked controller outcomes stay closed until S70.
+freeze. D-081's synthetic process-clock diagnostic blocks S60 -> S70 on local
+measurement validity. Both baselines stay frozen; final shared S60 harness
+conformance remains incomplete and locked controller outcomes stay closed.
 
 ### Arena A — Fly Characterization
 

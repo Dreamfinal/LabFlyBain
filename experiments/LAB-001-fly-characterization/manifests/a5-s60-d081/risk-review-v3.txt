@@ -1,0 +1,47 @@
+S60 D081 final patch independent review
+Date: 2026-10-05
+
+Verification
+Exact pinned command:
+C:\Users\Topkisser\AppData\Local\Python\pythoncore-3.14-64\python.exe -I -S -B C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain\tests\a5_v1\test_s60_timer.py
+Result: 7 tests passed.
+
+Source review
+The broker now pins D074 and D076 checkpoint bytes through accepted D079
+checkpoint entries, compares copied worker bytes to the preverified source pin,
+writes those exact bytes to staging, and checks the staged copy against the same
+expected pin. The worker now records positive-only p99 separately from raw
+all-sample p99 and blocks on POSITIVE_CPU_STEPS_TOO_LARGE_FOR_10MS_TIMING_
+PREREQUISITE. The independent verifier recomputes the positive p99 and raw
+statistics without importing the worker or any controller.
+
+Probe3 artifact reviewed:
+C:\Users\Topkisser\Desktop\Top_Team4_ZeroFootprint_DesktopBridge_v2\workspaces\LabFlyBain-72eb84f3ee\artifacts\a5-s60-d081-timer-probe3
+
+The aggregate is BLOCKED, S60_exit_PASS=false, S70_execution=false,
+controller_execution=false, locked_contents_opened=false, and
+cost_advantage_claim=false. All five reports are CPython 3.14.4, affinity mask
+1, GetProcessTimes(), with 15,625,000 ns positive step/GCD and positive-only
+p99 at 15,625,000 ns. This confirms timer/attribution inability only; it is not
+controller failure or comparative evidence. Probe3 did not yet contain an
+independent-verification.json when inspected, so the verifier result still needs
+to be recorded for this final artifact before closeout.
+
+Remaining closeout issue
+
+1. Documentation/checkpoint mismatch: current_state.md and the D081 journal
+   still call probe2 the final external stage and still say 6/6 synthetic tests,
+   while the final source has a 7-test suite and probe3 is the requested final
+   artifact. `experiments/LAB-001-fly-characterization/manifests/a5-s60-d081/
+   checkpoint.json` is also currently absent even though both documents link to
+   it. Before closeout, either explicitly retain probe2 as the canonical
+   evidence with its source snapshot and correct the test count, or update the
+   documents/checkpoint to probe3 after its independent verifier completes.
+
+Readiness verdict
+
+The final source is suitable to run the synthetic diagnostic and the probe3
+measurement result is a valid environment-specific S60->S70 blocker. No final
+shared S60 controller harness or S70 benchmark is certified. The only remaining
+issue found in this pass is evidence/documentation alignment for the selected
+canonical probe artifact and checkpoint.
