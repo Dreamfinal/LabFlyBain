@@ -36,10 +36,10 @@ freeze. D-082 independently confirms D-081's synthetic process-clock evidence:
 host. Frozen Section 9 already calls resolution-limited timing INCONCLUSIVE.
 D-083 records the owner's explicit business priority that this timer limitation
 must not stop the experiment; seconds-class full wall time remains operationally
-interesting. This does not relax the frozen scientific claim gates. Both baselines
-stay frozen; S60 remains blocked because the final shared fair-input/conformance/
-measurement harness is incomplete, and locked controller outcomes stay closed
-until an S60 exit passes.
+interesting. D-084 records completion of the dev-only shared fair-input/conformance/
+measurement harness under unchanged V1. Both baselines stay frozen; canonical state
+remains S60 — BENCHMARK_READY pending a new independent Rex/GPT S60 exit review,
+and locked controller outcomes stay closed until that review passes.
 
 ### Arena A — Fly Characterization
 
@@ -118,9 +118,9 @@ independently passed S30; D-077 froze the reproducible dev-only Code baseline an
 advanced to S50; D-078 independently accepted D-077; D-079 froze reproducible
 Fly and advanced to S60; D-080 independently accepted D-079; D-082 independently
 validated D-081's timer diagnosis and rejected it as a standalone execution
-blocker; D-083 makes that non-blocking treatment the explicit owner business
-priority. The sole canonical state remains **S60 — BENCHMARK_READY** because the
-shared harness is incomplete.
+blocker; D-083 made that non-blocking treatment the explicit owner business
+priority; D-084 completed the dev-only shared harness. The sole canonical state
+remains **S60 — BENCHMARK_READY** pending independent Rex/GPT exit review.
 
 The A5 protocol freeze locks the following, without rewriting D-072 content:
 - input/schema;
@@ -131,14 +131,47 @@ The A5 protocol freeze locks the following, without rewriting D-072 content:
 - metrics and numeric go/no-go interpretation.
 
 S60 authorizes dev-only conformance/fair-input/measurement harness after D-080
-accepted D-079. D-083 explicitly removes timer resolution from the stop-work path
-while preserving the frozen INCONCLUSIVE rule and `process_time_ns` method. The
-shared S60 input/guard/scheduler/logging/replay/resource/timing-order harness is
-still incomplete. Code/Fly source/config/theta are immutable; no recalibration or
-selection repeat. Luna remains paused; no locked Code/Fly outcomes before S70.
+accepted D-079. D-083 removes timer resolution from the stop-work path while
+preserving the frozen INCONCLUSIVE rule and `process_time_ns` method. D-084
+records the shared input/guard/scheduler/logging/replay/resource/timing-order
+harness completion. Code/Fly source/config/theta are immutable; no recalibration
+or selection repeat. Luna remains paused; no locked Code/Fly outcomes before S70.
 Keep all later gates and make no comparative claim from S50 freeze.
 Any substantive contradiction/change requires documented versioned protocol work;
 do not repair it through silent algorithm, recipe, threshold, budget or metric changes.
 
 The old >=687 usable-angle target remains an unresolved business target of the
 paused angle route, not a D-070 qualification metric.
+
+
+## D-084 shared-harness completion boundary
+
+D-084 closes the dev-only shared Code/Fly harness under unchanged A5 Protocol V1.
+The run covers 336 dev streams, five fresh repetitions, two frozen controllers,
+and 3,360 fresh controller processes. It counts 688,128 quality rows once and
+separately records 3,440,640 warm-up-discarded rows and 3,440,640
+quality-verification rows. It includes 240 F11 regular/jitter checks and 169,370
+UNKNOWN-suffix no-update rows across five repetitions. Cached verification reports 688,128
+frozen-replay rows with zero mismatches and 3,440,640 quality rows with exact
+bytes; all six accepted Code/Fly score, state, and quality hashes are unchanged.
+
+Strict current-host attestation preceded launch. Isolation evidence is actual
+AppContainer `ACCESS_DENIED`; original protected files were not modified. The
+first partial stage stopped after 193 processes. Final2 stopped after 802 when
+PowerShell interrupted the outer runtime. Completed child directories had been
+revoked; a separate audited cleanup removed the remaining final2-owned SID
+grants and exact temporary profile. The native ACL audit covered 16,761 paths
+and passed: remaining owned-SID grants 0, `profile_deleted=true`,
+`original_paths_modified=false`, and `icacls` return 0. Smoke3 passed ten
+processes; partial and smoke runs are excluded from final counts.
+
+Raw `process_time_ns` remains the timing method. Qualified values are null,
+timing/cost is INCONCLUSIVE, and no speed or cost advantage is claimed.
+Structural numeric memory is separate from aggregate RSS, which includes common
+runtime, parser, guard, and logger memory. Protocol V1 and the Code/Fly source,
+parameters, calibration history, and search pool remain frozen. No tuning,
+recalibration, locked run, S70 work, or winner claim is opened.
+
+Canonical state remains S60 — BENCHMARK_READY pending the next independent
+Rex/GPT S60 exit review. Internal review and verifier output are not that
+approval. S70 remains closed.

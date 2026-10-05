@@ -963,3 +963,51 @@ timing-order wiring. Then Rex/GPT performs an independent S60 exit review; only 
 passing review opens S70 locked paired execution. Read
 [journal](journal/2026-10-05-d083-owner-s60-business-priority-replan.md) and
 [checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s60-d083/checkpoint.json).
+
+## D-084 — S60 shared harness completion (2026-10-05)
+
+D-084 records completion of the dev-only shared Code/Fly harness under
+unchanged A5 Protocol V1. The run covers 336 dev streams, five fresh
+repetitions, and two frozen controllers: 3,360 fresh controller processes. It
+counts 688,128 quality rows once and separately records 3,440,640 warm-up rows
+discarded before quality scoring and 3,440,640 quality-verification rows. It
+includes 240 F11 regular/jitter checks and 169,370 UNKNOWN-suffix rows across five repetitions with no
+numeric update. Cached verification reports 688,128 frozen-replay rows with
+zero mismatches and 3,440,640 quality rows with exact bytes. The six accepted
+Code/Fly score, state, and quality hashes remain unchanged.
+
+Strict current-host OS, CPU, interpreter, affinity, and timer attestation was
+captured before launch. Isolation evidence is actual AppContainer native
+`ACCESS_DENIED`; original protected files received no ACL changes. The first
+partial stage stopped after 193 processes. Final2 stopped after 802 when
+PowerShell interrupted the outer runtime. Completed child directories had been
+revoked; a separate audited cleanup removed the remaining final2-owned SID
+grants and exact temporary profile. The native ACL audit covered 16,761 paths
+and passed: remaining owned-SID grants 0, `profile_deleted=true`,
+`original_paths_modified=false`, and `icacls` return 0. Smoke3 passed ten
+processes. Partial and smoke runs are mechanics evidence and are excluded from
+the final counts.
+
+Protocol V1, Code D-077/D-078, Fly D-079/D-080, the dataset, labels, budgets,
+metrics, calibration history, and search pool remain unchanged. D-084 opens no
+tuning, recalibration, threshold repair, locked input, locked controller
+outcome, S70 execution, or winner claim. The frozen `process_time_ns` method
+remains in force. Raw timing is retained; qualified timing values are null and
+the timing/cost interpretation is INCONCLUSIVE. No speed or cost advantage is
+claimed.
+
+Structural numeric memory is distinct from measured aggregate RSS, which
+includes common runtime, parser, guard, and logger overhead. An isolated
+numeric RSS value cannot be derived by subtracting structural numeric bytes from
+aggregate RSS.
+
+Canonical state remains **S60 — BENCHMARK_READY**. The next required action is a
+new independent Rex/GPT S60 exit review. Internal review and the verifier are
+not that approval. S70 remains closed and no Code/Fly winner exists.
+
+Evidence: [checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s60-d084/checkpoint.json),
+[independent verification](experiments/LAB-001-fly-characterization/manifests/a5-s60-d084/independent-verification.json),
+[source-risk review](experiments/LAB-001-fly-characterization/manifests/a5-s60-d084/source-risk-review.json),
+[conformance](experiments/LAB-001-fly-characterization/manifests/a5-s60-d084/conformance.json),
+[external artifact pins](experiments/LAB-001-fly-characterization/manifests/a5-s60-d084/external-artifact-pins.json),
+and [execution source freeze](experiments/LAB-001-fly-characterization/manifests/a5-s60-d084/execution-source-freeze.json).

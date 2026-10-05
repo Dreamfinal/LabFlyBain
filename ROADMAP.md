@@ -119,9 +119,7 @@ D-080 independently accepted the D-079 Fly freeze; D-082 validated D-081's
 INCONCLUSIVE handling. D-083 records the owner's business-priority replan:
 **timer resolution is not a stop-work gate**. Seconds-class full wall time remains
 operationally interesting, while unresolved fine CPU timing cannot support a
-speed/cost advantage. S60 still fails only because the final shared fair-input/
-conformance/measurement harness is incomplete. No locked benchmark or comparative
-result exists.
+speed/cost advantage. D-084 completes the dev-only shared fair-input, conformance and measurement harness. The final acceptance shape is 336 dev streams, 5 fresh repetitions and 2 frozen controllers = 3,360 fresh controller processes; 688,128 quality rows counted once; 3,440,640 warm-up-discarded rows; 3,440,640 quality-verification rows; 240 F11 regular/jitter checks; and 169,370 UNKNOWN no-update rows. No locked benchmark or comparative result exists.
 
 Program backlog hypotheses include:
 - weak temporal signal accumulation;
@@ -353,13 +351,12 @@ cycle,CALIBRATION_QUALIFIED and two semantically verified frozen replays.
 ### S60 — BENCHMARK_READY
 Prove all systems receive fair inputs and all Cost/Time/Quality instrumentation is working.
 
-**Status:** D-083 owner replan keeps canonical S60 and removes timer resolution
-from the stop-work path. Frozen `process_time_ns`, the 10ms p99/100ms ceilings and
-Section 9 INCONCLUSIVE handling remain unchanged. Full wall time continues to be
-reported separately and is the practical business-scale latency signal. S60 exit
-still FAILS because the dev-only shared input/guard/scheduler/logging/replay/
-isolation/resource/timing-order harness is incomplete. Complete that harness,
-independently review S60, then transition to S70 if the fair-input gates pass.
+**Status:** D-084 completes the dev-only shared input/guard/scheduler/logging/
+replay/isolation/resource/timing-order harness. Canonical state remains S60
+pending the next independent Rex/GPT S60 exit review. Frozen
+`process_time_ns`, the 10ms p99/100ms ceilings, Section 9 INCONCLUSIVE handling,
+and separate full wall-time reporting remain unchanged. S70 stays closed until
+the independent review accepts the fair-input gates.
 
 ### S70 — RUNNING
 Execute the frozen final benchmark.
@@ -386,7 +383,7 @@ Canonical repository:
 - Local: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 
 Current state:
-- **S60 — BENCHMARK_READY / D-083 timer non-blocking; S60 blocked only by incomplete shared harness**;
+- **S60 — BENCHMARK_READY / D-084 shared harness complete; pending independent Rex/GPT S60 exit review**;
 - **A5 Habituation/Re-novelty is the sole active protocol/experiment**;
 - its approved pair is A5-Fly-AL2020-PN24-V1 vs A5-Code-Adaptive24-V1;
   A5-Engineered is not a contestant; LPLC2 v3.1 is not main A5-Fly;
@@ -401,8 +398,9 @@ Current state:
   active;
 - Supply WIP discovered during replan is preserved on branch
   archive/d069-supply-scope-wip-pre-d070, commit d65216c;
-- no new characterization/dedup benchmark result has been run yet; PN24 selected dev replay
-  reproducibility is proven at D-079 and no comparative advantage is claimed.
+- D-084 shared-harness dev completion is recorded; no locked characterization
+  benchmark or comparative advantage claim exists; PN24 selected dev replay
+  reproducibility remains proven at D-079.
 
 Read current_state.md,
 journal/2026-10-05-d083-owner-s60-business-priority-replan.md,
@@ -444,3 +442,46 @@ Read in this order:
 7. inspect git status/history before continuing.
 
 Never report an unrun experiment as evidence.
+
+
+## LAB-001 D-084 — S60 shared harness completion
+
+D-084 records completion of the dev-only shared Code/Fly harness under the
+unchanged A5 Protocol V1. The run covers 336 dev streams, five fresh
+repetitions, and two frozen controllers: 3,360 fresh controller processes. It
+counts 688,128 quality rows once, separately records 3,440,640 warm-up rows
+discarded before quality scoring and 3,440,640 quality-verification rows, and
+includes 240 F11 regular/jitter checks and 169,370 UNKNOWN-suffix rows across five repetitions with no
+numeric update. Cached verification reports 688,128 frozen-replay rows with
+zero mismatches and 3,440,640 quality rows with exact bytes. The accepted six
+Code/Fly score, state, and quality hashes are unchanged.
+
+Strict current-host attestation preceded launch. Isolation evidence is actual
+AppContainer `ACCESS_DENIED`; original protected files received no ACL changes.
+The first partial stage stopped after 193 processes. Final2 stopped after 802
+when PowerShell interrupted the outer runtime. Its completed child directories
+had been revoked; a separate audited cleanup then removed the remaining
+final2-owned SID grants and exact temporary profile. The audit covers 16,761
+paths, reports remaining owned-SID grants 0, `profile_deleted=true`,
+`original_paths_modified=false`, and `icacls` return 0. Smoke3 passed ten
+processes. These partial and smoke runs are mechanics evidence and are excluded
+from final counts.
+
+The frozen `process_time_ns` method remains in force. Raw timing is retained;
+qualified values are null, timing/cost is INCONCLUSIVE, and no speed or cost
+advantage is claimed. Structural numeric memory is separate from aggregate RSS,
+which includes common runtime, parser, guard, and logger memory. Protocol V1,
+Code/Fly source and parameters, calibration history, and search pool remain
+frozen. No tuning, recalibration, locked run, S70 work, or Code/Fly winner claim
+is opened. Canonical state remains S60 — BENCHMARK_READY pending the next
+independent Rex/GPT S60 exit review.
+
+Evidence: [checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s60-d084/checkpoint.json),
+[independent verification](experiments/LAB-001-fly-characterization/manifests/a5-s60-d084/independent-verification.json),
+[source-risk review](experiments/LAB-001-fly-characterization/manifests/a5-s60-d084/source-risk-review.json),
+[conformance](experiments/LAB-001-fly-characterization/manifests/a5-s60-d084/conformance.json),
+[external artifact pins](experiments/LAB-001-fly-characterization/manifests/a5-s60-d084/external-artifact-pins.json),
+and [execution source freeze](experiments/LAB-001-fly-characterization/manifests/a5-s60-d084/execution-source-freeze.json).
+
+The exact next action is the independent Rex/GPT S60 exit review. S70 remains
+closed until that review accepts the evidence.

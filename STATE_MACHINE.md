@@ -249,3 +249,45 @@ shared-harness replay, controller isolation, resource accounting, F11/SILENCE/
 UNKNOWN conformance and warm-up/reset/five-repetition/order timing wiring. Finish
 those gates under unchanged V1, then require a new independent S60 exit review.
 Locked Code/Fly controller execution remains prohibited until canonical S70.
+
+## LAB-001 D-084 shared harness completion
+
+D-084 records completion of the dev-only shared Code/Fly harness. Canonical
+state remains **S60 — BENCHMARK_READY**; this record does not transition S60 to
+S70. The completed run covers 336 dev streams, five fresh repetitions, two
+frozen controllers, and 3,360 fresh controller processes. It counts 688,128
+quality rows once and separately records 3,440,640 warm-up-discarded rows and
+3,440,640 quality-verification rows. It includes 240 F11 regular/jitter checks
+and 169,370 UNKNOWN-suffix rows across five repetitions with no numeric update. Cached verification
+reports 688,128 frozen-replay rows with zero mismatches and 3,440,640 quality
+rows with exact bytes; the six accepted Code/Fly score, state, and quality
+hashes remain unchanged.
+
+Strict current-host attestation preceded launch. Isolation evidence is actual
+AppContainer `ACCESS_DENIED`; original protected files were not modified. The
+first partial stage stopped after 193 processes. Final2 stopped after 802 when
+PowerShell interrupted the outer runtime. Completed child directories had been
+revoked; a separate audited cleanup removed the remaining final2-owned SID
+grants and exact temporary profile. Its native ACL audit covered 16,761 paths
+and passed: remaining owned-SID grants 0, `profile_deleted=true`,
+`original_paths_modified=false`, and `icacls` return 0. Smoke3 passed ten
+processes. Partial and smoke runs are mechanics evidence and are excluded from
+the final counts.
+
+Raw `process_time_ns` remains the timing method. Qualified values are null and
+timing/cost is INCONCLUSIVE; no speed or cost advantage is claimed. Structural
+numeric memory is separate from aggregate RSS, which includes common runtime,
+parser, guard, and logger memory. Protocol V1 and the D-077/D-079 source,
+parameters, calibration history, and search pool remain frozen. No tuning,
+recalibration, locked execution, S70 work, or Code/Fly winner claim is opened.
+
+The next state-machine action is a new independent Rex/GPT S60 exit review.
+Internal review and the verifier are not that approval. S70 remains closed until
+that review accepts the D-084 evidence.
+
+Evidence: [checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s60-d084/checkpoint.json),
+[independent verification](experiments/LAB-001-fly-characterization/manifests/a5-s60-d084/independent-verification.json),
+[source-risk review](experiments/LAB-001-fly-characterization/manifests/a5-s60-d084/source-risk-review.json),
+[conformance](experiments/LAB-001-fly-characterization/manifests/a5-s60-d084/conformance.json),
+[external artifact pins](experiments/LAB-001-fly-characterization/manifests/a5-s60-d084/external-artifact-pins.json),
+and [execution source freeze](experiments/LAB-001-fly-characterization/manifests/a5-s60-d084/execution-source-freeze.json).
