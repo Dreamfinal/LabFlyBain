@@ -5,7 +5,7 @@ active_experiment: LAB-001-A5-habituation-renovelty
 active_protocol: A5_PROTOCOL_V1
 state_id: S60
 state: BENCHMARK_READY
-status: d081_s60_blocked_local_cpu_timer_resolution
+status: d082_timer_diagnostic_valid_s60_shared_harness_incomplete
 last_updated: 2026-10-05
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,15 +13,32 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
+**D-082: independent D-081 review validates the timer diagnosis but rejects it as
+a standalone S60 -> S70 execution blocker. S60 exit still FAILS; state remains
+S60 — BENCHMARK_READY and S70 has not begun.** Frozen protocol/Code/Fly/data/
+labels remain unchanged. The committed D-081 evidence reconstructs 2,628,838 raw
+clock rows and 170 native denials; a fresh D-082 synthetic recheck reconstructs
+2,696,865 rows and 170 denials, with a 15.625ms positive CPU accounting step/GCD
+in all five fresh processes. Frozen Protocol Section 9 explicitly classifies
+resolution-limited timing as INCONCLUSIVE, so the coarse timer cannot support a
+speed/cost advantage but does not by itself forbid S70. The actual S60 blocker is
+that the final shared input/guard/scheduler/logging/replay/controller-isolation/
+resource/timing-order harness remains NOT_RUN/NOT_FROZEN.
+
+Read the [D-082 review journal](journal/2026-10-05-d082-independent-d081-s60-review.md)
+and [review checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s60-d081-review-d082/checkpoint.json)
+first. No Code/Fly calibration, controller execution, dataset replay or locked
+outcome is performed in D-082.
+
 **D-081: S60 -> S70 is BLOCKED on local CPU measurement validity. State remains
 S60 — BENCHMARK_READY.** Five fresh isolated synthetic probes using the complete
 D-079-pinned runtime observe 15.625ms CPU accounting steps despite advertised
 100ns resolution. Raw zero p99 cannot certify the 10ms limit or narrow numeric
 cost attribution. No Code/Fly controller or dataset is executed in D-081.
 
-Read the [D-081 journal](journal/2026-10-05-d081-a5-s60-timing-blocker.md) and
-[checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s60-d081/checkpoint.json)
-first, then the accepted baseline references below. Final shared S60 controller
+For D-081 evidence read the [D-081 journal](journal/2026-10-05-d081-a5-s60-timing-blocker.md) and
+[checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s60-d081/checkpoint.json),
+then the accepted baseline references below. Final shared S60 controller
 harness/conformance remains incomplete and unfrozen. This is measurement
 inability on this host, not controller ceiling failure or comparative evidence.
 
@@ -32,14 +49,18 @@ controller outcomes.
 
 After mandatory startup read:
 
-1. [D-080 review journal](journal/2026-10-05-d080-independent-d079-fly-review.md)
-2. [D-080 review checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s50-d079-review-d080/checkpoint.json)
-3. [D-079 journal](journal/2026-10-05-d079-a5-s50-fly-baseline-freeze.md)
-4. [D-079 checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s50-d079/checkpoint.json)
-5. [Frozen Fly](experiments/LAB-001-fly-characterization/manifests/a5-s50-d079/selected-fly-config.json)
-6. [D-078 Code review](experiments/LAB-001-fly-characterization/manifests/a5-s40-d077-review-d078/checkpoint.json)
-7. [D-077 frozen Code](experiments/LAB-001-fly-characterization/manifests/a5-s40-d077/selected-code-config.json)
-8. [D-076 labels](experiments/LAB-001-fly-characterization/manifests/a5-s30-d076/checkpoint.json),
+1. [D-082 review journal](journal/2026-10-05-d082-independent-d081-s60-review.md)
+2. [D-082 review checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s60-d081-review-d082/checkpoint.json)
+3. [D-081 journal](journal/2026-10-05-d081-a5-s60-timing-blocker.md)
+4. [D-081 checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s60-d081/checkpoint.json)
+5. [D-080 review journal](journal/2026-10-05-d080-independent-d079-fly-review.md)
+6. [D-080 review checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s50-d079-review-d080/checkpoint.json)
+7. [D-079 journal](journal/2026-10-05-d079-a5-s50-fly-baseline-freeze.md)
+8. [D-079 checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s50-d079/checkpoint.json)
+9. [Frozen Fly](experiments/LAB-001-fly-characterization/manifests/a5-s50-d079/selected-fly-config.json)
+10. [D-078 Code review](experiments/LAB-001-fly-characterization/manifests/a5-s40-d077-review-d078/checkpoint.json)
+11. [D-077 frozen Code](experiments/LAB-001-fly-characterization/manifests/a5-s40-d077/selected-code-config.json)
+12. [D-076 labels](experiments/LAB-001-fly-characterization/manifests/a5-s30-d076/checkpoint.json),
    [D-074 data](experiments/LAB-001-fly-characterization/manifests/a5-s20-d074/checkpoint.json),
    [D-073 freeze](experiments/LAB-001-fly-characterization/manifests/a5-protocol-v1-freeze.json) and
    [literal frozen protocol](experiments/LAB-001-fly-characterization/A5_PROTOCOL_CANDIDATE_V1.md)
@@ -94,17 +115,19 @@ excluded.
 
 ## Exact next action
 
-1. Rex/GPT independently review D-081 final probe source/pins and raw timing/
-   isolation evidence. Offline verifier must reconstruct 2,628,838 rows and
-   170 native denials. Keep S60; do not interpret verifier PASS as S60 PASS.
-2. Resolve measurement validity under the unchanged Section8 reference rules.
-   If unavailable, seek an explicit versioned S10 protocol/runtime decision.
-   No QPC/thread/cycle-time substitution, batching, or silent repair.
-3. Only after that prerequisite is resolved, finish the dev-only shared decoder/
-   guard/reset/input, scheduler/logging, byte equivalence and frozen-output
-   replays, RSS/resources, warm-up/reset/five-repetition/order conformance.
-4. Both baselines remain immutable. No calibration/tuning/threshold change.
-   Transition to S70 only after all fair-input and measurement gates pass.
+1. Preserve exact A5 Protocol V1 and both D-077/D-079 frozen baselines; no
+   recalibration, threshold change or controller repair.
+2. Complete the still-missing dev-only final shared decoder/guard/reset/input
+   contract, paired byte equivalence, scheduler, deterministic logging,
+   frozen-output replay, controller isolation, RSS/resource accounting and
+   warm-up/reset/five-repetition/order timing wiring.
+3. Keep the frozen `process_time_ns` timing method unchanged. Retain raw timing
+   evidence and classify resolution-limited cost/resource conclusions as
+   INCONCLUSIVE; do not substitute QPC/thread/cycle time, batch updates or claim
+   a speed/cost advantage from unresolved measurements.
+4. Perform a new independent S60 exit review. Transition to S70 only after the
+   shared S60 fair-input/harness gates pass; locked execution remains closed until
+   that transition.
 
 Locked controller execution begins only at S70. Luna, A5-Engineered,
 LPLC2/reference/fusion, Dedup/Novelty and Code/EventGraph angle work remain

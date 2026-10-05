@@ -898,3 +898,40 @@ reference runtime supports it, seek an explicit versioned S10 protocol/runtime
 decision. Do not start locked controllers. See
 [journal](journal/2026-10-05-d081-a5-s60-timing-blocker.md) and
 [checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s60-d081/checkpoint.json).
+
+
+## D-082 — Validate D-081 timer diagnosis; S60 still fails on incomplete shared harness (2026-10-05)
+
+Rex/GPT independently reviewed remote/local D-081 commit
+`f0cb639ca971a103ddbf31e9b9b87e02df246321` after a clean fetch with
+`main == origin/main`. Actual D-080 -> D-081 diff changes only lifecycle docs and
+synthetic S60 timer-diagnostic infrastructure/evidence; frozen Protocol V1,
+S20/S30 data/labels, D-077 Code source/config/theta, D-079 Fly source/config/theta,
+metrics, budgets and gates are unchanged.
+
+Committed D-081 evidence is independently reproducible: 7/7 timer rejection tests
+pass and the offline verifier reconstructs 2,628,838 raw rows plus 170 native
+ACCESS_DENIED=5 probes across five zero-capability/single-core processes. D-082
+also performs a fresh synthetic-only recheck: 2,696,865 rows, 170 denials, and a
+15,625,000ns positive process-CPU step/GCD in all five processes. No controller or
+dataset is executed. The timer diagnosis is valid and is not a Code/Fly
+quality/resource failure.
+
+Frozen Protocol Section9 already classifies resolution-limited timing and
+timer-limited denominators as INCONCLUSIVE. Therefore D-082 rejects D-081's timer
+finding as a standalone S60 -> S70 execution blocker. Keep the frozen
+`process_time_ns` method and raw logs; if S70 timing remains resolution-limited,
+that cost/resource interpretation is INCONCLUSIVE and cannot support a speed/cost
+advantage. Changing timer or batching would require explicit versioned protocol
+work, but no such change is needed merely to finish the frozen harness.
+
+Decision: **S60 exit FAIL; remain S60 — BENCHMARK_READY.** D-081 contains no final
+shared Code/Fly input/decoder/guard/reset harness, paired byte proof, common
+scheduler, deterministic logger, shared-harness frozen-output replay, controller
+isolation, complete resource accounting or S70 warm-up/order/five-repetition
+wiring; these remain NOT_RUN/NOT_FROZEN and are the actual S60 blockers. Preserve
+both baselines and exact V1, finish those dev-only S60 gates, then perform a new
+independent exit review. No recalibration or locked controller execution is
+authorized before S70. Read
+[journal](journal/2026-10-05-d082-independent-d081-s60-review.md) and
+[review checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s60-d081-review-d082/checkpoint.json).

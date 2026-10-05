@@ -111,14 +111,15 @@ main A5 contestant or another active test at D-073.
 
 ### Arena A — Characterization
 
-D-081 current scope: **A5 Habituation/Re-novelty is the sole active experiment**,
+D-082 current scope: **A5 Habituation/Re-novelty is the sole active experiment**,
 canonical **S60 — BENCHMARK_READY**, under frozen A5_PROTOCOL_V1. D-077/D-078
 Code remains immutable; D-079 qualified/froze reproducible PN24 Fly on dev only.
-D-080 independently accepted the D-079 Fly freeze. D-081's isolated synthetic
-timing prerequisite observes 15.625ms process CPU accounting and blocks S60 ->
-S70 on local measurement validity. Final fair-input/conformance/controller
-harness remains incomplete; both baselines remain immutable. No locked benchmark
-or comparative result exists.
+D-080 independently accepted the D-079 Fly freeze. D-082 independently confirms
+D-081's 15.625ms local process-CPU timing limitation but, following frozen
+Protocol Section 9, treats resolution-limited timing as INCONCLUSIVE rather than
+a standalone S70 execution blocker. S60 still fails because the final fair-input/
+conformance/controller harness is incomplete. Both baselines remain immutable;
+no locked benchmark or comparative result exists.
 
 Program backlog hypotheses include:
 - weak temporal signal accumulation;
@@ -350,10 +351,13 @@ cycle,CALIBRATION_QUALIFIED and two semantically verified frozen replays.
 ### S60 — BENCHMARK_READY
 Prove all systems receive fair inputs and all Cost/Time/Quality instrumentation is working.
 
-**Status:** canonical after D-079/D-080; D-081 blocks transition on local CPU
-timer validity. Rex/GPT independent D-081 review and resolution of the frozen
-Section8 measurement prerequisite precede completion of the dev-only final
-shared harness. Locked controller execution stays S70.
+**Status:** canonical after D-079/D-080; D-082 validates D-081's local CPU timing
+diagnostic but rejects timer resolution as a standalone S70 execution blocker.
+Protocol Section 9 already classifies resolution-limited timing as INCONCLUSIVE,
+so the frozen `process_time_ns` method remains unchanged and cannot support a
+speed/cost advantage when unresolved. S60 exit still FAILS because the final
+dev-only shared fair-input/scheduler/logging/replay/resource/timing-order harness
+is incomplete. Locked controller execution stays S70.
 
 ### S70 — RUNNING
 Execute the frozen final benchmark.
@@ -380,7 +384,7 @@ Canonical repository:
 - Local: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 
 Current state:
-- **S60 — BENCHMARK_READY / D-081 local CPU timing prerequisite blocked; final shared harness pending**;
+- **S60 — BENCHMARK_READY / D-082 validates D-081 timing diagnosis; S60 blocked by incomplete shared harness**;
 - **A5 Habituation/Re-novelty is the sole active protocol/experiment**;
 - its approved pair is A5-Fly-AL2020-PN24-V1 vs A5-Code-Adaptive24-V1;
   A5-Engineered is not a contestant; LPLC2 v3.1 is not main A5-Fly;
@@ -399,6 +403,8 @@ Current state:
   reproducibility is proven at D-079 and no comparative advantage is claimed.
 
 Read current_state.md,
+journal/2026-10-05-d082-independent-d081-s60-review.md,
+experiments/LAB-001-fly-characterization/manifests/a5-s60-d081-review-d082/checkpoint.json,
 journal/2026-10-05-d081-a5-s60-timing-blocker.md,
 experiments/LAB-001-fly-characterization/manifests/a5-s60-d081/checkpoint.json,
 journal/2026-10-05-d080-independent-d079-fly-review.md,

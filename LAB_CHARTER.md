@@ -17,7 +17,7 @@ controller** without unacceptable quality loss?
 FlyBrain is not assumed to understand raw language or to beat Code. A negative
 result is valid.
 
-## D-081 active scope and D-070 planning background
+## D-082 active scope and D-070 planning background
 
 **A5 Habituation/Re-novelty is the sole active experiment/protocol** at canonical
 **S60 — BENCHMARK_READY** after D-079 froze reproducible Fly on dev only; D-076
@@ -31,9 +31,13 @@ silently added. Protocol freeze alone establishes neither a benchmark result nor
 there is no comparative advantage claim. D-077 Code selected replay reproduction
 is proven on dev only and D-078 independently accepts that freeze. D-079 PN24
 selected dev replay reproduction is proven and D-080 independently accepts that
-freeze. D-081's synthetic process-clock diagnostic blocks S60 -> S70 on local
-measurement validity. Both baselines stay frozen; final shared S60 harness
-conformance remains incomplete and locked controller outcomes stay closed.
+freeze. D-082 independently confirms D-081's synthetic process-clock evidence:
+15.625ms effective accounting prevents fine 10ms p99/narrow attribution on this
+host. Frozen Section 9 already calls resolution-limited timing INCONCLUSIVE, so
+this is neither a controller loss nor a standalone S70 execution blocker. Both
+baselines stay frozen; S60 remains blocked because the final shared fair-input/
+conformance/measurement harness is incomplete, and locked controller outcomes
+stay closed until an S60 exit passes.
 
 ### Arena A — Fly Characterization
 
@@ -110,7 +114,9 @@ D-073 froze A5 Protocol V1 and advanced A5 to S20. D-074 built/sealed the
 reproducible data path; D-075 independently passed the S20 exit review; D-076
 independently passed S30; D-077 froze the reproducible dev-only Code baseline and
 advanced to S50; D-078 independently accepted D-077; D-079 froze reproducible
-Fly and advanced to S60; D-080 independently accepted D-079. The sole canonical
+Fly and advanced to S60; D-080 independently accepted D-079; D-082 independently
+validates D-081's timer diagnosis, rejects it as a standalone execution blocker,
+and rejects S60 exit because the shared harness is incomplete. The sole canonical
 state remains **S60 — BENCHMARK_READY** for A5.
 
 The A5 protocol freeze locks the following, without rewriting D-072 content:
@@ -122,8 +128,11 @@ The A5 protocol freeze locks the following, without rewriting D-072 content:
 - metrics and numeric go/no-go interpretation.
 
 S60 authorizes dev-only conformance/fair-input/measurement harness after D-080
-accepted D-079. Code/Fly source/config/theta are immutable; no recalibration or
-selection repeat. Luna remains paused; no locked Code/Fly outcomes before S70.
+accepted D-079. D-082 confirms the timer-resolution limitation but applies the
+frozen INCONCLUSIVE rule rather than treating it as a standalone execution block;
+the shared S60 input/guard/scheduler/logging/replay/resource/timing-order harness
+is still incomplete. Code/Fly source/config/theta are immutable; no recalibration
+or selection repeat. Luna remains paused; no locked Code/Fly outcomes before S70.
 Keep all later gates and make no comparative claim from S50 freeze.
 Any substantive contradiction/change requires documented versioned protocol work;
 do not repair it through silent algorithm, recipe, threshold, budget or metric changes.

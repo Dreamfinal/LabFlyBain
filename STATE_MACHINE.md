@@ -198,3 +198,31 @@ unfrozen. Both accepted baseline freezes and exact Protocol V1 remain immutable.
 Independent Rex/GPT D-081 review is next. Resolve the unchanged Section8 method
 before finishing the dev-only harness; if unsupported, seek explicit versioned
 S10 protocol/runtime handling instead of silently substituting a timer or retuning.
+
+## LAB-001 D-082 independent D-081 review
+
+Rex/GPT independently reviewed D-081 from remote/local commit
+`f0cb639ca971a103ddbf31e9b9b87e02df246321`; startup was clean and
+`main == origin/main`. The D-080 -> D-081 diff changes no frozen protocol,
+dataset/labels, Code/Fly source/config/theta, metric, budget or gate. The exact
+D-077 Code and D-079 Fly baselines remain immutable.
+
+The committed timer evidence independently reconstructs 2,628,838 raw clock rows
+and 170 native ACCESS_DENIED=5 probes; 7/7 rejection tests pass. A new D-082
+synthetic-only recheck reconstructs 2,696,865 rows and 170 denials, and all five
+fresh CPython3.14.4 processes again show a 15.625ms positive process-CPU step/GCD.
+This validates D-081's environment-specific timer diagnosis, not a controller
+failure or comparative result. Frozen Protocol Section9 explicitly classifies
+resolution-limited timing and timer-limited denominators as INCONCLUSIVE, so D-082
+rejects the timer finding as a standalone prohibition on S70 execution. The
+frozen `process_time_ns` method remains unchanged; unresolved cost evidence may
+not support a speed/cost advantage.
+
+**S60 exit remains FAIL; state stays S60 — BENCHMARK_READY.** The actual blocker
+is the unfinished shared runtime-input/decoder/guard/reset contract, paired byte
+equivalence, common scheduler, deterministic logging, frozen-output shared-harness
+replays, controller isolation, RSS/resource accounting and S70 warm-up/order/
+five-repetition wiring, all NOT_RUN/NOT_FROZEN. No Code/Fly controller, dataset or
+locked outcome is executed in D-082. Finish those dev-only S60 gates under the
+unchanged protocol, retain the resolution caveat as INCONCLUSIVE, and perform
+another independent S60 exit review before S70.
