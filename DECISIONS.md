@@ -836,3 +836,40 @@ No S60 work or S70 locked execution here. Rex/GPT independent D079 review preced
 new S60 dev-only conformance/fair-input/measurement work. Read
 [journal](journal/2026-10-05-d079-a5-s50-fly-baseline-freeze.md) and
 [checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s50-d079/checkpoint.json).
+
+
+## D-080 — Independently accept D-079 Fly freeze; remain S60 BENCHMARK_READY (2026-10-05)
+
+Rex/GPT independently audited GitHub/local D-079 commit
+`33fbd00b6f57d2f5cea7c3560f1968fda5660c9c`. Frozen A5 Protocol V1, S20/S30,
+D-077 Code and D-078 Code review are byte-unchanged. All D-079 committed-evidence,
+Fly/source/config/protocol and immutable Code pins match actual bytes.
+
+Fresh CPython 3.14.4 verification passes **13/13 Fly-specific** and **27/27 full
+A5 tests**. PN24 matches the frozen old-weight/left-reduction/strict-threshold/
+SILENCE/UNKNOWN recurrence with alpha=.05, beta=.01 and KC OFF.
+Independent re-ranking reproduces M=325,105, 110 candidates, 26 qualified and
+the exact selected theta `0x1.b27a5bdadee8fp-3` = 0.2121474434060144,
+CALIBRATION_QUALIFIED, dev R=1, L=0.9484126984126985, Q=0,
+J=0.9828042328042329. The post-freeze verifier independently recomputes all
+candidate objectives/scheduler semantics and validates 688,128 full replay rows,
+24/24 jitter pairs, SILENCE requests=0 and UNKNOWN violations=0.
+
+A new frozen selected replay `rex-d080` runs through the original D-079
+AppContainer broker without calibration or selection. It exactly reproduces
+score SHA-256 `02ead86e7d8e25240be317757a5d361ada027d1b4ee026ad8e6243eb4253be98`,
+state SHA-256 `2f42c346d80cc97e0a4976a6e54dc35e4049c6610e9850fc691d5d7328a18e76`
+and quality SHA-256
+`bb9addfc5757f0771813b2705ad29c0477be3090a41baad9f0be4d39de73d178`.
+Fresh isolation again passes 36/36 ACCESS_DENIED=5 plus metadata/raw-proof/release
+controls, zero capabilities, no inherited handles, one process and one core.
+
+Windows CPU timing remains quantized at 15.625 ms, so no speed/cost/comparative
+claim is accepted. F10's 26 delivery losses and F09 g=1 misses remain visible.
+
+**Decision:** no D-079 blocker. S50 exit remains PASS; canonical state remains
+**S60 — BENCHMARK_READY**. Both frozen baselines are immutable. Next work is a
+new dev-only S60 harness/conformance/measurement session. No recalibration or
+locked Code/Fly controller outcomes before S70. Read
+[journal](journal/2026-10-05-d080-independent-d079-fly-review.md) and
+[review checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s50-d079-review-d080/checkpoint.json).

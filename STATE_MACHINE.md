@@ -158,3 +158,27 @@ No S60 work or S70 locked execution in this S50 session. Rex/GPT independent
 D079 review is next, before NEW S60 dev-only fair-input/conformance/measurement
 work. No calibration repeat,Code/Fly repair,KC or extra contestant. Locked
 outcomes stay closed until S70. No comparative win follows from passing S50.
+
+
+## LAB-001 D-080 independent D-079 review
+
+Rex/GPT independently reviewed D-079 from remote/local commit
+`33fbd00b6f57d2f5cea7c3560f1968fda5660c9c`. Frozen protocol/S20/S30 and
+the D-077/D-078 Code baseline are unchanged; every D-079 committed/source/protocol
+pin and immutable Code pin matches. Fresh Fly-specific tests pass 13/13 and the
+complete A5 suite passes 27/27.
+
+Independent review rederives M=325,105, 110 threshold candidates, 26 qualified
+candidates and the exact frozen Fly theta/objective. The post-freeze verifier
+reconstructs every candidate objective with an independent full scheduler and
+checks 688,128 replay diagnostic rows. A new selected AppContainer replay with a
+new suffix is byte/state/quality-identical to D-079, has zero numeric violations,
+and again proves 36/36 native ACCESS_DENIED=5 plus revoked metadata/raw-proof/
+release-channel controls.
+
+**D-079 S50 exit remains accepted. State stays S60 — BENCHMARK_READY.** D-080
+performs no new transition and no S60 harness work. Both Code and Fly baselines
+are immutable. Next work is a NEW S60 dev-only fair-input/conformance/measurement
+harness session; no recalibration/selection and no locked controller outcomes
+before S70. Windows process CPU timing remains quantized, so no speed/comparative
+claim is accepted from S50 evidence.

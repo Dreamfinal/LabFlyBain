@@ -17,7 +17,7 @@ controller** without unacceptable quality loss?
 FlyBrain is not assumed to understand raw language or to beat Code. A negative
 result is valid.
 
-## D-079 active scope and D-070 planning background
+## D-080 active scope and D-070 planning background
 
 **A5 Habituation/Re-novelty is the sole active experiment/protocol** at canonical
 **S60 — BENCHMARK_READY** after D-079 froze reproducible Fly on dev only; D-076
@@ -30,9 +30,9 @@ characterization hypotheses below are backlog. No reference/fusion contestant is
 silently added. Protocol freeze alone establishes neither a benchmark result nor local reproduction;
 there is no comparative advantage claim. D-077 Code selected replay reproduction
 is proven on dev only and D-078 independently accepts that freeze. D-079 PN24
-selected dev replay reproduction is proven. Rex/GPT review precedes
-new S60 dev-only harness work; both baselines stay frozen and locked controller
-outcomes stay closed until S70.
+selected dev replay reproduction is proven and D-080 independently accepts that
+freeze. New S60 dev-only harness work may now begin; both baselines stay frozen
+and locked controller outcomes stay closed until S70.
 
 ### Arena A — Fly Characterization
 
@@ -108,8 +108,9 @@ This isolates the controller question from raw-language understanding.
 D-073 froze A5 Protocol V1 and advanced A5 to S20. D-074 built/sealed the
 reproducible data path; D-075 independently passed the S20 exit review; D-076
 independently passed S30; D-077 froze the reproducible dev-only Code baseline and
-advanced to S50; D-078 independently accepted D-077. The sole canonical state is
-now **S60 — BENCHMARK_READY** for A5 after D-079 froze reproducible Fly.
+advanced to S50; D-078 independently accepted D-077; D-079 froze reproducible
+Fly and advanced to S60; D-080 independently accepted D-079. The sole canonical
+state remains **S60 — BENCHMARK_READY** for A5.
 
 The A5 protocol freeze locks the following, without rewriting D-072 content:
 - input/schema;
@@ -119,8 +120,8 @@ The A5 protocol freeze locks the following, without rewriting D-072 content:
 - dev/evaluation split;
 - metrics and numeric go/no-go interpretation.
 
-S60 authorizes dev-only conformance/fair-input/measurement harness after independent
-D-079 review. Code/Fly source/config/theta are immutable; no recalibration or
+S60 authorizes dev-only conformance/fair-input/measurement harness after D-080
+accepted D-079. Code/Fly source/config/theta are immutable; no recalibration or
 selection repeat. Luna remains paused; no locked Code/Fly outcomes before S70.
 Keep all later gates and make no comparative claim from S50 freeze.
 Any substantive contradiction/change requires documented versioned protocol work;

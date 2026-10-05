@@ -111,11 +111,12 @@ main A5 contestant or another active test at D-073.
 
 ### Arena A — Characterization
 
-D-079 current scope: **A5 Habituation/Re-novelty is the sole active experiment**,
+D-080 current scope: **A5 Habituation/Re-novelty is the sole active experiment**,
 canonical **S60 — BENCHMARK_READY**, under frozen A5_PROTOCOL_V1. D-077/D-078
 Code remains immutable; D-079 qualified/froze reproducible PN24 Fly on dev only.
-Independent Rex/GPT review is next before new S60 dev-only fair-input/conformance/
-measurement work. No locked benchmark or comparative result exists.
+D-080 independently accepted the D-079 Fly freeze. Next is a NEW S60 dev-only
+fair-input/conformance/measurement-harness session. No locked benchmark or
+comparative result exists.
 
 Program backlog hypotheses include:
 - weak temporal signal accumulation;
@@ -375,7 +376,7 @@ Canonical repository:
 - Local: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 
 Current state:
-- **S60 — BENCHMARK_READY / D-079 Fly frozen; review then dev-only harness work pending**;
+- **S60 — BENCHMARK_READY / D-080 independent Fly review passed; dev-only harness work pending**;
 - **A5 Habituation/Re-novelty is the sole active protocol/experiment**;
 - its approved pair is A5-Fly-AL2020-PN24-V1 vs A5-Code-Adaptive24-V1;
   A5-Engineered is not a contestant; LPLC2 v3.1 is not main A5-Fly;
@@ -394,6 +395,8 @@ Current state:
   reproducibility is proven at D-079 and no comparative advantage is claimed.
 
 Read current_state.md,
+journal/2026-10-05-d080-independent-d079-fly-review.md,
+experiments/LAB-001-fly-characterization/manifests/a5-s50-d079-review-d080/checkpoint.json,
 journal/2026-10-05-d079-a5-s50-fly-baseline-freeze.md,
 experiments/LAB-001-fly-characterization/manifests/a5-s50-d079/checkpoint.json,
 journal/2026-10-05-d078-independent-d077-code-review.md,
