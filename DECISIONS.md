@@ -935,3 +935,31 @@ independent exit review. No recalibration or locked controller execution is
 authorized before S70. Read
 [journal](journal/2026-10-05-d082-independent-d081-s60-review.md) and
 [review checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s60-d081-review-d082/checkpoint.json).
+
+
+## D-083 — Owner replan: timer resolution does not stop S60/S70 path (2026-10-05)
+
+Owner explicitly prioritizes practical latency over millisecond-resolution
+measurement as a stop-work condition. Seconds-class full wall time remains
+operationally interesting for the intended cheap pre-reasoning controller role.
+Owner observations that current Luna High workflows can take far longer are
+business context only; they are not A5 benchmark measurements and Luna remains
+paused/out of frozen V1.
+
+This decision does **not** amend A5 Protocol V1. The 10ms p99/100ms maximum,
+`process_time_ns` method, Code/Fly algorithms/configs/thetas, dataset/labels,
+attention budget, metrics and gates remain frozen. Resolution-limited CPU timing
+must retain raw evidence and use the existing INCONCLUSIVE disposition; it cannot
+support a speed/cost advantage. Full wall time remains separately reported as
+already required by Section8 and may be used as operational business context.
+
+Decision: timer resolution is no longer a prerequisite that halts S60 harness
+work or forces an S10 rollback. Canonical state remains **S60 — BENCHMARK_READY**
+because the actual shared Code/Fly fair-input/conformance/measurement harness is
+unfinished. Next is a NEW Codex S60 completion session: build/prove shared bytes,
+decoder/guard/reset, scheduler, logging, dev frozen-output replay, controller
+isolation, resource accounting, F11/SILENCE/UNKNOWN conformance and complete
+timing-order wiring. Then Rex/GPT performs an independent S60 exit review; only a
+passing review opens S70 locked paired execution. Read
+[journal](journal/2026-10-05-d083-owner-s60-business-priority-replan.md) and
+[checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s60-d083/checkpoint.json).

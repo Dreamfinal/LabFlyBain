@@ -226,3 +226,26 @@ five-repetition wiring, all NOT_RUN/NOT_FROZEN. No Code/Fly controller, dataset 
 locked outcome is executed in D-082. Finish those dev-only S60 gates under the
 unchanged protocol, retain the resolution caveat as INCONCLUSIVE, and perform
 another independent S60 exit review before S70.
+
+## LAB-001 D-083 owner business-priority S60 replan
+
+Owner explicitly directs that millisecond timer resolution must not stop A5.
+Exact Protocol V1 remains frozen: the 10ms p99/100ms maximum, `process_time_ns`
+numerator, resource ceilings and all scientific gates are unchanged. When the
+local CPU clock cannot resolve the declared statistic, retain raw evidence and
+apply the protocol's existing **INCONCLUSIVE** disposition; never substitute a
+new timer, batch work or infer a speed/cost advantage from unresolved timing.
+
+The practical business lens is recorded separately: seconds-class full wall time
+remains operationally interesting for the intended pre-reasoning controller role.
+Owner reports much slower Luna High workflows in current operations, but that is
+business context only, not A5 evidence; Luna remains paused and is not added as a
+contestant.
+
+**State remains S60 — BENCHMARK_READY.** Timer resolution is not a stop-work gate.
+The S60 exit is blocked only by the unfinished dev-only shared input/decoder/
+guard/reset equivalence, causal scheduler, deterministic logging, frozen-output
+shared-harness replay, controller isolation, resource accounting, F11/SILENCE/
+UNKNOWN conformance and warm-up/reset/five-repetition/order timing wiring. Finish
+those gates under unchanged V1, then require a new independent S60 exit review.
+Locked Code/Fly controller execution remains prohibited until canonical S70.

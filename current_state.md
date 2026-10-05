@@ -5,13 +5,30 @@ active_experiment: LAB-001-A5-habituation-renovelty
 active_protocol: A5_PROTOCOL_V1
 state_id: S60
 state: BENCHMARK_READY
-status: d082_timer_diagnostic_valid_s60_shared_harness_incomplete
+status: d083_owner_replan_timer_nonblocking_shared_harness_pending
 last_updated: 2026-10-05
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 ---
 
 # Current state
+
+**D-083: owner business-priority replan — timer resolution is not a stop-work gate.
+State remains S60 — BENCHMARK_READY; S70 has not begun.** Exact A5 Protocol V1
+and both frozen baselines remain unchanged. The 10ms p99/100ms maximum and
+`process_time_ns` method remain frozen scientific requirements; if local timing
+stays resolution-limited, retain raw evidence and report that timing/cost result
+as INCONCLUSIVE. Do not substitute another timer or claim a speed/cost advantage.
+
+The practical business lens is broader: seconds-class full wall time remains
+operationally interesting to the owner. This does not alter A5 claim gates, and
+owner observations about much slower Luna High workflows are context only, not an
+A5 Luna benchmark result; Luna remains paused. The actual unfinished S60 gate is
+the shared Code/Fly fair-input/conformance/measurement harness.
+
+Read the [D-083 journal](journal/2026-10-05-d083-owner-s60-business-priority-replan.md)
+and [checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s60-d083/checkpoint.json)
+first.
 
 **D-082: independent D-081 review validates the timer diagnosis but rejects it as
 a standalone S60 -> S70 execution blocker. S60 exit still FAILS; state remains
@@ -49,18 +66,20 @@ controller outcomes.
 
 After mandatory startup read:
 
-1. [D-082 review journal](journal/2026-10-05-d082-independent-d081-s60-review.md)
-2. [D-082 review checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s60-d081-review-d082/checkpoint.json)
-3. [D-081 journal](journal/2026-10-05-d081-a5-s60-timing-blocker.md)
-4. [D-081 checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s60-d081/checkpoint.json)
-5. [D-080 review journal](journal/2026-10-05-d080-independent-d079-fly-review.md)
-6. [D-080 review checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s50-d079-review-d080/checkpoint.json)
-7. [D-079 journal](journal/2026-10-05-d079-a5-s50-fly-baseline-freeze.md)
-8. [D-079 checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s50-d079/checkpoint.json)
-9. [Frozen Fly](experiments/LAB-001-fly-characterization/manifests/a5-s50-d079/selected-fly-config.json)
-10. [D-078 Code review](experiments/LAB-001-fly-characterization/manifests/a5-s40-d077-review-d078/checkpoint.json)
-11. [D-077 frozen Code](experiments/LAB-001-fly-characterization/manifests/a5-s40-d077/selected-code-config.json)
-12. [D-076 labels](experiments/LAB-001-fly-characterization/manifests/a5-s30-d076/checkpoint.json),
+1. [D-083 owner replan journal](journal/2026-10-05-d083-owner-s60-business-priority-replan.md)
+2. [D-083 checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s60-d083/checkpoint.json)
+3. [D-082 review journal](journal/2026-10-05-d082-independent-d081-s60-review.md)
+4. [D-082 review checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s60-d081-review-d082/checkpoint.json)
+5. [D-081 journal](journal/2026-10-05-d081-a5-s60-timing-blocker.md)
+6. [D-081 checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s60-d081/checkpoint.json)
+7. [D-080 review journal](journal/2026-10-05-d080-independent-d079-fly-review.md)
+8. [D-080 review checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s50-d079-review-d080/checkpoint.json)
+9. [D-079 journal](journal/2026-10-05-d079-a5-s50-fly-baseline-freeze.md)
+10. [D-079 checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s50-d079/checkpoint.json)
+11. [Frozen Fly](experiments/LAB-001-fly-characterization/manifests/a5-s50-d079/selected-fly-config.json)
+12. [D-078 Code review](experiments/LAB-001-fly-characterization/manifests/a5-s40-d077-review-d078/checkpoint.json)
+13. [D-077 frozen Code](experiments/LAB-001-fly-characterization/manifests/a5-s40-d077/selected-code-config.json)
+14. [D-076 labels](experiments/LAB-001-fly-characterization/manifests/a5-s30-d076/checkpoint.json),
    [D-074 data](experiments/LAB-001-fly-characterization/manifests/a5-s20-d074/checkpoint.json),
    [D-073 freeze](experiments/LAB-001-fly-characterization/manifests/a5-protocol-v1-freeze.json) and
    [literal frozen protocol](experiments/LAB-001-fly-characterization/A5_PROTOCOL_CANDIDATE_V1.md)
@@ -115,19 +134,18 @@ excluded.
 
 ## Exact next action
 
-1. Preserve exact A5 Protocol V1 and both D-077/D-079 frozen baselines; no
-   recalibration, threshold change or controller repair.
-2. Complete the still-missing dev-only final shared decoder/guard/reset/input
-   contract, paired byte equivalence, scheduler, deterministic logging,
-   frozen-output replay, controller isolation, RSS/resource accounting and
-   warm-up/reset/five-repetition/order timing wiring.
-3. Keep the frozen `process_time_ns` timing method unchanged. Retain raw timing
-   evidence and classify resolution-limited cost/resource conclusions as
-   INCONCLUSIVE; do not substitute QPC/thread/cycle time, batch updates or claim
-   a speed/cost advantage from unresolved measurements.
-4. Perform a new independent S60 exit review. Transition to S70 only after the
-   shared S60 fair-input/harness gates pass; locked execution remains closed until
-   that transition.
+1. Start a NEW Codex S60 completion session from D-083; preserve exact A5 Protocol
+   V1 and both D-077/D-079 frozen baselines with no recalibration or repair.
+2. Build and prove the dev-only final shared decoder/guard/reset/input contract,
+   paired byte/order/tick equivalence, common scheduler, deterministic logging,
+   frozen-output replay, controller isolation, F11/SILENCE/UNKNOWN conformance,
+   RSS/resource accounting and warm-up/reset/five-repetition/order timing wiring.
+3. Keep `process_time_ns` unchanged. Timer resolution must not halt harness work;
+   retain raw timing evidence and classify unresolved fine CPU/cost conclusions as
+   INCONCLUSIVE. Full wall time remains separately reported and operationally useful.
+4. After Codex completes S60, perform a new independent Rex/GPT exit review. Only
+   then, if fair-input/harness gates pass, transition to S70 and open locked paired
+   controller execution.
 
 Locked controller execution begins only at S70. Luna, A5-Engineered,
 LPLC2/reference/fusion, Dedup/Novelty and Code/EventGraph angle work remain
