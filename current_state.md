@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: UNFROZEN_S10
 state_id: S10
 state: LAB_READY
-status: d095_bounded_development_evidence_not_freeze_ready
+status: d096_independent_d095_review_repair_required
 last_updated: 2026-10-06
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -14,89 +14,122 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 # Current state
 
 **LAB-002 Social News Radar remains S10 / LAB_READY / UNFROZEN.**
-D-095 completes bounded development evidence; it does not pass S10 exit gates.
 
-A5 Habituation/Re-novelty remains archived at S99 under D-093. Its frozen result
-and recommendation to park without retuning are preserved.
+D-095 is independently accepted by D-096 as bounded development evidence, not as
+an S10 exit or Protocol V1 freeze. A5 remains archived at S99 without retuning.
 
 North Star: **Minimize downstream LLM workload while preserving story recall.**
-Bluesky Jetstream is still only the provisional development source. The intended
-path is cheap causal normalization/clustering → shared numeric signal →
-Code/Fly attention radar → shortlist → LLM/editor investigation.
 
-## Complete in D-095
+## Independently accepted from D-095
 
-- Bounded append-only posts/reposts acquisition, reconnect/time-cursor overlap,
-  pinned raw JSON payloads and receipt timestamps.
-- Idempotent fold, current-state/tombstone handling, observed CID-safe reposts,
-  strong-anchor/guarded lexical development prototype.
-- Two 35-minute East subscriptions: 170,639 primary / 169,240 shadow messages,
-  six reconnects/catch-ups, 99.4996% primary connected wall fraction.
-- Independent schema/hash/chain/source-pin and causal completeness checks:
-  45,346 expected/emitted assignments; 6,080 valid reposts, eight updates,
-  578 deletes; no invalid accepted repost.
-- Two byte-identical replays for assignments/documents/blind packets/hidden map.
-- Bounded blind same-model passes and explicit disagreement adjudication;
-  cluster/eligibility/workload/storage/resource evidence; 37/37 tests PASS.
-- Source/schema, hashes and aggregate manifests. Social text and labels are external.
+Fresh D-096 checks reconfirm:
+- 37/37 social-radar tests PASS;
+- all 15 committed D-095 artifact pins match;
+- the pinned external validator reruns successfully on the original East evidence;
+- 170,639 primary / 169,240 shadow events;
+- 45,346 accepted assignments;
+- 6,080 valid native reposts, 8 updates, 578 deletes;
+- deterministic assignment SHA256
+  `5cb09c9681dadac1fe16c7587ed26e5ec9e3ea78b89ac2764b3c5a160ed494e6`;
+- connected wall fraction 99.4996% for the primary bounded run;
+- upstream common-mode completeness remains UNKNOWN.
 
-## Findings and blockers
+The fresh D-096 external validation receipt is hash-pinned in the D-096
+checkpoint but remains outside Git with the raw evidence.
 
-Conservative sampled pair precision is **45.90%**, below the unchanged 90%
-proposal. URL-stratum precision is 37.50%; short exact content often lacks enough
-context. Original-singleton fraction is 96.99%. Six SAME cross-cluster retrieval
-pairs reveal fragmentation, but global reference-story fragmentation is unknown.
+## Independent D-096 findings
 
-17/32 financial-enriched, fully-followed single-account snapshots are ROUTE and
-would fail the hard account boundary. This is potential investigation loss,
-not verified scoops or global prevalence. The random multi-account sample has
-25/32 IGNORE; noise-selection quality is not established.
+### Clustering gate fails robustly
 
-Common interval comparison has 167,383 matching unique commits and zero
-differential omission. Common-mode upstream completeness remains UNKNOWN.
-Cold-start/declared-English/active-target scope excludes many native reposts.
+Independent reconstruction gives pair precision:
 
-Single-window raw scenarios are 2.24/8.97/20.19 GB for 6h/24h/54h.
-24h eligible-unit scaling implies 2,926–5,852 two-pass judge-hours before
-adjudication. Fold+cluster takes 332/392 seconds for 35 minutes; queried process
-peak reaches at least 2.04 GB with unpruned state/history. Full-duration replay
-capacity and representative daily rates are not established.
+**0.45895497899894994**
 
-Still incomplete: independent reference story IDs/causal route times and >=30
-ROUTE-story sufficiency; business/reference scope; safe eligibility boundary;
-bounded retention/replay; fixed split; final source/cluster/signal/payload/tokenizer
-contract; Code/Fly calibration budgets; numeric gate acceptance and freeze review.
-All D-094 protocol and business gates remain proposals.
+against the unchanged proposed 0.90 gate.
 
-## Read next
+Even treating every UNCERTAIN pair as SAME gives only:
 
+**0.727196906720336**
+
+Therefore the current clustering method is not freeze-ready and the gate must not
+be weakened.
+
+### Two-account rule is not demonstrated safe
+
+The saved enriched single-account sample reconstructs exactly:
+17 ROUTE / 14 IGNORE / 1 WATCH out of 32.
+
+D-096 spot review finds some ROUTE labels are commentary/opinion rather than
+clean first-observed new events. Therefore 17/32 is only a qualitative warning,
+not a prevalence/recall estimate.
+
+Durable conclusion: **single-source material must remain inside the hidden
+reference universe** until a safer boundary is demonstrated.
+
+### Source/cursor contract needs repair
+
+D-095 used:
+`wss://jetstream2.us-east.bsky.network/subscribe`
+
+and observed no cursor/seq.
+
+Fresh D-096 probe of:
+`wss://jetstream.us-east.bsky.network/subscribe`
+
+returns the v1-compatible JSON event with a monotonic cursor. Current Jetstream
+documentation also offers stronger v2 sequence/witnessed-time semantics.
+
+The current Clusterer still uses provider `time_us` for lexical recency,
+two-account rolling eligibility and 5-minute buckets. Before freeze, declare one
+first-observed causal decision clock. Prefer sequence cursor for resume/order and
+captured local monotonic receive time for the experiment decision clock unless a
+deliberate v2 witnessedAt contract is selected.
+
+### Anchor/reference repair required
+
+Development repair targets:
+- broad/root/profile/channel URLs must not be decisive story anchors;
+- short/generic exact text must not force merges;
+- already-observed quote-target context should be available to blind audit when
+  needed;
+- the full active-unit judging design is operationally impractical at the D-095
+  projected volume;
+- business/reference universe must be contestant-independent, bounded and still
+  preserve plausible single-source stories.
+
+## Main evidence
+
+- [D-096 journal](journal/2026-10-06-d096-independent-d095-review.md)
+- [D-096 checkpoint](experiments/LAB-002-social-news-radar/manifests/d096-independent-d095-review/checkpoint.json)
 - [D-095 report](experiments/LAB-002-social-news-radar/S10_DEVELOPMENT_FEASIBILITY_D095.md)
-- [D-095 journal](journal/2026-10-06-d095-lab002-s10-development-feasibility.md)
 - [D-095 checkpoint](experiments/LAB-002-social-news-radar/manifests/d095-s10-development/checkpoint.json)
-- [Audit method](experiments/LAB-002-social-news-radar/S10_DEVELOPMENT_AUDIT.md)
-- [Reproduction](experiments/LAB-002-social-news-radar/S10_REPRODUCTION.md)
-- [D-094 draft](experiments/LAB-002-social-news-radar/PROTOCOL_V1_DRAFT.md)
-- [D-094 source review](experiments/LAB-002-social-news-radar/S10_SOURCE_FEASIBILITY_2026.md)
-- [D-093 background](journal/2026-10-06-d093-archive-a5-open-lab002-social-news-radar.md)
+- [D-095 audit method](experiments/LAB-002-social-news-radar/S10_DEVELOPMENT_AUDIT.md)
+- [D-094 Protocol V1 draft](experiments/LAB-002-social-news-radar/PROTOCOL_V1_DRAFT.md)
 
 ## Exact next action
 
-Stay in **S10**. Fresh Rex/GPT runs mandatory startup, verifies D-095 provenance,
-and independently reviews report/code/bounded external cases. Then run a small,
-separate S10 repair/probe of broad URL and short-text anchors, observed causal
-quote context, preservation of single-source reference material, bounded
-state/replay, and practical reference/business scope. Declare and validate
-one fixed duration and full reference process before locked acquisition.
+Stay in **S10 / UNFROZEN**.
 
-Do not weaken the gates or exclude inconvenient single-source ROUTE material to
-improve the score. Freeze Protocol V1 and enter S20 only after every exit item
-is explicit and independently reviewed. No Code/Fly tuning, locked evaluation,
-LLM pre-reading of every social post, paid acquisition/embedding, or A5 retuning.
+Run one separate bounded development repair/probe:
+
+1. use a cursor-bearing canonical Jetstream source path and prove cursor resume;
+2. move recency/eligibility/decision timing to the declared first-observed causal
+   clock;
+3. reject broad/generic URL anchors;
+4. guard short/generic exact-text merges;
+5. provide only already-observed quote-target context to blind audit;
+6. preserve single-source material in the hidden reference universe;
+7. define one practical contestant-independent investment-news/reference scope;
+8. rerun blind cluster-quality audit and reference/replay sizing.
+
+Then request another independent freeze-readiness review.
+
+Do not freeze Protocol V1, choose the final locked duration, implement/tune
+Code/Fly, or enter S20 until source/cluster/reference/split/tokenizer/calibration
+and numeric gates are all explicit and reviewable.
 
 ## Concurrent-file boundary
 
-Unrelated untracked VR smoke journal, docs/ and translations/ were preserved and
-excluded from the D-095 commit. The VR journal hash remains
-`EF5791DDF3594E6E0493093EDAFC2D1C12D479B3D35E0F2B9E788135A6B7E026`.
-Extra West mechanics captures from a Windows directory-size diagnosis mistake
-are separately pinned and excluded from analysis; the original East pair is used.
+Unrelated local `docs/`, `translations/` and
+`journal/2026-10-06-s40-b5-technical-vr-smoke.md` remain outside D-096 and must
+not be overwritten or staged by LAB-002 work.

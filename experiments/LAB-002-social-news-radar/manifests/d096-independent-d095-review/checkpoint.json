@@ -1,0 +1,77 @@
+{
+  "decision_id": "D-096",
+  "date": "2026-10-06",
+  "timezone": "Asia/Bangkok",
+  "reviewed_commit": "b00682073a3adf47c72b262085c8c75e6ca1b4e7",
+  "experiment": "LAB-002-social-news-radar",
+  "state_before": "S10",
+  "state_after": "S10",
+  "protocol_frozen": false,
+  "disposition": "D095_ACCEPTED_AS_BOUNDED_DEVELOPMENT_EVIDENCE_NOT_S10_EXIT",
+  "independent_checks": {
+    "local_main_equals_origin_main": true,
+    "divergence": [
+      0,
+      0
+    ],
+    "social_radar_tests": "37/37 PASS",
+    "committed_artifact_pins": {
+      "checked": 15,
+      "mismatches": 0
+    },
+    "external_validator": {
+      "script_sha256": "cd23551ce16a8480cafdb0d35d40bd5c17fb0612c3da2d63bd96c5da27dc945c",
+      "receipt_path_external": "rex-d096-validate-live-receipt.json",
+      "receipt_sha256": "f8aa2055f83a0fede15a5141b188135f6c4e2e824253943bf1e0f302c8b687bc",
+      "status": "ok",
+      "primary_events": 170639,
+      "shadow_events": 169240,
+      "accepted_assignments": 45346,
+      "valid_native_reposts": 6080,
+      "updates": 8,
+      "deletes": 578,
+      "invalid_native_reposts": 0,
+      "assignment_sha256": "5cb09c9681dadac1fe16c7587ed26e5ec9e3ea78b89ac2764b3c5a160ed494e6"
+    }
+  },
+  "independent_metric_reconstruction": {
+    "exact": {
+      "SAME": 12,
+      "DIFFERENT": 1,
+      "UNCERTAIN": 19
+    },
+    "url": {
+      "SAME": 12,
+      "DIFFERENT": 20,
+      "UNCERTAIN": 0
+    },
+    "other": {
+      "SAME": 18,
+      "DIFFERENT": 8,
+      "UNCERTAIN": 6
+    },
+    "weighted_conservative_pair_precision": 0.45895497899894994,
+    "weighted_precision_if_all_uncertain_same": 0.727196906720336,
+    "proposed_gate": 0.9,
+    "gate_result": "FAIL_ROBUST_TO_UNCERTAIN_RESOLUTION",
+    "financial_enriched_single_account": {
+      "sample": 32,
+      "ROUTE": 17,
+      "IGNORE": 14,
+      "WATCH": 1
+    },
+    "financial_enriched_claim_boundary": "qualitative safety warning only; not prevalence or recall estimate"
+  },
+  "additional_findings": {
+    "source_resume": "numbered legacy host lacks cursor in observed D095/D096 probes; canonical unnumbered host exposes monotonic cursor on v1-compatible JSON stream",
+    "causal_clock": "current clusterer uses provider time_us for recency/eligibility/buckets; freeze candidate should use explicit first-observed causal clock and sequence cursor",
+    "broad_url_anchor": "repair required",
+    "short_generic_exact_text": "repair required",
+    "quote_context": "use already-observed causal quote target in blind audit only",
+    "reference_workload": "current all-active-unit judging design is operationally impractical",
+    "upstream_completeness": "UNKNOWN"
+  },
+  "freeze_decision": "NO",
+  "s20_opened": false,
+  "exact_next_action": "Stay S10. Run one bounded repair/probe using cursor-bearing canonical Jetstream, explicit first-observed causal clock, guarded URL/exact-text anchors, causal quote context, preserved single-source reference material, and a practical contestant-independent business/reference universe. Re-audit cluster quality and sizing before any Protocol V1 freeze."
+}

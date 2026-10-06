@@ -1360,3 +1360,53 @@ locked evaluation, paid acquisition/embedding or A5 retuning is opened.
 
 Read [D-095 report](experiments/LAB-002-social-news-radar/S10_DEVELOPMENT_FEASIBILITY_D095.md)
 and [D-095 journal](journal/2026-10-06-d095-lab002-s10-development-feasibility.md).
+
+
+## D-096 — Independent D-095 review; keep LAB-002 S10 unfrozen (2026-10-06)
+
+Fresh Rex/GPT independently accepts D-095 as **bounded S10 development evidence**
+but rejects any Protocol V1 freeze or S10 exit.
+
+Fresh validation passes: 37/37 social-radar tests, all 15 committed artifact pins,
+and a rerun of the exact pinned external live validator against the original East
+primary/shadow evidence. The new external validator receipt exits 0/status ok and
+reconfirms 170,639/169,240 captured events, 45,346 accepted assignments, 6,080
+valid native reposts, 8 updates, 578 deletes, zero invalid accepted reposts and
+the exact D-095 assignment hash.
+
+Independent reconstruction of saved blind labels exactly reproduces conservative
+pair precision 0.45895497899894994. Even counting every UNCERTAIN pair as SAME
+would give only 0.727196906720336, so the unchanged 0.90 clustering proposal
+fails robustly. Do not lower the gate.
+
+The reported 17/32 ROUTE labels in the financial-enriched single-account sample
+also reconstruct exactly, but D-096 spot review finds several final ROUTE cases
+are commentary/opinion rather than clean new-event observations. Therefore this
+sample is only a qualitative warning that a hard two-account reference exclusion
+is not demonstrated safe; it is not a prevalence or recall estimate. Preserve
+potentially material single-source cases in the reference universe and tighten
+the independent reference rubric/process before freeze.
+
+D-096 also identifies a source/time contract repair. D-095's numbered legacy
+`jetstream2.us-east.bsky.network/subscribe` evidence carries no cursor/seq and
+uses timestamp overlap. A fresh probe of the canonical unnumbered
+`jetstream.us-east.bsky.network/subscribe` v1-compatible JSON path returns a
+monotonic cursor. Current Jetstream documentation distinguishes the monotonic
+sequence/witnessed time from display/indexed `time_us`. The current development
+Clusterer uses `time_us` for lexical recency, rolling eligibility and decision
+buckets. Before freeze, declare a first-observed causal decision clock and use
+sequence cursor for resume/order where available; retain `time_us` as metadata
+rather than the sole causal window clock.
+
+Repair broad/root/profile URL anchors, short/generic exact-text anchors, and
+blind audit context for already-observed quote targets. The 2,926–5,852
+two-pass judge-hour scenario also means the full active-unit reference design is
+not practical; S10 must define a bounded contestant-independent business/reference
+universe before locked acquisition.
+
+Decision: **remain S10 / LAB_READY / UNFROZEN**. Next is one separate bounded
+repair/probe, then another independent freeze-readiness review. No Code/Fly
+tuning, locked evaluation, gate weakening, paid preprocessing or A5 retuning.
+
+Read [D-096 journal](journal/2026-10-06-d096-independent-d095-review.md) and
+[D-096 checkpoint](experiments/LAB-002-social-news-radar/manifests/d096-independent-d095-review/checkpoint.json).
