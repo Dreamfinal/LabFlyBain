@@ -1,0 +1,58 @@
+{
+  "decision": "D-094",
+  "date": "2026-10-06",
+  "timezone": "Asia/Bangkok",
+  "base_commit": "59d0e8fcd867ef51aea85184ec29449dbd800d7f",
+  "experiment_id": "LAB-002-social-news-radar",
+  "state_before": "S10",
+  "state_after": "S10",
+  "state": "LAB_READY",
+  "protocol_status": "DRAFT_NOT_FROZEN",
+  "source_review": {
+    "selected_for_continued_s10_development": "Bluesky Jetstream live",
+    "fallback": "Hacker News prospective first-observed",
+    "rejected_or_not_selected": [
+      "Reddit: commercial/access terms incompatible with current $0 POC boundary",
+      "Stocktwits: new API registrations not accepted",
+      "Mastodon: instance-specific auth/coverage boundary weaker for V1"
+    ]
+  },
+  "probe_evidence": {
+    "probe_a_seconds": 7.011,
+    "probe_a_post_commits": 207,
+    "probe_a_post_creates": 200,
+    "probe_a_post_deletes": 7,
+    "probe_a_declared_english": 107,
+    "probe_a_posts_per_second": 29.525032092426187,
+    "probe_b_seconds": 20.008,
+    "probe_b_messages": 1353,
+    "probe_b_post_commits": 743,
+    "probe_b_repost_commits": 601,
+    "probe_b_english_creates": 277,
+    "probe_b_exact_text_duplicates": 8,
+    "probe_b_external_url_posts": 56,
+    "probe_b_hashtag_mentions": 104,
+    "probe_b_lexical_clusters": 272,
+    "probe_b_multi_post_clusters": 3,
+    "probe_b_posts_in_multi_clusters": 8,
+    "probe_b_largest_cluster": 4,
+    "raw_social_content_committed": false,
+    "claim_boundary": "mechanics and design feasibility only"
+  },
+  "draft_artifacts": [
+    "experiments/LAB-002-social-news-radar/S10_SOURCE_FEASIBILITY_2026.md",
+    "experiments/LAB-002-social-news-radar/PROTOCOL_V1_DRAFT.md",
+    "experiments/LAB-002-social-news-radar/protocol-v1-draft.json",
+    "journal/2026-10-06-d094-lab002-s10-source-cluster-protocol-draft.md"
+  ],
+  "proposed_primary_operating_point": {
+    "story_recall_30m_min": 0.95,
+    "continue_workload_reduction_min": 0.50,
+    "pilot_workload_reduction_min": 0.70,
+    "status": "NOT_FROZEN"
+  },
+  "protocol_freeze": false,
+  "s20_open": false,
+  "benchmark_started": false,
+  "exact_next_action": "Stay in S10. Run bounded development-only Jetstream capture; validate reconnect/coverage and folding; materialize strong-anchor plus lexical-fallback clusters; blind-audit pair precision and story fragmentation; audit the two-account eligibility rule; then freeze source/cluster/signal/reference/split/tokenizer/calibration budgets/numeric gates before any S20 transition."
+}

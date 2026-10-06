@@ -1282,3 +1282,48 @@ social attention and deciding when expensive LLM reasoning should wake up.
 
 Read [D-093 journal](journal/2026-10-06-d093-archive-a5-open-lab002-social-news-radar.md)
 and [LAB-002 S10 Plan V0](experiments/LAB-002-social-news-radar/S10_PLAN_V0.md).
+
+
+## D-094 — LAB-002 S10 source choice and Protocol V1 draft (2026-10-06)
+
+Fresh 2026 review selects **Bluesky Jetstream live** as the provisional source
+for continued LAB-002 S10 development. This is not a Protocol V1 freeze.
+
+Current official/provider documentation and a local no-auth live probe support a
+$0 prospective first-observed path for posts and native reposts. Hacker News
+remains the fallback. Reddit is rejected for this POC because current 2026
+Developer/Data API terms restrict business/monetized use absent separate
+permission/agreement; Stocktwits still does not accept new API registrations;
+Mastodon is not selected because the visible public/federated surface and auth
+requirements are instance-dependent.
+
+A short 20.008-second mechanics probe observed 1,353 Jetstream messages: 743
+post commits and 601 repost commits. A deliberately simple lexical feasibility
+cluster over 277 declared-English post creates produced 272 clusters, with only
+three multi-post clusters. This is not a clustering benchmark; it is sufficient
+to reject an immediate lexical-only freeze and to elevate native repost/quote
+target URI, exact text and canonical URL as strong anchors before bounded lexical
+fallback.
+
+Decision: keep canonical state **S10 — LAB_READY** and create a non-frozen
+Protocol V1 draft. The proposed shared numeric signal stays small; Code and Fly
+receive the same causal numeric sequence and maintain their own temporal state.
+Current V1 recommendation is to omit Code+Fly unless a deterministic hybrid rule
+is deliberately added before S20.
+
+Proposed, not frozen, business gates are >=95% Story Recall within 30 minutes
+with >=50% downstream workload reduction to justify continuation and >=70% for a
+pilot-worthy result. Fly continues only for a declared non-dominated result
+versus Code.
+
+Before S20, run a bounded development-only Jetstream capture and pass source
+continuity, strong-anchor plus lexical-fallback cluster audit, two-account
+eligibility safety, reference-volume, split, tokenizer, calibration-budget and
+owner numeric-gate review. No Code/Fly benchmark, locked data or newsroom
+performance claim is opened by D-094.
+
+Read
+[the D-094 journal](journal/2026-10-06-d094-lab002-s10-source-cluster-protocol-draft.md),
+[source review](experiments/LAB-002-social-news-radar/S10_SOURCE_FEASIBILITY_2026.md),
+and
+[Protocol V1 draft](experiments/LAB-002-social-news-radar/PROTOCOL_V1_DRAFT.md).

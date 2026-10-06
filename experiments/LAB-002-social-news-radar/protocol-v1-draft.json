@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "decision": "D-094",
+  "date": "2026-10-06",
+  "timezone": "Asia/Bangkok",
+  "experiment_id": "LAB-002-social-news-radar",
+  "state_id": "S10",
+  "state": "LAB_READY",
+  "protocol_status": "DRAFT_NOT_FROZEN",
+  "source_candidate": {
+    "name": "Bluesky Jetstream live",
+    "status": "PROVISIONAL_S10_DEVELOPMENT_SOURCE",
+    "collections": ["app.bsky.feed.post", "app.bsky.feed.repost"],
+    "original_post_language_rule": "record.langs contains en",
+    "required_cost_usd": 0,
+    "historical_snapshot_as_causal": false,
+    "event_clock": "Jetstream time_us",
+    "audit_clock": "local receive monotonic timestamp"
+  },
+  "shared_eligibility_candidate": {
+    "distinct_accounts": 2,
+    "window_minutes": 30,
+    "scope": "social attention, not first-source scoop detection"
+  },
+  "cluster_candidate": {
+    "strong_anchors": [
+      "native repost/quote target URI",
+      "exact normalized-text hash",
+      "canonical external URL"
+    ],
+    "weak_anchors": ["hashtag", "cashtag", "informative lexical token"],
+    "lexical_method": "bounded deterministic candidate retrieval plus weighted Jaccard",
+    "lexical_threshold": null,
+    "lexical_window": null,
+    "status": "REQUIRES_DEV_AUDIT"
+  },
+  "signal_schema_candidate": [
+    "original_post_count",
+    "repost_count",
+    "unique_account_count",
+    "unique_external_domain_count",
+    "novel_anchor_fraction",
+    "idle_seconds_before_bucket",
+    "cluster_age_seconds",
+    "coverage_ok"
+  ],
+  "bucket_minutes": 5,
+  "contestants_candidate": {
+    "code": "bounded deterministic temporal EWMA/CUSUM/change-detector family",
+    "fly": "Fly/Fly-inspired habituation/re-novelty temporal controller",
+    "hybrid": "OMIT_V1_RECOMMENDED_UNLESS_FROZEN_BEFORE_S20",
+    "route_all_llm": "workload reference only"
+  },
+  "reference_labels_candidate": ["ROUTE", "WATCH", "IGNORE", "UNCERTAIN"],
+  "primary_metrics_candidate": [
+    "Story Recall 30m",
+    "LLM Workload Rate",
+    "LLM Workload Reduction",
+    "Downstream Token Reduction",
+    "Time-to-Route",
+    "Waste / false escalation"
+  ],
+  "report_recall_targets": [0.90, 0.95, 0.98],
+  "numeric_gates_candidate": {
+    "cluster_pair_precision_min": 0.90,
+    "story_fragmentation_max": 0.20,
+    "collector_connected_fraction_min": 0.99,
+    "continue_story_recall_30m_min": 0.95,
+    "continue_workload_reduction_min": 0.50,
+    "pilot_workload_reduction_min": 0.70,
+    "decisive_locked_route_story_count_min": 30,
+    "fly_workload_advantage_pp_at_95_recall": 5,
+    "fly_recall_advantage_pp_at_matched_workload": 2,
+    "fly_median_latency_improvement_fraction": 0.20
+  },
+  "prospective_split_candidate": {
+    "warmup_hours": 6,
+    "development_hours": 24,
+    "locked_hours": 24,
+    "status": "NOT_FROZEN"
+  },
+  "d094_probe": {
+    "duration_seconds": 20.008,
+    "messages": 1353,
+    "post_commits": 743,
+    "repost_commits": 601,
+    "english_post_creates": 277,
+    "exact_text_duplicates": 8,
+    "external_url_posts": 56,
+    "hashtag_mentions": 104,
+    "lexical_clusters": 272,
+    "multi_post_clusters": 3,
+    "posts_in_multi_post_clusters": 8,
+    "largest_cluster": 4,
+    "interpretation": "mechanics feasibility only; lexical-only clustering not ready to freeze"
+  },
+  "remaining_before_s20": [
+    "longer bounded Jetstream continuity/reconnect shakedown",
+    "freeze canonical URL rules",
+    "freeze lexical candidate window and merge threshold",
+    "blind dev cluster-quality audit",
+    "audit two-account eligibility safety",
+    "freeze warmup/dev/locked durations",
+    "freeze Code and Fly calibration budgets",
+    "decide hybrid",
+    "freeze judge/adjudication and UNCERTAIN handling",
+    "pin downstream tokenizer",
+    "owner accepts numeric gates",
+    "write Protocol V1 freeze manifest"
+  ]
+}
