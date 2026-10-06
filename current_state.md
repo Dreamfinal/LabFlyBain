@@ -5,7 +5,7 @@ active_experiment: LAB-001-A5-habituation-renovelty
 active_protocol: A5_PROTOCOL_V1
 state_id: S70
 state: RUNNING
-status: d089_s70_locked_stage_aborted_incomplete
+status: d090_one_fresh_s70_whole_stage_restart_authorized
 last_updated: 2026-10-06
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -27,6 +27,13 @@ warmup while reading `control/probe-release.json` (PermissionError 13).
 Broker exit was 1; `complete.json` is absent. Full structural verification and
 the post-run conformance suite did not run. This partial stage is retained but
 is not accepted S70 evidence and cannot open S80. No outcome analysis occurred.
+
+**D-090 owner/Rex decision authorizes one fresh whole-stage S70 restart.** The
+restart must use a brand-new external destination and rerun all 8,960 processes
+from the beginning under unchanged frozen sources. D-089 remains audit-only
+failure evidence and its partial scientific outputs must not be merged, resumed,
+selected, scored, or used in S80. If the one authorized fresh stage also aborts,
+stop and return for a separate decision; do not launch a third stage automatically.
 
 The D-085 clean-start chronology defect now has replacement evidence:
 Final2 profile/mapping absent; zero Final2 SID matches on its entire owned tree
@@ -82,6 +89,7 @@ this does not retroactively accept Final3.
 
 ## Main evidence
 
+- [D-090 whole-stage restart authorization](journal/2026-10-06-d090-owner-rex-s70-whole-stage-restart-authorization.md)
 - [D-089 aborted S70 journal](journal/2026-10-06-d089-s70-locked-execution.md)
 - [D-089 aborted checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s70-d089-aborted/checkpoint.json)
 - [D-089 raw catalog and receipt pins](experiments/LAB-001-fly-characterization/manifests/a5-s70-d089-aborted/external-artifact-pins.json)
@@ -108,19 +116,17 @@ Raw replacement stage:
 
 ## Exact next action
 
-Preserve the aborted D-089 raw stage and review its pinned failure checkpoint.
-The frozen harness aborts the entire stage on a nonzero child and defines no
-automatic resume/restart path. Obtain explicit owner/Rex authorization for a
-fresh whole-stage execution under the unchanged frozen sources. No mechanical
-repair is authorized. Do not resume at the failed entry, merge
-partial output into a new run, add retries, or change scientific behavior.
-S70 remains incomplete; do not transition to or perform S80 analysis.
+D-090 authorizes **one fresh whole-stage S70 restart** under unchanged frozen
+sources. Use a brand-new external destination and rerun the complete 896 x 5 x 2
+= 8,960-process schedule from process 1.
 
-Execute only the frozen locked Code/Fly benchmark exactly under A5 Protocol V1.
-Do not tune, repair, recalibrate, rebuild thresholds, change metrics/timer/data,
-add contestants, or extend the experiment. Preserve complete raw results and run
-manifests, then stop and hand off for S80 analysis.
+Preserve D-089 unchanged as audit-only failure evidence. Do not inspect its
+scientific outcomes, resume it, merge it, select from it, or use any partial
+D-089 quality/timing/cost rows in S80. Do not add retries or mechanical repair.
 
-No winner claim is authorized until the locked results are analyzed under the
-predeclared S80/S90 rules. Fine CPU timing remains INCONCLUSIVE unless the frozen
-method itself yields qualifying evidence; do not substitute a new timer.
+After a complete fresh stage, run the existing S70 structural verifier and
+post-run conformance suite, preserve complete raw results/run manifests, then
+stop before S80 analysis and hand off to Rex/GPT.
+
+If this one authorized fresh stage also aborts, preserve it and stop. Do not
+automatically launch a third S70 stage or change the frozen execution path.

@@ -390,3 +390,19 @@ contestant, metric, timer, dataset, or label change is authorized.
 
 Evidence handoff: [D-089 journal](journal/2026-10-06-d089-s70-locked-execution.md)
 and [aborted checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s70-d089-aborted/checkpoint.json).
+
+
+## LAB-001 D-090 S70 restart authorization after D-089 abort
+
+D-089 remains an incomplete aborted S70 stage and is excluded from accepted
+benchmark evidence. Owner/Rex authorizes one fresh whole-stage S70 restart under
+the unchanged frozen execution path, from a new external destination and from
+process 1 of the full 8,960-process schedule.
+
+The D-089 partial stage may be used only as failure/mechanics evidence; it must
+not be resumed, merged, selected, scored or included in S80 analysis. No retries,
+repair, tuning, protocol/metric/timer/data change or contestant change is allowed.
+
+If the one authorized restart completes, run the existing verifier/conformance
+and hand off before S80 analysis. If it aborts, stop and seek a new decision; no
+third stage is automatically authorized. Canonical state remains **S70 — RUNNING**.

@@ -45,11 +45,13 @@ stage aborted after 5,039 of 8,960 fresh processes when Fly `entry_index=503`,
 repetition 4, failed in frozen bootstrap verification reading
 `control/probe-release.json` with Windows `PermissionError 13`, before controller
 import or warmup. `complete.json` is absent; the structural verifier and
-conformance suite did not run. Canonical state remains **S70 — RUNNING** pending
-explicit authorization for one unchanged whole-stage restart. No accepted
-complete locked evidence, S80 analysis, or winner exists. Read the [D-089
-journal](journal/2026-10-06-d089-s70-locked-execution.md) and [aborted
-checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s70-d089-aborted/checkpoint.json).
+conformance suite did not run. Canonical state remains **S70 — RUNNING**.
+D-090 authorizes one fresh unchanged whole-stage restart from a new external
+destination; D-089 is preserved and excluded from S80 scientific analysis.
+No accepted complete locked evidence, S80 analysis, or winner exists. Read the
+[D-089 journal](journal/2026-10-06-d089-s70-locked-execution.md), [aborted
+checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s70-d089-aborted/checkpoint.json),
+and [D-090 authorization](journal/2026-10-06-d090-owner-rex-s70-whole-stage-restart-authorization.md).
 
 ### Arena A — Fly Characterization
 

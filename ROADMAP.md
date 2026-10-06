@@ -368,10 +368,13 @@ single locked stage aborted after 5,039 of 8,960 fresh processes when Fly
 reading `control/probe-release.json` with Windows `PermissionError 13`, before
 controller import or warmup. `complete.json` is absent; the structural verifier
 and conformance suite did not run. No accepted complete locked evidence exists,
-so canonical state remains **S70 — RUNNING** pending explicit authorization for
-one unchanged whole-stage restart. S80 analysis has not started and no winner
-exists. See the [D-089 journal](journal/2026-10-06-d089-s70-locked-execution.md)
-and [D-089 aborted checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s70-d089-aborted/checkpoint.json).
+so canonical state remains **S70 — RUNNING**. D-090 now explicitly authorizes
+one fresh unchanged whole-stage restart from a brand-new external destination;
+the D-089 partial stage remains audit-only failure evidence and is excluded from
+S80. S80 analysis has not started and no winner exists. See the [D-089
+journal](journal/2026-10-06-d089-s70-locked-execution.md), [aborted
+checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s70-d089-aborted/checkpoint.json),
+and [D-090 authorization](journal/2026-10-06-d090-owner-rex-s70-whole-stage-restart-authorization.md).
 
 ### S80 — ANALYZING
 Analyze results; do not retune to make a preferred system look better.
@@ -395,7 +398,7 @@ Canonical repository:
 - Local: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 
 Current state:
-- **S70 — RUNNING / D-089 locked execution began but aborted at 5,039/8,960 fresh processes; complete locked evidence is absent and an unchanged whole-stage restart awaits explicit authorization**;
+- **S70 — RUNNING / D-089 aborted at 5,039/8,960; D-090 authorizes one fresh whole-stage restart under unchanged frozen sources; S80 remains closed**;
 - **D-089 aborted-run journal and checkpoint:** [journal](journal/2026-10-06-d089-s70-locked-execution.md), [checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s70-d089-aborted/checkpoint.json);
 - **A5 Habituation/Re-novelty is the sole active protocol/experiment**;
 - its approved pair is A5-Fly-AL2020-PN24-V1 vs A5-Code-Adaptive24-V1;

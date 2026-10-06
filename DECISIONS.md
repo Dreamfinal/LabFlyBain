@@ -1171,3 +1171,26 @@ an authorization boundary for this incident, not a new scientific assurance gate
 
 Evidence: [D-089 journal](journal/2026-10-06-d089-s70-locked-execution.md) and
 [aborted checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s70-d089-aborted/checkpoint.json).
+
+
+## D-090 — Authorize one fresh S70 whole-stage restart (2026-10-06)
+
+Owner/Rex authorizes exactly one fresh S70 whole-stage restart after D-089's
+mechanical bootstrap metadata-read abort. The restart decision is made without
+quality/replay/timing/numeric/comparative outcome analysis from the partial stage.
+
+D-089 remains preserved audit-only failure evidence. Its 5,039 successful partial
+process records must not be resumed, merged, selected, scored, or used in S80
+quality/time/cost/CI/advantage calculations.
+
+The fresh stage must use a new external destination and rerun the full frozen
+896 x 5 x 2 = 8,960-process schedule under unchanged Protocol V1, contestants,
+thresholds, dataset, labels, ordering, scheduler, worker, launcher, runtime,
+metrics, budgets and process_time_ns. No individual-child retry, skip, repair or
+scientific change is authorized.
+
+After a complete stage, run the existing S70 verifier/conformance and stop before
+S80. If this one authorized restart also aborts, preserve it and return for a new
+decision; do not launch a third stage automatically.
+
+Read [D-090 journal](journal/2026-10-06-d090-owner-rex-s70-whole-stage-restart-authorization.md).
