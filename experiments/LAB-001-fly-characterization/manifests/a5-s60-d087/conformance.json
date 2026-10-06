@@ -1,0 +1,1 @@
+{"command":"unittest discover -s tests/a5_v1 -v","errors":0,"failed":0,"locked_contents_opened":false,"log":"C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\a5-s60-d087-conformance.log","passed":54,"reference_runtime":"3.14.4","skipped":0,"status":"PASS","tests_run":54}

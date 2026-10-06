@@ -351,15 +351,16 @@ cycle,CALIBRATION_QUALIFIED and two semantically verified frozen replays.
 ### S60 — BENCHMARK_READY
 Prove all systems receive fair inputs and all Cost/Time/Quality instrumentation is working.
 
-**Status:** D-086 keeps canonical S60 after D-085's single certifying defect:
-Final3 began before the interrupted Final2 SID/profile cleanup was completed and
-evidenced. The corrective path is deliberately narrow: prove and pin the missing
-clean-start facts before controller process 1, then reuse the unchanged D-084
-dev harness, full verifier and 54-test conformance. Do not create a new S60
-framework or optional assurance gates. Protocol V1, both frozen controllers,
-metrics, budgets and `process_time_ns` remain unchanged. If the D-085 defect is
-closed and the existing S60 requirements pass independent review, transition to
-S70 and proceed directly toward locked results, S80 analysis and S90 decision.
+**Status:** D-087 completes one lean corrective dev run after D-085.
+The timestamped clean-start receipt and detached pin precede preflight and
+controller process 1; the unchanged D-084 harness completes 3,360 processes,
+the full verifier passes and fresh conformance passes 54/54. The execution
+source/runtime freeze is byte-identical to D-084. Canonical state remains S60,
+pending fresh Rex/GPT independent exit review; Codex has not approved S70.
+Protocol V1, both controllers, metrics, budgets and `process_time_ns` stay frozen.
+Fine CPU timing/cost remains INCONCLUSIVE and no winner exists. If independent
+review accepts D-085 closure and the existing S60 requirements, proceed directly
+through frozen S70/S80/S90 without optional new assurance gates.
 
 ### S70 — RUNNING
 Execute the frozen final benchmark.
@@ -386,7 +387,7 @@ Canonical repository:
 - Local: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 
 Current state:
-- **S60 — BENCHMARK_READY / D-086 lean corrective replan; D-085 clean-start ordering blocker remains the only known certifying blocker; S70 closed**;
+- **S60 — BENCHMARK_READY / D-087 corrective run complete, clean-start chronology proven; Rex/GPT independent exit review pending; S70 closed**;
 - **A5 Habituation/Re-novelty is the sole active protocol/experiment**;
 - its approved pair is A5-Fly-AL2020-PN24-V1 vs A5-Code-Adaptive24-V1;
   A5-Engineered is not a contestant; LPLC2 v3.1 is not main A5-Fly;
@@ -408,6 +409,8 @@ Current state:
   remains proven at D-079.
 
 Read current_state.md,
+journal/2026-10-06-d087-lean-corrective-s60-replacement.md,
+experiments/LAB-001-fly-characterization/manifests/a5-s60-d087/checkpoint.json,
 journal/2026-10-06-d086-owner-lean-s60-to-s90-replan.md,
 journal/2026-10-05-d085-independent-d084-s60-exit-review.md,
 experiments/LAB-001-fly-characterization/manifests/a5-s60-d084-review-d085/checkpoint.json,

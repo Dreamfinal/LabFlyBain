@@ -1069,3 +1069,37 @@ it. If Fly passes a declared non-dominated advantage gate, record only that
 bounded regime. New hypotheses belong to later versioned protocols.
 
 Read [D-086 journal](journal/2026-10-06-d086-owner-lean-s60-to-s90-replan.md).
+
+## D-087 — Lean corrective S60 replacement complete; independent review pending (2026-10-06)
+
+One replacement dev run under D-086 completes with the unchanged D-084 broker:
+336 streams x 5 repetitions x 2 controllers = 3,360 fresh processes, exit 0.
+The full existing offline verifier passes; CPython 3.14.4 conformance passes
+54/54 with zero failures/errors/skips. All six accepted D-077/D-079 hashes
+reproduce, and the complete execution source/runtime freeze is byte-identical
+to D-084. No scientific artifact, threshold, metric, budget or timer changed.
+
+The D-085 chronology defect now has pinned replacement proof. Final2 profile/
+mapping is absent; native ACL inspection finds zero Final2 SID matches on
+16,765 audited paths; no known Final2 process remains; the destination was new;
+and the receipt hash and detached binding precede broker preflight and process 1.
+Hash finalization precedes native process creation by 34.1236478 seconds.
+No separate or Final2 cleanup ran during the certifying run; normal D-084
+revocations/profile close are unchanged. The first evidence-query check failed
+before any launch and is preserved; a fresh complete check resolved absent/
+reused historical PIDs through CIM creation time. There was one controller run.
+
+Decision: **remain S60 — BENCHMARK_READY, pending fresh Rex/GPT independent
+exit review**. Codex does not approve S60 -> S70. D-084 Final3 remains rejected
+certifying evidence under D-085. Root source reuse attestation is not independent
+exit approval. Locked contents/outcomes stay closed and no winner exists.
+Fine CPU timing/cost remains INCONCLUSIVE under unchanged process_time_ns.
+
+Next review should answer D-086's three questions, without optional new gates:
+chronology closure; existing full harness/verifier/conformance acceptance; and
+frozen artifact/locked boundary integrity. Only a passing independent review
+opens S70, followed by frozen S80/S90. Preserve a negative result and park A5
+if Code matches/dominates Fly; do not retune to manufacture a Fly win.
+
+Evidence: [D-087 journal](journal/2026-10-06-d087-lean-corrective-s60-replacement.md)
+and [checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s60-d087/checkpoint.json).
