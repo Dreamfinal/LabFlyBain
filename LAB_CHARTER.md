@@ -40,18 +40,14 @@ interesting. D-084 records completion of the dev-only shared fair-input/conforma
 measurement harness under unchanged V1; D-085 rejects Final3 on clean-start
 chronology; D-087 supplies a lean replacement run; and D-088 independently
 accepts D-087 as the certifying S60 evidence. Both baselines remain frozen.
-D-089 began the S70 locked execution under frozen A5 Protocol V1, but the single
-stage aborted after 5,039 of 8,960 fresh processes when Fly `entry_index=503`,
-repetition 4, failed in frozen bootstrap verification reading
-`control/probe-release.json` with Windows `PermissionError 13`, before controller
-import or warmup. `complete.json` is absent; the structural verifier and
-conformance suite did not run. Canonical state remains **S70 — RUNNING**.
-D-090 authorizes one fresh unchanged whole-stage restart from a new external
-destination; D-089 is preserved and excluded from S80 scientific analysis.
-No accepted complete locked evidence, S80 analysis, or winner exists. Read the
-[D-089 journal](journal/2026-10-06-d089-s70-locked-execution.md), [aborted
-checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s70-d089-aborted/checkpoint.json),
-and [D-090 authorization](journal/2026-10-06-d090-owner-rex-s70-whole-stage-restart-authorization.md).
+D-091 completed D-090's one authorized fresh whole-stage restart under
+unchanged A5 Protocol V1. The sealed run contains 896 locked streams
+and 8960 fresh processes; `complete.json` exists, structural
+verification passed, and conformance passed 54/54. Canonical state is now
+**S80 — ANALYZING** with S80 analysis not started. No comparative winner exists.
+D-089 remains unchanged audit-only failure evidence and is excluded from S80.
+Read the [D-091 journal](journal/2026-10-06-d091-authorized-s70-fresh-execution.md)
+and [experiments/LAB-001-fly-characterization/manifests/a5-s70-d091/checkpoint.json](experiments/LAB-001-fly-characterization/manifests/a5-s70-d091/checkpoint.json).
 
 ### Arena A — Fly Characterization
 
@@ -133,12 +129,10 @@ validated D-081's timer diagnosis and rejected it as a standalone execution
 blocker; D-083 made that non-blocking treatment the explicit owner business
 priority; D-084 completed the dev-only shared harness; D-085 independently
 found a Final3 clean-start ordering blocker; D-087 completed the lean corrective
-replacement; and D-088 independently passed S60 exit. D-089 began S70 locked
-execution, but the sole canonical state remains **S70 — RUNNING** because the
-only locked stage aborted at 5,039/8,960 fresh processes before complete evidence
-was produced. The unchanged frozen protocol remains in force; no S80 analysis or
-winner claim is open. One unchanged whole-stage restart requires explicit
-authorization under the existing execution path.
+replacement; and D-088 independently passed S60 exit. D-091 completed
+D-090's one authorized fresh whole-stage restart under unchanged A5 Protocol V1;
+the sealed run is complete, structural verification and conformance passed 54/54,
+and canonical state is now **S80 — ANALYZING**. S80 analysis has not started.
 
 The A5 protocol freeze locks the following, without rewriting D-072 content:
 - input/schema;

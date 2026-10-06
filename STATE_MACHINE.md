@@ -406,3 +406,21 @@ repair, tuning, protocol/metric/timer/data change or contestant change is allowe
 If the one authorized restart completes, run the existing verifier/conformance
 and hand off before S80 analysis. If it aborts, stop and seek a new decision; no
 third stage is automatically authorized. Canonical state remains **S70 — RUNNING**.
+
+## LAB-001 D-091 fresh S70 restart complete; S80 boundary
+
+D-091 completes D-090's exactly one authorized fresh whole-stage S70 restart
+under unchanged A5 Protocol V1. The sealed run contains 896 streams
+(832 primary plus 64 F11 twins), 5 repetitions,
+two controllers, 8960 fresh processes, and 4480 pair records.
+`complete.json` exists; structural verification passes and conformance passes
+54/54. D-089 remains audit-only aborted evidence and is excluded from S80.
+
+Decision: **S70 — RUNNING -> S80 — ANALYZING**. S80 analysis has not started.
+The next action is fresh Rex/GPT S80 analysis under frozen Protocol V1, with F11
+regular quality scored once, twins as invariance, and frozen denominators, CI,
+safety, and advantage gates. No tuning or protocol change is authorized.
+
+Evidence: [experiments/LAB-001-fly-characterization/manifests/a5-s70-d091/checkpoint.json](experiments/LAB-001-fly-characterization/manifests/a5-s70-d091/checkpoint.json),
+[experiments/LAB-001-fly-characterization/manifests/a5-s70-d091/verification.json](experiments/LAB-001-fly-characterization/manifests/a5-s70-d091/verification.json), and
+[experiments/LAB-001-fly-characterization/manifests/a5-s70-d091/conformance.json](experiments/LAB-001-fly-characterization/manifests/a5-s70-d091/conformance.json).

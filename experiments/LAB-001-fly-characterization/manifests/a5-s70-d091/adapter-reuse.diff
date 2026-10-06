@@ -1,0 +1,57 @@
+--- C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain\experiments\LAB-001-fly-characterization\manifests\a5-s70-d089-aborted\s70-host-binding.py
++++ C:\Users\Topkisser\Desktop\Top_Team4_ZeroFootprint_DesktopBridge_v2\workspaces\LabFlyBain-72eb84f3ee\artifacts\d091-s70.py
+@@ -14,7 +14,7 @@
+ 
+ REPO = Path(r'C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain')
+ ART = Path(__file__).resolve().parent
+-STAGE = ART / 'a5-s70-d089-locked'
++STAGE = ART / 'a5-s70-d091-locked'
+ sys.path.insert(0, str(REPO / 'scripts/a5_s60'))
+ from a5_s60_timer_probe import canonical, pin, require, frozen_inputs
+ 
+@@ -74,34 +74,34 @@
+     freeze = json.loads((REPO / 'experiments/LAB-001-fly-characterization/manifests/a5-s60-d087/execution-source-freeze.json').read_bytes())
+     for relative, expected in freeze['sources'].items():
+         require(REPO / relative, expected)
+-    broker_source, bp = bind(BROKER, broker_bindings, 'd089-bound-broker', {'run'})
+-    verifier_source, vp = bind(VERIFIER, verifier_bindings, 'd089-bound-verifier', {'_registry_check', '_completion_check', 'verify'})
+-    metadata = {'decision': 'D-089', 'adapter': pin(Path(__file__)), 'broker': bp, 'verifier': vp,
++    broker_source, bp = bind(BROKER, broker_bindings, 'd091-bound-broker', {'run'})
++    verifier_source, vp = bind(VERIFIER, verifier_bindings, 'd091-bound-verifier', {'_registry_check', '_completion_check', 'verify'})
++    metadata = {'decision': 'D-091', 'adapter': pin(Path(__file__)), 'broker': bp, 'verifier': vp,
+                 'frozen_worker_and_scientific_source_unchanged': True,
+-                'legacy_worker_metadata_note': 'Worker locked_controller_execution=False is an unchanged S60 literal, not a split detector. Host preflight, launch identities and complete.json establish S70 locked execution.',
++                'legacy_worker_metadata_note': 'Worker locked_controller_execution=False is an unchanged S60 literal, not a split detector. Host preflight and launch identities establish that S70 began. Completion requires complete.json and full verifier/conformance PASS; the prelaunch binding alone does not assert completion.',
+                 'dev_aggregate_hashes_note': 'Dev outputs cannot be expected locked hashes. Frozen per-row oracle, repetition/twin equality and all structural checks remain unchanged.'}
+-    (ART / 'a5-s70-d089-host-binding.json').write_bytes(canonical(metadata))
++    (ART / 'a5-s70-d091-host-binding.json').write_bytes(canonical(metadata))
+     if mode == 'prepare':
+         print(json.dumps({'status': 'PREPARED_NO_LOCKED_INPUT_OPENED', 'adapter': metadata['adapter']}))
+         return
+     os.chdir(REPO)
+     if mode == 'run':
+-        receipt = ART / 'a5-s70-d089-clean-start.json'
++        receipt = ART / 'a5-s70-d091-clean-start.json'
+         binding_path = receipt.with_suffix('.pin.json')
+         binding = json.loads(binding_path.read_bytes())
+         assert binding['status'] == json.loads(receipt.read_bytes())['status'] == 'PASS'
+         assert binding['receipt_pin'] == pin(receipt)
+         assert not STAGE.exists()
+         gate = {'receipt': str(receipt), 'receipt_pin': pin(receipt), 'binding_pin': pin(binding_path),
+-                'host_binding_pin': pin(ART / 'a5-s70-d089-host-binding.json'),
++                'host_binding_pin': pin(ART / 'a5-s70-d091-host-binding.json'),
+                 'launch_authorized_filetime_100ns': time.time_ns() // 100 + 116444736000000000}
+         assert binding['hash_finalized']['filetime_100ns'] < gate['launch_authorized_filetime_100ns']
+-        with (ART / 'a5-s70-d089-launch-gate.json').open('xb') as f:
++        with (ART / 'a5-s70-d091-launch-gate.json').open('xb') as f:
+             f.write(canonical(gate)); f.flush(); os.fsync(f.fileno())
+-        load_bound(BROKER, broker_source, 'd089_broker')['run'](STAGE)
++        load_bound(BROKER, broker_source, 'd091_broker')['run'](STAGE)
+     elif mode == 'verify':
+-        result = load_bound(VERIFIER, verifier_source, 'd089_verifier')['verify'](STAGE)
+-        with (ART / 'a5-s70-d089-verification.json').open('xb') as f:
++        result = load_bound(VERIFIER, verifier_source, 'd091_verifier')['verify'](STAGE)
++        with (ART / 'a5-s70-d091-verification.json').open('xb') as f:
+             f.write(canonical(result))
+         print(json.dumps({k: v for k, v in result.items() if k != 'timing_medians'}))
+     else:

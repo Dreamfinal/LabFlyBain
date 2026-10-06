@@ -1194,3 +1194,25 @@ S80. If this one authorized restart also aborts, preserve it and return for a ne
 decision; do not launch a third stage automatically.
 
 Read [D-090 journal](journal/2026-10-06-d090-owner-rex-s70-whole-stage-restart-authorization.md).
+
+## D-091 — Complete fresh S70 restart; ready for S80 (2026-10-06)
+
+D-091 completes D-090's exactly one authorized fresh whole-stage restart under
+unchanged A5 Protocol V1: 896 locked streams (832 primary
+plus 64 F11 twins), 5 repetitions, two controllers,
+8960 fresh processes, and 4480 pair records. `complete.json`
+exists; structural verification passes and conformance passes 54/54.
+
+D-089 remains audit-only aborted evidence and is excluded from S80. No
+comparative CTQ result, CI, advantage claim, or winner has been computed.
+Timing/cost remains INCONCLUSIVE under frozen `process_time_ns`.
+
+Decision: **S70 — RUNNING -> S80 — ANALYZING**, with
+`S80_analysis_started=false`. Next is fresh Rex/GPT S80 analysis under frozen
+Protocol V1, with F11 regular quality scored once, twins treated as invariance,
+and frozen denominators/CI/safety/advantage gates. No tuning is authorized.
+
+Evidence: [experiments/LAB-001-fly-characterization/manifests/a5-s70-d091/checkpoint.json](experiments/LAB-001-fly-characterization/manifests/a5-s70-d091/checkpoint.json),
+[experiments/LAB-001-fly-characterization/manifests/a5-s70-d091/verification.json](experiments/LAB-001-fly-characterization/manifests/a5-s70-d091/verification.json),
+[experiments/LAB-001-fly-characterization/manifests/a5-s70-d091/conformance.json](experiments/LAB-001-fly-characterization/manifests/a5-s70-d091/conformance.json), and
+[experiments/LAB-001-fly-characterization/manifests/a5-s70-d091/external-artifact-pins.json](experiments/LAB-001-fly-characterization/manifests/a5-s70-d091/external-artifact-pins.json).

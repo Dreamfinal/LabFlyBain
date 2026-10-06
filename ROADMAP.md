@@ -362,19 +362,13 @@ INCONCLUSIVE and no winner exists.
 ### S70 — RUNNING
 Execute the frozen final benchmark.
 
-**Status:** opened by D-088 and begun by D-089 under frozen A5 Protocol V1. The
-single locked stage aborted after 5,039 of 8,960 fresh processes when Fly
-`entry_index=503`, repetition 4, failed in frozen bootstrap verification while
-reading `control/probe-release.json` with Windows `PermissionError 13`, before
-controller import or warmup. `complete.json` is absent; the structural verifier
-and conformance suite did not run. No accepted complete locked evidence exists,
-so canonical state remains **S70 — RUNNING**. D-090 now explicitly authorizes
-one fresh unchanged whole-stage restart from a brand-new external destination;
-the D-089 partial stage remains audit-only failure evidence and is excluded from
-S80. S80 analysis has not started and no winner exists. See the [D-089
-journal](journal/2026-10-06-d089-s70-locked-execution.md), [aborted
-checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s70-d089-aborted/checkpoint.json),
-and [D-090 authorization](journal/2026-10-06-d090-owner-rex-s70-whole-stage-restart-authorization.md).
+**Status:** D-091 completed D-090's one authorized fresh whole-stage restart
+under unchanged A5 Protocol V1. The sealed run contains 896 locked
+streams and 8960 fresh processes; `complete.json` exists,
+structural verification passed, and conformance passed 54/54. Canonical state is
+now **S80 — ANALYZING** and S80 analysis has not started. See the [D-091
+journal](journal/2026-10-06-d091-authorized-s70-fresh-execution.md) and
+[experiments/LAB-001-fly-characterization/manifests/a5-s70-d091/checkpoint.json](experiments/LAB-001-fly-characterization/manifests/a5-s70-d091/checkpoint.json).
 
 ### S80 — ANALYZING
 Analyze results; do not retune to make a preferred system look better.
@@ -398,7 +392,8 @@ Canonical repository:
 - Local: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 
 Current state:
-- **S70 — RUNNING / D-089 aborted at 5,039/8,960; D-090 authorizes one fresh whole-stage restart under unchanged frozen sources; S80 remains closed**;
+- **S80 — ANALYZING / D-091 fresh S70 restart complete; 896 streams and 8,960 fresh processes verified; S80 analysis has not started**;
+- **D-091 complete-run journal and checkpoint:** [journal](journal/2026-10-06-d091-authorized-s70-fresh-execution.md), [checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s70-d091/checkpoint.json);
 - **D-089 aborted-run journal and checkpoint:** [journal](journal/2026-10-06-d089-s70-locked-execution.md), [checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s70-d089-aborted/checkpoint.json);
 - **A5 Habituation/Re-novelty is the sole active protocol/experiment**;
 - its approved pair is A5-Fly-AL2020-PN24-V1 vs A5-Code-Adaptive24-V1;
