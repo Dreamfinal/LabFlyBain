@@ -95,7 +95,86 @@ Experiments should normally distinguish these paths:
 
 A biological solution has no business value merely because it is interesting. If simpler code is cheaper, faster, and at least as good in quality, prefer the simpler system.
 
-## 5. LAB-001 — Fly Characterization Program
+## 5. LAB-002 — Social News Radar (ACTIVE)
+
+### Purpose
+
+LAB-002 is the active newsroom-facing experiment after D-093.
+
+The business problem is simple: social/community streams can produce far more
+activity than an expensive LLM/editor can inspect continuously.
+
+LAB-002 asks whether a cheap stream-first radar can watch that activity and route
+only the topics that deserve expensive semantic investigation.
+
+North Star:
+
+> **Minimize downstream LLM workload while preserving story recall.**
+
+Target architecture:
+
+```text
+social/community stream
+        ↓
+cheap shared normalization / exact-repost dedup
+        ↓
+cheap shared topic/cluster construction
+        ↓
+shared numeric topic signal
+        ↓
+Code / Fly / optional frozen Code+Fly radar
+        ↓
+small shortlist
+        ↓
+LLM/editor investigates, verifies, decides and writes
+```
+
+Fly is not expected to understand prose or write news. Its candidate role is a
+cheap temporal attention controller: habituate to repeated activity, react to
+new/change/re-emergent signal, and decide where expensive reasoning should look.
+
+### Primary business result
+
+The primary result is a **Story Recall vs LLM Workload** tradeoff.
+
+LAB-002 should answer questions such as:
+- at 95% / 98% story recall, what fraction of clusters still need LLM review?
+- how many downstream tokens/calls are avoided versus Route-All?
+- how quickly is a real story surfaced after social signal begins?
+- how much useless escalation/bursting reaches the LLM?
+- does Fly or Code+Fly create a better point than strong Code alone?
+
+A solution that is biologically interesting but does not improve newsroom Cost,
+Time or Quality is not a win.
+
+### Scope rules
+
+- experimental acquisition/reproduction access must cost **$0**;
+- use causal historical evidence only when genuinely reconstructable; otherwise
+  use bounded prospective first-observed capture;
+- no hidden labels/future outcomes may create contestant candidates;
+- do not hide expensive embeddings/LLMs inside the supposedly cheap front end;
+- LLM is downstream/reference, not the mechanism that performs the radar task;
+- start with the smallest credible social/community surface and one cheap cluster
+  path before expanding sources.
+
+Prior D-035/D-036 stream-first research is reusable background, not an active
+protocol or automatically valid 2026 provider selection.
+
+### Current state
+
+**S10 — LAB_READY / protocol unfrozen.**
+
+Current planning artifacts:
+- [S10 Plan V0](experiments/LAB-002-social-news-radar/S10_PLAN_V0.md)
+- [machine-readable plan](experiments/LAB-002-social-news-radar/s10-plan-v0.json)
+- [D-093 decision journal](journal/2026-10-06-d093-archive-a5-open-lab002-social-news-radar.md)
+
+S10 must still freeze the source, causal collection semantics, cheap clustering,
+numeric signal schema, contestants, reference labels, dev/locked split, metrics,
+and numeric continue/kill criteria before S20.
+
+## 6. LAB-001 — Fly Characterization Program (HISTORICAL / A5 ARCHIVED)
 
 ### Purpose
 
@@ -111,15 +190,16 @@ main A5 contestant or another active test at D-073.
 
 ### Arena A — Characterization
 
-D-083 current scope: **A5 Habituation/Re-novelty is the sole active experiment**,
-canonical **S60 — BENCHMARK_READY**, under frozen A5_PROTOCOL_V1. D-077/D-078
-Code remains immutable; D-079 qualified/froze reproducible PN24 Fly on dev only.
-D-080 independently accepted the D-079 Fly freeze; D-082 validated D-081's
-15.625ms local process-CPU timing diagnosis and applied frozen Section 9's
-INCONCLUSIVE handling. D-083 records the owner's business-priority replan:
-**timer resolution is not a stop-work gate**. Seconds-class full wall time remains
-operationally interesting, while unresolved fine CPU timing cannot support a
-speed/cost advantage. D-084 completes the dev-only shared fair-input, conformance and measurement harness. The final acceptance shape is 336 dev streams, 5 fresh repetitions and 2 frozen controllers = 3,360 fresh controller processes; 688,128 quality rows counted once; 3,440,640 warm-up-discarded rows; 3,440,640 quality-verification rows; 240 F11 regular/jitter checks; and 169,370 UNKNOWN no-update rows. No locked benchmark or comparative result exists.
+A5 Habituation/Re-novelty completed its frozen lifecycle through D-092 and is
+archived by D-093. The locked result found no declared Fly quality or cost
+advantage under A5 Protocol V1. Fly did demonstrate the intended habituation and
+long-gap recovery dynamics, but its higher transient request burden reduced
+deadline delivery under the A5 4/64 scheduler. Formal CPU cost remained
+INCONCLUSIVE. A5 must not be retuned after this result.
+
+D-091 is the accepted complete locked benchmark and D-092 is the accepted
+analysis. See current_state.md and the D-092/D-093 journals for the final
+disposition.
 
 Program backlog hypotheses include:
 - weak temporal signal accumulation;
@@ -194,7 +274,7 @@ Current frozen protocol and background/deferred plans:
 - Characterization Plan v1: experiments/LAB-001-fly-characterization/CHARACTERIZATION_PLAN_V1.md
 - Dedup / Novelty Plan v1: experiments/LAB-001-fly-characterization/DEDUP_NOVELTY_PLAN_V1.md
 
-## 6. Paused angle-generation development route
+## 7. Paused angle-generation development route
 
 D-063–D-069 Raw EventGraph/AtomicFact angle work is preserved as historical
 development, not the active next action.
@@ -214,14 +294,14 @@ D-070 pauses:
 - structural drop-one work;
 - full 686 angle replay.
 
-The paused route can be reopened only by an owner decision after characterization
-clarifies where Fly should sit in the newsroom architecture.
+The paused route can be reopened only by an owner decision after the active
+Social News Radar work clarifies where structured extraction belongs in the newsroom architecture.
 
-## 7. Longer-term path if the research succeeds
+## 8. Longer-term path if the research succeeds
 
 ### Phase A — Newsroom pre-filter pilot
 
-Integrate the winning LAB-001 mechanism before the editor/reasoning layer:
+Integrate the winning LAB-002 radar mechanism before the editor/reasoning layer:
 
 ```text
 stream collectors
@@ -266,7 +346,7 @@ If filtering saves material budget, test spending that budget on:
 
 The intended business win is not only cheaper production. It may be **equal or lower cost while moving Quality upward**.
 
-## 8. Project success and failure
+## 9. Project success and failure
 
 ### Research success can mean
 
@@ -284,7 +364,7 @@ Stop or archive the fly path if:
 
 Negative evidence is valuable: this project is an R&D decision tool, not a demonstration that must prove FlyBrain wins.
 
-## 9. Roadmap by state
+## 10. Roadmap by state
 
 The canonical execution state machine is in `STATE_MACHINE.md`. This section explains the business meaning of each step.
 
@@ -296,164 +376,113 @@ Create repository/lab shell.
 ### S10 — LAB_READY
 Design the experiment before implementation.
 
-Must lock:
-- LAB-001 hypothesis;
-- input schema;
-- dataset and provenance plan;
-- event labels / ground truth;
-- competitor definitions;
-- Cost–Time–Quality metrics;
-- fairness/leakage rules;
-- dev/tuning/holdout split;
-- numeric go/no-go criteria.
+**LAB-002 status: ACTIVE.** Protocol is unfrozen.
 
-**Status:** A5 S10 exit completed at **D-073** by owner-approved exact protocol
-freeze. D-073 advanced A5 to S20; after D-075 the canonical state is S30.
-Dedup is planned/deferred and
-unfrozen, not simultaneously active S10; reopening requires fresh S10 protocol
-work. Angle work and Luna remain paused; historical qualified bundles and Supply
-archive remain preserved. Freeze alone is not a benchmark or reproducibility result.
+Before S10 exit, freeze:
+- selected $0 reproducible social/community source surface;
+- causal collection/replay semantics;
+- cheap topic/cluster unit;
+- shared numeric topic-signal schema;
+- Code/Fly/(optional hybrid) contestant definitions;
+- blind hidden reference labels/adjudication;
+- development and locked time split;
+- Story Recall vs LLM Workload metrics;
+- numeric continuation and kill criteria.
+
+Planning source:
+[LAB-002 S10 Plan V0](experiments/LAB-002-social-news-radar/S10_PLAN_V0.md).
 
 ### S20 — EXPERIMENT_LOCKED
-Protocol is frozen. Build data/harness exactly to the protocol.
+After Protocol V1 freezes, implement and seal acquisition, clustering, signal
+materialization and hidden-label infrastructure exactly to that contract.
 
-**Status:** **completed for frozen A5 Protocol V1 at D-075**. D-074 built the
-deterministic generator/schema/materialization and two identical sealed builds:
-312 dev/832 locked primary runs plus 24/64 F11 jitter twins. D-075 independently
-revalidated the sealed data, exact regeneration, protocol/runtime/source pins,
-payload boundary and allowed-prefix target consistency, satisfying the S20 exit
-gate. No contestant/calibration/benchmark has run.
-Historical Phase-A S20 under D-040/D-041 and its v3.1 GDELT materialization remain
-history, not the A5 dataset or main contestant. Prospective HN/social work is deferred.
+**LAB-002 status: NOT STARTED.**
 
 ### S30 — DATA_READY
-Dataset, labels, temporal ordering, and split integrity are validated.
+Validate chronology, source coverage, cluster quality, reference labels,
+dev/locked separation and leakage boundaries.
 
-**Status:** **completed for A5 Protocol V1 at D-076**. Independent final labels,
-128-known-OBS stable-context eligibility, materiality/raw-loss accounting, UNKNOWN
-history, family/gap/twin weighting, minimum evidence and dev/locked split integrity
-all pass on both sealed D-074 builds with byte-identical S30 outputs.
+**LAB-002 status: NOT STARTED.**
 
 ### S40 — BASELINES_READY
-Build/freeze strong Code and LLM baselines first. The fly system must beat a serious alternative, not a weak strawman.
+Implement/calibrate/freeze strong Code Radar on development data only.
 
-**Status:** **completed for A5 Protocol V1 at D-077**. One isolated dev-only
-32-config Code cycle selected/froze CALIBRATION_QUALIFIED config 21; two selected
-replays and numeric/resource checks pass. S40 exit is reproducible/frozen Code;
-Luna remains paused. See D-077 checkpoint and journal.
+**LAB-002 status: NOT STARTED.**
 
 ### S50 — FLY_READY
-Implement the selected fly/connectome path and freeze encoding/parameters without touching holdout outcomes.
+Implement/map/calibrate/freeze Fly Radar on development data only.
 
-**Status:** completed D-079: exact PN24, .05/.01,KC OFF,one isolated dev threshold
-cycle,CALIBRATION_QUALIFIED and two semantically verified frozen replays.
+**LAB-002 status: NOT STARTED.**
 
 ### S60 — BENCHMARK_READY
-Prove all systems receive fair inputs and all Cost/Time/Quality instrumentation is working.
+If Code+Fly is retained, freeze its deterministic hybrid rule. Prove every radar
+receives equivalent causal topic signals and that workload/time/cost measurement
+is ready.
 
-**Status:** completed at D-088. Independent Rex/GPT review accepts D-087 as
-the certifying S60 replacement: the D-085 clean-start chronology is independently
-reconstructed, the unchanged D-084 full verifier passes again, fresh conformance
-passes 54/54, and frozen/locked boundaries remain unchanged. Canonical state
-transitions **S60 -> S70**. D-084 Final3 remains rejected historical mechanics
-evidence; D-087 is the accepted certifying run. Fine CPU timing/cost remains
-INCONCLUSIVE and no winner exists.
+**LAB-002 status: NOT STARTED.**
 
 ### S70 — RUNNING
-Execute the frozen final benchmark.
+Run the frozen locked chronological social replay/collection evaluation exactly
+under the frozen protocol.
 
-**Status:** D-091 completed D-090's one authorized fresh whole-stage restart
-under unchanged A5 Protocol V1. The sealed run contains 896 locked
-streams and 8960 fresh processes; `complete.json` exists,
-structural verification passed, and conformance passed 54/54. D-092 has now
-completed the frozen S80 analysis and advanced canonical state to **S90 — DECISION**.
-See the [D-091 journal](journal/2026-10-06-d091-authorized-s70-fresh-execution.md) and
-[experiments/LAB-001-fly-characterization/manifests/a5-s70-d091/checkpoint.json](experiments/LAB-001-fly-characterization/manifests/a5-s70-d091/checkpoint.json).
+**LAB-002 status: NOT STARTED.**
 
 ### S80 — ANALYZING
-Analyze results; do not retune to make a preferred system look better.
+Calculate the predeclared Story Recall, LLM Workload/Token Reduction,
+Time-to-Route, waste, clustering and resource results. No retuning.
 
-**Status:** completed at D-092 using only accepted D-091 locked evidence and frozen D-076 labels. Both controllers pass safety, but Fly fails the declared quality-advantage gate: recall and stable false-request rate tie, while deadline delivery is lower (Fly 0.9330 vs Code 0.9955; Fly-minus-Code 95% CI [-0.0729,-0.0506]). CPU cost remains INCONCLUSIVE. No subgroup advantage passes. Canonical state advances to **S90 — DECISION**.
+**LAB-002 status: NOT STARTED.**
 
 ### S90 — DECISION
-Apply the frozen evidence rather than extending A5 after seeing results:
-- if Code matches/dominates Fly on usable quality, time and resources, **park A5** and record the negative result; Protocol V1 may motivate A2 fixed attention-budget only as a new fair protocol;
-- if Fly passes a declared non-dominated advantage gate, record the bounded regime and decide whether a next lab is justified;
-- redesign, Code+Fly complementarity, semantic dedup, KC routing or other new hypotheses require a new versioned protocol;
-- consider a limited newsroom shadow pilot only when the preceding evidence justifies it.
+Choose newsroom pilot, new-version redesign, or stop from the frozen evidence.
+
+A Fly path continues only if it produces a useful non-dominated point or
+complementarity versus strong Code. If Code is sufficient, prefer Code.
+
+**LAB-002 status: NOT STARTED.**
 
 ### S99 — ARCHIVED
 Preserve final evidence and decisions.
 
-## 10. Current position
+**Historical A5 status:** archived by D-093 after D-092 found no declared Fly
+quality/cost advantage under A5 Protocol V1. A5 is immutable history, not active
+LAB-002 evidence.
 
-The lab infrastructure and D-063–D-069 angle-development evidence are preserved.
+## 11. Current position
 
 Canonical repository:
 - GitHub: Dreamfinal/LabFlyBain
 - Local: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 
 Current state:
-- **S90 — DECISION / D-092 S80 analysis complete; no declared Fly quality or cost advantage; recommendation is park A5 without retuning**;
-- **D-092 analysis:** [journal](journal/2026-10-06-d092-s80-locked-analysis.md), [checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s80-d092/checkpoint.json);
-- **D-091 complete-run journal and checkpoint:** [journal](journal/2026-10-06-d091-authorized-s70-fresh-execution.md), [checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s70-d091/checkpoint.json);
-- **D-089 aborted-run journal and checkpoint:** [journal](journal/2026-10-06-d089-s70-locked-execution.md), [checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s70-d089-aborted/checkpoint.json);
-- **A5 Habituation/Re-novelty is the sole active protocol/experiment**;
-- its approved pair is A5-Fly-AL2020-PN24-V1 vs A5-Code-Adaptive24-V1;
-  A5-Engineered is not a contestant; LPLC2 v3.1 is not main A5-Fly;
-- Arena B Dedup/Novelty is planned/deferred + unfrozen, with no active state;
-  reopening requires new protocol work from canonical S10;
-- other characterization hypotheses remain backlog;
-- **Luna is paused and not a contestant**;
-- D-063–D-069 angle generation is paused. The >=687 usable-angle target remains
-  unresolved business history and is not a D-070 success metric;
-- D-068 Workforce and D-069 Product bundles remain immutable historical assets;
-- no third scope, mechanism layer, structural drop-one or 686 angle replay is
-  active;
-- Supply WIP discovered during replan is preserved on branch
-  archive/d069-supply-scope-wip-pre-d070, commit d65216c;
-- D-084 Final3 remains rejected historical mechanics evidence under D-085;
-  D-087 is the accepted S60 certifying replacement; D-091 is the accepted
-  complete locked benchmark; D-092 finds no declared Fly quality/cost advantage.
+- **LAB-002 Social News Radar / S10 — LAB_READY / protocol unfrozen**;
+- North Star: **minimize downstream LLM workload while preserving story recall**;
+- experimental source access/reproduction must cost **$0**;
+- primary decision surface: **Story Recall vs LLM Workload**;
+- planned radar contestants: strong Code, Fly, and an optional deterministic
+  Code+Fly hybrid frozen before locked evaluation;
+- Route-All → LLM is the workload/cost reference, not a radar contestant;
+- no source, clustering method, signal schema, reference taxonomy, threshold or
+  numeric win gate is frozen yet;
+- A5 is archived at S99 by D-093 and must not be retuned;
+- A5's useful carry-forward evidence is that PN24 shows habituation/recovery,
+  while transient request burden can matter even when stable false requests are 0;
+- D-063–D-069 angle-generation work and older market-loom protocols remain
+  historical/reusable background, not active execution paths.
 
-Read current_state.md,
-journal/2026-10-06-d092-s80-locked-analysis.md,
-experiments/LAB-001-fly-characterization/manifests/a5-s80-d092/checkpoint.json,
-journal/2026-10-06-d091-authorized-s70-fresh-execution.md,
-experiments/LAB-001-fly-characterization/manifests/a5-s70-d091/checkpoint.json,
-journal/2026-10-06-d088-independent-d087-s60-exit-pass.md,
-experiments/LAB-001-fly-characterization/manifests/a5-s60-d087-review-d088/checkpoint.json,
-journal/2026-10-06-d087-lean-corrective-s60-replacement.md,
-experiments/LAB-001-fly-characterization/manifests/a5-s60-d087/checkpoint.json,
-journal/2026-10-06-d086-owner-lean-s60-to-s90-replan.md,
-journal/2026-10-05-d085-independent-d084-s60-exit-review.md,
-experiments/LAB-001-fly-characterization/manifests/a5-s60-d084-review-d085/checkpoint.json,
-journal/2026-10-05-d083-owner-s60-business-priority-replan.md,
-experiments/LAB-001-fly-characterization/manifests/a5-s60-d083/checkpoint.json,
-journal/2026-10-05-d082-independent-d081-s60-review.md,
-experiments/LAB-001-fly-characterization/manifests/a5-s60-d081-review-d082/checkpoint.json,
-journal/2026-10-05-d081-a5-s60-timing-blocker.md,
-experiments/LAB-001-fly-characterization/manifests/a5-s60-d081/checkpoint.json,
-journal/2026-10-05-d080-independent-d079-fly-review.md,
-experiments/LAB-001-fly-characterization/manifests/a5-s50-d079-review-d080/checkpoint.json,
-journal/2026-10-05-d079-a5-s50-fly-baseline-freeze.md,
-experiments/LAB-001-fly-characterization/manifests/a5-s50-d079/checkpoint.json,
-journal/2026-10-05-d078-independent-d077-code-review.md,
-experiments/LAB-001-fly-characterization/manifests/a5-s40-d077-review-d078/checkpoint.json,
-journal/2026-10-05-d077-a5-s40-code-baseline-freeze.md,
-experiments/LAB-001-fly-characterization/manifests/a5-s40-d077/checkpoint.json,
-journal/2026-10-05-d076-a5-s30-data-validation-s40-transition.md,
-journal/2026-10-05-d075-a5-s20-independent-audit-s30-transition.md,
-journal/2026-10-05-d074-a5-s20-data-materialization.md,
-journal/2026-10-05-d073-a5-protocol-v1-freeze.md and
-experiments/LAB-001-fly-characterization/manifests/a5-protocol-v1-freeze.json,
-then the exact pinned D-072 content. D-070 plans are background/deferred history.
+Read in this order:
+1. `current_state.md`
+2. `experiments/LAB-002-social-news-radar/S10_PLAN_V0.md`
+3. `journal/2026-10-06-d093-archive-a5-open-lab002-social-news-radar.md`
+4. `experiments/LAB-002-social-news-radar/manifests/d093-s10-open/checkpoint.json`
+5. `ROADMAP.md`, `STATE_MACHINE.md`, `LAB_CHARTER.md`, `DECISIONS.md`
+6. D-092 A5 result only when historical mechanism evidence is needed.
 
-Historical D-063–D-069 journals, Atomic qualification artifacts, matrix artifacts
-and qualified scope bundles remain available for audit but are not the active
-handoff path.
+Exact next work is bounded fresh-2026 social-source feasibility plus cheap
+topic/cluster and signal-schema design in S10. Do not start S20 or benchmark work
+before LAB-002 Protocol V1 is explicitly frozen.
 
-## 11. Rules for future sessions
+## 12. Rules for future sessions
 
 A new agent should not rely on remembered chat history.
 

@@ -1244,3 +1244,41 @@ quality or cost advantage passed. A new latency/attention experiment, if desired
 must be a separately frozen protocol.
 
 Read [D-092 journal](journal/2026-10-06-d092-s80-locked-analysis.md).
+
+
+## D-093 — Archive A5 and open LAB-002 Social News Radar at S10 (2026-10-06)
+
+**Decision:** Accept the D-092 S90 recommendation. Park A5 without retuning and
+record **A5 S90 -> S99 — ARCHIVED**. Then open the separate
+**LAB-002 Social News Radar** experiment at **S10 — LAB_READY** as the sole active
+canonical experiment.
+
+LAB-002's newsroom question is whether a cheap stream-first social radar can
+reduce downstream LLM/editorial workload while preserving the stories worth
+investigating. Its North Star is **minimize LLM workload while preserving story
+recall**.
+
+The intended path is social/community stream -> cheap shared normalization and
+topic/cluster construction -> shared numeric signal -> Code/Fly/(optional frozen
+Code+Fly) radar -> shortlist -> LLM/editor investigation and writing.
+
+Fly is not a raw-language judge or writer. Route-All->LLM is a downstream
+workload/cost reference, not a radar contestant.
+
+The owner's $0 experimental acquisition/reproduction rule is carried into
+LAB-002. Do not rely on paid APIs, trials, credits, historical add-ons or sales
+evaluation access. Source availability/terms from earlier D-035/D-036 work must
+be freshly verified before selection.
+
+D-093 freezes the business direction only. LAB-002 Protocol V1 is **not frozen**.
+S10 must still freeze the source, causal replay semantics, cheap cluster unit,
+signal schema, contestants, blind reference labels, dev/locked split, Story
+Recall vs LLM Workload metrics and numeric stop criteria.
+
+**Reason:** A5 answered its bounded mechanism question and produced no declared
+Fly advantage. Retuning it would contaminate the locked result. The owner's
+actual business use case is earlier in the newsroom stack: cheaply watching
+social attention and deciding when expensive LLM reasoning should wake up.
+
+Read [D-093 journal](journal/2026-10-06-d093-archive-a5-open-lab002-social-news-radar.md)
+and [LAB-002 S10 Plan V0](experiments/LAB-002-social-news-radar/S10_PLAN_V0.md).

@@ -450,3 +450,46 @@ protocol.
 
 Evidence: [D-092 journal](journal/2026-10-06-d092-s80-locked-analysis.md) and
 [checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s80-d092/checkpoint.json).
+
+
+## LAB-001 / LAB-002 D-093 lifecycle boundary
+
+D-093 consumes the S90 decision opened by D-092.
+
+For **LAB-001 A5 Habituation/Re-novelty**:
+- decision: park without retuning;
+- state transition: **S90 — DECISION -> S99 — ARCHIVED**;
+- final scientific disposition: no declared Fly quality or cost advantage under
+  A5 Protocol V1;
+- A5 evidence remains immutable historical audit material.
+
+D-093 then opens a separate experiment:
+
+**LAB-002 — Social News Radar -> S10 — LAB_READY**
+
+LAB-002 is the sole active canonical experiment. There is no frozen protocol yet.
+
+S10 allows only protocol/source/data/reference/metric design and bounded
+development-only feasibility work. It does not authorize a locked benchmark
+claim.
+
+LAB-002 S10 exit requires explicit freeze of:
+- a $0 reproducible causal social/community source path;
+- topic/cluster construction;
+- shared numeric signal schema;
+- Code/Fly/(optional hybrid) contestant definitions;
+- blind hidden reference labels;
+- development/locked split;
+- Story Recall vs LLM Workload / Time / Cost metrics;
+- numeric continuation and kill criteria.
+
+The generic S40 wording about an LLM baseline does not require an LLM radar
+contestant for LAB-002. Route-All->LLM is the downstream workload/cost reference;
+the radar contestants are the systems frozen by LAB-002 Protocol V1.
+
+No A5 threshold, 4/64 scheduler, F01-F13 task or post-locked retuning carries
+forward automatically.
+
+Evidence:
+[D-093 journal](journal/2026-10-06-d093-archive-a5-open-lab002-social-news-radar.md)
+and [checkpoint](experiments/LAB-002-social-news-radar/manifests/d093-s10-open/checkpoint.json).

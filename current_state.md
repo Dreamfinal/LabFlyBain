@@ -1,11 +1,11 @@
 ---
 schema_version: 1
 lab: LabFlyBain
-active_experiment: LAB-001-A5-habituation-renovelty
-active_protocol: A5_PROTOCOL_V1
-state_id: S90
-state: DECISION
-status: d092_s80_analysis_complete_no_declared_fly_advantage
+active_experiment: LAB-002-social-news-radar
+active_protocol: UNFROZEN_S10
+state_id: S10
+state: LAB_READY
+status: d093_a5_archived_lab002_social_news_radar_open
 last_updated: 2026-10-06
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,81 +13,97 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-D-092 completes reproducible S80 analysis of the accepted D-091 locked stage.
-Canonical state transitions **S80 — ANALYZING -> S90 — DECISION**.
+D-093 records the owner decision to stop forcing A5 after the locked D-092 result
+and redirect the lab to the actual newsroom social-signal use case.
 
-D-089 remains audit-only aborted evidence and its scientific outputs were not
-opened or included. D-092 uses only the complete D-091 stage plus the frozen
-D-076 locked evaluator labels and the predeclared Protocol V1 formulas.
+**A5 Habituation/Re-novelty is archived at S99.** Its frozen result is preserved:
+Fly demonstrates the intended habituation/recovery dynamics but does not pass a
+declared quality or cost advantage under A5 Protocol V1. A5 must not be retuned.
 
-## Locked result
+The sole active canonical experiment is now:
 
-Both controllers pass the frozen controller/attention safety thresholds.
+**LAB-002 — Social News Radar / S10 — LAB_READY**
 
-Primary quality:
-- Code material onset recall = **1.0000**
-- Fly material onset recall = **1.0000**
-- Code deadline delivery recall = **0.995536**
-- Fly deadline delivery recall = **0.933036**
-- Code stable repeat/nuisance request rate = **0.0000**
-- Fly stable repeat/nuisance request rate = **0.0000**
-- both initial recalls = **1.0000**
+LAB-002 is currently **unfrozen**. No source, topic/cluster method, signal schema,
+contestant parameters, labels, threshold, split or numeric win gate has been
+frozen yet.
 
-Fly-minus-Code paired 95% bootstrap:
-- stable-request difference: [0.0000, 0.0000]
-- onset-recall difference: [0.0000, 0.0000]
-- delivery-recall difference: [-0.072917, -0.050595]
+## Business question
 
-Therefore the frozen **quality advantage gate FAILS**. No material-family
-subgroup advantage passes.
+Can a cheap stream-first radar continuously watch social/community activity,
+notice which topics are becoming interesting now, and route only a small
+shortlist to expensive LLM/editorial reasoning without missing stories worth
+investigating?
 
-The quality difference is F10 delivery. Both controllers request all 192/192
-material onsets. Code delivers 186/192 (96.875%); Fly delivers 102/192
-(53.125%). Fly emits many more transient requests, causing more scheduler
-denials under the common 4/64 budget.
+North Star:
 
-## Dynamics and resources
+> **Minimize downstream LLM workload while preserving story recall.**
 
-Fly passes the declared dynamics characterization gates:
-- F01 habituation ratio median = **0.197988** (PASS)
-- F09 g=256 recovery median = **0.936404** (PASS)
+Intended architecture:
 
-Formal CPU cost remains **INCONCLUSIVE** because frozen process_time_ns
-is resolution-limited. No cost/speed advantage may be claimed.
+```text
+social/community stream
+→ cheap shared normalization + exact/repost dedup
+→ cheap shared topic/cluster construction
+→ shared numeric topic signal
+→ Code / Fly / optional frozen Code+Fly radar
+→ ROUTE shortlist
+→ LLM/editor investigates, verifies and writes
+```
 
-Descriptive full-wall medians:
-- Code = **154.183 ms**
-- Fly = **70.082 ms**
+Fly is an attention/signal controller, not a language-understanding or article-
+writing system.
 
-Maximum incremental peak RSS:
-- Code = **6,823,936 bytes**
-- Fly = **6,643,712 bytes**
+## Binding S10 boundaries
 
-These latency/memory observations are operational context, not a declared
-Protocol V1 advantage gate.
+- required experimental acquisition/reproduction access must cost **$0**;
+- do not use a paid API, trial, temporary credit, historical add-on or sales
+  evaluation access;
+- contestant input must be causal; mutable current snapshots are not valid
+  historical replay unless the frozen protocol can reconstruct causal state;
+- no hidden label/future outcome may create/select contestant candidates;
+- do not use an LLM to pre-read every social item and secretly perform the radar;
+- prior D-035/D-036 social/stream-first work is background/reusable research only,
+  not an automatically reactivated protocol or provider choice;
+- LAB-002 must remain small enough to answer the radar question before becoming a
+  production social platform.
 
-F05 and F13 each contain 128 raw material transitions lost by the frozen sensory
-representation; both controllers deliver 0/128 in each. This is a representation
-scope limit, not a controller comparison.
+## Planned comparison
 
-## Main evidence
+Primary radar contestants:
+1. strong bounded Code Radar;
+2. Fly Radar;
+3. deterministic Code+Fly Radar only if frozen before locked evaluation.
 
-- [D-092 S80 journal](journal/2026-10-06-d092-s80-locked-analysis.md)
-- [D-092 analysis](experiments/LAB-001-fly-characterization/manifests/a5-s80-d092/analysis.json)
-- [D-092 validation](experiments/LAB-001-fly-characterization/manifests/a5-s80-d092/validation.json)
-- [D-092 checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s80-d092/checkpoint.json)
-- [D-091 S70 checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s70-d091/checkpoint.json)
-- [A5 Protocol V1](experiments/LAB-001-fly-characterization/A5_PROTOCOL_CANDIDATE_V1.md)
+Route-All → LLM is the workload/cost reference workflow, not a radar contestant.
+
+The primary decision surface will be **Story Recall vs LLM Workload**.
+
+S10 must freeze exact definitions for Story Recall, workload/token reduction,
+Time-to-Route, waste/false escalation, clustering quality, resource cost and
+numeric continuation/kill criteria before S20.
+
+## Main evidence / plan
+
+- [D-093 journal](journal/2026-10-06-d093-archive-a5-open-lab002-social-news-radar.md)
+- [A5 S99 archive checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s99-d093/checkpoint.json)
+- [LAB-002 S10-open checkpoint](experiments/LAB-002-social-news-radar/manifests/d093-s10-open/checkpoint.json)
+- [LAB-002 S10 Plan V0](experiments/LAB-002-social-news-radar/S10_PLAN_V0.md)
+- [LAB-002 machine-readable S10 plan](experiments/LAB-002-social-news-radar/s10-plan-v0.json)
+- [D-092 A5 result](experiments/LAB-001-fly-characterization/manifests/a5-s80-d092/checkpoint.json)
 
 ## Exact next action
 
-Make the S90 continue/redesign/stop decision from frozen evidence.
+Stay in **S10**.
 
-D-092 recommendation: **park A5 without retuning** because no declared Fly
-quality or cost advantage passed. Preserve the positive biological dynamics and
-descriptive latency/memory observations as possible motivation for a separate,
-newly frozen future hypothesis (for example fixed attention-budget/latency), not
-as an A5 win.
+1. Perform a bounded fresh-2026 review of $0, reproducible social/community
+   source options.
+2. Select the smallest credible causal source surface.
+3. Design/test one cheap topic/cluster method using development-only data.
+4. Define the small shared numeric topic-signal schema.
+5. Define blind hidden editorial reference labels/adjudication.
+6. Propose exact numeric Story Recall / LLM Workload continue and kill criteria.
+7. Freeze LAB-002 Protocol V1 only after all S10 exit-gate choices are explicit.
 
-Do not retune A5, add contestants, reinterpret the CPU timer, or promote
-descriptive full-wall/memory differences into a formal superiority claim.
+Do not implement/tune contestants on a locked set and do not claim newsroom
+performance before Protocol V1 is frozen and the later state sequence is run.

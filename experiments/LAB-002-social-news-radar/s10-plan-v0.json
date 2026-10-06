@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "lab": "LabFlyBain",
+  "experiment_id": "LAB-002-social-news-radar",
+  "state_id": "S10",
+  "state": "LAB_READY",
+  "status": "draft_not_frozen",
+  "date": "2026-10-06",
+  "north_star": "Minimize downstream LLM workload while preserving story recall.",
+  "business_question": "Can a cheap stream-first social radar reduce LLM/editorial workload without missing stories worth investigating, and does Fly add value beyond strong Code?",
+  "radar_contestants": [
+    "Code Radar",
+    "Fly Radar",
+    "Code+Fly Radar (optional, freeze before locked evaluation)"
+  ],
+  "downstream_reference": "Route-All -> LLM/editorial AI",
+  "llm_role": "Downstream investigation/verification/writing and/or blind offline reference; never pre-filter every social item for the radar.",
+  "source_policy": {
+    "required_cost_usd": 0,
+    "reproducible_access_required": true,
+    "causal_or_first_observed_timestamp_required": true,
+    "mutable_current_snapshot_not_valid_historical_replay": true,
+    "paid_trial_credit_exception_allowed": false
+  },
+  "s10_must_freeze": [
+    "selected source(s)",
+    "causal collection/replay semantics",
+    "topic/cluster construction",
+    "shared numeric signal schema",
+    "contestants and calibration boundaries",
+    "hidden reference taxonomy/adjudication",
+    "dev/locked split",
+    "Story Recall vs LLM Workload metrics",
+    "numeric continue/kill criteria"
+  ],
+  "primary_metrics": [
+    "Story Recall",
+    "LLM Workload Rate",
+    "LLM Workload Reduction",
+    "LLM Token Reduction",
+    "Time-to-Route",
+    "Waste / false escalation"
+  ],
+  "carry_from_a5": [
+    "dev/locked discipline",
+    "equivalent causal input",
+    "reproducible replay",
+    "strong Code baseline",
+    "negative-result policy",
+    "Fly habituation/recovery as a mechanism candidate"
+  ],
+  "do_not_carry_from_a5": [
+    "F01-F13 as business task",
+    "4/64 scheduler",
+    "A5 thresholds",
+    "A5 advantage gates"
+  ],
+  "exact_next_actions": [
+    "bounded 2026 free-source feasibility review",
+    "select smallest credible causal social/community stream",
+    "design cheap topic/cluster unit and numeric signal schema",
+    "freeze blind reference process and numeric go/no-go criteria",
+    "freeze LAB-002 Protocol V1 before S20"
+  ]
+}

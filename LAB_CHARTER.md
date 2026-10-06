@@ -17,39 +17,47 @@ controller** without unacceptable quality loss?
 FlyBrain is not assumed to understand raw language or to beat Code. A negative
 result is valid.
 
-## D-083 active scope and D-070 planning background
+## Active scope after D-093
 
-**A5 Habituation/Re-novelty is the sole active experiment/protocol** at canonical
-**S60 — BENCHMARK_READY** after D-079 froze reproducible Fly on dev only; D-076
-independent S30 label/split validation remains intact,
-with exact content pinned by the
-[A5 Protocol V1 freeze manifest](experiments/LAB-001-fly-characterization/manifests/a5-protocol-v1-freeze.json).
-Only A5-Fly-AL2020-PN24-V1 versus A5-Code-Adaptive24-V1 is in frozen V1;
-A5-Engineered is not a contestant and LPLC2 v3.1 is not main A5-Fly. Other
-characterization hypotheses below are backlog. No reference/fusion contestant is
-silently added. Protocol freeze alone establishes neither a benchmark result nor local reproduction;
-there is no comparative advantage claim. D-077 Code selected replay reproduction
-is proven on dev only and D-078 independently accepts that freeze. D-079 PN24
-selected dev replay reproduction is proven and D-080 independently accepts that
-freeze. D-082 independently confirms D-081's synthetic process-clock evidence:
-15.625ms effective accounting prevents fine 10ms p99/narrow attribution on this
-host. Frozen Section 9 already calls resolution-limited timing INCONCLUSIVE.
-D-083 records the owner's explicit business priority that this timer limitation
-must not stop the experiment; seconds-class full wall time remains operationally
-interesting. D-084 records completion of the dev-only shared fair-input/conformance/
-measurement harness under unchanged V1; D-085 rejects Final3 on clean-start
-chronology; D-087 supplies a lean replacement run; and D-088 independently
-accepts D-087 as the certifying S60 evidence. Both baselines remain frozen.
-D-091 completed D-090's one authorized fresh whole-stage restart under
-unchanged A5 Protocol V1. The sealed run contains 896 locked streams
-and 8960 fresh processes; `complete.json` exists, structural
-verification passed, and conformance passed 54/54. Canonical state is now
-**S80 — ANALYZING** with S80 analysis not started. No comparative winner exists.
-D-089 remains unchanged audit-only failure evidence and is excluded from S80.
-Read the [D-091 journal](journal/2026-10-06-d091-authorized-s70-fresh-execution.md)
-and [experiments/LAB-001-fly-characterization/manifests/a5-s70-d091/checkpoint.json](experiments/LAB-001-fly-characterization/manifests/a5-s70-d091/checkpoint.json).
+The sole active canonical experiment is **LAB-002 — Social News Radar** at
+**S10 — LAB_READY**. Its protocol is not frozen yet.
 
-### Arena A — Fly Characterization
+The business role is pre-reasoning attention allocation for social/community
+activity:
+
+> watch a large social stream cheaply, notice which topics deserve expensive
+> investigation now, and route only that shortlist to LLM/editorial AI.
+
+North Star:
+
+> **Minimize downstream LLM workload while preserving story recall.**
+
+Fly is not assumed to understand raw language, verify facts, explain causality or
+write articles. The intended path is cheap shared normalization/clustering →
+shared numeric topic signals → Code/Fly/(optional frozen hybrid) radar → LLM/editor.
+
+LAB-002 carries forward the owner's experimental source constraint: acquisition
+and reproduction needed by the experiment must cost **$0**. Paid plans, trials,
+credits, historical add-ons and sales-evaluation access do not qualify.
+
+S10 must freeze the source, causal collection semantics, cheap topic/cluster
+construction, shared signal schema, contestants, blind reference labels,
+dev/locked split, Story Recall vs LLM Workload metrics and numeric stop criteria
+before S20.
+
+A5 Habituation/Re-novelty completed its frozen lifecycle through D-092 and is
+archived at S99 by D-093. A5 showed valid habituation/recovery dynamics but no
+declared Fly quality/cost advantage. It must not be retuned. Its useful mechanism
+evidence may motivate LAB-002 design, but A5 metrics, thresholds, F01-F13 arena
+and 4/64 scheduler do not transfer automatically.
+
+Read:
+- [LAB-002 S10 Plan V0](experiments/LAB-002-social-news-radar/S10_PLAN_V0.md)
+- [D-093 journal](journal/2026-10-06-d093-archive-a5-open-lab002-social-news-radar.md)
+- [D-092 A5 result](journal/2026-10-06-d092-s80-locked-analysis.md)
+
+### Historical Arena A — Fly Characterization
+
 
 Test Code vs Fly on operating regimes that plausibly depend on temporal state and
 attention rather than symbolic language reasoning:
@@ -63,7 +71,7 @@ attention rather than symbolic language reasoning:
 - Code/Fly complementarity;
 - latency and throughput under the same task.
 
-### Arena B — Dedup / Novelty
+### Historical Arena B — Dedup / Novelty
 
 Status: **planned/deferred + unfrozen**, with no active canonical state. Returning
 to Dedup requires an owner decision and new S10 protocol work; it is not active
@@ -78,7 +86,7 @@ decision:
 The arena must distinguish False Suppress from duplicate leakage and must not reduce
 the problem to headline string similarity.
 
-## Competitors during D-070
+## Historical competitors during D-070
 
 - strong bounded **Classical Code** baseline;
 - **Fly / Connectome** controller;
@@ -247,3 +255,21 @@ shared 4/64 scheduler in F10. Formal CPU cost remains INCONCLUSIVE.
 Canonical state is **S90 — DECISION**. A5 must not be retuned after this locked
 result. Any use of the descriptive Fly wall-time/memory signal requires a new
 hypothesis/protocol rather than reinterpretation of A5.
+
+
+## D-093 active Social News Radar boundary
+
+D-093 archives A5 at S99 without retuning and opens LAB-002 Social News Radar at
+S10 as the sole active experiment.
+
+LAB-002 treats Fly as a cheap temporal attention controller over shared numeric
+topic signals. It does not ask Fly to understand prose, verify facts or write
+news. The primary business result is Story Recall versus downstream LLM workload.
+
+The $0 reproducible-source rule remains binding. The radar front end must stay
+cheap; expensive semantic embeddings/LLMs may not be hidden inside preprocessing
+and then credited as Fly/Code savings.
+
+LAB-002 remains unfrozen until S10 explicitly binds source, clustering, signal
+schema, contestants, hidden reference process, splits, metrics and numeric
+go/no-go criteria.
