@@ -424,3 +424,29 @@ safety, and advantage gates. No tuning or protocol change is authorized.
 Evidence: [experiments/LAB-001-fly-characterization/manifests/a5-s70-d091/checkpoint.json](experiments/LAB-001-fly-characterization/manifests/a5-s70-d091/checkpoint.json),
 [experiments/LAB-001-fly-characterization/manifests/a5-s70-d091/verification.json](experiments/LAB-001-fly-characterization/manifests/a5-s70-d091/verification.json), and
 [experiments/LAB-001-fly-characterization/manifests/a5-s70-d091/conformance.json](experiments/LAB-001-fly-characterization/manifests/a5-s70-d091/conformance.json).
+
+
+## LAB-001 D-092 S80 locked analysis complete; S90 transition
+
+D-092 analyzes only the accepted D-091 locked stage and frozen D-076 evaluator
+labels under exact A5 Protocol V1. D-089 aborted scientific outputs remain
+excluded.
+
+Both controllers pass usable safety. Material onset recall is 1.0 for both and
+stable repeat/nuisance request rate is 0 for both, but Fly deadline delivery
+recall is 0.933036 versus Code 0.995536. Fly-minus-Code delivery difference is
+-0.0625 with frozen paired 95% CI [-0.072917,-0.050595]. The declared quality
+advantage gate therefore fails; no material-family subgroup advantage passes.
+
+Fly passes F01 habituation and F09 g=256 recovery characterization gates.
+Formal CPU cost remains INCONCLUSIVE under unchanged resolution-limited
+process_time_ns, so no cost advantage is claimable. Descriptive full-wall and
+memory measurements favor Fly but are not a Protocol V1 superiority gate.
+
+Decision: **S80 — ANALYZING -> S90 — DECISION**. S80 is reproducible and no
+retuning/protocol change occurred. Recommended S90 action is park A5 without
+retuning; any follow-on latency/attention hypothesis requires a new frozen
+protocol.
+
+Evidence: [D-092 journal](journal/2026-10-06-d092-s80-locked-analysis.md) and
+[checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s80-d092/checkpoint.json).

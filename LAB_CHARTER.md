@@ -131,8 +131,9 @@ priority; D-084 completed the dev-only shared harness; D-085 independently
 found a Final3 clean-start ordering blocker; D-087 completed the lean corrective
 replacement; and D-088 independently passed S60 exit. D-091 completed
 D-090's one authorized fresh whole-stage restart under unchanged A5 Protocol V1;
-the sealed run is complete, structural verification and conformance passed 54/54,
-and canonical state is now **S80 — ANALYZING**. S80 analysis has not started.
+the sealed run is complete, structural verification and conformance passed 54/54.
+D-092 completes the frozen S80 analysis and advances the canonical state to
+**S90 — DECISION** with no declared Fly quality or cost advantage.
 
 The A5 protocol freeze locks the following, without rewriting D-072 content:
 - input/schema;
@@ -228,3 +229,21 @@ Therefore D-088 approves **S60 -> S70 — RUNNING**. D-087 is the accepted
 certifying S60 replacement; D-084 Final3 remains rejected historical mechanics
 evidence. **S70 locked execution has NOT yet begun.** No locked outcome or winner
 exists at this transition, and fine CPU timing/cost remains INCONCLUSIVE.
+
+
+## D-092 S80 result boundary
+
+D-092 is the first locked comparative analysis of A5 Protocol V1. It uses only
+the complete D-091 S70 stage and frozen D-076 evaluator labels; D-089 aborted
+scientific outputs remain excluded.
+
+The selected Fly mechanism demonstrates real habituation and long-gap recovery,
+and both contestants meet the frozen usable-safety thresholds. However Fly does
+not pass a declared advantage gate. Stable false-request rate is already zero
+for both contestants, material onset recall is 1.0 for both, and Fly has lower
+deadline delivery because its higher transient request volume saturates the
+shared 4/64 scheduler in F10. Formal CPU cost remains INCONCLUSIVE.
+
+Canonical state is **S90 — DECISION**. A5 must not be retuned after this locked
+result. Any use of the descriptive Fly wall-time/memory signal requires a new
+hypothesis/protocol rather than reinterpretation of A5.

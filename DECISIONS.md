@@ -1216,3 +1216,31 @@ Evidence: [experiments/LAB-001-fly-characterization/manifests/a5-s70-d091/checkp
 [experiments/LAB-001-fly-characterization/manifests/a5-s70-d091/verification.json](experiments/LAB-001-fly-characterization/manifests/a5-s70-d091/verification.json),
 [experiments/LAB-001-fly-characterization/manifests/a5-s70-d091/conformance.json](experiments/LAB-001-fly-characterization/manifests/a5-s70-d091/conformance.json), and
 [experiments/LAB-001-fly-characterization/manifests/a5-s70-d091/external-artifact-pins.json](experiments/LAB-001-fly-characterization/manifests/a5-s70-d091/external-artifact-pins.json).
+
+
+## D-092 — S80 locked analysis: no declared Fly advantage (2026-10-06)
+
+D-092 completes reproducible Cost/Time/Quality analysis of D-091 only; D-089 is
+excluded. Both controllers pass safety. Code and Fly each have 1.0000 material
+onset recall and 0.0000 stable request rate, but deadline delivery is 0.995536
+for Code and 0.933036 for Fly. Fly-minus-Code delivery difference is -0.0625,
+95% CI [-0.072917,-0.050595]. Quality advantage FAILS and no subgroup advantage
+passes.
+
+The difference is concentrated in F10: both request 192/192 onsets, while Code
+delivers 186/192 and Fly 102/192. Fly emits much more transient traffic
+(62,688 primary requests versus 11,925 for Code overall), creating scheduler
+denials under the common 4/64 budget.
+
+Fly still passes the declared F01 habituation and F09 g=256 recovery dynamics
+gates. Fine CPU cost is INCONCLUSIVE under D-083/frozen handling. Full-wall
+median is descriptively 70.082 ms for Fly versus 154.183 ms for Code, and Fly
+has smaller structural memory, but those observations cannot be promoted into a
+formal cost/speed advantage.
+
+Decision: analysis gate is complete and canonical state advances **S80 -> S90**.
+D-092 recommendation is **park A5 without retuning** because no declared Fly
+quality or cost advantage passed. A new latency/attention experiment, if desired,
+must be a separately frozen protocol.
+
+Read [D-092 journal](journal/2026-10-06-d092-s80-locked-analysis.md).

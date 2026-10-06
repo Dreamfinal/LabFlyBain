@@ -365,13 +365,15 @@ Execute the frozen final benchmark.
 **Status:** D-091 completed D-090's one authorized fresh whole-stage restart
 under unchanged A5 Protocol V1. The sealed run contains 896 locked
 streams and 8960 fresh processes; `complete.json` exists,
-structural verification passed, and conformance passed 54/54. Canonical state is
-now **S80 — ANALYZING** and S80 analysis has not started. See the [D-091
-journal](journal/2026-10-06-d091-authorized-s70-fresh-execution.md) and
+structural verification passed, and conformance passed 54/54. D-092 has now
+completed the frozen S80 analysis and advanced canonical state to **S90 — DECISION**.
+See the [D-091 journal](journal/2026-10-06-d091-authorized-s70-fresh-execution.md) and
 [experiments/LAB-001-fly-characterization/manifests/a5-s70-d091/checkpoint.json](experiments/LAB-001-fly-characterization/manifests/a5-s70-d091/checkpoint.json).
 
 ### S80 — ANALYZING
 Analyze results; do not retune to make a preferred system look better.
+
+**Status:** completed at D-092 using only accepted D-091 locked evidence and frozen D-076 labels. Both controllers pass safety, but Fly fails the declared quality-advantage gate: recall and stable false-request rate tie, while deadline delivery is lower (Fly 0.9330 vs Code 0.9955; Fly-minus-Code 95% CI [-0.0729,-0.0506]). CPU cost remains INCONCLUSIVE. No subgroup advantage passes. Canonical state advances to **S90 — DECISION**.
 
 ### S90 — DECISION
 Apply the frozen evidence rather than extending A5 after seeing results:
@@ -392,7 +394,8 @@ Canonical repository:
 - Local: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 
 Current state:
-- **S80 — ANALYZING / D-091 fresh S70 restart complete; 896 streams and 8,960 fresh processes verified; S80 analysis has not started**;
+- **S90 — DECISION / D-092 S80 analysis complete; no declared Fly quality or cost advantage; recommendation is park A5 without retuning**;
+- **D-092 analysis:** [journal](journal/2026-10-06-d092-s80-locked-analysis.md), [checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s80-d092/checkpoint.json);
 - **D-091 complete-run journal and checkpoint:** [journal](journal/2026-10-06-d091-authorized-s70-fresh-execution.md), [checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s70-d091/checkpoint.json);
 - **D-089 aborted-run journal and checkpoint:** [journal](journal/2026-10-06-d089-s70-locked-execution.md), [checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s70-d089-aborted/checkpoint.json);
 - **A5 Habituation/Re-novelty is the sole active protocol/experiment**;
@@ -409,13 +412,15 @@ Current state:
   active;
 - Supply WIP discovered during replan is preserved on branch
   archive/d069-supply-scope-wip-pre-d070, commit d65216c;
-- D-084 shared-harness dev completion remains mechanics evidence, but D-085
-  rejects Final3 as the certifying S60 run because Final2 SID/profile cleanup
-  occurred after Final3 began; no locked characterization benchmark or
-  comparative advantage claim exists; PN24 selected dev replay reproducibility
-  remains proven at D-079.
+- D-084 Final3 remains rejected historical mechanics evidence under D-085;
+  D-087 is the accepted S60 certifying replacement; D-091 is the accepted
+  complete locked benchmark; D-092 finds no declared Fly quality/cost advantage.
 
 Read current_state.md,
+journal/2026-10-06-d092-s80-locked-analysis.md,
+experiments/LAB-001-fly-characterization/manifests/a5-s80-d092/checkpoint.json,
+journal/2026-10-06-d091-authorized-s70-fresh-execution.md,
+experiments/LAB-001-fly-characterization/manifests/a5-s70-d091/checkpoint.json,
 journal/2026-10-06-d088-independent-d087-s60-exit-pass.md,
 experiments/LAB-001-fly-characterization/manifests/a5-s60-d087-review-d088/checkpoint.json,
 journal/2026-10-06-d087-lean-corrective-s60-replacement.md,

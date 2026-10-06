@@ -3,9 +3,9 @@ schema_version: 1
 lab: LabFlyBain
 active_experiment: LAB-001-A5-habituation-renovelty
 active_protocol: A5_PROTOCOL_V1
-state_id: S80
-state: ANALYZING
-status: d091_s70_locked_execution_complete_ready_for_s80
+state_id: S90
+state: DECISION
+status: d092_s80_analysis_complete_no_declared_fly_advantage
 last_updated: 2026-10-06
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,40 +13,81 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-D-091 completed the one fresh S70 whole-stage restart authorized by D-090 under
-unchanged A5 Protocol V1. The sealed run contains 896 locked streams
-(832 primary plus 64 F11 jitter twins), 5
-repetitions, two frozen controllers, 8960 fresh processes, and
-4480 pair records. `complete.json` exists, the structural verifier is
-PASS, and the existing conformance suite passes 54/54.
+D-092 completes reproducible S80 analysis of the accepted D-091 locked stage.
+Canonical state transitions **S80 — ANALYZING -> S90 — DECISION**.
 
-The main raw stage is external:
-`C:\Users\Topkisser\Desktop\Top_Team4_ZeroFootprint_DesktopBridge_v2\workspaces\LabFlyBain-72eb84f3ee\artifacts\a5-s70-d091-locked`.
-Complete raw results and manifests are preserved: 135,033 files,
-5,374,295,250 bytes, with an opaque SHA-256 catalog. Read the
-[D-091 journal](journal/2026-10-06-d091-authorized-s70-fresh-execution.md),
-[checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s70-d091/checkpoint.json),
-[verification](experiments/LAB-001-fly-characterization/manifests/a5-s70-d091/verification.json),
-[conformance](experiments/LAB-001-fly-characterization/manifests/a5-s70-d091/conformance.json), and
-[raw catalog/receipt pins](experiments/LAB-001-fly-characterization/manifests/a5-s70-d091/external-artifact-pins.json).
-[D-090 authorization](journal/2026-10-06-d090-owner-rex-s70-whole-stage-restart-authorization.md)
-is consumed once; no third stage or individual-child retry was launched.
-[D-089](experiments/LAB-001-fly-characterization/manifests/a5-s70-d089-aborted/checkpoint.json)
-remains unchanged audit-only aborted evidence and is excluded from S80. Its
-scientific outputs were not opened, resumed, merged, selected, or scored.
+D-089 remains audit-only aborted evidence and its scientific outputs were not
+opened or included. D-092 uses only the complete D-091 stage plus the frozen
+D-076 locked evaluator labels and the predeclared Protocol V1 formulas.
 
-Frozen Protocol V1, Code/Fly sources/configs/thresholds, dataset/labels,
-ordering/scheduler/worker/launcher, runtime, metrics and budgets are unchanged.
+## Locked result
 
-The sealed clean-start ordering passed with a 23.5780381-second receipt-to-first-process gap. Fine CPU timing/cost remains **INCONCLUSIVE** under frozen
-`process_time_ns`; no comparative result, confidence interval, or winner has
-been computed. `S80_analysis_started` remains false.
+Both controllers pass the frozen controller/attention safety thresholds.
+
+Primary quality:
+- Code material onset recall = **1.0000**
+- Fly material onset recall = **1.0000**
+- Code deadline delivery recall = **0.995536**
+- Fly deadline delivery recall = **0.933036**
+- Code stable repeat/nuisance request rate = **0.0000**
+- Fly stable repeat/nuisance request rate = **0.0000**
+- both initial recalls = **1.0000**
+
+Fly-minus-Code paired 95% bootstrap:
+- stable-request difference: [0.0000, 0.0000]
+- onset-recall difference: [0.0000, 0.0000]
+- delivery-recall difference: [-0.072917, -0.050595]
+
+Therefore the frozen **quality advantage gate FAILS**. No material-family
+subgroup advantage passes.
+
+The quality difference is F10 delivery. Both controllers request all 192/192
+material onsets. Code delivers 186/192 (96.875%); Fly delivers 102/192
+(53.125%). Fly emits many more transient requests, causing more scheduler
+denials under the common 4/64 budget.
+
+## Dynamics and resources
+
+Fly passes the declared dynamics characterization gates:
+- F01 habituation ratio median = **0.197988** (PASS)
+- F09 g=256 recovery median = **0.936404** (PASS)
+
+Formal CPU cost remains **INCONCLUSIVE** because frozen process_time_ns
+is resolution-limited. No cost/speed advantage may be claimed.
+
+Descriptive full-wall medians:
+- Code = **154.183 ms**
+- Fly = **70.082 ms**
+
+Maximum incremental peak RSS:
+- Code = **6,823,936 bytes**
+- Fly = **6,643,712 bytes**
+
+These latency/memory observations are operational context, not a declared
+Protocol V1 advantage gate.
+
+F05 and F13 each contain 128 raw material transitions lost by the frozen sensory
+representation; both controllers deliver 0/128 in each. This is a representation
+scope limit, not a controller comparison.
+
+## Main evidence
+
+- [D-092 S80 journal](journal/2026-10-06-d092-s80-locked-analysis.md)
+- [D-092 analysis](experiments/LAB-001-fly-characterization/manifests/a5-s80-d092/analysis.json)
+- [D-092 validation](experiments/LAB-001-fly-characterization/manifests/a5-s80-d092/validation.json)
+- [D-092 checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s80-d092/checkpoint.json)
+- [D-091 S70 checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s70-d091/checkpoint.json)
+- [A5 Protocol V1](experiments/LAB-001-fly-characterization/A5_PROTOCOL_CANDIDATE_V1.md)
 
 ## Exact next action
 
-Stop Codex execution and hand the complete sealed D-091 evidence to a fresh
-Rex/GPT S80 analysis session.
-Pair controllers by frozen run identity, score F11 regular quality once, treat
-twins as invariance checks, and apply frozen denominators, CI, safety, and
-advantage gates. No tuning or protocol change is authorized. Codex stops before
-S80 analysis.
+Make the S90 continue/redesign/stop decision from frozen evidence.
+
+D-092 recommendation: **park A5 without retuning** because no declared Fly
+quality or cost advantage passed. Preserve the positive biological dynamics and
+descriptive latency/memory observations as possible motivation for a separate,
+newly frozen future hypothesis (for example fixed attention-budget/latency), not
+as an A5 win.
+
+Do not retune A5, add contestants, reinterpret the CPU timer, or promote
+descriptive full-wall/memory differences into a formal superiority claim.
