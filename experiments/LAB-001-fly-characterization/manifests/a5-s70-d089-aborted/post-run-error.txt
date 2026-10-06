@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\Topkisser\Desktop\Top_Team4_ZeroFootprint_DesktopBridge_v2\workspaces\LabFlyBain-72eb84f3ee\artifacts\d089-post.py", line 28, in <module>
+    assert code.value == 0 and (ART / 'a5-s70-d089-locked/complete.json').is_file()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "C:\Users\Topkisser\Desktop\Top_Team4_ZeroFootprint_DesktopBridge_v2\workspaces\LabFlyBain-72eb84f3ee\artifacts\d089-s70.py", line 111, in <module>
+    main(sys.argv[1])
+    ~~~~^^^^^^^^^^^^^
+  File "C:\Users\Topkisser\Desktop\Top_Team4_ZeroFootprint_DesktopBridge_v2\workspaces\LabFlyBain-72eb84f3ee\artifacts\d089-s70.py", line 101, in main
+    load_bound(BROKER, broker_source, 'd089_broker')['run'](STAGE)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain\scripts\a5_s60\a5_s60_benchmark.py", line 250, in run
+    wait_release(container, task, stage, destination, launch_probes, controls)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain\scripts\a5_s60\a5_s60_benchmark.py", line 52, in wait_release
+    assert released and code.value == 0, (stage, code.value)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (WindowsPath('C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-72eb84f3ee/artifacts/a5-s70-d089-locked/p-657925dde9fd4d8387f6a5bc4c559bc8'), 1)

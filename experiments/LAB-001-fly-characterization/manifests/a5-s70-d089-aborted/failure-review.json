@@ -1,0 +1,82 @@
+{
+  "provenance": {
+    "role": "investigator",
+    "review_scope": "read-only bounded failure review; no source, ACL, runtime, process, or configuration changes",
+    "review_date": "2026-10-06"
+  },
+  "failure": {
+    "stage": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\a5-s70-d089-locked\\p-657925dde9fd4d8387f6a5bc4c559bc8",
+    "controller": "Fly",
+    "entry_index": 503,
+    "repetition": 4,
+    "broker_exit_code": 1,
+    "progress_before_abort": {
+      "completed": 5039,
+      "controller": "Code",
+      "entry_index": 503,
+      "repetition": 4,
+      "total": 8960
+    },
+    "child_error": "PermissionError: [Errno 13] Permission denied opening control/probe-release.json",
+    "child_error_path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\a5-s70-d089-locked\\p-657925dde9fd4d8387f6a5bc4c559bc8\\out\\error.txt",
+    "child_error_source": "a5_s50_probe.py line 69; worker calls verify(root) at line 25 before contestant/controller import",
+    "broker_failure_source": "a5_s60_benchmark.py line 52 wait_release assertion (stage, 1)"
+  },
+  "control_file": {
+    "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\a5-s70-d089-locked\\p-657925dde9fd4d8387f6a5bc4c559bc8\\control\\probe-release.json",
+    "length_bytes": 83,
+    "attributes": "Archive",
+    "creation": "2026-10-06T11:29:16.5000550+07:00",
+    "last_write": "2026-10-06T11:29:16.5010638+07:00",
+    "error_file_last_write": "2026-10-06T11:29:16.6223160+07:00",
+    "owner": "DESKTOP-I68MNGE\\\\Topkisser",
+    "sddl": "O:S-1-5-21-2539150011-844300212-3598324120-1001G:S-1-5-21-2539150011-844300212-3598324120-513D:AI(A;ID;0x1200a9;;;S-1-5-21-2539150011-844300212-3598324120-1003)(A;ID;FA;;;SY)(A;ID;FA;;;BA)(A;ID;FA;;;S-1-5-21-2539150011-844300212-3598324120-1001)",
+    "post_abort_host_read_open": "success"
+  },
+  "adjacent_success": {
+    "stage": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\a5-s70-d089-locked\\p-fcc12348c30d45fba1d0894cdd1b39a8",
+    "control_file_length_bytes": 83,
+    "control_file_creation": "2026-10-06T11:27:08.0367843+07:00",
+    "control_file_last_write": "2026-10-06T11:27:08.0367843+07:00",
+    "control_file_attributes": "Archive",
+    "control_file_sddl": "same as failed control file",
+    "probe_ready_length_bytes": 4,
+    "error_file_present": false
+  },
+  "cleanup_observations": {
+    "live_d089_broker_or_worker_processes": "none found after abort",
+    "appcontainer_registry_matches": "none found for LabFlyBain or D077 under HKCU AppContainer registry path",
+    "localappdata_profile_matches": "none found for LabFlyBain or D077",
+    "failed_stage_output_files": [
+      "probe-ready.json",
+      "error.txt"
+    ],
+    "failed_stage_has_numeric_or_outcome_data": false
+  },
+  "event_log_observations": {
+    "system": "Event 10016 DCOM warnings with the same AppContainer SID occurred during both adjacent successful window (8 events, 11:27:00-11:27:20) and failure window (11 events, 11:29:00-11:29:20); recurring and nondiscriminating",
+    "application": "no matching events",
+    "security": "no matching events"
+  },
+  "assessment": {
+    "failure_phase": "before warmup/numeric adapter execution; metadata probe boundary",
+    "isolation_leak": "not evidenced",
+    "persistent_acl_defect": "not supported by post-abort metadata; failed and adjacent successful control files have identical ACL/attributes, and failed file is host-readable after abort",
+    "unresolved_cause": "transient sharing/availability versus AppContainer ACL propagation or token availability; artifacts do not distinguish these mechanisms",
+    "existing_failure_semantics": "whole-stage abort on nonzero child; no skipped updates or valid completion",
+    "restart_semantics": "no automatic continuation/resume/restart path documented or found; explicit unchanged whole-stage restart authorization remains required"
+  },
+  "source_evidence": [
+    "scripts/a5_s60/a5_s60_benchmark.py lines 44-75: wait_release aborts on child nonzero and line 57 states no skipped updates or continuation",
+    "scripts/a5_s50/a5_s50_checkpoint.py lines 217-223: revoke probe-config, write release.tmp, os.replace to probe-release.json",
+    "scripts/a5_s50/a5_s50_windows.py lines 96-109 and 159-163: stage-local grant/revoke and profile deletion",
+    "experiments/LAB-001-fly-characterization/A5_S60_SHARED_HARNESS_V1.md lines 37-40: stalled child aborts entire stage",
+    "current_state.md lines 102-105: preserve the in-progress D-089 raw stage and do not restart or duplicate it"
+  ],
+  "constraints_observed": [
+    "No source, ACL, runtime, affinity, priority, process, or configuration changes",
+    "No controller/probe rerun or restart",
+    "No locked input, quality, replay, timing, or numeric outcome content read",
+    "No new acceptance requirement or scientific interpretation added"
+  ]
+}

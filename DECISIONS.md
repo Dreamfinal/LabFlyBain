@@ -1132,3 +1132,42 @@ tuning or protocol extension is authorized.
 
 Read [D-088 journal](journal/2026-10-06-d088-independent-d087-s60-exit-pass.md)
 and [review checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s60-d087-review-d088/checkpoint.json).
+
+## D-089 — Frozen S70 locked stage aborted; preserve partial evidence (2026-10-06)
+
+The authorized frozen S70 execution began in a new external stage. Native Codex
+filesystem/terminal/git tooling was used under the owner's tooling clarification.
+Only host state/split/count/provenance bindings were applied externally to the
+accepted harness. Original protocol, contestants/configs/thresholds, worker,
+scheduler, metrics, `process_time_ns`, native launcher and runtime pins remain
+unchanged. Warmup and frozen ordering/repetition rules are preserved.
+
+The stage completed 5,039 successful process records of the required 8,960.
+Fly entry 503, repetition 4, then exited 1 before controller import or warmup:
+the frozen bootstrap could not read `control/probe-release.json`
+(`PermissionError 13`). The broker aborted the entire stage, exit 1.
+`complete.json` is absent; full structural verification and post-run conformance
+were not invoked. No complete-run PASS or S70 exit is claimed.
+
+The bounded read-only investigation establishes a mechanical metadata-read
+availability failure, with unresolved transient cause. No leak is evidenced;
+post-abort checks found no live broker/workers or matching inspected container
+profile entries. Post-abort ACLs cannot establish the permission state at failure.
+All raw files and ancillary receipts are retained and hash-pinned. Partial output
+is excluded from accepted completed-run evidence and is not merged or resumed.
+
+Decision: **remain S70 — RUNNING, aborted/incomplete**. S70 locked execution
+began; no accepted complete locked evidence exists and S80 is not opened. No
+winner, quality, CI, safety/advantage or timing/cost analysis occurred. D-087
+remains accepted certifying S60 evidence; D-084 Final3 remains rejected.
+
+The frozen broker defines whole-stage abort, without continuation/skipped
+updates, and no documented automatic restart. The owner's requirement to follow
+frozen failure/restart semantics does not supply an explicit fresh-run policy.
+Codex therefore preserves the failure checkpoint and requests an owner/Rex
+decision on an unchanged whole-stage restart, rather than silently adding retries
+or starting another stage. No mechanical repair is authorized here. This is
+an authorization boundary for this incident, not a new scientific assurance gate.
+
+Evidence: [D-089 journal](journal/2026-10-06-d089-s70-locked-execution.md) and
+[aborted checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s70-d089-aborted/checkpoint.json).

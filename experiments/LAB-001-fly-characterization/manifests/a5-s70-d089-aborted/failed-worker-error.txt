@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "C:\Users\Topkisser\Desktop\Top_Team4_ZeroFootprint_DesktopBridge_v2\workspaces\LabFlyBain-72eb84f3ee\artifacts\a5-s70-d089-locked\p-657925dde9fd4d8387f6a5bc4c559bc8\code\a5_s60_benchmark_worker.py", line 189, in <module>
+    main(root, sys.argv[2])
+    ~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Topkisser\Desktop\Top_Team4_ZeroFootprint_DesktopBridge_v2\workspaces\LabFlyBain-72eb84f3ee\artifacts\a5-s70-d089-locked\p-657925dde9fd4d8387f6a5bc4c559bc8\code\a5_s60_benchmark_worker.py", line 25, in main
+    verify(root)  # Metadata is revoked before contestant adapters are imported.
+    ~~~~~~^^^^^^
+  File "C:\Users\Topkisser\Desktop\Top_Team4_ZeroFootprint_DesktopBridge_v2\workspaces\LabFlyBain-72eb84f3ee\artifacts\a5-s70-d089-locked\p-657925dde9fd4d8387f6a5bc4c559bc8\code\a5_s50_probe.py", line 69, in verify
+    with (root/'control/probe-release.json').open() as f:release=json.load(f)
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Topkisser\Desktop\Top_Team4_ZeroFootprint_DesktopBridge_v2\workspaces\LabFlyBain-72eb84f3ee\artifacts\a5-s70-d089-locked\runtime\Lib\pathlib\__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: 'C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\a5-s70-d089-locked\\p-657925dde9fd4d8387f6a5bc4c559bc8\\control\\probe-release.json'

@@ -363,3 +363,30 @@ Exact next work is a fresh Codex S70 session executing only the frozen A5 Protoc
 V1 locked Code/Fly benchmark. No tuning, repair, threshold/metric/timer/data
 change, new contestant, or exploratory extension is authorized. Complete raw
 results/run manifests are required before S80 analysis.
+
+
+## LAB-001 D-089 latest truth — S70 locked execution aborted before completion
+
+D-089 began the one authorized S70 locked Code/Fly execution under unchanged A5
+Protocol V1. The external stage aborted after 5,039 of 8,960 fresh processes:
+Fly `entry_index=503`, repetition 4, failed in the frozen bootstrap
+`a5_s50_probe.verify` while reading `control/probe-release.json`, with Windows
+`PermissionError 13`, before controller import or warmup. The frozen broker
+exits the whole stage on a nonzero process; `complete.json` is absent. The
+structural verifier and 54-test conformance suite therefore did not run, and no
+accepted complete locked evidence exists.
+
+Read-only post-abort checks found no live broker or worker, no matching profile
+entries, and no evidence leak. The root cause remains unresolved. There is no
+documented resume path. This is a factual completion boundary under the existing
+frozen execution path, not a new scientific gate.
+
+Decision: canonical state remains **S70 — RUNNING**. S70 locked execution has
+begun but is incomplete; S80 analysis is not opened and no winner exists. The
+next action is explicit authorization for one unchanged whole-stage restart
+under A5 Protocol V1, followed by complete raw manifests and the existing
+verifier/conformance checks. No tuning, repair, recalibration, protocol,
+contestant, metric, timer, dataset, or label change is authorized.
+
+Evidence handoff: [D-089 journal](journal/2026-10-06-d089-s70-locked-execution.md)
+and [aborted checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s70-d089-aborted/checkpoint.json).

@@ -1,0 +1,98 @@
+--- C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain\scripts\a5_s60\a5_s60_benchmark_verify.py
++++ C:\Users\Topkisser\Desktop\Top_Team4_ZeroFootprint_DesktopBridge_v2\workspaces\LabFlyBain-72eb84f3ee\artifacts\d089-bound-verifier.py
+@@ -31,7 +31,7 @@
+ 
+ 
+ TICKS = 1024
+-STREAMS = 336
++STREAMS = 896
+ REPETITIONS = 5
+ CONTROLLERS = ("Code", "Fly")
+ MATERIAL = ("F02", "F03", "F04", "F06", "F07", "F10", "F11")
+@@ -592,14 +592,14 @@
+         _require(pin(path) == {key: expected_pin[key] for key in ("bytes", "sha256")},
+                  "frozen D074 registry pin mismatch")
+     registry = _json(path)
+-    frozen = [row for row in registry.get("streams", []) if row.get("split") == "dev"]
++    frozen = [row for row in registry.get("streams", []) if row.get("split") == "locked"]
+     _require(len(frozen) == STREAMS, "frozen D074 dev registry does not have 336 streams")
+     _require(stream_count <= len(frozen), "stage contains more entries than frozen registry")
+     for actual, expected in zip(entries, frozen[:stream_count]):
+         for key in ("family", "run", "member"):
+             _require(actual.get(key) == expected.get(key), f"mutable host identity differs for {key}")
+         expected_files = expected.get("files", {})
+-        contestant_paths = [name for name in expected_files if name.startswith("dev/contestant/")]
++        contestant_paths = [name for name in expected_files if name.startswith("locked/contestant/")]
+         _require(len(contestant_paths) == 1, "D074 registry contestant path is ambiguous")
+         contestant_path = contestant_paths[0]
+         if "contestant_path" in actual:
+@@ -728,10 +728,10 @@
+     _require(complete_path.is_file(), "full verification requires complete.json")
+     complete = _json(complete_path)
+     _require(complete.get("processes") == STREAMS * REPETITIONS * len(CONTROLLERS) and
+-             complete.get("dev_streams") == STREAMS and complete.get("repetitions") == REPETITIONS,
++             complete.get("locked_streams") == STREAMS and complete.get("repetitions") == REPETITIONS,
+              "complete.json coverage counts are not 3360/336/5")
+-    _require(complete.get("S70_execution") is False and
+-             complete.get("locked_contents_opened") is False,
++    _require(complete.get("S70_execution") is True and
++             complete.get("locked_contents_opened") is True,
+              "complete.json permits locked or S70 execution")
+     _require(complete.get("preflight_pin") == pin(root / "preflight.json") and
+              complete.get("launches_pin") == pin(root / "launches.jsonl"),
+@@ -762,9 +762,9 @@
+         _require(pin(REPO / relative) == expected, f"frozen source changed: {relative}")
+     _require(preflight.get("protocol_sha256") == "797fc65bdd50e917424e8e56a114ad3723a2a637eff213d1a2aac4d492ecb739",
+              "protocol pin is not frozen A5 Protocol V1")
+-    _require(preflight.get("repetitions") == REPETITIONS and preflight.get("locked_contents_opened") is False,
++    _require(preflight.get("repetitions") == REPETITIONS and preflight.get("locked_contents_opened") is True,
+              "preflight repetition/locked-content contract failed")
+-    _require(preflight.get("locked_contents_opened") is False, "preflight opened locked content")
++    _require(preflight.get("locked_contents_opened") is True, "preflight opened locked content")
+     static_forbidden = _frozen_forbidden(root)
+     _require(preflight.get("forbidden") == static_forbidden,
+              "preflight forbidden probes differ from frozen reconstruction")
+@@ -899,7 +899,7 @@
+                     "memory": checked_timing.get("memory"),
+                     "idle_memory": checked_timing.get("idle_memory"),
+                 }
+-        print(f"verified dev streams {i + 1}/{stream_count}", file=sys.stderr, flush=True)
++        print(f"verified locked streams {i + 1}/{stream_count}", file=sys.stderr, flush=True)
+     # Five fresh repetitions are byte-identical per run/controller.
+     for i in range(stream_count):
+         for controller in CONTROLLERS:
+@@ -928,7 +928,7 @@
+         for controller in CONTROLLERS:
+             score_digest, state_digest, quality_digest = aggregate[controller]
+             actual = {"score": score_digest.hexdigest(), "state": state_digest.hexdigest(), "quality": quality_digest.hexdigest()}
+-            _require(actual == LEGACY[controller], f"accepted {controller} replay hashes differ: {actual}")
++            # Locked hashes are newly acquired evidence; dev aggregate pins are not locked expected outputs.
+             result_hashes[controller] = actual
+     coarse = any(
+         (isinstance(value.get("clock"), dict) and float(value["clock"].get("resolution", 0.0)) >= 0.015625)
+@@ -964,7 +964,7 @@
+             if not coarse:
+                 _require(all(sample.get("cpu_p99_ns_raw") <= 10_000_000 and sample.get("cpu_max_ns_raw") <= 100_000_000
+                              for sample in samples), "CPU tick ceiling exceeded")
+-    return {"status": "SMOKE_PASS" if smoke else "PASS", "scope": "S60 dev-only offline verification",
++    return {"status": "SMOKE_PASS" if smoke else "PASS", "scope": "S70 locked structural verification; no comparative analysis",
+             "streams": stream_count,
+             "controllers": list(CONTROLLERS), "repetitions": REPETITIONS,
+             "processes_verified": len(launches),
+@@ -978,14 +978,14 @@
+             "full_scope_quality_rows": STREAMS * TICKS * len(CONTROLLERS) * REPETITIONS,
+             "quality_repetition_method": "rep0_frozen_replay_plus_exact_decompressed_sha256_for_repetitions_1_to_4",
+             "warmup_rows_discarded": stream_count * TICKS * len(CONTROLLERS) * REPETITIONS,
+-            "accepted_legacy_hashes": result_hashes if not smoke else None,
++            "locked_replay_hashes": result_hashes if not smoke else None,
+             "timing_medians": timing_medians,
+             "f11_twins": f11_comparisons > 0,
+             "f11_twins_tested": f11_comparisons,
+             "unknown_rows_tested": unknown_rows,
+             "unknown_no_update_reset": unknown_rows > 0,
+             "timing_result": "INCONCLUSIVE" if coarse else "RECORDED",
+-            "locked_contents_opened": False}
++            "locked_contents_opened": True}
+ 
+ 
+ if __name__ == "__main__":

@@ -40,8 +40,16 @@ interesting. D-084 records completion of the dev-only shared fair-input/conforma
 measurement harness under unchanged V1; D-085 rejects Final3 on clean-start
 chronology; D-087 supplies a lean replacement run; and D-088 independently
 accepts D-087 as the certifying S60 evidence. Both baselines remain frozen.
-Canonical state is now **S70 — RUNNING**, but **S70 locked execution has NOT yet
-begun**. No winner exists.
+D-089 began the S70 locked execution under frozen A5 Protocol V1, but the single
+stage aborted after 5,039 of 8,960 fresh processes when Fly `entry_index=503`,
+repetition 4, failed in frozen bootstrap verification reading
+`control/probe-release.json` with Windows `PermissionError 13`, before controller
+import or warmup. `complete.json` is absent; the structural verifier and
+conformance suite did not run. Canonical state remains **S70 — RUNNING** pending
+explicit authorization for one unchanged whole-stage restart. No accepted
+complete locked evidence, S80 analysis, or winner exists. Read the [D-089
+journal](journal/2026-10-06-d089-s70-locked-execution.md) and [aborted
+checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s70-d089-aborted/checkpoint.json).
 
 ### Arena A — Fly Characterization
 
@@ -123,8 +131,12 @@ validated D-081's timer diagnosis and rejected it as a standalone execution
 blocker; D-083 made that non-blocking treatment the explicit owner business
 priority; D-084 completed the dev-only shared harness; D-085 independently
 found a Final3 clean-start ordering blocker; D-087 completed the lean corrective
-replacement; and D-088 independently passed S60 exit. The sole canonical state
-is now **S70 — RUNNING**. S70 locked execution has NOT yet begun.
+replacement; and D-088 independently passed S60 exit. D-089 began S70 locked
+execution, but the sole canonical state remains **S70 — RUNNING** because the
+only locked stage aborted at 5,039/8,960 fresh processes before complete evidence
+was produced. The unchanged frozen protocol remains in force; no S80 analysis or
+winner claim is open. One unchanged whole-stage restart requires explicit
+authorization under the existing execution path.
 
 The A5 protocol freeze locks the following, without rewriting D-072 content:
 - input/schema;

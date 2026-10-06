@@ -5,7 +5,7 @@ active_experiment: LAB-001-A5-habituation-renovelty
 active_protocol: A5_PROTOCOL_V1
 state_id: S70
 state: RUNNING
-status: d088_independent_s60_exit_pass_s70_open_not_started
+status: d089_s70_locked_stage_aborted_incomplete
 last_updated: 2026-10-06
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -15,8 +15,18 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 D-088 independently reviews D-087 and records **S60 exit PASS**. Canonical
 state transitions to **S70 — RUNNING**. This review opens the locked benchmark
-state but does not execute it: **S70 locked execution has NOT yet begun**.
+state but does not execute it: **S70 locked execution had NOT begun at D-088**.
 Locked Code/Fly contents/outcomes remain unopened in D-088 and no winner exists.
+
+**D-089 S70 locked execution began, then the entire stage aborted.** The external stage is
+`C:\Users\Topkisser\Desktop\Top_Team4_ZeroFootprint_DesktopBridge_v2\workspaces\LabFlyBain-72eb84f3ee\artifacts\a5-s70-d089-locked`.
+Expected accounting is 896 streams x 5 repetitions x 2 controllers = 8,960
+fresh processes. Only 5,039 successful process records were completed. The next
+Fly process failed in the frozen isolation bootstrap before controller import or
+warmup while reading `control/probe-release.json` (PermissionError 13).
+Broker exit was 1; `complete.json` is absent. Full structural verification and
+the post-run conformance suite did not run. This partial stage is retained but
+is not accepted S70 evidence and cannot open S80. No outcome analysis occurred.
 
 The D-085 clean-start chronology defect now has replacement evidence:
 Final2 profile/mapping absent; zero Final2 SID matches on its entire owned tree
@@ -72,6 +82,11 @@ this does not retroactively accept Final3.
 
 ## Main evidence
 
+- [D-089 aborted S70 journal](journal/2026-10-06-d089-s70-locked-execution.md)
+- [D-089 aborted checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s70-d089-aborted/checkpoint.json)
+- [D-089 raw catalog and receipt pins](experiments/LAB-001-fly-characterization/manifests/a5-s70-d089-aborted/external-artifact-pins.json)
+- [D-089 bounded failure review](experiments/LAB-001-fly-characterization/manifests/a5-s70-d089-aborted/failure-review.json)
+- [D-089 actual provenance clarification](experiments/LAB-001-fly-characterization/manifests/a5-s70-d089-aborted/provenance-clarification.json)
 - [D-088 independent exit review](journal/2026-10-06-d088-independent-d087-s60-exit-pass.md)
 - [D-088 review checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s60-d087-review-d088/checkpoint.json)
 - [D-087 corrective journal](journal/2026-10-06-d087-lean-corrective-s60-replacement.md)
@@ -93,8 +108,13 @@ Raw replacement stage:
 
 ## Exact next action
 
-Start a **new Codex S70 execution session**. S70 is open, but **locked execution
-has NOT yet begun**.
+Preserve the aborted D-089 raw stage and review its pinned failure checkpoint.
+The frozen harness aborts the entire stage on a nonzero child and defines no
+automatic resume/restart path. Obtain explicit owner/Rex authorization for a
+fresh whole-stage execution under the unchanged frozen sources. No mechanical
+repair is authorized. Do not resume at the failed entry, merge
+partial output into a new run, add retries, or change scientific behavior.
+S70 remains incomplete; do not transition to or perform S80 analysis.
 
 Execute only the frozen locked Code/Fly benchmark exactly under A5 Protocol V1.
 Do not tune, repair, recalibrate, rebuild thresholds, change metrics/timer/data,

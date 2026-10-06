@@ -362,7 +362,16 @@ INCONCLUSIVE and no winner exists.
 ### S70 — RUNNING
 Execute the frozen final benchmark.
 
-**Status:** opened by D-088 independent S60 exit PASS. **S70 locked execution has NOT yet begun.** Exact next work is one fresh Codex S70 execution session using the frozen A5 Protocol V1 with no tuning or protocol changes.
+**Status:** opened by D-088 and begun by D-089 under frozen A5 Protocol V1. The
+single locked stage aborted after 5,039 of 8,960 fresh processes when Fly
+`entry_index=503`, repetition 4, failed in frozen bootstrap verification while
+reading `control/probe-release.json` with Windows `PermissionError 13`, before
+controller import or warmup. `complete.json` is absent; the structural verifier
+and conformance suite did not run. No accepted complete locked evidence exists,
+so canonical state remains **S70 — RUNNING** pending explicit authorization for
+one unchanged whole-stage restart. S80 analysis has not started and no winner
+exists. See the [D-089 journal](journal/2026-10-06-d089-s70-locked-execution.md)
+and [D-089 aborted checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s70-d089-aborted/checkpoint.json).
 
 ### S80 — ANALYZING
 Analyze results; do not retune to make a preferred system look better.
@@ -386,7 +395,8 @@ Canonical repository:
 - Local: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 
 Current state:
-- **S70 — RUNNING / D-088 independent S60 exit PASS; D-087 accepted as certifying replacement; locked execution has NOT yet begun**;
+- **S70 — RUNNING / D-089 locked execution began but aborted at 5,039/8,960 fresh processes; complete locked evidence is absent and an unchanged whole-stage restart awaits explicit authorization**;
+- **D-089 aborted-run journal and checkpoint:** [journal](journal/2026-10-06-d089-s70-locked-execution.md), [checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s70-d089-aborted/checkpoint.json);
 - **A5 Habituation/Re-novelty is the sole active protocol/experiment**;
 - its approved pair is A5-Fly-AL2020-PN24-V1 vs A5-Code-Adaptive24-V1;
   A5-Engineered is not a contestant; LPLC2 v3.1 is not main A5-Fly;
