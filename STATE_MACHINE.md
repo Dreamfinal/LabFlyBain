@@ -316,3 +316,26 @@ new dev-only S60 final run from a demonstrably clean pre-launch isolation state,
 followed by full verifier/conformance rerun and a new independent S60 exit
 review. No recalibration, timer substitution, protocol change or contestant
 repair is authorized.
+
+
+## LAB-001 D-086 owner lean S60 exit replan
+
+D-086 does not change the generic S60 exit gate or A5 Protocol V1. It narrows the
+corrective work after D-085 so S60 does not become a new research program.
+
+The only known certifying blocker is the D-085 clean-start chronology defect.
+Before a replacement controller process starts, prove and pin the missing facts:
+Final2 profile/mapping absent, Final2 SID ACL grants zero on its declared owned
+roots, no known Final2 process alive, replacement destination new, and frozen
+pins unchanged. Complete and hash one timestamped clean-start receipt before
+process 1. Then reuse the unchanged D-084 dev harness, full verifier and 54-test
+conformance suite.
+
+Independent review may block S60 exit only for an existing frozen requirement or
+a newly observed empirical violation. Optional new assurance gates, new metrics,
+new timer methods, contestant changes, or a standalone replacement S60 framework
+are outside D-086. If the D-085 defect is closed and the existing S60 requirements
+pass, transition **S60 -> S70**.
+
+S70 then performs the frozen locked execution, S80 performs predeclared analysis,
+and S90 applies the frozen stop/continue rule without post-locked retuning.

@@ -1039,3 +1039,33 @@ dev-only S60 final stage in a new external destination, rerun full verifier plus
 54-test conformance, then request a new independent S60 exit review. Read the
 [D-085 journal](journal/2026-10-05-d085-independent-d084-s60-exit-review.md) and
 [review checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s60-d084-review-d085/checkpoint.json).
+
+
+## D-086 — Owner lean S60-to-S90 replan (2026-10-06)
+
+Owner directs that A5 stop accumulating optional S60 assurance work and move
+as directly as possible toward the locked evidence needed for a business/research
+decision. This is a process replan only; A5 Protocol V1, D-077 Code, D-079 Fly,
+dataset, labels, thresholds, metrics, budgets and `process_time_ns` stay frozen.
+
+D-085's blocker is treated narrowly: Final3 cannot certify S60 because Final2
+SID/profile cleanup occurred after Final3 had begun. The replacement run must add
+only the missing pre-launch proof: frozen pins match; Final2 profile/mapping is
+absent; Final2 SID ACL grants are zero on its declared owned roots; no known
+Final2 process is alive; the replacement destination is new; and one timestamped
+clean-start receipt is completed and hash-pinned before controller process 1.
+
+Then reuse the unchanged D-084 dev harness for 336 x 5 x 2 fresh processes, run
+the existing full offline verifier and 54-test conformance suite, and request one
+independent S60 exit review. A new S60 blocker is valid only if it comes from an
+existing frozen requirement or a newly observed empirical violation; optional
+new gates or a standalone replacement S60 framework are not authorized.
+
+If the D-085 defect is closed and existing S60 requirements pass, transition to
+S70. S70 executes the frozen locked benchmark; S80 analyzes only predeclared
+Cost/Time/Quality gates; S90 applies the frozen stop rule. If Code matches or
+dominates Fly on usable quality, time and resources, park A5 rather than retune
+it. If Fly passes a declared non-dominated advantage gate, record only that
+bounded regime. New hypotheses belong to later versioned protocols.
+
+Read [D-086 journal](journal/2026-10-06-d086-owner-lean-s60-to-s90-replan.md).

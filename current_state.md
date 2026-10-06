@@ -5,17 +5,21 @@ active_experiment: LAB-001-A5-habituation-renovelty
 active_protocol: A5_PROTOCOL_V1
 state_id: S60
 state: BENCHMARK_READY
-status: d085_s60_exit_failed_final3_cleanup_ordering_blocker
-last_updated: 2026-10-05
+status: d086_owner_lean_s60_exit_replan
+last_updated: 2026-10-06
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 ---
 
 # Current state
 
-D-085 independently reviews D-084 and records **S60 exit FAIL**. Canonical state
+D-086 records the owner's lean S60-to-S90 replan after D-085. Canonical state
 remains **S60 — BENCHMARK_READY**. S70 has not started, locked Code/Fly
 controller execution remains closed, and no Code/Fly winner exists.
+
+D-086 does not change A5 Protocol V1 or add a new scientific gate. Its purpose is
+to close only the D-085 clean-start chronology defect with minimal pre-launch
+evidence, rerun the unchanged D-084 dev harness, and move promptly to S70/S80/S90.
 
 The decisive blocker is the interrupted-Final2 cleanup chronology. D-084 states
 that the remaining Final2-owned AppContainer SID grants/profile were cleaned
@@ -53,6 +57,7 @@ resolution is not the D-085 blocker.
 
 ## Main evidence
 
+- [D-086 owner lean S60-to-S90 replan](journal/2026-10-06-d086-owner-lean-s60-to-s90-replan.md)
 - [D-085 independent review journal](journal/2026-10-05-d085-independent-d084-s60-exit-review.md)
 - [D-085 review checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s60-d084-review-d085/checkpoint.json)
 - [D-084 completion journal](journal/2026-10-05-d084-a5-s60-shared-harness-completion.md)
@@ -69,10 +74,18 @@ D-076/D-075/D-074/D-073 plus the literal
 
 ## Exact next action
 
-Run a **new dev-only S60 final stage**, not S70. Before its preflight and first
-controller launch, independently prove and pin that the interrupted Final2 SID
-grants/profile are absent. Use a new external destination, keep Protocol V1 and
-both frozen controllers unchanged, rerun the full offline verifier and 54-test
-conformance suite, then request a new independent S60 exit review.
+Start a **new Codex execution session** for one lean corrective S60 replacement
+run. Before controller process 1, prove only the missing D-085 clean-start facts:
+Final2 profile/mapping absent, Final2 SID ACL grants zero on its declared owned
+roots, no known Final2 process alive, replacement destination new, and frozen
+pins unchanged. Write and hash one timestamped clean-start receipt before launch.
 
-Only a passing S60 exit review may transition to S70 locked paired execution.
+Then run the unchanged D-084 dev harness (336 x 5 x 2), the existing full offline
+verifier, and the existing 54-test conformance suite. No recalibration, new metric,
+new timer, new contestant, or new standalone S60 framework is authorized.
+
+A subsequent independent Rex/GPT review should determine whether the D-085 blocker
+is closed and the existing frozen S60 requirements still pass. If yes, transition
+**S60 -> S70** without adding optional assurance gates. Then execute the frozen
+locked benchmark at S70, analyze only predeclared metrics at S80, and make the
+stop/continue decision at S90.

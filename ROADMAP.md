@@ -351,15 +351,15 @@ cycle,CALIBRATION_QUALIFIED and two semantically verified frozen replays.
 ### S60 — BENCHMARK_READY
 Prove all systems receive fair inputs and all Cost/Time/Quality instrumentation is working.
 
-**Status:** D-085 independently reviews D-084 and **fails S60 exit** on the
-partial-run isolation clean-start gate. Raw timestamps show Final3 started at
-10:22:52 +07:00, while the Final2 SID/profile cleanup script/log/receipt were
-created around 10:48, after at least 1,263 Final3 launches. Current cleanup state
-is clean, but it was not clean before Final3 started as required. Canonical state
-therefore remains S60. Frozen `process_time_ns`, the 10ms p99/100ms ceilings,
-INCONCLUSIVE handling, separate full wall reporting, Protocol V1, and both frozen
-controllers remain unchanged. S70 stays closed pending a new clean dev-only S60
-final run and another independent exit review.
+**Status:** D-086 keeps canonical S60 after D-085's single certifying defect:
+Final3 began before the interrupted Final2 SID/profile cleanup was completed and
+evidenced. The corrective path is deliberately narrow: prove and pin the missing
+clean-start facts before controller process 1, then reuse the unchanged D-084
+dev harness, full verifier and 54-test conformance. Do not create a new S60
+framework or optional assurance gates. Protocol V1, both frozen controllers,
+metrics, budgets and `process_time_ns` remain unchanged. If the D-085 defect is
+closed and the existing S60 requirements pass independent review, transition to
+S70 and proceed directly toward locked results, S80 analysis and S90 decision.
 
 ### S70 — RUNNING
 Execute the frozen final benchmark.
@@ -368,11 +368,11 @@ Execute the frozen final benchmark.
 Analyze results; do not retune to make a preferred system look better.
 
 ### S90 — DECISION
-Choose one:
-- STOP fly research;
-- REDESIGN LAB-001 with justified protocol changes;
-- CONTINUE to LAB-002;
-- begin a limited newsroom production/shadow pilot.
+Apply the frozen evidence rather than extending A5 after seeing results:
+- if Code matches/dominates Fly on usable quality, time and resources, **park A5** and record the negative result; Protocol V1 may motivate A2 fixed attention-budget only as a new fair protocol;
+- if Fly passes a declared non-dominated advantage gate, record the bounded regime and decide whether a next lab is justified;
+- redesign, Code+Fly complementarity, semantic dedup, KC routing or other new hypotheses require a new versioned protocol;
+- consider a limited newsroom shadow pilot only when the preceding evidence justifies it.
 
 ### S99 — ARCHIVED
 Preserve final evidence and decisions.
@@ -386,7 +386,7 @@ Canonical repository:
 - Local: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 
 Current state:
-- **S60 — BENCHMARK_READY / D-085 independent D-084 review FAIL; Final3 isolation clean-start ordering blocker; S70 closed**;
+- **S60 — BENCHMARK_READY / D-086 lean corrective replan; D-085 clean-start ordering blocker remains the only known certifying blocker; S70 closed**;
 - **A5 Habituation/Re-novelty is the sole active protocol/experiment**;
 - its approved pair is A5-Fly-AL2020-PN24-V1 vs A5-Code-Adaptive24-V1;
   A5-Engineered is not a contestant; LPLC2 v3.1 is not main A5-Fly;
@@ -408,6 +408,7 @@ Current state:
   remains proven at D-079.
 
 Read current_state.md,
+journal/2026-10-06-d086-owner-lean-s60-to-s90-replan.md,
 journal/2026-10-05-d085-independent-d084-s60-exit-review.md,
 experiments/LAB-001-fly-characterization/manifests/a5-s60-d084-review-d085/checkpoint.json,
 journal/2026-10-05-d083-owner-s60-business-priority-replan.md,
