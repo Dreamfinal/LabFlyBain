@@ -37,11 +37,11 @@ host. Frozen Section 9 already calls resolution-limited timing INCONCLUSIVE.
 D-083 records the owner's explicit business priority that this timer limitation
 must not stop the experiment; seconds-class full wall time remains operationally
 interesting. D-084 records completion of the dev-only shared fair-input/conformance/
-measurement harness under unchanged V1, but D-085 independently rejects Final3
-as the certifying S60 run because the Final2 SID/profile cleanup occurred after
-Final3 had already started. Both baselines stay frozen; canonical state remains
-S60 — BENCHMARK_READY, and locked controller outcomes stay closed pending a new
-clean dev-only S60 final run and another independent exit review.
+measurement harness under unchanged V1; D-085 rejects Final3 on clean-start
+chronology; D-087 supplies a lean replacement run; and D-088 independently
+accepts D-087 as the certifying S60 evidence. Both baselines remain frozen.
+Canonical state is now **S70 — RUNNING**, but **S70 locked execution has NOT yet
+begun**. No winner exists.
 
 ### Arena A — Fly Characterization
 
@@ -121,9 +121,10 @@ advanced to S50; D-078 independently accepted D-077; D-079 froze reproducible
 Fly and advanced to S60; D-080 independently accepted D-079; D-082 independently
 validated D-081's timer diagnosis and rejected it as a standalone execution
 blocker; D-083 made that non-blocking treatment the explicit owner business
-priority; D-084 completed the dev-only shared harness, and D-085 independently
-found a Final3 isolation clean-start ordering blocker. The sole canonical state
-remains **S60 — BENCHMARK_READY**; S70 remains closed.
+priority; D-084 completed the dev-only shared harness; D-085 independently
+found a Final3 clean-start ordering blocker; D-087 completed the lean corrective
+replacement; and D-088 independently passed S60 exit. The sole canonical state
+is now **S70 — RUNNING**. S70 locked execution has NOT yet begun.
 
 The A5 protocol freeze locks the following, without rewriting D-072 content:
 - input/schema;
@@ -200,3 +201,22 @@ budgets, metrics and `process_time_ns` unchanged. Run a new dev-only S60 final
 stage only after a pinned pre-launch ACL/profile audit proves the stale Final2
 state absent. Then rerun full verification and request a new independent S60
 exit review. S70 remains closed and no Code/Fly winner exists.
+
+
+## D-087 / D-088 S60 closure boundary
+
+D-087 performs the lean corrective replacement required by D-086 without changing
+A5 Protocol V1, the frozen contestants, dataset, labels, thresholds, metrics,
+budgets, timer method, or D-084 harness sources. Its pinned clean-start proof
+precedes controller process 1, the unchanged dev harness completes 3,360 fresh
+processes, the full verifier passes, and conformance is 54/54.
+
+D-088 independently reconstructs the clean-start chronology from raw external
+receipt/pin/preflight/launch evidence, reruns the full verifier and full 54-test
+conformance suite, and confirms frozen/locked-boundary integrity. All three D-086
+review questions pass.
+
+Therefore D-088 approves **S60 -> S70 — RUNNING**. D-087 is the accepted
+certifying S60 replacement; D-084 Final3 remains rejected historical mechanics
+evidence. **S70 locked execution has NOT yet begun.** No locked outcome or winner
+exists at this transition, and fine CPU timing/cost remains INCONCLUSIVE.

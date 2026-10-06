@@ -1103,3 +1103,32 @@ if Code matches/dominates Fly; do not retune to manufacture a Fly win.
 
 Evidence: [D-087 journal](journal/2026-10-06-d087-lean-corrective-s60-replacement.md)
 and [checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s60-d087/checkpoint.json).
+
+
+## D-088 — Independent D-087 S60 exit PASS; open S70 (2026-10-06)
+
+Rex/GPT independently reviewed D-087 commit
+`6efd0f494f25d1d4055c42011ce9098ebe4c724b` under the D-086 lean review rule.
+The D-085 clean-start chronology defect is closed: raw receipt/pin/preflight/
+first-launch evidence proves the clean-start proof was pinned before controller
+process 1 by 34.1236478 seconds. The passing receipt reports Final2 profile/
+mapping absent, zero SID ACL grants across 16,765 paths, 802 historical identities
+checked with zero live identity matches, and no cleanup during the certifying run.
+
+D-088 independently reran the full D-084 verifier against the raw D-087 stage;
+it returns PASS and reproduces the committed 316,789-byte SHA-256
+`5c239d559d49c80d8fa722e604965d76f2f3e7610b69638cd70677a8e21ad4b2`.
+Fresh CPython 3.14.4 conformance passes 54/54. D-086 -> D-087 changes no frozen
+Protocol/Code/Fly/data/metric/harness source, and locked_contents_opened remains
+false. Fine CPU timing/cost stays INCONCLUSIVE.
+
+Decision: **S60 exit PASS; canonical S60 -> S70 — RUNNING.** D-087 is the
+certifying S60 replacement; D-084 Final3 remains rejected historical mechanics
+evidence. **S70 locked execution has NOT yet begun.** No winner exists.
+
+Next: a new Codex S70 session executes only the frozen locked Code/Fly benchmark,
+then hands complete raw results/run manifests to S80 analysis. No post-freeze
+tuning or protocol extension is authorized.
+
+Read [D-088 journal](journal/2026-10-06-d088-independent-d087-s60-exit-pass.md)
+and [review checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s60-d087-review-d088/checkpoint.json).

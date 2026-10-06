@@ -3,9 +3,9 @@ schema_version: 1
 lab: LabFlyBain
 active_experiment: LAB-001-A5-habituation-renovelty
 active_protocol: A5_PROTOCOL_V1
-state_id: S60
-state: BENCHMARK_READY
-status: d087_corrective_s60_complete_pending_independent_exit_review
+state_id: S70
+state: RUNNING
+status: d088_independent_s60_exit_pass_s70_open_not_started
 last_updated: 2026-10-06
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,10 +13,10 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-D-087 completes the owner's D-086 lean corrective S60 replacement run.
-Canonical state remains **S60 — BENCHMARK_READY**. Rex/GPT independent exit
-review is pending. Codex has not approved S60 -> S70; S70 has not started,
-locked Code/Fly contents/outcomes remain closed, and no winner exists.
+D-088 independently reviews D-087 and records **S60 exit PASS**. Canonical
+state transitions to **S70 — RUNNING**. This review opens the locked benchmark
+state but does not execute it: **S70 locked execution has NOT yet begun**.
+Locked Code/Fly contents/outcomes remain unopened in D-088 and no winner exists.
 
 The D-085 clean-start chronology defect now has replacement evidence:
 Final2 profile/mapping absent; zero Final2 SID matches on its entire owned tree
@@ -40,6 +40,14 @@ all six D-077/D-079 legacy hashes exact, 142,797 native ACCESS_DENIED probes,
 240 literal UNKNOWN events and 169,370 tainted suffix no-update rows.
 Fresh CPython 3.14.4 conformance passes **54/54**, with no failures/errors/skips.
 
+D-088 independently reran both checks from the D-087 commit. The fresh full
+verifier again returns PASS and is byte-identical to the D-087 verifier receipt:
+316,789 bytes, SHA-256
+`5c239d559d49c80d8fa722e604965d76f2f3e7610b69638cd70677a8e21ad4b2`.
+The fresh D-088 conformance run again passes **54/54**. Raw first-launch and file
+timestamps independently reproduce the clean-start ordering and 34.1236478-second
+receipt-to-process-1 gap.
+
 Protocol V1 SHA-256 remains
 `797fc65bdd50e917424e8e56a114ad3723a2a637eff213d1a2aac4d492ecb739`.
 Code remains config 21, tuple (0.05,0.10,0.05,0.90,0.50), theta
@@ -59,10 +67,13 @@ times and repeated every clean-start check. No cleanup was needed or performed.
 There was one controller replacement run and no replacement smoke/calibration run.
 
 D-084 Final3 remains retained mechanics evidence, rejected as certifying evidence
-by D-085. D-087 does not retroactively accept Final3 or self-approve S60 exit.
+by D-085. D-088 independently accepts D-087 as the certifying S60 replacement;
+this does not retroactively accept Final3.
 
 ## Main evidence
 
+- [D-088 independent exit review](journal/2026-10-06-d088-independent-d087-s60-exit-pass.md)
+- [D-088 review checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s60-d087-review-d088/checkpoint.json)
 - [D-087 corrective journal](journal/2026-10-06-d087-lean-corrective-s60-replacement.md)
 - [D-087 checkpoint](experiments/LAB-001-fly-characterization/manifests/a5-s60-d087/checkpoint.json)
 - [D-087 clean-start receipt](experiments/LAB-001-fly-characterization/manifests/a5-s60-d087/clean-start.json)
@@ -82,15 +93,14 @@ Raw replacement stage:
 
 ## Exact next action
 
-Fresh **Rex/GPT independent S60 exit review** of the containing D-087 commit:
-(1) confirm D-085 chronology closure, (2) confirm the unchanged full D-084
-harness/verifier/54-test requirements pass, and (3) confirm frozen artifacts and
-locked boundary remain unchanged. Source reuse attestation is root bookkeeping,
-not independent exit approval.
+Start a **new Codex S70 execution session**. S70 is open, but **locked execution
+has NOT yet begun**.
 
-Codex stops at S60. Only a passing independent review may approve **S60 -> S70**.
-Do not add optional assurance gates; a new blocker must be an existing frozen
-requirement or an observed empirical violation. After independent acceptance,
-follow D-086 directly through frozen S70 locked execution, S80 predeclared
-analysis and S90 decision. If Code matches/dominates Fly, preserve the negative
-result and park A5; do not retune to manufacture a Fly win.
+Execute only the frozen locked Code/Fly benchmark exactly under A5 Protocol V1.
+Do not tune, repair, recalibrate, rebuild thresholds, change metrics/timer/data,
+add contestants, or extend the experiment. Preserve complete raw results and run
+manifests, then stop and hand off for S80 analysis.
+
+No winner claim is authorized until the locked results are analyzed under the
+predeclared S80/S90 rules. Fine CPU timing remains INCONCLUSIVE unless the frozen
+method itself yields qualifying evidence; do not substitute a new timer.
