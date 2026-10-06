@@ -1,0 +1,13 @@
+{
+  "additional_concurrent_third_party": "preserved and excluded from staging",
+  "created_utc": "2026-10-06T23:42:13.180225+00:00",
+  "issuer_snapshot_exact": true,
+  "mismatches": 0,
+  "prejudge_mismatches": 0,
+  "prejudge_packet_rubric_helper_pins_checked": 4,
+  "prelabel_source_pins_checked": 28,
+  "protected_initial_untracked_pins_checked": 5,
+  "protected_mismatches": 0,
+  "reproduced_content_output_pins_rechecked": 20,
+  "saved_label_finalization_recomputed_exact": true
+}

@@ -1,0 +1,80 @@
+{
+  "audit_scope": "local external workspace only; no network queries performed for this audit",
+  "body_pin_counts": {
+    "current_body_files_compared": 28,
+    "current_exact_hash_matches": 20,
+    "current_hash_mismatches": 8,
+    "recoverability_limit": "The eight mismatching prelaunch body bytes were not found elsewhere in the external project workspace. They cannot be reconstructed from hashes or parsed manifest fields.",
+    "recoverable_old_hash_matching_copies_found": 0,
+    "unique_snapshot_body_pins": 28
+  },
+  "capture_snapshot_manifest": {
+    "path": "../capture-source-snapshot/issuer-manifest.json",
+    "sha256": "8ad1ca5bc4b7cf8327df9d7d6b482857df3efa629ac71e6fe8a905ee10b3b1c4"
+  },
+  "current_response_directory": "responses/",
+  "interpretation": "The immutable snapshot still retains parsed DNS TXT ownership values and all ownership-check booleans used for selection. Exact prelaunch resolver, DID-document and profile bytes remain for both selected issuers. Exact prelaunch DNS and corporate-root bytes do not remain in the current response directory; the current replacement DNS values still support the same binding checks, but their original bytes are unavailable.",
+  "mismatching_body_files": [
+    "amd_com__dns_txt.body",
+    "apple_com__dns_txt.body",
+    "microsoft_com__corporate_root.body",
+    "microsoft_com__dns_txt.body",
+    "netflix_com__corporate_root.body",
+    "netflix_com__dns_txt.body",
+    "netflix_com__well_known_atproto_did.body",
+    "nvidia_com__dns_txt.body"
+  ],
+  "retained_primary_ownership_proof_bytes": {
+    "microsoft.com": {
+      "current_replacement_bytes": {
+        "microsoft_com__corporate_root.body": "a489e41eb4f85462ec17021ed7e9ce379206dd200442dac7846d962d760ce38b",
+        "microsoft_com__dns_txt.body": "392943549f89ae0a48ada742442ee1094b2de7530e16d743567670c98ed502ce"
+      },
+      "exact_prelaunch_body_hash_retained": [
+        {
+          "body_file": "microsoft_com__resolve_handle.body",
+          "sha256": "ca30f3efcda41f5ba86c07ca739c7d174cea092f095a2da6e4081aab91b7a69e"
+        },
+        {
+          "body_file": "microsoft_com__did_document.body",
+          "sha256": "c20997a4e970cccb55d57afba9ae9d67c6b23d3e92d139c0dd4e7ccea8be0eba"
+        },
+        {
+          "body_file": "microsoft_com__profile_metadata.body",
+          "sha256": "29cf2aefdd1e6e84bc0fca3c4caf2ec87f65777e5262eb264b283d01f0ec6ff3"
+        },
+        {
+          "body_file": "microsoft_com__well_known_atproto_did.body",
+          "sha256": "6769df293e90f9bf5e31c25958f1ea6c3b7715aa49f3176afe7694e324e0e6b1"
+        }
+      ],
+      "prelaunch_corporate_root_body_retained": false,
+      "prelaunch_dns_body_retained": false
+    },
+    "netflix.com": {
+      "current_replacement_bytes": {
+        "netflix_com__corporate_root.body": "a05992cb655bf7984ab5f7a49d4acfacc7df0a00c77b6dba352f17bf70ae2de7",
+        "netflix_com__dns_txt.body": "a6659da58bfb4b252c09cab4fd0f2ebc39fc6122e7a88a3407923bccd3c4064f",
+        "netflix_com__well_known_atproto_did.body": "47955245c0eabf5d02bef85a5a3685f02042758f573f964c05b90b5f8ab452c7"
+      },
+      "exact_prelaunch_body_hash_retained": [
+        {
+          "body_file": "netflix_com__resolve_handle.body",
+          "sha256": "aba5283acb592f2cd1d293a43817ed542ba58be5e2ba9ca0ce7a9be63eff4e5c"
+        },
+        {
+          "body_file": "netflix_com__did_document.body",
+          "sha256": "e7e68f9cbc7c3118d9c1a0df3a5de269ee087dbb039b1b7b53e0ad00e22b619d"
+        },
+        {
+          "body_file": "netflix_com__profile_metadata.body",
+          "sha256": "5173743b14e1838203b2edec48522867a17727fa9a3624a7142ed6d5379af870"
+        }
+      ],
+      "prelaunch_corporate_root_body_retained": false,
+      "prelaunch_dns_body_retained": false,
+      "prelaunch_well_known_body_retained": false
+    }
+  },
+  "schema": "labflybain.d099.prelaunch_evidence_retention.v1"
+}

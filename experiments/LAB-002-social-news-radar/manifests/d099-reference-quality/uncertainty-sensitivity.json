@@ -1,0 +1,10 @@
+{
+  "all_uncertain_as_same_weighted_precision": 0.7241526651216686,
+  "interpretation": "Extreme label sensitivity point estimate only; not a confidence bound or a new scoring rule.",
+  "sample_counts": {
+    "DIFFERENT": 23,
+    "SAME": 16,
+    "UNCERTAIN": 57
+  },
+  "unchanged_proposal": 0.9
+}

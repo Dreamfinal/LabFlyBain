@@ -181,6 +181,32 @@ _BROAD_URL_TAILS = frozenset(
         "videos",
     }
 )
+_DEEP_NAVIGATION_URL_SEGMENTS = frozenset(
+    {
+        "author",
+        "authors",
+        "category",
+        "categories",
+        "channel",
+        "channels",
+        "hashtag",
+        "index",
+        "live",
+        "profile",
+        "profiles",
+        "search",
+        "section",
+        "sections",
+        "station",
+        "stream",
+        "tag",
+        "tags",
+        "topic",
+        "topics",
+        "user",
+        "users",
+    }
+)
 
 
 def normalize_text(value: str | None) -> str:
@@ -227,10 +253,12 @@ def normalize_url(value: str | None) -> str | None:
 def is_specific_url(value: str | None) -> bool:
     """Return whether a canonical URL identifies content narrowly enough to merge.
 
-    Home/root, section/index, profile/channel, search and tag/topic URLs are
-    useful evidence for an audit packet but are too broad to be decisive story
-    anchors.  This deliberately uses URL shape only and never follows links or
-    consults publisher-specific knowledge.
+    Home/root, section/index, profile/channel, search, tag/topic and recurring
+    live/stream/station URLs are useful evidence for an audit packet but are too
+    broad to be decisive story anchors, including when the marker is deep in a
+    path.  The structural Bluesky post URL shape remains decisive.  This uses
+    URL shape only and never follows links or consults publisher-specific
+    knowledge.
     """
 
     canonical = normalize_url(value)
@@ -241,6 +269,16 @@ def is_specific_url(value: str | None) -> bool:
     if not segments:
         return False
     normalized_segments = [segment.rsplit(".", 1)[0] if "." in segment else segment for segment in segments]
+    if (
+        parts.hostname == "bsky.app"
+        and len(normalized_segments) == 4
+        and normalized_segments[0] == "profile"
+        and normalized_segments[2] == "post"
+        and normalized_segments[3]
+    ):
+        return True
+    if any(segment in _DEEP_NAVIGATION_URL_SEGMENTS for segment in normalized_segments):
+        return False
     if len(segments) == 1 and normalized_segments[0] in _BROAD_URL_SEGMENTS:
         return False
     if segments[0] in _BROAD_URL_PREFIXES and len(segments) <= 2:

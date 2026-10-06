@@ -108,6 +108,62 @@ Commit aggregate counts, schemas, manifests, hashes, and code only.
 Global reference-story fragmentation and >=30 ROUTE-story sufficiency require
 independent reference enumeration; the bounded pair diagnostic cannot certify them.
 
+## D-099 reference-volume and joint-quality development block
+
+Read `S10_DECLARATION_D099.md` and `S10_REFERENCE_QUALITY_D099.md` first.
+This does not freeze Protocol V1. Use the D099 checkpoint's source snapshot
+and pinned pre-capture issuer manifest, not an unpinned live identity response.
+The external issuer-provenance script records metadata-only domain/DID ownership;
+network re-resolution may differ and does not reproduce saved evidence bytes.
+
+D099 retains the sealed pre-capture roster and 20 of 28 original response bodies.
+Eight originals were overwritten during a later metadata refresh and are not
+recoverable, including selected-issuer DNS and corporate-root bytes. See the
+checkpoint's provenance-retention receipt. Later replacement responses are
+separately pinned and must never be presented as the original prelaunch bytes.
+This defect limits ownership-evidence reproduction; it does not change the
+sealed author-DID enumeration inputs or restore missing proof bytes.
+
+The fixed new acquisition is 1,200 seconds, 120 seconds excluded warm-up,
+canonical cursor, local receive clock and no scheduled reconnect:
+
+```powershell
+& $python -m labflybain.social_radar.collector --output <NEW_EXTERNAL_CAPTURE> --seconds 1200 --reconnect-every 86400 --retry-backoff 0.2 --max-events 300000 --max-bytes 1000000000 --resume-field cursor --clock-domain received_monotonic_ns
+& $python -m labflybain.social_radar.reference --capture <PINNED_D099_CAPTURE> --issuers <PINNED_PRE_CAPTURE_ISSUER_MANIFEST> --output <NEW_EXTERNAL_REFERENCE> --warmup-seconds 120
+& $python -m labflybain.social_radar.replay --capture <PINNED_D099_CAPTURE> --output <NEW_EXTERNAL_REPLAY> --clock-domain received_monotonic_ns
+& $python -m labflybain.social_radar.joint --capture <PINNED_D099_CAPTURE> --reference <EXTERNAL_REFERENCE> --replay <EXTERNAL_REPLAY> --output <NEW_EXTERNAL_JOINT>
+```
+
+Reference enumeration reads raw envelopes independently of cluster predictions.
+Issuer DID membership supplies all primary English creates/distinct revisions;
+other authors' company-domain links stay residual. Literal/facet/embed extraction
+does not resolve short links. Warm-up primary cards are causal context only.
+The primary denominator retains unrepresented revisions/records; no two-account
+filter removes them. Empty ROUTE/pair denominators are null, never perfect scores.
+
+`joint` uses fixed D099 seeds, fresh scored create pairs, complete primary cards,
+fixed residual cards and sampled causal primary-owned cluster/bucket waste units.
+Its blind packet omits predicted IDs/reasons and membership. Its hidden map and
+all content stay external. Waste snapshots cap the most recent distinct primary
+records at ten and report omissions; complete primary card review is uncapped.
+Native-only activity units are included after causal primary ownership.
+
+Repeat raw replay and reference/joint construction in new output directories.
+Content outputs must match exactly. Pinned saved passes plus semantic identity/
+disagreement adjudication reproduce the aggregate with `joint_finalize`; a new
+model judgment is not guaranteed to reproduce saved labels. The external
+`run-finalize.py` demonstrates strict complete ID validation and explicit
+adjudication. Its source, rubric, packets, saved judgments and timing receipts
+are catalog-pinned; hidden model reasoning is not an archived artifact.
+Actual automated pass wall times include file/tool overhead and are not human
+judge-hours. No contestant or radar waste estimate is made.
+
+No old D095/D097 label scores validate this repair. D099's historical raw volume
+diagnostic is metadata-only, separate from the fresh quality interval. Preserve
+all prior archives. Upstream completeness and fsync/crash durability remain
+unclaimed. The checkpoint stays S10 until a fresh independent review and all
+remaining freeze prerequisites are satisfied.
+
 On Windows, directory-listing Length can remain stale while a writer holds the
 file open. Inspect actual metadata lines or an open file handle before diagnosing
 zero event delivery. D-095 records an unnecessary extra West diagnostic caused

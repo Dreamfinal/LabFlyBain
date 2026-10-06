@@ -1,0 +1,81 @@
+{
+  "base_evidence": {
+    "d097": "experiments/LAB-002-social-news-radar/S10_REPAIR_PROBE_D097.md",
+    "d098": "journal/2026-10-07-d098-independent-d097-review.md",
+    "finding": "D098 found 14 of 16 URL-stratum DIFFERENT pairs sharing bsky.app/hashtag navigation URLs; D097 also observed recurring science/template/hashtag resources and ongoing radio/broadcast station pages, including deep paths, as false URL merges."
+  },
+  "development_block": "D099",
+  "lab": "LAB-002-social-news-radar",
+  "prohibitions": [
+    "No fresh labels, Code Radar, Fly Radar, locked capture, freeze, or S20 transition.",
+    "Do not modify unrelated untracked docs/, translations/, or journal/2026-10-06-s40-b5-technical-vr-smoke.md."
+  ],
+  "rule": {
+    "algorithm": "After normalize_url canonicalization, split and percent-decode URL path segments, case-fold them, and classify the URL as non-decisive when any segment is a known structural navigation or recurring-surface marker. Apply the marker test at any path depth, except the structural bsky.app/profile/<handle>/post/<rkey> post URL shape, which remains decisive.",
+    "example_decisive": [
+      "https://bsky.app/profile/alice.example/post/3kabc"
+    ],
+    "examples_non_decisive": [
+      "https://bsky.app/hashtag/finance",
+      "https://source.example/archive/topic/finance/page/2",
+      "https://source.example/news/search/results?q=market",
+      "https://source.example/profile/alice/posts/2026/10",
+      "https://source.example/radio/station/business/live",
+      "https://source.example/live/stream/index.html"
+    ],
+    "markers": [
+      "author",
+      "authors",
+      "category",
+      "categories",
+      "channel",
+      "channels",
+      "hashtag",
+      "index",
+      "live",
+      "profile",
+      "profiles",
+      "search",
+      "section",
+      "sections",
+      "station",
+      "stream",
+      "tag",
+      "tags",
+      "topic",
+      "topics",
+      "user",
+      "users"
+    ],
+    "metadata_contract": "Canonical normalized URLs remain in parsed records, audit rows, and metadata; only decisive URL-anchor indexing and matching are suppressed.",
+    "name": "deep_navigation_and_recurring_surface_guard"
+  },
+  "schema_version": 1,
+  "scope": {
+    "allowed_change": "Structural URL-shape classification only.",
+    "excluded_change": [
+      "thresholds",
+      "text and lexical rules",
+      "clock and cursor behavior",
+      "story-specific URL hardcoding",
+      "embeddings or LLM preprocessing",
+      "fetching or hydration"
+    ],
+    "files": [
+      "src/labflybain/social_radar/clustering.py",
+      "tests/social_radar/test_clustering.py"
+    ]
+  },
+  "state": "S10_UNFROZEN",
+  "status": "PREDECLARED",
+  "validation": {
+    "receipt": "url-repair-receipt.json",
+    "required_tests": [
+      "Deep navigation URLs are non-decisive and remain retained in metadata.",
+      "bsky.app/hashtag/* URLs do not merge otherwise unrelated records.",
+      "Post-specific URLs remain decisive and merge as before.",
+      "Canonical URL normalization and metadata preservation remain unchanged."
+    ],
+    "suite": "social_radar"
+  }
+}

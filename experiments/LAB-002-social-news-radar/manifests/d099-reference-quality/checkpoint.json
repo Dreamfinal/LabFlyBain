@@ -1,0 +1,438 @@
+{
+  "a5": "S99 unchanged",
+  "artifact_pins": [
+    {
+      "bytes": 2641,
+      "path": ".gitattributes",
+      "sha256": "53c9c39cebe4ba3e54e74e48f84a442b3301901fa83289772b1bd067e9524699"
+    },
+    {
+      "bytes": 3572,
+      "path": "current_state.md",
+      "sha256": "f853f387ed44ad3767f4550b1219d167c943d8a77682cecef9ebe120adeda85a"
+    },
+    {
+      "bytes": 189148,
+      "path": "DECISIONS.md",
+      "sha256": "89ea4e14253c1a610fa1d4de7529ce0f565c6d4be66982829f751f0aa85d2c36"
+    },
+    {
+      "bytes": 2587,
+      "path": "experiments/LAB-002-social-news-radar/manifests/d099-reference-quality/clustering-summary.json",
+      "sha256": "456ffab26068f4ae2e53cca47876192cbd588907498bcf2a401cf199134e86c9"
+    },
+    {
+      "bytes": 39634,
+      "path": "experiments/LAB-002-social-news-radar/manifests/d099-reference-quality/external-catalog.json",
+      "sha256": "55edb366a7e63a9580cfac75e99daa8895af5397e65f90a5216907d1668ec345"
+    },
+    {
+      "bytes": 4179,
+      "path": "experiments/LAB-002-social-news-radar/manifests/d099-reference-quality/final-document-review.json",
+      "sha256": "5df3793503cb9673dfb2564d94cb360e7ffe159d12174331050a3538d3176827"
+    },
+    {
+      "bytes": 1454,
+      "path": "experiments/LAB-002-social-news-radar/manifests/d099-reference-quality/historical-volume-only.json",
+      "sha256": "e04e40ec13511a152596a2f4ac10734f739a184fdef75ae9374cb8105defd5fc"
+    },
+    {
+      "bytes": 4005,
+      "path": "experiments/LAB-002-social-news-radar/manifests/d099-reference-quality/issuer-candidate.json",
+      "sha256": "ecb793de7d1a9c47b5a99a7550c3e4ccbe242e5c4f72cc47ecdeb48ff31687c3"
+    },
+    {
+      "bytes": 3770,
+      "path": "experiments/LAB-002-social-news-radar/manifests/d099-reference-quality/joint-result.json",
+      "sha256": "51b326ed6a77d710983ab1be102566a809d25ce55a85797ce1ad20e85184d166"
+    },
+    {
+      "bytes": 484,
+      "path": "experiments/LAB-002-social-news-radar/manifests/d099-reference-quality/postlabel-integrity.json",
+      "sha256": "f6d11674a1d1e5540356bce1b3050d033eec41c1a305e8a0b07d7df9b8e6fbda"
+    },
+    {
+      "bytes": 2069,
+      "path": "experiments/LAB-002-social-news-radar/manifests/d099-reference-quality/prelabel-review.json",
+      "sha256": "11a1f6800a19b1ff4611345e1921af170419d3a79919dd7a3e97b1782a5b3b9a"
+    },
+    {
+      "bytes": 5710,
+      "path": "experiments/LAB-002-social-news-radar/manifests/d099-reference-quality/prelabel-source-pins.json",
+      "sha256": "725276f72303b31cdf2e71d31288cce21cbd84107bd75eff9343e8780fc15a1f"
+    },
+    {
+      "bytes": 3885,
+      "path": "experiments/LAB-002-social-news-radar/manifests/d099-reference-quality/provenance-retention.json",
+      "sha256": "a22585cbdc3050e72a52cdd231470e2afa5a7e5d5b95e15b4944c7e062975041"
+    },
+    {
+      "bytes": 4288,
+      "path": "experiments/LAB-002-social-news-radar/manifests/d099-reference-quality/reproduction-validation.json",
+      "sha256": "96fa9f103b3b845a9720527c6cc7ae59e4223b26113f6c979f8420e46d00144e"
+    },
+    {
+      "bytes": 1002,
+      "path": "experiments/LAB-002-social-news-radar/manifests/d099-reference-quality/source-validation.json",
+      "sha256": "62b6a7b3931441206435bfc0dd20e7c0ab952265245a54c30cc0823e0476e7c4"
+    },
+    {
+      "bytes": 297,
+      "path": "experiments/LAB-002-social-news-radar/manifests/d099-reference-quality/uncertainty-sensitivity.json",
+      "sha256": "1235c2b062ec505ab94c893dd05137902f0b2fe7b1e2ad95b6a33816af9f5be3"
+    },
+    {
+      "bytes": 3128,
+      "path": "experiments/LAB-002-social-news-radar/manifests/d099-reference-quality/url-repair-declaration.json",
+      "sha256": "0a8cde2a8684b7a16faa36b7f7364e4c085cee54269fe68399c629b2196cc7be"
+    },
+    {
+      "bytes": 1020,
+      "path": "experiments/LAB-002-social-news-radar/manifests/d099-reference-quality/volume.json",
+      "sha256": "681021dfc747fb460a50542dec8c07d68d6c30a9e30d41463dcfdb4ab6226c47"
+    },
+    {
+      "bytes": 6482,
+      "path": "experiments/LAB-002-social-news-radar/S10_DECLARATION_D099.md",
+      "sha256": "0d8470e892dca53d48666a2066a33693a1c487b3d49dfe47eb3180b6a8683d2a"
+    },
+    {
+      "bytes": 8929,
+      "path": "experiments/LAB-002-social-news-radar/S10_REFERENCE_QUALITY_D099.md",
+      "sha256": "2d76ea31aa0151b28fce84486141d52df1fbaea0bca2a9ddfe44c079fcc0a7ed"
+    },
+    {
+      "bytes": 11388,
+      "path": "experiments/LAB-002-social-news-radar/S10_REPRODUCTION.md",
+      "sha256": "03d1ec0d8fef42177e690b55f12a43dedf0294f0a0db94e538113000f4cecf39"
+    },
+    {
+      "bytes": 1620,
+      "path": "journal/2026-10-07-d099-lab002-reference-quality.md",
+      "sha256": "75179ad8a6001f33821e83f985d1a0ddb28013b8979b41024def0106009138b9"
+    },
+    {
+      "bytes": 659,
+      "path": "src/labflybain/social_radar/__init__.py",
+      "sha256": "5aa789d1d6985957693edb09a2fe74263d969f0c2b6c6711e921fc14e2e2f0d8"
+    },
+    {
+      "bytes": 8882,
+      "path": "src/labflybain/social_radar/audit.py",
+      "sha256": "6effe72c9edbb55f484bc760c735ec6d66c553d761a69834d1fe36ecfa079b98"
+    },
+    {
+      "bytes": 50727,
+      "path": "src/labflybain/social_radar/clustering.py",
+      "sha256": "8a24c147db7196fee2bcfa700e04c53b2c58dd62c61c90a5f97345ef1305e973"
+    },
+    {
+      "bytes": 25085,
+      "path": "src/labflybain/social_radar/collector.py",
+      "sha256": "183738a2140d95ddd6dc033c3e62364b8a22948e1d36476dfa839b911310b435"
+    },
+    {
+      "bytes": 3408,
+      "path": "src/labflybain/social_radar/continuity.py",
+      "sha256": "fcff1c0bb85566a094b91f43c8b276a242507901eb3e757f50353678a189cef4"
+    },
+    {
+      "bytes": 13459,
+      "path": "src/labflybain/social_radar/development.py",
+      "sha256": "a236644e17d42e8b37ce98808a4ffeb7a03a0a254655bfc5cf1ffd1a6e1555df"
+    },
+    {
+      "bytes": 8754,
+      "path": "src/labflybain/social_radar/finalize.py",
+      "sha256": "671742db5214fd9a472326e4404ecad28d45cf5ef4bbc14d2105f4c4cb58cabb"
+    },
+    {
+      "bytes": 14709,
+      "path": "src/labflybain/social_radar/fold.py",
+      "sha256": "15367538374ab7a246842899a4c3ae00e7a3f72a6d71566731baafc2b23767c4"
+    },
+    {
+      "bytes": 2775,
+      "path": "src/labflybain/social_radar/health.py",
+      "sha256": "24ad5313cf6692f907552a663024c8aa380cd3c93cf94c61a75efee030d303df"
+    },
+    {
+      "bytes": 7227,
+      "path": "src/labflybain/social_radar/joint.py",
+      "sha256": "f38f716f8ab42250339cdf1e091293df8d9421b9ea31a80839794627bbc07f31"
+    },
+    {
+      "bytes": 8731,
+      "path": "src/labflybain/social_radar/joint_finalize.py",
+      "sha256": "f37efbb845adec02ad2d0604262a0444f37e9ce9dca63fab35ee8bb946c79545"
+    },
+    {
+      "bytes": 14081,
+      "path": "src/labflybain/social_radar/reference.py",
+      "sha256": "a90ed4805d6833e351ae0d42c932ca4d3cdbc79d6e257851a2debfa817636ebb"
+    },
+    {
+      "bytes": 12046,
+      "path": "src/labflybain/social_radar/replay.py",
+      "sha256": "1ad1199ee3f1bf565a7230f50158eed3ba76878ebab9e37c9315fdba0999c505"
+    },
+    {
+      "bytes": 3478,
+      "path": "tests/social_radar/test_audit.py",
+      "sha256": "2a59a0d37aa862510c86055d4c19eaebe1bafad814b440e6a7714f16ca0d16a9"
+    },
+    {
+      "bytes": 19864,
+      "path": "tests/social_radar/test_clustering.py",
+      "sha256": "47fc88f8a99188fdde3b423ab61dc93c42cbd3a1875c920541eab097cd2963d1"
+    },
+    {
+      "bytes": 4154,
+      "path": "tests/social_radar/test_collector.py",
+      "sha256": "6be3d0f04fde64abf424cb4a1587c3b0b06acb5d98bb8c670280f8688e65676f"
+    },
+    {
+      "bytes": 2194,
+      "path": "tests/social_radar/test_continuity.py",
+      "sha256": "c03843fd1744ce1ee4a0c794881ce10fdb67f22980c957057716de4316aaad82"
+    },
+    {
+      "bytes": 5214,
+      "path": "tests/social_radar/test_development.py",
+      "sha256": "3a39537af8aa811e8231fa602291457bb827ba5dd3a8dcae49c09a788498b7f7"
+    },
+    {
+      "bytes": 2262,
+      "path": "tests/social_radar/test_finalize.py",
+      "sha256": "7fbee6f44e6efdaffff6225811c4b6e0ecf9d14305db5c1c03e5cf97fdd8539b"
+    },
+    {
+      "bytes": 6725,
+      "path": "tests/social_radar/test_fold.py",
+      "sha256": "e128f6bf75b0bd45f937785af43a5a16e8b52a35b3d13e77bd3f69c22d74af5f"
+    },
+    {
+      "bytes": 719,
+      "path": "tests/social_radar/test_health.py",
+      "sha256": "c420d4473c0568e65bcee38cbec171122103677459c3ac6e2d3b483d1659ab6d"
+    },
+    {
+      "bytes": 4290,
+      "path": "tests/social_radar/test_joint.py",
+      "sha256": "9f7b7e98f104eed6238fc33bdefb0085f0605c872f5363c90c3cc8b2e8381947"
+    },
+    {
+      "bytes": 5774,
+      "path": "tests/social_radar/test_joint_finalize.py",
+      "sha256": "e78a122aa293f6352e64d3d730fc991e105228cd6e09395502b52d0eefb578cc"
+    },
+    {
+      "bytes": 7312,
+      "path": "tests/social_radar/test_reference.py",
+      "sha256": "1f9df61e3cf3465b03713a9c6eb7af90722f45448687be2fd09fbf0ccf720de2"
+    },
+    {
+      "bytes": 9749,
+      "path": "tests/social_radar/test_replay.py",
+      "sha256": "0e2efab0058e475677f9a87d942d18cf3d7de6e7f0178f905ca511a96e752128"
+    }
+  ],
+  "base_commit": "35e144875467e9b36b41094b5a030213f73eda7b",
+  "date": "2026-10-07",
+  "decision_id": "D-099",
+  "deterministic_content_outputs": "10/10 exact",
+  "disposition": "BOUNDED_DEVELOPMENT_COMPLETE_JOINT_ISSUER_QUALITY_NOT_ESTABLISHED",
+  "exact_next_action": "Independent Rex/GPT review of bounded D099 evidence, empty primary denominators, provenance retention loss and availability failure. Stay S10. Subsequently separately declare label-free useful issuer supply/workload/>=30-story plausibility and non-forced >=99% availability work before selecting locked duration.",
+  "experiment": "LAB-002-social-news-radar",
+  "external_catalog": {
+    "bytes": 39634,
+    "path": "experiments/LAB-002-social-news-radar/manifests/d099-reference-quality/external-catalog.json",
+    "sha256": "55edb366a7e63a9580cfac75e99daa8895af5397e65f90a5216907d1668ec345"
+  },
+  "external_workspace": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d099-development",
+  "freeze_decision": "NO",
+  "joint_summary": {
+    "all_stream_story_recall": null,
+    "at_least_30_route_story_plausibility": "NOT_ESTABLISHED_FROM_SHORT_FIXED_WINDOW",
+    "development_only": true,
+    "global_create_pair_audit": {
+      "gate_status": "DESCRIPTIVE_S10_SAMPLE_ONLY",
+      "population_pairs": 4315,
+      "proposal_result": "FAIL",
+      "strata": {
+        "exact": {
+          "conservative_precision": 0.0625,
+          "labels": {
+            "DIFFERENT": 2,
+            "SAME": 2,
+            "UNCERTAIN": 28
+          },
+          "population_pairs": 1262,
+          "sample_pairs": 32,
+          "wilson_95": [
+            0.017310203195157234,
+            0.2014746724800358
+          ]
+        },
+        "other": {
+          "conservative_precision": 0.09375,
+          "labels": {
+            "DIFFERENT": 12,
+            "SAME": 3,
+            "UNCERTAIN": 17
+          },
+          "population_pairs": 2696,
+          "sample_pairs": 32,
+          "wilson_95": [
+            0.032400962626319516,
+            0.24218499335778831
+          ]
+        },
+        "url": {
+          "conservative_precision": 0.34375,
+          "labels": {
+            "DIFFERENT": 9,
+            "SAME": 11,
+            "UNCERTAIN": 12
+          },
+          "population_pairs": 357,
+          "sample_pairs": 32,
+          "wilson_95": [
+            0.20410233354328552,
+            0.5168922649121406
+          ]
+        }
+      },
+      "unchanged_proposal": 0.9,
+      "weighted_conservative_precision": 0.10529403244495944
+    },
+    "judging": {
+      "adjudication_units": 95,
+      "identity_descriptor_text_disagreement_rate": 0.08333333333333333,
+      "identity_descriptor_text_disagreements": 2,
+      "identity_disagreement_boundary": "descriptor text differences are syntactic; grouping differences compare independent event-key equivalence relations",
+      "identity_presence_disagreements": 0,
+      "independence": "fresh internal same-model contexts; not Rex/GPT or inter-model freeze review",
+      "label_disagreement_rate": 0.6,
+      "label_disagreements": {
+        "cards": 1,
+        "pairs": 71,
+        "waste": 0
+      },
+      "measured_wall_seconds_by_pass": [
+        103.9061502,
+        240.5838298,
+        184.0027462
+      ],
+      "semantic_grouping_comparable_card_pairs": 1,
+      "semantic_grouping_disagreement_rate": 0.0,
+      "semantic_grouping_disagreements": 0,
+      "semantic_identity_adjudication_cards": 24,
+      "timing_boundary": "actual automated pass wall time including file/tool overhead; not human judge-hours",
+      "total_measured_judging_wall_seconds": 528.4927262,
+      "two_pass_units_each": 120
+    },
+    "primary_create_pair_audit": {
+      "gate_status": "DESCRIPTIVE_S10_SAMPLE_ONLY",
+      "population_pairs": 0,
+      "proposal_result": "NOT_ESTABLISHED",
+      "strata": {},
+      "unchanged_proposal": 0.9,
+      "weighted_conservative_precision": null
+    },
+    "primary_reference": {
+      "cards": 0,
+      "claim": "complete captured declared-English issuer-DID primary scope; no radar recall",
+      "clusters_per_story": {},
+      "fragmentation_rate": null,
+      "fragmented_story_ids": 0,
+      "full_cluster_purity": "UNKNOWN unless all cluster members adjudicated",
+      "labels": {},
+      "primary_known_false_merged_story_ids": 0,
+      "reference_route_times_ns": {},
+      "represented_story_ids": 0,
+      "route_story_ids": 0,
+      "scoped_layer_coverage": null
+    },
+    "protocol_frozen": false,
+    "residual_labels": {
+      "other_english": {
+        "IGNORE": 8,
+        "ROUTE": 2,
+        "WATCH": 2
+      },
+      "third_party_issuer_domain": {
+        "IGNORE": 12
+      }
+    },
+    "state_id": "S10",
+    "waste_reference": {
+      "frame": "all scored create/update/repost activity in causally primary-owned cluster-buckets; primary text snapshot; no all-stream or contestant waste claim",
+      "labels": {},
+      "population": 0,
+      "sample": 0,
+      "selected_omitted_primary_members": [],
+      "snapshot_card_cap": 10
+    }
+  },
+  "postlabel_integrity": {
+    "additional_concurrent_third_party": "preserved and excluded from staging",
+    "created_utc": "2026-10-06T23:42:13.180225+00:00",
+    "issuer_snapshot_exact": true,
+    "mismatches": 0,
+    "prejudge_mismatches": 0,
+    "prejudge_packet_rubric_helper_pins_checked": 4,
+    "prelabel_source_pins_checked": 28,
+    "protected_initial_untracked_pins_checked": 5,
+    "protected_mismatches": 0,
+    "reproduced_content_output_pins_rechecked": 20,
+    "saved_label_finalization_recomputed_exact": true
+  },
+  "prelaunch_issuer_snapshot_sha256": "8ad1ca5bc4b7cf8327df9d7d6b482857df3efa629ac71e6fe8a905ee10b3b1c4",
+  "protocol_frozen": false,
+  "provenance_retention": {
+    "lost_original_bodies": 8,
+    "original_bodies": 28,
+    "retained_original_bodies": 20,
+    "sealed_roster_unchanged": true,
+    "selected_issuer_original_dns_and_corporate_root_retained": false
+  },
+  "s20_opened": false,
+  "schema_version": 1,
+  "source_validation": {
+    "acquisition_denominator_connected_fraction": 0.9899977576474487,
+    "acquisition_wall_seconds": 1200.0080659000669,
+    "attempts": 2,
+    "connected_seconds_manifest": 1188.005294399918,
+    "created_utc": "2026-10-06T23:18:35.421790+00:00",
+    "durability": "Python file handles flushed before high-water; no fsync/crash-durability guarantee",
+    "event_count": 107867,
+    "forced_reconnects": 0,
+    "forced_resume_correctness": "separate D097/D098 accepted evidence; no new forced test",
+    "frame_chain_verified": true,
+    "fsync": false,
+    "initial_handshake_seconds": 1.2913169,
+    "post_acquisition_pin_overhead_seconds": 0.31692499993368983,
+    "proposal_result": "FAIL",
+    "report_full_wall_seconds": 1200.3249909000006,
+    "reported_full_wall_connected_fraction": 0.9897363659063324,
+    "status": "PASS",
+    "unchanged_proposal": 0.99,
+    "unique_cursors": 107866,
+    "upstream_completeness": "UNKNOWN",
+    "verified_capture_files": [
+      "frames.ndjson",
+      "envelopes.ndjson",
+      "attempts.ndjson"
+    ]
+  },
+  "state": "LAB_READY",
+  "state_after": "S10",
+  "state_before": "S10",
+  "tests": "89/89 PASS",
+  "unchanged_proposals": {
+    "fragmentation_maximum": 0.2,
+    "merge_precision_minimum": 0.9,
+    "steady_state_availability_minimum": 0.99
+  }
+}

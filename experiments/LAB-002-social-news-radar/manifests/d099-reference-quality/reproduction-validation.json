@@ -1,0 +1,137 @@
+{
+  "content_outputs_checked": 10,
+  "created_utc": "2026-10-06T23:27:08.968381+00:00",
+  "outputs": [
+    {
+      "byte_identical": true,
+      "first": {
+        "bytes": 34362698,
+        "path": "replay-a\\assignments.ndjson",
+        "sha256": "10fd6b839038c3cd36bb6541ed3ffa4e9db822aedda5db29ddcc438cfa78e281"
+      },
+      "second": {
+        "bytes": 34362698,
+        "path": "replay-b\\assignments.ndjson",
+        "sha256": "10fd6b839038c3cd36bb6541ed3ffa4e9db822aedda5db29ddcc438cfa78e281"
+      }
+    },
+    {
+      "byte_identical": true,
+      "first": {
+        "bytes": 30340838,
+        "path": "replay-a\\documents.json",
+        "sha256": "79d310ee8b1d5b592f8b01e72e13a5c70a1078f12e34c38d927ca34f26c00dca"
+      },
+      "second": {
+        "bytes": 30340838,
+        "path": "replay-b\\documents.json",
+        "sha256": "79d310ee8b1d5b592f8b01e72e13a5c70a1078f12e34c38d927ca34f26c00dca"
+      }
+    },
+    {
+      "byte_identical": true,
+      "first": {
+        "bytes": 158677,
+        "path": "replay-a\\blind-packets.json",
+        "sha256": "a4f86cdc352ca9d608d3b37e7efa2cf7c48183851aef20eb70a23466371305a4"
+      },
+      "second": {
+        "bytes": 158677,
+        "path": "replay-b\\blind-packets.json",
+        "sha256": "a4f86cdc352ca9d608d3b37e7efa2cf7c48183851aef20eb70a23466371305a4"
+      }
+    },
+    {
+      "byte_identical": true,
+      "first": {
+        "bytes": 14181837,
+        "path": "replay-a\\hidden-audit-map.json",
+        "sha256": "f194d483a64c97bcb95d65128d7fa350ec60038e2f35bec9c0cae68e7463307b"
+      },
+      "second": {
+        "bytes": 14181837,
+        "path": "replay-b\\hidden-audit-map.json",
+        "sha256": "f194d483a64c97bcb95d65128d7fa350ec60038e2f35bec9c0cae68e7463307b"
+      }
+    },
+    {
+      "byte_identical": true,
+      "first": {
+        "bytes": 3,
+        "path": "reference\\primary-cards.json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "second": {
+        "bytes": 3,
+        "path": "reference-replay-check\\primary-cards.json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      }
+    },
+    {
+      "byte_identical": true,
+      "first": {
+        "bytes": 20936,
+        "path": "reference\\residual-cards.json",
+        "sha256": "bf67f2258030398219082bffc9db420cfc7d86b6e2ec77932b2db41468ece2ca"
+      },
+      "second": {
+        "bytes": 20936,
+        "path": "reference-replay-check\\residual-cards.json",
+        "sha256": "bf67f2258030398219082bffc9db420cfc7d86b6e2ec77932b2db41468ece2ca"
+      }
+    },
+    {
+      "byte_identical": true,
+      "first": {
+        "bytes": 3,
+        "path": "reference\\warmup-context-cards.json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "second": {
+        "bytes": 3,
+        "path": "reference-replay-check\\warmup-context-cards.json",
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      }
+    },
+    {
+      "byte_identical": true,
+      "first": {
+        "bytes": 1020,
+        "path": "reference\\volume.json",
+        "sha256": "681021dfc747fb460a50542dec8c07d68d6c30a9e30d41463dcfdb4ab6226c47"
+      },
+      "second": {
+        "bytes": 1020,
+        "path": "reference-replay-check\\volume.json",
+        "sha256": "681021dfc747fb460a50542dec8c07d68d6c30a9e30d41463dcfdb4ab6226c47"
+      }
+    },
+    {
+      "byte_identical": true,
+      "first": {
+        "bytes": 109335,
+        "path": "joint\\blind-packet.json",
+        "sha256": "6814201ac1f98c0b61c463748cc545568203649b11c76eaffbba5e32ed543a93"
+      },
+      "second": {
+        "bytes": 109335,
+        "path": "joint-replay-check\\blind-packet.json",
+        "sha256": "6814201ac1f98c0b61c463748cc545568203649b11c76eaffbba5e32ed543a93"
+      }
+    },
+    {
+      "byte_identical": true,
+      "first": {
+        "bytes": 13576,
+        "path": "joint\\hidden-map.json",
+        "sha256": "53646e559fe6f4e4566ae7fa030fd231dd03797e7be9eaa94d6beda122be7779"
+      },
+      "second": {
+        "bytes": 13576,
+        "path": "joint-replay-check\\hidden-map.json",
+        "sha256": "53646e559fe6f4e4566ae7fa030fd231dd03797e7be9eaa94d6beda122be7779"
+      }
+    }
+  ],
+  "status": "PASS"
+}

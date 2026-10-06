@@ -41,3 +41,7 @@ experiments/LAB-002-social-news-radar/S10_SOURCE_FEASIBILITY_2026.md -text
 journal/2026-10-07-d097-lab002-s10-repair-probe.md -text
 current_state.md -text
 DECISIONS.md text eol=lf
+experiments/LAB-002-social-news-radar/manifests/d099-reference-quality/* -text
+experiments/LAB-002-social-news-radar/S10_DECLARATION_D099.md -text
+experiments/LAB-002-social-news-radar/S10_REFERENCE_QUALITY_D099.md -text
+journal/2026-10-07-d099-lab002-reference-quality.md -text

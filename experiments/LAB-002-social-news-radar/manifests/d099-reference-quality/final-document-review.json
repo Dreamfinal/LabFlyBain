@@ -1,0 +1,91 @@
+{
+  "consistency_checks": {
+    "aggregate_conservative_precision": 0.10529403244495944,
+    "all_uncertain_as_same_formula": 0.7241526651216686,
+    "computed_total_disagreement_rate": 0.6,
+    "conservative_precision_formula": 0.10529403244495944,
+    "full_capture_seconds": 1200.0080802,
+    "global_pair_population": 4315,
+    "pair_disagreement_rate": 0.7395833333333334,
+    "pair_disagreements": 71,
+    "pair_sample_units": 96,
+    "prejudge_labels_opened": false,
+    "prelabel_labels_opened": false,
+    "prelabel_source_pin_mismatches": 0,
+    "primary_cards": 0,
+    "primary_pair_population": 0,
+    "primary_quality_null": true,
+    "primary_route_story_ids": 0,
+    "public_receipts_semantically_equal_to_stage": true,
+    "published_conservative_percent": 10.5294032445,
+    "published_extreme_percent": 72.4152665122,
+    "reported_total_disagreement_rate": 0.6,
+    "reproduction_outputs": 10,
+    "reproduction_status": "PASS",
+    "residual_review_cards": 24,
+    "residual_route_cards": 2,
+    "sample_counts": {
+      "DIFFERENT": 23,
+      "SAME": 16,
+      "UNCERTAIN": 57
+    },
+    "scored_pair_seconds": 1080.0,
+    "source_events": 107867,
+    "source_full_wall_connected_fraction": 0.9897363659063324,
+    "total_label_disputes": 72,
+    "two_pass_units_each": 120
+  },
+  "date": "2026-10-07",
+  "document_checks": [
+    "The report distinguishes the full 1,200-second singleton description from the 1,080-second scored pair interval.",
+    "Primary zero/null denominators are reported conservatively; no false-merge absence or quality success claim is made.",
+    "The report exposes 57/96 UNCERTAIN, 71/96 pair disagreements, and internal same-model limitations.",
+    "The two residual ROUTE cards are identified as outside the primary issuer denominator.",
+    "Current source pins match all 28 pinned source files, providing evidence against post-label code tuning.",
+    "Public receipt JSON values and pin fields match the stage; public line-ending normalization changes bytes only, not parsed values."
+  ],
+  "formula": {
+    "conservative": "sum(population_pairs * SAME_sample / sample_pairs) / sum(population_pairs)",
+    "extreme_sensitivity": "sum(population_pairs * (SAME_sample + UNCERTAIN_sample) / sample_pairs) / sum(population_pairs)",
+    "interpretation": "The 72.4152665122% value is an extreme point estimate, not a confidence bound or replacement scoring rule; both estimates remain diagnostic outside the empty primary issuer denominator.",
+    "strata": {
+      "exact": {
+        "SAME": 2,
+        "UNCERTAIN": 28,
+        "population_pairs": 1262,
+        "sample_pairs": 32
+      },
+      "other": {
+        "SAME": 3,
+        "UNCERTAIN": 17,
+        "population_pairs": 2696,
+        "sample_pairs": 32
+      },
+      "url": {
+        "SAME": 11,
+        "UNCERTAIN": 12,
+        "population_pairs": 357,
+        "sample_pairs": 32
+      }
+    }
+  },
+  "proposal_checks": {
+    "availability": {
+      "full_wall_result": "FAIL",
+      "unchanged_proposal": 0.99
+    },
+    "fragmentation": {
+      "result": "NOT_ESTABLISHED_EMPTY_PRIMARY_DENOMINATOR",
+      "unchanged_proposal": 0.2
+    },
+    "merge_precision": {
+      "result": "FAIL",
+      "unchanged_proposal": 0.9
+    }
+  },
+  "residual_risk": "Upstream completeness remains UNKNOWN, availability is below the unchanged 0.99 proposal, provenance has 8 unrecoverable original-body mismatches, and the saved judgments are internal same-model development evidence. This review does not approve freeze, production quality, or business conclusions.",
+  "review": "D099 final aggregate and document consistency review",
+  "scope": "Read-only comparison of joint-result.json, uncertainty-sensitivity.json, source/volume/reproduction receipts, generated D099 report, current_state.md, journal, and D099 decision text. Saved aggregate counts were checked without semantic rejudging. No labels, blind packet content, social text, source/rule files, or rubric were changed.",
+  "status": "ACCEPTED_FOR_FINAL_SEAL",
+  "verdict": "No material aggregate, formula, denominator, proposal, source-pin, or document inconsistency found. Ready for the final seal checkpoint."
+}

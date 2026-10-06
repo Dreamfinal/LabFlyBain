@@ -1,0 +1,31 @@
+{
+  "count_denominators": {
+    "primary_post_content_operation_*": "all applied primary creates/updates, including non-English and unchanged updates",
+    "primary_post_create/update/delete": "all applied primary post operations including tombstones",
+    "primary_review_*": "all distinct declared-English semantic review cards"
+  },
+  "counts": {
+    "english_distinct_cards": 29618,
+    "fold_applied": 92917,
+    "fold_duplicate": 1,
+    "fold_tombstone": 3875,
+    "third_party_issuer_domain_cards": 43
+  },
+  "primary_complete_review_feasible": true,
+  "primary_operations_by_did": {},
+  "residual_inclusion_probabilities": {
+    "other_english": 0.00040574809805579037,
+    "third_party_issuer_domain": 0.27906976744186046
+  },
+  "residual_populations": {
+    "other_english": 29575,
+    "third_party_issuer_domain": 43
+  },
+  "residual_samples": {
+    "other_english": 12,
+    "third_party_issuer_domain": 12
+  },
+  "scored_seconds": 1080.0,
+  "short_urls": "not resolved",
+  "source_completeness": "UNKNOWN"
+}

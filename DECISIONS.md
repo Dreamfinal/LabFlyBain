@@ -1531,3 +1531,32 @@ source expansion or A5 retuning is opened.
 
 Read [D-098 journal](journal/2026-10-07-d098-independent-d097-review.md) and
 [D-098 checkpoint](experiments/LAB-002-social-news-radar/manifests/d098-independent-d097-review/checkpoint.json).
+
+
+## D-099 — 2026-10-07 — empty issuer frame blocks joint-quality readiness
+
+Completed a separately declared fresh 1,200-second reference-volume/joint-quality
+development block. Canonical no-forced capture: 107,867 events, archive checks
+pass; full-wall connected coverage 98.97363659%
+fails unchanged >=99%. Two metadata-verified issuer DIDs yield zero scored primary
+cards and zero ROUTE stories, so primary precision/coverage/fragmentation remain
+null and >=30-story plausibility is unestablished. Global create pair precision
+10.52940324% is diagnostic and does not establish issuer-story joint quality.
+24 residual cards audited; actual timing/disagreement/adjudication recorded.
+89 tests pass and all ten fresh replay/reference/joint outputs reproduce exactly.
+
+The prelabel structural URL repair and scope remain sealed; no tuning on fresh
+labels. Primary membership excludes arbitrary third-party domain links. Exact
+prelaunch metadata bodies are only 20/28 retained after an accidental refresh;
+eight originals are unavailable, including issuer DNS/corporate-root bodies.
+Fixed roster snapshot/checks retained; later replacements cannot repair original
+evidence loss. This is a provenance audit limitation, not a successful pin check.
+
+Stay **S10 / LAB_READY / UNFROZEN**. A5 S99 unchanged. Next: independent Rex/GPT
+review of this evidence and limitations, then separately predeclare useful issuer
+supply/workload and >=30-story plausibility and steady-state availability work.
+No freeze, S20, locked acquisition, Code/Fly, relaxed thresholds or source expansion.
+
+Evidence: `experiments/LAB-002-social-news-radar/S10_REFERENCE_QUALITY_D099.md`,
+`manifests/d099-reference-quality/checkpoint.json` under that experiment and
+`journal/2026-10-07-d099-lab002-reference-quality.md`.

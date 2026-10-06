@@ -1,0 +1,124 @@
+{
+  "all_stream_story_recall": null,
+  "at_least_30_route_story_plausibility": "NOT_ESTABLISHED_FROM_SHORT_FIXED_WINDOW",
+  "development_only": true,
+  "global_create_pair_audit": {
+    "gate_status": "DESCRIPTIVE_S10_SAMPLE_ONLY",
+    "population_pairs": 4315,
+    "proposal_result": "FAIL",
+    "strata": {
+      "exact": {
+        "conservative_precision": 0.0625,
+        "labels": {
+          "DIFFERENT": 2,
+          "SAME": 2,
+          "UNCERTAIN": 28
+        },
+        "population_pairs": 1262,
+        "sample_pairs": 32,
+        "wilson_95": [
+          0.017310203195157234,
+          0.2014746724800358
+        ]
+      },
+      "other": {
+        "conservative_precision": 0.09375,
+        "labels": {
+          "DIFFERENT": 12,
+          "SAME": 3,
+          "UNCERTAIN": 17
+        },
+        "population_pairs": 2696,
+        "sample_pairs": 32,
+        "wilson_95": [
+          0.032400962626319516,
+          0.24218499335778831
+        ]
+      },
+      "url": {
+        "conservative_precision": 0.34375,
+        "labels": {
+          "DIFFERENT": 9,
+          "SAME": 11,
+          "UNCERTAIN": 12
+        },
+        "population_pairs": 357,
+        "sample_pairs": 32,
+        "wilson_95": [
+          0.20410233354328552,
+          0.5168922649121406
+        ]
+      }
+    },
+    "unchanged_proposal": 0.9,
+    "weighted_conservative_precision": 0.10529403244495944
+  },
+  "judging": {
+    "adjudication_units": 95,
+    "identity_descriptor_text_disagreement_rate": 0.08333333333333333,
+    "identity_descriptor_text_disagreements": 2,
+    "identity_disagreement_boundary": "descriptor text differences are syntactic; grouping differences compare independent event-key equivalence relations",
+    "identity_presence_disagreements": 0,
+    "independence": "fresh internal same-model contexts; not Rex/GPT or inter-model freeze review",
+    "label_disagreement_rate": 0.6,
+    "label_disagreements": {
+      "cards": 1,
+      "pairs": 71,
+      "waste": 0
+    },
+    "measured_wall_seconds_by_pass": [
+      103.9061502,
+      240.5838298,
+      184.0027462
+    ],
+    "semantic_grouping_comparable_card_pairs": 1,
+    "semantic_grouping_disagreement_rate": 0.0,
+    "semantic_grouping_disagreements": 0,
+    "semantic_identity_adjudication_cards": 24,
+    "timing_boundary": "actual automated pass wall time including file/tool overhead; not human judge-hours",
+    "total_measured_judging_wall_seconds": 528.4927262,
+    "two_pass_units_each": 120
+  },
+  "primary_create_pair_audit": {
+    "gate_status": "DESCRIPTIVE_S10_SAMPLE_ONLY",
+    "population_pairs": 0,
+    "proposal_result": "NOT_ESTABLISHED",
+    "strata": {},
+    "unchanged_proposal": 0.9,
+    "weighted_conservative_precision": null
+  },
+  "primary_reference": {
+    "cards": 0,
+    "claim": "complete captured declared-English issuer-DID primary scope; no radar recall",
+    "clusters_per_story": {},
+    "fragmentation_rate": null,
+    "fragmented_story_ids": 0,
+    "full_cluster_purity": "UNKNOWN unless all cluster members adjudicated",
+    "labels": {},
+    "primary_known_false_merged_story_ids": 0,
+    "reference_route_times_ns": {},
+    "represented_story_ids": 0,
+    "route_story_ids": 0,
+    "scoped_layer_coverage": null
+  },
+  "protocol_frozen": false,
+  "residual_labels": {
+    "other_english": {
+      "IGNORE": 8,
+      "ROUTE": 2,
+      "WATCH": 2
+    },
+    "third_party_issuer_domain": {
+      "IGNORE": 12
+    }
+  },
+  "state_id": "S10",
+  "waste_reference": {
+    "frame": "all scored create/update/repost activity in causally primary-owned cluster-buckets; primary text snapshot; no all-stream or contestant waste claim",
+    "labels": {},
+    "population": 0,
+    "sample": 0,
+    "selected_omitted_primary_members": [],
+    "snapshot_card_cap": 10
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "account_count_role": "numeric_attention_signal_only; no hidden-universe exclusion",
+  "anchor_guard_counts": {
+    "broad_url": 448,
+    "exact_text_insufficient_information": 4381,
+    "quote_target_not_observed_or_active": 2863
+  },
+  "assignment_reasons": {
+    "active_metadata_replaced": 13,
+    "active_record_deleted": 512,
+    "anchor_conflict_isolated": 10,
+    "canonical_url": 266,
+    "exact_text": 127,
+    "exact_text+canonical_url": 15,
+    "lexical_jaccard": 243,
+    "native_repost_target": 4332,
+    "new_cluster_low_information_guard": 5763,
+    "new_cluster_no_strong_anchor": 25860,
+    "observed_quote_target": 369,
+    "observed_quote_target+canonical_url": 3,
+    "observed_quote_target+exact_text": 22
+  },
+  "assignment_sequence_sha256": "10fd6b839038c3cd36bb6541ed3ffa4e9db822aedda5db29ddcc438cfa78e281",
+  "claim_boundary": "first-observed short development capture; no warmup, no newsroom benchmark",
+  "clusters": 31633,
+  "commit_operations_including_overlap": {
+    "app.bsky.feed.post:create": 50321,
+    "app.bsky.feed.post:delete": 2759,
+    "app.bsky.feed.post:update": 33,
+    "app.bsky.feed.repost:create": 52286,
+    "app.bsky.feed.repost:delete": 1909
+  },
+  "decision_clock_domains": [
+    "received_monotonic_ns"
+  ],
+  "eligible_active_5m_units_create_repost_only": 2449,
+  "ever_two_account_eligible_clusters": 1798,
+  "exact_text_hashes_across_multiple_clusters": 330,
+  "fold_active_record_count": 101532,
+  "fold_statuses": {
+    "applied": 102639,
+    "duplicate": 1,
+    "tombstone": 4668
+  },
+  "fold_tombstone_count": 4668,
+  "fully_followed_30m_clusters": 0,
+  "fully_followed_single_account_clusters": 0,
+  "max_original_cluster_size": 83,
+  "message_kinds": {
+    "account": 315,
+    "commit": 107308,
+    "identity": 244
+  },
+  "native_repost_activity": 4332,
+  "observed_capture_seconds": 1200.0080802,
+  "original_cluster_size_distribution": {
+    "1": 31036,
+    "10": 1,
+    "11": 1,
+    "15": 1,
+    "17": 1,
+    "2": 443,
+    "20": 1,
+    "3": 75,
+    "4": 35,
+    "5": 15,
+    "6": 12,
+    "7": 4,
+    "8": 3,
+    "83": 1,
+    "9": 4
+  },
+  "original_posts": 32678,
+  "original_singleton_clusters": 31036,
+  "original_singleton_fraction": 0.9811273037650555,
+  "rejected_cluster_reasons": {
+    "delete_unknown_record": 4156,
+    "original_not_declared_english": 17642,
+    "repost_target_not_observed_or_active": 47954,
+    "update_unknown_record": 20
+  },
+  "right_censored_clusters": 31633,
+  "single_source_reference_material_preserved": true,
+  "time_regression_assignments": 0,
+  "unique_external_domains": 1366
+}

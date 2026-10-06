@@ -1,0 +1,118 @@
+{
+  "candidate_results": [
+    {
+      "domain": "microsoft.com",
+      "eligible": true,
+      "rank_sha256": "4f039cd2696aac3427f1008b53b1bbf3a2867a4cfb0052360f59896ff5c39e66"
+    },
+    {
+      "domain": "tesla.com",
+      "eligible": false,
+      "rank_sha256": "564c507e6b442d09c89b1529f1d825eba5e34dcf20fa440591ca9d696f45ad48"
+    },
+    {
+      "domain": "nvidia.com",
+      "eligible": false,
+      "rank_sha256": "59c1476e178a7df6890f30f0ce48cb9e7dc88f827e81d9e591e4c2bf11034e68"
+    },
+    {
+      "domain": "apple.com",
+      "eligible": false,
+      "rank_sha256": "8ff713b1067e9c73ab43863ad0d2c91068328ba96ac7dcf7a8f9515b0ae068a5"
+    },
+    {
+      "domain": "alphabet.com",
+      "eligible": false,
+      "rank_sha256": "a18328f2a12a478c022af811ba5246108fa0b363f19b7c6b62847080560aab0b"
+    },
+    {
+      "domain": "netflix.com",
+      "eligible": true,
+      "rank_sha256": "a9006b761c1c0af5133cbe4b0bcf3401422e1e806d660c066368679f64b06c5c"
+    },
+    {
+      "domain": "meta.com",
+      "eligible": false,
+      "rank_sha256": "c466d316e2c1e1fbdec1d5ddeeda954865845cb618ee8df5c4412ca7fb1e7bd6"
+    },
+    {
+      "domain": "amd.com",
+      "eligible": false,
+      "rank_sha256": "ca3d2702b745e5bc4e702e24f50825efa97fe9435060b3741fe769e0fff2936c"
+    },
+    {
+      "domain": "intel.com",
+      "eligible": false,
+      "rank_sha256": "dced938b3ec4cc101bdd85934332403e722f4e3c97cb86777d9baf909ff9010f"
+    },
+    {
+      "domain": "amazon.com",
+      "eligible": false,
+      "rank_sha256": "eb75461f60c1d8428066f3295a7fda5ea03f5c7dd145a3bd20e294d4969a8841"
+    }
+  ],
+  "candidate_universe": {
+    "domains": [
+      "apple.com",
+      "microsoft.com",
+      "alphabet.com",
+      "amazon.com",
+      "nvidia.com",
+      "tesla.com",
+      "meta.com",
+      "netflix.com",
+      "intel.com",
+      "amd.com"
+    ],
+    "predeclared_before_retrieval": true,
+    "source": "D-097 S10_REFERENCE_DESIGN_D097.md illustrative ten canonical domains"
+  },
+  "claim_boundary": "these exact domain-handles only; failure does not establish an issuer has no other official account",
+  "development_only": true,
+  "issuers": [
+    {
+      "did": "did:plc:fivojrvylkim4nuo3pfqcf3k",
+      "domain": "microsoft.com",
+      "handle": "microsoft.com",
+      "issuer": "Microsoft"
+    },
+    {
+      "did": "did:plc:gka25twx6lxnydg2ecenih2b",
+      "domain": "netflix.com",
+      "handle": "netflix.com",
+      "issuer": "Netflix"
+    }
+  ],
+  "metadata_only": true,
+  "ownership_contract": "DNS TXT _atproto.domain did=DID AND PLC DID alsoKnownAs at://domain; matching public identity/profile and corporate-root metadata retained externally",
+  "pinned_pre_capture_manifest": {
+    "bytes": 87397,
+    "external_path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d099-development\\capture-source-snapshot\\issuer-manifest.json",
+    "sha256": "8ad1ca5bc4b7cf8327df9d7d6b482857df3efa629ac71e6fe8a905ee10b3b1c4"
+  },
+  "post_activity_or_label_based_selection": false,
+  "primary_membership": "author DID in issuers only; declared-English creates/distinct revisions",
+  "residual_domains": [
+    "apple.com",
+    "microsoft.com",
+    "alphabet.com",
+    "amazon.com",
+    "nvidia.com",
+    "tesla.com",
+    "meta.com",
+    "netflix.com",
+    "intel.com",
+    "amd.com"
+  ],
+  "residual_membership": "third-party corporate-domain links, not automatically positive primary",
+  "schema_version": 1,
+  "selection_policy": {
+    "eligibility": "resolveHandle DID; PLC DID id and alsoKnownAs at://domain; DNS TXT _atproto.domain did=DID; profile DID/handle match; corporate root HTTPS 200",
+    "post_or_activity_based": false,
+    "rank_key": "SHA256(seed + NUL + canonical_domain)",
+    "seed": "d099-issuer-v1",
+    "select": "ascending rank among eligible candidates, first up to 3"
+  },
+  "source_evidence": "external issuer-provenance responses and capture-source snapshot; all files catalog-pinned",
+  "state_id": "S10"
+}

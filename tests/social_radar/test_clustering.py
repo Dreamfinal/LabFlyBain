@@ -77,6 +77,58 @@ class ClusteringTests(unittest.TestCase):
         self.assertIn("broad_url", second["anchor_guards"])
         self.assertNotIn("canonical_url", second["reason"])
 
+    def test_deep_navigation_and_recurring_surfaces_are_retained_but_not_decisive(self):
+        navigation_urls = [
+            "https://bsky.app/hashtag/finance",
+            "https://source.example/archive/topic/finance/page/2",
+            "https://source.example/news/search/results?q=market",
+            "https://source.example/profile/alice/posts/2026/10",
+            "https://source.example/channel/business/archive/page/7",
+            "https://source.example/radio/station/business/live",
+            "https://source.example/live/stream/index.html",
+        ]
+        for url in navigation_urls:
+            with self.subTest(url=url):
+                self.assertFalse(is_specific_url(url))
+
+        c = Clusterer()
+        first_url = navigation_urls[0]
+        first = c.apply(post(1, text="first alpha report", urls=[first_url]))
+        second = c.apply(post(2, account="did:bob", text="second beta report", urls=[first_url]))
+        self.assertNotEqual(second["cluster_id"], first["cluster_id"])
+        canonical = normalize_url(first_url)
+        self.assertEqual(second["urls"], (canonical,))
+        self.assertEqual(second["broad_urls"], (canonical,))
+        self.assertEqual(second["specific_urls"], ())
+        self.assertIn("broad_url", second["anchor_guards"])
+
+    def test_bsky_post_url_and_article_url_remain_decisive_and_metadata_is_preserved(self):
+        bsky_post_url = "https://bsky.app/profile/alice.example/post/3kabc"
+        self.assertTrue(is_specific_url(bsky_post_url))
+        c = Clusterer()
+        first = c.apply(post(1, text="first alpha report", urls=[bsky_post_url]))
+        second = c.apply(post(2, account="did:bob", text="second beta report", urls=[bsky_post_url]))
+        self.assertEqual(second["cluster_id"], first["cluster_id"])
+        self.assertIn("canonical_url", second["reason"])
+        self.assertEqual(second["specific_urls"], (bsky_post_url,))
+        second_record = next(record for record in c.active_records() if record["uri"] == second["uri"])
+        self.assertEqual(second_record["urls"], (bsky_post_url,))
+
+        article_url = "https://example.test/news/story/company-launches?utm_source=x&ref=desk"
+        self.assertTrue(is_specific_url(article_url))
+        article_first = c.apply(post(3, account="did:carol", text="third gamma report", urls=[article_url]))
+        article_second = c.apply(
+            post(
+                4,
+                account="did:dave",
+                text="fourth delta report",
+                urls=["https://example.test/news/story/company-launches?ref=desk"],
+            )
+        )
+        self.assertEqual(article_second["cluster_id"], article_first["cluster_id"])
+        self.assertEqual(article_second["urls"], ("https://example.test/news/story/company-launches?ref=desk",))
+        self.assertEqual(article_second["specific_urls"], article_second["urls"])
+
     def test_short_exact_text_requires_information_before_strong_merge(self):
         self.assertFalse(informative_exact_text("breaking news"))
         self.assertTrue(informative_exact_text("AAPL earnings beat guidance"))

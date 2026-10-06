@@ -1,0 +1,39 @@
+{
+  "count_denominators": {
+    "primary_post_content_operation_*": "all applied primary creates/updates, including non-English and unchanged updates",
+    "primary_post_create/update/delete": "all applied primary post operations including tombstones",
+    "primary_review_*": "all distinct declared-English semantic review cards"
+  },
+  "counts": {
+    "english_distinct_cards": 38714,
+    "fold_applied": 161361,
+    "fold_duplicate": 1380,
+    "fold_tombstone": 6494,
+    "third_party_issuer_domain_cards": 77
+  },
+  "created_utc": "2026-10-06T23:07:00.986443+00:00",
+  "diagnostic_only": true,
+  "input": "immutable D095 raw primary",
+  "input_manifest_sha256": "8211b2bd0102158edf6f111d5ecfb21c67be424d7afa6b8b4a5aa10da1f2cd14",
+  "issuer_manifest_sha256": "8ad1ca5bc4b7cf8327df9d7d6b482857df3efa629ac71e6fe8a905ee10b3b1c4",
+  "labels_or_predicted_clusters_read": false,
+  "metadata_cohort_unchanged": true,
+  "new_quality_test": false,
+  "primary_complete_review_feasible": true,
+  "primary_operations_by_did": {},
+  "residual_inclusion_probabilities": {
+    "other_english": 0.00031058311980743846,
+    "third_party_issuer_domain": 0.15584415584415584
+  },
+  "residual_populations": {
+    "other_english": 38637,
+    "third_party_issuer_domain": 77
+  },
+  "residual_samples": {
+    "other_english": 12,
+    "third_party_issuer_domain": 12
+  },
+  "scored_seconds": 2100.0026706,
+  "short_urls": "not resolved",
+  "source_completeness": "UNKNOWN"
+}
