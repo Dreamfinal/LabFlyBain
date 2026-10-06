@@ -1,0 +1,248 @@
+from __future__ import annotations
+
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "src"))
+
+from labflybain.social_radar.clustering import (  # noqa: E402
+    ClusterConfig,
+    Clusterer,
+    normalize_text,
+    normalize_url,
+)
+
+
+def post(
+    number: int,
+    *,
+    account: str = "did:alice",
+    text: str = "Alpha event launches today",
+    cid: str | None = None,
+    uri: str | None = None,
+    time_us: int | None = None,
+    urls: list[str] | None = None,
+    embed: dict | None = None,
+    langs: list[str] | None = None,
+    operation: str = "create",
+) -> dict:
+    return {
+        "time_us": number * 1_000_000 if time_us is None else time_us,
+        "operation": operation,
+        "collection": "app.bsky.feed.post",
+        "uri": uri or f"at://{account}/app.bsky.feed.post/{number}",
+        "cid": cid or f"bafy-post-{number}",
+        "account": account,
+        "text": text,
+        "langs": ["en"] if langs is None else langs,
+        "urls": urls or [],
+        "embed": embed,
+    }
+
+
+def repost(number: int, target_uri: str, target_cid: str, *, account: str, time_us: int | None = None) -> dict:
+    return {
+        "time_us": number * 1_000_000 if time_us is None else time_us,
+        "operation": "create",
+        "collection": "app.bsky.feed.repost",
+        "uri": f"at://{account}/app.bsky.feed.repost/{number}",
+        "cid": f"bafy-repost-{number}",
+        "account": account,
+        "subject": {"uri": target_uri, "cid": target_cid},
+    }
+
+
+class ClusteringTests(unittest.TestCase):
+    def test_normalization_and_url_tracking_rules(self):
+        self.assertEqual(normalize_text("  Ａlpha\n  BETA "), "alpha beta")
+        self.assertEqual(
+            normalize_url("HTTPS://Example.COM/story/?utm_source=x&ref=desk&fbclid=y"),
+            "https://example.com/story?ref=desk",
+        )
+
+    def test_native_repost_requires_observed_matching_cid_and_counts_activity(self):
+        c = Clusterer()
+        original = post(1, account="did:alice", cid="cid-original")
+        first = c.apply(original)
+        self.assertIsNotNone(first)
+        attached = c.apply(repost(2, original["uri"], "cid-original", account="did:bob"))
+        self.assertEqual(attached["cluster_id"], first["cluster_id"])
+        self.assertEqual(attached["kind"], "repost")
+        self.assertTrue(attached["eligible"])
+        self.assertIsNone(c.apply(repost(3, original["uri"], "wrong-cid", account="did:carol")))
+        self.assertEqual(c.audit_log()[-1]["reason"], "repost_target_cid_mismatch")
+        self.assertEqual(c.cluster_summaries()[0]["activity_count"], 2)
+
+    def test_quote_target_precedes_text_and_url_anchors(self):
+        c = Clusterer()
+        target = post(1, text="Target announcement", urls=["https://example.test/target"], cid="cid-target")
+        target_row = c.apply(target)
+        quote = post(
+            2,
+            account="did:bob",
+            text="A different comment",
+            urls=["https://example.test/other"],
+            embed={"$type": "app.bsky.embed.record", "record": {"uri": target["uri"], "cid": "cid-target"}},
+        )
+        quote_row = c.apply(quote)
+        self.assertEqual(quote_row["cluster_id"], target_row["cluster_id"])
+        self.assertIn("observed_quote_target", quote_row["reason"])
+
+    def test_update_replaces_metadata_without_new_original_activity_and_removes_stale_url(self):
+        c = Clusterer()
+        original = post(1, urls=["https://example.test/old"])
+        row = c.apply(original)
+        updated = post(2, uri=original["uri"], cid="cid-updated", text="Revised event", urls=["https://example.test/new"], operation="update")
+        updated_row = c.apply(updated)
+        self.assertEqual(updated_row["cluster_id"], row["cluster_id"])
+        self.assertEqual(updated_row["kind"], "update")
+        self.assertEqual(len(c.original_observations()), 1)
+        self.assertEqual(c.cluster_summaries()[0]["activity_count"], 1)
+        other_old = post(3, account="did:bob", text="Unrelated wording", urls=["https://example.test/old"])
+        self.assertNotEqual(c.apply(other_old)["cluster_id"], row["cluster_id"])
+
+    def test_same_uri_create_replay_and_update_do_not_inflate_original_activity(self):
+        c = Clusterer()
+        original = post(1, cid="cid-1", text="first version")
+        first = c.apply(original)
+        replayed_create = dict(original, time_us=2_000_000, cid="cid-2", text="second version")
+        replayed = c.apply(replayed_create)
+        self.assertEqual(replayed["kind"], "update")
+        self.assertEqual(replayed["cluster_id"], first["cluster_id"])
+        self.assertEqual(c.cluster_summaries()[0]["original_post_count"], 1)
+        self.assertEqual(c.active_records()[0]["cid"], "cid-2")
+
+    def test_repost_update_same_uri_does_not_add_repost_activity(self):
+        c = Clusterer()
+        original = post(1, cid="cid-original")
+        c.apply(original)
+        first = c.apply(repost(2, original["uri"], "cid-original", account="did:bob"))
+        changed = repost(3, original["uri"], "cid-original", account="did:bob")
+        changed["uri"] = first["uri"]
+        changed["cid"] = "cid-repost-2"
+        changed["operation"] = "update"
+        row = c.apply(changed)
+        self.assertEqual(row["kind"], "update")
+        self.assertEqual(c.cluster_summaries()[0]["repost_count"], 1)
+
+    def test_malformed_time_is_rejected_without_truncation(self):
+        for malformed in (1.5, True, "100"):
+            c = Clusterer()
+            with self.assertRaises(ValueError):
+                c.apply(post(1, time_us=malformed))
+
+    def test_delete_keeps_history_but_disables_later_repost(self):
+        c = Clusterer()
+        original = post(1, cid="cid-original")
+        row = c.apply(original)
+        deleted = post(2, uri=original["uri"], cid="cid-original", operation="delete")
+        delete_row = c.apply(deleted)
+        self.assertEqual(delete_row["cluster_id"], row["cluster_id"])
+        self.assertEqual(len(c.original_observations()), 1)
+        self.assertEqual(c.active_records(), ())
+        self.assertIsNone(c.apply(repost(3, original["uri"], "cid-original", account="did:bob")))
+        self.assertEqual(c.audit_log()[-1]["reason"], "repost_target_not_observed_or_active")
+
+    def test_duplicate_event_has_no_second_activity(self):
+        c = Clusterer()
+        event = post(1)
+        self.assertIsNotNone(c.apply(event))
+        self.assertIsNone(c.apply(dict(event)))
+        self.assertEqual(len(c.history), 1)
+        self.assertEqual(c.cluster_summaries()[0]["activity_count"], 1)
+
+    def test_anchor_conflict_isolated_without_false_merge(self):
+        c = Clusterer()
+        left = c.apply(post(1, urls=["https://example.test/left"], text="left report"))
+        right = c.apply(post(2, account="did:bob", urls=["https://example.test/right"], text="right report"))
+        conflict = post(3, account="did:carol", text="conflicting report", urls=["https://example.test/left", "https://example.test/right"])
+        result = c.apply(conflict)
+        self.assertNotEqual(result["cluster_id"], left["cluster_id"])
+        self.assertNotEqual(result["cluster_id"], right["cluster_id"])
+        self.assertTrue(result["reason"].startswith("anchor_conflict_isolated:"))
+
+    def test_generic_hashtag_alone_does_not_merge(self):
+        c = Clusterer()
+        first = c.apply(post(1, text="#news alpha"))
+        second = c.apply(post(2, account="did:bob", text="#news beta"))
+        self.assertNotEqual(first["cluster_id"], second["cluster_id"])
+        self.assertEqual(second["reason"], "new_cluster_no_strong_anchor")
+
+    def test_record_with_media_and_facets_urls_are_anchors(self):
+        c = Clusterer()
+        first = post(1, text="media item", embed={"$type": "app.bsky.embed.recordWithMedia", "media": {"external": {"uri": "https://example.test/item?ref=keep&utm_medium=x"}}})
+        row = c.apply(first)
+        second = post(2, account="did:bob", text="other words", urls=["https://example.test/item?ref=keep"])
+        self.assertEqual(c.apply(second)["cluster_id"], row["cluster_id"])
+
+        target = post(3, account="did:carol", text="quoted target", cid="cid-quoted")
+        target_row = c.apply(target)
+        media_quote = post(
+            4,
+            account="did:dave",
+            text="comment on quote",
+            embed={
+                "$type": "app.bsky.embed.recordWithMedia",
+                "record": {"record": {"uri": target["uri"], "cid": "cid-quoted"}},
+                "media": {"external": {"uri": "https://example.test/media"}},
+            },
+        )
+        self.assertEqual(c.apply(media_quote)["cluster_id"], target_row["cluster_id"])
+
+    def test_lexical_tie_is_deterministic_and_bounded(self):
+        c = Clusterer(ClusterConfig(max_candidates=64, threshold=0.50))
+        first = c.apply(post(1, text="alpha beta common"))
+        second = c.apply(post(2, account="did:bob", text="gamma delta common"))
+        candidate = post(3, account="did:carol", text="alpha gamma common")
+        result = c.apply(candidate)
+        # Both candidates have the same weighted score; most recent cluster wins.
+        self.assertEqual(result["cluster_id"], second["cluster_id"])
+        self.assertTrue(result["reason"].startswith("lexical_jaccard:"))
+
+    def test_eligibility_uses_rolling_time_not_max_account_count(self):
+        c = Clusterer()
+        first = post(0, text="same exact story", account="did:alice")
+        c.apply(first)
+        late = post(1_801, text="same exact story", account="did:bob")
+        row = c.apply(late)
+        self.assertFalse(row["eligible"])
+        self.assertEqual(c.cluster_summaries()[0]["accounts"], ("did:alice", "did:bob"))
+
+    def test_time_regression_is_flagged_without_reordering_history(self):
+        c = Clusterer()
+        c.apply(post(100, text="first"))
+        row = c.apply(post(90, account="did:bob", text="second"))
+        self.assertTrue(row["time_regression"])
+        self.assertEqual([item["event_index"] for item in c.history], [1, 2])
+
+    def test_future_append_does_not_change_prefix_assignments(self):
+        prefix = [post(1, text="alpha beta"), post(2, account="did:bob", text="alpha gamma"), post(3, account="did:carol", text="delta epsilon")]
+        first = Clusterer()
+        first_rows = [first.apply(item) for item in prefix]
+        second = Clusterer()
+        second_rows = [second.apply(item) for item in prefix]
+        second.apply(post(4, account="did:dave", text="future alpha beta"))
+        self.assertEqual(first_rows, second_rows)
+
+    def test_nested_jetstream_commit_prefers_commit_operation_over_transport_kind(self):
+        c = Clusterer()
+        row = c.apply({
+            "kind": "commit",
+            "did": "did:alice",
+            "time_us": 1_000_000,
+            "commit": {
+                "operation": "create",
+                "collection": "app.bsky.feed.post",
+                "rkey": "abc",
+                "cid": "cid-abc",
+                "record": {"langs": ["en"], "text": "Nested raw commit"},
+            },
+        })
+        self.assertEqual(row["kind"], "create")
+        self.assertEqual(row["uri"], "at://did:alice/app.bsky.feed.post/abc")
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1327,3 +1327,36 @@ Read
 [source review](experiments/LAB-002-social-news-radar/S10_SOURCE_FEASIBILITY_2026.md),
 and
 [Protocol V1 draft](experiments/LAB-002-social-news-radar/PROTOCOL_V1_DRAFT.md).
+
+
+## D-095 — Keep LAB-002 in S10 after bounded development evidence (2026-10-06)
+
+**Decision:** Retain **S10 / LAB_READY / UNFROZEN**. Do not freeze Protocol V1
+or enter S20 from this checkpoint. D-094's numeric gates remain proposals and
+are not relaxed.
+
+The original 35-minute East primary/shadow capture supports bounded acquisition,
+reconnect, causal folding and deterministic replay. Its 99.4996% connected wall
+fraction and zero differential omissions do not establish upstream completeness.
+
+Conservative stratified pair precision is 45.8955%, below the proposed 90%.
+Global reference-story fragmentation and >=30 unique ROUTE-story sufficiency
+remain unmeasured. The 6h+24h+24h split has storage scenarios but no established
+full-duration memory/replay or reference-workload feasibility.
+
+Seventeen of 32 financial-enriched, fully-followed single-account snapshots are
+ROUTE under the investigation rubric. This conditional internal same-model
+evidence is not verified scoop prevalence, but it prevents treating the hard
+two-account rule as a demonstrated safe reference boundary. Preserve potentially
+material single-source cases in the reference universe. Test the existing
+account-count signal as supporting evidence rather than silently excluding such
+truth cases to improve recall; no replacement rule is frozen here.
+
+Prioritize a separate bounded S10 repair/probe of broad URL and short-text
+anchors, observed causal quote context, bounded state/replay and explicit
+business/reference scope. Fresh Rex/GPT must independently review this checkpoint
+and pinned external cases before any freeze decision. No Code/Fly tuning,
+locked evaluation, paid acquisition/embedding or A5 retuning is opened.
+
+Read [D-095 report](experiments/LAB-002-social-news-radar/S10_DEVELOPMENT_FEASIBILITY_D095.md)
+and [D-095 journal](journal/2026-10-06-d095-lab002-s10-development-feasibility.md).

@@ -1,0 +1,136 @@
+{
+  "base_commit": "d4da08d96189fc7115e5bd94e49cd9e988120794",
+  "claim_boundary": "source/schema/method pins; not a protocol freeze",
+  "development_only": true,
+  "files": [
+    {
+      "bytes": 808,
+      "path": "experiments/LAB-002-social-news-radar/aggregate-report.schema.json",
+      "sha256": "18ff13fdcfbb965fae58ae6b91a8008727f811b32f29fba77649acb52f11e0e6"
+    },
+    {
+      "bytes": 1348,
+      "path": "experiments/LAB-002-social-news-radar/raw-event-envelope.schema.json",
+      "sha256": "a93e2d7360a15da07367c2c8433b125807a9d46551f05135ec26be385671ae2b"
+    },
+    {
+      "bytes": 6666,
+      "path": "experiments/LAB-002-social-news-radar/S10_DEVELOPMENT_AUDIT.md",
+      "sha256": "77bf97c265bda9c0bc12a44b4375a51f274ab58047f51c7fb6bf2a70e68588c7"
+    },
+    {
+      "bytes": 5181,
+      "path": "experiments/LAB-002-social-news-radar/S10_REPRODUCTION.md",
+      "sha256": "548b95111be1e1042506687f95ec229437714827f8dc2a8e2496945d25e72f9a"
+    },
+    {
+      "bytes": 38,
+      "path": "requirements-s10.txt",
+      "sha256": "2893999ec03f207b1e4a854123137db1a3cc90c61c23d85bb4c6172d7586c946"
+    },
+    {
+      "bytes": 659,
+      "path": "src/labflybain/social_radar/__init__.py",
+      "sha256": "5aa789d1d6985957693edb09a2fe74263d969f0c2b6c6711e921fc14e2e2f0d8"
+    },
+    {
+      "bytes": 5532,
+      "path": "src/labflybain/social_radar/audit.py",
+      "sha256": "cb08270e0bd0cefa6e88988638d76756986a83e041b89706d7b0815eadd2ff73"
+    },
+    {
+      "bytes": 35575,
+      "path": "src/labflybain/social_radar/clustering.py",
+      "sha256": "ed9bb2a9fa7b48d94bd0ee40f87d08837148d0609175fba02a2ad1f73ff36859"
+    },
+    {
+      "bytes": 21783,
+      "path": "src/labflybain/social_radar/collector.py",
+      "sha256": "8fa8a4d7b2857327ddf18a6dc680ddec5d838499f4494cb74cda0fd28ac2e143"
+    },
+    {
+      "bytes": 2630,
+      "path": "src/labflybain/social_radar/continuity.py",
+      "sha256": "882ef35aed927cd2b931b50d95272d9e2d3c1e24a238126b984a8b9adfb6febb"
+    },
+    {
+      "bytes": 8292,
+      "path": "src/labflybain/social_radar/development.py",
+      "sha256": "c82100188810f9b1d54adde85389bb60944aab6b80e2f20f67724f5ba72323e3"
+    },
+    {
+      "bytes": 8754,
+      "path": "src/labflybain/social_radar/finalize.py",
+      "sha256": "671742db5214fd9a472326e4404ecad28d45cf5ef4bbc14d2105f4c4cb58cabb"
+    },
+    {
+      "bytes": 10979,
+      "path": "src/labflybain/social_radar/fold.py",
+      "sha256": "97999ef65fcf2c7678a9b3dcb8d996a5587dfdde8546a7388ec447210424b1df"
+    },
+    {
+      "bytes": 1947,
+      "path": "src/labflybain/social_radar/health.py",
+      "sha256": "c4087a2738c02b231e286d454f4ab70ed15a58e7ee13924fdfefa9cf494b93db"
+    },
+    {
+      "bytes": 7041,
+      "path": "src/labflybain/social_radar/replay.py",
+      "sha256": "02dc01e25ad3c909728c30da330825a230bae349759b1ffeb70c55ddcca2c384"
+    },
+    {
+      "bytes": 1581,
+      "path": "tests/social_radar/test_audit.py",
+      "sha256": "8a235f5a22918c077c604eae8ca9afca71d9341ceb021f8bfc8164e6327f5c2e"
+    },
+    {
+      "bytes": 11329,
+      "path": "tests/social_radar/test_clustering.py",
+      "sha256": "567cd65b01974da847b93f2ff443e13041fc3bba9d24277677a82373e84bde4a"
+    },
+    {
+      "bytes": 2039,
+      "path": "tests/social_radar/test_collector.py",
+      "sha256": "d695e8298f3971b7400aa583c05121fbb58940668c7d75acb102dc8d1cd2edcc"
+    },
+    {
+      "bytes": 1219,
+      "path": "tests/social_radar/test_continuity.py",
+      "sha256": "3d3f814ef0d89cb3e8542ac22ae2f74c68cb9317e0f4fccd8f5c6990c6b53542"
+    },
+    {
+      "bytes": 2922,
+      "path": "tests/social_radar/test_development.py",
+      "sha256": "48c2b1a9b41c02c913409201973d4c7b25f267b29e82471fa26c9119cb6a1603"
+    },
+    {
+      "bytes": 2262,
+      "path": "tests/social_radar/test_finalize.py",
+      "sha256": "7fbee6f44e6efdaffff6225811c4b6e0ecf9d14305db5c1c03e5cf97fdd8539b"
+    },
+    {
+      "bytes": 3644,
+      "path": "tests/social_radar/test_fold.py",
+      "sha256": "7e43f58dbc3c51e30e40077a14a4981231b5b4bbcf65127663cc4c0fbfcb0669"
+    },
+    {
+      "bytes": 719,
+      "path": "tests/social_radar/test_health.py",
+      "sha256": "c420d4473c0568e65bcee38cbec171122103677459c3ac6e2d3b483d1659ab6d"
+    },
+    {
+      "bytes": 2687,
+      "path": "tests/social_radar/test_replay.py",
+      "sha256": "ad3a67fe70b9e96e60a3fe1f618505ade61bce9cfd21bddd5b7babc4c509e6db"
+    },
+    {
+      "bytes": 1884,
+      "path": ".gitattributes",
+      "sha256": "3f3ffbaa7bcadf15261ea07b7992ed6b2f1cccc7a8aba87473314fbed0c7b892"
+    }
+  ],
+  "hash_domain": "Exact worktree UTF-8 bytes, preserved by scoped Git attributes; launch source bytes are unchanged.",
+  "protocol_frozen": false,
+  "schema_version": 1,
+  "state_id": "S10"
+}

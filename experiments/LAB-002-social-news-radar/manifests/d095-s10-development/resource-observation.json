@@ -1,0 +1,12 @@
+{
+  "source": "native Get-Process observation before first replay exited",
+  "observed_between_utc": [
+    "2026-10-06T12:10:21Z",
+    "2026-10-06T12:11:06Z"
+  ],
+  "replay_pid": 51440,
+  "cpu_seconds": 379.83,
+  "observed_working_set_bytes": 1761251328,
+  "observed_peak_working_set_bytes": 2039820288,
+  "claim_boundary": "maximum from a queried in-progress process; final process peak and long-duration scaling not certified"
+}

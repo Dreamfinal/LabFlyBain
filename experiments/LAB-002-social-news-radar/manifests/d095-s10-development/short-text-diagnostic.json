@@ -1,0 +1,6 @@
+{
+  "claim_boundary": "overlapping token-length diagnostics, not a semantic taxonomy or revised gate",
+  "exact_stratum_UNCERTAIN_pairs": 19,
+  "pairs_both_at_most_two_tokens": 16,
+  "pairs_both_zero_tokens": 11
+}

@@ -1,0 +1,7 @@
+{
+  "exit_code": 0,
+  "command": "python -m unittest discover -s tests/social_radar -v",
+  "expected_tests": 37,
+  "run_at_utc": "2026-10-06T12:21:32.766074+00:00",
+  "receipt_sha256": "bc6a49644fb8ddbc8b029fb5ea799f9a2bca76e2651f6f6abf3c3334a95e42e1"
+}

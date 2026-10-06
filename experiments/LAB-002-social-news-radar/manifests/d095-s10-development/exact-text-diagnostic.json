@@ -1,0 +1,8 @@
+{
+  "exact_text_hashes_across_multiple_clusters": 174,
+  "original_documents_in_split_hash_groups": 594,
+  "split_hash_groups_same_account_only": 147,
+  "split_hash_groups_multiple_accounts": 27,
+  "split_hash_groups_with_anchor_conflict_assignment": 26,
+  "claim_boundary": "overlapping diagnostic counts; exact-text dispersion is not independently enumerated reference-story fragmentation"
+}

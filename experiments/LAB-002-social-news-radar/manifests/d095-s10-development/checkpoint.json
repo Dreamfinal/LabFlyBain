@@ -1,0 +1,151 @@
+{
+  "a5_state": "S99_ARCHIVED_UNCHANGED",
+  "active_experiment": "LAB-002-social-news-radar",
+  "analysis_pair": [
+    "primary",
+    "shadow"
+  ],
+  "artifact_pins": [
+    {
+      "bytes": 5523,
+      "path": "current_state.md",
+      "sha256": "132f12340740b08cdec90e0ffe486229a80bdc5ef882c9cb83e2cbbb34c37756"
+    },
+    {
+      "bytes": 177003,
+      "path": "DECISIONS.md",
+      "sha256": "8fa98001baa6137c478691b8b4c50b50aa98e5def199ec432d5da89c4a7ddeeb"
+    },
+    {
+      "bytes": 13601,
+      "path": "experiments/LAB-002-social-news-radar/manifests/d095-s10-development/aggregate-report.json",
+      "sha256": "eb4f515203ed837a9f9fbe54161a2e8e0fc6cd1fd1aaeff33693140cb343be2d"
+    },
+    {
+      "bytes": 4868,
+      "path": "experiments/LAB-002-social-news-radar/manifests/d095-s10-development/code-manifest.json",
+      "sha256": "19e8f94842aae7a542762fb987547d724a731e11f3f9e146b05373416aefa689"
+    },
+    {
+      "bytes": 24393,
+      "path": "experiments/LAB-002-social-news-radar/manifests/d095-s10-development/evidence-manifest.json",
+      "sha256": "ca0c42f3be16170e8a7e9894baf78a62cb4a6daf57f2680217fe33dba815a05a"
+    },
+    {
+      "bytes": 402,
+      "path": "experiments/LAB-002-social-news-radar/manifests/d095-s10-development/exact-text-diagnostic.json",
+      "sha256": "1a0ad603e6ad44e3879fb308d3889455a972cb8b45325b54fc4841b322b68da7"
+    },
+    {
+      "bytes": 7698,
+      "path": "experiments/LAB-002-social-news-radar/manifests/d095-s10-development/mechanics-validation.json",
+      "sha256": "7f43e5116cc4ca9e656244f74b6e8b6a77e7b4ba16dfd0d2e46a9af59bbd67ad"
+    },
+    {
+      "bytes": 575,
+      "path": "experiments/LAB-002-social-news-radar/manifests/d095-s10-development/replay-validation.json",
+      "sha256": "703e87d55276e2aac77b968b366453220b54b4eec2b0b82888ae3c997255e7f4"
+    },
+    {
+      "bytes": 443,
+      "path": "experiments/LAB-002-social-news-radar/manifests/d095-s10-development/resource-observation.json",
+      "sha256": "24cf40b38fcf6fcc8de43e7ddff7115c9fb6bccc565961f1bde8ddfd3ba7f094"
+    },
+    {
+      "bytes": 1598,
+      "path": "experiments/LAB-002-social-news-radar/manifests/d095-s10-development/review-receipt.md",
+      "sha256": "4bc5541b2725e9074af269d14a6d78b8124f613d3d6636efb94a808014b16eb7"
+    },
+    {
+      "bytes": 220,
+      "path": "experiments/LAB-002-social-news-radar/manifests/d095-s10-development/short-text-diagnostic.json",
+      "sha256": "0dcc61c51ac35547307a9a7e9e9eceb6067b6cc8b2c309d7b7c6835fd66cd242"
+    },
+    {
+      "bytes": 261,
+      "path": "experiments/LAB-002-social-news-radar/manifests/d095-s10-development/test-receipt.json",
+      "sha256": "08a9cf8cf69ad09a1c65f12d71f23a99c44e05f39a4515512ba1337cf65708dc"
+    },
+    {
+      "bytes": 306,
+      "path": "experiments/LAB-002-social-news-radar/manifests/d095-s10-development/url-anchor-diagnostic.json",
+      "sha256": "5b8e2039ce9686565dc4140b0933cb67dcb8e9982102fcf287cf6edba5bb7f82"
+    },
+    {
+      "bytes": 11280,
+      "path": "experiments/LAB-002-social-news-radar/S10_DEVELOPMENT_FEASIBILITY_D095.md",
+      "sha256": "d100bea72aabcaa09d5ed06e5c48c958367facecf6f42805db5c3f46bfd67bc4"
+    },
+    {
+      "bytes": 8458,
+      "path": "journal/2026-10-06-d095-lab002-s10-development-feasibility.md",
+      "sha256": "2b90da1e58d21aa6e6a38f26c1f509e5101842a7508861337f72104e32f9dca3"
+    }
+  ],
+  "base_commit": "d4da08d96189fc7115e5bd94e49cd9e988120794",
+  "contestant_benchmark_started": false,
+  "date": "2026-10-06",
+  "decision_id": "D-095",
+  "development_only": true,
+  "exact_next_action": "Fresh Rex/GPT mandatory startup and independent D095 review; then a separate bounded S10 repair/probe of broad URL/short-text anchors, causal quote context, single-source reference preservation, bounded state/replay and practical business/reference scope. No freeze or S20 until all exit items are explicit and independently reviewed.",
+  "excluded_captures": [
+    "west-primary",
+    "west-shadow",
+    "west-mechanics-diagnostic"
+  ],
+  "external_stage": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development",
+  "judge_boundary": "Internal same-model blind contexts plus explicit adjudication; not independent human/inter-model or Rex/GPT freeze review.",
+  "locked_evaluation_started": false,
+  "metrics": {
+    "accepted_assignments": 45346,
+    "clusters": 36292,
+    "common_interval_unique_commits_each": 167383,
+    "connected_fraction_full_wall": 0.9949958591701377,
+    "conservative_pair_precision": 0.45895497899894994,
+    "deterministic_replay_byte_identical": true,
+    "differential_missing_commits_each": [
+      0,
+      0
+    ],
+    "english_originals": 38680,
+    "financial_enriched_single_account_route": {
+      "population": 59,
+      "route": 17,
+      "sample": 32
+    },
+    "global_reference_story_fragmentation": null,
+    "invalid_accepted_reposts": 0,
+    "original_singleton_fraction": 0.9698556155626584,
+    "primary_messages": 170639,
+    "shadow_messages": 169240,
+    "test_count": 37,
+    "tests_pass": true,
+    "unique_route_story_volume_expected": null,
+    "upstream_completeness": "UNKNOWN",
+    "valid_native_reposts": 6080
+  },
+  "proposal_checks": {
+    "at_least_30_unique_route_stories": "NOT_ESTABLISHED",
+    "collector_connected_coverage_ge_0_99": "OBSERVED_PASS_BOUNDED_RUN_ONLY",
+    "fixed_6h_24h_24h_split": "UNFROZEN",
+    "full_duration_replay_reference_feasibility": "NOT_ESTABLISHED",
+    "reference_story_fragmentation_le_0_20": "NOT_ESTABLISHED",
+    "safe_two_account_reference_boundary": "NOT_ESTABLISHED_MATERIAL_CONDITIONAL_LOSS",
+    "same_topic_pair_precision_ge_0_90": "FAIL"
+  },
+  "protected_untracked_vr_journal_sha256": "ef5791ddf3594e6e0493093edafc2d1c12d479b3d35e0f2b9e788135a6b7e026",
+  "protocol_frozen": false,
+  "raw_social_content_committed": false,
+  "s20_opened": false,
+  "schema_version": 1,
+  "state_after": {
+    "protocol_frozen": false,
+    "state": "LAB_READY",
+    "state_id": "S10"
+  },
+  "state_before": {
+    "protocol_frozen": false,
+    "state": "LAB_READY",
+    "state_id": "S10"
+  }
+}

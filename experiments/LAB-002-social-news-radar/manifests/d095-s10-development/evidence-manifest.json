@@ -1,0 +1,449 @@
+{
+  "catalog_complete_for_checkpoint": true,
+  "excluded_directories": [
+    "west-primary",
+    "west-shadow",
+    "west-mechanics-diagnostic"
+  ],
+  "exclusion_reason": "unnecessary same-source mechanics runs after stale Windows directory Length diagnosis; original East pair retained",
+  "external_stage": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development",
+  "files": [
+    {
+      "bytes": 1301,
+      "content_bearing": false,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\analysis-scope-receipt.json",
+      "sha256": "49868ca10e8290c651736c3ec1ef0b8094420724a7b05daae0ca2b357843bb0e"
+    },
+    {
+      "analysis_included": true,
+      "bytes": 8243,
+      "content_bearing": false,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\audit-replay-check\\aggregate.json",
+      "sha256": "633f981509249e8a16c3b6469f2f5b137f03d894b5488a93a4e7ed12cf44b4c4"
+    },
+    {
+      "analysis_included": true,
+      "bytes": 32004387,
+      "content_bearing": true,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\audit-replay-check\\assignments.ndjson",
+      "sha256": "5cb09c9681dadac1fe16c7587ed26e5ec9e3ea78b89ac2764b3c5a160ed494e6"
+    },
+    {
+      "analysis_included": true,
+      "bytes": 144865,
+      "content_bearing": true,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\audit-replay-check\\blind-packets.json",
+      "sha256": "fa314125c0720cf66927a92a842cddec0e3a7c201286c7a4c46daf60044b9b80"
+    },
+    {
+      "analysis_included": true,
+      "bytes": 33437451,
+      "content_bearing": true,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\audit-replay-check\\documents.json",
+      "sha256": "eedd763b474bb2bec06f59456c04d40ec541fca92a1c5cfd7aef699dcb087222"
+    },
+    {
+      "analysis_included": true,
+      "bytes": 1571,
+      "content_bearing": false,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\audit-replay-check\\external-pins.json",
+      "sha256": "2b83b03d05924b5dbb32112643ce613c7801d3ada062e72f7b99b55c70ea4bb2"
+    },
+    {
+      "analysis_included": true,
+      "bytes": 40531,
+      "content_bearing": true,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\audit-replay-check\\hidden-audit-map.json",
+      "sha256": "c47124ca94ee83461c251a6d96eb0f2c86a2ab28484af91a189cddba9ec5cb35"
+    },
+    {
+      "analysis_included": true,
+      "bytes": 8489,
+      "content_bearing": true,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\audit\\adjudication.json",
+      "sha256": "8c6a081d801e18e13e13c08c87a05e4850c2c8a03729cf39ca521714496aa844"
+    },
+    {
+      "analysis_included": true,
+      "bytes": 8244,
+      "content_bearing": false,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\audit\\aggregate.json",
+      "sha256": "db2e0a151053d47c0131e695cd8e3a8f826f455c9eef1904633232741904832a"
+    },
+    {
+      "analysis_included": true,
+      "bytes": 32004387,
+      "content_bearing": true,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\audit\\assignments.ndjson",
+      "sha256": "5cb09c9681dadac1fe16c7587ed26e5ec9e3ea78b89ac2764b3c5a160ed494e6"
+    },
+    {
+      "analysis_included": true,
+      "bytes": 48000,
+      "content_bearing": true,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\audit\\blind-adjudication-packets.json",
+      "sha256": "c084b9e912d884e6a7f98b1c5469c78668c79d4866ee1cd66e69967853b3a748"
+    },
+    {
+      "analysis_included": true,
+      "bytes": 144865,
+      "content_bearing": true,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\audit\\blind-packets.json",
+      "sha256": "fa314125c0720cf66927a92a842cddec0e3a7c201286c7a4c46daf60044b9b80"
+    },
+    {
+      "analysis_included": true,
+      "bytes": 71645,
+      "content_bearing": true,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\audit\\blind-pass-a-part-1.json",
+      "sha256": "5f9e7a401b47fc8e16b921ace1f64b2b182ee824a999eeae555a00493c3eefbd"
+    },
+    {
+      "analysis_included": true,
+      "bytes": 73282,
+      "content_bearing": true,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\audit\\blind-pass-a-part-2.json",
+      "sha256": "78ddc4d6d03201a724572e65fd9a03c0876840579247db09105aa18682bcf8c1"
+    },
+    {
+      "analysis_included": true,
+      "bytes": 5649,
+      "content_bearing": true,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\audit\\disagreements.json",
+      "sha256": "aecb4fedbd9df696130f5da8722434586751f46607e7d5ea05c3e03b70f53a65"
+    },
+    {
+      "analysis_included": true,
+      "bytes": 33437451,
+      "content_bearing": true,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\audit\\documents.json",
+      "sha256": "eedd763b474bb2bec06f59456c04d40ec541fca92a1c5cfd7aef699dcb087222"
+    },
+    {
+      "analysis_included": true,
+      "bytes": 1506,
+      "content_bearing": false,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\audit\\external-pins.json",
+      "sha256": "7bb211521b55df4da9e8ef5191f3ccb13b7c7660a36769b99a8b2db2207cfe93"
+    },
+    {
+      "analysis_included": true,
+      "bytes": 13601,
+      "content_bearing": false,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\audit\\final-aggregate.json",
+      "sha256": "eb4f515203ed837a9f9fbe54161a2e8e0fc6cd1fd1aaeff33693140cb343be2d"
+    },
+    {
+      "analysis_included": true,
+      "bytes": 40531,
+      "content_bearing": true,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\audit\\hidden-audit-map.json",
+      "sha256": "c47124ca94ee83461c251a6d96eb0f2c86a2ab28484af91a189cddba9ec5cb35"
+    },
+    {
+      "analysis_included": true,
+      "bytes": 889,
+      "content_bearing": false,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\audit\\judgment-pins.json",
+      "sha256": "8a1be030aabf71f8c8ff80407c8d2c765c7552c3568eaca3f9e28ec931607713"
+    },
+    {
+      "analysis_included": true,
+      "bytes": 18477,
+      "content_bearing": true,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\audit\\pass-a-part-1.json",
+      "sha256": "85246654674220afc33536b234f5229284313f3f696a5e8c5cd6425d2ccd6971"
+    },
+    {
+      "analysis_included": true,
+      "bytes": 18418,
+      "content_bearing": true,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\audit\\pass-a-part-2.json",
+      "sha256": "7b0287d2db2ecce2562248f43b265397dc531c68f6c4a27894078de3612e85ae"
+    },
+    {
+      "analysis_included": true,
+      "bytes": 46427,
+      "content_bearing": true,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\audit\\pass-a.json",
+      "sha256": "bf343c4d6634919bd14ca69c944fab8234c324149a00f1b687c3d62e8d0effa8"
+    },
+    {
+      "analysis_included": true,
+      "bytes": 41869,
+      "content_bearing": true,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\audit\\pass-b.json",
+      "sha256": "e10931195af1679487628e0fb050b73dc7567a97d2786cd5cb852df0991a126c"
+    },
+    {
+      "bytes": 1702,
+      "content_bearing": false,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\blind-rubric.md",
+      "sha256": "1398c5bb05f004dac1805190293db2565dd7d671331e6db6a93d5e8cfbf08a30"
+    },
+    {
+      "bytes": 575,
+      "content_bearing": false,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\deterministic-replay-receipt.json",
+      "sha256": "703e87d55276e2aac77b968b366453220b54b4eec2b0b82888ae3c997255e7f4"
+    },
+    {
+      "bytes": 402,
+      "content_bearing": false,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\exact-text-diagnostic.json",
+      "sha256": "1a0ad603e6ad44e3879fb308d3889455a972cb8b45325b54fc4841b322b68da7"
+    },
+    {
+      "analysis_included": true,
+      "bytes": 443,
+      "content_bearing": false,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\judge-recovery-receipt.json",
+      "sha256": "8e26be747e282a7e0593f8c2fb42b1acdfc9c9b73be70370b44323924b8a6dd9"
+    },
+    {
+      "bytes": 923,
+      "content_bearing": false,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\launch-source-pins.json",
+      "sha256": "358e6d549102d63775a1062769d78c1ad15e214ea2b2716ca62fb9005f1b5642"
+    },
+    {
+      "analysis_included": false,
+      "bytes": 659,
+      "content_bearing": false,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\launch-sources\\__init__.py",
+      "sha256": "5aa789d1d6985957693edb09a2fe74263d969f0c2b6c6711e921fc14e2e2f0d8"
+    },
+    {
+      "analysis_included": false,
+      "bytes": 21783,
+      "content_bearing": false,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\launch-sources\\collector.py",
+      "sha256": "8fa8a4d7b2857327ddf18a6dc680ddec5d838499f4494cb74cda0fd28ac2e143"
+    },
+    {
+      "analysis_included": false,
+      "bytes": 10979,
+      "content_bearing": false,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\launch-sources\\fold.py",
+      "sha256": "97999ef65fcf2c7678a9b3dcb8d996a5587dfdde8546a7388ec447210424b1df"
+    },
+    {
+      "analysis_included": true,
+      "bytes": 4280,
+      "content_bearing": false,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\primary\\attempts.ndjson",
+      "sha256": "843d2fa3dbd53a0070e08bd90a1cf6f341b23f01dd3f27811f3ab888f20d43e5"
+    },
+    {
+      "analysis_included": true,
+      "bytes": 92429307,
+      "content_bearing": false,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\primary\\envelopes.ndjson",
+      "sha256": "dd3e66c917a7923d689952ca58dcf657bde2473696106a44eff0cdaaf4834e54"
+    },
+    {
+      "analysis_included": true,
+      "bytes": 125697538,
+      "content_bearing": true,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\primary\\frames.ndjson",
+      "sha256": "5bd17cb9e31d5ad04bf61dcc929c38d11a1a82899fbfa5cc20b0d56da5138e6e"
+    },
+    {
+      "analysis_included": true,
+      "bytes": 2006,
+      "content_bearing": false,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\primary\\manifest.json",
+      "sha256": "8211b2bd0102158edf6f111d5ecfb21c67be424d7afa6b8b4a5aa10da1f2cd14"
+    },
+    {
+      "bytes": 443,
+      "content_bearing": false,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\replay-resource-max-observed.json",
+      "sha256": "24cf40b38fcf6fcc8de43e7ddff7115c9fb6bccc565961f1bde8ddfd3ba7f094"
+    },
+    {
+      "bytes": 400,
+      "content_bearing": false,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\replay-resource-observation.json",
+      "sha256": "8acee80f825ce19c34fd8b7d0d859349e02ebc5e619a5c07dc776a57ccdebf7e"
+    },
+    {
+      "bytes": 1598,
+      "content_bearing": false,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\review-receipt.md",
+      "sha256": "4bc5541b2725e9074af269d14a6d78b8124f613d3d6636efb94a808014b16eb7"
+    },
+    {
+      "analysis_included": true,
+      "bytes": 562,
+      "content_bearing": false,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\shadow\\attempts.ndjson",
+      "sha256": "fcf35c0d1a133b1c5a06aacc14b725d2ee52e3b10f74c10027b2879688be2acd"
+    },
+    {
+      "analysis_included": true,
+      "bytes": 91669727,
+      "content_bearing": false,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\shadow\\envelopes.ndjson",
+      "sha256": "50747786d35014b1f9daaccbd8afe7fdb486399b7a6d3dad739b0657a033894e"
+    },
+    {
+      "analysis_included": true,
+      "bytes": 124728381,
+      "content_bearing": true,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\shadow\\frames.ndjson",
+      "sha256": "794ca1baae86dedb07fae9dedb9e12db8e717327a3339113678b8f110428284a"
+    },
+    {
+      "analysis_included": true,
+      "bytes": 2001,
+      "content_bearing": false,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\shadow\\manifest.json",
+      "sha256": "3bc2b2e1c59106383649cb5d7f2ada6a41a92630dcbb4cfcd96caf0c48099079"
+    },
+    {
+      "analysis_included": true,
+      "bytes": 220,
+      "content_bearing": false,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\short-text-diagnostic.json",
+      "sha256": "0efc0048f1a046d5030a37ebae216b58447d7c9633a294aa515d4c5d55315115"
+    },
+    {
+      "analysis_included": false,
+      "bytes": 41869,
+      "content_bearing": true,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\stage\\audit\\pass-b.json",
+      "sha256": "e10931195af1679487628e0fb050b73dc7567a97d2786cd5cb852df0991a126c"
+    },
+    {
+      "analysis_included": true,
+      "bytes": 261,
+      "content_bearing": false,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\test-receipt.json",
+      "sha256": "08a9cf8cf69ad09a1c65f12d71f23a99c44e05f39a4515512ba1337cf65708dc"
+    },
+    {
+      "bytes": 5438,
+      "content_bearing": false,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\test-receipt.txt",
+      "sha256": "bc6a49644fb8ddbc8b029fb5ea799f9a2bca76e2651f6f6abf3c3334a95e42e1"
+    },
+    {
+      "analysis_included": true,
+      "bytes": 306,
+      "content_bearing": false,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\url-anchor-diagnostic.json",
+      "sha256": "9e7e8f3b9ac48690723b1c7ffa58dcbf715b65ef5d67d417ed59e9b749d652ad"
+    },
+    {
+      "bytes": 7698,
+      "content_bearing": false,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\validate-live-receipt.json",
+      "sha256": "7f43e5116cc4ca9e656244f74b6e8b6a77e7b4ba16dfd0d2e46a9af59bbd67ad"
+    },
+    {
+      "bytes": 22855,
+      "content_bearing": false,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\validate-live.py",
+      "sha256": "cd23551ce16a8480cafdb0d35d40bd5c17fb0612c3da2d63bd96c5da27dc945c"
+    },
+    {
+      "analysis_included": false,
+      "bytes": 562,
+      "content_bearing": false,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\west-mechanics-diagnostic\\attempts.ndjson",
+      "sha256": "f767ab2c5b5a4c12dc43af26a5b841fa599c8eb37083d90baf478753a089f870"
+    },
+    {
+      "analysis_included": false,
+      "bytes": 269953,
+      "content_bearing": false,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\west-mechanics-diagnostic\\envelopes.ndjson",
+      "sha256": "0b997d18031676c1501457836dd2a00a2eaa68ad823cb4bd0399ee2f203e601b"
+    },
+    {
+      "analysis_included": false,
+      "bytes": 352539,
+      "content_bearing": true,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\west-mechanics-diagnostic\\frames.ndjson",
+      "sha256": "8ee534be07c3aab06e6dec263ec44e14917e89fccc2f09c8678d64a8e13289e6"
+    },
+    {
+      "analysis_included": false,
+      "bytes": 1979,
+      "content_bearing": false,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\west-mechanics-diagnostic\\manifest.json",
+      "sha256": "dfce015b7e2c6e33747e087018879e8a4da0f36259a2bcc1a66553bd22f83a38"
+    },
+    {
+      "analysis_included": false,
+      "bytes": 4276,
+      "content_bearing": false,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\west-primary\\attempts.ndjson",
+      "sha256": "2b757a153691f86567d3a8520d0526b91a49025b05f64e5c0c85de1b4c136e2f"
+    },
+    {
+      "analysis_included": false,
+      "bytes": 93321877,
+      "content_bearing": false,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\west-primary\\envelopes.ndjson",
+      "sha256": "60c8d89b56c035b3a22db1f421f060a4358f3f977c5cb73d63aa859740e9bd8a"
+    },
+    {
+      "analysis_included": false,
+      "bytes": 126889715,
+      "content_bearing": true,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\west-primary\\frames.ndjson",
+      "sha256": "5fe72ec3afcb9533cb7a5ccf6b5bca7edc13dd4332c37ef63276337ccdc9ecb5"
+    },
+    {
+      "analysis_included": false,
+      "bytes": 2006,
+      "content_bearing": false,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\west-primary\\manifest.json",
+      "sha256": "5d65827387dd5995f379b1b3d9831d95178b624b6a7e07e7479253fe39cb6a3f"
+    },
+    {
+      "analysis_included": false,
+      "bytes": 563,
+      "content_bearing": false,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\west-shadow\\attempts.ndjson",
+      "sha256": "93057a2ac2023fda7010b4e4210d5638b6e40b0cfaa8c3efa69fcb4afbecb41f"
+    },
+    {
+      "analysis_included": false,
+      "bytes": 92566014,
+      "content_bearing": false,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\west-shadow\\envelopes.ndjson",
+      "sha256": "e3f28bd8f47fee744193368fa4f704a4143ea48a11e3ca165dcecc1102e132ec"
+    },
+    {
+      "analysis_included": false,
+      "bytes": 125836167,
+      "content_bearing": true,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\west-shadow\\frames.ndjson",
+      "sha256": "b69c90238dc46e5a0c79cda834992aec80283199d66c0c6eeb62d3dc85ad4b8c"
+    },
+    {
+      "analysis_included": false,
+      "bytes": 2000,
+      "content_bearing": false,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\west-shadow\\manifest.json",
+      "sha256": "83623a2503e2413d1d3fc3057291b51b454ba7962d9f8243b0b80425dd38e3d4"
+    }
+  ],
+  "judge_process": {
+    "adjudication": "one new context, disagreements only",
+    "configured_roles": "worker (GPT-5.6 Luna, high)",
+    "initial_pass_a_operationally_excluded": true,
+    "limitation": "same-model internal audit, not human/inter-model verification or Rex/GPT approval",
+    "original_labels_consumed": false,
+    "pass_a": "two fresh contexts, deterministic alternating partitions, same rubric",
+    "pass_b": "one separate fresh context"
+  },
+  "pin_scope": "Named acquisition, replay, judgment, diagnostic and receipt inputs; caches and redundant late outputs are not an exhaustive filesystem inventory.",
+  "primary_analysis_directory": "primary",
+  "raw_social_content_committed": false,
+  "schema_version": 1,
+  "shadow_directory": "shadow"
+}

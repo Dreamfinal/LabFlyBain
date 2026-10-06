@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "S10 development aggregate report without raw social content",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "state_id",
+    "protocol_frozen",
+    "development_only",
+    "capture",
+    "clustering",
+    "audit",
+    "sizing"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "state_id": {
+      "const": "S10"
+    },
+    "protocol_frozen": {
+      "const": false
+    },
+    "development_only": {
+      "const": true
+    },
+    "capture": {
+      "type": "object"
+    },
+    "clustering": {
+      "type": "object"
+    },
+    "audit": {
+      "type": "object"
+    },
+    "sizing": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}

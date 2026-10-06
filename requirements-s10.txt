@@ -1,0 +1,2 @@
+websockets==16.0
+jsonschema==4.26.0

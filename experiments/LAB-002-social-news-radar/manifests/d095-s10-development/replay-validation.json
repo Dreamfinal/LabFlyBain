@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "checks": {
+    "assignments.ndjson": true,
+    "documents.json": true,
+    "blind-packets.json": true,
+    "hidden-audit-map.json": true,
+    "clustering_aggregates_equal": true,
+    "capture_health_and_comparator_equal": true
+  },
+  "assignment_sequence_sha256": "5cb09c9681dadac1fe16c7587ed26e5ec9e3ea78b89ac2764b3c5a160ed494e6",
+  "fold_cluster_seconds": [
+    331.9761640999932,
+    391.88022719998844
+  ],
+  "claim_boundary": "fixed inputs/source/parameters; timings differ and do not establish steady-state long-window cost"
+}

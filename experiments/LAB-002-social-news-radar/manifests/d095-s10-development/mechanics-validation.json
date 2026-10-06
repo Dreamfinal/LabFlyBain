@@ -1,0 +1,189 @@
+{
+  "blind_labels_inspected": false,
+  "captures": {
+    "primary": {
+      "acquisition_wall_seconds": 2100.0026597999968,
+      "active_records": 159443,
+      "commit_operations": {
+        "app.bsky.feed.post:create": 90747,
+        "app.bsky.feed.post:delete": 4175,
+        "app.bsky.feed.post:update": 248,
+        "app.bsky.feed.repost:create": 71695,
+        "app.bsky.feed.repost:delete": 2370
+      },
+      "connected_fraction_full_wall": 0.9949958591701377,
+      "endpoint": "wss://jetstream2.us-east.bsky.network/subscribe",
+      "events": 170639,
+      "files": [
+        {
+          "bytes": 125697538,
+          "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\primary\\frames.ndjson",
+          "sha256": "5bd17cb9e31d5ad04bf61dcc929c38d11a1a82899fbfa5cc20b0d56da5138e6e"
+        },
+        {
+          "bytes": 92429307,
+          "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\primary\\envelopes.ndjson",
+          "sha256": "dd3e66c917a7923d689952ca58dcf657bde2473696106a44eff0cdaaf4834e54"
+        },
+        {
+          "bytes": 4280,
+          "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\primary\\attempts.ndjson",
+          "sha256": "843d2fa3dbd53a0070e08bd90a1cf6f341b23f01dd3f27811f3ab888f20d43e5"
+        }
+      ],
+      "fold_statuses": {
+        "applied": 161361,
+        "duplicate": 1380,
+        "tombstone": 6494
+      },
+      "frame_hash_chain_verified": true,
+      "host": "jetstream2.us-east.bsky.network",
+      "manifest_complete": true,
+      "manifest_sha256": "8211b2bd0102158edf6f111d5ecfb21c67be424d7afa6b8b4a5aa10da1f2cd14",
+      "max_receive_gap_ns": 2171638100,
+      "message_kinds": {
+        "account": 757,
+        "commit": 169235,
+        "identity": 647
+      },
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\primary",
+      "received_monotonic_nondecreasing": true,
+      "schema_errors": 0,
+      "status": "ok",
+      "tombstones": 6483,
+      "wall_seconds": 2100.349062400055
+    },
+    "shadow": {
+      "acquisition_wall_seconds": 2100.011509599979,
+      "active_records": 159439,
+      "commit_operations": {
+        "app.bsky.feed.post:create": 90019,
+        "app.bsky.feed.post:delete": 4144,
+        "app.bsky.feed.post:update": 248,
+        "app.bsky.feed.repost:create": 71090,
+        "app.bsky.feed.repost:delete": 2350
+      },
+      "connected_fraction_full_wall": 0.9992195137275447,
+      "endpoint": "wss://jetstream2.us-east.bsky.network/subscribe",
+      "events": 169240,
+      "files": [
+        {
+          "bytes": 124728381,
+          "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\shadow\\frames.ndjson",
+          "sha256": "794ca1baae86dedb07fae9dedb9e12db8e717327a3339113678b8f110428284a"
+        },
+        {
+          "bytes": 91669727,
+          "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\shadow\\envelopes.ndjson",
+          "sha256": "50747786d35014b1f9daaccbd8afe7fdb486399b7a6d3dad739b0657a033894e"
+        },
+        {
+          "bytes": 562,
+          "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\shadow\\attempts.ndjson",
+          "sha256": "fcf35c0d1a133b1c5a06aacc14b725d2ee52e3b10f74c10027b2879688be2acd"
+        }
+      ],
+      "fold_statuses": {
+        "applied": 161357,
+        "tombstone": 6494
+      },
+      "frame_hash_chain_verified": true,
+      "host": "jetstream2.us-east.bsky.network",
+      "manifest_complete": true,
+      "manifest_sha256": "3bc2b2e1c59106383649cb5d7f2ada6a41a92630dcbb4cfcd96caf0c48099079",
+      "max_receive_gap_ns": 865224900,
+      "message_kinds": {
+        "account": 751,
+        "commit": 167851,
+        "identity": 638
+      },
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\shadow",
+      "received_monotonic_nondecreasing": true,
+      "schema_errors": 0,
+      "status": "ok",
+      "tombstones": 6483,
+      "wall_seconds": 2100.3544299999485
+    }
+  },
+  "development_only": true,
+  "kind": "lab002_live_mechanics_validation",
+  "launch_source_pins": {
+    "current_repo": [
+      {
+        "bytes": 659,
+        "matches_snapshot": true,
+        "name": "__init__.py",
+        "sha256": "5aa789d1d6985957693edb09a2fe74263d969f0c2b6c6711e921fc14e2e2f0d8"
+      },
+      {
+        "bytes": 21783,
+        "matches_snapshot": true,
+        "name": "collector.py",
+        "sha256": "8fa8a4d7b2857327ddf18a6dc680ddec5d838499f4494cb74cda0fd28ac2e143"
+      },
+      {
+        "bytes": 10979,
+        "matches_snapshot": true,
+        "name": "fold.py",
+        "sha256": "97999ef65fcf2c7678a9b3dcb8d996a5587dfdde8546a7388ec447210424b1df"
+      }
+    ],
+    "receipt_sha256": "358e6d549102d63775a1062769d78c1ad15e214ea2b2716ca62fb9005f1b5642",
+    "snapshots": [
+      {
+        "bytes": 659,
+        "name": "__init__.py",
+        "sha256": "5aa789d1d6985957693edb09a2fe74263d969f0c2b6c6711e921fc14e2e2f0d8"
+      },
+      {
+        "bytes": 21783,
+        "name": "collector.py",
+        "sha256": "8fa8a4d7b2857327ddf18a6dc680ddec5d838499f4494cb74cda0fd28ac2e143"
+      },
+      {
+        "bytes": 10979,
+        "name": "fold.py",
+        "sha256": "97999ef65fcf2c7678a9b3dcb8d996a5587dfdde8546a7388ec447210424b1df"
+      }
+    ],
+    "status": "ok"
+  },
+  "limitations": [
+    "Provider timestamp non-contiguity is not evidence of loss.",
+    "Validation covers completed local files and replay causal links; it cannot certify upstream common-mode delivery completeness.",
+    "Blind packet and hidden audit label files were not read."
+  ],
+  "provider_gapless_claim": false,
+  "replay": {
+    "accepted_kinds": {
+      "create": 38680,
+      "delete": 578,
+      "repost": 6080,
+      "update": 8
+    },
+    "accepted_native_reposts": 6080,
+    "aggregate_assignment_sequence_sha256": "5cb09c9681dadac1fe16c7587ed26e5ec9e3ea78b89ac2764b3c5a160ed494e6",
+    "assignments": 45346,
+    "assignments_sha256": "5cb09c9681dadac1fe16c7587ed26e5ec9e3ea78b89ac2764b3c5a160ed494e6",
+    "blind_labels_inspected": false,
+    "delete_rows": 578,
+    "document_assignment_links": 38680,
+    "documents": 38680,
+    "documents_sha256": "eedd763b474bb2bec06f59456c04d40ec541fca92a1c5cfd7aef699dcb087222",
+    "expected_causal_rows": 45346,
+    "external_pins_sha256": "7bb211521b55df4da9e8ef5191f3ccb13b7c7660a36769b99a8b2db2207cfe93",
+    "invalid_native_reposts": {},
+    "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d095-development\\audit",
+    "row_kinds": {
+      "create": 38680,
+      "delete": 578,
+      "repost": 6080,
+      "update": 8
+    },
+    "status": "ok",
+    "update_rows": 8,
+    "valid_native_reposts": 6080
+  },
+  "schema_version": 1,
+  "validated_at_utc": "2026-10-06T12:15:48Z"
+}
