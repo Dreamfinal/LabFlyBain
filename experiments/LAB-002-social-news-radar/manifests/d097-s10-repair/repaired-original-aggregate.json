@@ -1,0 +1,253 @@
+{
+  "audit": {
+    "cross_pair_sample": 64,
+    "editorial_population_counts": {
+      "multi_account_random": 490,
+      "single_account_financial_enriched": 58,
+      "single_account_random": 4636
+    },
+    "editorial_sample": 0,
+    "judgments": "PENDING_BLIND_INDEPENDENT_PASSES",
+    "pair_populations": {
+      "exact": 1767,
+      "other": 3643,
+      "url": 1830
+    },
+    "reference_story_fragmentation_global": null,
+    "within_pair_sample": 96
+  },
+  "capture": {
+    "health": {
+      "clock_domain": "received_monotonic_ns",
+      "cursor_regressions_in_receive_order": 0,
+      "envelopes": 170639,
+      "gap_interpretation": "jumps/silence are anomaly indicators, not a proof of missing filtered events",
+      "global_upstream_coverage": "UNKNOWN",
+      "maximum_cursor_jump": 0,
+      "maximum_interarrival_receive_gap_seconds": 2.1716381,
+      "maximum_provider_time_jump_seconds": 0.689046,
+      "missing_integer_cursor": 170639,
+      "missing_integer_provider_time": 0,
+      "operations_including_replay_duplicates": {
+        "app.bsky.feed.post:create": 90747,
+        "app.bsky.feed.post:delete": 4175,
+        "app.bsky.feed.post:update": 248,
+        "app.bsky.feed.repost:create": 71695,
+        "app.bsky.feed.repost:delete": 2370
+      },
+      "provider_field_presence": {
+        "cursor_present": 0,
+        "seq_present": 0
+      },
+      "provider_time_regressions_in_receive_order": 6
+    },
+    "legacy_source_local_clock_diagnostic": true,
+    "observed_comparator": {
+      "claim_boundary": "two local same-source subscriptions; common-mode provider loss unmeasured",
+      "clock_domain": "legacy_provider_time_us",
+      "common_lower_time_us": 1791286101520891,
+      "common_seconds": 2092.696899,
+      "common_upper_time_us": 1791288194217790,
+      "intersection": 167383,
+      "missing_from_primary": 0,
+      "missing_from_primary_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "missing_from_shadow": 0,
+      "missing_from_shadow_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "primary_capture_relative_to_shadow": 1.0,
+      "primary_unique_commits": 167383,
+      "shadow_unique_commits": 167383,
+      "status": "COMPARED",
+      "upstream_completeness": "UNKNOWN"
+    },
+    "primary": {
+      "acquisition_finished_at_utc": "2026-10-06T12:03:15.562519Z",
+      "acquisition_finished_monotonic_ns": 935114198886600,
+      "acquisition_wall_seconds": 2100.0026597999968,
+      "bounds": {
+        "max_bytes": 1000000000,
+        "max_events": 300000,
+        "reconnect_every": 300.0,
+        "seconds": 2100.0
+      },
+      "complete": true,
+      "counts": {
+        "archive_payload_bytes": 218131125,
+        "attempts": 7,
+        "caught_up_observations": 6,
+        "events": 170639,
+        "frame_bytes_with_delimiters": 125697538,
+        "overlap_duplicate_count": 1395,
+        "overlap_observations": 1395,
+        "reconnects": 6
+      },
+      "coverage": {
+        "connected_fraction_full_wall": 0.9949958591701377,
+        "connected_seconds": 2089.838619899936,
+        "denominator": "full_wall_seconds_including_handshake_backoff"
+      },
+      "created_at_utc": "2026-10-06T11:28:15.559838Z",
+      "error": null,
+      "files": [
+        {
+          "bytes": 125697538,
+          "path": "frames.ndjson",
+          "sha256": "5bd17cb9e31d5ad04bf61dcc929c38d11a1a82899fbfa5cc20b0d56da5138e6e"
+        },
+        {
+          "bytes": 92429307,
+          "path": "envelopes.ndjson",
+          "sha256": "dd3e66c917a7923d689952ca58dcf657bde2473696106a44eff0cdaaf4834e54"
+        },
+        {
+          "bytes": 4280,
+          "path": "attempts.ndjson",
+          "sha256": "843d2fa3dbd53a0070e08bd90a1cf6f341b23f01dd3f27811f3ab888f20d43e5"
+        }
+      ],
+      "finished_at_utc": "2026-10-06T12:03:15.908956Z",
+      "finished_monotonic_ns": 935114545327400,
+      "highwater": {
+        "cursor": null,
+        "seq": null,
+        "time_us": 1791288197253602
+      },
+      "incomplete": false,
+      "kind": "lab002_jetstream_capture",
+      "schema_version": 1,
+      "source": {
+        "collections": [
+          "app.bsky.feed.post",
+          "app.bsky.feed.repost"
+        ],
+        "cursor_field": "time_us",
+        "endpoint": "wss://jetstream2.us-east.bsky.network/subscribe",
+        "host": "jetstream2.us-east.bsky.network",
+        "legacy_contract": true,
+        "overlap_seconds": 3.0
+      },
+      "started_monotonic_ns": 933014196216000,
+      "stop_reason": "time_limit",
+      "wall_seconds": 2100.349062400055
+    }
+  },
+  "clock_domain": "received_monotonic_ns",
+  "clustering": {
+    "account_count_role": "numeric_attention_signal_only; no hidden-universe exclusion",
+    "anchor_guard_counts": {
+      "broad_url": 751,
+      "exact_text_insufficient_information": 4706,
+      "quote_target_not_observed_or_active": 3139
+    },
+    "assignment_reasons": {
+      "active_metadata_replaced": 8,
+      "active_record_deleted": 578,
+      "anchor_conflict_isolated": 19,
+      "canonical_url": 594,
+      "exact_text": 126,
+      "exact_text+canonical_url": 58,
+      "lexical_jaccard": 261,
+      "native_repost_target": 6080,
+      "new_cluster_low_information_guard": 6285,
+      "new_cluster_no_strong_anchor": 30843,
+      "observed_quote_target": 461,
+      "observed_quote_target+canonical_url": 22,
+      "observed_quote_target+exact_text": 11
+    },
+    "assignment_sequence_sha256": "613fd94d726e6ad5a53d1f0c938c203703c217e4f74ee67bf649870d55f23213",
+    "claim_boundary": "first-observed short development capture; no warmup, no newsroom benchmark",
+    "clusters": 37147,
+    "commit_operations_including_overlap": {
+      "app.bsky.feed.post:create": 90747,
+      "app.bsky.feed.post:delete": 4175,
+      "app.bsky.feed.post:update": 248,
+      "app.bsky.feed.repost:create": 71695,
+      "app.bsky.feed.repost:delete": 2370
+    },
+    "decision_clock_domains": [
+      "received_monotonic_ns"
+    ],
+    "eligible_active_5m_units_create_repost_only": 3812,
+    "ever_two_account_eligible_clusters": 2538,
+    "exact_text_hashes_across_multiple_clusters": 429,
+    "fold_active_record_count": 159443,
+    "fold_statuses": {
+      "applied": 161361,
+      "duplicate": 1380,
+      "tombstone": 6494
+    },
+    "fold_tombstone_count": 6483,
+    "fully_followed_30m_clusters": 5126,
+    "fully_followed_single_account_clusters": 4636,
+    "max_original_cluster_size": 57,
+    "message_kinds": {
+      "account": 757,
+      "commit": 169235,
+      "identity": 647
+    },
+    "native_repost_activity": 6080,
+    "observed_capture_seconds": 2100.0026706,
+    "original_cluster_size_distribution": {
+      "1": 36374,
+      "10": 2,
+      "11": 5,
+      "13": 1,
+      "16": 1,
+      "2": 567,
+      "20": 2,
+      "21": 1,
+      "23": 1,
+      "26": 1,
+      "27": 1,
+      "3": 97,
+      "31": 1,
+      "33": 2,
+      "4": 37,
+      "5": 20,
+      "57": 1,
+      "6": 13,
+      "7": 6,
+      "8": 8,
+      "9": 6
+    },
+    "original_posts": 38680,
+    "original_singleton_clusters": 36374,
+    "original_singleton_fraction": 0.9791907825665599,
+    "rejected_cluster_reasons": {
+      "delete_unknown_record": 5916,
+      "original_not_declared_english": 51341,
+      "repost_target_cid_mismatch": 1,
+      "repost_target_not_observed_or_active": 65011,
+      "update_unknown_record": 240
+    },
+    "right_censored_clusters": 32021,
+    "single_source_reference_material_preserved": true,
+    "time_regression_assignments": 0,
+    "unique_external_domains": 2492
+  },
+  "development_only": true,
+  "protocol_frozen": false,
+  "schema_version": 1,
+  "sizing": {
+    "candidate_split_hours": {
+      "development": 24,
+      "locked": 24,
+      "warmup": 6
+    },
+    "expected_ROUTE_story_count": null,
+    "minimum_30_ROUTE_story_sufficiency": "NOT_ESTABLISHED",
+    "replay_seconds_observed": 509.3196618000511,
+    "scaling_basis": "observed short-window rates, not a representative daily estimate",
+    "scenario_24h_clusters": 1528331.7706843682,
+    "scenario_24h_eligible_5m_units": 156836.37197751668,
+    "scenario_24h_eligible_clusters": 104420.4386356079,
+    "scenario_24h_original_posts": 1591403.690474907,
+    "scenario_54h_replay_seconds_linear": 47140.6129706792,
+    "scenario_raw_bytes_24h": 8973046212.83483,
+    "scenario_raw_bytes_54h": 20189353978.878365,
+    "scenario_raw_bytes_6h": 2243261553.2087073,
+    "split_frozen": false,
+    "two_pass_judge_hours_at_30s_each_snapshot": 2613.939532958612,
+    "two_pass_judge_hours_at_60s_each_snapshot": 5227.879065917224
+  },
+  "state_id": "S10"
+}

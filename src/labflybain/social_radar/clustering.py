@@ -21,12 +21,21 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 from types import MappingProxyType
 from typing import Any, Iterable, Mapping
-from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+from urllib.parse import parse_qsl, unquote, urlencode, urlsplit, urlunsplit
 
 
 DEFAULT_WINDOW_SECONDS = 1_800
 DEFAULT_LEXICAL_THRESHOLD = 0.75
 DEFAULT_MAX_CANDIDATES = 64
+DEFAULT_MIN_EXACT_TEXT_TOKENS = 3
+
+# The collector/replay path uses the local monotonic receive clock for causal
+# decisions.  The legacy provider-time domain remains available only for
+# backwards-compatible synthetic/reproduction inputs; provider ``time_us`` is
+# always retained as metadata.
+CLOCK_DOMAIN_RECEIVED_MONOTONIC_NS = "received_monotonic_ns"
+CLOCK_DOMAIN_LEGACY_PROVIDER_TIME_US = "legacy_provider_time_us"
+_CLOCK_DOMAINS = frozenset({CLOCK_DOMAIN_RECEIVED_MONOTONIC_NS, CLOCK_DOMAIN_LEGACY_PROVIDER_TIME_US})
 
 _URL_RE = re.compile(r"https?://[^\s<>\"']+", re.IGNORECASE)
 _TOKEN_RE = re.compile(r"[#＃][\w\-]+|[$＄][A-Za-z][A-Za-z0-9_.-]*|[\w]+", re.UNICODE)
@@ -95,6 +104,84 @@ _STOPWORDS = frozenset(
     }
 )
 
+_BROAD_URL_SEGMENTS = frozenset(
+    {
+        "all",
+        "archive",
+        "archives",
+        "author",
+        "authors",
+        "category",
+        "categories",
+        "channel",
+        "channels",
+        "discover",
+        "feed",
+        "feeds",
+        "home",
+        "homepage",
+        "index",
+        "markets",
+        "news",
+        "profile",
+        "profiles",
+        "search",
+        "section",
+        "sections",
+        "tag",
+        "tags",
+        "topic",
+        "topics",
+        "trending",
+        "user",
+        "users",
+        "video",
+        "videos",
+        "world",
+    }
+)
+_BROAD_URL_PREFIXES = frozenset(
+    {
+        "author",
+        "authors",
+        "category",
+        "categories",
+        "channel",
+        "channels",
+        "profile",
+        "profiles",
+        "search",
+        "section",
+        "sections",
+        "tag",
+        "tags",
+        "topic",
+        "topics",
+        "user",
+        "users",
+    }
+)
+_BROAD_URL_TAILS = frozenset(
+    {
+        "article",
+        "articles",
+        "feed",
+        "feeds",
+        "home",
+        "homepage",
+        "index",
+        "news",
+        "posts",
+        "search",
+        "stories",
+        "tag",
+        "tags",
+        "topic",
+        "topics",
+        "videos",
+    }
+)
+
 
 def normalize_text(value: str | None) -> str:
     """Apply the shared cheap text normalization used by all text anchors."""
@@ -135,6 +222,53 @@ def normalize_url(value: str | None) -> str | None:
         doseq=True,
     )
     return urlunsplit((parts.scheme.casefold(), netloc, path, query, ""))
+
+
+def is_specific_url(value: str | None) -> bool:
+    """Return whether a canonical URL identifies content narrowly enough to merge.
+
+    Home/root, section/index, profile/channel, search and tag/topic URLs are
+    useful evidence for an audit packet but are too broad to be decisive story
+    anchors.  This deliberately uses URL shape only and never follows links or
+    consults publisher-specific knowledge.
+    """
+
+    canonical = normalize_url(value)
+    if not canonical:
+        return False
+    parts = urlsplit(canonical)
+    segments = [unquote(segment).casefold() for segment in parts.path.split("/") if segment]
+    if not segments:
+        return False
+    normalized_segments = [segment.rsplit(".", 1)[0] if "." in segment else segment for segment in segments]
+    if len(segments) == 1 and normalized_segments[0] in _BROAD_URL_SEGMENTS:
+        return False
+    if segments[0] in _BROAD_URL_PREFIXES and len(segments) <= 2:
+        return False
+    if segments[0].startswith("@") and len(segments) <= 2:
+        return False
+    if normalized_segments[-1] in _BROAD_URL_TAILS and len(segments) <= 3:
+        return False
+    if len(segments) <= 2 and all(segment in _BROAD_URL_SEGMENTS for segment in normalized_segments):
+        return False
+    return True
+
+
+def informative_exact_text(normalized: str, *, min_tokens: int = DEFAULT_MIN_EXACT_TEXT_TOKENS) -> bool:
+    """Apply the development information guard for exact-text anchors.
+
+    A short phrase or generic slogan may recur across unrelated posts.  A
+    cashtag/number marker can supply information with one fewer lexical token,
+    but a marker by itself is still too broad to force a merge.
+    """
+
+    if min_tokens < 1:
+        raise ValueError("min_tokens must be positive")
+    tokens = _tokenize(normalized)
+    if len(tokens) >= min_tokens:
+        return True
+    marker_count = sum(token.startswith(("$", "#")) or token.isdigit() for token in tokens)
+    return len(tokens) >= max(2, min_tokens - 1) and marker_count > 0
 
 
 def _hash_text(normalized: str) -> str | None:
@@ -238,6 +372,7 @@ class ClusterConfig:
     window_seconds: int = DEFAULT_WINDOW_SECONDS
     threshold: float = DEFAULT_LEXICAL_THRESHOLD
     max_candidates: int = DEFAULT_MAX_CANDIDATES
+    min_exact_text_tokens: int = DEFAULT_MIN_EXACT_TEXT_TOKENS
 
     def __post_init__(self) -> None:
         if self.window_seconds <= 0:
@@ -246,6 +381,8 @@ class ClusterConfig:
             raise ValueError("threshold must be in (0, 1]")
         if self.max_candidates <= 0:
             raise ValueError("max_candidates must be positive")
+        if self.min_exact_text_tokens <= 0:
+            raise ValueError("min_exact_text_tokens must be positive")
 
 
 @dataclass
@@ -263,6 +400,10 @@ class _Record:
     target_cid: str | None = None
     quote: bool = False
     active: bool = True
+    event_index: int = 0
+    time_us: int = 0
+    decision_clock: int = 0
+    decision_clock_domain: str = CLOCK_DOMAIN_LEGACY_PROVIDER_TIME_US
 
 
 @dataclass
@@ -271,6 +412,9 @@ class _Cluster:
     first_event_index: int
     first_time_us: int
     last_time_us: int
+    first_decision_clock: int
+    last_decision_clock: int
+    decision_clock_domain: str
     records: dict[str, _Record] = field(default_factory=dict)
     observations: list[dict[str, Any]] = field(default_factory=list)
     activity: list[dict[str, Any]] = field(default_factory=list)
@@ -306,6 +450,8 @@ class Clusterer:
         self._audit: list[Mapping[str, Any]] = []
         self._event_index = 0
         self._last_time_us: int | None = None
+        self._last_decision_clock: int | None = None
+        self._clock_domain: str | None = None
 
     @property
     def history(self) -> tuple[Mapping[str, Any], ...]:
@@ -343,9 +489,23 @@ class Clusterer:
         self._event_index += 1
         index = self._event_index
         time_us = parsed["time_us"]
+        decision_clock = parsed["decision_clock"]
+        decision_clock_domain = parsed["decision_clock_domain"]
+        if self._clock_domain is None:
+            self._clock_domain = decision_clock_domain
+        elif self._clock_domain != decision_clock_domain:
+            raise ValueError(
+                f"decision clock domain changed from {self._clock_domain!r} to {decision_clock_domain!r}"
+            )
         regression = self._last_time_us is not None and time_us < self._last_time_us
+        decision_clock_regression = (
+            self._last_decision_clock is not None and decision_clock < self._last_decision_clock
+        )
+        parsed["decision_clock_regression"] = decision_clock_regression
         if self._last_time_us is None or time_us > self._last_time_us:
             self._last_time_us = time_us
+        if self._last_decision_clock is None or decision_clock > self._last_decision_clock:
+            self._last_decision_clock = decision_clock
         operation = parsed["operation"]
 
         if operation not in {"create", "update", "delete"}:
@@ -387,6 +547,39 @@ class Clusterer:
         if isinstance(time_value, bool) or not isinstance(time_value, int):
             raise ValueError("event time_us must be an integer, not bool/float/string")
         time_us = time_value
+        decision_clock = _first(event, "decision_clock")
+        if decision_clock is None:
+            decision_clock = _first(commit, "decision_clock")
+        explicit_decision_clock = decision_clock is not None
+        decision_clock_domain = _first(event, "decision_clock_domain", "clock_domain")
+        if decision_clock_domain is None:
+            decision_clock_domain = _first(commit, "decision_clock_domain", "clock_domain")
+        if explicit_decision_clock and decision_clock_domain is None:
+            raise ValueError("decision_clock requires explicit decision_clock_domain")
+        if decision_clock is None:
+            decision_clock = _first(event, "received_monotonic_ns", "observed_ns")
+        if decision_clock is None:
+            decision_clock = _first(commit, "received_monotonic_ns", "observed_ns")
+            if decision_clock is not None and decision_clock_domain is None:
+                decision_clock_domain = CLOCK_DOMAIN_RECEIVED_MONOTONIC_NS
+        if decision_clock is None and (
+            _first(event, "cursor", "seq") is not None
+            or _first(commit, "cursor", "seq") is not None
+        ):
+            raise ValueError(
+                "cursor-bearing event requires captured local received_monotonic_ns decision clock"
+            )
+        if decision_clock is None:
+            # Keep direct synthetic/reproduction callers working while making
+            # the fallback explicit in every emitted row.  Replay captures use
+            # the local monotonic clock and never take this path.
+            decision_clock = time_us
+            decision_clock_domain = decision_clock_domain or CLOCK_DOMAIN_LEGACY_PROVIDER_TIME_US
+        if isinstance(decision_clock, bool) or not isinstance(decision_clock, int):
+            raise ValueError("event decision_clock must be an integer, not bool/float/string")
+        decision_clock_domain = str(decision_clock_domain or CLOCK_DOMAIN_RECEIVED_MONOTONIC_NS)
+        if decision_clock_domain not in _CLOCK_DOMAINS:
+            raise ValueError(f"unsupported decision clock domain: {decision_clock_domain}")
         subject = _first(event, "subject") or _first(record, "subject")
         if not isinstance(subject, Mapping):
             subject = {}
@@ -424,6 +617,8 @@ class Clusterer:
         cid = _first(event, "cid") or _first(commit, "cid") or _first(record, "cid")
         return {
             "time_us": time_us,
+            "decision_clock": decision_clock,
+            "decision_clock_domain": decision_clock_domain,
             "operation": operation,
             "collection": str(collection),
             "uri": str(uri) if uri else "",
@@ -444,6 +639,13 @@ class Clusterer:
         supplied = _first(original, "event_id", "id")
         if supplied:
             return f"id|{supplied}"
+        commit = original.get("commit") if isinstance(original.get("commit"), Mapping) else {}
+        cursor = _first(original, "cursor", "seq")
+        if cursor is None:
+            cursor = _first(commit, "cursor", "seq")
+        revision = _first(original, "rev")
+        if revision is None:
+            revision = _first(commit, "rev")
         fields = (
             parsed["time_us"],
             parsed["operation"],
@@ -456,6 +658,8 @@ class Clusterer:
             parsed["text"],
             parsed["langs"],
             parsed["urls"],
+            cursor,
+            revision,
         )
         return repr(fields)
 
@@ -476,7 +680,7 @@ class Clusterer:
         cluster.refresh_tokens()
         self._rebuild_indexes()
         row = self._base_row(index, parsed, record.cluster_id, "delete", "active_record_deleted", regression)
-        row["eligible"] = self._eligible(cluster, parsed["time_us"])
+        row["eligible"] = self._eligible(cluster, parsed["decision_clock"])
         self._record(row, cluster, activity=False)
         return row
 
@@ -497,14 +701,17 @@ class Clusterer:
         account = parsed["account"] or "unknown-account"
         row = self._base_row(index, parsed, cluster.cluster_id, "repost", "native_repost_target", regression)
         cluster.last_time_us = max(cluster.last_time_us, parsed["time_us"])
+        cluster.last_decision_clock = max(cluster.last_decision_clock, parsed["decision_clock"])
         cluster.accounts.add(account)
-        row["eligible"] = self._eligible(cluster, parsed["time_us"], extra_account=account)
+        row["eligible"] = self._eligible(cluster, parsed["decision_clock"], extra_account=account)
         row["activity"] = {"counts_as_original": False, "counts_as_repost": True}
         self._record(row, cluster, activity=True, activity_kind="repost", account=account)
         self._active[parsed["uri"]] = _Record(
             uri=parsed["uri"], cid=parsed["cid"], account=account, cluster_id=cluster.cluster_id,
             text="", normalized_text="", normalized_text_hash=None, urls=(), tokens=(),
             target_uri=target_uri, target_cid=parsed["target_cid"], active=True,
+            event_index=index, time_us=parsed["time_us"], decision_clock=parsed["decision_clock"],
+            decision_clock_domain=parsed["decision_clock_domain"],
         )
         return row
 
@@ -529,8 +736,9 @@ class Clusterer:
         old.target_uri = target_uri
         old.target_cid = target_cid
         cluster.last_time_us = max(cluster.last_time_us, parsed["time_us"])
+        cluster.last_decision_clock = max(cluster.last_decision_clock, parsed["decision_clock"])
         row = self._base_row(index, parsed, cluster.cluster_id, "update", "active_repost_metadata_replaced", regression)
-        row["eligible"] = self._eligible(cluster, parsed["time_us"])
+        row["eligible"] = self._eligible(cluster, parsed["decision_clock"])
         row["activity"] = {"counts_as_original": False, "counts_as_repost": False}
         self._record(row, cluster, activity=False)
         return row
@@ -555,12 +763,33 @@ class Clusterer:
         account = parsed["account"] or "unknown-account"
         strong_clusters: set[str] = set()
         anchor_names: list[str] = []
+        anchor_guards: list[str] = []
+        quote_context: dict[str, Any] | None = None
+        target = None
         if parsed["target_uri"]:
             target = self._active.get(parsed["target_uri"])
-            if target is not None and (not parsed["target_cid"] or parsed["target_cid"] == target.cid):
+            target_clock_is_causal = (
+                target is not None
+                and (
+                    parsed["decision_clock_domain"] != CLOCK_DOMAIN_RECEIVED_MONOTONIC_NS
+                    or target.decision_clock <= parsed["decision_clock"]
+                )
+            )
+            if target is not None and parsed["target_uri"] in self._observed_originals and target_clock_is_causal and (not parsed["target_cid"] or parsed["target_cid"] == target.cid):
                 strong_clusters.add(target.cluster_id)
                 anchor_names.append("observed_quote_target")
-        if text_hash:
+                quote_context = self._quote_context_snapshot(target, index, parsed)
+            elif target is not None:
+                anchor_guards.append(
+                    "quote_target_clock_after_assignment"
+                    if target.decision_clock > parsed["decision_clock"]
+                    else "quote_target_cid_mismatch"
+                )
+            else:
+                anchor_guards.append("quote_target_not_observed_or_active")
+        if text_hash and informative_exact_text(
+            normalized, min_tokens=self.config.min_exact_text_tokens
+        ):
             text_matches = {
                 cluster_id
                 for cluster_id in self._text_index.get(text_hash, set())
@@ -570,20 +799,27 @@ class Clusterer:
             if text_matches:
                 strong_clusters.update(text_matches)
                 anchor_names.append("exact_text")
+        elif text_hash:
+            anchor_guards.append("exact_text_insufficient_information")
         for url in parsed["urls"]:
+            if not is_specific_url(url):
+                anchor_guards.append("broad_url")
+                continue
             url_matches = self._url_index.get(url, set())
             if url_matches:
                 strong_clusters.update(url_matches)
                 anchor_names.append("canonical_url")
 
         if len(strong_clusters) > 1:
-            cluster = self._new_cluster(index, parsed["time_us"], uri)
+            cluster = self._new_cluster(
+                index, parsed["time_us"], uri, parsed["decision_clock"], parsed["decision_clock_domain"]
+            )
             reason = "anchor_conflict_isolated:" + ",".join(sorted(strong_clusters))
         elif strong_clusters:
             cluster = self._clusters[sorted(strong_clusters)[0]]
             reason = "+".join(dict.fromkeys(anchor_names))
         else:
-            cluster, reason = self._lexical_or_new(index, parsed, tokens)
+            cluster, reason = self._lexical_or_new(index, parsed, normalized, tokens)
 
         record = _Record(
             uri=uri,
@@ -598,6 +834,10 @@ class Clusterer:
             target_uri=parsed["target_uri"],
             target_cid=parsed["target_cid"],
             quote=parsed["quote"],
+            event_index=index,
+            time_us=parsed["time_us"],
+            decision_clock=parsed["decision_clock"],
+            decision_clock_domain=parsed["decision_clock_domain"],
         )
         self._active[uri] = record
         self._observed_originals[uri] = record
@@ -606,11 +846,41 @@ class Clusterer:
         self._add_indexes(record)
         cluster.accounts.add(account)
         cluster.last_time_us = max(cluster.last_time_us, parsed["time_us"])
+        cluster.last_decision_clock = max(cluster.last_decision_clock, parsed["decision_clock"])
         row = self._base_row(index, parsed, cluster.cluster_id, "create", reason, regression)
-        row["eligible"] = self._eligible(cluster, parsed["time_us"], extra_account=account)
+        row["eligible"] = self._eligible(cluster, parsed["decision_clock"], extra_account=account)
         row["activity"] = {"counts_as_original": True, "counts_as_repost": False}
+        if anchor_guards:
+            row["anchor_guards"] = tuple(sorted(set(anchor_guards)))
+        if quote_context is not None:
+            row["quote_context"] = quote_context
         self._record(row, cluster, activity=True, activity_kind="create", account=account, observation=True)
         return row
+
+    @staticmethod
+    def _quote_context_snapshot(
+        target: _Record, assignment_index: int, parsed: Mapping[str, Any]
+    ) -> dict[str, Any]:
+        """Capture only the target version already observed at assignment time."""
+
+        return {
+            "text": target.text,
+            "urls": tuple(target.urls),
+            "time_us": target.time_us,
+            "decision_clock": target.decision_clock,
+            "decision_clock_domain": target.decision_clock_domain,
+            "provenance": {
+                "source": "causal_active_record",
+                "target_event_index": target.event_index,
+                "assignment_event_index": assignment_index,
+                "target_uri": target.uri,
+                "target_cid": target.cid,
+                "target_observed_before_assignment": target.event_index < assignment_index,
+                "assignment_decision_clock": parsed["decision_clock"],
+                "assignment_decision_clock_domain": parsed["decision_clock_domain"],
+                "future_hydration": False,
+            },
+        }
 
     def _update(
         self,
@@ -638,18 +908,40 @@ class Clusterer:
         old.target_uri = parsed["target_uri"]
         old.target_cid = parsed["target_cid"]
         old.quote = parsed["quote"]
+        old.event_index = index
+        old.time_us = parsed["time_us"]
+        old.decision_clock = parsed["decision_clock"]
+        old.decision_clock_domain = parsed["decision_clock_domain"]
         self._add_indexes(old)
         self._rebuild_indexes()
         cluster = self._clusters[old.cluster_id]
         cluster.refresh_tokens()
         cluster.last_time_us = max(cluster.last_time_us, parsed["time_us"])
+        cluster.last_decision_clock = max(cluster.last_decision_clock, parsed["decision_clock"])
         row = self._base_row(index, parsed, cluster.cluster_id, "update", reason, regression)
-        row["eligible"] = self._eligible(cluster, parsed["time_us"])
+        row["eligible"] = self._eligible(cluster, parsed["decision_clock"])
         row["activity"] = {"counts_as_original": False, "counts_as_repost": False}
         self._record(row, cluster, activity=False)
         return row
 
-    def _lexical_or_new(self, index: int, parsed: Mapping[str, Any], tokens: tuple[str, ...]) -> tuple[_Cluster, str]:
+    def _lexical_or_new(
+        self,
+        index: int,
+        parsed: Mapping[str, Any],
+        normalized: str,
+        tokens: tuple[str, ...],
+    ) -> tuple[_Cluster, str]:
+        if not informative_exact_text(
+            normalized, min_tokens=self.config.min_exact_text_tokens
+        ):
+            cluster = self._new_cluster(
+                index,
+                parsed["time_us"],
+                parsed["uri"],
+                parsed["decision_clock"],
+                parsed["decision_clock_domain"],
+            )
+            return cluster, "new_cluster_low_information_guard"
         weights = {token: _token_weight(token) for token in tokens}
         candidate_ids: set[str] = set()
         shared = [token for token in tokens if token in self._token_index]
@@ -658,13 +950,13 @@ class Clusterer:
         if len(informative) >= 2 or tags:
             for token in shared:
                 candidate_ids.update(self._token_index[token])
-        cutoff = parsed["time_us"] - self.config.window_seconds * 1_000_000
+        cutoff = parsed["decision_clock"] - self._window_ticks()
         candidates = [
             self._clusters[cluster_id]
             for cluster_id in candidate_ids
-            if cluster_id in self._clusters and self._clusters[cluster_id].last_time_us >= cutoff
+            if cluster_id in self._clusters and self._clusters[cluster_id].last_decision_clock >= cutoff
         ]
-        candidates.sort(key=lambda item: (-item.last_time_us, item.cluster_id))
+        candidates.sort(key=lambda item: (-item.last_decision_clock, item.cluster_id))
         candidates = candidates[: self.config.max_candidates]
         scored = [
             (_weighted_jaccard(weights, candidate.token_weights), candidate)
@@ -672,16 +964,37 @@ class Clusterer:
         ]
         scored = [item for item in scored if item[0] >= self.config.threshold]
         if scored:
-            scored.sort(key=lambda item: (-item[0], -item[1].last_time_us, item[1].cluster_id))
+            scored.sort(key=lambda item: (-item[0], -item[1].last_decision_clock, item[1].cluster_id))
             score, cluster = scored[0]
             return cluster, f"lexical_jaccard:{score:.6f}"
-        cluster = self._new_cluster(index, parsed["time_us"], parsed["uri"])
+        cluster = self._new_cluster(
+            index,
+            parsed["time_us"],
+            parsed["uri"],
+            parsed["decision_clock"],
+            parsed["decision_clock_domain"],
+        )
         return cluster, "new_cluster_no_strong_anchor"
 
-    def _new_cluster(self, index: int, time_us: int, uri: str) -> _Cluster:
+    def _new_cluster(
+        self,
+        index: int,
+        time_us: int,
+        uri: str,
+        decision_clock: int,
+        decision_clock_domain: str,
+    ) -> _Cluster:
         seed = f"lab002-dev-cluster-v1|{uri}|{index}".encode("utf-8")
         cluster_id = hashlib.sha256(seed).hexdigest()[:20]
-        cluster = _Cluster(cluster_id, index, time_us, time_us)
+        cluster = _Cluster(
+            cluster_id,
+            index,
+            time_us,
+            time_us,
+            decision_clock,
+            decision_clock,
+            decision_clock_domain,
+        )
         self._clusters[cluster_id] = cluster
         return cluster
 
@@ -689,7 +1002,8 @@ class Clusterer:
         if record.normalized_text_hash:
             self._text_index[record.normalized_text_hash].add(record.cluster_id)
         for url in record.urls:
-            self._url_index[url].add(record.cluster_id)
+            if is_specific_url(url):
+                self._url_index[url].add(record.cluster_id)
         if record.target_uri:
             self._target_index[record.target_uri].add(record.cluster_id)
         for token in record.tokens:
@@ -706,7 +1020,8 @@ class Clusterer:
         if record.normalized_text_hash:
             discard(self._text_index, record.normalized_text_hash)
         for url in record.urls:
-            discard(self._url_index, url)
+            if is_specific_url(url):
+                discard(self._url_index, url)
         if record.target_uri:
             discard(self._target_index, record.target_uri)
         for token in record.tokens:
@@ -723,11 +1038,16 @@ class Clusterer:
             if record.active:
                 self._add_indexes(record)
 
-    def _eligible(self, cluster: _Cluster, time_us: int, *, extra_account: str | None = None) -> bool:
+    def _window_ticks(self) -> int:
+        if self._clock_domain == CLOCK_DOMAIN_RECEIVED_MONOTONIC_NS:
+            return self.config.window_seconds * 1_000_000_000
+        return self.config.window_seconds * 1_000_000
+
+    def _eligible(self, cluster: _Cluster, decision_clock: int, *, extra_account: str | None = None) -> bool:
         accounts = {extra_account} if extra_account else set()
-        cutoff = time_us - self.config.window_seconds * 1_000_000
+        cutoff = decision_clock - self._window_ticks()
         for activity in cluster.activity:
-            if activity["kind"] in {"create", "repost"} and cutoff <= activity["time_us"] <= time_us:
+            if activity["kind"] in {"create", "repost"} and cutoff <= activity["decision_clock"] <= decision_clock:
                 accounts.add(activity["account"])
         return len(accounts) >= 2
 
@@ -736,6 +1056,13 @@ class Clusterer:
         return {
             "event_index": index,
             "time_us": parsed["time_us"],
+            "decision_clock": parsed["decision_clock"],
+            "decision_clock_domain": parsed["decision_clock_domain"],
+            "received_monotonic_ns": (
+                parsed["decision_clock"]
+                if parsed["decision_clock_domain"] == CLOCK_DOMAIN_RECEIVED_MONOTONIC_NS
+                else None
+            ),
             "uri": parsed["uri"],
             "cid": parsed["cid"],
             "account": parsed["account"],
@@ -744,8 +1071,15 @@ class Clusterer:
             "reason": reason,
             "normalized_text_hash": _hash_text(normalized),
             "urls": tuple(parsed.get("urls", ())),
+            "specific_urls": tuple(
+                url for url in parsed.get("urls", ()) if is_specific_url(url)
+            ),
+            "broad_urls": tuple(
+                url for url in parsed.get("urls", ()) if not is_specific_url(url)
+            ),
             "tokens": _tokenize(normalized),
             "time_regression": regression,
+            "decision_clock_regression": bool(parsed.get("decision_clock_regression", False)),
             "accepted": kind != "rejected",
             "duplicate": False,
             "eligible": False,
@@ -758,18 +1092,29 @@ class Clusterer:
         if observation:
             cluster.observations.append(copy.deepcopy(row))
         if activity:
-            cluster.activity.append({"event_index": row["event_index"], "time_us": row["time_us"], "kind": activity_kind or row["kind"], "account": account or row["account"], "uri": row["uri"]})
+            cluster.activity.append(
+                {
+                    "event_index": row["event_index"],
+                    "time_us": row["time_us"],
+                    "decision_clock": row["decision_clock"],
+                    "decision_clock_domain": row["decision_clock_domain"],
+                    "kind": activity_kind or row["kind"],
+                    "account": account or row["account"],
+                    "uri": row["uri"],
+                }
+            )
         return row
 
     def cluster_summaries(self) -> tuple[dict[str, Any], ...]:
         summaries: list[dict[str, Any]] = []
         for cluster in sorted(self._clusters.values(), key=lambda item: item.cluster_id):
             latest_time = max((entry["time_us"] for entry in cluster.activity), default=cluster.last_time_us)
-            cutoff = latest_time - self.config.window_seconds * 1_000_000
+            latest_clock = max((entry["decision_clock"] for entry in cluster.activity), default=cluster.last_decision_clock)
+            cutoff = latest_clock - self._window_ticks()
             window_accounts = {
                 entry["account"]
                 for entry in cluster.activity
-                if entry["kind"] in {"create", "repost"} and cutoff <= entry["time_us"] <= latest_time
+                if entry["kind"] in {"create", "repost"} and cutoff <= entry["decision_clock"] <= latest_clock
             }
             domains = {
                 (url.split("/", 3)[2] if "/" in url else url)
@@ -781,6 +1126,9 @@ class Clusterer:
                 "first_event_index": cluster.first_event_index,
                 "first_time_us": cluster.first_time_us,
                 "last_time_us": cluster.last_time_us,
+                "first_decision_clock": cluster.first_decision_clock,
+                "last_decision_clock": cluster.last_decision_clock,
+                "decision_clock_domain": cluster.decision_clock_domain,
                 "active_record_count": len(cluster.records),
                 "original_observation_count": len(cluster.observations),
                 "activity_count": len(cluster.activity),
@@ -790,7 +1138,7 @@ class Clusterer:
                 "unique_account_count": len({entry["account"] for entry in cluster.activity}),
                 "window_account_count": len(window_accounts),
                 "unique_external_domain_count": len(domains),
-                "eligible": self._eligible(cluster, latest_time),
+                "eligible": self._eligible(cluster, latest_clock),
             })
         return tuple(summaries)
 
@@ -820,6 +1168,10 @@ class Clusterer:
             "target_uri": record.target_uri,
             "target_cid": record.target_cid,
             "quote": record.quote,
+            "event_index": record.event_index,
+            "time_us": record.time_us,
+            "decision_clock": record.decision_clock,
+            "decision_clock_domain": record.decision_clock_domain,
             "active": record.active,
         }
 
@@ -829,7 +1181,12 @@ __all__ = [
     "Clusterer",
     "DEFAULT_LEXICAL_THRESHOLD",
     "DEFAULT_MAX_CANDIDATES",
+    "DEFAULT_MIN_EXACT_TEXT_TOKENS",
     "DEFAULT_WINDOW_SECONDS",
+    "CLOCK_DOMAIN_LEGACY_PROVIDER_TIME_US",
+    "CLOCK_DOMAIN_RECEIVED_MONOTONIC_NS",
+    "informative_exact_text",
+    "is_specific_url",
     "normalize_text",
     "normalize_url",
 ]

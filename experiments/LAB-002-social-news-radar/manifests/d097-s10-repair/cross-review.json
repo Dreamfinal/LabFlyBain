@@ -1,0 +1,207 @@
+{
+  "boundary": "cross-author internal source review; not Rex/GPT approval",
+  "initial": {
+    "findings": [
+      {
+        "action": "Separate transport cursor continuity from local receive-clock continuity. Pass envelope clocks when comparing local causal bounds, or rename the comparator domain/result to cursor and test both contracts.",
+        "evidence": "compare_streams selects event[\"cursor\"] when clock_domain is received_monotonic_ns, while replay passes event-only rows and local received_monotonic_ns is on the envelope. The independent two-row probe returned INSUFFICIENT_DATA despite valid local clocks.",
+        "id": "SR-01",
+        "path": "src/labflybain/social_radar/continuity.py:25-43",
+        "severity": "P1",
+        "status": "open",
+        "title": "received_monotonic_ns continuity domain reads cursor"
+      },
+      {
+        "action": "Read manifest source.cursor_field and require a non-negative integer cursor for every canonical commit/envelope; reject bool/non-integer/missing values and add malformed canonical replay tests. Keep legacy captures on their explicit provider-time contract.",
+        "evidence": "iter_envelopes only validates cursor when isinstance(cursor,int); missing, bool, float, or string cursors are silently skipped. Collector rejects malformed canonical commits, but replay/fold can accept malformed canonical evidence and health only counts missing fields.",
+        "id": "SR-02",
+        "path": "src/labflybain/social_radar/fold.py:123-132; experiments/LAB-002-social-news-radar/raw-event-envelope.schema.json:24",
+        "severity": "P1",
+        "status": "open",
+        "title": "canonical cursor validation is fail-open outside collector"
+      },
+      {
+        "action": "Carry Fold operation identity/event_id into clustering or include DID/collection/rkey/operation/rev/cid/time_us in the fingerprint. Add a test for same payload with distinct revision.",
+        "evidence": "Clusterer._fingerprint fallback omits rev, cursor, and immutable operation identity. Independent probe applied two same-payload events differing only in rev/cursor; first returned a row, second returned None, audit_entries=1.",
+        "id": "SR-03",
+        "path": "src/labflybain/social_radar/clustering.py:632-652",
+        "severity": "P2",
+        "status": "open",
+        "title": "revision-only distinct operations can be suppressed as duplicate"
+      },
+      {
+        "action": "Require an explicit domain when decision_clock is supplied in repaired/canonical paths; retain fallback only for legacy time_us/observed_ns compatibility with an explicit warning or rejection.",
+        "evidence": "Rows with decision_clock but no decision_clock_domain default to received_monotonic_ns, even when the value may be provider time; development uses the same compatibility fallback. This is synthetic-input compatibility and not seen on a compliant collector manifest, but it can produce a causal-unit label without evidence.",
+        "id": "SR-04",
+        "path": "src/labflybain/social_radar/clustering.py:550-579; src/labflybain/social_radar/development.py:20-30",
+        "severity": "P2",
+        "status": "open",
+        "title": "ambiguous decision_clock fallback can mislabel units"
+      },
+      {
+        "action": "No further action in this review; retain the regression test.",
+        "evidence": "Latest worker revision gates _lexical_or_new with informative_exact_text; independent probe for breaking news returned new_cluster_low_information_guard and distinct cluster IDs. The 55-test suite assertion now matches.",
+        "id": "SR-05",
+        "path": "src/labflybain/social_radar/clustering.py:923-942; tests/social_radar/test_clustering.py:81-89",
+        "severity": "resolved",
+        "status": "closed",
+        "title": "generic short-text lexical bypass"
+      }
+    ],
+    "generated_at": "2026-10-07T00:00:00+07:00",
+    "independent_status": "Cross-author worker review; not Rex/GPT freeze approval and not final user approval.",
+    "limitations": [
+      "No external judge labels or hidden audit map read.",
+      "No network, live capture, or full primary/shadow replay run.",
+      "Continuity and cursor findings are static plus minimal synthetic probes.",
+      "Working-tree source changes were reviewed against HEAD f99edf9c9f03b5893a4d04dd319cdbb698c27df3; no freeze or approval claim."
+    ],
+    "repository_head": "f99edf9c9f03b5893a4d04dd319cdbb698c27df3",
+    "repository_root": "C:\\Users\\Topkisser\\Documents\\AI_Workspace\\Projects\\LabFlyBain",
+    "review_id": "D097-source-risk-review-20261007",
+    "reviewed_files": {
+      "experiments/LAB-002-social-news-radar/aggregate-report.schema.json": "15c72d568b9eb13d9aa418051d989a6a578c11a02fe38362783068fd229eac4e",
+      "experiments/LAB-002-social-news-radar/protocol-v1-draft.json": "dfc110bcb42e9b2722d5cfbe56a92a27a4843912657cade73cd67e24f451bee6",
+      "experiments/LAB-002-social-news-radar/raw-event-envelope.schema.json": "486ee222ac29a32eb8258d4e2d99aa2ec841b861085d693c6bb000c09a29d994",
+      "src/labflybain/social_radar/audit.py": "6effe72c9edbb55f484bc760c735ec6d66c553d761a69834d1fe36ecfa079b98",
+      "src/labflybain/social_radar/clustering.py": "09ba15846065dcdffdbf893cbf49c38d60200d955ae93ba1eea41609f17b9227",
+      "src/labflybain/social_radar/collector.py": "183738a2140d95ddd6dc033c3e62364b8a22948e1d36476dfa839b911310b435",
+      "src/labflybain/social_radar/continuity.py": "08290a654ed462698f94f80f0eeb20900039126e34104618a100404077fa1820",
+      "src/labflybain/social_radar/development.py": "e9c06724380a2fa14bc0fa30258805c4a1efe8e8cb34e03c24f06733aeb0b594",
+      "src/labflybain/social_radar/fold.py": "88bb6ff7e7f21411ccd2229e33c27e4f94c743b2aadcbd829dc3b18eb9e54678",
+      "src/labflybain/social_radar/health.py": "24ad5313cf6692f907552a663024c8aa380cd3c93cf94c61a75efee030d303df",
+      "src/labflybain/social_radar/replay.py": "cfed96b97ce2362da19c9646651906dc69cd54197577b8da826c7bad7b93d889",
+      "tests/social_radar/test_audit.py": "2a59a0d37aa862510c86055d4c19eaebe1bafad814b440e6a7714f16ca0d16a9",
+      "tests/social_radar/test_clustering.py": "97cb8900071950b1c319c1fb0ed8632f0262b6e841cc62d392098ad96eab6fff",
+      "tests/social_radar/test_collector.py": "6be3d0f04fde64abf424cb4a1587c3b0b06acb5d98bb8c670280f8688e65676f",
+      "tests/social_radar/test_continuity.py": "f1d771b7078a10cefdfe1badca47328dc87f699c85d944db596db76d68157bac",
+      "tests/social_radar/test_development.py": "7375e2ca5898a1ce06aa7242d1d2c53431ce0ecb088af8b4041c644a7eb36c56",
+      "tests/social_radar/test_fold.py": "1d2ce423ec78e91177e4643f0753918eb4d3f6fa57f6124684a79d7169eb860f",
+      "tests/social_radar/test_replay.py": "5cb71a912aa8bb407ddeb0f19024b4d085c87bd77f9a1f08a6de305b3d358641"
+    },
+    "scope": "Independent read-only cross-review of modified social_radar collector/fold/replay/clustering/audit/development/health, tests, and schemas. No labels, hidden audit map, network, capture, or full external replay read/run.",
+    "verification": {
+      "commands": [
+        "python -m unittest discover -s tests/social_radar -p test_*.py (without PYTHONPATH): Ran 52, FAILED one import in test_audit because src was not on import path; harness configuration issue.",
+        "PYTHONPATH=src python -m unittest discover -s tests/social_radar -p test_*.py -v: Ran 55 tests, OK.",
+        "Independent Python probes: generic guard, same-payload revision collision, and continuity local-clock path.",
+        "Read-only rg/Get-Content/git diff/Get-FileHash inspection; no network/capture/full replay."
+      ],
+      "outcome": "55 unit tests passed with PYTHONPATH; four source risks remain open for owner disposition; generic lexical bypass resolved in current snapshot."
+    },
+    "working_tree": "modified; hashes below are current working-tree bytes"
+  },
+  "resolution": {
+    "dispositions": [
+      {
+        "evidence": "Continuity comparison now accepts provider_cursor or legacy_provider_time_us and rejects received_monotonic_ns. Replay selects provider_cursor for canonical primary/shadow comparison and uses a separate explicit legacy provider-time path. test_replay_compares_primary_shadow_in_cursor_space and test_local_decision_clock_domain_is_rejected_for_comparison pass.",
+        "id": "SR-01",
+        "paths": [
+          "src/labflybain/social_radar/continuity.py",
+          "src/labflybain/social_radar/replay.py",
+          "tests/social_radar/test_continuity.py",
+          "tests/social_radar/test_replay.py"
+        ],
+        "severity": "P1",
+        "status": "resolved"
+      },
+      {
+        "evidence": "iter_envelopes reads manifest source.cursor_field, requires non-negative integer envelope and frame cursors for canonical captures, rejects non-integer cursor values, and checks envelope/frame equality. Replay requires manifest cursor_field=cursor for local-clock canonical mode unless explicit --allow-legacy-source-local-clock is supplied. test_canonical_manifest_rejects_missing_or_boolean_cursor passes.",
+        "id": "SR-02",
+        "paths": [
+          "src/labflybain/social_radar/fold.py",
+          "src/labflybain/social_radar/replay.py",
+          "experiments/LAB-002-social-news-radar/raw-event-envelope.schema.json",
+          "tests/social_radar/test_fold.py",
+          "tests/social_radar/test_replay.py"
+        ],
+        "severity": "P1",
+        "status": "resolved"
+      },
+      {
+        "evidence": "Clusterer fallback fingerprint now includes cursor/seq and revision from the event or commit in addition to semantic fields. test_fingerprint_keeps_distinct_cursor_or_revision_operations passes.",
+        "id": "SR-03",
+        "paths": [
+          "src/labflybain/social_radar/clustering.py",
+          "tests/social_radar/test_clustering.py"
+        ],
+        "severity": "P2",
+        "status": "resolved"
+      },
+      {
+        "evidence": "Explicit decision_clock without decision_clock_domain now raises in clustering and development paths. The two explicit-domain regression tests pass.",
+        "id": "SR-04",
+        "paths": [
+          "src/labflybain/social_radar/clustering.py",
+          "src/labflybain/social_radar/development.py",
+          "tests/social_radar/test_clustering.py",
+          "tests/social_radar/test_development.py"
+        ],
+        "severity": "P2",
+        "status": "resolved"
+      },
+      {
+        "evidence": "Synthetic replay transport test passes: test_replay_blind_packet_preserves_causal_quote_context. It verifies quote_context reaches blind packets; clustering/audit tests cover observed target version, no future hydration, and hidden target identity.",
+        "id": "QUOTE-01",
+        "paths": [
+          "src/labflybain/social_radar/replay.py",
+          "src/labflybain/social_radar/clustering.py",
+          "src/labflybain/social_radar/audit.py",
+          "tests/social_radar/test_replay.py",
+          "tests/social_radar/test_clustering.py",
+          "tests/social_radar/test_audit.py"
+        ],
+        "severity": "P1",
+        "status": "verified"
+      },
+      {
+        "evidence": "Explicit allow_legacy_source_local_clock diagnostic is exercised by test_legacy_local_clock_diagnostic_compares_provider_time; the returned comparator domain is legacy_provider_time_us, independent of the local received_monotonic_ns decision clock. CLI exposes --allow-legacy-source-local-clock.",
+        "id": "LEGACY-01",
+        "paths": [
+          "src/labflybain/social_radar/replay.py",
+          "src/labflybain/social_radar/continuity.py",
+          "tests/social_radar/test_replay.py"
+        ],
+        "severity": "P1",
+        "status": "verified"
+      }
+    ],
+    "freeze_status": "No approval or freeze decision; findings are code/test dispositions for root integration.",
+    "generated_at": "2026-10-07T02:30:56.985075+07:00",
+    "limitations": [
+      "Synthetic replay tests only; no full external primary/shadow replay was run.",
+      "No external labels, hidden audit maps, or locked outcomes were read.",
+      "This receipt is not freeze approval or final user approval."
+    ],
+    "prior_receipt": "source-risk-review.json",
+    "repository_head": "f99edf9c9f03b5893a4d04dd319cdbb698c27df3",
+    "repository_root": "C:\\Users\\Topkisser\\Documents\\AI_Workspace\\Projects\\LabFlyBain",
+    "review_id": "D097-source-risk-review-supplement-20261007",
+    "reviewed_files": {
+      "experiments/LAB-002-social-news-radar/raw-event-envelope.schema.json": "729c6402c3e5aa0a6f0166bb838b1f87d649e7e9d039764e72baee9c9286a215",
+      "src/labflybain/social_radar/audit.py": "6effe72c9edbb55f484bc760c735ec6d66c553d761a69834d1fe36ecfa079b98",
+      "src/labflybain/social_radar/clustering.py": "d9398fa1222cf26da7e597a57fbf2fb5e493be547da89d6c1e18119fde9a9afc",
+      "src/labflybain/social_radar/continuity.py": "fcff1c0bb85566a094b91f43c8b276a242507901eb3e757f50353678a189cef4",
+      "src/labflybain/social_radar/development.py": "a236644e17d42e8b37ce98808a4ffeb7a03a0a254655bfc5cf1ffd1a6e1555df",
+      "src/labflybain/social_radar/fold.py": "15367538374ab7a246842899a4c3ae00e7a3f72a6d71566731baafc2b23767c4",
+      "src/labflybain/social_radar/replay.py": "1ad1199ee3f1bf565a7230f50158eed3ba76878ebab9e37c9315fdba0999c505",
+      "tests/social_radar/test_audit.py": "2a59a0d37aa862510c86055d4c19eaebe1bafad814b440e6a7714f16ca0d16a9",
+      "tests/social_radar/test_clustering.py": "27e24ea255845591f95252ae9293fdb465f4e601f7ad7f9934ff1c0dfb11cda3",
+      "tests/social_radar/test_continuity.py": "c03843fd1744ce1ee4a0c794881ce10fdb67f22980c957057716de4316aaad82",
+      "tests/social_radar/test_development.py": "3a39537af8aa811e8231fa602291457bb827ba5dd3a8dcae49c09a788498b7f7",
+      "tests/social_radar/test_fold.py": "e128f6bf75b0bd45f937785af43a5a16e8b52a35b3d13e77bd3f69c22d74af5f",
+      "tests/social_radar/test_replay.py": "0e2efab0058e475677f9a87d942d18cf3d7de6e7f0178f905ca511a96e752128"
+    },
+    "scope": "Supplemental read-only review of SR-01 through SR-04 after workers-done signal. No labels, hidden maps, live network, capture, or full external replay.",
+    "verification": {
+      "commands": [
+        "PYTHONPATH=src python -m unittest discover -s tests/social_radar -p test_*.py -v: Ran 62 tests, OK.",
+        "From tests/social_radar: PYTHONPATH=<repo>/src python -m unittest test_replay.ReplayTests.test_replay_blind_packet_preserves_causal_quote_context test_replay.ReplayTests.test_legacy_local_clock_diagnostic_compares_provider_time test_replay.ReplayTests.test_replay_compares_primary_shadow_in_cursor_space -v: Ran 3 tests, OK.",
+        "git diff --check -- src/labflybain/social_radar tests/social_radar experiments/LAB-002-social-news-radar/raw-event-envelope.schema.json: OK.",
+        "Read-only rg/Get-Content/Get-FileHash inspection; no live network/capture/full external replay."
+      ],
+      "outcome": "SR-01, SR-02, SR-03, and SR-04 resolved in current source; quote-context transport and explicit legacy comparator behavior verified. No remaining finding from the prior four-risk set."
+    },
+    "working_tree": "current working-tree bytes; read-only review"
+  }
+}

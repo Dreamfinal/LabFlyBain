@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "decision": "D-094",
-  "date": "2026-10-06",
+  "decision": "D-094_AMENDED_D097_DEVELOPMENT_ONLY",
+  "date": "2026-10-07",
   "timezone": "Asia/Bangkok",
   "experiment_id": "LAB-002-social-news-radar",
   "state_id": "S10",
@@ -14,19 +14,24 @@
     "original_post_language_rule": "record.langs contains en",
     "required_cost_usd": 0,
     "historical_snapshot_as_causal": false,
-    "event_clock": "Jetstream time_us",
-    "audit_clock": "local receive monotonic timestamp"
+    "endpoint": "wss://jetstream.us-east.bsky.network/subscribe",
+    "wire_contract": "v1-compatible JSON; no v2 client migration",
+    "resume_order": "inclusive same-instance provider cursor",
+    "event_clock": "captured local received_monotonic_ns first-observed clock",
+    "provider_metadata_clock": "time_us retained, not decision clock",
+    "audit_clock": "local receive monotonic timestamp with pinned clock domain"
   },
   "shared_eligibility_candidate": {
-    "distinct_accounts": 2,
+    "distinct_accounts_hard_reference_filter": null,
     "window_minutes": 30,
-    "scope": "social attention, not first-source scoop detection"
+    "scope": "bounded contestant-independent business surface; single-source material preserved",
+    "unique_account_count": "numeric attention signal only; not editorial truth"
   },
   "cluster_candidate": {
     "strong_anchors": [
-      "native repost/quote target URI",
-      "exact normalized-text hash",
-      "canonical external URL"
+      "already observed native repost/quote target URI and matching target CID/version",
+      "informative exact normalized-text hash after information guard",
+      "specific-content canonical external URL after broad-URL guard"
     ],
     "weak_anchors": ["hashtag", "cashtag", "informative lexical token"],
     "lexical_method": "bounded deterministic candidate retrieval plus weighted Jaccard",
@@ -52,6 +57,17 @@
     "route_all_llm": "workload reference only"
   },
   "reference_labels_candidate": ["ROUTE", "WATCH", "IGNORE", "UNCERTAIN"],
+  "reference_design_candidate": {
+    "document": "S10_REFERENCE_DESIGN_D097.md",
+    "primary": "all-member causal original cards in predeclared issuer DID/domain surface, including singles",
+    "identity": "hidden semantic specific-event descriptor independent of predicted clusters",
+    "route_time": "earliest adjudicated ROUTE local receive monotonic timestamp",
+    "residual": "fixed wider-stream card sample; discovery diagnostic only",
+    "waste": "fixed sample of all shared causal decision units before contestant outputs",
+    "cohort_manifest": "UNRESOLVED_NOT_FROZEN",
+    "unique_story_volume": null,
+    "actual_review_hours": null
+  },
   "primary_metrics_candidate": [
     "Story Recall 30m",
     "LLM Workload Rate",
@@ -99,7 +115,7 @@
     "freeze canonical URL rules",
     "freeze lexical candidate window and merge threshold",
     "blind dev cluster-quality audit",
-    "audit two-account eligibility safety",
+    "review complete bounded reference discovery and preserve single-source material",
     "freeze warmup/dev/locked durations",
     "freeze Code and Fly calibration budgets",
     "decide hybrid",

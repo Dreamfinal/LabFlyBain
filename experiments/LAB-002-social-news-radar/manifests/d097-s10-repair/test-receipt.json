@@ -1,0 +1,149 @@
+{
+  "command": [
+    "C:\\Users\\Topkisser\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests/social_radar",
+    "-v"
+  ],
+  "created_utc": "2026-10-06T19:30:46.658068+00:00",
+  "elapsed_seconds": 0.8423592000035569,
+  "exit_code": 0,
+  "output_pins": [
+    {
+      "bytes": 0,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d097-development\\root-final-tests.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 9284,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d097-development\\root-final-tests.stderr",
+      "sha256": "9268c8cb887f9553dbb3ca608ef7e0fe0b6569d84077db9200c9e648a98d0259"
+    },
+    {
+      "bytes": 2291,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d097-development\\root-final-tests.py",
+      "sha256": "cf1b0f46fb06c486856fc6da31de6efbc4e88706d97b0356ecd859de67b1a5bd"
+    }
+  ],
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.14.4 (tags/v3.14.4:23116f9, Apr  7 2026, 14:10:54) [MSC v.1944 64 bit (AMD64)]",
+  "python_path": "C:\\Users\\Topkisser\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+  "source_pins": [
+    {
+      "bytes": 659,
+      "path": "src/labflybain/social_radar/__init__.py",
+      "sha256": "5aa789d1d6985957693edb09a2fe74263d969f0c2b6c6711e921fc14e2e2f0d8"
+    },
+    {
+      "bytes": 8882,
+      "path": "src/labflybain/social_radar/audit.py",
+      "sha256": "6effe72c9edbb55f484bc760c735ec6d66c553d761a69834d1fe36ecfa079b98"
+    },
+    {
+      "bytes": 49787,
+      "path": "src/labflybain/social_radar/clustering.py",
+      "sha256": "d9398fa1222cf26da7e597a57fbf2fb5e493be547da89d6c1e18119fde9a9afc"
+    },
+    {
+      "bytes": 25085,
+      "path": "src/labflybain/social_radar/collector.py",
+      "sha256": "183738a2140d95ddd6dc033c3e62364b8a22948e1d36476dfa839b911310b435"
+    },
+    {
+      "bytes": 3408,
+      "path": "src/labflybain/social_radar/continuity.py",
+      "sha256": "fcff1c0bb85566a094b91f43c8b276a242507901eb3e757f50353678a189cef4"
+    },
+    {
+      "bytes": 13459,
+      "path": "src/labflybain/social_radar/development.py",
+      "sha256": "a236644e17d42e8b37ce98808a4ffeb7a03a0a254655bfc5cf1ffd1a6e1555df"
+    },
+    {
+      "bytes": 8754,
+      "path": "src/labflybain/social_radar/finalize.py",
+      "sha256": "671742db5214fd9a472326e4404ecad28d45cf5ef4bbc14d2105f4c4cb58cabb"
+    },
+    {
+      "bytes": 14709,
+      "path": "src/labflybain/social_radar/fold.py",
+      "sha256": "15367538374ab7a246842899a4c3ae00e7a3f72a6d71566731baafc2b23767c4"
+    },
+    {
+      "bytes": 2775,
+      "path": "src/labflybain/social_radar/health.py",
+      "sha256": "24ad5313cf6692f907552a663024c8aa380cd3c93cf94c61a75efee030d303df"
+    },
+    {
+      "bytes": 12046,
+      "path": "src/labflybain/social_radar/replay.py",
+      "sha256": "1ad1199ee3f1bf565a7230f50158eed3ba76878ebab9e37c9315fdba0999c505"
+    },
+    {
+      "bytes": 3478,
+      "path": "tests/social_radar/test_audit.py",
+      "sha256": "2a59a0d37aa862510c86055d4c19eaebe1bafad814b440e6a7714f16ca0d16a9"
+    },
+    {
+      "bytes": 16981,
+      "path": "tests/social_radar/test_clustering.py",
+      "sha256": "27e24ea255845591f95252ae9293fdb465f4e601f7ad7f9934ff1c0dfb11cda3"
+    },
+    {
+      "bytes": 4154,
+      "path": "tests/social_radar/test_collector.py",
+      "sha256": "6be3d0f04fde64abf424cb4a1587c3b0b06acb5d98bb8c670280f8688e65676f"
+    },
+    {
+      "bytes": 2194,
+      "path": "tests/social_radar/test_continuity.py",
+      "sha256": "c03843fd1744ce1ee4a0c794881ce10fdb67f22980c957057716de4316aaad82"
+    },
+    {
+      "bytes": 5214,
+      "path": "tests/social_radar/test_development.py",
+      "sha256": "3a39537af8aa811e8231fa602291457bb827ba5dd3a8dcae49c09a788498b7f7"
+    },
+    {
+      "bytes": 2262,
+      "path": "tests/social_radar/test_finalize.py",
+      "sha256": "7fbee6f44e6efdaffff6225811c4b6e0ecf9d14305db5c1c03e5cf97fdd8539b"
+    },
+    {
+      "bytes": 6725,
+      "path": "tests/social_radar/test_fold.py",
+      "sha256": "e128f6bf75b0bd45f937785af43a5a16e8b52a35b3d13e77bd3f69c22d74af5f"
+    },
+    {
+      "bytes": 719,
+      "path": "tests/social_radar/test_health.py",
+      "sha256": "c420d4473c0568e65bcee38cbec171122103677459c3ac6e2d3b483d1659ab6d"
+    },
+    {
+      "bytes": 9749,
+      "path": "tests/social_radar/test_replay.py",
+      "sha256": "0e2efab0058e475677f9a87d942d18cf3d7de6e7f0178f905ca511a96e752128"
+    },
+    {
+      "bytes": 38,
+      "path": "requirements-s10.txt",
+      "sha256": "2893999ec03f207b1e4a854123137db1a3cc90c61c23d85bb4c6172d7586c946"
+    },
+    {
+      "bytes": 1396,
+      "path": "experiments/LAB-002-social-news-radar/raw-event-envelope.schema.json",
+      "sha256": "729c6402c3e5aa0a6f0166bb838b1f87d649e7e9d039764e72baee9c9286a215"
+    },
+    {
+      "bytes": 901,
+      "path": "experiments/LAB-002-social-news-radar/aggregate-report.schema.json",
+      "sha256": "15c72d568b9eb13d9aa418051d989a6a578c11a02fe38362783068fd229eac4e"
+    }
+  ],
+  "source_snapshot": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d097-development\\source-final-snapshot",
+  "status": "PASS",
+  "test_count": 62
+}

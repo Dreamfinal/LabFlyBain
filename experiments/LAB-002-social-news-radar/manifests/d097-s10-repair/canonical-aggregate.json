@@ -1,0 +1,241 @@
+{
+  "audit": {
+    "cross_pair_sample": 64,
+    "editorial_population_counts": {
+      "multi_account_random": 0,
+      "single_account_financial_enriched": 0,
+      "single_account_random": 0
+    },
+    "editorial_sample": 0,
+    "judgments": "PENDING_BLIND_INDEPENDENT_PASSES",
+    "pair_populations": {
+      "exact": 29,
+      "other": 61,
+      "url": 38
+    },
+    "reference_story_fragmentation_global": null,
+    "within_pair_sample": 93
+  },
+  "capture": {
+    "health": {
+      "clock_domain": "received_monotonic_ns",
+      "cursor_regressions_in_receive_order": 0,
+      "envelopes": 20661,
+      "gap_interpretation": "jumps/silence are anomaly indicators, not a proof of missing filtered events",
+      "global_upstream_coverage": "UNKNOWN",
+      "maximum_cursor_jump": 104,
+      "maximum_interarrival_receive_gap_seconds": 1.4099796,
+      "maximum_provider_time_jump_seconds": 0.214432,
+      "missing_integer_cursor": 0,
+      "missing_integer_provider_time": 0,
+      "operations_including_replay_duplicates": {
+        "app.bsky.feed.post:create": 9592,
+        "app.bsky.feed.post:delete": 418,
+        "app.bsky.feed.post:update": 6,
+        "app.bsky.feed.repost:create": 10125,
+        "app.bsky.feed.repost:delete": 411
+      },
+      "provider_field_presence": {
+        "cursor_present": 20661,
+        "seq_present": 0
+      },
+      "provider_time_regressions_in_receive_order": 0
+    },
+    "legacy_source_local_clock_diagnostic": false,
+    "observed_comparator": {
+      "claim_boundary": "two local same-source subscriptions; common-mode provider loss unmeasured",
+      "clock_domain": "provider_cursor",
+      "common_cursor_span": 92443,
+      "common_lower_cursor": 26705663270,
+      "common_upper_cursor": 26705755713,
+      "intersection": 20544,
+      "missing_from_primary": 0,
+      "missing_from_primary_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "missing_from_shadow": 0,
+      "missing_from_shadow_set_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "primary_capture_relative_to_shadow": 1.0,
+      "primary_unique_commits": 20544,
+      "shadow_unique_commits": 20544,
+      "status": "COMPARED",
+      "upstream_completeness": "UNKNOWN"
+    },
+    "primary": {
+      "acquisition_finished_at_utc": "2026-10-06T19:12:23.027227Z",
+      "acquisition_finished_monotonic_ns": 960861663589800,
+      "acquisition_wall_seconds": 210.01454790006392,
+      "bounds": {
+        "max_bytes": 1000000000,
+        "max_events": 300000,
+        "reconnect_every": 60.0,
+        "seconds": 210.0
+      },
+      "complete": true,
+      "counts": {
+        "archive_payload_bytes": 26204726,
+        "attempts": 4,
+        "caught_up_observations": 3,
+        "cursor_overlap_observations": 3,
+        "events": 20661,
+        "frame_bytes_with_delimiters": 14604247,
+        "overlap_duplicate_count": 3,
+        "overlap_observations": 3,
+        "reconnects": 3
+      },
+      "coverage": {
+        "connected_fraction_full_wall": 0.9747583386462753,
+        "connected_seconds": 204.75109510018956,
+        "denominator": "full_wall_seconds_including_handshake_backoff"
+      },
+      "created_at_utc": "2026-10-06T19:08:53.012650Z",
+      "decision_clock": {
+        "domain": "received_monotonic_ns",
+        "field": "received_monotonic_ns"
+      },
+      "durability": {
+        "crash_durability_claim": false,
+        "frame_and_envelope": "flushed"
+      },
+      "error": null,
+      "files": [
+        {
+          "bytes": 14604247,
+          "path": "frames.ndjson",
+          "sha256": "e33fc7fbcd27fef380e1cb6f871065aff810f62b8c771772b7f001ee2e6b0a45"
+        },
+        {
+          "bytes": 11597885,
+          "path": "envelopes.ndjson",
+          "sha256": "5cb2f1a5c708814e4d116ca0266ee8d00e741eb923ead10841c43ab7da3fac31"
+        },
+        {
+          "bytes": 2594,
+          "path": "attempts.ndjson",
+          "sha256": "7f36ded93cbddac843c97a7337c6d181b3cc3e1159a68881fb11f822568a8688"
+        }
+      ],
+      "finished_at_utc": "2026-10-06T19:12:23.065896Z",
+      "finished_monotonic_ns": 960861702269900,
+      "highwater": {
+        "cursor": 26705755714,
+        "seq": null,
+        "time_us": 1791313945365088
+      },
+      "incomplete": false,
+      "kind": "lab002_jetstream_capture",
+      "schema_version": 1,
+      "source": {
+        "collections": [
+          "app.bsky.feed.post",
+          "app.bsky.feed.repost"
+        ],
+        "cursor_field": "cursor",
+        "endpoint": "wss://jetstream.us-east.bsky.network/subscribe",
+        "host": "jetstream.us-east.bsky.network",
+        "legacy_contract": false,
+        "overlap_seconds": 0.0
+      },
+      "started_monotonic_ns": 960651649029000,
+      "stop_reason": "time_limit",
+      "wall_seconds": 210.05318650009576
+    }
+  },
+  "clock_domain": "received_monotonic_ns",
+  "clustering": {
+    "account_count_role": "numeric_attention_signal_only; no hidden-universe exclusion",
+    "anchor_guard_counts": {
+      "broad_url": 71,
+      "exact_text_insufficient_information": 773,
+      "quote_target_not_observed_or_active": 550
+    },
+    "assignment_reasons": {
+      "active_record_deleted": 56,
+      "canonical_url": 33,
+      "exact_text": 4,
+      "lexical_jaccard": 26,
+      "native_repost_target": 253,
+      "new_cluster_low_information_guard": 1030,
+      "new_cluster_no_strong_anchor": 5042,
+      "observed_quote_target": 18
+    },
+    "assignment_sequence_sha256": "dd62aefdd52070e50c38c324bc9823b9be58e5fe222fbf22803447e1f83d703f",
+    "claim_boundary": "first-observed short development capture; no warmup, no newsroom benchmark",
+    "clusters": 6072,
+    "commit_operations_including_overlap": {
+      "app.bsky.feed.post:create": 9592,
+      "app.bsky.feed.post:delete": 418,
+      "app.bsky.feed.post:update": 6,
+      "app.bsky.feed.repost:create": 10125,
+      "app.bsky.feed.repost:delete": 411
+    },
+    "decision_clock_domains": [
+      "received_monotonic_ns"
+    ],
+    "eligible_active_5m_units_create_repost_only": 167,
+    "ever_two_account_eligible_clusters": 167,
+    "exact_text_hashes_across_multiple_clusters": 43,
+    "fold_active_record_count": 19583,
+    "fold_statuses": {
+      "applied": 19720,
+      "duplicate": 3,
+      "tombstone": 829
+    },
+    "fold_tombstone_count": 829,
+    "fully_followed_30m_clusters": 0,
+    "fully_followed_single_account_clusters": 0,
+    "max_original_cluster_size": 8,
+    "message_kinds": {
+      "account": 59,
+      "commit": 20552,
+      "identity": 50
+    },
+    "native_repost_activity": 253,
+    "observed_capture_seconds": 210.0145608,
+    "original_cluster_size_distribution": {
+      "1": 6015,
+      "2": 43,
+      "3": 10,
+      "4": 2,
+      "6": 1,
+      "8": 1
+    },
+    "original_posts": 6153,
+    "original_singleton_clusters": 6015,
+    "original_singleton_fraction": 0.9906126482213439,
+    "rejected_cluster_reasons": {
+      "delete_unknown_record": 773,
+      "original_not_declared_english": 3437,
+      "repost_target_not_observed_or_active": 9871,
+      "update_unknown_record": 6
+    },
+    "right_censored_clusters": 6072,
+    "single_source_reference_material_preserved": true,
+    "time_regression_assignments": 0,
+    "unique_external_domains": 447
+  },
+  "development_only": true,
+  "protocol_frozen": false,
+  "schema_version": 1,
+  "sizing": {
+    "candidate_split_hours": {
+      "development": 24,
+      "locked": 24,
+      "warmup": 6
+    },
+    "expected_ROUTE_story_count": null,
+    "minimum_30_ROUTE_story_sufficiency": "NOT_ESTABLISHED",
+    "replay_seconds_observed": 19.897082500043325,
+    "scaling_basis": "observed short-window rates, not a representative daily estimate",
+    "scenario_24h_clusters": 2498021.080069797,
+    "scenario_24h_eligible_5m_units": 68703.8077028419,
+    "scenario_24h_eligible_clusters": 68703.8077028419,
+    "scenario_24h_original_posts": 2531344.483805906,
+    "scenario_54h_replay_seconds_linear": 18414.34972949891,
+    "scenario_raw_bytes_24h": 10778643086.183165,
+    "scenario_raw_bytes_54h": 24251946943.912117,
+    "scenario_raw_bytes_6h": 2694660771.545791,
+    "split_frozen": false,
+    "two_pass_judge_hours_at_30s_each_snapshot": 1145.0634617140317,
+    "two_pass_judge_hours_at_60s_each_snapshot": 2290.1269234280635
+  },
+  "state_id": "S10"
+}

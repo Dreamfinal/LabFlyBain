@@ -36,7 +36,14 @@ Proposed V1 source scope:
 - no mutable historical AppView response is treated as historical first-observed
   evidence.
 
-Provider `time_us` is the event clock. Local receive time is audit evidence.
+D-097 development amendment (not frozen): use the canonical unnumbered
+`wss://jetstream.us-east.bsky.network/subscribe` v1-compatible JSON path.
+Provider cursor controls same-instance resume/order; it is inclusive and need not
+be contiguous. Captured local `received_monotonic_ns` is the first-observed
+decision clock for recency, account windows, activity buckets and reference
+latency. Keep provider `time_us` and user `createdAt` as evidence metadata.
+Clock domains must be pinned. Re-delivery must not reset first observation or
+add attention. Persist archive data before advancing resume high-water.
 Commit create/update/delete operations are folded idempotently. Raw content stays
 outside Git; manifests/hashes and deterministic code are committed.
 
@@ -65,9 +72,16 @@ removal. No semantic model is used.
 ### Layer 1 — strong-anchor merge
 
 Merge into an existing topic when there is an unambiguous strong anchor:
-1. same native repost/quote target;
-2. same canonical external URL;
-3. same exact normalized-text hash across accounts.
+1. same native repost/quote target already observed in causal state, with
+   matching locally observed target CID/version; an unobserved or mismatched
+   version provides no decisive target anchor or blind quote context;
+2. same specific-content canonical external URL after a deterministic broad-URL guard;
+3. same informative exact normalized-text hash across accounts after a deterministic minimum-information guard.
+
+D-097 guard values remain development candidates. Root/section/profile/channel/
+tag/index links and generic short text are not decisive anchors. Quote audit
+packets may expose only the target version actually observed before the quoting
+assignment, with pinned event-index/clock provenance.
 
 Strong anchors take precedence over fuzzy text similarity.
 
@@ -88,20 +102,18 @@ development-only audit**. No threshold is frozen at D-094.
 Cluster merges are causal: a merge can affect state from the merge time onward
 but may not retroactively rewrite what a contestant saw earlier.
 
-## 4. Shared eligibility gate
+## 4. Shared eligibility and reference boundary
 
-V1 is intended to test **social attention**, not first-source scoop detection.
+D-096 rejects the safety of the proposed hard `>=2 accounts / 30 minutes`
+reference filter. D-097 preserves single-source material inside the hidden
+reference universe. `unique_account_count` remains a causal numeric signal;
+it does not define editorial truth or remove potential stories.
 
-Proposed reference/radar eligibility:
-- a topic becomes eligible after activity from at least **2 distinct accounts
-  within 30 minutes**;
-- a native repost from a second account counts as the second account;
-- before eligibility the cheap shared layer may maintain state, but no radar
-  contestant receives credit for routing and Route-All does not call the LLM.
-
-This rule must be audited on development data. If important ROUTE stories
-frequently exist only as single-account clusters, V1 must be redesigned before
-freeze rather than hiding that failure.
+Any bounded business surface must be declared independently of contestant
+output and applied to all paths. Within that surface, single-account activity
+is available to Route-All and radar evaluation. The scoped reference and
+residual discovery audit must be reviewed before freeze. Broad all-stream
+Story Recall cannot be inferred from an enriched screen.
 
 ## 5. Shared numeric signal schema
 
@@ -158,9 +170,16 @@ Route-All -> LLM is a workload/cost reference, not a contestant.
 
 Reference judges never see contestant scores, routes or thresholds.
 
-Each eligible cluster is reviewed from causal snapshots. Proposed labels:
+D-097 supersedes the D-094 all-active-cluster reference proposal with
+the bounded all-member social surface in `S10_REFERENCE_DESIGN_D097.md`.
+Every original causal card in a predeclared issuer DID/domain surface is
+reviewed, including single-account and no-link issuer posts. Predicted clusters
+never select reference positives. A fixed wider-stream residual sample is a
+card-level discovery diagnostic; it does not estimate a unique-story denominator.
+The actual issuer roster, volumes and durations remain unresolved development
+choices and must be pinned before labels or locked acquisition. Proposed labels:
 
-- **ROUTE** — a specific event/claim now merits expensive investigation;
+- **ROUTE** — a specific new observable trader-relevant event/claim with a concrete subject and new fact/change/allegation now merits immediate investigation; general opinion/commentary/analysis of an already-known topic alone does not qualify;
 - **WATCH** — plausible/interesting but not yet worth an LLM/editor call;
 - **IGNORE** — chatter, spam, generic opinion, repetition, or non-event;
 - **UNCERTAIN** — the evidence is insufficient for a reliable editorial label.
@@ -168,9 +187,9 @@ Each eligible cluster is reviewed from causal snapshots. Proposed labels:
 Judging procedure proposal:
 1. two independent blind passes on the same causal snapshot sequence;
 2. disagreements are adjudicated without contestant output;
-3. clusters describing the same underlying event receive a hidden
+3. causal cards describing the same specific underlying event receive a hidden
    `reference_story_id`;
-4. the earliest snapshot labelled ROUTE becomes
+4. the earliest local monotonic snapshot labelled ROUTE becomes
    `reference_route_time`;
 5. later authoritative information may validate whether the event was real, but
    may not move the causal earliest-route decision backward using future evidence.
@@ -180,7 +199,12 @@ denominator unless the final frozen protocol says otherwise.
 
 ## 8. Decision cadence and Route-All reference
 
-A decision unit is an eligible cluster with new activity in a 5-minute bucket.
+A decision unit is a cluster with new activity in a local monotonic 5-minute
+bucket inside the declared shared business surface. Account count alone cannot
+exclude a unit. All shared causal units form the pre-output waste sampling
+frame; samples have known inclusion probabilities and later join escalation
+multiplicity. The D-097 implementation's two-account counts are historical
+diagnostics, not the reference or future shared eligibility contract.
 
 Route-All creates one downstream call for every such decision unit.
 

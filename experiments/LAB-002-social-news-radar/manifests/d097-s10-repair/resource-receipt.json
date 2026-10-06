@@ -1,0 +1,64 @@
+{
+  "canonical": {
+    "results": [
+      {
+        "child_cpu_seconds": 30.671875,
+        "output": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d097-development\\audit-canonical-final-v5-1",
+        "peak_sampled_working_set_bytes": 280027136,
+        "peak_working_set_bytes": 313634816,
+        "returncode": 0,
+        "run": 1,
+        "samples": 159,
+        "stderr": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d097-development\\logs\\replay-canonical-final-v5-1.stderr.log",
+        "stdout": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d097-development\\logs\\replay-canonical-final-v5-1.stdout.log",
+        "wall_seconds": 31.900191899971105
+      },
+      {
+        "child_cpu_seconds": 32.1875,
+        "output": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d097-development\\audit-canonical-final-v5-2",
+        "peak_sampled_working_set_bytes": 275034112,
+        "peak_working_set_bytes": 313765888,
+        "returncode": 0,
+        "run": 2,
+        "samples": 167,
+        "stderr": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d097-development\\logs\\replay-canonical-final-v5-2.stderr.log",
+        "stdout": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d097-development\\logs\\replay-canonical-final-v5-2.stdout.log",
+        "wall_seconds": 33.50061450002249
+      }
+    ]
+  },
+  "repaired_original": {
+    "boundary": "first CPU and both memory peaks are last successful observed bounds; second CPU is exact exit counter; concurrent workloads and short captures are not full-duration benchmark",
+    "first": {
+      "lifetime_child_cpu_seconds": 588.625,
+      "lifetime_peak_working_set_bytes": 2043473920,
+      "method": "Windows ctypes kernel32.GetProcessTimes + psapi.GetProcessMemoryInfo, 200ms sampling",
+      "observation_finished_utc": "2026-10-06T19:40:00.745425+00:00",
+      "observation_started_utc": "2026-10-06T19:30:57.534142+00:00",
+      "output_path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d097-development\\audit-d095-repaired-1-final",
+      "pid": 26912,
+      "process_launch_utc": "2026-10-06T19:29:42Z",
+      "return_observation": "process no longer queryable; lifetime counters captured from final successful GetProcessTimes/GetProcessMemoryInfo sample",
+      "sample_count": 2708,
+      "sampled_max_current_working_set_bytes": 2012663808,
+      "status": "observed"
+    },
+    "host_physical_ram_bytes": 16438054912,
+    "second": {
+      "lifetime_child_cpu_seconds": 693.296875,
+      "lifetime_peak_working_set_bytes": 2158403584,
+      "memory_peak_label": "last successful pre-exit GetProcessMemoryInfo PeakWorkingSetSize; observed lower bound if final query unavailable",
+      "method": "Windows ctypes OpenProcess(SYNCHRONIZE|QUERY_INFORMATION|VM_READ), WaitForSingleObject, GetProcessTimes, psapi.GetProcessMemoryInfo, 200ms sampling",
+      "observation_finished_utc": "2026-10-06T19:52:18.615744+00:00",
+      "observation_started_utc": "2026-10-06T19:41:08.249727+00:00",
+      "output_path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d097-development\\audit-d095-repaired-2-final",
+      "pid": 25768,
+      "process_exit_utc": "2026-10-06T19:52:18.609915+00:00",
+      "process_launch_utc": "2026-10-06T19:40:23.615940+00:00",
+      "return_observation": "process signaled while OpenProcess handle remained open; lifetime CPU read from final GetProcessTimes; memory is last successful pre-exit query",
+      "sample_count": 3301,
+      "sampled_max_current_working_set_bytes": 2125832192,
+      "status": "observed"
+    }
+  }
+}

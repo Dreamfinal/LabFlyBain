@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "lab002/raw-event-envelope.schema.json",
-  "title": "LAB-002 legacy Jetstream raw event envelope",
+  "title": "LAB-002 archived Jetstream v1-compatible JSON receive envelope",
   "type": "object",
   "required": [
     "schema_version",
@@ -19,7 +19,7 @@
     "received_at_utc": {"type": "string", "format": "date-time"},
     "received_monotonic_ns": {"type": "integer", "minimum": 0},
     "time_us": {"type": "integer", "minimum": 0},
-    "cursor": {},
+    "cursor": {"type": "integer", "minimum": 0},
     "seq": {},
     "frame_path": {"const": "frames.ndjson"},
     "frame_offset": {"type": "integer", "minimum": 0},

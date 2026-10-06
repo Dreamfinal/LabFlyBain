@@ -1,5 +1,44 @@
 # Reproduce the D-095 development mechanics
 
+## D-097 source and clock amendment
+
+The current development collector defaults to canonical unnumbered Jetstream
+v1-compatible JSON and cursor resume. Current replay requires an explicit
+`--clock-domain received_monotonic_ns` for the repaired first-observed contract.
+The D-095 commands and defaults below describe the original historical code;
+reproduce its original hashes using the pinned D-095 source snapshot, not current
+guarded clustering. `--clock-domain legacy_provider_time_us` is an explicit
+diagnostic domain only; it does not restore old clustering code.
+
+Canonical bounded D-097 invocation (new external destinations):
+
+```powershell
+$env:PYTHONPATH = "src"
+$python = "C:\Users\Topkisser\AppData\Local\Python\pythoncore-3.14-64\python.exe"
+& $python -m labflybain.social_radar.collector --output <NEW_EXTERNAL_PRIMARY> --seconds 210 --reconnect-every 60 --retry-backoff 0.2 --resume-field cursor --clock-domain received_monotonic_ns
+& $python -m labflybain.social_radar.replay --capture <EXTERNAL_PRIMARY> --shadow <EXTERNAL_SHADOW> --output <NEW_EXTERNAL_REPLAY> --clock-domain received_monotonic_ns
+```
+
+Run the shadow concurrently without scheduled reconnect inside the bounded
+window. Pin runtime, source and exact config before launch. Network recapture
+has different content; deterministic reproduction uses archived frames and
+their original monotonic receive metadata. Never hydrate quote context later.
+See `S10_REPAIR_PROBE_D097.md` and `manifests/d097-s10-repair/checkpoint.json`
+for actual run parameters, receipts and limitations.
+
+Repaired clustering on the immutable historical D-095 archive explicitly uses
+its captured local receive clock; it does not claim that archive has cursor:
+
+```powershell
+& $python -m labflybain.social_radar.replay --capture <D095_EAST_PRIMARY> --shadow <D095_EAST_SHADOW> --output <NEW_EXTERNAL_REPLAY> --clock-domain received_monotonic_ns --allow-legacy-source-local-clock
+```
+
+That diagnostic reports provider-time comparator alignment separately from its
+local decision clock. Final D-097 source snapshots, fresh pair-only judge prompts,
+schemas, operational replacement and disagreement adjudication are all external
+and catalog-pinned. Use the exact final snapshot/config to reproduce the four
+content-bearing replay outputs; network recapture cannot reproduce their bytes.
+
 Status: S10 only / not frozen / no radar implementation.
 
 Runtime used: CPython 3.14.4; packages pinned in root requirements-s10.txt.

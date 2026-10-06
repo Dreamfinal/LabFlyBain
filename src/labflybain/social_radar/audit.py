@@ -11,6 +11,15 @@ import itertools
 import math
 
 
+def _text_hash(document: dict):
+    return document.get("text_hash", document.get("normalized_text_hash"))
+
+
+def _urls(document: dict):
+    values = document.get("urls", ())
+    return tuple(str(value) for value in values or ())
+
+
 def rank_id(seed: str, value: str) -> str:
     return hashlib.sha256((seed + "\0" + value).encode("utf-8")).hexdigest()
 
@@ -22,14 +31,93 @@ def select(items, seed: str, limit: int, key):
 
 
 def pair_stratum(a: dict, b: dict) -> str:
-    if a["text_hash"] and a["text_hash"] == b["text_hash"]:
+    if _text_hash(a) and _text_hash(a) == _text_hash(b):
         return "exact"
-    if set(a["urls"]) & set(b["urls"]):
+    if set(_urls(a)) & set(_urls(b)):
         return "url"
     return "other"
 
 
-def sample_pairs(documents: list[dict], per_stratum: int = 32, seed: str = "d095-v1"):
+def causal_quote_context(document: dict) -> dict | None:
+    """Return a blind-safe quote snapshot only when its causal proof is valid.
+
+    The source document may retain URI/CID and other audit-only provenance, but
+    the returned view contains the target content and clocks needed to judge the
+    relationship.  Invalid or future-hydrated context is fail-closed and is
+    omitted from the packet.
+    """
+
+    context = document.get("quote_context")
+    if not isinstance(context, dict):
+        return None
+    provenance = context.get("provenance")
+    if not isinstance(provenance, dict):
+        return None
+    target_event_index = provenance.get("target_event_index")
+    assignment_event_index = provenance.get("assignment_event_index")
+    target_clock = context.get("decision_clock")
+    assignment_clock = provenance.get("assignment_decision_clock")
+    if (
+        isinstance(target_event_index, bool)
+        or not isinstance(target_event_index, int)
+        or isinstance(assignment_event_index, bool)
+        or not isinstance(assignment_event_index, int)
+        or target_event_index >= assignment_event_index
+        or provenance.get("target_observed_before_assignment") is not True
+        or provenance.get("future_hydration") is not False
+        or isinstance(target_clock, bool)
+        or not isinstance(target_clock, int)
+        or isinstance(assignment_clock, bool)
+        or not isinstance(assignment_clock, int)
+    ):
+        return None
+    target_time_us = context.get("time_us")
+    if isinstance(target_time_us, bool) or not isinstance(target_time_us, int):
+        return None
+    domain = context.get("decision_clock_domain")
+    assignment_domain = provenance.get("assignment_decision_clock_domain")
+    if not isinstance(domain, str) or not domain or domain != assignment_domain:
+        return None
+    if domain == "received_monotonic_ns" and target_clock > assignment_clock:
+        return None
+    text = context.get("text")
+    if not isinstance(text, str):
+        return None
+    return {
+        "text": text,
+        "urls": list(_urls(context)),
+        "time_us": target_time_us,
+        "decision_clock": target_clock,
+        "decision_clock_domain": domain,
+        "provenance": {
+            "source": "causal_active_record",
+            "target_event_index": target_event_index,
+            "assignment_event_index": assignment_event_index,
+            "target_observed_before_assignment": True,
+            "future_hydration": False,
+        },
+    }
+
+
+def blind_document_view(document: dict) -> dict:
+    """Project a document to fields relevant to an independent blind judge."""
+
+    view = {
+        "text": str(document.get("text", "")),
+        "urls": list(_urls(document)),
+        "time_us": document.get("time_us"),
+    }
+    if "decision_clock" in document:
+        view["decision_clock"] = document["decision_clock"]
+    if "decision_clock_domain" in document:
+        view["decision_clock_domain"] = document["decision_clock_domain"]
+    quote = causal_quote_context(document)
+    if quote is not None:
+        view["quote_context"] = quote
+    return view
+
+
+def sample_pairs(documents: list[dict], per_stratum: int = 32, seed: str = "d097-v1"):
     """Hash-reservoir sampling over the complete within-cluster pair universe."""
     if per_stratum < 1:
         raise ValueError("sample size must be positive")

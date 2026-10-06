@@ -78,9 +78,17 @@ def _read_frame(frames: Path, offset: int, length: int, expected_hash: str) -> b
 def iter_envelopes(rawpath: str | Path, *, allow_embedded: bool = False) -> Iterator[dict[str, Any]]:
     """Yield verified envelopes in recorded arrival order; never replay-sort them."""
     path = Path(rawpath).expanduser().resolve()
-    envelope_path, frames_path, _manifest = _directory_files(path)
+    envelope_path, frames_path, manifest = _directory_files(path)
+    canonical_cursor = (
+        isinstance(manifest, Mapping)
+        and isinstance(manifest.get("source"), Mapping)
+        and manifest["source"].get("cursor_field") == "cursor"
+    )
     expected_local_seq = 0
     expected_offset = 0
+    previous_cursor: int | None = None
+    previous_received_ns: int | None = None
+    cursor_frame_hashes: dict[int, str] = {}
     with envelope_path.open("rb") as handle:
         for line_number, line in enumerate(handle, 1):
             if not line.strip():
@@ -117,6 +125,32 @@ def iter_envelopes(rawpath: str | Path, *, allow_embedded: bool = False) -> Iter
                 )
             if verified_frame:
                 expected_offset += int(envelope["frame_length"]) + 1
+            cursor = _optional(envelope, "cursor")
+            if canonical_cursor and (type(cursor) is not int or cursor < 0):
+                raise EvidenceError(f"canonical cursor must be a non-negative integer at envelope {line_number}")
+            if cursor is not None and type(cursor) is not int:
+                raise EvidenceError(f"cursor must be an integer at envelope {line_number}")
+            if cursor is not None:
+                if previous_cursor is not None and cursor < previous_cursor:
+                    raise EvidenceError(f"cursor regression at envelope {line_number}")
+                frame_hash = str(envelope.get("frame_sha256", ""))
+                prior_hash = cursor_frame_hashes.get(cursor)
+                if prior_hash is not None and frame_hash != prior_hash:
+                    raise EvidenceError(f"cursor {cursor} reused for different frame at envelope {line_number}")
+                cursor_frame_hashes[cursor] = frame_hash
+                previous_cursor = cursor
+            if canonical_cursor:
+                frame_event = envelope.get("event")
+                if not isinstance(frame_event, Mapping) or type(frame_event.get("cursor")) is not int or frame_event["cursor"] < 0:
+                    raise EvidenceError(f"canonical frame cursor must be a non-negative integer at envelope {line_number}")
+                if frame_event["cursor"] != cursor:
+                    raise EvidenceError(f"envelope/frame cursor mismatch at envelope {line_number}")
+            received_ns = envelope.get("received_monotonic_ns")
+            if isinstance(received_ns, bool) or not isinstance(received_ns, int) or received_ns < 0:
+                raise EvidenceError(f"invalid received_monotonic_ns at envelope {line_number}")
+            if previous_received_ns is not None and received_ns < previous_received_ns:
+                raise EvidenceError(f"received_monotonic_ns regression at envelope {line_number}")
+            previous_received_ns = received_ns
             expected_local_seq += 1
             yield envelope
 
@@ -184,17 +218,24 @@ class Tombstone:
     cid: Any
     rev: Any
     received_at_utc: Any
+    cursor: Any = None
+    seq: Any = None
+    received_monotonic_ns: Any = None
 
 
 class Fold:
     """Arrival-order fold preserving every distinct operation and tombstone."""
 
-    def __init__(self) -> None:
+    def __init__(self, *, clock_domain: str | None = None) -> None:
+        if clock_domain not in {None, "received_monotonic_ns", "legacy_provider_time_us"}:
+            raise ValueError("unsupported fold clock domain")
+        self.clock_domain = clock_domain
         self.operations: dict[tuple[Any, ...], dict[str, Any]] = {}
         self.operation_order: list[tuple[Any, ...]] = []
         self.active_records: dict[tuple[Any, ...], dict[str, Any]] = {}
         self.tombstones: dict[tuple[Any, ...], Tombstone] = {}
         self._latest_time_us: dict[tuple[Any, ...], int] = {}
+        self._latest_order: dict[tuple[Any, ...], int] = {}
 
     def apply(self, event: Mapping[str, Any]) -> ApplyResult:
         if not isinstance(event, Mapping):
@@ -209,11 +250,26 @@ class Fold:
             return ApplyResult("ignored", key=key, operation_id=op_id, event=event)
         time_us = _optional(event, "time_us")
         previous_time = self._latest_time_us.get(key)
-        out_of_order = isinstance(time_us, int) and previous_time is not None and time_us < previous_time
+        cursor = _optional(event, "cursor")
+        receive_ns = _optional(event, "received_monotonic_ns")
+        # Jetstream's cursor is the transport/order key whenever available.
+        # For legacy captures, the explicitly selected provider-time domain is
+        # retained. Local receive time is the repaired decision clock and is
+        # naturally arrival ordered, but remains checked when supplied.
+        if type(cursor) is int:
+            order_value = cursor
+        elif self.clock_domain == "received_monotonic_ns":
+            order_value = receive_ns if isinstance(receive_ns, int) else None
+        else:
+            order_value = time_us if isinstance(time_us, int) else None
+        previous_order = self._latest_order.get(key)
+        out_of_order = isinstance(order_value, int) and previous_order is not None and order_value < previous_order
         self.operations[op_id] = dict(event)
         self.operation_order.append(op_id)
         if isinstance(time_us, int):
             self._latest_time_us[key] = max(previous_time or time_us, time_us)
+        if isinstance(order_value, int):
+            self._latest_order[key] = max(previous_order or order_value, order_value)
         if out_of_order:
             return ApplyResult("out_of_order", key=key, operation_id=op_id, event=event)
         if operation == "delete":
@@ -224,6 +280,9 @@ class Fold:
                 cid=commit.get("cid", event.get("cid")),
                 rev=commit.get("rev", event.get("rev")),
                 received_at_utc=event.get("received_at_utc"),
+                cursor=cursor,
+                seq=_optional(event, "seq"),
+                received_monotonic_ns=receive_ns,
             )
             self.tombstones[key] = tombstone
             self.active_records.pop(key, None)
@@ -243,6 +302,7 @@ class Fold:
                 "seq": _optional(event, "seq"),
                 "received_at_utc": event.get("received_at_utc"),
                 "received_monotonic_ns": event.get("received_monotonic_ns"),
+                "clock_domain": self.clock_domain,
             }
             self.active_records[key] = record
             self.tombstones.pop(key, None)

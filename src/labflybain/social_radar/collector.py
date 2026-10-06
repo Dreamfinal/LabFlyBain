@@ -1,6 +1,7 @@
-"""Development-only legacy Bluesky Jetstream collector for LAB-002 S10.
+"""Development-only Bluesky Jetstream v1 collector for LAB-002 S10.
 
-The D-094 legacy /subscribe contract is deliberately retained. Provider frame
+The canonical v1 /subscribe contract is the default. An explicit time cursor
+mode remains available for replay-compatible legacy captures. Provider frame
 bytes are stored separately from parsed metadata for independent verification.
 """
 from __future__ import annotations
@@ -25,9 +26,13 @@ except ImportError:  # pragma: no cover
     websockets = None  # type: ignore[assignment]
 
 LOGGER = logging.getLogger("labflybain.social_radar.collector")
-DEFAULT_ENDPOINT = "wss://jetstream2.us-east.bsky.network/subscribe"
 DEFAULT_COLLECTIONS = ("app.bsky.feed.post", "app.bsky.feed.repost")
 SCHEMA_VERSION = 1
+DEFAULT_ENDPOINT = "wss://jetstream.us-east.bsky.network/subscribe"
+CURSOR_FIELD = "cursor"
+LEGACY_CURSOR_FIELD = "time_us"
+CLOCK_DOMAIN_RECEIVED_MONOTONIC_NS = "received_monotonic_ns"
+CLOCK_DOMAIN_LEGACY_PROVIDER_TIME_US = "legacy_provider_time_us"
 
 
 def _utc_now() -> str:
@@ -49,10 +54,10 @@ def _file_pin(path: Path) -> dict[str, Any]:
 
 
 def build_subscribe_uri(endpoint: str = DEFAULT_ENDPOINT, *, collections: Iterable[str] = DEFAULT_COLLECTIONS, cursor: int | None = None) -> str:
-    """Build a legacy Jetstream subscribe URI with repeated collection filters."""
+    """Build a Jetstream v1 subscribe URI with repeated collection filters."""
     split = urlsplit(endpoint)
     if split.scheme != "wss" or not split.netloc or split.path.rstrip("/") != "/subscribe":
-        raise ValueError("endpoint must be a wss://.../subscribe legacy Jetstream URI")
+        raise ValueError("endpoint must be a wss://.../subscribe Jetstream URI")
     query: list[tuple[str, str]] = [("wantedCollections", collection) for collection in collections]
     if cursor is not None:
         query.append(("cursor", str(int(cursor))))
@@ -81,6 +86,8 @@ class CollectorConfig:
     overlap_seconds: float = 3.0
     endpoint: str = DEFAULT_ENDPOINT
     collections: tuple[str, ...] = DEFAULT_COLLECTIONS
+    resume_field: str = CURSOR_FIELD
+    clock_domain: str = CLOCK_DOMAIN_RECEIVED_MONOTONIC_NS
     max_reconnects: int = 20
     retry_backoff: float = 2.0
     connect_timeout: float = 20.0
@@ -95,6 +102,10 @@ class CollectorConfig:
             raise ValueError("reconnect and backoff values are invalid")
         if self.max_reconnects < 0:
             raise ValueError("max-reconnects must be non-negative")
+        if self.resume_field not in {CURSOR_FIELD, LEGACY_CURSOR_FIELD}:
+            raise ValueError(f"resume_field must be {CURSOR_FIELD!r} or {LEGACY_CURSOR_FIELD!r}")
+        if self.clock_domain not in {CLOCK_DOMAIN_RECEIVED_MONOTONIC_NS, CLOCK_DOMAIN_LEGACY_PROVIDER_TIME_US}:
+            raise ValueError("unsupported decision clock domain")
         build_subscribe_uri(self.endpoint, collections=self.collections)
 
 
@@ -122,6 +133,9 @@ class _CaptureState:
     stop_reason: str | None = None
     acquisition_finished_at_utc: str | None = None
     acquisition_finished_monotonic_ns: int | None = None
+    resume_field: str = CURSOR_FIELD
+    clock_domain: str = CLOCK_DOMAIN_RECEIVED_MONOTONIC_NS
+    attempt_highwater_cursor: int | None = None
 
 
 class JetstreamCollector:
@@ -141,6 +155,8 @@ class JetstreamCollector:
         attempts_path = self.output / "attempts.ndjson"
         manifest_path = self.output / "manifest.json"
         state = _CaptureState(_utc_now(), time.monotonic_ns())
+        state.resume_field = self.config.resume_field
+        state.clock_domain = self.config.clock_domain
         started_mono = time.monotonic()
         deadline = started_mono + self.config.seconds
         self._write_manifest(manifest_path, state, started_mono, complete=False, files=())
@@ -173,14 +189,23 @@ class JetstreamCollector:
 
     async def _capture_loop(self, frames: Any, envelopes: Any, attempts: Any, state: _CaptureState, deadline: float) -> None:
         while time.monotonic() < deadline:
-            cursor = None if state.last_time_us is None else max(0, state.last_time_us - int(self.config.overlap_seconds * 1_000_000))
+            if self.config.resume_field == CURSOR_FIELD:
+                # Jetstream v1 cursor resume is inclusive (>= cursor). Reusing
+                # the last observed cursor intentionally exercises overlap and
+                # lets the fold prove idempotent duplicate handling.
+                cursor = state.last_cursor if type(state.last_cursor) is int else None
+                resume_value = cursor
+            else:
+                cursor = None if state.last_time_us is None else max(0, state.last_time_us - int(self.config.overlap_seconds * 1_000_000))
+                resume_value = cursor
             uri = build_subscribe_uri(self.config.endpoint, collections=self.config.collections, cursor=cursor)
             state.attempts += 1
             attempt = state.attempts
             attempt_started = time.monotonic()
             state.attempt_highwater = state.last_time_us
-            state.caught_up_pending = state.last_time_us is not None
-            if not self._append_attempt(attempts, {"attempt": attempt, "event": "connecting", "at_utc": _utc_now(), "at_monotonic_ns": time.monotonic_ns(), "uri": uri, "cursor": cursor, "previous_time_us": state.last_time_us}, state, self.config.max_bytes):
+            state.attempt_highwater_cursor = state.last_cursor if type(state.last_cursor) is int else None
+            state.caught_up_pending = resume_value is not None
+            if not self._append_attempt(attempts, {"attempt": attempt, "event": "connecting", "at_utc": _utc_now(), "at_monotonic_ns": time.monotonic_ns(), "uri": uri, "resume_field": self.config.resume_field, "cursor": cursor, "previous_time_us": state.last_time_us, "previous_cursor": state.last_cursor}, state, self.config.max_bytes):
                 state.stop_reason = "max_bytes"
                 break
             LOGGER.info("Jetstream connection attempt %d cursor=%s", attempt, cursor)
@@ -279,6 +304,9 @@ class JetstreamCollector:
         time_us = parsed.get("time_us")
         cursor = parsed.get("cursor")
         provider_seq = parsed.get("seq")
+        if state.resume_field == CURSOR_FIELD and (parsed.get("kind") == "commit" or commit):
+            if type(cursor) is not int or cursor < 0:
+                raise ValueError("canonical Jetstream commit requires a non-negative integer cursor")
         previous_time = state.last_time_us
         envelope = {
             "schema_version": SCHEMA_VERSION,
@@ -306,14 +334,20 @@ class JetstreamCollector:
         envelopes.write(encoded)
         envelopes.flush()
         if isinstance(time_us, int):
-            if previous_time is not None and time_us <= previous_time:
+            if state.resume_field == LEGACY_CURSOR_FIELD and previous_time is not None and time_us <= previous_time:
                 state.overlap_observations += 1
             state.last_time_us = time_us if previous_time is None else max(previous_time, time_us)
-            if cursor is not None:
-                state.last_cursor = cursor
-            if provider_seq is not None:
-                state.last_seq = provider_seq
-            if state.caught_up_pending and state.attempt_highwater is not None and time_us > state.attempt_highwater:
+        if type(cursor) is int:
+            if state.resume_field == CURSOR_FIELD and state.attempt_highwater_cursor is not None and cursor <= state.attempt_highwater_cursor:
+                state.overlap_observations += 1
+            state.last_cursor = cursor if type(state.last_cursor) is not int else max(state.last_cursor, cursor)
+        if provider_seq is not None:
+            state.last_seq = provider_seq
+        if state.caught_up_pending:
+            if state.resume_field == CURSOR_FIELD and type(cursor) is int and state.attempt_highwater_cursor is not None and cursor > state.attempt_highwater_cursor:
+                state.caught_up_observations += 1
+                state.caught_up_pending = False
+            elif state.resume_field == LEGACY_CURSOR_FIELD and isinstance(time_us, int) and state.attempt_highwater is not None and time_us > state.attempt_highwater:
                 state.caught_up_observations += 1
                 state.caught_up_pending = False
         if frame_hash in state.frame_hashes:
@@ -346,9 +380,11 @@ class JetstreamCollector:
             "acquisition_finished_monotonic_ns": state.acquisition_finished_monotonic_ns,
             "started_monotonic_ns": state.started_monotonic_ns,
             "finished_monotonic_ns": time.monotonic_ns(),
-            "source": {"endpoint": self.config.endpoint, "host": urlsplit(self.config.endpoint).netloc, "legacy_contract": True, "collections": list(self.config.collections), "cursor_field": "time_us", "overlap_seconds": self.config.overlap_seconds},
+            "source": {"endpoint": self.config.endpoint, "host": urlsplit(self.config.endpoint).netloc, "legacy_contract": self.config.resume_field == LEGACY_CURSOR_FIELD, "collections": list(self.config.collections), "cursor_field": self.config.resume_field, "overlap_seconds": self.config.overlap_seconds if self.config.resume_field == LEGACY_CURSOR_FIELD else 0.0},
+            "decision_clock": {"domain": self.config.clock_domain, "field": "received_monotonic_ns" if self.config.clock_domain == CLOCK_DOMAIN_RECEIVED_MONOTONIC_NS else "time_us"},
+            "durability": {"frame_and_envelope": "flushed", "crash_durability_claim": False},
             "bounds": {"seconds": self.config.seconds, "max_events": self.config.max_events, "max_bytes": self.config.max_bytes, "reconnect_every": self.config.reconnect_every},
-            "counts": {"events": state.event_count, "frame_bytes_with_delimiters": state.frame_bytes, "archive_payload_bytes": state.archive_bytes, "attempts": state.attempts, "reconnects": state.reconnects, "overlap_observations": state.overlap_observations, "overlap_duplicate_count": state.overlap_duplicate_count, "caught_up_observations": state.caught_up_observations},
+            "counts": {"events": state.event_count, "frame_bytes_with_delimiters": state.frame_bytes, "archive_payload_bytes": state.archive_bytes, "attempts": state.attempts, "reconnects": state.reconnects, "overlap_observations": state.overlap_observations, "cursor_overlap_observations": state.overlap_observations if self.config.resume_field == CURSOR_FIELD else 0, "overlap_duplicate_count": state.overlap_duplicate_count, "caught_up_observations": state.caught_up_observations},
             "coverage": {"connected_seconds": state.connected_seconds, "connected_fraction_full_wall": state.connected_seconds / wall_seconds if wall_seconds else 0.0, "denominator": "full_wall_seconds_including_handshake_backoff"},
             "highwater": {"time_us": state.last_time_us, "cursor": state.last_cursor, "seq": state.last_seq},
             "stop_reason": state.stop_reason,
@@ -383,6 +419,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--reconnect-every", type=float, default=300.0)
     parser.add_argument("--overlap-seconds", type=float, default=3.0)
     parser.add_argument("--endpoint", default=DEFAULT_ENDPOINT)
+    parser.add_argument("--resume-field", choices=(CURSOR_FIELD, LEGACY_CURSOR_FIELD), default=CURSOR_FIELD)
+    parser.add_argument("--clock-domain", choices=(CLOCK_DOMAIN_RECEIVED_MONOTONIC_NS, CLOCK_DOMAIN_LEGACY_PROVIDER_TIME_US), default=CLOCK_DOMAIN_RECEIVED_MONOTONIC_NS)
     parser.add_argument("--collection", action="append", default=[])
     parser.add_argument("--max-reconnects", type=int, default=20)
     parser.add_argument("--retry-backoff", type=float, default=2.0)
@@ -393,7 +431,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 async def _async_main(args: argparse.Namespace) -> int:
     logging.basicConfig(level=getattr(logging, args.log_level), format="%(asctime)s %(levelname)s %(message)s")
-    config = CollectorConfig(output=args.output, seconds=args.seconds, max_events=args.max_events, max_bytes=args.max_bytes, reconnect_every=args.reconnect_every, overlap_seconds=args.overlap_seconds, endpoint=args.endpoint, collections=_parse_collections(args.collection), max_reconnects=args.max_reconnects, retry_backoff=args.retry_backoff, connect_timeout=args.connect_timeout)
+    config = CollectorConfig(output=args.output, seconds=args.seconds, max_events=args.max_events, max_bytes=args.max_bytes, reconnect_every=args.reconnect_every, overlap_seconds=args.overlap_seconds, endpoint=args.endpoint, collections=_parse_collections(args.collection), resume_field=args.resume_field, clock_domain=args.clock_domain, max_reconnects=args.max_reconnects, retry_backoff=args.retry_backoff, connect_timeout=args.connect_timeout)
     try:
         output = await JetstreamCollector(config).run()
     except (FileExistsError, ValueError, RuntimeError) as exc:

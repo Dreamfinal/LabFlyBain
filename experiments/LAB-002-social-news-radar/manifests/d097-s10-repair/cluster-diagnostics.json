@@ -1,0 +1,70 @@
+{
+  "causal_quote_within_pair_labels": {
+    "DIFFERENT": 1,
+    "SAME": 10
+  },
+  "claim_boundary": "later-member assignment reason is descriptive, not complete historical merge-cause attribution; cross retrieval is not a unique-story population sample",
+  "clusters": 37147,
+  "cross_retrieval_labels": {
+    "DIFFERENT": 52,
+    "SAME": 7,
+    "UNCERTAIN": 5
+  },
+  "cross_retrieval_population_pairs": 73875,
+  "excluded_by_account_count": 0,
+  "global_reference_story_fragmentation": null,
+  "original_cluster_size_distribution": {
+    "1": 36374,
+    "10": 2,
+    "11": 5,
+    "13": 1,
+    "16": 1,
+    "2": 567,
+    "20": 2,
+    "21": 1,
+    "23": 1,
+    "26": 1,
+    "27": 1,
+    "3": 97,
+    "31": 1,
+    "33": 2,
+    "4": 37,
+    "5": 20,
+    "57": 1,
+    "6": 13,
+    "7": 6,
+    "8": 8,
+    "9": 6
+  },
+  "originals": 38680,
+  "sampled_later_assignment_label_counts": {
+    "exact": {
+      "DIFFERENT|later_assignment:canonical_url": 1,
+      "DIFFERENT|later_assignment:exact_text": 1,
+      "DIFFERENT|later_assignment:lexical_jaccard": 1,
+      "SAME|later_assignment:canonical_url": 3,
+      "SAME|later_assignment:exact_text": 2,
+      "SAME|later_assignment:exact_text+canonical_url": 13,
+      "SAME|later_assignment:lexical_jaccard": 4,
+      "SAME|later_assignment:observed_quote_target+canonical_url": 3,
+      "SAME|later_assignment:observed_quote_target+exact_text": 1,
+      "UNCERTAIN|later_assignment:canonical_url": 2,
+      "UNCERTAIN|later_assignment:lexical_jaccard": 1
+    },
+    "other": {
+      "DIFFERENT|later_assignment:canonical_url": 1,
+      "DIFFERENT|later_assignment:lexical_jaccard": 2,
+      "DIFFERENT|later_assignment:observed_quote_target": 1,
+      "SAME|later_assignment:exact_text": 2,
+      "SAME|later_assignment:lexical_jaccard": 20,
+      "SAME|later_assignment:observed_quote_target": 6
+    },
+    "url": {
+      "DIFFERENT|later_assignment:canonical_url": 16,
+      "SAME|later_assignment:canonical_url": 14,
+      "SAME|later_assignment:exact_text+canonical_url": 2
+    }
+  },
+  "singleton_cluster_fraction": 0.9791907825665599,
+  "singletons": 36374
+}

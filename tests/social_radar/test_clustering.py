@@ -8,8 +8,11 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
 from labflybain.social_radar.clustering import (  # noqa: E402
+    CLOCK_DOMAIN_RECEIVED_MONOTONIC_NS,
     ClusterConfig,
     Clusterer,
+    informative_exact_text,
+    is_specific_url,
     normalize_text,
     normalize_url,
 )
@@ -62,6 +65,43 @@ class ClusteringTests(unittest.TestCase):
             "https://example.com/story?ref=desk",
         )
 
+    def test_broad_url_is_retained_but_not_decisive(self):
+        self.assertFalse(is_specific_url("https://example.test/"))
+        self.assertFalse(is_specific_url("https://example.test/profile/alice/posts"))
+        self.assertFalse(is_specific_url("https://example.test/index.html"))
+        self.assertTrue(is_specific_url("https://example.test/story/company-launches"))
+        c = Clusterer()
+        first = c.apply(post(1, text="first report", urls=["https://example.test/news"]))
+        second = c.apply(post(2, account="did:bob", text="second report", urls=["https://example.test/news"]))
+        self.assertNotEqual(first["cluster_id"], second["cluster_id"])
+        self.assertIn("broad_url", second["anchor_guards"])
+        self.assertNotIn("canonical_url", second["reason"])
+
+    def test_short_exact_text_requires_information_before_strong_merge(self):
+        self.assertFalse(informative_exact_text("breaking news"))
+        self.assertTrue(informative_exact_text("AAPL earnings beat guidance"))
+        c = Clusterer()
+        first = c.apply(post(1, text="breaking news", account="did:alice"))
+        second = c.apply(post(2, text="breaking news", account="did:bob"))
+        self.assertNotEqual(first["cluster_id"], second["cluster_id"])
+        self.assertEqual(second["reason"], "new_cluster_low_information_guard")
+        self.assertIn("exact_text_insufficient_information", second["anchor_guards"])
+
+    def test_local_receive_clock_controls_recency_while_provider_time_is_metadata(self):
+        c = Clusterer()
+        first = post(1, text="alpha beta", account="did:alice")
+        first.update({"time_us": 10, "decision_clock": 0,
+                      "decision_clock_domain": CLOCK_DOMAIN_RECEIVED_MONOTONIC_NS})
+        first_row = c.apply(first)
+        second = post(2, text="alpha beta", account="did:bob")
+        second.update({"time_us": 20, "decision_clock": 1_800_000_000_001,
+                       "decision_clock_domain": CLOCK_DOMAIN_RECEIVED_MONOTONIC_NS})
+        second_row = c.apply(second)
+        self.assertNotEqual(first_row["cluster_id"], second_row["cluster_id"])
+        self.assertEqual(second_row["time_us"], 20)
+        self.assertEqual(second_row["decision_clock"], 1_800_000_000_001)
+        self.assertEqual(second_row["decision_clock_domain"], CLOCK_DOMAIN_RECEIVED_MONOTONIC_NS)
+
     def test_native_repost_requires_observed_matching_cid_and_counts_activity(self):
         c = Clusterer()
         original = post(1, account="did:alice", cid="cid-original")
@@ -89,6 +129,29 @@ class ClusteringTests(unittest.TestCase):
         quote_row = c.apply(quote)
         self.assertEqual(quote_row["cluster_id"], target_row["cluster_id"])
         self.assertIn("observed_quote_target", quote_row["reason"])
+
+    def test_quote_context_is_observed_version_and_does_not_hydrate_future_update(self):
+        c = Clusterer()
+        target = post(1, text="Observed target version", cid="cid-target")
+        target.update({"decision_clock": 100, "decision_clock_domain": CLOCK_DOMAIN_RECEIVED_MONOTONIC_NS})
+        c.apply(target)
+        quote = post(
+            2,
+            account="did:bob",
+            text="Comment on target",
+            embed={"$type": "app.bsky.embed.record", "record": {"uri": target["uri"], "cid": "cid-target"}},
+        )
+        quote.update({"decision_clock": 200, "decision_clock_domain": CLOCK_DOMAIN_RECEIVED_MONOTONIC_NS})
+        quote_row = c.apply(quote)
+        context = quote_row["quote_context"]
+        self.assertEqual(context["text"], "Observed target version")
+        self.assertEqual(context["provenance"]["target_event_index"], 1)
+        self.assertEqual(context["provenance"]["assignment_event_index"], 2)
+        self.assertFalse(context["provenance"]["future_hydration"])
+        updated = post(3, uri=target["uri"], cid="cid-target-2", text="Future updated target", operation="update")
+        updated.update({"decision_clock": 300, "decision_clock_domain": CLOCK_DOMAIN_RECEIVED_MONOTONIC_NS})
+        c.apply(updated)
+        self.assertEqual(quote_row["quote_context"]["text"], "Observed target version")
 
     def test_update_replaces_metadata_without_new_original_activity_and_removes_stale_url(self):
         c = Clusterer()
@@ -133,6 +196,50 @@ class ClusteringTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 c.apply(post(1, time_us=malformed))
 
+    def test_cursor_bearing_event_requires_captured_receive_clock(self):
+        event = post(1)
+        event["cursor"] = 123
+        with self.assertRaisesRegex(ValueError, "received_monotonic_ns"):
+            Clusterer().apply(event)
+
+    def test_explicit_decision_clock_requires_explicit_domain(self):
+        event = post(1)
+        event["decision_clock"] = 123
+        with self.assertRaisesRegex(ValueError, "decision_clock_domain"):
+            Clusterer().apply(event)
+
+    def test_fingerprint_keeps_distinct_cursor_or_revision_operations(self):
+        event = post(1, uri="at://did:alice/app.bsky.feed.post/stable")
+        event.update({"cursor": 10, "received_monotonic_ns": 10})
+        clusterer = Clusterer()
+        first = clusterer.apply(event)
+        self.assertIsNotNone(first)
+        self.assertIsNone(clusterer.apply(dict(event)))
+        changed = dict(event)
+        changed.update({"cursor": 11, "received_monotonic_ns": 11})
+        second = clusterer.apply(changed)
+        self.assertIsNotNone(second)
+        self.assertEqual(second["kind"], "update")
+        revised = dict(event)
+        revised.pop("cursor")
+        revised.update({"rev": "rev-2", "received_monotonic_ns": 12})
+        third = clusterer.apply(revised)
+        self.assertIsNotNone(third)
+        self.assertEqual(third["kind"], "update")
+
+    def test_quote_with_unobserved_target_cid_does_not_expose_context(self):
+        c = Clusterer()
+        target = post(1, cid="cid-observed")
+        c.apply(target)
+        quote = post(
+            2,
+            account="did:bob",
+            embed={"$type": "app.bsky.embed.record", "record": {"uri": target["uri"], "cid": "cid-future"}},
+        )
+        row = c.apply(quote)
+        self.assertNotIn("quote_context", row)
+        self.assertIn("quote_target_cid_mismatch", row["anchor_guards"])
+
     def test_delete_keeps_history_but_disables_later_repost(self):
         c = Clusterer()
         original = post(1, cid="cid-original")
@@ -168,7 +275,7 @@ class ClusteringTests(unittest.TestCase):
         first = c.apply(post(1, text="#news alpha"))
         second = c.apply(post(2, account="did:bob", text="#news beta"))
         self.assertNotEqual(first["cluster_id"], second["cluster_id"])
-        self.assertEqual(second["reason"], "new_cluster_no_strong_anchor")
+        self.assertEqual(second["reason"], "new_cluster_low_information_guard")
 
     def test_record_with_media_and_facets_urls_are_anchors(self):
         c = Clusterer()

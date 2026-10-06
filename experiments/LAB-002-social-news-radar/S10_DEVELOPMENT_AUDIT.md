@@ -2,6 +2,12 @@
 
 Status: development only / not frozen. No contestant receives editorial labels.
 
+This is the historical D-095 audit method. D-097 uses a separate development
+sample after guarded anchors, an explicit local receive clock and causal quote
+context. Its precision definition and 0.90 proposal remain unchanged; D-095
+labels/scores are preserved. See [D-097 report](S10_REPAIR_PROBE_D097.md) and
+[bounded reference redesign](S10_REFERENCE_DESIGN_D097.md).
+
 ## Capture and evidence boundary
 
 One 35-minute prospective capture, posts and reposts, legacy Jetstream

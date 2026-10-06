@@ -32,5 +32,12 @@ experiments/LAB-002-social-news-radar/*-report.schema.json -text
 experiments/LAB-002-social-news-radar/raw-event-envelope.schema.json -text
 experiments/LAB-002-social-news-radar/manifests/d095-s10-development/* -text
 journal/2026-10-06-d095-lab002-s10-development-feasibility.md -text
+experiments/LAB-002-social-news-radar/manifests/d097-s10-repair/* -text
+experiments/LAB-002-social-news-radar/S10_REFERENCE_DESIGN_D097.md -text
+experiments/LAB-002-social-news-radar/S10_REPAIR_PROBE_D097.md -text
+experiments/LAB-002-social-news-radar/PROTOCOL_V1_DRAFT.md -text
+experiments/LAB-002-social-news-radar/protocol-v1-draft.json -text
+experiments/LAB-002-social-news-radar/S10_SOURCE_FEASIBILITY_2026.md -text
+journal/2026-10-07-d097-lab002-s10-repair-probe.md -text
 current_state.md -text
 DECISIONS.md text eol=lf

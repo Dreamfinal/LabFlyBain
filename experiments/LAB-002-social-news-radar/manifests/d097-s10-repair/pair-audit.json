@@ -1,0 +1,90 @@
+{
+  "cross_retrieval_labels": {
+    "DIFFERENT": 52,
+    "SAME": 7,
+    "UNCERTAIN": 5
+  },
+  "development_only": true,
+  "global_reference_story_fragmentation": null,
+  "independent_reconstruction": 0.7649602900552486,
+  "initial_disagreements": 7,
+  "judge_boundary": "internal same-model fresh blind contexts; not Rex/GPT independent freeze approval",
+  "label_pins": [
+    {
+      "bytes": 11628,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d097-development\\judge-pass-a-0-replacement\\labels.json",
+      "sha256": "93ff215528d6c0fc8cfc9e4919dfb38de8a868532e35a67830759b72db6baa7d"
+    },
+    {
+      "bytes": 11429,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d097-development\\judge-pass-a-1\\labels.json",
+      "sha256": "5760419ff6c6d980b399bfb0c5dc8133ac6ae1f3c7393dece3fa7b3f3d65d761"
+    },
+    {
+      "bytes": 11454,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d097-development\\judge-pass-b-0\\labels.json",
+      "sha256": "7a5a68b9657cda335d5c8590209926eddec2f3f87ef81199edd3128b131bd293"
+    },
+    {
+      "bytes": 10674,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d097-development\\judge-pass-b-1\\labels.json",
+      "sha256": "eb38e3da16ceb518efbd6e33a5decd113e7e87b33cb949f05e332fef36567417"
+    },
+    {
+      "bytes": 1213,
+      "path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d097-development\\judge-adjudication\\labels.json",
+      "sha256": "ca13db2360168d52f0374de45c3e6b95e776570137133b17e90eef068ac1d79f"
+    }
+  ],
+  "point_gate_result": "FAIL",
+  "precision": {
+    "gate_status": "DESCRIPTIVE_S10_SAMPLE_ONLY",
+    "population_pairs": 7240,
+    "strata": {
+      "exact": {
+        "conservative_precision": 0.8125,
+        "labels": {
+          "DIFFERENT": 3,
+          "SAME": 26,
+          "UNCERTAIN": 3
+        },
+        "population_pairs": 1767,
+        "sample_pairs": 32,
+        "wilson_95": [
+          0.6469050424507756,
+          0.9111057606383721
+        ]
+      },
+      "other": {
+        "conservative_precision": 0.875,
+        "labels": {
+          "DIFFERENT": 4,
+          "SAME": 28
+        },
+        "population_pairs": 3643,
+        "sample_pairs": 32,
+        "wilson_95": [
+          0.7193135021517204,
+          0.950299461555257
+        ]
+      },
+      "url": {
+        "conservative_precision": 0.5,
+        "labels": {
+          "DIFFERENT": 16,
+          "SAME": 16
+        },
+        "population_pairs": 1830,
+        "sample_pairs": 32,
+        "wilson_95": [
+          0.33630614316859386,
+          0.6636938568314061
+        ]
+      }
+    },
+    "weighted_conservative_precision": 0.7649602900552486
+  },
+  "precision_if_all_uncertain_same": 0.7878409875690607,
+  "proposal": 0.9,
+  "unresolved": 0
+}

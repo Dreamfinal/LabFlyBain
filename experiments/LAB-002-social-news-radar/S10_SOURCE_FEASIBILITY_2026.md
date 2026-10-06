@@ -4,6 +4,17 @@ Date: 2026-10-06 (Asia/Bangkok)
 Decision checkpoint: D-094
 Status: **S10 development choice only; not Protocol V1 freeze**
 
+D-097 amendment, 2026-10-07: the source candidate uses the canonical unnumbered
+`wss://jetstream.us-east.bsky.network/subscribe` v1-compatible JSON endpoint.
+Same-instance cursor is the inclusive resume/order key; local monotonic receive
+time is the first-observed experiment clock. Provider `time_us` remains metadata.
+The original D-094 proposals/probes below are historical. Source/continuity
+receipts and limits are in [D-097](S10_REPAIR_PROBE_D097.md). The official
+[Jetstream contract](https://github.com/bluesky-social/jetstream/blob/main/docs/README.md)
+was checked again: cursors need not be contiguous, and the v1 endpoint may clamp
+a below-floor cursor. Bounded same-source agreement cannot prove global upstream
+completeness. No v2 client migration is selected.
+
 ## Question
 
 Find the smallest social/community surface that satisfies the owner rule: required

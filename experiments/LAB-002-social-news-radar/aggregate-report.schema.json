@@ -25,6 +25,9 @@
     "development_only": {
       "const": true
     },
+    "clock_domain": {
+      "enum": ["received_monotonic_ns", "legacy_provider_time_us"]
+    },
     "capture": {
       "type": "object"
     },

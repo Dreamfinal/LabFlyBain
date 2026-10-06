@@ -1,0 +1,243 @@
+{
+  "canonical_replay": {
+    "all_required_outputs_byte_identical": true,
+    "comparator_domain": "provider_cursor",
+    "config": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d097-development\\replay-config-canonical-final-v5.json",
+    "count_only_equal": true,
+    "deterministic_outputs": [
+      {
+        "byte_identical": true,
+        "bytes": 6012158,
+        "file": "assignments.ndjson",
+        "sha256_run1": "DD62AEFDD52070E50C38C324BC9823B9BE58E5FE222FBF22803447E1F83D703F",
+        "sha256_run2": "DD62AEFDD52070E50C38C324BC9823B9BE58E5FE222FBF22803447E1F83D703F"
+      },
+      {
+        "byte_identical": true,
+        "bytes": 5746612,
+        "file": "documents.json",
+        "sha256_run1": "E79BFEDE984A68FB56A83F5AA00069735392627FF4CFA824DC8B8C2A4254BB15",
+        "sha256_run2": "E79BFEDE984A68FB56A83F5AA00069735392627FF4CFA824DC8B8C2A4254BB15"
+      },
+      {
+        "byte_identical": true,
+        "bytes": 149277,
+        "file": "blind-packets.json",
+        "sha256_run1": "6CBEACA518D75AF6985B26A9935CAFFECD75138A6AE0E649BC61FE4CFFB361ED",
+        "sha256_run2": "6CBEACA518D75AF6985B26A9935CAFFECD75138A6AE0E649BC61FE4CFFB361ED"
+      },
+      {
+        "byte_identical": true,
+        "bytes": 2731551,
+        "file": "hidden-audit-map.json",
+        "sha256_run1": "16DCE80F11089B4BB46F2C99229B6BD163027357D777C5C4DEFC329CC489D1F1",
+        "sha256_run2": "16DCE80F11089B4BB46F2C99229B6BD163027357D777C5C4DEFC329CC489D1F1"
+      }
+    ],
+    "focused_suite": "19 passed",
+    "full_suite": "62 passed (root verification)",
+    "input_manifest_matches": true,
+    "input_manifests": [
+      {
+        "current": "02EC3EB94A6B6A1C5EFF9BAECD2B9D06EA33E64CD5EEFA1080063F3AC52B8E5F",
+        "match": true,
+        "path": "primary-corrected\\manifest.json",
+        "pinned": "02EC3EB94A6B6A1C5EFF9BAECD2B9D06EA33E64CD5EEFA1080063F3AC52B8E5F"
+      },
+      {
+        "current": "F631BE7CD03095AFF8E2FE941DD23A54EA9A590BA2465E0A49A2B8831A8A5276",
+        "match": true,
+        "path": "shadow-corrected\\manifest.json",
+        "pinned": "F631BE7CD03095AFF8E2FE941DD23A54EA9A590BA2465E0A49A2B8831A8A5276"
+      }
+    ],
+    "limitations": [
+      "same-source differential comparison leaves upstream completeness UNKNOWN",
+      "frames/envelopes are flushed but not fsync-crash-durable",
+      "legacy local-clock diagnostic is explicit-only and not used for this canonical run"
+    ],
+    "resource_receipt": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d097-development\\replay-v5-resource-receipt.json",
+    "run1_count_only": {
+      "assignment_sequence_sha256": "dd62aefdd52070e50c38c324bc9823b9be58e5fe222fbf22803447e1f83d703f",
+      "clock_domain": "received_monotonic_ns",
+      "clusters": 6072,
+      "commit_operations": {
+        "app.bsky.feed.post:create": 9592,
+        "app.bsky.feed.post:delete": 418,
+        "app.bsky.feed.post:update": 6,
+        "app.bsky.feed.repost:create": 10125,
+        "app.bsky.feed.repost:delete": 411
+      },
+      "comparator_clock_domain": "provider_cursor",
+      "cross_pair_sample": 64,
+      "editorial_sample": 0,
+      "fold_statuses": {
+        "applied": 19720,
+        "duplicate": 3,
+        "tombstone": 829
+      },
+      "original_posts": 6153,
+      "pair_populations": {
+        "exact": 29,
+        "other": 61,
+        "url": 38
+      },
+      "quote_context_documents": 18,
+      "quote_context_packet_views": 8,
+      "within_pair_sample": 93
+    },
+    "run2_count_only": {
+      "assignment_sequence_sha256": "dd62aefdd52070e50c38c324bc9823b9be58e5fe222fbf22803447e1f83d703f",
+      "clock_domain": "received_monotonic_ns",
+      "clusters": 6072,
+      "commit_operations": {
+        "app.bsky.feed.post:create": 9592,
+        "app.bsky.feed.post:delete": 418,
+        "app.bsky.feed.post:update": 6,
+        "app.bsky.feed.repost:create": 10125,
+        "app.bsky.feed.repost:delete": 411
+      },
+      "comparator_clock_domain": "provider_cursor",
+      "cross_pair_sample": 64,
+      "editorial_sample": 0,
+      "fold_statuses": {
+        "applied": 19720,
+        "duplicate": 3,
+        "tombstone": 829
+      },
+      "original_posts": 6153,
+      "pair_populations": {
+        "exact": 29,
+        "other": 61,
+        "url": 38
+      },
+      "quote_context_documents": 18,
+      "quote_context_packet_views": 8,
+      "within_pair_sample": 93
+    },
+    "source_files": [
+      {
+        "current": "1AD1199EE3F1BF565A7230F50158EED3BA76878EBAB9E37C9315FDBA0999C505",
+        "match": true,
+        "path": "src/labflybain/social_radar/replay.py",
+        "pinned": "1AD1199EE3F1BF565A7230F50158EED3BA76878EBAB9E37C9315FDBA0999C505"
+      },
+      {
+        "current": "15367538374AB7A246842899A4C3AE00E7A3F72A6D71566731BAAFC2B23767C4",
+        "match": true,
+        "path": "src/labflybain/social_radar/fold.py",
+        "pinned": "15367538374AB7A246842899A4C3AE00E7A3F72A6D71566731BAAFC2B23767C4"
+      },
+      {
+        "current": "FCFF1C0BB85566A094B91F43C8B276A242507901EB3E757F50353678A189CEF4",
+        "match": true,
+        "path": "src/labflybain/social_radar/continuity.py",
+        "pinned": "FCFF1C0BB85566A094B91F43C8B276A242507901EB3E757F50353678A189CEF4"
+      },
+      {
+        "current": "D9398FA1222CF26DA7E597A57FBF2FB5E493BE547DA89D6C1E18119FDE9A9AFC",
+        "match": true,
+        "path": "src/labflybain/social_radar/clustering.py",
+        "pinned": "D9398FA1222CF26DA7E597A57FBF2FB5E493BE547DA89D6C1E18119FDE9A9AFC"
+      },
+      {
+        "current": "A236644E17D42E8B37CE98808A4FFEB7A03A0A254655BFC5CF1FFD1A6E1555DF",
+        "match": true,
+        "path": "src/labflybain/social_radar/development.py",
+        "pinned": "A236644E17D42E8B37CE98808A4FFEB7A03A0A254655BFC5CF1FFD1A6E1555DF"
+      },
+      {
+        "current": "6EFFE72C9EDBB55F484BC760C735EC6D66C553D761A69834D1FE36ECFA079B98",
+        "match": true,
+        "path": "src/labflybain/social_radar/audit.py",
+        "pinned": "6EFFE72C9EDBB55F484BC760C735EC6D66C553D761A69834D1FE36ECFA079B98"
+      },
+      {
+        "current": "729C6402C3E5AA0A6F0166BB838B1F87D649E7E9D039764E72BAEE9C9286A215",
+        "match": true,
+        "path": "experiments/LAB-002-social-news-radar/raw-event-envelope.schema.json",
+        "pinned": "729C6402C3E5AA0A6F0166BB838B1F87D649E7E9D039764E72BAEE9C9286A215"
+      }
+    ],
+    "source_pin": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d097-development\\replay-source-pins-canonical-final-v5.json",
+    "source_pin_matches": true,
+    "status": "PASS_CANONICAL_REPLAY_V5"
+  },
+  "primary": {
+    "capture": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d097-development\\primary-corrected",
+    "crash_durability_claim": false,
+    "cursor_redeliveries": 3,
+    "events": 20661,
+    "manifest_sha256": "02ec3eb94a6b6a1c5eff9baecd2b9d06ea33e64cd5eefa1080063f3ac52b8e5f",
+    "operations": {
+      "app.bsky.feed.post:create": 9592,
+      "app.bsky.feed.post:delete": 418,
+      "app.bsky.feed.post:update": 6,
+      "app.bsky.feed.repost:create": 10125,
+      "app.bsky.feed.repost:delete": 411
+    },
+    "resume_requests": 3,
+    "schema_frame_chain_file_pins_offsets_receive_cursor_highwater_checked": true,
+    "schema_sha256": "729c6402c3e5aa0a6f0166bb838b1f87d649e7e9d039764e72baee9c9286a215",
+    "status": "PASS",
+    "upstream_completeness": "UNKNOWN"
+  },
+  "repaired_original_replay": {
+    "aggregate_timing_byte_identity_expected": false,
+    "generated_utc": "2026-10-06T19:51:43.936860+00:00",
+    "outputs": [
+      {
+        "byte_identical": true,
+        "bytes": 42158432,
+        "file": "assignments.ndjson",
+        "sha256_first": "613fd94d726e6ad5a53d1f0c938c203703c217e4f74ee67bf649870d55f23213",
+        "sha256_second": "613fd94d726e6ad5a53d1f0c938c203703c217e4f74ee67bf649870d55f23213"
+      },
+      {
+        "byte_identical": true,
+        "bytes": 37584802,
+        "file": "documents.json",
+        "sha256_first": "c006e4336e996ca65eb63f0f92aad114f28ce841aafa397c3bf2aca542d54a92",
+        "sha256_second": "c006e4336e996ca65eb63f0f92aad114f28ce841aafa397c3bf2aca542d54a92"
+      },
+      {
+        "byte_identical": true,
+        "bytes": 166935,
+        "file": "blind-packets.json",
+        "sha256_first": "adc71a6f53276f3c01acf6f1d62ff2e1eb4051f0d1f76bd6399a68f6c318febc",
+        "sha256_second": "adc71a6f53276f3c01acf6f1d62ff2e1eb4051f0d1f76bd6399a68f6c318febc"
+      },
+      {
+        "byte_identical": true,
+        "bytes": 16663555,
+        "file": "hidden-audit-map.json",
+        "sha256_first": "8013aba3a4a30e020f1c8f0705d4a0696225459e5d5560de4a9fb5dd51c5a4d7",
+        "sha256_second": "8013aba3a4a30e020f1c8f0705d4a0696225459e5d5560de4a9fb5dd51c5a4d7"
+      }
+    ],
+    "source_contract": "original D095 legacy host; archived local-ns diagnostic only; no source manifest changes",
+    "source_pin_receipt": "root-final-test-receipt.json",
+    "source_prelaunch_core_pin": "replay-source-pins-canonical-final-v5.json",
+    "source_snapshot_matches": true,
+    "status": "PASS"
+  },
+  "shadow": {
+    "capture": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d097-development\\shadow-corrected",
+    "crash_durability_claim": false,
+    "cursor_redeliveries": 0,
+    "events": 20655,
+    "manifest_sha256": "f631be7cd03095aff8e2fe941dd23a54ea9a590ba2465e0a49a2b8831a8a5276",
+    "operations": {
+      "app.bsky.feed.post:create": 9589,
+      "app.bsky.feed.post:delete": 418,
+      "app.bsky.feed.post:update": 6,
+      "app.bsky.feed.repost:create": 10122,
+      "app.bsky.feed.repost:delete": 411
+    },
+    "resume_requests": 0,
+    "schema_frame_chain_file_pins_offsets_receive_cursor_highwater_checked": true,
+    "schema_sha256": "729c6402c3e5aa0a6f0166bb838b1f87d649e7e9d039764e72baee9c9286a215",
+    "status": "PASS",
+    "upstream_completeness": "UNKNOWN"
+  }
+}

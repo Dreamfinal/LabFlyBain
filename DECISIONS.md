@@ -1410,3 +1410,65 @@ tuning, locked evaluation, gate weakening, paid preprocessing or A5 retuning.
 
 Read [D-096 journal](journal/2026-10-06-d096-independent-d095-review.md) and
 [D-096 checkpoint](experiments/LAB-002-social-news-radar/manifests/d096-independent-d095-review/checkpoint.json).
+
+
+## D-097 — Bounded repair is reproducible; source/cluster/reference exit remains open (2026-10-07)
+
+LAB-002 remains **S10 / LAB_READY / UNFROZEN**; A5 stays S99. This authorized
+development block does not implement/tune Code/Fly, capture locked data, benchmark
+contestants, freeze the split/protocol or weaken numeric gates.
+
+Use the canonical unnumbered Jetstream v1-compatible JSON development path.
+Cursor is inclusive same-instance resume/order/comparator metadata; captured
+local receive nanoseconds drive recency, account windows, activity buckets and
+causal route-time basis. Keep provider time_us as metadata. No automatic v2
+migration. Strict cursor/domain/version/operation checks and causal quote packet
+transport are tested; source cross-review issues were fixed before new labels.
+
+Corrected 210-second primary/continuous-shadow capture observes 20,661/20,655
+events and 20,544 common-range unique commits each, missing 0/0. Three primary
+reconnects redeliver and catch up deterministically. The primary 97.4758%
+connected-wall fraction **fails unchanged 99% proposal**. Upstream shared loss
+and v1 below-floor clamping remain unknown; flushing is not crash durability.
+
+Guarded URL/text and deterministic lexical repair has fresh blind conservative
+pair precision **0.7649602900552486**; all UNCERTAIN as SAME reaches only
+**0.7878409875690607**. The **0.90** proposal fails robustly and stays unchanged.
+Exact: 26 SAME/3 DIFFERENT/3 UNCERTAIN; URL: 16/16/0; other: 28/4/0, each n=32.
+Seven disagreements are explicitly adjudicated. No post-label tuning or
+score-based replacement/resampling. Recurring URL/hashtag surfaces, opaque links,
+generic lexical grouping and inherited quote grouping remain repair targets.
+
+Canonical and larger immutable D-095 local-clock diagnostic replays each have
+identical assignments/documents/packets/maps twice. The larger repaired run has
+38,680 original cards, 37,147 clusters and 97.9191% singleton clusters; hidden
+account-count exclusions = 0. Cross retrieval 7 SAME/52 DIFFERENT/5 UNCERTAIN
+of 64 shows sampled fragmentation; global story fragmentation/recall remains
+unmeasured. Root tests 62/62 pass. This same-model audit/cross-author review does
+not constitute independent Rex/GPT or freeze approval.
+
+Recommend complete all-member social review in a predeclared issuer DID/domain
+corporate beat, retaining singles, no-link issuer posts and causal revisions.
+Semantic event descriptors define story IDs independently of predicted clusters;
+earliest causal ROUTE sets local route time. Optional registry cross-check
+cannot introduce unobserved social stories. Wider residual card sampling is
+diagnostic, not weighted unique-story recall; waste samples shared causal units
+before contestant outputs.
+
+The label-free ten-domain probe finds 28 exact-deduplicated create cards/35min,
+projected 1,152/day above illustrative complete-review cap 400. Actual DID/domain
+cohort, no-link/revision workload, unique positive story count and judging
+performance remain unknown. The 880-unit scenario assumes 14.7–29.3 two-pass
+hours plus adjudication. Observed replay RAM about 314 MB / 210s and
+2.04–2.16 GB / 35min does not prove full-duration capacity. Minimum 30 stories
+and 6h + 24h + 24h stay open.
+
+Next: fresh Rex/GPT independent review of D097 development pins/method/results,
+then a separate declared S10 repair/reference-volume feasibility block. No
+Protocol V1, locked acquisition or S20 until all exit items are explicit and
+independently approved.
+
+Read [D-097 report](experiments/LAB-002-social-news-radar/S10_REPAIR_PROBE_D097.md),
+[reference plan](experiments/LAB-002-social-news-radar/S10_REFERENCE_DESIGN_D097.md),
+[journal](journal/2026-10-07-d097-lab002-s10-repair-probe.md) and
+[checkpoint](experiments/LAB-002-social-news-radar/manifests/d097-s10-repair/checkpoint.json).
