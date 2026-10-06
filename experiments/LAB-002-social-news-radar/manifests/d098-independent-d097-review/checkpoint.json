@@ -1,0 +1,117 @@
+{
+  "accepted_reference_principles": [
+    "contestant-independent enumeration",
+    "single-source/no-link preservation",
+    "story IDs independent of predicted clusters",
+    "first local causal ROUTE time",
+    "residual discovery and pre-output waste samples",
+    "scoped recall only"
+  ],
+  "artifact_pins": [
+    {
+      "bytes": 6470,
+      "path": "current_state.md",
+      "sha256": "dc50fd2d43bc1ead5b44cb84610675dee485f9fd04db6c93b74c8c945c97b91e"
+    },
+    {
+      "bytes": 187356,
+      "path": "DECISIONS.md",
+      "sha256": "2be74bb93ec8c536a8667263b56ac1fa794372c1d246ffbc603d37c77d8c90fe"
+    },
+    {
+      "bytes": 9198,
+      "path": "journal/2026-10-07-d098-independent-d097-review.md",
+      "sha256": "0ab4da6897e0ccb93e842db8ba160f13a1be41656d43b0614228256b1ac635d0"
+    }
+  ],
+  "coverage_review": {
+    "forced_reconnect_gap_seconds": 3.9870903,
+    "interpretation": "separate steady-state >=0.99 availability from forced-resume correctness; do not lower gate",
+    "primary_connected_fraction": 0.9747583386462753,
+    "primary_forced_reconnects": 3,
+    "primary_initial_handshake_seconds": 1.2683797,
+    "shadow_connected_fraction": 0.9938577842586732,
+    "upstream_completeness": "UNKNOWN"
+  },
+  "date": "2026-10-07",
+  "decision_id": "D-098",
+  "disposition": "D097_ACCEPTED_AS_REPRODUCIBLE_S10_REPAIR_NOT_FREEZE_READY",
+  "exact_next_action": "Stay S10. Run a separately declared reference-volume plus joint-cluster-quality block: define official issuer DID/owned-domain primary lane and separate third-party domain-link residual; measure label-free volume; run longer steady-state >=99% source lane separately from forced-resume test; predeclare hashtag/navigation and recurring-live URL repair; use a new development interval to measure both pair precision and reference-story fragmentation/coverage; establish judging workload and >=30 ROUTE-story plausibility before any Protocol V1 freeze.",
+  "experiment": "LAB-002-social-news-radar",
+  "freeze_decision": "NO",
+  "independent_checks": {
+    "committed_artifact_pins": {
+      "checked": 43,
+      "mismatches": 0
+    },
+    "divergence": [
+      0,
+      0
+    ],
+    "external_catalog_pins": {
+      "checked": 306,
+      "mismatches": 0
+    },
+    "external_review_receipt": {
+      "bytes": 2266,
+      "path": "rex-d098-review-receipt.json",
+      "sha256": "552088cdd25bfde4a785cdbf2fbd6e0a58fced8d8500026d3ef4d149137907d6"
+    },
+    "fresh_canonical_replay": {
+      "all_match_d097": true,
+      "assignments_sha256": "dd62aefdd52070e50c38c324bc9823b9be58e5fe222fbf22803447e1f83d703f",
+      "blind_packets_sha256": "6cbeaca518d75af6985b26a9935caffecd75138a6ae0e649bc61fe4cffb361ed",
+      "documents_sha256": "e79bfede984a68fb56a83f5aa00069735392627ffcfa824dc8b8c2a4254bb15",
+      "hidden_map_sha256": "16dce80f11089b4bb46f2c99229b6bd163027357d777c5c4defc329cc489d1f1",
+      "output_external": "rex-d098-canonical-replay"
+    },
+    "local_main_equals_origin_main": true,
+    "social_radar_tests": "62/62 PASS"
+  },
+  "independent_pair_reconstruction": {
+    "adjudicated": 7,
+    "conservative_precision": 0.7649602900552486,
+    "cross": {
+      "DIFFERENT": 52,
+      "SAME": 7,
+      "UNCERTAIN": 5
+    },
+    "disagreements": 7,
+    "exact": {
+      "DIFFERENT": 3,
+      "SAME": 26,
+      "UNCERTAIN": 3,
+      "population": 1767
+    },
+    "other": {
+      "DIFFERENT": 4,
+      "SAME": 28,
+      "UNCERTAIN": 0,
+      "population": 3643
+    },
+    "precision_if_all_uncertain_same": 0.7878409875690607,
+    "proposal": 0.9,
+    "result": "FAIL_ROBUST",
+    "url": {
+      "DIFFERENT": 16,
+      "SAME": 16,
+      "UNCERTAIN": 0,
+      "population": 1830
+    }
+  },
+  "new_findings": {
+    "bsky_hashtag_url_false_merge": "14 of 16 URL DIFFERENT pairs share bsky.app/hashtag navigation URLs",
+    "domain_probe_scope": "literal text URLs only; facets/embed, issuer DIDs, no-link cards and revisions unmeasured",
+    "fragmentation": "NOT_ESTABLISHED",
+    "reference_root_domain_problem": "27 of 28 ten-domain probe cards are amazon.com from four authors; qualitative spot check shows affiliate/product promotion",
+    "singleton_fraction_after_repair": 0.9791907825665599
+  },
+  "protocol_frozen": false,
+  "reviewed_commit": "7a8cd524bb4ab23fe1cc45a993d041a41c46f5ce",
+  "s20_opened": false,
+  "schema_version": 1,
+  "state": "LAB_READY",
+  "state_after": "S10",
+  "state_before": "S10",
+  "timezone": "Asia/Bangkok"
+}

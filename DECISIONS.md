@@ -1472,3 +1472,62 @@ Read [D-097 report](experiments/LAB-002-social-news-radar/S10_REPAIR_PROBE_D097.
 [reference plan](experiments/LAB-002-social-news-radar/S10_REFERENCE_DESIGN_D097.md),
 [journal](journal/2026-10-07-d097-lab002-s10-repair-probe.md) and
 [checkpoint](experiments/LAB-002-social-news-radar/manifests/d097-s10-repair/checkpoint.json).
+
+
+## D-098 — Independent D-097 review; keep LAB-002 S10 unfrozen (2026-10-07)
+
+Fresh Rex/GPT independently accepts D-097 as reproducible bounded S10 repair
+evidence, but rejects Protocol V1 freeze and S10 exit.
+
+Fresh checks pass: 62/62 social-radar tests, 43/43 committed D-097 artifact pins,
+306/306 external catalog pins, and a new end-to-end replay from the canonical
+D-097 primary/shadow archives. The new replay reproduces D-097's assignments,
+documents, blind packets and hidden map byte-for-byte.
+
+Independent label reconstruction reproduces conservative pair precision
+0.7649602900552486; even treating every UNCERTAIN as SAME gives only
+0.7878409875690607. The unchanged 0.90 proposal therefore still fails robustly.
+The repair is directionally credible and was predeclared, but singleton-cluster
+fraction rises to 97.9191%, so merge precision alone cannot establish better
+clustering while global story fragmentation remains unknown.
+
+D-098 finds one concrete remaining URL-normalization defect: 14 of the 16 final
+URL-stratum DIFFERENT pairs share one or more `bsky.app/hashtag/...` navigation
+URLs, which are still treated as decisive specific URLs. Recurring live/stream
+surfaces also create false merges. Fix these only in a separately declared
+development block and validate on a new blind sample; do not rescore D-097.
+
+D-097's primary connected fraction 97.4758% is largely caused by the deliberately
+forced reconnect stress configuration: about 1.268 seconds initial handshake plus
+3.987 seconds across three forced reconnect gaps explain essentially all local
+downtime. The continuous shadow is 99.3858%. Keep the 99% standard but separate
+steady-state availability from forced-resume correctness; upstream completeness
+remains UNKNOWN.
+D-098 also finds that D-097's proposed complete corporate reference surface is
+not yet business-valid when root-domain links from arbitrary authors are unioned
+with official issuer accounts. In the fixed ten-domain probe, 27 of 28 matches
+are amazon.com links from four authors; a bounded raw spot check shows affiliate/
+product promotion rather than Amazon corporate disclosure. The probe also scans
+literal text URLs only and does not establish facets/embed, issuer-DID, no-link or
+revision volume.
+
+Keep D-097's useful reference principles—contestant-independent enumeration,
+single-source preservation, cluster-independent story IDs, first local ROUTE time
+and scoped recall—but separate an **issuer-owned primary lane** (official DIDs and
+vetted issuer-owned disclosure endpoints) from arbitrary third-party domain-link
+material, which remains residual/discovery evidence unless a separate
+deterministic inclusion rule is justified.
+
+Decision: **remain S10 / LAB_READY / UNFROZEN**. Do not run another
+pair-precision-only tuning loop. First establish a practical label-free issuer
+reference surface, then make one declared URL/navigation repair and use a new
+development interval to measure both cluster precision and reference-story
+fragmentation/coverage together. A longer steady-state canonical source lane,
+actual judging workload and >=30 unique ROUTE-story plausibility must be known
+before choosing the fixed split or freezing Protocol V1.
+
+No Code/Fly tuning, locked acquisition, paid preprocessing, gate weakening,
+source expansion or A5 retuning is opened.
+
+Read [D-098 journal](journal/2026-10-07-d098-independent-d097-review.md) and
+[D-098 checkpoint](experiments/LAB-002-social-news-radar/manifests/d098-independent-d097-review/checkpoint.json).
