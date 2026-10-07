@@ -62,3 +62,8 @@ journal/2026-10-07-d105-rex-d104-review.md -text
 experiments/LAB-002-social-news-radar/S10_CONTRACT_SOURCE_RESOLUTION_D106.md -text
 experiments/LAB-002-social-news-radar/manifests/d106-contract-source-resolution/* -text
 journal/2026-10-07-d106-contract-source-resolution.md -text
+
+experiments/LAB-002-social-news-radar/S10_BROWSER_SCOUT_REPLAN_D107.md -text
+experiments/LAB-002-social-news-radar/browser-scout-plan-d107.json -text
+experiments/LAB-002-social-news-radar/manifests/d107-browser-scout-replan/* -text
+journal/2026-10-07-d107-browser-scout-replan.md -text

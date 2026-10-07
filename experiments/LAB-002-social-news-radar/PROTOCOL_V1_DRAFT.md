@@ -1,440 +1,411 @@
-# LAB-002 Social News Radar — Protocol V1 Draft
+# LAB-002 Browser Scout — Protocol V1 Draft
 
 Date: 2026-10-07 (Asia/Bangkok)
-Checkpoint: D-103 no-oracle News Value amendment
+Checkpoint: D-107 Fly-driven Browser Scout replan
 State: **S10 — LAB_READY**
 Status: **DRAFT / NOT FROZEN / NO S20 TRANSITION**
 
 ## 1. Business hypothesis
 
-On a bounded **causal social replay**, a cheap deterministic
-normalization/clustering/evidence-encoding layer plus a cheap radar should
-substantially reduce downstream LLM/editorial calls while preserving stories
-that deserve investigation.
+The newsroom cannot afford to have an expensive LLM continuously browse and read
+every social item.
 
-The production boundary is binding: no LLM, pretrained semantic embedding, or
-answer-like editorial/News Value score may inspect or score the stream before
-Code/Fly emits its radar decision. Code and Fly must decide from the same cheap
-causal evidence.
+LAB-002 tests whether a cheap controller can operate **before** the LLM:
 
-News Value theory defines hidden development/reference truth and diagnostic
-failure slices; it is not a runtime oracle. D-102 still makes sealed historical
-replay the primary scientific arena; live collection remains
-transport/availability validation.
+> browser/social surface → cheap observations → Code/Fly attention/navigation
+> policy → small ROUTE shortlist → LLM/editor.
 
-Primary hypothesis candidate for V1:
+Primary candidate hypothesis:
+
+> Under the same causal browser observations and the same explicit attention/
+> action budget, a useful cheap scout should preserve newsworthy-story recall
+> while materially reducing downstream LLM work.
+
+Fly remains only if it creates a predeclared non-dominated result versus a strong
+bounded Code policy. A negative Fly result is acceptable.
 
-> At >=95% 30-minute Story Recall, a useful evidence-only radar should reduce
-> downstream Route-All LLM workload by at least 50%. >=70% reduction is the
-> pilot-worthy target.
+## 2. D-107 production boundary
 
-Fly is retained only if it creates a predeclared non-dominated result versus a
-strong bounded Code Radar on identical permitted evidence. A negative Fly result
-is acceptable.
+The browser/HTTP layer is the **body**, not the intelligence.
 
-## 2. Provisional source contract
+Allowed executor responsibilities:
+- authorized session/browser mechanics;
+- navigation and scrolling;
+- DOM or HTTP extraction;
+- stable logical item IDs;
+- deterministic normalization;
+- retries/errors/gap recording;
+- raw first-observed evidence capture.
 
-**D-102 strategy amendment (not frozen): historical-replay-first.**
+Forbidden before ROUTE:
+- LLM classification, summarization or relevance scoring;
+- pretrained semantic embeddings/rerankers;
+- answer-like News Value/impact/importance/authority scores;
+- future outcomes or hidden labels;
+- anti-bot/access-control bypass.
 
-Primary scientific source candidate: **Bluesky Jetstream v2 sealed archive**.
-Live Jetstream remains a source-health/mechanics lane, not the default story-quality dataset.
+News Value theory remains hidden teacher/reference truth only.
+## 3. Source strategy
 
-Proposed scientific source scope:
-- sealed archive snapshot replay over `app.bsky.feed.post` and `app.bsky.feed.repost`;
-- sequence-bounded historical snapshots; no live tail required for a fixed backtest;
-- historical ordering/resume identity = monotonic Jetstream `seq`;
-- historical first-observed causal time = archived `witnessedAt`;
-- `time` / legacy `time_us` is display/provider metadata, not the sole causal clock;
-- local download/replay time is compute-cost evidence only;
-- exact create/update/delete and required account/sync markers are folded causally;
-- no mutable current AppView response is treated as historical evidence;
-- raw historical content stays outside Git; manifests, hashes and deterministic code are committed.
-
-Live source-health evidence remains useful for connection coverage, reconnect/resume,
-and archive-to-live mechanics. D-101 supplies a bounded 1,200-second local health PASS,
-but live intervals are no longer required to contain reference stories.
-
-The first D-102 feasibility dataset is one deterministic recent **fully sealed 48-hour**
-historical window. Its witness-time and sequence bounds must be pinned before semantic
-labels are opened. That window is permanently development-only and can never become locked data.
-
-See `S10_HISTORICAL_REPLAY_PLAN_D102.md` for anti-cherry-pick and causal replay rules.
-
-## 3. Shared cheap topic/cluster construction
-
-The clustering path is shared by every contestant and is not allowed to use an
-LLM, paid embedding, hidden reference label or future information.
-
-### Layer 0 — event folding and exact dedup
+D-107 is **source-adapter-first, not archive-first**.
 
-Maintain current record state by causal commit operation.
-
-Cheap exact keys:
-- native AT URI / repost `subject.uri`;
-- exact normalized-text hash;
-- canonical external URL;
-- quote target URI when present.
+The first POC uses one production-relevant social/community surface selected by:
+- production relevance;
+- permitted/authorized automation;
+- stable observable feed/browser mechanics;
+- first-observed causal capture;
+- reproducibility;
+- experimental cost.
 
-Normalization is deterministic Unicode normalization, case folding where
-appropriate, whitespace collapse, URL canonicalization, and fixed tracking-query
-removal. No semantic model is used.
+The old D-102 requirement to find an exact historical 48-hour archive is no
+longer a prerequisite. D-102 through D-106 remain preserved negative evidence.
 
-### Layer 1 — strong-anchor merge
+The existing $0 acquisition rule remains binding for the initial POC until the
+owner explicitly changes it. If the best production-relevant surface needs paid
+access, return an owner decision instead of changing the scientific question or
+evading controls.
 
-Merge into an existing topic when there is an unambiguous strong anchor:
-1. same native repost/quote target already observed in causal state, with
-   matching locally observed target CID/version; an unobserved or mismatched
-   version provides no decisive target anchor or blind quote context;
-2. same specific-content canonical external URL after a deterministic broad-URL guard;
-3. same informative exact normalized-text hash across accounts after a deterministic minimum-information guard.
+Historical replay may still be used if a source genuinely provides valid
+first-observed immutable history, but it is optional.
 
-D-097 guard values remain development candidates. Root/section/profile/channel/
-tag/index links and generic short text are not decisive anchors. Quote audit
-packets may expose only the target version actually observed before the quoting
-assignment, with pinned event-index/clock provenance.
+## 4. BrowserObservation candidate contract
 
-Strong anchors take precedence over fuzzy text similarity.
+At each decision step, both contestants receive the same bounded causal
+BrowserObservation.
 
-### Layer 2 — bounded lexical fallback
+Candidate fields:
+1. platform/source identifier;
+2. page/view type;
+3. stable logical visible-item IDs;
+4. currently visible raw text or deterministic sparse token representation;
+5. bounded author/source identity;
+6. displayed timestamp and local first-observed receive clocks;
+7. visible engagement/reply/repost/share counts when available;
+8. URLs, hashtags, cashtags and numbers;
+9. quote/reply/thread relationships;
+10. navigation context/history depth;
+11. loading/error/coverage state;
+12. remaining controller budget.
 
-For posts with no decisive strong anchor:
-- tokenize normalized text;
-- remove a frozen stopword/generic-token list;
-- retain hashtags, cashtags, numbers and informative lexical tokens;
-- retrieve candidates only from recent clusters sharing at least two informative
-  tokens or one hashtag/cashtag;
-- choose the best candidate with deterministic weighted Jaccard/token overlap;
-- otherwise create a new cluster.
+The exact schema, sparse dimensions and normalization are **TBD in S10**.
 
-The exact lexical window, candidate limit and merge threshold remain **TBD from
-development-only audit**. No threshold is frozen at D-094.
+No feature may encode hidden editorial truth.
 
-Cluster merges are causal: a merge can affect state from the merge time onward
-but may not retroactively rewrite what a contestant saw earlier.
+## 5. BrowserAction candidate contract
 
-## 4. Shared eligibility and reference boundary
+V1 uses logical actions rather than arbitrary pixel/mouse motor learning.
 
-D-096 rejects the safety of the proposed hard `>=2 accounts / 30 minutes`
-reference filter. D-097 preserves single-source material inside the hidden
-reference universe. `unique_account_count` remains a causal numeric signal;
-it does not define editorial truth or remove potential stories.
+Candidate actions:
+- NEXT_FEED;
+- OPEN_ITEM(item_id);
+- EXPAND_THREAD(item_id);
+- BACK;
+- SKIP(item_id);
+- ROUTE(item_id).
 
-Any bounded business surface must be declared independently of contestant
-output and applied to all paths. Within that surface, single-account activity
-is available to Route-All and radar evaluation. The scoped reference and
-residual discovery audit must be reviewed before freeze. Broad all-stream
-Story Recall cannot be inferred from an enriched screen.
+The executor translates these actions into Playwright/Selenium/HTTP mechanics.
 
-## 5. Shared evidence-only sensory schema
+Arbitrary coordinate clicking, unrestricted browser-agent actions and full
+pixel-to-motor learning are outside V1.
+## 6. Attention/action budget
 
-The old eight temporal fields remain candidate evidence, but D-103 expands
-the contract from an attention-only numeric stream to an **evidence-only sensory
-stream** so the radar itself must learn which stories deserve attention.
+Code and Fly must receive equivalent observations and identical declared budgets.
 
-Candidate causal evidence families per topic/decision bucket:
+Candidate budget dimensions:
+- number of visible items processed;
+- OPEN_ITEM count;
+- thread-expansion count;
+- navigation depth;
+- total browser actions;
+- ROUTE calls;
+- elapsed wall time;
+- CPU/RAM/resource envelope.
 
-1. `original_post_count`
-2. `repost_count`
-3. `unique_account_count`
-4. `unique_external_domain_count`
-5. `novel_anchor_fraction`
-6. `idle_seconds_before_bucket`
-7. `cluster_age_seconds`
-8. `coverage_ok`
-9. deterministic bounded representation of observed source identity
-10. deterministic sparse hashes of normalized observed text tokens, retaining
-    hashtags, cashtags, and numbers
-11. deterministic sparse hashes of observed URL host/path tokens
-12. native repost/quote/anchor structure
+A system cannot win by inspecting materially more of the web.
 
-The exact sparse hashing dimension, normalization, and per-bucket retention
-limits remain **TBD in S10 and must freeze before S20**.
+Budget values remain TBD until mechanics-only development evidence exists.
 
-The encoder must be deterministic, bounded, reproducible, label-independent, and
-causal. It may not use LLMs, pretrained semantic embeddings/rerankers, a
-precomputed News Value/impact/importance/authority/market-relevance score, hidden
-labels, future outcomes, or future hydration.
+## 7. Contestants
 
-Code and Fly receive the identical encoded evidence sequence and may maintain
-their own bounded temporal state.
+### Strong Code Scout
 
-## 6. Contestants
+A strong bounded cheap policy over BrowserObservation and BrowserAction.
 
-### Code Radar
+It may use deterministic/statistical/sparse learned state calibrated on
+development data, but no LLM/semantic oracle.
 
-A strong bounded cheap statistical baseline over the shared evidence-only
-sequence.
+The baseline must be strong enough that a Fly advantage has business meaning.
 
-D-103 reopens the exact Code family because an EWMA/CUSUM-only attention detector
-may be structurally too weak once the task is to infer newsworthiness from
-evidence rather than threshold a prepared score. A candidate family is a
-regularized sparse linear/statistical classifier with bounded temporal/change
-state. Exact family/search budget must freeze in S10.
+### Fly Browser Scout
 
-One declared development calibration cycle, then freeze.
+A Fly/Fly-inspired attention/navigation controller over the identical interface.
 
-### Fly Radar
+Candidate biological-fit behaviors:
+- habituation to repetitive stimulation;
+- re-novelty after quiet periods;
+- temporal integration/state;
+- fixed attention allocation;
+- active exploration under bounded actions.
 
-A Fly/Fly-inspired habituation/re-novelty temporal controller over exactly the
-same encoded causal evidence.
+A5 may inform mechanism design only. Its thresholds, scheduler and results do not
+transfer.
 
-A5 may inform mechanism design, but A5 thresholds, scheduler, arena and gates do
-not transfer. Fly receives no semantic answer channel unavailable to Code.
+### References
 
-One declared development calibration cycle, then freeze.
+ROUTE_ALL_VISIBLE is the primary downstream-workload reference.
 
-### Code+Fly
+An EXPLORE_ALL_WITHIN_BUDGET mechanics reference may be retained if useful.
 
-**Current V1 recommendation: omit it.**
+Code+Fly is omitted from initial V1 unless development evidence later justifies a
+simple deterministic rule that is frozen before locked evaluation.
 
-Reason: the smallest POC can answer whether Fly itself adds a useful point beyond
-Code without introducing a two-threshold hybrid search. If development evidence
-creates a compelling deterministic hybrid rule, it must be explicitly added and
-frozen before S20; otherwise it belongs to a later protocol.
+## 8. Staged experiment
 
-Route-All -> LLM is a workload/cost reference, not a contestant.
+### Stage 0 — Environment feasibility
 
-There is no D-103 contestant variant that receives a precomputed News Value or
-value cue. That would not represent the intended product.
+Prove one real production-relevant browser/social surface can produce:
+- deterministic observations;
+- stable logical item IDs;
+- bounded logical actions;
+- first-observed append-only evidence;
+- deterministic replay;
+- no LLM/embedding.
 
-## 7. Hidden editorial / News Value reference
+No editorial labels or contestant tuning.
 
-Reference judges never see contestant scores, routes or thresholds.
+### Stage 1 — Attention selection
 
-D-097 supersedes the D-094 all-active-cluster reference proposal with
-the bounded all-member social surface in `S10_REFERENCE_DESIGN_D097.md`.
-Every original causal card in a predeclared issuer DID/domain surface is
-reviewed, including single-account and no-link issuer posts. Predicted clusters
-never select reference positives. A fixed wider-stream residual sample is a
-card-level discovery diagnostic; it does not estimate a unique-story denominator.
-The actual issuer roster, volumes and durations remain unresolved development
-choices and must be pinned before labels or locked acquisition. Proposed labels:
+Code and Fly consume the same recorded feed observations with equal budgets.
 
-- **ROUTE** — a specific new observable trader-relevant event/claim with a concrete subject and new fact/change/allegation now merits immediate investigation; general opinion/commentary/analysis of an already-known topic alone does not qualify;
-- **WATCH** — plausible/interesting but not yet worth an LLM/editor call;
-- **IGNORE** — chatter, spam, generic opinion, repetition, or non-event;
-- **UNCERTAIN** — the evidence is insufficient for a reliable editorial label.
+Primary controller decisions are SKIP/ROUTE and, if justified, a bounded OPEN.
 
-D-103 uses News Value theory on this hidden teacher/evaluator side. Judges may
-tag reasons such as concrete new fact/change/allegation, trader/market
-consequence or materiality, magnitude/scale, novelty, timeliness,
-prominence/relevance, and evidence/source credibility.
+If strong Code dominates Fly here, Fly does not earn a more complex browser
+navigation stage.
+### Stage 2 — Active navigation
 
-These reason tags and the final labels are hidden reference truth. They are
-**never contestant features and are never converted into a pre-radar News Value
-score**.
+Only after Stage 1 continuation, add bounded OPEN_ITEM / EXPAND_THREAD / BACK /
+NEXT_FEED behavior.
 
-Judging procedure proposal:
-1. two independent blind passes on the same causal snapshot sequence;
-2. disagreements are adjudicated without contestant output;
-3. causal cards describing the same specific underlying event receive a hidden
-   `reference_story_id`;
-4. the earliest causal snapshot adjudicated ROUTE becomes
-   `reference_route_time`;
-5. later authoritative information may validate truth if the frozen rubric
-   permits it, but may not move the causal earliest-route decision backward or
-   alter evidence available to contestants.
+Fairness requires both policies to face the same causal world. Before S20, the
+protocol must define a reproducible branchable environment or equivalent
+mechanism.
 
-UNCERTAIN is reported separately and excluded from the primary ROUTE/non-ROUTE
-denominator unless the final frozen protocol says otherwise.
+Do not compare policies on different live-news worlds.
 
-## 8. Decision cadence and Route-All reference
+### Stage 3 — Multi-source scout
 
-A decision unit is a cluster with new activity in a local monotonic 5-minute
-bucket inside the declared shared business surface. Account count alone cannot
-exclude a unit. All shared causal units form the pre-output waste sampling
-frame; samples have known inclusion probabilities and later join escalation
-multiplicity. The D-097 implementation's two-account counts are historical
-diagnostics, not the reference or future shared eligibility contract.
+Only after Stage 2 creates useful business value may multiple social source
+adapters be added.
 
-Route-All creates one downstream call for every such decision unit.
+One-source POC is sufficient for V1.
 
-A radar creates one downstream call for every escalation it emits. Repeated
-escalations count as repeated workload; there is no post-hoc cooldown that hides
-burstiness.
+## 9. Prospective evidence and replay
 
-This preserves the A5 lesson that transient request bursts are real cost even if
-stable false-alert rate is low.
+Primary evidence is prospectively captured BrowserObservation episodes.
 
-## 9. Downstream payload for workload/token accounting
+Each episode should retain:
+- append-only local observation sequence;
+- UTC and monotonic local receive clocks;
+- native source IDs/timestamps when supplied;
+- observation payload or deterministic representation;
+- state/action transitions;
+- errors/gaps/retries;
+- integrity hashes/manifests.
 
-Both Route-All and radar escalations use the same deterministic payload contract:
+Development and locked episodes are disjoint.
 
-- cluster id and current numeric signal;
-- up to the 10 most recent distinct original-post texts in causal order;
-- each text truncated deterministically to 400 Unicode characters;
-- canonical external URLs associated with those posts;
-- deterministic JSON serialization.
+Development episodes may be replayed repeatedly.
 
-No LLM needs to be called to measure payload cost.
+Locked episode boundaries must be declared before labels/outcomes and may not be
+extended, replaced or cherry-picked after results are seen.
 
-Proposed token metric: count the serialized payload with one pinned free/open
-local tokenizer (candidate: `o200k_base`) and sum tokens across calls.
-The tokenizer package/version must be pinned before Protocol V1 freeze.
+The D-102 48-hour historical duration is not binding under D-107. Locked duration
+must later be frozen from development evidence and power/supply requirements.
 
-## 10. Primary metrics
+## 10. Shared evidence preprocessing
 
-### Story Recall 30m
+Cheap deterministic preprocessing may include:
+- whitespace/Unicode normalization;
+- exact duplicate/repost identity;
+- URL canonicalization;
+- bounded lexical/token hashing;
+- native thread/reply/quote relationships;
+- deterministic item/session IDs.
 
-Let `reference_route_time(s)` be the earliest ROUTE time for hidden story
-`s`.
+No LLM or pretrained semantic embedding may perform topic discovery or
+newsworthiness scoring.
 
-A story is recalled if any matching cluster is escalated no later than
-`reference_route_time(s) + 30 minutes`.
+Clustering is optional where the browser environment already exposes a stable
+thread/topic unit. If clustering is used, it is shared and must be audited
+separately from controller quality.
+## 11. Hidden editorial / News Value reference
 
-`Story Recall 30m = recalled ROUTE stories / all reference ROUTE stories`.
+Reference judges never see contestant scores/actions.
 
-Also report the recall/workload curve at target recall levels 90%, 95% and 98%.
+Candidate labels:
+- ROUTE — enough causal evidence exists now to justify expensive investigation;
+- WATCH — interesting but not yet worth the expensive call;
+- IGNORE — noise/repetition/low-value activity;
+- UNCERTAIN — insufficient evidence for reliable judgment.
+
+Hidden reason tags may include:
+- concrete new fact/change/allegation;
+- trader/market consequence/materiality;
+- magnitude/scale;
+- novelty;
+- timeliness;
+- prominence/relevance;
+- evidence/source credibility.
+
+For browser navigation, reference construction must also identify:
+- reference_story_id;
+- earliest causal state/time where ROUTE became justified;
+- item/browser state containing the decisive evidence.
+
+No reference label or reason tag becomes a controller input.
+
+## 12. Primary metrics
+
+### Newsworthy Story Recall
+
+Fraction of hidden ROUTE stories surfaced within the frozen deadline.
+
+Candidate reporting points remain 90%, 95% and 98% recall.
 
 ### LLM Workload Rate
 
-`radar downstream calls / Route-All downstream calls`
-over the same eligible decision units.
+Controller ROUTE calls / ROUTE_ALL_VISIBLE downstream calls.
 
 ### LLM Workload Reduction
 
-`1 - LLM Workload Rate`.
+1 - LLM Workload Rate.
 
 ### Downstream Token Reduction
 
-`1 - radar payload tokens / Route-All payload tokens`
-under the identical frozen payload/tokenizer contract.
+Projected/serialized downstream payload tokens versus ROUTE_ALL_VISIBLE under one
+frozen payload/tokenizer contract.
 
 ### Time-to-Route
 
-Report both:
-- first observed story signal -> first radar escalation;
-- `reference_route_time` -> first radar escalation.
-
-Report median, p90 and the fraction routed within 5/15/30 minutes.
+Report first observed relevant evidence → first ROUTE, with median, p90 and
+deadline fractions.
 
 ### Waste / false escalation
 
-Count an escalation as waste when its causal reference state at that decision
-time is WATCH or IGNORE.
+WATCH/IGNORE escalations at the causal decision point.
 
-Report UNCERTAIN separately.
+UNCERTAIN remains separate.
+## 13. Browser-attention metrics
 
-Repeated escalations for the same story are also reported separately as repeat
-burden.
+Add:
+- Attention Inspection Rate;
+- Useful Attention Yield;
+- Actions per ROUTE story;
+- opens/thread expansions per ROUTE story;
+- navigation depth;
+- repeated inspection burden;
+- action-budget violations;
+- browser actions/minute;
+- high-attention/low-news-value false excitement;
+- low-attention/high-news-value capture.
 
-## 11. Secondary metrics
+Resource cost includes:
+- browser executor;
+- preprocessing/evidence encoder;
+- controller;
+- downstream LLM workload.
 
-- precision / false escalation rate;
-- p95 downstream calls/minute and max calls/5 minutes;
-- repeated calls per story;
-- clustering coverage;
-- blinded cluster pair precision;
-- reference-story fragmentation across clusters;
-- exact/repost leakage;
-- missed-story taxonomy;
-- preprocessing + radar CPU time;
-- preprocessing + radar wall time;
-- peak RSS / structural state size;
-- observations processed per second;
-- Code/Fly overlap and unique useful catches;
-- high-attention / low-news-value suppression on predeclared attention strata;
-- low-attention ROUTE recall/time-to-route on predeclared attention strata;
-- missed-story taxonomy by hidden News Value reason.
+Do not count Fly core cost while hiding browser automation overhead.
 
-The News Value slices are diagnostics on the same production-like run, not
-answer-assisted contestants. Exact attention strata/quantiles must be frozen
-before locked outcomes.
+## 14. Continue / stop candidate gates
 
-Cost accounting includes shared preprocessing plus radar cost plus projected
-downstream workload. Fly core cost alone is not sufficient.
+These remain **proposals, not frozen**.
 
-## 12. Proposed numeric S10/S80 gates
+Primary useful-radar references:
+- >=95% Story Recall at the selected operating point;
+- >=50% LLM workload reduction = continue-worthy;
+- >=70% = pilot-worthy.
 
-These are **proposals, not frozen at D-094**.
+Fly continuation versus Code retains the D-103 spirit:
+- workload advantage at matched recall; or
+- recall advantage at matched workload; or
+- meaningful latency/attention-efficiency advantage without material recall/
+  workload regression.
 
-### Source/cluster gate before S20
+Exact browser-action thresholds must be proposed from Stage-0/Stage-1 development
+evidence before S20.
 
-Stay in S10 unless development-only evidence shows:
-- public historical archive access and separate live health access both satisfy the $0/no-paid-trial rule;
-- collector connected-time coverage >=99% in the bounded shakedown;
-- reconnect/folding is reproducible and does not create unresolved gaps;
-- blinded same-topic pair precision >=0.90;
-- reference-story fragmentation rate <=0.20;
-- the reference-eligible volume is small enough to blind-adjudicate completely.
+If Code dominates Fly at Stage 1 on quality, latency, action use and resource cost,
+retire Fly from this role.
 
-If clustering fails these gates, repair the cheap clustering design in S10 rather
-than interpreting radar results.
+## 15. Dev / locked discipline
 
-### Radar continuation gate
+Any observation episode used to choose:
+- source adapter mechanics;
+- observation schema;
+- action vocabulary;
+- preprocessing;
+- Code family/parameters;
+- Fly mapping/parameters;
+- budgets;
+- reference rubric
 
-At the locked 95% recall operating point:
-- **continue-worthy:** Workload Reduction >=50%;
-- **pilot-worthy:** Workload Reduction >=70%;
-- **kill/redesign radar path:** no contestant reaches 50% workload reduction at
-  >=95% Story Recall 30m.
+is development-only forever.
 
-A decisive locked result should contain at least 30 reference ROUTE story IDs.
-If fewer exist, the result is underpowered/inconclusive rather than silently
-extending or selecting the holdout after labels are seen.
+Locked episodes must be prospectively declared, disjoint and unseen for tuning.
 
-### Fly continuation gate versus Code
+If locked story supply is underpowered, report INCONCLUSIVE. Do not extend or
+replace after outcomes are known.
+## 16. D-107 supersession record
 
-Retain a Fly role only if at least one predeclared condition holds on locked data:
-- at 95% recall, Fly reduces workload by >=5 percentage points versus Code; or
-- at matched workload, Fly improves Story Recall by >=2 percentage points; or
-- Fly improves median Time-to-Route by >=20% while recall is no worse by more
-  than 1 percentage point and workload no worse by more than 5 percentage points.
+For the active LAB-002 path, D-107 supersedes:
+- D-102 historical-replay-first as mandatory strategy;
+- the perfect historical 48h archive prerequisite;
+- the prepared-stream-only radar framing.
 
-If Code weakly dominates Fly at all 90/95/98 recall operating points and is no
-worse in latency/resource cost, retire Fly from this role.
+D-102 through D-106 remain historical evidence explaining why that route was
+abandoned.
 
-## 13. Historical development / locked window discipline
+D-103 no-oracle News Value policy remains fully binding.
 
-D-102 removes the assumption that the scientific split must be prospective.
-
-S10 first opens one deterministic recent fully sealed 48-hour historical window for
-**development feasibility only**. It is used for archive mechanics, reference-supply sizing,
-clustering/reference quality and workload measurement, and is permanently contaminated for
-future locked use once opened.
-
-Before S20, Protocol V1 must freeze a deterministic rule for **disjoint sealed historical
-development and locked windows**. Sequence/time bounds for locked data are pinned before
-locked labels or contestant outcomes are opened. No interval used to tune clustering,
-reference rules, Code or Fly may later become locked evaluation data.
-
-Durations remain **not frozen**. If a frozen locked interval later contains too few ROUTE
-stories, the result is underpowered/inconclusive; do not extend or replace it after outcomes.
-
-## 14. What the 2026 short probe established
-
-The live source mechanics work and native repost activity is substantial.
-
-A 20.008-second posts+reposts probe observed 1,353 messages, including 743 post
-commits and 601 repost commits. A deliberately basic lexical-only feasibility
-cluster on 277 English creates produced 272 clusters and only three multi-post
-clusters.
-
-Therefore:
-- Bluesky is credible enough for continued S10 work;
-- repost target URI must be a first-class strong anchor/signal;
-- lexical-only clustering is not ready to freeze;
-- no Code/Fly benchmark should start yet.
-
-## 15. Remaining freeze checklist
+## 17. Remaining S10 freeze checklist
 
 Before S10 -> S20:
-- [x] bounded live source-health/continuity mechanics demonstrated through D-101;
-- [ ] validate/pin Jetstream v2 sealed-archive snapshot access and historical causal clock;
-- [ ] pin one deterministic recent-48h development-only historical feasibility window before labels;
-- [ ] freeze exact canonical URL rules;
-- [ ] freeze lexical candidate window/threshold;
-- [ ] blind dev cluster-quality audit passes;
-- [ ] verify two-account eligibility does not hide material single-source stories;
-- [ ] freeze deterministic disjoint historical development/locked window rule and durations;
-- [ ] freeze the no-oracle pre-radar contract and evidence-only encoder dimension/resource bounds;
-- [ ] freeze News Value judge rubric/reason taxonomy; confirm none are contestant inputs;
-- [ ] freeze strong cheap Code contestant family/search budget on the shared evidence;
-- [ ] freeze Fly mapping/search budget on the identical shared evidence;
-- [ ] decide whether hybrid is omitted or explicitly frozen;
-- [ ] freeze judge rubric/adjudication and UNCERTAIN handling;
-- [ ] pin downstream tokenizer/package version;
+- [ ] select one production-relevant permitted browser/social POC surface;
+- [ ] prove Stage-0 browser mechanics and deterministic observation replay;
+- [ ] freeze BrowserObservation schema and dimensional/resource bounds;
+- [ ] freeze BrowserAction vocabulary;
+- [ ] freeze equal Code/Fly attention/action budgets;
+- [ ] freeze prospective development/locked episode rule and duration;
+- [ ] freeze shared cheap preprocessing/thread/topic semantics;
+- [ ] freeze strong Code policy family/search budget;
+- [ ] freeze Fly mapping/search budget;
+- [ ] freeze hidden News Value rubric/adjudication;
+- [ ] freeze downstream payload/tokenizer;
 - [ ] owner accepts numeric continue/pilot/kill gates;
 - [ ] write Protocol V1 freeze manifest.
 
-Until every box is resolved, state remains **S10 — LAB_READY**.
+Until all required items are resolved, remain **S10 — LAB_READY**.
+
+## 18. Exact next block — D-108
+
+Do not implement/tune Code or Fly.
+
+D-108 is Browser Environment Feasibility:
+
+1. Review at most three production-relevant social/browser surfaces for
+   permitted automation, feed observability, cost and stable item extraction.
+2. Select one smallest credible POC source.
+3. Define versioned BrowserObservation and BrowserAction schemas.
+4. Define preliminary equal attention/action budgets and mechanics invariants.
+5. Build a tiny mechanics-only adapter proof:
+   - read one bounded feed view;
+   - emit stable logical IDs and causal observations;
+   - execute a minimal logical action set;
+   - record append-only first-observed observations;
+   - replay the tape deterministically.
+6. Measure mechanics cost, wall time, data volume, gaps/errors and reproducibility.
+7. Return for independent review before controller calibration.
+
+No labels, benchmark, Code/Fly tuning, multi-source expansion, arbitrary pixel/
+mouse learning, Protocol freeze, S20 or A5 retuning in D-108.

@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-107",
+  "date": "2026-10-07",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "base_commit": "27787f123ed2e191ce80e5f96c3820439a1c38fa",
+  "state_before": "S10",
+  "state_after": "S10",
+  "state": "LAB_READY",
+  "protocol_frozen": false,
+  "s20_opened": false,
+  "code_fly_started": false,
+  "locked_evaluation_started": false,
+  "runtime_code_changed": false,
+  "strategy": "FLY_DRIVEN_BROWSER_SCOUT",
+  "owner_approved_replan": true,
+  "active_product_boundary": "browser automation is mechanics/body; Code/Fly is attention-navigation policy; LLM begins only after ROUTE",
+  "d102_historical_replay_required": false,
+  "d103_no_oracle_binding": true,
+  "old_48h_historical_requirement_binding": false,
+  "d102_to_d106_preserved_as_evidence": true,
+  "next_decision_id": "D-108",
+  "next_block": {
+    "name": "Browser Environment Feasibility",
+    "scope": [
+      "review at most three production-relevant social/browser surfaces",
+      "select one smallest credible POC source",
+      "define BrowserObservation and BrowserAction schemas",
+      "define preliminary equal attention/action budgets and mechanics invariants",
+      "build one tiny mechanics-only adapter proof",
+      "record first-observed append-only observation tape",
+      "prove deterministic replay",
+      "measure mechanics/resource/gap/reproducibility evidence",
+      "return for independent review"
+    ],
+    "forbidden": [
+      "semantic labels",
+      "Code tuning",
+      "Fly tuning",
+      "benchmark",
+      "multi-source expansion",
+      "arbitrary pixel/mouse learning",
+      "Protocol V1 freeze",
+      "S20 transition",
+      "A5 retuning"
+    ]
+  },
+  "verification": {
+    "json_validation": "PASS",
+    "git_diff_check": "PASS",
+    "social_radar_tests": "89 passed, 11 subtests passed",
+    "implementation_code_changed": false,
+    "labels_opened": false,
+    "browser_capture_started": false
+  },
+  "artifact_pins": [
+    {
+      "path": ".gitattributes",
+      "bytes": 4061,
+      "sha256": "2e8a517c5cdbff8609831088b10f7019b21acd70cf7e112b4c19daed278cf6ce"
+    },
+    {
+      "path": "DECISIONS.md",
+      "bytes": 208842,
+      "sha256": "50b92a79def0df5dc0411a0a261766e1ec4f7ce4517c05287015b14f7eb632bc"
+    },
+    {
+      "path": "ROADMAP.md",
+      "bytes": 23899,
+      "sha256": "89eb288daaf1f6f6c2cd61af5b92c24cd0fe46a2efafc9f5a71c81cf3512e146"
+    },
+    {
+      "path": "current_state.md",
+      "bytes": 5335,
+      "sha256": "342c976cb3ca1037de7c8e571e6424d748e7d23456e4d6671e04ae7642fc4a13"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/PROTOCOL_V1_DRAFT.md",
+      "bytes": 13286,
+      "sha256": "b5344215582893e60895b47ccc01e400d6fef8f88ff04354842e0aaf31591bd9"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/protocol-v1-draft.json",
+      "bytes": 6205,
+      "sha256": "10da10a81cea5c42c21a4bb5c095272a18b2bcc4a68769ec2199867e2c56e78d"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/S10_PLAN_V0.md",
+      "bytes": 11883,
+      "sha256": "3a0bd1be8f1a62d95099643f464c0a8372c6367e3fddce07d3508d76876b3b55"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/S10_BROWSER_SCOUT_REPLAN_D107.md",
+      "bytes": 12968,
+      "sha256": "02c59da2b175adb13c7317d76b4320117f348ea98bd0ea530b14ca215b69ded2"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/browser-scout-plan-d107.json",
+      "bytes": 5225,
+      "sha256": "41dc44a1aaf3d558fdd6a3013cdc90152909293ffcf28ea2ebde42d859a6c03f"
+    },
+    {
+      "path": "journal/2026-10-07-d107-browser-scout-replan.md",
+      "bytes": 4308,
+      "sha256": "007356408fdd0d9f7126e8e90ff4314e5017f972bca059181ea6a4a926b99f59"
+    }
+  ]
+}

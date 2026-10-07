@@ -1,104 +1,101 @@
 {
-  "bucket_minutes": 5,
-  "cluster_candidate": {
-    "lexical_method": "bounded deterministic candidate retrieval plus weighted Jaccard",
-    "lexical_threshold": null,
-    "lexical_window": null,
-    "status": "REQUIRES_DEV_AUDIT",
-    "strong_anchors": [
-      "already observed native repost/quote target URI and matching target CID/version",
-      "informative exact normalized-text hash after information guard",
-      "specific-content canonical external URL after broad-URL guard"
-    ],
-    "weak_anchors": [
-      "hashtag",
-      "cashtag",
-      "informative lexical token"
-    ]
-  },
-  "contestants_candidate": {
-    "code": "strong bounded cheap sparse statistical/linear family with bounded temporal/change state; exact family TBD in S10",
-    "fly": "Fly/Fly-inspired habituation/re-novelty controller over identical evidence-only sensory stream",
-    "hybrid": "OMIT_V1_RECOMMENDED_UNLESS_FROZEN_BEFORE_S20",
-    "route_all_llm": "workload reference only"
-  },
-  "d094_probe": {
-    "duration_seconds": 20.008,
-    "english_post_creates": 277,
-    "exact_text_duplicates": 8,
-    "external_url_posts": 56,
-    "hashtag_mentions": 104,
-    "interpretation": "mechanics feasibility only; lexical-only clustering not ready to freeze",
-    "largest_cluster": 4,
-    "lexical_clusters": 272,
-    "messages": 1353,
-    "multi_post_clusters": 3,
-    "post_commits": 743,
-    "posts_in_multi_post_clusters": 8,
-    "repost_commits": 601
-  },
+  "schema_version": 1,
   "date": "2026-10-07",
-  "decision": "D-094_AMENDED_D097_AMENDED_D102_AMENDED_D103_NO_ORACLE_NEWS_VALUE",
+  "timezone": "Asia/Bangkok",
   "experiment_id": "LAB-002-social-news-radar",
-  "historical_window_candidate": {
-    "locked_rule": "must be deterministic and disjoint from all development-used windows; pin bounds before locked labels/outcomes",
-    "s10_feasibility_hours": 48,
-    "selection": "latest fully sealed recent window pinned before labels",
-    "status": "DEVELOPMENT_ONLY_NOT_FROZEN"
-  },
-  "numeric_gates_candidate": {
-    "cluster_pair_precision_min": 0.9,
-    "collector_connected_fraction_min": 0.99,
-    "continue_story_recall_30m_min": 0.95,
-    "continue_workload_reduction_min": 0.5,
-    "decisive_locked_route_story_count_min": 30,
-    "fly_median_latency_improvement_fraction": 0.2,
-    "fly_recall_advantage_pp_at_matched_workload": 2,
-    "fly_workload_advantage_pp_at_95_recall": 5,
-    "pilot_workload_reduction_min": 0.7,
-    "story_fragmentation_max": 0.2
-  },
-  "primary_metrics_candidate": [
-    "Story Recall 30m",
-    "LLM Workload Rate",
-    "LLM Workload Reduction",
-    "Downstream Token Reduction",
-    "Time-to-Route",
-    "Waste / false escalation"
-  ],
-  "secondary_diagnostics_candidate": [
-    "high-attention low-news-value suppression on predeclared attention strata",
-    "low-attention ROUTE recall/time-to-route on predeclared attention strata",
-    "missed-story taxonomy by hidden News Value reason"
-  ],
-  "pre_radar_contract": {
-    "answer_like_editorial_scores_allowed": false,
-    "future_or_hidden_labels_allowed": false,
-    "llm_or_semantic_api_allowed": false,
-    "pretrained_semantic_embedding_allowed": false,
-    "shared_input_rule": "Code and Fly receive identical bounded deterministic causal evidence-only encoding"
-  },
+  "decision": "D107_FLY_DRIVEN_BROWSER_SCOUT_REPLAN",
+  "state": "LAB_READY",
+  "state_id": "S10",
   "protocol_status": "DRAFT_NOT_FROZEN",
-  "reference_design_candidate": {
-    "actual_review_hours": null,
-    "cohort_manifest": "UNRESOLVED_NOT_FROZEN",
-    "document": "S10_REFERENCE_DESIGN_D097.md",
-    "identity": "hidden semantic specific-event descriptor independent of predicted clusters",
-    "primary": "all-member causal original cards in predeclared issuer DID/domain surface, including singles",
-    "news_value_reasons": [
-      "concrete_new_fact_change_allegation",
-      "trader_market_consequence_materiality",
-      "magnitude_scale",
-      "novelty",
-      "timeliness",
-      "prominence_relevance",
-      "evidence_source_credibility"
+  "business_hypothesis": "A cheap Code/Fly attention-navigation controller can operate a real social/browser environment before the LLM, preserving newsworthy-story recall while reducing downstream LLM workload.",
+  "production_boundary": {
+    "browser_executor": "mechanics only",
+    "controller": "Code or Fly attention/navigation policy",
+    "llm_before_route_allowed": false,
+    "pretrained_semantic_embedding_allowed": false,
+    "answer_like_news_value_score_allowed": false,
+    "anti_bot_or_access_control_evasion_allowed": false
+  },
+  "strategy": {
+    "name": "FLY_DRIVEN_BROWSER_SCOUT",
+    "source_adapter_first": true,
+    "historical_replay_required": false,
+    "prospective_first_observed_primary": true,
+    "d102_historical_48h_requirement_binding": false,
+    "d103_no_oracle_binding": true
+  },
+  "source_policy_candidate": {
+    "first_poc_sources": 1,
+    "selection_factors": [
+      "production relevance",
+      "permitted automation",
+      "stable feed/browser surface",
+      "causal first-observed capture",
+      "reproducibility",
+      "experimental cost"
     ],
-    "news_value_role": "hidden teacher/evaluator metadata only; never contestant input or pre-radar score",
-    "residual": "fixed wider-stream card sample; discovery diagnostic only",
-    "route_time": "earliest adjudicated ROUTE historical causal snapshot using witnessedAt/seq semantics",
-    "unique_story_volume": null,
-    "waste": "fixed sample of all shared causal decision units before contestant outputs"
+    "initial_cost_rule": "$0 until owner amendment",
+    "paid_or_restricted_source_handling": "return owner decision; do not evade controls or silently change the scientific question"
+  },
+  "browser_observation_candidate": [
+    "platform",
+    "view_type",
+    "stable_visible_item_ids",
+    "visible_text_or_sparse_tokens",
+    "bounded_author_source_identity",
+    "displayed_timestamp",
+    "local_receive_utc_monotonic",
+    "visible_engagement_reply_repost_share_counts",
+    "urls_hashtags_cashtags_numbers",
+    "quote_reply_thread_structure",
+    "navigation_context_depth",
+    "coverage_error_loading_state",
+    "budget_remaining"
+  ],
+  "browser_action_candidate": [
+    "NEXT_FEED",
+    "OPEN_ITEM(item_id)",
+    "EXPAND_THREAD(item_id)",
+    "BACK",
+    "SKIP(item_id)",
+    "ROUTE(item_id)"
+  ],
+  "v1_forbidden_actions": [
+    "arbitrary coordinate clicking",
+    "unrestricted free-form browser agent actions",
+    "full pixel-to-motor learning"
+  ],
+  "attention_budget_candidate": [
+    "visible_items_processed",
+    "open_item_count",
+    "thread_expansion_count",
+    "navigation_depth",
+    "total_browser_actions",
+    "route_calls",
+    "wall_time",
+    "cpu_ram_resource_envelope"
+  ],
+  "contestants_candidate": {
+    "code": "strong bounded cheap policy on identical BrowserObservation/BrowserAction interface",
+    "fly": "Fly/Fly-inspired habituation/re-novelty attention-navigation policy on identical interface",
+    "route_all_visible": "primary workload reference",
+    "hybrid": "omit initially unless later development evidence justifies a frozen deterministic rule"
+  },
+  "stages": {
+    "stage0": "browser mechanics and environment feasibility; no labels or controller tuning",
+    "stage1": "attention selection on identical recorded feed observations",
+    "stage2": "bounded active navigation after Stage 1 continuation",
+    "stage3": "multi-source autonomous scout only after Stage 2 business value"
+  },
+  "evidence_candidate": {
+    "mode": "prospective first-observed BrowserObservation episodes",
+    "append_only_local_sequence": true,
+    "receive_clocks": ["utc", "monotonic"],
+    "native_source_metadata_when_available": true,
+    "state_action_transitions": true,
+    "errors_gaps_retries": true,
+    "development_locked_disjoint": true,
+    "locked_boundaries_predeclared": true
   },
   "reference_labels_candidate": [
     "ROUTE",
@@ -106,68 +103,63 @@
     "IGNORE",
     "UNCERTAIN"
   ],
+  "news_value_role": "hidden teacher/reference and diagnostics only; never controller input",
+  "primary_metrics_candidate": [
+    "Newsworthy Story Recall",
+    "LLM Workload Rate",
+    "LLM Workload Reduction",
+    "Downstream Token Reduction",
+    "Time-to-Route",
+    "Waste / false escalation"
+  ],
+  "browser_metrics_candidate": [
+    "Attention Inspection Rate",
+    "Useful Attention Yield",
+    "Actions per ROUTE story",
+    "opens/thread expansions per ROUTE story",
+    "navigation depth",
+    "repeated inspection burden",
+    "action-budget violations",
+    "browser actions per minute",
+    "high-attention low-news-value false excitement",
+    "low-attention high-news-value capture"
+  ],
+  "numeric_gates_candidate": {
+    "story_recall_target": 0.95,
+    "continue_workload_reduction_min": 0.5,
+    "pilot_workload_reduction_min": 0.7,
+    "browser_action_gates": "TBD_FROM_STAGE0_STAGE1_DEVELOPMENT"
+  },
   "remaining_before_s20": [
-    "measure pair precision and reference-story fragmentation/coverage jointly on new historical development data",
-    "freeze deterministic disjoint historical development/locked window rule and durations",
-    "pin deterministic recent 48h development-only historical feasibility window before labels",
-    "validate and pin Jetstream v2 sealed-archive snapshot access and witnessedAt causal clock",
-    "freeze canonical URL rules",
-    "freeze lexical candidate window and merge threshold",
-    "blind dev cluster-quality audit",
-    "review complete bounded reference discovery and preserve single-source material",
-    "freeze no-oracle pre-radar contract and bounded evidence-only encoder",
-    "freeze strong cheap Code family/search budget on the shared evidence",
-    "freeze Fly mapping/search budget on identical shared evidence",
-    "decide hybrid",
-    "freeze News Value judge rubric/reason taxonomy, adjudication and UNCERTAIN handling",
-    "pin downstream tokenizer",
-    "owner accepts numeric gates",
+    "select one production-relevant permitted browser/social POC surface",
+    "prove Stage-0 browser mechanics and deterministic observation replay",
+    "freeze BrowserObservation schema and resource bounds",
+    "freeze BrowserAction vocabulary",
+    "freeze equal attention/action budgets",
+    "freeze prospective development/locked episode rule and duration",
+    "freeze shared cheap preprocessing/thread/topic semantics",
+    "freeze strong Code policy family/search budget",
+    "freeze Fly mapping/search budget",
+    "freeze hidden News Value rubric/adjudication",
+    "freeze downstream payload/tokenizer",
+    "owner accepts numeric continue/pilot/kill gates",
     "write Protocol V1 freeze manifest"
   ],
-  "report_recall_targets": [
-    0.9,
-    0.95,
-    0.98
-  ],
-  "schema_version": 1,
-  "shared_eligibility_candidate": {
-    "distinct_accounts_hard_reference_filter": null,
-    "scope": "bounded contestant-independent business surface; single-source material preserved",
-    "unique_account_count": "numeric attention signal only; not editorial truth",
-    "window_minutes": 30
-  },
-  "signal_schema_candidate": [
-    "original_post_count",
-    "repost_count",
-    "unique_account_count",
-    "unique_external_domain_count",
-    "novel_anchor_fraction",
-    "idle_seconds_before_bucket",
-    "cluster_age_seconds",
-    "coverage_ok",
-    "bounded_observed_source_identity_representation",
-    "sparse_hash_normalized_observed_text_tokens_including_hashtags_cashtags_numbers",
-    "sparse_hash_observed_url_host_path_tokens",
-    "native_repost_quote_anchor_structure"
-  ],
-  "source_candidate": {
-    "archive_access": "SEALED_SEQUENCE_BOUNDED_SNAPSHOT",
-    "collections": [
-      "app.bsky.feed.post",
-      "app.bsky.feed.repost"
-    ],
-    "event_clock": "witnessedAt",
-    "historical_order": "seq",
-    "live_role": "SOURCE_HEALTH_AND_TRANSPORT_MECHANICS",
-    "local_replay_clock": "compute performance only",
-    "mutable_historical_snapshot_as_causal": false,
-    "name": "Bluesky Jetstream v2 sealed archive",
-    "provider_metadata_clock": "time/time_us metadata only",
-    "public_access_verification": "REQUIRED_BEFORE_FREEZE",
-    "required_cost_usd": 0,
-    "status": "PROVISIONAL_S10_HISTORICAL_SCIENTIFIC_SOURCE"
-  },
-  "state": "LAB_READY",
-  "state_id": "S10",
-  "timezone": "Asia/Bangkok"
+  "exact_next_block": {
+    "decision_id": "D-108",
+    "name": "Browser Environment Feasibility",
+    "code_fly_tuning_allowed": false,
+    "semantic_labels_allowed": false,
+    "steps": [
+      "review at most three production-relevant social/browser surfaces",
+      "select one smallest credible POC source",
+      "define versioned BrowserObservation and BrowserAction schemas",
+      "define equal preliminary attention/action budgets and mechanics invariants",
+      "build one tiny mechanics-only adapter proof",
+      "record append-only first-observed observation tape",
+      "prove deterministic replay",
+      "measure mechanics cost/wall/data/gaps/reproducibility",
+      "return for independent review"
+    ]
+  }
 }

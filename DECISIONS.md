@@ -1844,3 +1844,61 @@ source evidence; an explicit strategy decision before any acquisition.
 Read experiments/LAB-002-social-news-radar/S10_CONTRACT_SOURCE_RESOLUTION_D106.md,
 manifests/d106-contract-source-resolution/checkpoint.json under that experiment,
 and journal/2026-10-07-d106-contract-source-resolution.md.
+
+## D-107 — Reframe LAB-002 as Fly-driven Browser Scout (2026-10-07)
+
+Owner explicitly selects a new active LAB-002 strategy after reviewing D-106.
+
+The intended production system must not spend expensive LLM reasoning to browse
+and semantically pre-read the web before Fly participates. The chosen architecture
+is:
+
+browser/social surface -> deterministic browser/HTTP mechanics -> bounded causal
+BrowserObservation -> Code/Fly attention-navigation policy -> logical
+BrowserAction -> ROUTE shortlist -> LLM/editor.
+
+**Decision:** keep LAB-002 **S10 / LAB_READY / UNFROZEN** and reframe it from a
+prepared-stream Social Radar into a staged Fly-driven Browser Scout experiment.
+
+Browser automation is the body, not the intelligence. Playwright/Selenium/HTTP
+may perform navigation, scrolling, DOM/HTTP extraction, session mechanics where
+authorized, retries, stable IDs and evidence recording. They may not perform
+semantic news selection.
+
+D-103 remains binding: before ROUTE there is no LLM, pretrained semantic
+embedding/reranker, answer-like News Value score, hidden label or future outcome.
+
+V1 uses logical actions rather than arbitrary raw mouse/pixel motor learning.
+Candidate actions are NEXT_FEED, OPEN_ITEM, EXPAND_THREAD, BACK, SKIP and ROUTE.
+Code and Fly must receive equivalent observations and identical explicit
+attention/action budgets. The strong Code baseline remains mandatory. If Code
+dominates Fly during the first attention-selection stage, stop the Fly path
+before investing in a more complex autonomous browser agent.
+
+The research path is staged:
+- Stage 0: one-source browser environment/mechanics feasibility;
+- Stage 1: attention selection on identical observations;
+- Stage 2: bounded active navigation only after Stage 1 continuation;
+- Stage 3: multi-source scout only after Stage 2 business value.
+
+D-107 supersedes D-102 historical-replay-first as the active required strategy.
+The exact historical 48h archive is no longer a prerequisite. D-102 through
+D-106 remain valid negative/development evidence explaining this change.
+
+Primary evidence becomes prospective first-observed browser episodes with
+append-only observation/action records and disjoint development/locked episodes.
+
+The existing $0 acquisition rule remains binding until explicitly amended by the
+owner. If a production-relevant source requires paid/restricted access, return an
+owner decision rather than evading controls or substituting a weaker scientific
+question.
+
+Next work is D-108 Browser Environment Feasibility only: review at most three
+production-relevant browser/social surfaces, choose one POC, define versioned
+BrowserObservation/BrowserAction schemas and equal preliminary budgets, then
+build a tiny mechanics-only adapter proof with deterministic first-observed
+observation-tape replay. No labels, Code/Fly tuning, benchmark, multi-source
+expansion, Protocol freeze or S20.
+
+Read experiments/LAB-002-social-news-radar/S10_BROWSER_SCOUT_REPLAN_D107.md and
+journal/2026-10-07-d107-browser-scout-replan.md.

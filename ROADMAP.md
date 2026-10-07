@@ -95,7 +95,7 @@ Experiments should normally distinguish these paths:
 
 A biological solution has no business value merely because it is interesting. If simpler code is cheaper, faster, and at least as good in quality, prefer the simpler system.
 
-## 5. LAB-002 — Social News Radar (ACTIVE)
+## 5. LAB-002 — Social News Radar / Browser Scout (ACTIVE)
 
 ### Purpose
 
@@ -104,35 +104,46 @@ LAB-002 is the active newsroom-facing experiment after D-093.
 The business problem is simple: social/community streams can produce far more
 activity than an expensive LLM/editor can inspect continuously.
 
-LAB-002 asks whether a cheap stream-first radar can watch that activity and route
-only the topics that deserve expensive semantic investigation.
+D-107 reframes LAB-002 around the production workflow rather than a prepared
+stream. The experiment asks whether a cheap Code/Fly controller can operate a
+real social/browser environment, allocate limited attention, navigate selectively
+and route only evidence that deserves expensive semantic investigation.
 
 North Star:
 
-> **Minimize downstream LLM workload while preserving story recall.**
+> **Minimize downstream LLM workload and browser-attention cost while preserving
+> newsworthy-story recall.**
 
 Target architecture:
 
 ```text
-social/community stream
+social website / feed
         ↓
-cheap shared normalization / exact-repost dedup
+deterministic browser / HTTP executor
+(Playwright / Selenium / HTTP; mechanics only)
         ↓
-cheap shared topic/cluster construction
+bounded causal BrowserObservation
         ↓
-shared cheap causal evidence encoding
-(temporal + sparse observed text/source/URL structure; no LLM/embedding)
+Code / Fly attention-navigation policy
         ↓
-Code / Fly / optional frozen Code+Fly radar
+logical BrowserAction
+OPEN / NEXT / BACK / EXPAND / SKIP / ROUTE
         ↓
-small shortlist
+executor performs action
+        ↓
+ROUTE shortlist
         ↓
 LLM/editor investigates, verifies, decides and writes
 ```
 
 Fly is not expected to understand prose or write news. Its candidate role is a
-cheap temporal attention controller: habituate to repeated activity, react to
-new/change/re-emergent signal, and decide where expensive reasoning should look.
+cheap attention/navigation controller: habituate to repetitive stimulation,
+react to novelty/re-emergence, decide what deserves an OPEN, and decide when
+evidence deserves ROUTE to expensive reasoning.
+
+Browser automation is the body, not the intelligence. V1 gives the controller
+logical actions rather than forcing it to learn raw mouse coordinates/pixel
+motor control.
 
 D-103 makes the production boundary explicit: **no LLM, pretrained semantic
 embedding, or answer-like News Value/editorial score may pre-read the stream
@@ -158,15 +169,17 @@ Time or Quality is not a win.
 
 ### Scope rules
 
-- experimental acquisition/reproduction access must cost **$0**;
-- prefer causal sealed historical replay when first-observed history is genuinely
-  reconstructable; use bounded prospective capture for source-health/mechanics or
-  when no credible historical archive exists;
-- no hidden labels/future outcomes may create contestant candidates;
+- initial POC acquisition/reproduction access must cost **$0** unless the owner
+  explicitly amends that rule;
+- select the first source by production relevance plus permitted automation,
+  stable browser/feed mechanics, causal first-observed capture and reproducibility;
+- prospective first-observed browser episodes are the primary evidence path;
+  historical replay is optional rather than a prerequisite;
+- no hidden labels/future outcomes may create contestant observations/actions;
 - do not hide expensive embeddings/LLMs inside the supposedly cheap front end;
-- LLM is downstream/reference, not the mechanism that performs the radar task;
-- start with the smallest credible social/community surface and one cheap cluster
-  path before expanding sources.
+- LLM is downstream/reference, not the mechanism that performs browsing decisions;
+- no anti-bot/access-control evasion;
+- start with one source and bounded logical actions before multi-source expansion.
 
 Prior D-035/D-036 stream-first research is reusable background, not an active
 protocol or automatically valid 2026 provider selection.
@@ -176,17 +189,23 @@ protocol or automatically valid 2026 provider selection.
 **S10 — LAB_READY / protocol unfrozen.**
 
 Current planning artifacts:
+- [D-107 Browser Scout replan](experiments/LAB-002-social-news-radar/S10_BROWSER_SCOUT_REPLAN_D107.md)
+- [D-107 machine-readable plan](experiments/LAB-002-social-news-radar/browser-scout-plan-d107.json)
+- [D-107 journal](journal/2026-10-07-d107-browser-scout-replan.md)
+- [D-107 checkpoint](experiments/LAB-002-social-news-radar/manifests/d107-browser-scout-replan/checkpoint.json)
+- [D-106 contract/source resolution](experiments/LAB-002-social-news-radar/S10_CONTRACT_SOURCE_RESOLUTION_D106.md)
 - [D-103 no-oracle News Value replan](experiments/LAB-002-social-news-radar/S10_NEWS_VALUE_NO_ORACLE_REPLAN_D103.md)
 - [D-103 machine-readable plan](experiments/LAB-002-social-news-radar/news-value-no-oracle-plan-d103.json)
 - [D-102 historical-replay-first plan](experiments/LAB-002-social-news-radar/S10_HISTORICAL_REPLAY_PLAN_D102.md)
 - [D-102 machine-readable plan](experiments/LAB-002-social-news-radar/historical-replay-plan-d102.json)
 - [Protocol V1 draft](experiments/LAB-002-social-news-radar/PROTOCOL_V1_DRAFT.md)
-- [S10 Plan V0](experiments/LAB-002-social-news-radar/S10_PLAN_V0.md) ? historical background amended by D-102
+- [S10 Plan V0](experiments/LAB-002-social-news-radar/S10_PLAN_V0.md) — historical background; active strategy superseded by D-107
 - [D-093 decision journal](journal/2026-10-06-d093-archive-a5-open-lab002-social-news-radar.md)
 
-S10 must still freeze the source, causal collection semantics, cheap clustering,
-evidence-only sensory schema, contestants, reference labels, dev/locked split, metrics,
-and numeric continue/kill criteria before S20.
+S10 must still freeze the first browser/social source, prospective observation
+semantics, BrowserObservation schema, BrowserAction vocabulary, equal attention/
+action budgets, shared cheap preprocessing, contestants, reference labels,
+dev/locked episode split, metrics and numeric continue/kill criteria before S20.
 
 ## 6. LAB-001 — Fly Characterization Program (HISTORICAL / A5 ARCHIVED)
 

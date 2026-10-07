@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-107",
+  "date": "2026-10-07",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "state": "LAB_READY",
+  "state_id": "S10",
+  "protocol_status": "UNFROZEN",
+  "strategy": "FLY_DRIVEN_BROWSER_SCOUT",
+  "supersedes_for_active_path": [
+    "D-102 historical-replay-first as required strategy",
+    "perfect historical 48h archive as a prerequisite",
+    "prepared-stream-only controller task"
+  ],
+  "preserves": [
+    "D-102 through D-106 as negative/development evidence",
+    "D-103 no-oracle boundary",
+    "strong Code baseline requirement",
+    "dev/locked separation",
+    "News Value as hidden reference truth"
+  ],
+  "architecture": [
+    "social website/feed",
+    "deterministic browser or HTTP executor",
+    "bounded causal BrowserObservation",
+    "Code or Fly attention/navigation policy",
+    "logical BrowserAction",
+    "executor performs action",
+    "ROUTE only to downstream LLM/editor"
+  ],
+  "browser_executor_role": "mechanics only; navigation, scrolling, DOM/HTTP extraction, session handling where authorized, retries, stable item IDs, raw evidence recording",
+  "pre_route_forbidden": [
+    "LLM classification or summarization",
+    "pretrained semantic embeddings or rerankers",
+    "answer-like News Value/importance/impact scores",
+    "future outcomes or hidden labels",
+    "access-control or anti-bot evasion"
+  ],
+  "observation_families_candidate": [
+    "platform and view type",
+    "stable logical item IDs",
+    "visible text or deterministic sparse token representation",
+    "bounded source/author identity",
+    "displayed and local observation times",
+    "visible engagement/reply/repost/share counts",
+    "URLs/hashtags/cashtags/numbers",
+    "quote/reply/thread structure",
+    "navigation context",
+    "coverage/error/loading state",
+    "remaining controller budget"
+  ],
+  "action_vocabulary_candidate": [
+    "NEXT_FEED",
+    "OPEN_ITEM(item_id)",
+    "EXPAND_THREAD(item_id)",
+    "BACK",
+    "SKIP(item_id)",
+    "ROUTE(item_id)"
+  ],
+  "v1_excludes": [
+    "arbitrary CLICK(x,y)",
+    "unconstrained free-form browser control",
+    "full pixel-to-motor learning"
+  ],
+  "budget_dimensions_candidate": [
+    "visible items processed",
+    "OPEN_ITEM actions",
+    "thread expansions",
+    "navigation depth",
+    "total browser actions",
+    "ROUTE calls",
+    "wall/CPU/resource envelope"
+  ],
+  "contestants_candidate": {
+    "code": "strong bounded cheap policy on identical BrowserObservation/BrowserAction interface",
+    "fly": "Fly/Fly-inspired habituation/re-novelty attention/navigation policy on identical interface",
+    "route_all_visible": "downstream workload reference",
+    "hybrid": "deferred unless later development evidence justifies a frozen rule"
+  },
+  "stages": {
+    "stage0": "browser mechanics/environment feasibility",
+    "stage1": "attention selection on identical recorded feed observations",
+    "stage2": "bounded active navigation after Stage 1 continuation",
+    "stage3": "multi-source autonomous scout only after Stage 2 value"
+  },
+  "primary_evidence_path": "prospective first-observed BrowserObservation recording",
+  "historical_replay": "optional when genuinely valid; no longer a prerequisite",
+  "old_48h_requirement": "NOT_BINDING_D107",
+  "source_policy": {
+    "first_poc": "one production-relevant authorized/permitted social/browser surface",
+    "selection_basis": [
+      "production relevance",
+      "permitted automation",
+      "stable feed/browser surface",
+      "causal first-observed capture",
+      "practical mechanics",
+      "reproducibility",
+      "experimental cost"
+    ],
+    "initial_cost_rule": "$0 remains binding until owner explicitly amends it",
+    "no_evasion": true
+  },
+  "metrics_candidate": [
+    "Newsworthy Story Recall",
+    "LLM Workload Rate/Reduction",
+    "Downstream Token Reduction",
+    "Time-to-Route",
+    "Waste/false escalation",
+    "Attention Inspection Rate",
+    "Useful Attention Yield",
+    "Actions per ROUTE story",
+    "navigation depth",
+    "repeated inspection burden",
+    "false excitement",
+    "low-attention high-news-value capture"
+  ],
+  "exact_next_block": {
+    "decision_id": "D-108",
+    "name": "Browser Environment Feasibility",
+    "steps": [
+      "review at most three production-relevant social/browser surfaces for permitted automation, observability, cost and stable item extraction",
+      "select one smallest credible POC surface",
+      "define versioned BrowserObservation and BrowserAction schemas",
+      "define equal preliminary attention/action budgets and mechanics invariants",
+      "build a tiny mechanics-only adapter proof with bounded feed read, stable logical IDs, minimal actions, append-only first-observed tape and deterministic replay",
+      "measure mechanics cost, wall time, data volume, gaps/failures and reproducibility",
+      "return for independent review before controller calibration"
+    ]
+  },
+  "explicit_non_goals_d108": [
+    "Code tuning",
+    "Fly tuning",
+    "semantic labels",
+    "benchmark",
+    "multi-source expansion",
+    "Protocol V1 freeze",
+    "S20 transition",
+    "arbitrary pixel/mouse learning",
+    "A5 retuning"
+  ]
+}

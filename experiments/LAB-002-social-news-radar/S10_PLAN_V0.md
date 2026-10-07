@@ -2,9 +2,15 @@
 
 Date: 2026-10-06
 Status: **S10 DRAFT / NOT FROZEN**
-Owner intent: use a cheap Fly/Fly-inspired temporal controller to watch social
-signal continuously and call expensive LLM/editorial reasoning only when a topic
-deserves attention.
+
+**D-107 supersession note:** this V0 file remains historical planning background.
+For the active LAB-002 strategy, D-107 supersedes the archive/stream-first
+architecture, source policy and exact-next-work sections with Fly-driven Browser
+Scout semantics. Read S10_BROWSER_SCOUT_REPLAN_D107.md and the current Protocol V1
+draft before acting on this file.
+
+Owner intent: use a cheap Fly/Fly-inspired attention controller to decide where
+expensive LLM/editorial reasoning should look while browsing social surfaces.
 
 ## 1. Business question
 
@@ -126,11 +132,11 @@ If no credible causal historical social archive exists under the $0 rule,
 prefer a bounded prospective first-observed collection over pretending that a
 mutable current API snapshot is historical replay.
 
-**D-102 amendment:** a credible Jetstream sealed archive now exists and is the
-preferred LAB-002 scientific path. Use prospective live capture primarily for
-source-health/mechanics. Historical development and locked replay must use pinned
-sequence bounds, historical first-observed timestamps, strict prefix causality and
-disjoint development/locked windows. See `S10_HISTORICAL_REPLAY_PLAN_D102.md`.
+**Historical note:** D-102 once made Jetstream sealed history the preferred
+scientific path, but D-106 later found that exact strict-prefix history
+incompatible with the reviewed public retention contract. D-107 supersedes this
+source strategy. Read S10_BROWSER_SCOUT_REPLAN_D107.md for active source/evidence
+semantics. D-102 remains evidence only.
 
 ## 7. Data design
 
