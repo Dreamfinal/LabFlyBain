@@ -1,0 +1,232 @@
+{
+  "a5": "S99 unchanged",
+  "artifact_pins": [
+    {
+      "bytes": 4388,
+      "path": ".gitattributes",
+      "sha256": "25949a21eb52be857d5465f5a34e1a5766a3c9abf1d482e33f32bbb80a363898"
+    },
+    {
+      "bytes": 211349,
+      "path": "DECISIONS.md",
+      "sha256": "6a905324f876ebf74d59656c0bd66c6d502159075cde5a0851b3d402134ab3b5"
+    },
+    {
+      "bytes": 4707,
+      "path": "current_state.md",
+      "sha256": "d15a091b155bfb3ae15a0a688934a55c69a9149a09e9b74008b2ffc9ecd05a07"
+    },
+    {
+      "bytes": 14943,
+      "path": "experiments/LAB-002-social-news-radar/S10_BROWSER_ENVIRONMENT_FEASIBILITY_D108.md",
+      "sha256": "8e2384473b1c137834cd7f0ebb3b43204681db74dddc8c42bddfc7a003286c1f"
+    },
+    {
+      "bytes": 4935,
+      "path": "experiments/LAB-002-social-news-radar/browser-environment-plan-d108.json",
+      "sha256": "66a0c9ce36bab8a45bf784aa768afab6f8e3623f3893fe8170ff0c4d73193851"
+    },
+    {
+      "bytes": 6274,
+      "path": "experiments/LAB-002-social-news-radar/browser-observation-d108.schema.json",
+      "sha256": "34fa88e6dcb272a3233a8d68a3add35b39db2bf087bcc8450148fd7f4cd8db78"
+    },
+    {
+      "bytes": 1081,
+      "path": "experiments/LAB-002-social-news-radar/browser-action-d108.schema.json",
+      "sha256": "7884bff758e51bf27bd8438cf4b75715fad7d6a0e6b20ea8b6dac05eb49c3a99"
+    },
+    {
+      "bytes": 25220,
+      "path": "experiments/LAB-002-social-news-radar/browser_mechanics_d108.py",
+      "sha256": "1a5d8168672cb0e0a8455d56f661e2d4fe57b42ed07f5df7bf14c3e0de6fc212"
+    },
+    {
+      "bytes": 15763,
+      "path": "tests/browser_scout_d108/test_mechanics.py",
+      "sha256": "6712ba008cbb9bb4f1e43556fb1a63be55f039834d88f446140f95a570449145"
+    },
+    {
+      "bytes": 5027,
+      "path": "journal/2026-10-07-d108-browser-environment-feasibility.md",
+      "sha256": "8e71c08fd75053c0c2156f8ecf7f77eb748b2f9b7e5d6dee3fd485970c69a259"
+    },
+    {
+      "bytes": 17480,
+      "path": "experiments/LAB-002-social-news-radar/manifests/d108-browser-environment/source-catalog.json",
+      "sha256": "0fe9f3ef62a95bda41040fc3b1236feb70b13bab42462b2cda8dfd12b9d0323b"
+    },
+    {
+      "bytes": 9243,
+      "path": "experiments/LAB-002-social-news-radar/manifests/d108-browser-environment/external-catalog.json",
+      "sha256": "a9371182dd98ee1fc78c1b8cf5d7bbc3a545305ac9b1c38b963f09ee860287b4"
+    },
+    {
+      "bytes": 869,
+      "path": "experiments/LAB-002-social-news-radar/manifests/d108-browser-environment/verification.json",
+      "sha256": "223ad7e3b64b1cc4c2d139bc3a81199d873abba2f2ab76f79113ab92581bcbe6"
+    }
+  ],
+  "base_commit": "26f2ee4327b4713b7f0296d91fc9429cc87fb908",
+  "benchmark_started": false,
+  "capture": {
+    "clock_resolution": 1e-07,
+    "coverage": "BOUNDED_SNAPSHOTS_INTER_REQUEST_GAPS_UNKNOWN",
+    "distinct_items": 20,
+    "error": null,
+    "events": 8,
+    "executable": "C:\\Users\\Topkisser\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+    "final_chain_sha256": "18fb299982db5766b10937fbf9335e22b7f5868c3fca90d5d380c01c92efabfc",
+    "http_errors": 0,
+    "jsonschema_version": "4.26.0",
+    "measurement_scope": "capture loop including schema construction, HTTP/extraction/fsync; excludes interpreter/import/declaration startup; RAM peak is whole process",
+    "memory": {
+      "peak_working_set_bytes": 40390656,
+      "working_set_bytes": 39854080
+    },
+    "no_controller": true,
+    "no_labels": true,
+    "no_llm": true,
+    "observations": 8,
+    "parse_errors": 0,
+    "platform": "win32",
+    "process_cpu_seconds": 0.15625,
+    "python": "3.14.4 (tags/v3.14.4:23116f9, Apr  7 2026, 14:10:54) [MSC v.1944 64 bit (AMD64)]",
+    "requests": 4,
+    "response_bytes": 53704,
+    "retries": 0,
+    "status": "PASS",
+    "tape_bytes": 60102,
+    "transport_errors": 0,
+    "unicode_version": "16.0.0",
+    "used": {
+      "actions": 7,
+      "expansions": 1,
+      "opens": 1,
+      "routes": 1,
+      "visible_presentations": 22
+    },
+    "wall_seconds": 2.8783269999548793
+  },
+  "causal_audit": {
+    "actions": [
+      "START",
+      "SKIP",
+      "OPEN_ITEM",
+      "EXPAND_THREAD",
+      "BACK",
+      "BACK",
+      "NEXT_FEED",
+      "ROUTE"
+    ],
+    "back_snapshot_exact": true,
+    "browser_runtime": "NONE_HTTP_EXECUTOR",
+    "clocks": "strict monotonic steps; first<=evidence<=step",
+    "declaration_utc": "2026-10-07T06:51:50.671308+00:00",
+    "errors": 0,
+    "first_observed_ids": 20,
+    "first_request_utc": "2026-10-07T06:51:50.690120+00:00",
+    "item_occurrences_across_all_observations": 53,
+    "last_receive_utc": "2026-10-07T06:51:53.530590+00:00",
+    "network_guard": "OPENER_FORBIDDEN_DURING_REPLAY",
+    "observation_item_counts": [
+      10,
+      10,
+      1,
+      1,
+      1,
+      10,
+      10,
+      10
+    ],
+    "preflight_utc": "2026-10-07T06:51:40.741505+00:00",
+    "provider_deployment_version": "UNKNOWN",
+    "replay": {
+      "complete_script": true,
+      "events": 8,
+      "final_chain_sha256": "18fb299982db5766b10937fbf9335e22b7f5868c3fca90d5d380c01c92efabfc",
+      "network_requests": 0,
+      "observations": 8,
+      "observations_sha256": "b84b5fee17d420fa22ad1b24c5ab4e0ccefa2b685d9174a797794141e29d467b",
+      "recorded_failure": false,
+      "status": "PASS",
+      "tape_sha256": "dbc25d786d9f7535ce83ab1f8cdbf68730e121d9c636213cf969f6dce75f7227"
+    },
+    "request_statuses": [
+      200,
+      200,
+      200,
+      200
+    ],
+    "retries": 0,
+    "session_auth": "NONE_PUBLIC_READ_ONLY",
+    "source_plan_schema_preflight_pins": 4,
+    "status": "PASS",
+    "thread_additional_reply_items": 0
+  },
+  "code_fly_started": false,
+  "date": "2026-10-07",
+  "decision_id": "D-108",
+  "exact_next_action": "Fresh independent Rex/GPT D108 review; if accepted authorize separate S10 Stage1 protocol-design/supply/fairness work. No controller calibration until review and applicable lifecycle/protocol authorization.",
+  "experiment": "LAB-002-social-news-radar",
+  "explicit_limits": [
+    "HTTP-window not rendered viewport",
+    "recorded path not branchable counterfactual",
+    "thread root only; nonempty live reply extraction unproved",
+    "provider-global completeness and inter-request changes unknown",
+    "sustained health, useful story supply, editorial recall and commercial republication rights unknown",
+    "local fsync not WORM or empirical crash durability",
+    "preliminary equal budgets not Protocol freeze"
+  ],
+  "external_artifact_count": 52,
+  "labels_opened": false,
+  "launch": {
+    "exit_code": 0,
+    "launch_wall_seconds": 3.3868753,
+    "measured_utc": "2026-10-07T06:51:53.6267665Z",
+    "measurement_scope": "whole CLI launch including interpreter/import/declaration startup; shell overhead included"
+  },
+  "locked_evaluation_started": false,
+  "multi_source_adapter": false,
+  "protocol_frozen": false,
+  "replay": {
+    "complete_script": true,
+    "events": 8,
+    "final_chain_sha256": "18fb299982db5766b10937fbf9335e22b7f5868c3fca90d5d380c01c92efabfc",
+    "network_requests": 0,
+    "observations": 8,
+    "observations_sha256": "b84b5fee17d420fa22ad1b24c5ab4e0ccefa2b685d9174a797794141e29d467b",
+    "recorded_failure": false,
+    "status": "PASS",
+    "tape_sha256": "dbc25d786d9f7535ce83ab1f8cdbf68730e121d9c636213cf969f6dce75f7227"
+  },
+  "s20_opened": false,
+  "schema_version": 1,
+  "source": {
+    "actor": "did:plc:jbvnehrrdqoulco4rf5gxg5r",
+    "auth_supplied": false,
+    "candidates_reviewed": 3,
+    "handle": "reuters.com",
+    "platform": "Bluesky",
+    "provider_cost_usd": 0,
+    "surface": "Reuters public author feed"
+  },
+  "state": "LAB_READY",
+  "state_after": "S10",
+  "state_before": "S10",
+  "status": "BOUNDED_MECHANICS_PASS_INDEPENDENT_REX_GPT_REVIEW_PENDING",
+  "timezone": "Asia/Bangkok",
+  "verification": {
+    "decisions_append_only": true,
+    "existing_social_radar_tests": 89,
+    "git_diff_check": "PASS",
+    "independent_internal_technical_review": "PASS_AFTER_PRECAPTURE_CORRECTIONS_NOT_REX_GPT_APPROVAL",
+    "mechanics_tests": 13,
+    "previous_runtime_protocol_A5_unchanged": true,
+    "raw_social_content_committed": false,
+    "rex_gpt_approval": false,
+    "schemas_meta_validation": "PASS",
+    "source_catalog_validation": "PASS_RETAINED_BYTES_WITH_ONE_DISCLOSED_TRANSCRIPTION_CORRECTION",
+    "source_plan_schema_preflight_pins": 4
+  }
+}

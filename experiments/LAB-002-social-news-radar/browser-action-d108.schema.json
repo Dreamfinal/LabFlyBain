@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lab002/browser-action-d108.schema.json",
+  "title": "LAB-002 D108 public logical browser action",
+  "description": "Preliminary D108 v0.1 action contract. START is capture-internal and is intentionally excluded from this public controller schema.",
+  "type": "object",
+  "$defs": {
+    "itemId": {
+      "type": "string",
+      "pattern": "^at://did:(?:plc:[a-z2-7]+|web:[^/]+)/app\\.bsky\\.feed\\.post/[A-Za-z0-9._~:-]+$"
+    },
+    "itemAction": {
+      "type": "object",
+      "required": ["kind", "item_id"],
+      "properties": {
+        "kind": {"enum": ["OPEN_ITEM", "EXPAND_THREAD", "SKIP", "ROUTE"]},
+        "item_id": {"$ref": "#/$defs/itemId"}
+      },
+      "additionalProperties": false
+    },
+    "navigationAction": {
+      "type": "object",
+      "required": ["kind"],
+      "properties": {
+        "kind": {"enum": ["NEXT_FEED", "BACK"]}
+      },
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {"$ref": "#/$defs/itemAction"},
+    {"$ref": "#/$defs/navigationAction"}
+  ]
+}

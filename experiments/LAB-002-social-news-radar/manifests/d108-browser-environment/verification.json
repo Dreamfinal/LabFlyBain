@@ -1,0 +1,29 @@
+{
+  "a5": "S99 unchanged",
+  "attributes_append_only": true,
+  "base_commit": "26f2ee4327b4713b7f0296d91fc9429cc87fb908",
+  "code_fly_started": false,
+  "d108_mechanics_tests": 13,
+  "decisions_append_only": true,
+  "existing_social_radar_tests": 89,
+  "external_pins": 52,
+  "labels_opened": false,
+  "pre_capture_code_plan_schema_pins": 4,
+  "previous_protocol_runtime_tests_A5_unchanged": true,
+  "previous_tracked_changes": [
+    ".gitattributes",
+    "DECISIONS.md",
+    "current_state.md"
+  ],
+  "protocol_frozen": false,
+  "raw_social_content_committed": false,
+  "replay_processes": 2,
+  "rex_gpt_approval": false,
+  "semantic_content_read_by_llm": false,
+  "source_byte_captures": 21,
+  "source_capture_requests": 4,
+  "source_catalog_corrections": 1,
+  "state": "S10 / LAB_READY / UNFROZEN",
+  "status": "PASS",
+  "transport_forbidden_replay_audit": "PASS"
+}

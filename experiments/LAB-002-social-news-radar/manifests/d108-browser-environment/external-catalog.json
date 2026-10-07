@@ -1,0 +1,271 @@
+{
+  "capture_dir": "d108-capture-1",
+  "decision_id": "D-108",
+  "development_only_forever": true,
+  "external_root": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts",
+  "files": [
+    {
+      "bytes": 5611,
+      "path": "d108-root-docs/catalog.json",
+      "sha256": "b4157d7af4a094542e4f5e99778fc9649121a502546aaf8ed5fa54f3933b51ee"
+    },
+    {
+      "bytes": 51658,
+      "path": "d108-root-docs/doc-00.body",
+      "sha256": "d2bad0fbe141335d4e12cc91bf55a66486ca07043412bdfc3709ec96ed6773ac"
+    },
+    {
+      "bytes": 39350,
+      "path": "d108-root-docs/doc-01.body",
+      "sha256": "6d37203968e4589aea74326d429dfc0e4c86f91f833054018f97dc225d1e0412"
+    },
+    {
+      "bytes": 32675,
+      "path": "d108-root-docs/doc-02.body",
+      "sha256": "ea82e73ffcb900bec98292b50ceb24b697b3871f68495388b104d345a5a39e60"
+    },
+    {
+      "bytes": 1644,
+      "path": "d108-root-docs/doc-03.body",
+      "sha256": "670c4d729908f6b36c7271cdb44bbeffe9aaba921fb02fe2e59771f65b7a3f73"
+    },
+    {
+      "bytes": 956,
+      "path": "d108-root-docs/doc-04.body",
+      "sha256": "57686e954fe1d7848ccdeb2ca74d24d14a2a1b82a06e1f892a9e73cc7fed0184"
+    },
+    {
+      "bytes": 1656,
+      "path": "d108-root-docs/doc-05.body",
+      "sha256": "fe068e102cdcc828eafce2605e6cfe494f39614db0556147b70279a574d16966"
+    },
+    {
+      "bytes": 12180,
+      "path": "d108-root-docs/doc-06.body",
+      "sha256": "55e96fc7b1cde8125b9acfd26f21418ed0c519c511acaadc3e0bc33b8a278557"
+    },
+    {
+      "bytes": 51658,
+      "path": "d108-source-review/bsky_api_directory.body",
+      "sha256": "d2bad0fbe141335d4e12cc91bf55a66486ca07043412bdfc3709ec96ed6773ac"
+    },
+    {
+      "bytes": 1644,
+      "path": "d108-source-review/bsky_author_lexicon.body",
+      "sha256": "670c4d729908f6b36c7271cdb44bbeffe9aaba921fb02fe2e59771f65b7a3f73"
+    },
+    {
+      "bytes": 12180,
+      "path": "d108-source-review/bsky_defs_lexicon.body",
+      "sha256": "55e96fc7b1cde8125b9acfd26f21418ed0c519c511acaadc3e0bc33b8a278557"
+    },
+    {
+      "bytes": 39350,
+      "path": "d108-source-review/bsky_rate_limits.body",
+      "sha256": "6d37203968e4589aea74326d429dfc0e4c86f91f833054018f97dc225d1e0412"
+    },
+    {
+      "bytes": 5737,
+      "path": "d108-source-review/d108-conclusions.md",
+      "sha256": "e0e36b98eb5cc9f32b1201756543ae759872af1607e2eaea9e3cbf5692d34806"
+    },
+    {
+      "bytes": 1239,
+      "path": "d108-source-review/document-pins-correction-x-timeline.json",
+      "sha256": "7c915d07edb2fa60fb8e872810dbc90057238dc4975835c9b89885478c75a40a"
+    },
+    {
+      "bytes": 3466,
+      "path": "d108-source-review/document-pins.json",
+      "sha256": "15fadeb6499b3ef2cf1f4fce813ceab0c2cfed749c38024d0451b9e2ae52da2e"
+    },
+    {
+      "bytes": 49816,
+      "path": "d108-source-review/reddit_api_overview.body",
+      "sha256": "3e6a13aca4913d996e93e1953d6929e2d30e29c2d318f5dece3e99f0872e9b02"
+    },
+    {
+      "bytes": 493212,
+      "path": "d108-source-review/reddit_data_api_terms.body",
+      "sha256": "ffbd723ff45308a0fa6e7475ed6424c483ea64378846a6a2faa9065a89706080"
+    },
+    {
+      "bytes": 525716,
+      "path": "d108-source-review/reddit_dev_terms.body",
+      "sha256": "8205d50e87ddf36cba7521036883dc8278e9d8bfe64562d1b4e6759dc8687388"
+    },
+    {
+      "bytes": 133281,
+      "path": "d108-source-review/reddit_post_model.body",
+      "sha256": "98c38ec4a0d25708aa3bd08ad90c8ab48364417c21c15492d9e45c5e2e044ddb"
+    },
+    {
+      "bytes": 496,
+      "path": "d108-source-review/reuters-identity-metadata.txt",
+      "sha256": "3c0fde604168d00d8a28cae59ce1764a3757b8928a97aabae55863388b3e15ca"
+    },
+    {
+      "bytes": 40402,
+      "path": "d108-source-review/reuters_bsky_profile.body",
+      "sha256": "7f0281254010a064ffaf044a1650321b3cd4dc1c3a3598e8d2ffdd626e71ac25"
+    },
+    {
+      "bytes": 689170,
+      "path": "d108-source-review/x_access.body",
+      "sha256": "257164b0132bbe931c85053b833c7ecfa1b801b2eaadafbc222d1c89af3466b0"
+    },
+    {
+      "bytes": 806464,
+      "path": "d108-source-review/x_pricing.body",
+      "sha256": "aa41b0745f0766a9441ed9884d4bb506ad930c9179035f9d46295c6dba5c4fcb"
+    },
+    {
+      "bytes": 976728,
+      "path": "d108-source-review/x_rate_limits.body",
+      "sha256": "1d0c121fc682ce96585a676ca5c5ef2bb6a2a54ff6c23cf15b42358abacaaa27"
+    },
+    {
+      "bytes": 1267922,
+      "path": "d108-source-review/x_timeline.body",
+      "sha256": "f786f74c80400d7df94dbe80a97ae66cb7e67fe9a211413c874d85c9dce90ddb"
+    },
+    {
+      "bytes": 755343,
+      "path": "d108-source-review/x_timelines_intro.body",
+      "sha256": "5ad7b0d9696ceb6813fe7931ead26289d72c36e2e587da043fa00e74b85fe7b1"
+    },
+    {
+      "bytes": 1081,
+      "path": "d108-preflight/browser-action-d108.schema.json",
+      "sha256": "7884bff758e51bf27bd8438cf4b75715fad7d6a0e6b20ea8b6dac05eb49c3a99"
+    },
+    {
+      "bytes": 4935,
+      "path": "d108-preflight/browser-environment-plan-d108.json",
+      "sha256": "66a0c9ce36bab8a45bf784aa768afab6f8e3623f3893fe8170ff0c4d73193851"
+    },
+    {
+      "bytes": 6274,
+      "path": "d108-preflight/browser-observation-d108.schema.json",
+      "sha256": "34fa88e6dcb272a3233a8d68a3add35b39db2bf087bcc8450148fd7f4cd8db78"
+    },
+    {
+      "bytes": 25220,
+      "path": "d108-preflight/browser_mechanics_d108.py",
+      "sha256": "1a5d8168672cb0e0a8455d56f661e2d4fe57b42ed07f5df7bf14c3e0de6fc212"
+    },
+    {
+      "bytes": 4030,
+      "path": "d108-preflight/preflight.json",
+      "sha256": "f1adb25d46514c95591dc21e5a22c60430105d90b8d8ceb6dc354d26ac1ec4f3"
+    },
+    {
+      "bytes": 1511,
+      "path": "d108-capture-1/audit.json",
+      "sha256": "7656938bd3d45c1fd1e202a8fbc3918dc57fb6cfb03387ac3f72a924bddbe3bf"
+    },
+    {
+      "bytes": 896,
+      "path": "d108-capture-1/declaration.json",
+      "sha256": "e5dac06dd52a416a614c6c50ccb06f2e5f72f46635ea0b5b29d3242127adb578"
+    },
+    {
+      "bytes": 230,
+      "path": "d108-capture-1/launch-receipt.json",
+      "sha256": "ef8ac93052bf3ab1ca35dddc4869b7eacd160a467e74de784f4c3e2c17298483"
+    },
+    {
+      "bytes": 391,
+      "path": "d108-capture-1/replay-1.json",
+      "sha256": "001567cc0c6052375435c475ec9b1608453781df7af2256fa8679c43d09238ac"
+    },
+    {
+      "bytes": 391,
+      "path": "d108-capture-1/replay-2.json",
+      "sha256": "001567cc0c6052375435c475ec9b1608453781df7af2256fa8679c43d09238ac"
+    },
+    {
+      "bytes": 707,
+      "path": "d108-capture-1/request-01.json",
+      "sha256": "972bc2800a00a32611c3d6c9d6ce78d449242ab9ac1fff1f6f43ddcc7bf7edf7"
+    },
+    {
+      "bytes": 694,
+      "path": "d108-capture-1/request-02.json",
+      "sha256": "eebb9c29542808b497c1811562c1b5756e272978998c6c60d16ab082a7863be5"
+    },
+    {
+      "bytes": 721,
+      "path": "d108-capture-1/request-03.json",
+      "sha256": "e3c527ebc425d0185b2fec53d812019ade560a6589cc422ce81d779a75252e87"
+    },
+    {
+      "bytes": 739,
+      "path": "d108-capture-1/request-04.json",
+      "sha256": "b554e384e911b80dd351e9d53cfd797756fd22de4d7ff605686892730e263bbd"
+    },
+    {
+      "bytes": 23913,
+      "path": "d108-capture-1/response-01.json",
+      "sha256": "6c39013d7c78a21096866a360b076a338341997c4db67afdfb3da59a3e966f28"
+    },
+    {
+      "bytes": 2421,
+      "path": "d108-capture-1/response-02.json",
+      "sha256": "65b1311617b74e98e0bec8c28cf8f9680534f7988c47fc27bf144ebd50f1d2f1"
+    },
+    {
+      "bytes": 2505,
+      "path": "d108-capture-1/response-03.json",
+      "sha256": "317bce236c09232922b90e267a0f7e8d4d830d845552cbe59f160cec820f4fba"
+    },
+    {
+      "bytes": 24865,
+      "path": "d108-capture-1/response-04.json",
+      "sha256": "1e87cfb444052fd5960f16fb98b272b4e33f384547bcc87fe5ab0db10a2dba8f"
+    },
+    {
+      "bytes": 990,
+      "path": "d108-capture-1/route-07.json",
+      "sha256": "1ebe5bea95c2a66c6684e09cc39c61b2393ccbb49fbd7b4a03ffabf765069e4a"
+    },
+    {
+      "bytes": 1069,
+      "path": "d108-capture-1/summary.json",
+      "sha256": "24cba5657c994b05b464d9ffbf054885996a8729bba07a543b5dadcebad6db98"
+    },
+    {
+      "bytes": 60102,
+      "path": "d108-capture-1/tape.jsonl",
+      "sha256": "dbc25d786d9f7535ce83ab1f8cdbf68730e121d9c636213cf969f6dce75f7227"
+    },
+    {
+      "bytes": 3347,
+      "path": "d108-reproduction-helpers/d108_audit.py",
+      "sha256": "580a1781c9eb05915f0cdecf14b5c6dab75e6fc55a1fc1879962a61049241eff"
+    },
+    {
+      "bytes": 1797,
+      "path": "d108-reproduction-helpers/d108_capture_docs.py",
+      "sha256": "4434fc0a95e8cf1bce190de6605729cecc4794ba1d6c52e540b2d90cc0122d1a"
+    },
+    {
+      "bytes": 22850,
+      "path": "d108-reproduction-helpers/d108_finalize.py",
+      "sha256": "1d9a0baf9ee13389b6a31462d96ddfd2387cad5df4ea64505746412e15014b76"
+    },
+    {
+      "bytes": 4675,
+      "path": "d108-reproduction-helpers/d108_finish_pins.py",
+      "sha256": "cc4aa47f634378c87962f8fd68afe35738eaf0c5cc7a3c44f349acd111b56ef5"
+    },
+    {
+      "bytes": 1978,
+      "path": "d108-reproduction-helpers/d108_preflight.py",
+      "sha256": "1a134c9131d2089290f3246b7585ff7d7c30a22ff6c2fc2437ea153e2b55334c"
+    }
+  ],
+  "raw_social_content_in_git": false,
+  "raw_social_content_to_llm": false,
+  "schema_version": 1
+}

@@ -67,3 +67,10 @@ experiments/LAB-002-social-news-radar/S10_BROWSER_SCOUT_REPLAN_D107.md -text
 experiments/LAB-002-social-news-radar/browser-scout-plan-d107.json -text
 experiments/LAB-002-social-news-radar/manifests/d107-browser-scout-replan/* -text
 journal/2026-10-07-d107-browser-scout-replan.md -text
+
+# D108 exact schema/mechanics/evidence pins.
+experiments/LAB-002-social-news-radar/*d108* -text
+experiments/LAB-002-social-news-radar/*D108* -text
+experiments/LAB-002-social-news-radar/manifests/d108-browser-environment/* -text
+tests/browser_scout_d108/* -text
+journal/2026-10-07-d108-browser-environment-feasibility.md -text

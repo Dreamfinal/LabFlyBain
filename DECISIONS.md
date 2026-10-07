@@ -1902,3 +1902,42 @@ expansion, Protocol freeze or S20.
 
 Read experiments/LAB-002-social-news-radar/S10_BROWSER_SCOUT_REPLAN_D107.md and
 journal/2026-10-07-d107-browser-scout-replan.md.
+
+
+## D-108 — Bounded Reuters browser/HTTP environment mechanics proof (2026-10-07)
+
+Complete the owner-directed D107 Stage 0 block on one predeclared source:
+Bluesky public AppView author feed for domain-bound Reuters DID
+did:plc:jbvnehrrdqoulco4rf5gxg5r. Exactly three candidate platforms were reviewed
+(Bluesky, X, Reddit). No source was selected by post content or useful outcomes.
+X official reads require paid credits, so X production access requires owner
+amendment of the $0 rule. Reddit commercial entitlement remains unqualified.
+Free authorized credentials are not categorically forbidden; this proof uses none.
+
+Preliminary d108-http-v0.1 observation/action schemas and equal future contestant
+ceilings are recorded, not frozen. Fixed position-based logical actions exercise
+feed/open/thread/back/next/skip/route mechanics, with no controller or semantic
+intelligence. Runtime schema checks, exact source allowlist and terminal failed
+attempt tape boundaries were added before capture after internal technical review.
+
+One capture observes 4 HTTP 200 responses, 8 observations, 7 public actions,
+20 stable IDs, 22 acquired presentations and 1 local mechanical ROUTE. No errors or
+retries. Loop wall 2.878327s, CPU 0.15625s, peak working set 40,390,656B; raw response
+53,704B and tape 60,102B. Two fresh replays reproduce exact observation/chain hashes,
+and a transport-forbidden audit confirms causal first-observed and BACK snapshots.
+Thread expansion returned root only; nonempty live reply extraction is unproved.
+
+This establishes bounded mechanics/recorded-path replay only. It does not establish
+news recall/supply, provider completeness, sustained health, branchable alternate
+navigation, commercial republication rights or Code/Fly superiority. Raw social
+evidence stays outside Git; no pre-ROUTE LLM/embedding/semantic label/score was used.
+
+Decision: remain **LAB-002 S10 / LAB_READY / UNFROZEN**, A5 S99 unchanged.
+Return report, journal, checkpoint and pins for fresh independent Rex/GPT review.
+No Stage 1/controller calibration, Protocol freeze, S20, locked evaluation or A5 retuning
+is opened by internal technical review or this mechanics result. If accepted,
+next authorize a separate S10 Stage 1 protocol-design/supply/fairness block.
+
+Read experiments/LAB-002-social-news-radar/S10_BROWSER_ENVIRONMENT_FEASIBILITY_D108.md,
+browser-environment-plan-d108.json, manifests/d108-browser-environment/checkpoint.json,
+and journal/2026-10-07-d108-browser-environment-feasibility.md.

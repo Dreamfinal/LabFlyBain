@@ -1,0 +1,325 @@
+{
+  "candidate_platforms": [
+    "Bluesky",
+    "X",
+    "Reddit"
+  ],
+  "decision_id": "D-108",
+  "provenance_limits": [
+    "Root captures retain per-request UTC/duration/status/selected headers; investigator catalog has date/status/hash only.",
+    "Investigator dynamic main Lexicons are retained by hash; root additionally captured immutable upstream2902aa224c4a82ad543e7a9096f2c601477b23d0.",
+    "Publisher institutional page is official web reference without retained body.",
+    "Investigator original x_timeline hash does not match retained body; original catalog preserved, actual retained-body hash recorded separately; separate correction receipt attributes discrepancy to catalog transcription; three hash tools agree on retained bytes.",
+    "DNS/profile evidence is metadata, not cryptographic publisher authorship or server deployment attestation."
+  ],
+  "schema_version": 1,
+  "source_identity": {
+    "did": "did:plc:jbvnehrrdqoulco4rf5gxg5r",
+    "handle": "reuters.com",
+    "metadata_file": "reuters-identity-metadata.txt",
+    "metadata_sha256": "3c0fde604168d00d8a28cae59ce1764a3757b8928a97aabaae55863388b3e15ca",
+    "publisher_domain_dns": "_atproto.reuters.com TXT did=did:plc:jbvnehrrdqoulco4rf5gxg5r"
+  },
+  "sources": [
+    {
+      "bytes": 51658,
+      "external_file": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\d108-root-docs\\doc-00.body",
+      "file": "doc-00.body",
+      "final_url": "https://bsky.network/docs/api-directory/",
+      "headers": {
+        "Content-Type": "text/html",
+        "Date": "Wed, 07 Oct 2026 06:40:41 GMT",
+        "etag": "\"6a98d5ff-c9ca\"",
+        "last-modified": "Thu, 03 Sep 2026 02:05:51 GMT"
+      },
+      "monotonic_duration_ns": 1661668600,
+      "origin": "root",
+      "received_utc": "2026-10-07T06:40:41.662367+00:00",
+      "sha256": "d2bad0fbe141335d4e12cc91bf55a66486ca07043412bdfc3709ec96ed6773ac",
+      "started_utc": "2026-10-07T06:40:40.000691+00:00",
+      "status": 200,
+      "upstream_pin": null,
+      "url": "https://bsky.network/docs/api-directory/"
+    },
+    {
+      "bytes": 39350,
+      "external_file": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\d108-root-docs\\doc-01.body",
+      "file": "doc-01.body",
+      "final_url": "https://bsky.network/docs/rate-limits/",
+      "headers": {
+        "Content-Type": "text/html",
+        "Date": "Wed, 07 Oct 2026 06:40:43 GMT",
+        "etag": "\"6a98d5ff-99b6\"",
+        "last-modified": "Thu, 03 Sep 2026 02:05:51 GMT"
+      },
+      "monotonic_duration_ns": 1373164200,
+      "origin": "root",
+      "received_utc": "2026-10-07T06:40:43.035628+00:00",
+      "sha256": "6d37203968e4589aea74326d429dfc0e4c86f91f833054018f97dc225d1e0412",
+      "started_utc": "2026-10-07T06:40:41.662484+00:00",
+      "status": 200,
+      "upstream_pin": null,
+      "url": "https://bsky.network/docs/rate-limits/"
+    },
+    {
+      "bytes": 32675,
+      "external_file": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\d108-root-docs\\doc-02.body",
+      "file": "doc-02.body",
+      "final_url": "https://bsky.network/docs/developer-guidelines/",
+      "headers": {
+        "Content-Type": "text/html",
+        "Date": "Wed, 07 Oct 2026 06:40:44 GMT",
+        "etag": "\"6a98d5ff-7fa3\"",
+        "last-modified": "Thu, 03 Sep 2026 02:05:51 GMT"
+      },
+      "monotonic_duration_ns": 1000085000,
+      "origin": "root",
+      "received_utc": "2026-10-07T06:40:44.035805+00:00",
+      "sha256": "ea82e73ffcb900bec98292b50ceb24b697b3871f68495388b104d345a5a39e60",
+      "started_utc": "2026-10-07T06:40:43.035737+00:00",
+      "status": 200,
+      "upstream_pin": null,
+      "url": "https://bsky.network/docs/developer-guidelines/"
+    },
+    {
+      "bytes": 1644,
+      "external_file": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\d108-root-docs\\doc-03.body",
+      "file": "doc-03.body",
+      "final_url": "https://raw.githubusercontent.com/bluesky-social/atproto/2902aa224c4a82ad543e7a9096f2c601477b23d0/lexicons/app/bsky/feed/getAuthorFeed.json",
+      "headers": {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Date": "Wed, 07 Oct 2026 06:40:45 GMT",
+        "ETag": "\"b378288adfe40602ea5ba095b5c40d411d3877ace6d8d8c29adc7936aeccbbc2\""
+      },
+      "monotonic_duration_ns": 359658700,
+      "origin": "root",
+      "received_utc": "2026-10-07T06:40:44.395619+00:00",
+      "sha256": "670c4d729908f6b36c7271cdb44bbeffe9aaba921fb02fe2e59771f65b7a3f73",
+      "started_utc": "2026-10-07T06:40:44.035973+00:00",
+      "status": 200,
+      "upstream_pin": "2902aa224c4a82ad543e7a9096f2c601477b23d0",
+      "url": "https://raw.githubusercontent.com/bluesky-social/atproto/2902aa224c4a82ad543e7a9096f2c601477b23d0/lexicons/app/bsky/feed/getAuthorFeed.json"
+    },
+    {
+      "bytes": 956,
+      "external_file": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\d108-root-docs\\doc-04.body",
+      "file": "doc-04.body",
+      "final_url": "https://raw.githubusercontent.com/bluesky-social/atproto/2902aa224c4a82ad543e7a9096f2c601477b23d0/lexicons/app/bsky/feed/getPosts.json",
+      "headers": {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Date": "Wed, 07 Oct 2026 06:40:45 GMT",
+        "ETag": "\"ef9dd3cef9575bf6f623f1f83ff64e3615c765a4f4a5b06422f6cc8c23fe52b1\""
+      },
+      "monotonic_duration_ns": 362712100,
+      "origin": "root",
+      "received_utc": "2026-10-07T06:40:44.758362+00:00",
+      "sha256": "57686e954fe1d7848ccdeb2ca74d24d14a2a1b82a06e1f892a9e73cc7fed0184",
+      "started_utc": "2026-10-07T06:40:44.395664+00:00",
+      "status": 200,
+      "upstream_pin": "2902aa224c4a82ad543e7a9096f2c601477b23d0",
+      "url": "https://raw.githubusercontent.com/bluesky-social/atproto/2902aa224c4a82ad543e7a9096f2c601477b23d0/lexicons/app/bsky/feed/getPosts.json"
+    },
+    {
+      "bytes": 1656,
+      "external_file": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\d108-root-docs\\doc-05.body",
+      "file": "doc-05.body",
+      "final_url": "https://raw.githubusercontent.com/bluesky-social/atproto/2902aa224c4a82ad543e7a9096f2c601477b23d0/lexicons/app/bsky/feed/getPostThread.json",
+      "headers": {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Date": "Wed, 07 Oct 2026 06:40:45 GMT",
+        "ETag": "\"ebe11b48ec17b8d34f9e8b850ba02b4721d414f5744e32606a31e1b2a3c11645\""
+      },
+      "monotonic_duration_ns": 332309600,
+      "origin": "root",
+      "received_utc": "2026-10-07T06:40:45.090700+00:00",
+      "sha256": "fe068e102cdcc828eafce2605e6cfe494f39614db0556147b70279a574d16966",
+      "started_utc": "2026-10-07T06:40:44.758406+00:00",
+      "status": 200,
+      "upstream_pin": "2902aa224c4a82ad543e7a9096f2c601477b23d0",
+      "url": "https://raw.githubusercontent.com/bluesky-social/atproto/2902aa224c4a82ad543e7a9096f2c601477b23d0/lexicons/app/bsky/feed/getPostThread.json"
+    },
+    {
+      "bytes": 12180,
+      "external_file": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\d108-root-docs\\doc-06.body",
+      "file": "doc-06.body",
+      "final_url": "https://raw.githubusercontent.com/bluesky-social/atproto/2902aa224c4a82ad543e7a9096f2c601477b23d0/lexicons/app/bsky/feed/defs.json",
+      "headers": {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Date": "Wed, 07 Oct 2026 06:40:46 GMT",
+        "ETag": "\"77e2785e33dd6eef657c68c933993f5aa275032a546f80d12727e994b102c650\""
+      },
+      "monotonic_duration_ns": 377038500,
+      "origin": "root",
+      "received_utc": "2026-10-07T06:40:45.467777+00:00",
+      "sha256": "55e96fc7b1cde8125b9acfd26f21418ed0c519c511acaadc3e0bc33b8a278557",
+      "started_utc": "2026-10-07T06:40:45.090749+00:00",
+      "status": 200,
+      "upstream_pin": "2902aa224c4a82ad543e7a9096f2c601477b23d0",
+      "url": "https://raw.githubusercontent.com/bluesky-social/atproto/2902aa224c4a82ad543e7a9096f2c601477b23d0/lexicons/app/bsky/feed/defs.json"
+    },
+    {
+      "bytes": 51658,
+      "external_file": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\d108-source-review\\bsky_api_directory.body",
+      "name": "bsky_api_directory",
+      "origin": "investigator",
+      "original_catalog_sha256_matches": true,
+      "retained_body_sha256": "d2bad0fbe141335d4e12cc91bf55a66486ca07043412bdfc3709ec96ed6773ac",
+      "sha256": "d2bad0fbe141335d4e12cc91bf55a66486ca07043412bdfc3709ec96ed6773ac",
+      "status": 200,
+      "url": "https://bsky.network/docs/api-directory/"
+    },
+    {
+      "bytes": 39350,
+      "external_file": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\d108-source-review\\bsky_rate_limits.body",
+      "name": "bsky_rate_limits",
+      "origin": "investigator",
+      "original_catalog_sha256_matches": true,
+      "retained_body_sha256": "6d37203968e4589aea74326d429dfc0e4c86f91f833054018f97dc225d1e0412",
+      "sha256": "6d37203968e4589aea74326d429dfc0e4c86f91f833054018f97dc225d1e0412",
+      "status": 200,
+      "url": "https://bsky.network/docs/rate-limits/"
+    },
+    {
+      "bytes": 1644,
+      "external_file": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\d108-source-review\\bsky_author_lexicon.body",
+      "name": "bsky_author_lexicon",
+      "origin": "investigator",
+      "original_catalog_sha256_matches": true,
+      "retained_body_sha256": "670c4d729908f6b36c7271cdb44bbeffe9aaba921fb02fe2e59771f65b7a3f73",
+      "sha256": "670c4d729908f6b36c7271cdb44bbeffe9aaba921fb02fe2e59771f65b7a3f73",
+      "status": 200,
+      "url": "https://raw.githubusercontent.com/bluesky-social/atproto/main/lexicons/app/bsky/feed/getAuthorFeed.json"
+    },
+    {
+      "bytes": 12180,
+      "external_file": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\d108-source-review\\bsky_defs_lexicon.body",
+      "name": "bsky_defs_lexicon",
+      "origin": "investigator",
+      "original_catalog_sha256_matches": true,
+      "retained_body_sha256": "55e96fc7b1cde8125b9acfd26f21418ed0c519c511acaadc3e0bc33b8a278557",
+      "sha256": "55e96fc7b1cde8125b9acfd26f21418ed0c519c511acaadc3e0bc33b8a278557",
+      "status": 200,
+      "url": "https://raw.githubusercontent.com/bluesky-social/atproto/main/lexicons/app/bsky/feed/defs.json"
+    },
+    {
+      "bytes": 1267922,
+      "correction_receipt": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\d108-source-review\\document-pins-correction-x-timeline.json",
+      "correction_receipt_sha256": "7c915d07edb2fa60fb8e872810dbc90057238dc4975835c9b89885478c75a40a",
+      "external_file": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\d108-source-review\\x_timeline.body",
+      "name": "x_timeline",
+      "origin": "investigator",
+      "original_catalog_sha256_matches": false,
+      "retained_body_sha256": "f786f74c80400d7df94dbe80a97ae66cb7e67fe9a211413c874d85c9dce90ddb",
+      "sha256": "f786f74c80400d7df94dbe80a97ae66cb7e9fe9a211413c874d85c9dce90ddb",
+      "status": 200,
+      "url": "https://docs.x.com/x-api/users/get-posts"
+    },
+    {
+      "bytes": 755343,
+      "external_file": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\d108-source-review\\x_timelines_intro.body",
+      "name": "x_timelines_intro",
+      "origin": "investigator",
+      "original_catalog_sha256_matches": true,
+      "retained_body_sha256": "5ad7b0d9696ceb6813fe7931ead26289d72c36e2e587da043fa00e74b85fe7b1",
+      "sha256": "5ad7b0d9696ceb6813fe7931ead26289d72c36e2e587da043fa00e74b85fe7b1",
+      "status": 200,
+      "url": "https://docs.x.com/x-api/posts/timelines/introduction"
+    },
+    {
+      "bytes": 806464,
+      "external_file": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\d108-source-review\\x_pricing.body",
+      "name": "x_pricing",
+      "origin": "investigator",
+      "original_catalog_sha256_matches": true,
+      "retained_body_sha256": "aa41b0745f0766a9441ed9884d4bb506ad930c9179035f9d46295c6dba5c4fcb",
+      "sha256": "aa41b0745f0766a9441ed9884d4bb506ad930c9179035f9d46295c6dba5c4fcb",
+      "status": 200,
+      "url": "https://docs.x.com/x-api/getting-started/pricing"
+    },
+    {
+      "bytes": 689170,
+      "external_file": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\d108-source-review\\x_access.body",
+      "name": "x_access",
+      "origin": "investigator",
+      "original_catalog_sha256_matches": true,
+      "retained_body_sha256": "257164b0132bbe931c85053b833c7ecfa1b801b2eaadafbc222d1c89af3466b0",
+      "sha256": "257164b0132bbe931c85053b833c7ecfa1b801b2eaadafbc222d1c89af3466b0",
+      "status": 200,
+      "url": "https://docs.x.com/x-api/getting-started/getting-access"
+    },
+    {
+      "bytes": 976728,
+      "external_file": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\d108-source-review\\x_rate_limits.body",
+      "name": "x_rate_limits",
+      "origin": "investigator",
+      "original_catalog_sha256_matches": true,
+      "retained_body_sha256": "1d0c121fc682ce96585a676ca5c5ef2bb6a2a54ff6c23cf15b42358abacaaa27",
+      "sha256": "1d0c121fc682ce96585a676ca5c5ef2bb6a2a54ff6c23cf15b42358abacaaa27",
+      "status": 200,
+      "url": "https://docs.x.com/x-api/fundamentals/rate-limits"
+    },
+    {
+      "bytes": 49816,
+      "external_file": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\d108-source-review\\reddit_api_overview.body",
+      "name": "reddit_api_overview",
+      "origin": "investigator",
+      "original_catalog_sha256_matches": true,
+      "retained_body_sha256": "3e6a13aca4913d996e93e1953d6929e2d30e29c2d318f5dece3e99f0872e9b02",
+      "sha256": "3e6a13aca4913d996e93e1953d6929e2d30e29c2d318f5dece3e99f0872e9b02",
+      "status": 200,
+      "url": "https://developers.reddit.com/docs/capabilities/server/reddit-api"
+    },
+    {
+      "bytes": 525716,
+      "external_file": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\d108-source-review\\reddit_dev_terms.body",
+      "name": "reddit_dev_terms",
+      "origin": "investigator",
+      "original_catalog_sha256_matches": true,
+      "retained_body_sha256": "8205d50e87ddf36cba7521036883dc8278e9d8bfe64562d1b4e6759dc8687388",
+      "sha256": "8205d50e87ddf36cba7521036883dc8278e9d8bfe64562d1b4e6759dc8687388",
+      "status": 200,
+      "url": "https://redditinc.com/policies/developer-terms"
+    },
+    {
+      "bytes": 493212,
+      "external_file": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\d108-source-review\\reddit_data_api_terms.body",
+      "name": "reddit_data_api_terms",
+      "origin": "investigator",
+      "original_catalog_sha256_matches": true,
+      "retained_body_sha256": "ffbd723ff45308a0fa6e7475ed6424c483ea64378846a6a2faa9065a89706080",
+      "sha256": "ffbd723ff45308a0fa6e7475ed6424c483ea64378846a6a2faa9065a89706080",
+      "status": 200,
+      "url": "https://redditinc.com/policies/data-api-terms?hslang=en"
+    },
+    {
+      "bytes": 133281,
+      "external_file": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\d108-source-review\\reddit_post_model.body",
+      "name": "reddit_post_model",
+      "origin": "investigator",
+      "original_catalog_sha256_matches": true,
+      "retained_body_sha256": "98c38ec4a0d25708aa3bd08ad90c8ab48364417c21c15492d9e45c5e2e044ddb",
+      "sha256": "98c38ec4a0d25708aa3bd08ad90c8ab48364417c21c15492d9e45c5e2e044ddb",
+      "status": 200,
+      "url": "https://developers.reddit.com/docs/api/public-api/classes/Post"
+    },
+    {
+      "bytes": 40402,
+      "external_file": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\d108-source-review\\reuters_bsky_profile.body",
+      "name": "reuters_bsky_profile",
+      "origin": "investigator",
+      "original_catalog_sha256_matches": true,
+      "retained_body_sha256": "7f0281254010a064ffaf044a1650321b3cd4dc1c3a3598e8d2ffdd626e71ac25",
+      "sha256": "7f0281254010a064ffaf044a1650321b3cd4dc1c3a3598e8d2ffdd626e71ac25",
+      "status": 200,
+      "url": "https://bsky.app/profile/reuters.com"
+    },
+    {
+      "bytes": null,
+      "name": "reuters_publisher",
+      "origin": "investigator_web_only_not_byte_pinned",
+      "sha256": null,
+      "status": "web citation only",
+      "url": "https://www.thomsonreuters.com/en/products-services/news-media"
+    }
+  ]
+}

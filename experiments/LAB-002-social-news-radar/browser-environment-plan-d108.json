@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-108",
+  "date": "2026-10-07",
+  "timezone": "Asia/Bangkok",
+  "state": "S10 / LAB_READY / UNFROZEN",
+  "mode": "DEVELOPMENT_MECHANICS_ONLY",
+  "observation_version": "d108-http-v0.1",
+  "action_contract_version": "d108-http-v0.1",
+  "protocol_frozen": false,
+  "platform_candidates": ["Bluesky public author-feed HTTP", "X official timelines/API", "Reddit official listings/API"],
+  "selected_source": {
+    "platform": "Bluesky",
+    "surface": "public AppView author feed",
+    "actor_handle": "reuters.com",
+    "actor_did": "did:plc:jbvnehrrdqoulco4rf5gxg5r",
+    "host": "https://public.api.bsky.app",
+    "identity_basis": "publisher-domain DNS TXT plus Bluesky public profile metadata roundtrip",
+    "selection_basis": "investment-news publisher social feed, permitted public read API, stable AT-URI/CID, prospective local receive clocks, no signup/payment/token flow",
+    "source_choice_before_content": true,
+    "empty_or_failed_surface_policy": "stop and retain; no replacement/cherry-picking",
+    "cost_scope": "provider acquisition $0; existing local CPU/RAM/network measured separately; not a commercial republication license"
+  },
+  "limits_preliminary_equal_for_future_code_fly": {
+    "visible_items_per_new_view": 10,
+    "visible_presentations": 50,
+    "actions": 12,
+    "opens": 2,
+    "expansions": 1,
+    "depth": 2,
+    "routes": 2,
+    "requests": 6,
+    "response_bytes": 1048576,
+    "total_response_bytes": 5242880,
+    "wall_seconds": 120,
+    "cpu_seconds": 10,
+    "ram_bytes": 134217728
+  },
+  "accounting": {
+    "visible_presentations": "charge every item in a newly acquired window including repeats; BACK restores cached evidence without a new presentation charge",
+    "actions": "each public logical action; START initialization excluded; invalid action aborts before fetch",
+    "raw_response_vs_observation": "raw API response is evidence-only; contestant observation exposes at most 10 selected-by-native-order items with bounded fields",
+    "thread": "depth=1,parentHeight=0; root plus first 9 available reply post views; omitted/unavailable replies counted; no semantic selection",
+    "resources": "capture loop including schema construction, HTTP, extraction, JSON logging/fsync; measured at action boundaries with post-step ceiling checks; interpreter/import/declaration startup excluded and launch wall measured separately; RAM peak covers whole executor process; no browser process",
+    "future_fairness": "same observation bytes/counters/ceilings for both contestants; source request budget shared, no contestant exists in D108"
+  },
+  "fixed_mechanics_script": ["START feed limit10", "SKIP first", "OPEN_ITEM first", "EXPAND_THREAD first", "BACK", "BACK", "NEXT_FEED cursor limit10", "ROUTE first of second feed into local queue only"],
+  "causality": {
+    "ordering": "append-only local observation ordinal",
+    "availability": "full response received UTC and monotonic nanoseconds",
+    "first_observed": "first presented native item ID within episode; not source createdAt or AppView indexedAt",
+    "revision": "CID and current evidence receive clocks recorded; prior snapshots immutable",
+    "back": "restore cached prior observation; never refresh or overwrite it with later evidence",
+    "quotes_and_replies": "native relation URIs only; unobserved related content is not hydrated",
+    "coverage": "bounded cached API snapshots; provider completeness, original event history and changes between requests unknown"
+  },
+  "retention": {
+    "raw_social_content": "external TopTeam artifact directory only; no social text/items/raw payload in Git or LLM context",
+    "durability": "new destination, exclusive-create files; append sequential tape; flush/fsync after each response/tape row; seal hashes at completion",
+    "limits": "local append-only writing and hash verification, not OS WORM or empirical crash/power-loss proof; honor valid deletion requests via external evidence redaction/purge and invalidate affected reproduction claims"
+  },
+  "replay_scope": "reconstruct the one recorded action path from retained raw responses, verify exact observation bytes/hash chain; no network; not a branchable world or alternate-policy counterfactual",
+  "stop_conditions": ["HTTP non200 including auth/rate-limit/redirect", "transport/oversize/malformed response", "empty view", "missing/mismatched logical target", "budget ceiling"],
+  "retry_policy": "zero retries; preserve failed attempt; no credential/access-control/anti-bot workaround",
+  "excluded": ["Code/Fly policy implementation or tuning", "semantic labels/news value scoring", "benchmark", "LLM/embeddings/rerankers", "multi-source adapter", "pixel/mouse control", "Protocol freeze", "S20", "locked evaluation", "A5 retuning"],
+  "next_boundary": "report+journal+checkpoint, commit/push, then independent Rex/GPT review before Stage1/controller calibration"
+}

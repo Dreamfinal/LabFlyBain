@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lab002/browser-observation-d108.schema.json",
+  "title": "LAB-002 D108 causal browser observation",
+  "description": "Preliminary D108 v0.1 mechanics-only observation contract; no semantic labels or controller scores.",
+  "type": "object",
+  "$defs": {
+    "itemId": {
+      "type": "string",
+      "pattern": "^at://did:(?:plc:[a-z2-7]+|web:[^/]+)/app\\.bsky\\.feed\\.post/[A-Za-z0-9._~:-]+$"
+    },
+    "clock": {
+      "type": "object",
+      "required": ["utc", "monotonic_ns"],
+      "properties": {
+        "utc": {"type": "string", "format": "date-time"},
+        "monotonic_ns": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": false
+    },
+    "publicAction": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["kind", "item_id"],
+          "properties": {
+            "kind": {"enum": ["OPEN_ITEM", "EXPAND_THREAD", "SKIP", "ROUTE"]},
+            "item_id": {"$ref": "#/$defs/itemId"}
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["kind"],
+          "properties": {"kind": {"enum": ["NEXT_FEED", "BACK"]}},
+          "additionalProperties": false
+        }
+      ]
+    },
+    "internalAction": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["kind"],
+          "properties": {"kind": {"const": "START"}},
+          "additionalProperties": false
+        },
+        {"$ref": "#/$defs/publicAction"}
+      ]
+    },
+    "item": {
+      "type": "object",
+      "required": [
+        "item_id", "revision_cid", "text", "text_truncated", "author",
+        "source_time", "appview_indexed_time", "first_observed", "evidence_received",
+        "engagement", "urls", "hashtags", "cashtags", "numbers", "relations", "browser_url"
+      ],
+      "properties": {
+        "item_id": {"$ref": "#/$defs/itemId"},
+        "revision_cid": {"type": "string", "maxLength": 128},
+        "text": {"type": "string", "maxLength": 4096},
+        "text_truncated": {"type": "boolean"},
+        "author": {
+          "type": "object",
+          "required": ["did", "handle"],
+          "properties": {
+            "did": {"type": "string", "maxLength": 256},
+            "handle": {"type": "string", "maxLength": 256}
+          },
+          "additionalProperties": false
+        },
+        "source_time": {"type": "string", "maxLength": 64},
+        "appview_indexed_time": {"type": ["string", "null"]},
+        "first_observed": {
+          "type": "object",
+          "required": ["utc", "monotonic_ns", "observation_seq"],
+          "properties": {
+            "utc": {"type": "string", "format": "date-time"},
+            "monotonic_ns": {"type": "integer", "minimum": 0},
+            "observation_seq": {"type": "integer", "minimum": 0}
+          },
+          "additionalProperties": false
+        },
+        "evidence_received": {"$ref": "#/$defs/clock"},
+        "engagement": {
+          "type": "object",
+          "required": ["likeCount", "replyCount", "repostCount", "quoteCount"],
+          "properties": {
+            "likeCount": {"type": ["integer", "null"], "minimum": 0},
+            "replyCount": {"type": ["integer", "null"], "minimum": 0},
+            "repostCount": {"type": ["integer", "null"], "minimum": 0},
+            "quoteCount": {"type": ["integer", "null"], "minimum": 0}
+          },
+          "additionalProperties": false
+        },
+        "urls": {"type": "array", "items": {"type": "string", "maxLength": 2048}, "maxItems": 16},
+        "hashtags": {"type": "array", "items": {"type": "string"}, "maxItems": 16},
+        "cashtags": {"type": "array", "items": {"type": "string"}, "maxItems": 16},
+        "numbers": {"type": "array", "items": {"type": "string"}, "maxItems": 32},
+        "relations": {
+          "type": "object",
+          "required": ["root", "parent", "quote"],
+          "properties": {
+            "root": {"type": ["string", "null"]},
+            "parent": {"type": ["string", "null"]},
+            "quote": {"type": ["string", "null"]}
+          },
+          "additionalProperties": false
+        },
+        "browser_url": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "coverage": {
+      "type": "object",
+      "required": ["state", "complete", "loading", "error", "gaps", "omitted"],
+      "properties": {
+        "state": {"enum": ["BOUNDED_SNAPSHOT", "RESTORED_SNAPSHOT"]},
+        "complete": {"type": "boolean"},
+        "loading": {"type": "boolean"},
+        "error": {"type": ["string", "null"]},
+        "gaps": {"const": "UNOBSERVED_BETWEEN_REQUESTS"},
+        "omitted": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": false
+    },
+    "budget": {
+      "type": "object",
+      "required": ["visible_presentations", "actions", "opens", "expansions", "routes"],
+      "properties": {
+        "visible_presentations": {"type": "integer", "minimum": 0},
+        "actions": {"type": "integer", "minimum": 0},
+        "opens": {"type": "integer", "minimum": 0},
+        "expansions": {"type": "integer", "minimum": 0},
+        "routes": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": ["schema_version", "observation_seq", "platform", "view_type", "actor", "step_clock", "items", "navigation", "coverage", "budget_remaining"],
+  "properties": {
+    "schema_version": {"const": "d108-http-v0.1"},
+    "observation_seq": {"type": "integer", "minimum": 0},
+    "platform": {"const": "bluesky"},
+    "view_type": {"enum": ["FEED", "ITEM", "THREAD"]},
+    "actor": {"type": "string"},
+    "step_clock": {"$ref": "#/$defs/clock"},
+    "items": {"type": "array", "items": {"$ref": "#/$defs/item"}, "maxItems": 10},
+    "navigation": {
+      "type": "object",
+      "required": ["depth", "cursor", "last_action"],
+      "properties": {
+        "depth": {"type": "integer", "minimum": 0},
+        "cursor": {"type": ["string", "null"]},
+        "last_action": {"$ref": "#/$defs/internalAction"}
+      },
+      "additionalProperties": false
+    },
+    "coverage": {"$ref": "#/$defs/coverage"},
+    "budget_remaining": {"$ref": "#/$defs/budget"}
+  },
+  "additionalProperties": false
+}
