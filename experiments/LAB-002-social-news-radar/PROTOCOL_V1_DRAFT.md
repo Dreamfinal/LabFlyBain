@@ -1,16 +1,17 @@
 # LAB-002 Social News Radar — Protocol V1 Draft
 
-Date: 2026-10-06 (Asia/Bangkok)
-Checkpoint: D-094
+Date: 2026-10-07 (Asia/Bangkok)
+Checkpoint: D-102 historical-replay-first amendment
 State: **S10 — LAB_READY**
 Status: **DRAFT / NOT FROZEN / NO S20 TRANSITION**
 
 ## 1. Business hypothesis
 
-On a prospectively captured bounded social stream, a cheap deterministic
+On a bounded **causal social replay**, a cheap deterministic
 normalization/clustering layer plus a cheap radar should substantially reduce the
 number of downstream LLM/editorial calls while preserving stories that deserve
-investigation.
+investigation. D-102 makes sealed historical replay the primary scientific arena;
+live collection is retained for transport/availability validation.
 
 Primary hypothesis candidate for V1:
 
@@ -23,32 +24,31 @@ strong bounded Code Radar. A negative Fly result is acceptable.
 
 ## 2. Provisional source contract
 
-Development source candidate: **Bluesky Jetstream live**.
+**D-102 strategy amendment (not frozen): historical-replay-first.**
 
-Proposed V1 source scope:
-- `app.bsky.feed.post`;
-- `app.bsky.feed.repost`;
-- no like stream;
-- English original posts only when `langs` contains `en`;
-- repost activity only for a target original already observed in the causal local
-  state;
-- one excluded warm-up period before scored development;
-- no mutable historical AppView response is treated as historical first-observed
-  evidence.
+Primary scientific source candidate: **Bluesky Jetstream v2 sealed archive**.
+Live Jetstream remains a source-health/mechanics lane, not the default story-quality dataset.
 
-D-097 development amendment (not frozen): use the canonical unnumbered
-`wss://jetstream.us-east.bsky.network/subscribe` v1-compatible JSON path.
-Provider cursor controls same-instance resume/order; it is inclusive and need not
-be contiguous. Captured local `received_monotonic_ns` is the first-observed
-decision clock for recency, account windows, activity buckets and reference
-latency. Keep provider `time_us` and user `createdAt` as evidence metadata.
-Clock domains must be pinned. Re-delivery must not reset first observation or
-add attention. Persist archive data before advancing resume high-water.
-Commit create/update/delete operations are folded idempotently. Raw content stays
-outside Git; manifests/hashes and deterministic code are committed.
+Proposed scientific source scope:
+- sealed archive snapshot replay over `app.bsky.feed.post` and `app.bsky.feed.repost`;
+- sequence-bounded historical snapshots; no live tail required for a fixed backtest;
+- historical ordering/resume identity = monotonic Jetstream `seq`;
+- historical first-observed causal time = archived `witnessedAt`;
+- `time` / legacy `time_us` is display/provider metadata, not the sole causal clock;
+- local download/replay time is compute-cost evidence only;
+- exact create/update/delete and required account/sync markers are folded causally;
+- no mutable current AppView response is treated as historical evidence;
+- raw historical content stays outside Git; manifests, hashes and deterministic code are committed.
 
-This source choice is provisional until the longer S10 capture/continuity check
-passes.
+Live source-health evidence remains useful for connection coverage, reconnect/resume,
+and archive-to-live mechanics. D-101 supplies a bounded 1,200-second local health PASS,
+but live intervals are no longer required to contain reference stories.
+
+The first D-102 feasibility dataset is one deterministic recent **fully sealed 48-hour**
+historical window. Its witness-time and sequence bounds must be pinned before semantic
+labels are opened. That window is permanently development-only and can never become locked data.
+
+See `S10_HISTORICAL_REPLAY_PLAN_D102.md` for anti-cherry-pick and causal replay rules.
 
 ## 3. Shared cheap topic/cluster construction
 
@@ -303,7 +303,7 @@ These are **proposals, not frozen at D-094**.
 ### Source/cluster gate before S20
 
 Stay in S10 unless development-only evidence shows:
-- public live capture still requires $0 access and no paid/trial dependency;
+- public historical archive access and separate live health access both satisfy the $0/no-paid-trial rule;
 - collector connected-time coverage >=99% in the bounded shakedown;
 - reconnect/folding is reproducible and does not create unresolved gaps;
 - blinded same-topic pair precision >=0.90;
@@ -336,17 +336,22 @@ Retain a Fly role only if at least one predeclared condition holds on locked dat
 If Code weakly dominates Fly at all 90/95/98 recall operating points and is no
 worse in latency/resource cost, retire Fly from this role.
 
-## 13. Provisional prospective split
+## 13. Historical development / locked window discipline
 
-Candidate smallest POC schedule:
-- 6 hours warm-up/shakedown, excluded from scoring;
-- 24 hours development;
-- 24 hours locked evaluation immediately afterward.
+D-102 removes the assumption that the scientific split must be prospective.
 
-This duration is **not frozen**. The bounded S10 capture must first show that it
-produces enough eligible clusters/ROUTE stories and a practical reference
-workload. If not, choose a longer fixed duration before S20; never extend a
-locked set after seeing its contestant outcomes.
+S10 first opens one deterministic recent fully sealed 48-hour historical window for
+**development feasibility only**. It is used for archive mechanics, reference-supply sizing,
+clustering/reference quality and workload measurement, and is permanently contaminated for
+future locked use once opened.
+
+Before S20, Protocol V1 must freeze a deterministic rule for **disjoint sealed historical
+development and locked windows**. Sequence/time bounds for locked data are pinned before
+locked labels or contestant outcomes are opened. No interval used to tune clustering,
+reference rules, Code or Fly may later become locked evaluation data.
+
+Durations remain **not frozen**. If a frozen locked interval later contains too few ROUTE
+stories, the result is underpowered/inconclusive; do not extend or replace it after outcomes.
 
 ## 14. What the 2026 short probe established
 
@@ -366,12 +371,14 @@ Therefore:
 ## 15. Remaining freeze checklist
 
 Before S10 -> S20:
-- [ ] longer bounded Jetstream continuity/reconnect shakedown;
+- [x] bounded live source-health/continuity mechanics demonstrated through D-101;
+- [ ] validate/pin Jetstream v2 sealed-archive snapshot access and historical causal clock;
+- [ ] pin one deterministic recent-48h development-only historical feasibility window before labels;
 - [ ] freeze exact canonical URL rules;
 - [ ] freeze lexical candidate window/threshold;
 - [ ] blind dev cluster-quality audit passes;
 - [ ] verify two-account eligibility does not hide material single-source stories;
-- [ ] freeze warm-up/dev/locked durations;
+- [ ] freeze deterministic disjoint historical development/locked window rule and durations;
 - [ ] freeze Code contestant family/search budget;
 - [ ] freeze Fly mapping/search budget;
 - [ ] decide whether hybrid is omitted or explicitly frozen;

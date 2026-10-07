@@ -1,0 +1,100 @@
+{
+  "causality": {
+    "accelerated_replay_allowed": true,
+    "future_hydration": false,
+    "mutable_current_appview_as_history": false,
+    "rule": "at seq N, any contestant/reference snapshot can use only events with seq <= N",
+    "temporal_features_use": "historical causal time, never CPU wall time"
+  },
+  "d102_feasibility_window": {
+    "cherry_pick_news_density": false,
+    "duration_hours": 48,
+    "end": "latest fully sealed witness boundary pinned before labels",
+    "selection": "latest fully sealed recent window at declaration time",
+    "seq_bounds": "resolve and pin before semantic labels",
+    "start": "end minus 48 hours",
+    "status": "DEVELOPMENT_ONLY_FOREVER"
+  },
+  "date": "2026-10-07",
+  "decision_id": "D-102",
+  "exact_next_action": [
+    "validate Jetstream v2 sealed-archive snapshot access on a small bounded slice",
+    "prove deterministic historical replay and hash reproduction",
+    "pin deterministic recent 48h development-only witness/seq window before labels",
+    "materialize fixed 48h window",
+    "run label-free business-surface supply sizing",
+    "predeclare structural clustering repair",
+    "build blind scoped story reference",
+    "measure pair precision plus story fragmentation/coverage and reference workload",
+    "independent freeze-readiness review before any S20"
+  ],
+  "experiment_id": "LAB-002-social-news-radar",
+  "historical_source_candidate": {
+    "causal_first_observed_clock": "witnessedAt",
+    "collections": [
+      "app.bsky.feed.post",
+      "app.bsky.feed.repost"
+    ],
+    "display_clock": "time/time_us metadata only",
+    "local_replay_clock": "compute performance only",
+    "ordering_identity": "seq",
+    "provider": "Bluesky Jetstream v2 sealed archive",
+    "public_access_verification": "REQUIRED_BEFORE_FREEZE",
+    "required_cost_usd": 0,
+    "snapshot_mode": "bounded sealed archive, no live tail for fixed backtest"
+  },
+  "locked_policy": {
+    "bounds_pinned_before_locked_labels_or_outcomes": true,
+    "extend_after_outcome": false,
+    "must_be_disjoint_from_any_development_window": true,
+    "underpowered_result": "INCONCLUSIVE"
+  },
+  "non_goals": [
+    "Code tuning",
+    "Fly tuning",
+    "Code vs Fly benchmark",
+    "locked evaluation",
+    "gate weakening",
+    "window selection by news richness",
+    "paid historical API",
+    "A5 retuning"
+  ],
+  "protocol_status": "UNFROZEN",
+  "quality_gates_candidate": {
+    "locked_route_story_min": 30,
+    "pair_precision_min": 0.9,
+    "story_fragmentation_max": 0.2
+  },
+  "reference_supply": {
+    "candidate_surfaces": [
+      "official issuer DIDs",
+      "predeclared financial/news source DIDs",
+      "vetted issuer-owned disclosure endpoints",
+      "separate third-party residual"
+    ],
+    "goal": "smallest business-relevant reproducible surface with practical review workload and plausible >=30 ROUTE stories",
+    "prelabel_metadata_sizing": true,
+    "selection_inputs_allowed": [
+      "event/card counts",
+      "distinct DIDs",
+      "link/no-link/revision counts",
+      "storage/replay volume",
+      "deterministic metadata"
+    ],
+    "selection_inputs_forbidden": [
+      "ROUTE labels",
+      "story quality",
+      "cluster score",
+      "Code/Fly output",
+      "future outcomes"
+    ]
+  },
+  "roles": {
+    "historical": "PRIMARY_SCIENTIFIC_QUALITY_ARENA",
+    "live": "SOURCE_HEALTH_AND_TRANSPORT_MECHANICS"
+  },
+  "schema_version": 1,
+  "state_id": "S10",
+  "strategy": "HISTORICAL_REPLAY_FIRST",
+  "timezone": "Asia/Bangkok"
+}

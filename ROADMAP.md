@@ -150,8 +150,9 @@ Time or Quality is not a win.
 ### Scope rules
 
 - experimental acquisition/reproduction access must cost **$0**;
-- use causal historical evidence only when genuinely reconstructable; otherwise
-  use bounded prospective first-observed capture;
+- prefer causal sealed historical replay when first-observed history is genuinely
+  reconstructable; use bounded prospective capture for source-health/mechanics or
+  when no credible historical archive exists;
 - no hidden labels/future outcomes may create contestant candidates;
 - do not hide expensive embeddings/LLMs inside the supposedly cheap front end;
 - LLM is downstream/reference, not the mechanism that performs the radar task;
@@ -166,8 +167,10 @@ protocol or automatically valid 2026 provider selection.
 **S10 — LAB_READY / protocol unfrozen.**
 
 Current planning artifacts:
-- [S10 Plan V0](experiments/LAB-002-social-news-radar/S10_PLAN_V0.md)
-- [machine-readable plan](experiments/LAB-002-social-news-radar/s10-plan-v0.json)
+- [D-102 historical-replay-first plan](experiments/LAB-002-social-news-radar/S10_HISTORICAL_REPLAY_PLAN_D102.md)
+- [D-102 machine-readable plan](experiments/LAB-002-social-news-radar/historical-replay-plan-d102.json)
+- [Protocol V1 draft](experiments/LAB-002-social-news-radar/PROTOCOL_V1_DRAFT.md)
+- [S10 Plan V0](experiments/LAB-002-social-news-radar/S10_PLAN_V0.md) ? historical background amended by D-102
 - [D-093 decision journal](journal/2026-10-06-d093-archive-a5-open-lab002-social-news-radar.md)
 
 S10 must still freeze the source, causal collection semantics, cheap clustering,
@@ -380,7 +383,8 @@ Design the experiment before implementation.
 
 Before S10 exit, freeze:
 - selected $0 reproducible social/community source surface;
-- causal collection/replay semantics;
+- historical sealed-archive replay semantics and a separate live source-health contract;
+- causal ordering/clock semantics for both historical replay and live transport;
 - cheap topic/cluster unit;
 - shared numeric topic-signal schema;
 - Code/Fly/(optional hybrid) contestant definitions;

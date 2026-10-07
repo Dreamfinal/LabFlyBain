@@ -118,6 +118,12 @@ If no credible causal historical social archive exists under the $0 rule,
 prefer a bounded prospective first-observed collection over pretending that a
 mutable current API snapshot is historical replay.
 
+**D-102 amendment:** a credible Jetstream sealed archive now exists and is the
+preferred LAB-002 scientific path. Use prospective live capture primarily for
+source-health/mechanics. Historical development and locked replay must use pinned
+sequence bounds, historical first-observed timestamps, strict prefix causality and
+disjoint development/locked windows. See `S10_HISTORICAL_REPLAY_PLAN_D102.md`.
+
 ## 7. Data design
 
 Preferred evidence shape:

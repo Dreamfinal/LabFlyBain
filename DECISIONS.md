@@ -1628,3 +1628,61 @@ acquisition/source expansion, change D100 labels/results, or retune A5.
 Read [D101 report](experiments/LAB-002-social-news-radar/S10_REVIEW_D101.md),
 [journal](journal/2026-10-07-d101-rex-d100-review.md) and
 [checkpoint](experiments/LAB-002-social-news-radar/manifests/d101-rex-review/checkpoint.json).
+
+
+## D-102 — Replan LAB-002 around causal historical replay (2026-10-07)
+
+**Decision:** keep **LAB-002 / S10 / LAB_READY / UNFROZEN**, preserve D-094
+through D-101 as historical development evidence, and change the default
+scientific execution strategy from prospective-live-first to
+**historical-replay-first**.
+
+D-101 proves one bounded live source-health interval can meet the local >=0.99
+connected-coverage proposal and replay reproducibly, but its sealed two-issuer
+primary frame contains zero cards and zero ROUTE stories. Waiting for useful
+future posts is therefore not a necessary or efficient prerequisite for the
+scientific test.
+
+Fresh 2026 official Jetstream documentation confirms a full-network sealed archive,
+monotonic sequence numbers, witness timestamps, bounded archive planning and
+snapshot-only replay. Historical replay is causal when sequence order is preserved
+and state at sequence N uses no evidence from later sequences.
+
+Separate the source roles:
+
+- **Live = transport/source health:** availability, reconnect/resume, durability
+  boundaries and optional archive-to-live seam.
+- **Historical sealed replay = scientific quality arena:** clustering,
+  reference-story construction, later Code/Fly development and locked evaluation.
+
+For historical replay, use Jetstream sequence as ordering identity and archived
+witnessedAt as the first-observed causal story clock. Provider/display time remains
+metadata; local download/replay wall time measures compute only.
+
+The first D-102 feasibility dataset will be one deterministic recent **fully sealed
+48-hour** historical window. Its sealed tip, witness-time bounds, sequence bounds,
+filters and planner evidence must be pinned before semantic labels. No searching
+multiple windows for favorable news density or scores. Once opened, this window
+is permanently development-only.
+
+Before labels, compare predeclared business/reference surfaces using deterministic
+metadata/workload only. ROUTE labels, story quality, cluster scores, contestant
+output and future outcomes cannot select the surface.
+
+D-101's clustering failure remains binding: conservative precision
+0.8413685602720745 is below the unchanged 0.90 proposal. The historical block
+must measure pair precision and independent reference-story fragmentation/coverage
+together; precision obtained by excessive singleton splitting is not sufficient.
+
+Before S20, freeze a deterministic **disjoint historical development/locked
+window rule**. Locked bounds must be sealed before locked labels or contestant
+outcomes. If a locked interval is underpowered, report inconclusive rather than
+extending/replacing it after outcomes.
+
+No Code/Fly tuning, benchmark, locked evaluation, gate weakening, paid historical
+source, source expansion or A5 retuning is opened by D-102.
+
+Read
+[D-102 plan](experiments/LAB-002-social-news-radar/S10_HISTORICAL_REPLAY_PLAN_D102.md)
+and
+[D-102 journal](journal/2026-10-07-d102-historical-replay-first-replan.md).

@@ -1,0 +1,101 @@
+{
+  "artifact_pins": [
+    {
+      "bytes": 196294,
+      "path": "DECISIONS.md",
+      "sha256": "8d9999be4f19298d8848991985e598c3822cf43bdc0ca9be7f1e3082df558b14"
+    },
+    {
+      "bytes": 21826,
+      "path": "ROADMAP.md",
+      "sha256": "e22202b3b339b4f3cefff72bc2c7a6b9429428bcf6e0bc8e6ecb618e34c5ff60"
+    },
+    {
+      "bytes": 5869,
+      "path": "current_state.md",
+      "sha256": "7266a93168c6ca059f454940f2aaf1aab7c45d3d07335d128bc7d4c2431be14d"
+    },
+    {
+      "bytes": 16862,
+      "path": "experiments/LAB-002-social-news-radar/PROTOCOL_V1_DRAFT.md",
+      "sha256": "5028f5d2276ff3ddafd0e38de7275b8f212aae83fa5a27f6d6a5d2b423982e1b"
+    },
+    {
+      "bytes": 10568,
+      "path": "experiments/LAB-002-social-news-radar/S10_PLAN_V0.md",
+      "sha256": "248813e8ef60b41503a3738c00f72b9b1f7b30a8b3d3ea8cc37054058e87be08"
+    },
+    {
+      "bytes": 5583,
+      "path": "experiments/LAB-002-social-news-radar/protocol-v1-draft.json",
+      "sha256": "c70cf01cbc84728b66407984e714c2334f59677c850a5a7d3e33d403eebfb00d"
+    },
+    {
+      "bytes": 9202,
+      "path": "experiments/LAB-002-social-news-radar/S10_HISTORICAL_REPLAY_PLAN_D102.md",
+      "sha256": "70b871ddc572e430d1a0ad8a202b80112b0e65cc02774b11247a7b581e584a97"
+    },
+    {
+      "bytes": 3513,
+      "path": "experiments/LAB-002-social-news-radar/historical-replay-plan-d102.json",
+      "sha256": "16c7f5e9d8dde85a0fe63219333c10ad6934158dabc8f3dd267480ea383e426d"
+    },
+    {
+      "bytes": 5782,
+      "path": "journal/2026-10-07-d102-historical-replay-first-replan.md",
+      "sha256": "47c662fb36bfb32ad78d68ebc31a5ab9e517c4705a4b1ecf7a6d1854fb80ab4c"
+    }
+  ],
+  "base_commit": "df79f0d7b588dea4c88cbb5e4e73b310267abea4",
+  "code_fly_started": false,
+  "d101_preserved": {
+    "global_pair_precision": 0.8413685602720745,
+    "primary_cards": 0,
+    "primary_route_stories": 0,
+    "source_health_pass": true
+  },
+  "d102_feasibility_window": {
+    "duration_hours": 48,
+    "locked_eligible": false,
+    "selection": "deterministic recent fully sealed window pinned before labels"
+  },
+  "date": "2026-10-07",
+  "decision_id": "D-102",
+  "exact_next_action": "Stay S10. Validate bounded Jetstream v2 sealed-archive snapshot access on a small slice, prove deterministic historical replay, then pin one recent fully sealed 48h development-only seq/witness window before labels; materialize it, size business reference surfaces label-free, predeclare clustering repairs, and measure pair precision plus reference-story fragmentation/coverage and workload before freeze review.",
+  "experiment": "LAB-002-social-news-radar",
+  "historical_causal_clock": "witnessedAt",
+  "historical_order_identity": "seq",
+  "historical_role": "PRIMARY_SCIENTIFIC_QUALITY_ARENA",
+  "historical_source_candidate": "Bluesky Jetstream v2 sealed archive",
+  "live_role": "SOURCE_HEALTH_AND_TRANSPORT_MECHANICS",
+  "locked_evaluation_started": false,
+  "official_docs_checked": [
+    "https://github.com/bluesky-social/jetstream/blob/main/docs/README.md",
+    "https://github.com/bluesky-social/jetstream/blob/main/options.go"
+  ],
+  "protocol_frozen": false,
+  "public_zero_dollar_archive_access": "REQUIRES_EXECUTION_VERIFICATION_BEFORE_FREEZE",
+  "quality_proposals_unchanged": {
+    "locked_route_story_min": 30,
+    "pair_precision_min": 0.9,
+    "story_fragmentation_max": 0.2
+  },
+  "runtime_code_changed": false,
+  "s20_opened": false,
+  "schema_version": 1,
+  "state": "LAB_READY",
+  "state_after": "S10",
+  "state_before": "S10",
+  "strategy": "HISTORICAL_REPLAY_FIRST",
+  "timezone": "Asia/Bangkok",
+  "verification": {
+    "git_diff_cached_check": "PASS",
+    "json_validation": "PASS",
+    "precommit_main_origin_divergence": [
+      0,
+      0
+    ],
+    "social_radar_tests": "89/89 PASS",
+    "staged_artifact_pins": "9/9 PASS"
+  }
+}

@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: UNFROZEN_S10
 state_id: S10
 state: LAB_READY
-status: d101_rex_review_complete_source_pass_quality_fail_primary_empty_unfrozen
+status: d102_historical_replay_first_replan_unfrozen
 last_updated: 2026-10-07
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -15,67 +15,131 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 **LAB-002 remains S10 / LAB_READY / UNFROZEN. A5 remains archived at S99.**
 
-D-101 Rex independently reviewed D100 commit
-`c2918800121bb2c92dce222f4521f77f54209ffa` against retained raw evidence.
-Accept reproducible bounded S10 evidence; **reject freeze and S20**.
+D-101 remains accepted independent evidence: the 1,200-second live source-health
+run passes the local >=0.99 connected-coverage proposal, deterministic replay is
+reproducible, but clustering quality remains below proposal and the sealed
+two-issuer primary reference is empty.
 
-## Verified gates and remaining blockers
+D-102 changes the LAB-002 execution strategy without resetting prior evidence:
 
-- **Source PASS for this interval:** one complete 1200s attempt, 101583 frames,
-  one connection, no error/retry/unexpected drop. Full-wall coverage
-  0.9982217133146059 >=0.99; acquisition coverage 0.9983960673693809.
-  No retry-conditioned selection; pooled coverage equals the sole attempt.
-  Upstream completeness UNKNOWN, no fsync/crash-durability proof. D099 proves
-  a WebSocket disconnect only, not host-wide outage or causal quality failure.
-- **Global clustering quality FAIL:** conservative weighted precision
-  0.8413685602720745; all-UNCERTAIN-as-SAME 0.8655529663685603; both <0.90.
-  URL stratum 4 SAME/22 DIFFERENT/6 UNCERTAIN. Shared form/radio URLs remain
-  decisive anchors in inspected false merges. No D100 label/rule changes.
-- **Primary reference NOT ESTABLISHED:** scored 1080s /28757 English cards,
-  primary cards0, ROUTE stories0. Independent raw scan finds no events by the
-  sealed2 issuer DIDs in full capture. Primary precision/coverage/fragmentation
-  remain null. Residual2 ROUTE do not enter primary. >=30-story supply/duration,
-  reference workload and business-quality readiness remain unestablished.
-- **Judging uncertainty:** accepted passes disagree77/120(.6416666666666667).
-  Exact saved-label finalization does not create human gold. Accepted wall sum
-  634.2760694s + preserved invalidB275.8005555s =910.0766249s;
-  workflow elapsed903.287392s includes overlaps/gaps, not human judge-hours.
-  InvalidB has one missing/non-string reason; whole-pass replacement on same
-  packet/rubric was predeclared. All3 invalid artifact pins retained.
+> **Live tests the pipe. Historical sealed replay tests the brain.**
 
-Verification:7/7 exact D100 committed artifact pins;159/159 external catalog pins;
-28/28 D100 source seals; implementation/tests unchanged from D099;89/89 fresh tests;
-fresh raw replay/reference/joint10 content outputs byte-identical; finalization
-aggregate/label-map exact; metadata28 matching retained bodies with original
-retrieval times and unchanged2-DID roster. D099's8 lost originals remain lost.
-Prelaunch/prejudge receipts precede labels. Same-model fresh-context claims are
-declared, not full technical isolation attestation from saved JSON alone.
+## D-102 strategy
+
+Primary scientific source candidate:
+**Bluesky Jetstream v2 sealed archive**.
+
+Historical scientific semantics:
+- replay one bounded sealed sequence range;
+- event order/resume identity = Jetstream monotonic sequence;
+- first-observed causal story time = archived witnessedAt;
+- time / legacy time_us = provider/display metadata only;
+- local replay/download time = compute-cost measurement only;
+- no mutable current AppView response or future hydration;
+- strict prefix causality: state at sequence N can use only events at or before N.
+
+Live Jetstream remains a separate health/mechanics lane for availability,
+reconnect/resume and storage behavior. D-101 already provides one bounded
+99.8222% local health PASS. Live windows no longer need to contain reference
+stories for LAB-002 to progress.
+
+## First historical feasibility window
+
+D-102 proposes one deterministic recent **fully sealed 48-hour** development
+window.
+
+Before semantic labels are opened:
+1. pin the archive sealed tip and source/version;
+2. set the end to the latest fully sealed witness boundary available at declaration;
+3. set the start to end minus 48 hours;
+4. resolve and pin the historical sequence bounds;
+5. pin planner responses/filters/hashes.
+
+Do not inspect several windows and choose a news-rich one.
+
+Once opened, the D-102 48-hour window is permanently development-only and can
+never be reused as locked evaluation.
+
+Historical replay may run faster than real time. All temporal logic must use the
+historical causal clock, not CPU wall time.
+
+## Why the replan is necessary
+
+D-101's live experiment is valid but has:
+- 28,757 scored English cards;
+- **0 primary cards** from the two sealed issuer DIDs;
+- **0 primary ROUTE stories**;
+- global conservative pair precision **0.8413685602720745 < 0.90**.
+
+Waiting for another live interval can therefore spend wall-clock time without
+creating a scientific denominator. Historical replay removes that dependency
+while preserving causality.
+
+D-101 clustering/reference failures are not erased. They become development
+inputs for the new historical design.
+
+## Reference-supply rule
+
+Before labels on the fixed historical window, compare predeclared business
+surfaces using metadata/workload only, for example:
+- official issuer DIDs;
+- predeclared financial/news source DIDs;
+- vetted issuer-owned disclosure endpoints;
+- separately reported third-party residual.
+
+Allowed selection evidence:
+event/card volume, distinct DIDs, link/no-link/revision counts, storage/replay
+volume and other deterministic metadata.
+
+Forbidden for surface/window selection:
+ROUTE labels, story quality, clustering score, Code/Fly output or future outcomes.
+
+The goal is the smallest business-relevant reproducible surface with practical
+review workload and plausible >=30 unique ROUTE stories in a fixed duration.
+
+## Quality discipline
+
+Do not run another pair-precision-only tuning loop on previously labeled data.
+
+On the new historical development window measure jointly:
+- within-cluster pair precision, proposal >=0.90;
+- reference-story fragmentation, proposal <=0.20;
+- scoped story coverage;
+- actual reference/adjudication workload;
+- unique ROUTE-story supply.
+
+High precision obtained by making nearly every item a singleton is not sufficient.
 
 ## Exact next action
 
-Read the D101 report/journal/checkpoint below. Prepare a separately predeclared S10
-plan for useful issuer supply/reference workload and duration supporting >=30
-unique primary ROUTE plausibility; repair recurring-URL anchors and validate
-judge reliability/joint quality on a nonempty reference. Do not choose intervals
-from labels, tune pair precision alone, or start another probe automatically.
-Keep .90/.20/.99 unchanged. No Code/Fly, locked acquisition, source expansion,
-S20, Protocol V1 freeze or A5 retuning is authorized by this review.
+Stay in **S10 / UNFROZEN**.
+
+1. Validate public zero-dollar Jetstream v2 sealed-archive snapshot access on a
+   small bounded historical slice.
+2. Implement/prove deterministic sequence-bounded snapshot replay and hash
+   reproducibility separately from the existing live collector.
+3. Declare and pin the deterministic recent-48h witness/sequence window before
+   semantic labels.
+4. Materialize that fixed 48h development-only historical window.
+5. Run label-free business-surface supply sizing.
+6. Predeclare structural clustering repairs.
+7. Build a blind scoped reference story set.
+8. Measure pair precision + story fragmentation/coverage + reference workload.
+9. Request independent freeze-readiness review.
+
+Do not implement/tune Code or Fly, run a benchmark, open locked evaluation,
+lower gates, choose a news-rich historical window, use paid historical APIs,
+expand sources, freeze Protocol V1, enter S20 or retune A5.
 
 ## Authoritative evidence for next startup
 
-- [D101 Thai report](experiments/LAB-002-social-news-radar/S10_REVIEW_D101.md)
-- [D101 journal](journal/2026-10-07-d101-rex-d100-review.md)
-- [D101 checkpoint](experiments/LAB-002-social-news-radar/manifests/d101-rex-review/checkpoint.json)
-- [D100 declaration](experiments/LAB-002-social-news-radar/S10_DECLARATION_D100.md),
-  [report](experiments/LAB-002-social-news-radar/S10_RERUN_D100.md),
-  [checkpoint](experiments/LAB-002-social-news-radar/manifests/d100-rerun/checkpoint.json),
-  [catalog](experiments/LAB-002-social-news-radar/manifests/d100-rerun/external-catalog.json)
-- [Reproduction](experiments/LAB-002-social-news-radar/S10_REPRODUCTION.md),
-  [D100 journal](journal/2026-10-07-d100-lab002-rerun.md), DECISIONS D099-D101
+- [D-102 historical replay plan](experiments/LAB-002-social-news-radar/S10_HISTORICAL_REPLAY_PLAN_D102.md)
+- [D-102 machine-readable plan](experiments/LAB-002-social-news-radar/historical-replay-plan-d102.json)
+- [D-102 journal](journal/2026-10-07-d102-historical-replay-first-replan.md)
+- [D-102 checkpoint](experiments/LAB-002-social-news-radar/manifests/d102-historical-replay-replan/checkpoint.json)
+- [Protocol V1 draft](experiments/LAB-002-social-news-radar/PROTOCOL_V1_DRAFT.md)
+- [D-101 review](experiments/LAB-002-social-news-radar/S10_REVIEW_D101.md)
 
-External workspace:
-`C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-72eb84f3ee`.
-Original evidence `artifacts/lab002-d100-rerun` remains immutable.
-New review receipts/logs/reproductions `artifacts/lab002-d101-rex-review`.
-Raw/text/hidden maps/labels stay external; unrelated preexisting untracked files
-remain preserved and excluded from review staging.
+Unrelated untracked docs/, translations/, third_party/ and
+journal/2026-10-06-s40-b5-technical-vr-smoke.md remain outside LAB-002 D-102 and
+must not be staged or modified.
