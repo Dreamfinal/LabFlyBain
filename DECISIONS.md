@@ -1810,3 +1810,37 @@ enter S20.
 Read experiments/LAB-002-social-news-radar/S10_REVIEW_D105.md and
 journal/2026-10-07-d105-rex-d104-review.md.
 
+
+## D-106 — Hosted historical contract fails; source survey returned for owner decision (2026-10-07)
+
+Completed the owner-authorized bounded official/provider contract research.
+Classify Bluesky-hosted Jetstream v2 **INCOMPATIBLE with D102 exact strict-prefix
+48h historical replay**: current/pinned upstream stores latest versions and
+physically removes superseded create/update payloads; reviewed consumer plan/
+list/segment/block schemas/handlers provide no retained pre-compaction generation
+or full-history access guarantee. Seq/witness envelopes, validators, Range and
+operator backups are insufficient. No archive request/download followed.
+
+Official OAuth account UI/source documents key creation; hosted service is
+described as free. Numeric byte allowance/refill rate and explicit no-payment/
+no-trial/no-promotional-credit eligibility remain UNKNOWN. No key was created or
+tested; D104401 is authentication evidence, not paid-service evidence.
+
+Exactly two alternate candidate families were surveyed without semantic data:
+GH Archive hourly event files (original observation time/order/full-version
+contract unestablished) and HN Firebase/Algolia (mutable current items/index with
+creation-date filters). Neither qualifies for exact historical prefixes.
+
+**Remain LAB-002 S10 / LAB_READY / UNFROZEN; A5 S99 unchanged.** D102/D103 canonical
+strategy/causal/no-oracle rules are unchanged; no source switch, capture, labels,
+Code/Fly, locked evaluation, freeze or S20. Recommendation only: owner/Rex
+consider prospective append-only first-observed capture on the existing live
+source, with explicit observation-clock/window/gap/durability plan and at least
+48 elapsed hours after a future declared start. This requires a separate owner
+strategy decision, not an autonomous downgrade of the history requirement.
+
+Next: independent Rex/GPT and owner review of the D106 decision matrix and
+source evidence; an explicit strategy decision before any acquisition.
+Read experiments/LAB-002-social-news-radar/S10_CONTRACT_SOURCE_RESOLUTION_D106.md,
+manifests/d106-contract-source-resolution/checkpoint.json under that experiment,
+and journal/2026-10-07-d106-contract-source-resolution.md.

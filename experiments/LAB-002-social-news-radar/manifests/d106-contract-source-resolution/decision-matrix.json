@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-106",
+  "state_id": "S10",
+  "canonical_strategy_changed": false,
+  "alternate_source_candidates_researched": 2,
+  "rows": [
+    {
+      "id": "A",
+      "candidate": "Bluesky-hosted Jetstream v2",
+      "key_creation": "Documented OAuth account UI at https://bsky.network/account/; label and expiry; one-time secret display. Operational creation NOT_RUN.",
+      "service_free_claim": "PASS_PUBLISHED_SERVICE_LEVEL",
+      "payment_method_requirement": "UNKNOWN_NO_EXPLICIT_PROVIDER_GUARANTEE",
+      "paid_trial_or_promotional_credits": "UNKNOWN_NO_EXPLICIT_PROVIDER_EXCLUSION",
+      "numeric_byte_allowance": null,
+      "quota_mechanics": "Compressed response bytes; continuous refill;429/Retry-After;Range resume. Numeric allowance/refill rate unpublished in reviewed sources.",
+      "qualifying_zero_dollar_entitlement": "UNVERIFIED",
+      "causality": "seq/witnessedAt survive as envelopes, but physically removed superseded payloads make earlier exact prefixes unreconstructable.",
+      "history": "Latest-record-version retention; no full record history; physical compaction default4h. No consumer retained-generation selector in reviewed contract.",
+      "window_pinning": "Seq/witness bounds/ETag pin current-generation bytes only.",
+      "reproducibility": "Current surviving bytes can be pinned; cannot recreate removed historical versions.",
+      "verdict": "INCOMPATIBLE_WITH_D102_EXACT_STRICT_PREFIX_48H_HISTORICAL_REPLAY",
+      "risks": [
+        "superseded create/update payload loss",
+        "no consumer old-generation API",
+        "free entitlement/allowance incomplete"
+      ],
+      "source_ids": [
+        "js-bsky-jetstream-replay.html",
+        "js-bsky-jetstream-self-host.html",
+        "js-bsky-jetstream.html",
+        "js-bsky-account.html",
+        "js-jetstream-readme-pinned-8facdb4.md",
+        "js-listSegments-pinned.json",
+        "js-getSegment-pinned.json",
+        "js-getBlock-pinned.json",
+        "js-getsegment-pinned.go",
+        "js-getblock-pinned.go",
+        "js-planSnapshot-pinned.json",
+        "js-account-page-chunk-current.js"
+      ]
+    },
+    {
+      "id": "B",
+      "candidate": "GH Archive direct hourly JSON",
+      "access": "Published public HTTP download route; no account/payment/trial in that route. Data access not exercised in D106.",
+      "cost": "No cloud/BigQuery subscription used. Download byte quota not published in reviewed provider docs; acquisition cost not measured.",
+      "causality": "FAIL_CONTRACT: provider created_at and response iteration order are insufficient for exact original observation order/time. No per-event witnessed timestamp in published collector.",
+      "history": "Real archived event payloads; full edit/delete coverage and immutable old file generations not guaranteed by reviewed sources.",
+      "window_pinning": "Can name 48 hourly files deterministically, but processing-hour bins cannot establish exact first-observed 48h boundaries.",
+      "reproducibility": "Public filenames and future local hashes can pin fetched bytes. No files fetched; neither hashes nor filenames prove lost events or original observation timestamps.",
+      "raw_evidence_for_code_fly": "Event JSON carries observed source/type/payload structure without model preprocessing; payload sufficiency varies by event type and must not be supplemented by current URL/API hydration.",
+      "social_news_fit": "Open-source community activity and announcements plausibly support a narrow technology news surface; investment-wide fit and useful story count unestablished.",
+      "risks": [
+        "polling gaps",
+        "30s-6h documented upstream event latency",
+        "unproven original order",
+        "no per-event witness clock",
+        "unproven immutable generation contract",
+        "narrow business surface",
+        "third-party rights"
+      ],
+      "verdict": "FAIL_D102_EXACT_STRICT_PREFIX_HISTORY_CONTRACT",
+      "source_ids": [
+        "gharchive-site",
+        "gharchive-readme",
+        "gharchive-crawler-readme",
+        "gharchive-crawler",
+        "gharchive-obfuscate",
+        "github-events-docs"
+      ]
+    },
+    {
+      "id": "C",
+      "candidate": "Hacker News Firebase / Algolia HN Search",
+      "access": "Public documented item and date-search routes without a documented signup/payment flow. No data requests in D106.",
+      "cost": "No purchased credits/trial/cloud billing used. Official HN API says no current rate limit; Algolia HN Search publishes10000 requests/IP/hour; byte allowance unreported.",
+      "causality": "FAIL: item time/created_at is creation metadata, not event-version observation time. Item ids do not order edits/deletions or provide a historical witness clock.",
+      "history": "FAIL: current mutable item and refreshed search index; reviewed public APIs expose no historical version/event log. Published crawler overwrites same-id content/score/deletion state.",
+      "window_pinning": "Date predicates define a created-item range, not immutable payload versions or exact observation-time event window.",
+      "reproducibility": "Current search responses can change with edits/deletions/rank/score. Local response hash cannot turn current data into first-observed history.",
+      "raw_evidence_for_code_fly": "Title/text/URL/author/parent JSON could be encoded cheaply only at actual observation time; current score/descendants/context cannot be assigned retrospectively to item creation.",
+      "social_news_fit": "Provider identifies a community news site; news/discussion form is plausible, but no business-supply adequacy claimed from content.",
+      "risks": [
+        "later content at original creation time",
+        "edited/deleted items missing",
+        "mutable score/comment counts",
+        "ranked tree children",
+        "search pagination coverage",
+        "no historical mutation order"
+      ],
+      "verdict": "FAIL_MUTABLE_SNAPSHOT_IS_NOT_HISTORICAL_EVENT_LOG",
+      "source_ids": [
+        "hn-official-api",
+        "hn-search-about",
+        "hn-search-api-docs",
+        "hn-search-crawler",
+        "hn-search-item-model",
+        "hn-search-api-controller"
+      ]
+    },
+    {
+      "id": "D",
+      "candidate": "Prospective append-only first-observed capture on the existing live source",
+      "role": "FALLBACK_RECOMMENDATION_ONLY_PENDING_OWNER_AND_REX_REVIEW",
+      "advantages": [
+        "retain raw observed versions before later update/delete",
+        "deterministic local sequence and receive clock",
+        "prefix reproducible after capture",
+        "same social platform as prior mechanics evidence",
+        "no LLM/embedding before radar"
+      ],
+      "disadvantages": [
+        "requires48 elapsed hours plus setup/sealing/QA",
+        "cannot recover prior48h",
+        "uptime/gap and crash durability risk",
+        "useful story denominator remains unestablished",
+        "local-observed completeness is distinct from upstream-global completeness",
+        "clock/scope plan requires explicit owner decision"
+      ],
+      "waiting_time": "At least48 wall-clock hours from a future predeclared start, plus any declared warmup, setup, sealing and integrity checks; no start/end selected in D106.",
+      "causal_requirement": "Every observed frame/version is retained append-only with sequence, receive clocks and hashes; future updates/deletes do not erase earlier prefixes. Preserve original source order where available, document transport gaps, and prohibit retrospective current-state hydration.",
+      "capture_started": false,
+      "verdict": "CONDITIONAL_FALLBACK_NOT_A_PASS_OR_AUTHORIZATION",
+      "source_ids": [
+        "js-bsky-jetstream-replay.html"
+      ],
+      "repository_evidence": [
+        {
+          "path": "experiments/LAB-002-social-news-radar/S10_REVIEW_D101.md",
+          "commit": "bf3a1fdd8ab34a47726924226f311c0e12f90070",
+          "sha256": "2ca8babef3eec973c47889a37074986edadcadb3d48d6a5573a1ccb7baf82790"
+        }
+      ],
+      "access_cost": "Published live WebSocket no-key/no-metering statement; operational capture zero-dollar/limits validation NOT_RUN; archive API-key entitlement remains independently UNVERIFIED."
+    }
+  ],
+  "base_commit": "bf3a1fdd8ab34a47726924226f311c0e12f90070",
+  "date": "2026-10-07",
+  "timezone": "Asia/Bangkok",
+  "recommended_strategy": "PROSPECTIVE_FIRST_OBSERVED_CAPTURE_FALLBACK_FOR_OWNER_REX_DECISION_ONLY",
+  "approved_strategy_change": false,
+  "historical_source_qualified": false,
+  "no_oracle_boundary_unchanged": true,
+  "report": "experiments/LAB-002-social-news-radar/S10_CONTRACT_SOURCE_RESOLUTION_D106.md"
+}

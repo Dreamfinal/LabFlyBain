@@ -1,0 +1,612 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-106",
+  "capture_date_local": "2026-10-07",
+  "timezone": "Asia/Bangkok",
+  "base_commit": "bf3a1fdd8ab34a47726924226f311c0e12f90070",
+  "external_root": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research",
+  "sources": [
+    {
+      "id": "gharchive-site",
+      "url": "https://www.gharchive.org/",
+      "method": "GET",
+      "started_at_utc": "2026-10-07T03:26:47.566132+00:00",
+      "timeout_seconds": 20,
+      "body_cap_bytes": 2097152,
+      "retries": 0,
+      "kind": "documentation_or_source_code_only",
+      "status": 200,
+      "final_url": "https://www.gharchive.org/",
+      "headers": {
+        "Date": "Wed, 07 Oct 2026 03:26:49 GMT",
+        "Content-Type": "text/html; charset=utf-8",
+        "last-modified": "Mon, 17 Jun 2024 19:25:55 GMT"
+      },
+      "bytes": 19733,
+      "sha256": "94e083a82cba94fb2a0f765fe0eede0b2710165a18652cf1721319d5c72b494b",
+      "body_path": "gharchive-site.body",
+      "finished_at_utc": "2026-10-07T03:26:48.980503+00:00",
+      "external_path": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research/alternatives/gharchive-site.body",
+      "retrieval_date_local": "2026-10-07",
+      "retrieval_lane": "root_bounded_document_source_GET"
+    },
+    {
+      "id": "gharchive-readme",
+      "url": "https://raw.githubusercontent.com/igrigorik/gharchive.org/f1f4200e4a14da266081697adda7f1119cc54c03/README.md",
+      "method": "GET",
+      "started_at_utc": "2026-10-07T03:26:47.567026+00:00",
+      "timeout_seconds": 20,
+      "body_cap_bytes": 2097152,
+      "retries": 0,
+      "kind": "documentation_or_source_code_only",
+      "status": 200,
+      "final_url": "https://raw.githubusercontent.com/igrigorik/gharchive.org/f1f4200e4a14da266081697adda7f1119cc54c03/README.md",
+      "headers": {
+        "Content-Length": "1446",
+        "Content-Type": "text/plain; charset=utf-8",
+        "ETag": "\"b151f5831100f6e1af8f09e660034862f0a475fe56f1ebbde72f43ede94bc8aa\"",
+        "Date": "Wed, 07 Oct 2026 03:26:48 GMT"
+      },
+      "bytes": 1446,
+      "sha256": "7d565542b4fb186b8d7b9c06843741ada695e159d7d560d2874c867a73f816e0",
+      "body_path": "gharchive-readme.body",
+      "finished_at_utc": "2026-10-07T03:26:48.069499+00:00",
+      "external_path": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research/alternatives/gharchive-readme.body",
+      "retrieval_date_local": "2026-10-07",
+      "retrieval_lane": "root_bounded_document_source_GET"
+    },
+    {
+      "id": "gharchive-crawler-readme",
+      "url": "https://raw.githubusercontent.com/igrigorik/gharchive.org/f1f4200e4a14da266081697adda7f1119cc54c03/crawler/README.md",
+      "method": "GET",
+      "started_at_utc": "2026-10-07T03:26:47.568384+00:00",
+      "timeout_seconds": 20,
+      "body_cap_bytes": 2097152,
+      "retries": 0,
+      "kind": "documentation_or_source_code_only",
+      "status": 200,
+      "final_url": "https://raw.githubusercontent.com/igrigorik/gharchive.org/f1f4200e4a14da266081697adda7f1119cc54c03/crawler/README.md",
+      "headers": {
+        "Content-Length": "613",
+        "Content-Type": "text/plain; charset=utf-8",
+        "ETag": "\"93ad735027dbf52c3d0bd307b250c36eafae316a31773b1fcbb13e20c3ba57ba\"",
+        "Date": "Wed, 07 Oct 2026 03:26:48 GMT"
+      },
+      "bytes": 613,
+      "sha256": "170e784e55cbee07bb91e6c6596771ea3da5967b51356c3e8ecdcd3ddc5af5b3",
+      "body_path": "gharchive-crawler-readme.body",
+      "finished_at_utc": "2026-10-07T03:26:48.069017+00:00",
+      "external_path": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research/alternatives/gharchive-crawler-readme.body",
+      "retrieval_date_local": "2026-10-07",
+      "retrieval_lane": "root_bounded_document_source_GET"
+    },
+    {
+      "id": "gharchive-crawler",
+      "url": "https://raw.githubusercontent.com/igrigorik/gharchive.org/f1f4200e4a14da266081697adda7f1119cc54c03/crawler/crawler.rb",
+      "method": "GET",
+      "started_at_utc": "2026-10-07T03:26:47.568949+00:00",
+      "timeout_seconds": 20,
+      "body_cap_bytes": 2097152,
+      "retries": 0,
+      "kind": "documentation_or_source_code_only",
+      "status": 200,
+      "final_url": "https://raw.githubusercontent.com/igrigorik/gharchive.org/f1f4200e4a14da266081697adda7f1119cc54c03/crawler/crawler.rb",
+      "headers": {
+        "Content-Length": "3029",
+        "Content-Type": "text/plain; charset=utf-8",
+        "ETag": "\"67da3b78b377e3782f6103b1fccac19d5183cef7d7a3e062f180319a328557d8\"",
+        "Date": "Wed, 07 Oct 2026 03:26:48 GMT"
+      },
+      "bytes": 3029,
+      "sha256": "a76f89e30178329253cf0ad2cfa129520f6718059ecd509cb63b35006d28d31f",
+      "body_path": "gharchive-crawler.body",
+      "finished_at_utc": "2026-10-07T03:26:48.064881+00:00",
+      "external_path": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research/alternatives/gharchive-crawler.body",
+      "retrieval_date_local": "2026-10-07",
+      "retrieval_lane": "root_bounded_document_source_GET"
+    },
+    {
+      "id": "gharchive-obfuscate",
+      "url": "https://raw.githubusercontent.com/igrigorik/gharchive.org/f1f4200e4a14da266081697adda7f1119cc54c03/crawler/obfuscate.rb",
+      "method": "GET",
+      "started_at_utc": "2026-10-07T03:26:48.064937+00:00",
+      "timeout_seconds": 20,
+      "body_cap_bytes": 2097152,
+      "retries": 0,
+      "kind": "documentation_or_source_code_only",
+      "status": 200,
+      "final_url": "https://raw.githubusercontent.com/igrigorik/gharchive.org/f1f4200e4a14da266081697adda7f1119cc54c03/crawler/obfuscate.rb",
+      "headers": {
+        "Content-Length": "480",
+        "Content-Type": "text/plain; charset=utf-8",
+        "ETag": "\"fd3d2e45436718e54a90fcc3c8b935ee7be75d85163397eaee51f17aab50e560\"",
+        "Date": "Wed, 07 Oct 2026 03:26:48 GMT"
+      },
+      "bytes": 480,
+      "sha256": "f131627ec868b84f04537895f0522951c332f588a0cba8fba8faf356ef97b8d7",
+      "body_path": "gharchive-obfuscate.body",
+      "finished_at_utc": "2026-10-07T03:26:48.397381+00:00",
+      "external_path": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research/alternatives/gharchive-obfuscate.body",
+      "retrieval_date_local": "2026-10-07",
+      "retrieval_lane": "root_bounded_document_source_GET"
+    },
+    {
+      "id": "github-events-docs",
+      "url": "https://docs.github.com/en/rest/activity/events?apiVersion=2022-11-28",
+      "method": "GET",
+      "started_at_utc": "2026-10-07T03:26:48.069058+00:00",
+      "timeout_seconds": 20,
+      "body_cap_bytes": 2097152,
+      "retries": 0,
+      "kind": "documentation_or_source_code_only",
+      "status": 200,
+      "final_url": "https://docs.github.com/en/rest/activity/events?apiVersion=2022-11-28",
+      "headers": {
+        "Content-Length": "1575776",
+        "Content-Type": "text/html; charset=utf-8",
+        "Date": "Wed, 07 Oct 2026 03:26:49 GMT"
+      },
+      "bytes": 1575776,
+      "sha256": "e80d60d56dfba5815e010f92621f750c37c24a8675557ebd947a8ad49989db87",
+      "body_path": "github-events-docs.body",
+      "finished_at_utc": "2026-10-07T03:26:49.428442+00:00",
+      "external_path": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research/alternatives/github-events-docs.body",
+      "retrieval_date_local": "2026-10-07",
+      "retrieval_lane": "root_bounded_document_source_GET"
+    },
+    {
+      "id": "hn-official-api",
+      "url": "https://raw.githubusercontent.com/HackerNews/API/8a0528f538bca407c2ceeeefc9bee48bdb99c1c8/README.md",
+      "method": "GET",
+      "started_at_utc": "2026-10-07T03:26:48.069528+00:00",
+      "timeout_seconds": 20,
+      "body_cap_bytes": 2097152,
+      "retries": 0,
+      "kind": "documentation_or_source_code_only",
+      "status": 200,
+      "final_url": "https://raw.githubusercontent.com/HackerNews/API/8a0528f538bca407c2ceeeefc9bee48bdb99c1c8/README.md",
+      "headers": {
+        "Content-Length": "12878",
+        "Content-Type": "text/plain; charset=utf-8",
+        "ETag": "\"f799a344ed00b5c4a729baf6744d8cf7f9db5f8af34d8f8cfe16aa635ceaee97\"",
+        "Date": "Wed, 07 Oct 2026 03:26:48 GMT"
+      },
+      "bytes": 12878,
+      "sha256": "d05432c450dbf604b62611ec012cdf18ca15e31005a3c2ab071d6bb8de82e61b",
+      "body_path": "hn-official-api.body",
+      "finished_at_utc": "2026-10-07T03:26:48.400756+00:00",
+      "external_path": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research/alternatives/hn-official-api.body",
+      "retrieval_date_local": "2026-10-07",
+      "retrieval_lane": "root_bounded_document_source_GET"
+    },
+    {
+      "id": "hn-search-about",
+      "url": "https://raw.githubusercontent.com/algolia/hn-search/e27760e09840a6fa3efc592649fceb89237e4c2f/app/javascript/views/About.tsx",
+      "method": "GET",
+      "started_at_utc": "2026-10-07T03:26:48.397416+00:00",
+      "timeout_seconds": 20,
+      "body_cap_bytes": 2097152,
+      "retries": 0,
+      "kind": "documentation_or_source_code_only",
+      "status": 200,
+      "final_url": "https://raw.githubusercontent.com/algolia/hn-search/e27760e09840a6fa3efc592649fceb89237e4c2f/app/javascript/views/About.tsx",
+      "headers": {
+        "Content-Length": "1963",
+        "Content-Type": "text/plain; charset=utf-8",
+        "ETag": "\"cc46f2ea8e782d5c696912a9c7c1f00d88006d2790db4f5f62af8adcdcf0bb4c\"",
+        "Date": "Wed, 07 Oct 2026 03:26:49 GMT"
+      },
+      "bytes": 1963,
+      "sha256": "0681a809fd63a4d1a391d0d2d8d0a15cf5f091099b493900a4ebe8dc79c9c02a",
+      "body_path": "hn-search-about.body",
+      "finished_at_utc": "2026-10-07T03:26:48.749513+00:00",
+      "external_path": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research/alternatives/hn-search-about.body",
+      "retrieval_date_local": "2026-10-07",
+      "retrieval_lane": "root_bounded_document_source_GET"
+    },
+    {
+      "id": "hn-search-api-docs",
+      "url": "https://raw.githubusercontent.com/algolia/hn-search/e27760e09840a6fa3efc592649fceb89237e4c2f/app/javascript/views/Api.tsx",
+      "method": "GET",
+      "started_at_utc": "2026-10-07T03:26:48.400788+00:00",
+      "timeout_seconds": 20,
+      "body_cap_bytes": 2097152,
+      "retries": 0,
+      "kind": "documentation_or_source_code_only",
+      "status": 200,
+      "final_url": "https://raw.githubusercontent.com/algolia/hn-search/e27760e09840a6fa3efc592649fceb89237e4c2f/app/javascript/views/Api.tsx",
+      "headers": {
+        "Content-Length": "37823",
+        "Content-Type": "text/plain; charset=utf-8",
+        "ETag": "\"ca9154798aecb7ff952717b21c88ebf0f4bd9b7b77c2b36df0a34a4b4017bc76\"",
+        "Date": "Wed, 07 Oct 2026 03:26:49 GMT"
+      },
+      "bytes": 37823,
+      "sha256": "586c9be23d99819933cd82a055ec2633100d63cbd94833725fcdc54709b4e9ba",
+      "body_path": "hn-search-api-docs.body",
+      "finished_at_utc": "2026-10-07T03:26:48.768580+00:00",
+      "external_path": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research/alternatives/hn-search-api-docs.body",
+      "retrieval_date_local": "2026-10-07",
+      "retrieval_lane": "root_bounded_document_source_GET"
+    },
+    {
+      "id": "hn-search-crawler",
+      "url": "https://raw.githubusercontent.com/algolia/hn-search/e27760e09840a6fa3efc592649fceb89237e4c2f/app/workers/hacker_news_realtime_crawler.rb",
+      "method": "GET",
+      "started_at_utc": "2026-10-07T03:26:48.749572+00:00",
+      "timeout_seconds": 20,
+      "body_cap_bytes": 2097152,
+      "retries": 0,
+      "kind": "documentation_or_source_code_only",
+      "status": 200,
+      "final_url": "https://raw.githubusercontent.com/algolia/hn-search/e27760e09840a6fa3efc592649fceb89237e4c2f/app/workers/hacker_news_realtime_crawler.rb",
+      "headers": {
+        "Content-Length": "2865",
+        "Content-Type": "text/plain; charset=utf-8",
+        "ETag": "\"cbc0f015fa5582e6426988778d106b21de2cfad3dd97efe4ff35ff9dcc8bfbd5\"",
+        "Date": "Wed, 07 Oct 2026 03:26:49 GMT"
+      },
+      "bytes": 2865,
+      "sha256": "66b8a47f9c886f5c5090fd012ce379a0cb39a65e431f90664d5f9495ddba4bb4",
+      "body_path": "hn-search-crawler.body",
+      "finished_at_utc": "2026-10-07T03:26:49.091339+00:00",
+      "external_path": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research/alternatives/hn-search-crawler.body",
+      "retrieval_date_local": "2026-10-07",
+      "retrieval_lane": "root_bounded_document_source_GET"
+    },
+    {
+      "id": "hn-search-item-model",
+      "url": "https://raw.githubusercontent.com/algolia/hn-search/e27760e09840a6fa3efc592649fceb89237e4c2f/app/models/item.rb",
+      "method": "GET",
+      "started_at_utc": "2026-10-07T03:26:48.768622+00:00",
+      "timeout_seconds": 20,
+      "body_cap_bytes": 2097152,
+      "retries": 0,
+      "kind": "documentation_or_source_code_only",
+      "status": 200,
+      "final_url": "https://raw.githubusercontent.com/algolia/hn-search/e27760e09840a6fa3efc592649fceb89237e4c2f/app/models/item.rb",
+      "headers": {
+        "Content-Length": "7222",
+        "Content-Type": "text/plain; charset=utf-8",
+        "ETag": "\"af03736764efd6e36ffc2ea8202d987e7b25cfb36bc5cb6c8ae13c47e0991d29\"",
+        "Date": "Wed, 07 Oct 2026 03:26:49 GMT"
+      },
+      "bytes": 7222,
+      "sha256": "f4bd3d60a8b7c79921d724b55c8cfdd53517080b07e1e00f43607ce34411fee4",
+      "body_path": "hn-search-item-model.body",
+      "finished_at_utc": "2026-10-07T03:26:49.107533+00:00",
+      "external_path": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research/alternatives/hn-search-item-model.body",
+      "retrieval_date_local": "2026-10-07",
+      "retrieval_lane": "root_bounded_document_source_GET"
+    },
+    {
+      "id": "hn-search-api-controller",
+      "url": "https://raw.githubusercontent.com/algolia/hn-search/e27760e09840a6fa3efc592649fceb89237e4c2f/app/controllers/api/v1/search_controller.rb",
+      "method": "GET",
+      "started_at_utc": "2026-10-07T03:26:48.980566+00:00",
+      "timeout_seconds": 20,
+      "body_cap_bytes": 2097152,
+      "retries": 0,
+      "kind": "documentation_or_source_code_only",
+      "status": 200,
+      "final_url": "https://raw.githubusercontent.com/algolia/hn-search/e27760e09840a6fa3efc592649fceb89237e4c2f/app/controllers/api/v1/search_controller.rb",
+      "headers": {
+        "Content-Length": "316",
+        "Content-Type": "text/plain; charset=utf-8",
+        "ETag": "\"e912d11df1f4657da897ad3249be790a5777bd4913a1aa9dc5d50e8a45f23263\"",
+        "Date": "Wed, 07 Oct 2026 03:26:49 GMT"
+      },
+      "bytes": 316,
+      "sha256": "4b09fb609de5ed817035e0b586c30e50128a30f1e47af20331846a36e77f3839",
+      "body_path": "hn-search-api-controller.body",
+      "finished_at_utc": "2026-10-07T03:26:49.331870+00:00",
+      "external_path": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research/alternatives/hn-search-api-controller.body",
+      "retrieval_date_local": "2026-10-07",
+      "retrieval_lane": "root_bounded_document_source_GET"
+    },
+    {
+      "id": "js-bsky-jetstream-replay.html",
+      "url": "https://bsky.network/docs/jetstream-replay/",
+      "bytes": 97016,
+      "sha256": "f2e48e44525b6e50148cbb9cfd6154002da7ff661e51da47ed6fb4242a2a8321",
+      "external_path": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research/jetstream-contract/bsky-jetstream-replay.html",
+      "retrieval_date_local": "2026-10-07",
+      "retrieval_lane": "read_only_investigator_official_document_source_GET",
+      "request_timestamps_utc": null,
+      "receipt_limitation": "Original investigator manifest pins bytes/URL and capture date; per-request status/headers/timestamps not retained. No archive/data call."
+    },
+    {
+      "id": "js-bsky-jetstream-self-host.html",
+      "url": "https://bsky.network/docs/jetstream-self-host/",
+      "bytes": 45496,
+      "sha256": "e759580b9ab7c836170cd097308eeb241c8ad0f9ae9aeca98352172d6d945468",
+      "external_path": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research/jetstream-contract/bsky-jetstream-self-host.html",
+      "retrieval_date_local": "2026-10-07",
+      "retrieval_lane": "read_only_investigator_official_document_source_GET",
+      "request_timestamps_utc": null,
+      "receipt_limitation": "Original investigator manifest pins bytes/URL and capture date; per-request status/headers/timestamps not retained. No archive/data call."
+    },
+    {
+      "id": "js-bsky-jetstream.html",
+      "url": "https://bsky.network/docs/jetstream/",
+      "bytes": 78530,
+      "sha256": "24ee7a4849d78792cfedb3ee33fb38a1ed036e7cce425ee1c740beb7c8550494",
+      "external_path": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research/jetstream-contract/bsky-jetstream.html",
+      "retrieval_date_local": "2026-10-07",
+      "retrieval_lane": "read_only_investigator_official_document_source_GET",
+      "request_timestamps_utc": null,
+      "receipt_limitation": "Original investigator manifest pins bytes/URL and capture date; per-request status/headers/timestamps not retained. No archive/data call."
+    },
+    {
+      "id": "js-bsky-account.html",
+      "url": "https://bsky.network/account/",
+      "bytes": 23365,
+      "sha256": "0d5690eb8d7c9cd6608d63ed3a7ead0e026372b0a67883e5b5be3af24640b4cf",
+      "external_path": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research/jetstream-contract/bsky-account.html",
+      "retrieval_date_local": "2026-10-07",
+      "retrieval_lane": "read_only_investigator_official_document_source_GET",
+      "request_timestamps_utc": null,
+      "receipt_limitation": "Original investigator manifest pins bytes/URL and capture date; per-request status/headers/timestamps not retained. No archive/data call."
+    },
+    {
+      "id": "js-jetstream-readme-pinned-8facdb4.md",
+      "url": "https://raw.githubusercontent.com/bluesky-social/jetstream/8facdb4daab7fe5ce273f5f182f6eb0136054eb4/docs/README.md",
+      "bytes": 85565,
+      "sha256": "a8231eebf6fb79f9c72a9577f60766c0b424668b1af012bd1152ccffbb813776",
+      "external_path": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research/jetstream-contract/jetstream-readme-pinned-8facdb4.md",
+      "retrieval_date_local": "2026-10-07",
+      "retrieval_lane": "read_only_investigator_official_document_source_GET",
+      "request_timestamps_utc": null,
+      "receipt_limitation": "Original investigator manifest pins bytes/URL and capture date; per-request status/headers/timestamps not retained. No archive/data call."
+    },
+    {
+      "id": "js-listSegments-pinned.json",
+      "url": "https://raw.githubusercontent.com/bluesky-social/jetstream/8facdb4daab7fe5ce273f5f182f6eb0136054eb4/lexicons/network/bsky/jetstream/listSegments.json",
+      "bytes": 2069,
+      "sha256": "31a88c48101e991b0c729949e7a3d5f327f01bb37c87d80046819ad313965050",
+      "external_path": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research/jetstream-contract/listSegments-pinned.json",
+      "retrieval_date_local": "2026-10-07",
+      "retrieval_lane": "read_only_investigator_official_document_source_GET",
+      "request_timestamps_utc": null,
+      "receipt_limitation": "Original investigator manifest pins bytes/URL and capture date; per-request status/headers/timestamps not retained. No archive/data call."
+    },
+    {
+      "id": "js-getSegment-pinned.json",
+      "url": "https://raw.githubusercontent.com/bluesky-social/jetstream/8facdb4daab7fe5ce273f5f182f6eb0136054eb4/lexicons/network/bsky/jetstream/getSegment.json",
+      "bytes": 584,
+      "sha256": "43ff7c964f0a474940335df6bd5e0067f875cc9731d9f0b75f9559a0150e3c29",
+      "external_path": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research/jetstream-contract/getSegment-pinned.json",
+      "retrieval_date_local": "2026-10-07",
+      "retrieval_lane": "read_only_investigator_official_document_source_GET",
+      "request_timestamps_utc": null,
+      "receipt_limitation": "Original investigator manifest pins bytes/URL and capture date; per-request status/headers/timestamps not retained. No archive/data call."
+    },
+    {
+      "id": "js-getBlock-pinned.json",
+      "url": "https://raw.githubusercontent.com/bluesky-social/jetstream/8facdb4daab7fe5ce273f5f182f6eb0136054eb4/lexicons/network/bsky/jetstream/getBlock.json",
+      "bytes": 1057,
+      "sha256": "72bda5100b6b959157a6515067ad883585d2159e874b55dcf2f45edf23bdaafc",
+      "external_path": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research/jetstream-contract/getBlock-pinned.json",
+      "retrieval_date_local": "2026-10-07",
+      "retrieval_lane": "read_only_investigator_official_document_source_GET",
+      "request_timestamps_utc": null,
+      "receipt_limitation": "Original investigator manifest pins bytes/URL and capture date; per-request status/headers/timestamps not retained. No archive/data call."
+    },
+    {
+      "id": "js-getsegment-pinned.go",
+      "url": "https://raw.githubusercontent.com/bluesky-social/jetstream/8facdb4daab7fe5ce273f5f182f6eb0136054eb4/internal/xrpcapi/getsegment.go",
+      "bytes": 3278,
+      "sha256": "0c1b3d4e0969aa119d986862d37063ee16584f0f631f8a958ffa7c39527601bb",
+      "external_path": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research/jetstream-contract/getsegment-pinned.go",
+      "retrieval_date_local": "2026-10-07",
+      "retrieval_lane": "read_only_investigator_official_document_source_GET",
+      "request_timestamps_utc": null,
+      "receipt_limitation": "Original investigator manifest pins bytes/URL and capture date; per-request status/headers/timestamps not retained. No archive/data call."
+    },
+    {
+      "id": "js-getblock-pinned.go",
+      "url": "https://raw.githubusercontent.com/bluesky-social/jetstream/8facdb4daab7fe5ce273f5f182f6eb0136054eb4/internal/xrpcapi/getblock.go",
+      "bytes": 7359,
+      "sha256": "12f161e6bf05e6699cb8c95fc190c4af79488464726284629d8c79f5e17ca408",
+      "external_path": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research/jetstream-contract/getblock-pinned.go",
+      "retrieval_date_local": "2026-10-07",
+      "retrieval_lane": "read_only_investigator_official_document_source_GET",
+      "request_timestamps_utc": null,
+      "receipt_limitation": "Original investigator manifest pins bytes/URL and capture date; per-request status/headers/timestamps not retained. No archive/data call."
+    },
+    {
+      "id": "js-planSnapshot-pinned.json",
+      "url": "https://raw.githubusercontent.com/bluesky-social/jetstream/8facdb4daab7fe5ce273f5f182f6eb0136054eb4/lexicons/network/bsky/jetstream/planSnapshot.json",
+      "bytes": 5188,
+      "sha256": "f06e119e688ae68a8d12e332e88a0a5b21e85fb2ede9f28531d8f48e21b41846",
+      "external_path": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research/jetstream-contract/planSnapshot-pinned.json",
+      "retrieval_date_local": "2026-10-07",
+      "retrieval_lane": "read_only_investigator_official_document_source_GET",
+      "request_timestamps_utc": null,
+      "receipt_limitation": "Original investigator manifest pins bytes/URL and capture date; per-request status/headers/timestamps not retained. No archive/data call."
+    },
+    {
+      "id": "js-account-page-chunk-current.js",
+      "url": "https://bsky.network/assets/js/f15a4280.67c1bf53.js",
+      "bytes": 26956,
+      "sha256": "c7cc6c6a948c8797d6e772b2cb916516d3c6269e6f967ff39fded022a78219e1",
+      "external_path": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research/jetstream-contract/account-page-chunk-current.js",
+      "retrieval_date_local": "2026-10-07",
+      "retrieval_lane": "read_only_investigator_official_document_source_GET",
+      "request_timestamps_utc": null,
+      "receipt_limitation": "Original investigator manifest pins bytes/URL and capture date; per-request status/headers/timestamps not retained. No archive/data call."
+    }
+  ],
+  "external_pins": [
+    {
+      "path": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research/alternatives/declaration.json",
+      "bytes": 1840,
+      "sha256": "9595d586ba78eadf1b7c2aedcb2de38605971e82dd60f18d81c77655c0e2cae1"
+    },
+    {
+      "path": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research/alternatives/gharchive-crawler-readme.body",
+      "bytes": 613,
+      "sha256": "170e784e55cbee07bb91e6c6596771ea3da5967b51356c3e8ecdcd3ddc5af5b3"
+    },
+    {
+      "path": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research/alternatives/gharchive-crawler.body",
+      "bytes": 3029,
+      "sha256": "a76f89e30178329253cf0ad2cfa129520f6718059ecd509cb63b35006d28d31f"
+    },
+    {
+      "path": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research/alternatives/gharchive-obfuscate.body",
+      "bytes": 480,
+      "sha256": "f131627ec868b84f04537895f0522951c332f588a0cba8fba8faf356ef97b8d7"
+    },
+    {
+      "path": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research/alternatives/gharchive-readme.body",
+      "bytes": 1446,
+      "sha256": "7d565542b4fb186b8d7b9c06843741ada695e159d7d560d2874c867a73f816e0"
+    },
+    {
+      "path": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research/alternatives/gharchive-site.body",
+      "bytes": 19733,
+      "sha256": "94e083a82cba94fb2a0f765fe0eede0b2710165a18652cf1721319d5c72b494b"
+    },
+    {
+      "path": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research/alternatives/github-events-docs.body",
+      "bytes": 1575776,
+      "sha256": "e80d60d56dfba5815e010f92621f750c37c24a8675557ebd947a8ad49989db87"
+    },
+    {
+      "path": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research/alternatives/hn-official-api.body",
+      "bytes": 12878,
+      "sha256": "d05432c450dbf604b62611ec012cdf18ca15e31005a3c2ab071d6bb8de82e61b"
+    },
+    {
+      "path": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research/alternatives/hn-search-about.body",
+      "bytes": 1963,
+      "sha256": "0681a809fd63a4d1a391d0d2d8d0a15cf5f091099b493900a4ebe8dc79c9c02a"
+    },
+    {
+      "path": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research/alternatives/hn-search-api-controller.body",
+      "bytes": 316,
+      "sha256": "4b09fb609de5ed817035e0b586c30e50128a30f1e47af20331846a36e77f3839"
+    },
+    {
+      "path": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research/alternatives/hn-search-api-docs.body",
+      "bytes": 37823,
+      "sha256": "586c9be23d99819933cd82a055ec2633100d63cbd94833725fcdc54709b4e9ba"
+    },
+    {
+      "path": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research/alternatives/hn-search-crawler.body",
+      "bytes": 2865,
+      "sha256": "66b8a47f9c886f5c5090fd012ce379a0cb39a65e431f90664d5f9495ddba4bb4"
+    },
+    {
+      "path": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research/alternatives/hn-search-item-model.body",
+      "bytes": 7222,
+      "sha256": "f4bd3d60a8b7c79921d724b55c8cfdd53517080b07e1e00f43607ce34411fee4"
+    },
+    {
+      "path": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research/alternatives/receipts.json",
+      "bytes": 11590,
+      "sha256": "f1fc3fba58d13f38423a4399548c33e90d042daafd97b930e619aa7c1d1f848c"
+    },
+    {
+      "path": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research/jetstream-contract/account-page-chunk-current.js",
+      "bytes": 26956,
+      "sha256": "c7cc6c6a948c8797d6e772b2cb916516d3c6269e6f967ff39fded022a78219e1"
+    },
+    {
+      "path": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research/jetstream-contract/bsky-account.html",
+      "bytes": 23365,
+      "sha256": "0d5690eb8d7c9cd6608d63ed3a7ead0e026372b0a67883e5b5be3af24640b4cf"
+    },
+    {
+      "path": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research/jetstream-contract/bsky-jetstream-replay.html",
+      "bytes": 97016,
+      "sha256": "f2e48e44525b6e50148cbb9cfd6154002da7ff661e51da47ed6fb4242a2a8321"
+    },
+    {
+      "path": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research/jetstream-contract/bsky-jetstream-self-host.html",
+      "bytes": 45496,
+      "sha256": "e759580b9ab7c836170cd097308eeb241c8ad0f9ae9aeca98352172d6d945468"
+    },
+    {
+      "path": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research/jetstream-contract/bsky-jetstream.html",
+      "bytes": 78530,
+      "sha256": "24ee7a4849d78792cfedb3ee33fb38a1ed036e7cce425ee1c740beb7c8550494"
+    },
+    {
+      "path": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research/jetstream-contract/getblock-pinned.go",
+      "bytes": 7359,
+      "sha256": "12f161e6bf05e6699cb8c95fc190c4af79488464726284629d8c79f5e17ca408"
+    },
+    {
+      "path": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research/jetstream-contract/getBlock-pinned.json",
+      "bytes": 1057,
+      "sha256": "72bda5100b6b959157a6515067ad883585d2159e874b55dcf2f45edf23bdaafc"
+    },
+    {
+      "path": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research/jetstream-contract/getsegment-pinned.go",
+      "bytes": 3278,
+      "sha256": "0c1b3d4e0969aa119d986862d37063ee16584f0f631f8a958ffa7c39527601bb"
+    },
+    {
+      "path": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research/jetstream-contract/getSegment-pinned.json",
+      "bytes": 584,
+      "sha256": "43ff7c964f0a474940335df6bd5e0067f875cc9731d9f0b75f9559a0150e3c29"
+    },
+    {
+      "path": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research/jetstream-contract/jetstream-contract-findings.md",
+      "bytes": 10139,
+      "sha256": "50ee64591f6388bd73fdda6b54379d560e60225b5409ff49e53565915c416d8b"
+    },
+    {
+      "path": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research/jetstream-contract/jetstream-readme-pinned-8facdb4.md",
+      "bytes": 85565,
+      "sha256": "a8231eebf6fb79f9c72a9577f60766c0b424668b1af012bd1152ccffbb813776"
+    },
+    {
+      "path": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research/jetstream-contract/listSegments-pinned.json",
+      "bytes": 2069,
+      "sha256": "31a88c48101e991b0c729949e7a3d5f327f01bb37c87d80046819ad313965050"
+    },
+    {
+      "path": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research/jetstream-contract/manifest.json",
+      "bytes": 3211,
+      "sha256": "892535964fa44fc3848f086ef91077d0ef91f8cd21a14b0c7da1fe24ed45f427"
+    },
+    {
+      "path": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research/jetstream-contract/planSnapshot-pinned.json",
+      "bytes": 5188,
+      "sha256": "f06e119e688ae68a8d12e332e88a0a5b21e85fb2ede9f28531d8f48e21b41846"
+    },
+    {
+      "path": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research/startup-receipt.json",
+      "bytes": 5239,
+      "sha256": "426f1ac7614e7c2283484374c800af3cc046299cbce84b9b2c2d41a9001d1ed1"
+    },
+    {
+      "path": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research/fetch_d106_alternatives.py",
+      "bytes": 3730,
+      "sha256": "fd6924350f9d0a1cb7bc956fc534ca478dd44c71960c8d1c6fbfe94b1de21d90"
+    },
+    {
+      "path": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research/verify_d106.py",
+      "bytes": 4532,
+      "sha256": "dbf5c32f08488bcbd4e5e0bc871a303ebd5d32b4eb2356311a1567477fe0dfed"
+    },
+    {
+      "path": "C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-dceb374736/artifacts/lab002-d106-contract-research/internal-review.md",
+      "bytes": 2034,
+      "sha256": "3e94103a1b063c30aacd89da636903858386a7ae5b6353af138e433ef16d6c53"
+    }
+  ],
+  "source_repository_heads": {
+    "bluesky-social/jetstream": "8facdb4daab7fe5ce273f5f182f6eb0136054eb4",
+    "igrigorik/gharchive.org": "f1f4200e4a14da266081697adda7f1119cc54c03",
+    "HackerNews/API": "8a0528f538bca407c2ceeeefc9bee48bdb99c1c8",
+    "algolia/hn-search": "e27760e09840a6fa3efc592649fceb89237e4c2f"
+  },
+  "reproduction": "Offline: verify SHA256/length of each retained original. Online: GET each source URL without credentials; immutable raw GitHub source pins should match. Current HTML/JS may change; retain new responses separately rather than claiming same future hashes. No dataset or archive replay endpoints are included.",
+  "semantic_dataset_requests": 0,
+  "archive_requests": 0,
+  "key_creation_requests": 0
+}

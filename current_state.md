@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: UNFROZEN_S10
 state_id: S10
 state: LAB_READY
-status: d105_d104_accepted_hosted_archive_strict_prefix_blocked
+status: d106_contract_survey_complete_history_incompatible_owner_decision_pending
 last_updated: 2026-10-07
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -14,6 +14,24 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 # Current state
 
 **LAB-002 remains S10 / LAB_READY / UNFROZEN. A5 remains archived at S99.**
+
+D-106 completed the bounded contract/source-resolution research block.
+**Bluesky-hosted Jetstream v2 is INCOMPATIBLE with D102 exact strict-prefix 48h
+historical replay under the reviewed public contract.** Latest-version retention
+and physical compaction remain explicit; no consumer-accessible pre-compaction
+generation/full-history guarantee was found. No archive request/download followed.
+
+Key creation mechanics through the official OAuth account UI are documented and
+the service is described as free. Numeric byte allowance and explicit no-payment,
+no-paid-trial/no-promotional-credit terms remain **UNKNOWN / UNVERIFIED**; no key
+was created/tested. Authentication failures do not establish a paid service.
+
+Exactly two alternate candidate families were surveyed: GH Archive raw hourly
+JSON and HN Firebase/Algolia. Neither meets the complete history/order/time
+contract. No semantic dataset, labels or source switch was opened. The D106
+matrix recommends prospective append-only first-observed capture as a fallback
+**for explicit owner/Rex decision only**; it has not started and canonical D102/
+D103 strategy remains unchanged and blocked. Stay S10 / UNFROZEN, A5 S99.
 
 D-105 independently accepts D-104 as a correctly bounded prerequisite blocker.
 The unauthenticated 401 result is consistent with hosted replay requiring an API
@@ -155,29 +173,29 @@ High precision obtained by making nearly every item a singleton is not sufficien
 
 ## Exact next action
 
-Stay in **S10 / UNFROZEN**.
+Stay in **S10 / UNFROZEN**. Return D106 for independent Rex/GPT and owner review.
 
-Run one bounded **contract/source-resolution** block before any archive download:
+1. Review the D106 report, matrix, source catalog, journal and checkpoint. Hosted
+   Jetstream history FAIL is separate from UNVERIFIED zero-dollar key terms.
+2. Owner/Rex must explicitly decide the next source/strategy. D106 recommends
+   prospective first-observed capture on the existing live source as fallback,
+   with a separately declared scope/causal clock/window/gap/durability plan before
+   capture. Minimum wait is 48 elapsed hours after that future declaration plus
+   setup/sealing/QA. This is a recommendation, not approved execution.
+3. Do not resume hosted historical downloads unless new explicit consumer
+   retained-history/full-payload evidence reverses the D106 contract gate AND
+   the project's zero-dollar entitlement is established. A key alone is insufficient.
 
-1. Verify the hosted API-key path is genuinely zero-dollar with no paid trial,
-   credits, or payment commitment; record the published quota/allowance.
-2. More importantly, seek an explicit public/provider contract for complete
-   pre-compaction event history or selectable retained generations. Do not infer
-   this from seq bounds, ETags, backup internals, or the existence of an API key.
-3. If no such contract exists, classify Bluesky-hosted Jetstream v2 as
-   **incompatible with D-102 strict-prefix 48h historical replay**.
-4. Then research at most two zero-dollar source candidates that can preserve
-   immutable historical event payloads, original causal order/time, deterministic
-   48h pinning, and reproducibility. This is a source survey only: do not switch,
-   download a semantic dataset, open labels, or tune contestants.
-5. Return a decision matrix for owner/Rex review: qualifying Jetstream contract
-   if found; best alternate historical source candidate; prospective first-observed
-   capture as fallback. Do not weaken causality to a compacted current-state replay.
-
-No Code/Fly, locked evaluation, Protocol V1 freeze, S20, gate relaxation,
-answer-like pre-radar semantic help, or A5 retuning.
+No automatic source switch/capture, causal weakening, semantic labels, Code/Fly,
+benchmark, locked evaluation, Protocol V1 freeze, S20 or A5 retuning.
 
 ## Authoritative evidence for next startup
+
+- [D-106 contract/source resolution](experiments/LAB-002-social-news-radar/S10_CONTRACT_SOURCE_RESOLUTION_D106.md)
+- [D-106 decision matrix](experiments/LAB-002-social-news-radar/manifests/d106-contract-source-resolution/decision-matrix.json)
+- [D-106 source catalog](experiments/LAB-002-social-news-radar/manifests/d106-contract-source-resolution/source-catalog.json)
+- [D-106 journal](journal/2026-10-07-d106-contract-source-resolution.md)
+- [D-106 checkpoint](experiments/LAB-002-social-news-radar/manifests/d106-contract-source-resolution/checkpoint.json)
 
 - [D-105 independent D-104 review](experiments/LAB-002-social-news-radar/S10_REVIEW_D105.md)
 - [D-105 journal](journal/2026-10-07-d105-rex-d104-review.md)
@@ -197,6 +215,7 @@ answer-like pre-radar semantic help, or A5 retuning.
 - [Protocol V1 draft](experiments/LAB-002-social-news-radar/PROTOCOL_V1_DRAFT.md)
 - [D-101 review](experiments/LAB-002-social-news-radar/S10_REVIEW_D101.md)
 
-Unrelated untracked docs/, translations/, third_party/ and
-journal/2026-10-06-s40-b5-technical-vr-smoke.md remain outside LAB-002 D-102 and
-must not be staged or modified.
+Earlier checkpoints reported unrelated untracked docs/, translations/,
+third_party/ and journal/2026-10-06-s40-b5-technical-vr-smoke.md in the original
+checkout. D106 used a clean clone, where these files were absent; it did not
+inspect or recover them. Preserve/exclude them if working in the original checkout.

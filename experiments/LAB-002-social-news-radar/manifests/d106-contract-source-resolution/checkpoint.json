@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-106",
+  "date": "2026-10-07",
+  "timezone": "Asia/Bangkok",
+  "base_commit": "bf3a1fdd8ab34a47726924226f311c0e12f90070",
+  "experiment": "LAB-002-social-news-radar",
+  "state_before": "S10",
+  "state_after": "S10",
+  "state": "LAB_READY",
+  "a5": "S99 unchanged",
+  "status": "CONTRACT_RESEARCH_COMPLETE_HISTORY_INCOMPATIBLE_OWNER_REX_DECISION_PENDING",
+  "canonical_strategy": "HISTORICAL_REPLAY_FIRST_PLUS_NO_ORACLE_NEWS_VALUE_UNCHANGED_BLOCKED",
+  "canonical_strategy_changed": false,
+  "protocol_frozen": false,
+  "s20_opened": false,
+  "runtime_code_changed": false,
+  "code_fly_started": false,
+  "labels_opened": false,
+  "locked_evaluation_started": false,
+  "source_switch_performed": false,
+  "prospective_capture_started": false,
+  "historical_dataset_downloaded": false,
+  "window_48h_declared": false,
+  "window_48h_downloaded": false,
+  "archive_requests": 0,
+  "semantic_dataset_requests": 0,
+  "supply_judging_performed": false,
+  "key_creation_performed": false,
+  "provider_contact_performed": false,
+  "hosted_jetstream": {
+    "key_creation_mechanics": "PASS_DOCUMENTED_ONLY_OPERATIONAL_NOT_RUN",
+    "free_service_claim": "PASS_PUBLISHED_SERVICE_LEVEL_ONLY",
+    "zero_dollar_entitlement": "UNVERIFIED",
+    "numeric_byte_allowance": null,
+    "payment_trial_credit_conditions": "UNKNOWN_NO_EXPLICIT_PROVIDER_GUARANTEE",
+    "strict_prefix_history": "INCOMPATIBLE_WITH_D102_EXACT_STRICT_PREFIX_48H",
+    "current_upstream_commit": "8facdb4daab7fe5ce273f5f182f6eb0136054eb4",
+    "consumer_retained_generation_contract": "NOT_FOUND_IN_REVIEWED_PUBLIC_SURFACES",
+    "empirical_payload_loss_or_watermark_test": false
+  },
+  "alternate_candidates_researched": 2,
+  "alternates": [
+    {
+      "name": "GH Archive direct hourly JSON",
+      "verdict": "FAIL_HISTORY_ORDER_OBSERVATION_CLOCK_CONTRACT"
+    },
+    {
+      "name": "Hacker News Firebase / Algolia HN Search",
+      "verdict": "FAIL_MUTABLE_SNAPSHOT_NOT_VERSIONED_EVENT_HISTORY"
+    }
+  ],
+  "historical_source_qualified": false,
+  "recommendation_only": "Prospective append-only first-observed capture on existing live source; explicit owner/Rex strategy decision and scope/clock/window/gap/durability declaration required before capture. At least48 elapsed hours plus setup/sealing/QA.",
+  "recommendation_approved": false,
+  "exact_next_action": "Independent Rex/GPT and owner review of D106 report/matrix/source evidence and unresolved key terms; explicit source/strategy decision before any acquisition. No hosted archive download without new qualifying consumer history contract plus $0 entitlement.",
+  "proposals_unchanged": {
+    "pair_precision_min": 0.9,
+    "story_fragmentation_max": 0.2,
+    "local_health_min": 0.99,
+    "locked_route_stories_min": 30
+  },
+  "pre_radar_contract_unchanged": {
+    "llm_allowed": false,
+    "pretrained_semantic_embedding_allowed": false,
+    "answer_like_editorial_score_allowed": false,
+    "hidden_labels_future_hydration_allowed": false,
+    "equal_code_fly_evidence": true
+  },
+  "source_catalog": {
+    "path": "experiments/LAB-002-social-news-radar/manifests/d106-contract-source-resolution/source-catalog.json",
+    "bytes": 36445,
+    "sha256": "89baa3f10c37c503e143dde52748c4e9610c92bbdb58f3f5d446abe916c386a2"
+  },
+  "source_documents_and_code_captures": 24,
+  "original_external_pin_count": 29,
+  "verification": {
+    "json_parse": "PASS",
+    "source_hashes_and_lengths": "PASS_24_OF_24",
+    "external_pins": "PASS_ALL_CATALOG_ORIGINALS",
+    "decisions_append_only": "PASS",
+    "permitted_diff_scope": "PASS",
+    "runtime_protocol_previous_evidence_A5_unchanged": true,
+    "state_invariants": "PASS",
+    "local_links": "PASS",
+    "git_diff_check": "PASS",
+    "radar_tests_run": false,
+    "internal_review": "READ_ONLY_TECHNICAL_REVIEW_COMPLETED_NOT_REX_GPT_APPROVAL",
+    "rex_gpt_approval": false
+  },
+  "provenance_limits": [
+    "Published account frontend/code inspected; signup/key/billing entitlement not exercised.",
+    "Numeric byte allowance and explicit payment/trial/credit conditions not published in reviewed sources.",
+    "Jetstream investigator captures have URL/hash/size/date but no per-request status/headers/clocks.",
+    "No historical event files fetched; no claim of observed payload loss/generation watermark or useful story supply.",
+    "Source code reflects published repository revision; hosted deployments not independently attested."
+  ],
+  "artifact_pins": [
+    {
+      "path": ".gitattributes",
+      "bytes": 3774,
+      "sha256": "2da1e442ce12cf8b3ef8d4d6583a727f8fc718356486342d33b0fa88a48a7816"
+    },
+    {
+      "path": "DECISIONS.md",
+      "bytes": 205817,
+      "sha256": "d4da4eac9f1c030aac84df4cdaeb1603e87b9b67a7b75604de511a4e5057cff3"
+    },
+    {
+      "path": "current_state.md",
+      "bytes": 11360,
+      "sha256": "b383132749a1649082c487e7a135af3214dc98c59d9498c1523c10d9c6cabe1b"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/S10_CONTRACT_SOURCE_RESOLUTION_D106.md",
+      "bytes": 19842,
+      "sha256": "45e1436dcf2555973d825c36ea2ab2bbe6af961068b24ec29a1ada5a73a78ce3"
+    },
+    {
+      "path": "journal/2026-10-07-d106-contract-source-resolution.md",
+      "bytes": 6578,
+      "sha256": "f6e5f2694c50b4008aadc68ee5a042ba491eeb2caff42b3e5f7e77b1a6118521"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/manifests/d106-contract-source-resolution/decision-matrix.json",
+      "bytes": 8677,
+      "sha256": "4409837345c6b4731e913208d3c2932a1ac1903460fed80e1b3a6acc63b4eba0"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/manifests/d106-contract-source-resolution/source-catalog.json",
+      "bytes": 36445,
+      "sha256": "89baa3f10c37c503e143dde52748c4e9610c92bbdb58f3f5d446abe916c386a2"
+    }
+  ]
+}
