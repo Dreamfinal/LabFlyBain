@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: UNFROZEN_S10
 state_id: S10
 state: LAB_READY
-status: d104_unauth_archive_access_blocked_entitlement_history_unverified
+status: d105_d104_accepted_hosted_archive_strict_prefix_blocked
 last_updated: 2026-10-07
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -14,6 +14,25 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 # Current state
 
 **LAB-002 remains S10 / LAB_READY / UNFROZEN. A5 remains archived at S99.**
+
+D-105 independently accepts D-104 as a correctly bounded prerequisite blocker.
+The unauthenticated 401 result is consistent with hosted replay requiring an API
+key, but it is **not evidence that the service is paid**: pinned/current upstream
+documentation describes Jetstream v2 as a free hosted service. Zero-dollar
+credential/quota mechanics still need operational verification.
+
+The more important blocker is scientific. Upstream explicitly stores only the
+latest record version, does not keep full record history, and compacts sealed
+segments (default steady-state cadence 4h), physically removing superseded
+create/update rows. No public replay contract reviewed in D-105 exposes a
+pre-compaction generation selector. Therefore D-102's exact 48h strict-prefix
+first-observed replay is **not established and should be treated as incompatible
+with the hosted archive unless an explicit retained-generation/full-history
+contract is found**.
+
+Do not spend the next block downloading 48h merely because an API key becomes
+available. Resolve the history contract first. D-103's no-oracle boundary remains
+unchanged.
 
 D-104 attempted the first D-102/D-103 archive prerequisite and stopped with
 evidence. Both public v2 hosts reject POST planSnapshot for seq (0,4096] and
@@ -138,25 +157,31 @@ High precision obtained by making nearly every item a singleton is not sufficien
 
 Stay in **S10 / UNFROZEN**.
 
-Return D-104 for independent Rex/GPT prerequisite review. Before resuming,
-establish a qualifying zero-dollar archive key/allowance and a retained-history
-contract that satisfies strict prefix causality despite compaction. A key alone
-does not prove either zero-dollar reproduction or complete historical evidence.
-If these cannot be established, report infeasibility for an owner strategy
-decision; do not change the strategy autonomously.
+Run one bounded **contract/source-resolution** block before any archive download:
 
-Only after those blockers resolve: prove a small bounded archive download and
-deterministic seq/witnessedAt replay, then pin the one recent fully sealed 48h
-development-only window before labels, materialize it, size surfaces label-free,
-predeclare cluster repair/encoder/rubric, build the blind reference and measure
-joint quality/supply/workload before independent freeze-readiness review.
+1. Verify the hosted API-key path is genuinely zero-dollar with no paid trial,
+   credits, or payment commitment; record the published quota/allowance.
+2. More importantly, seek an explicit public/provider contract for complete
+   pre-compaction event history or selectable retained generations. Do not infer
+   this from seq bounds, ETags, backup internals, or the existence of an API key.
+3. If no such contract exists, classify Bluesky-hosted Jetstream v2 as
+   **incompatible with D-102 strict-prefix 48h historical replay**.
+4. Then research at most two zero-dollar source candidates that can preserve
+   immutable historical event payloads, original causal order/time, deterministic
+   48h pinning, and reproducibility. This is a source survey only: do not switch,
+   download a semantic dataset, open labels, or tune contestants.
+5. Return a decision matrix for owner/Rex review: qualifying Jetstream contract
+   if found; best alternate historical source candidate; prospective first-observed
+   capture as fallback. Do not weaken causality to a compacted current-state replay.
 
-Do not implement/tune Code or Fly, run a benchmark, open locked evaluation,
-lower gates, choose a news-rich historical window, use paid historical APIs,
-expand sources, freeze Protocol V1, enter S20, retune A5, or introduce any
-LLM/pretrained semantic embedding/answer-like editorial score before radar output.
+No Code/Fly, locked evaluation, Protocol V1 freeze, S20, gate relaxation,
+answer-like pre-radar semantic help, or A5 retuning.
 
 ## Authoritative evidence for next startup
+
+- [D-105 independent D-104 review](experiments/LAB-002-social-news-radar/S10_REVIEW_D105.md)
+- [D-105 journal](journal/2026-10-07-d105-rex-d104-review.md)
+- [D-105 checkpoint](experiments/LAB-002-social-news-radar/manifests/d105-rex-review/checkpoint.json)
 
 - [D-104 archive prerequisite blocker](experiments/LAB-002-social-news-radar/S10_ARCHIVE_FEASIBILITY_D104.md)
 - [D-104 journal](journal/2026-10-07-d104-archive-feasibility-blocker.md)

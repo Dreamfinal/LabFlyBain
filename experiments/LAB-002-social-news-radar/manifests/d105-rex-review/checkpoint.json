@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-105",
+  "date": "2026-10-07",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "reviewed_commit": "1bf9e95fcfc0abe1137cea5a1a85193c799adf8f",
+  "verdict": "ACCEPT_D104_BLOCKER",
+  "state_before": "S10",
+  "state_after": "S10",
+  "protocol_frozen": false,
+  "s20_opened": false,
+  "code_fly_started": false,
+  "conclusions": {
+    "unauthenticated_401": "ACCEPTED_EXPECTED_API_KEY_REQUIRED",
+    "zero_dollar": "DOCUMENTED_FREE_SERVICE_BUT_KEY_ALLOWANCE_OPERATIONALLY_UNVERIFIED",
+    "strict_prefix_history": "BLOCKED_UNLESS_EXPLICIT_PRECOMPACTION_GENERATION_OR_FULL_HISTORY_CONTRACT",
+    "download_48h_authorized": false
+  },
+  "exact_next_action": [
+    "verify genuinely zero-dollar API-key path and byte allowance",
+    "seek explicit public/provider retained-history or pre-compaction generation contract",
+    "if absent classify hosted Jetstream v2 incompatible with D102 strict-prefix 48h replay",
+    "survey at most two zero-dollar immutable historical source candidates without switching or opening labels",
+    "return owner decision matrix including prospective causal capture fallback"
+  ],
+  "non_goals": [
+    "48h archive download",
+    "semantic labels",
+    "source switch",
+    "Code/Fly tuning",
+    "locked evaluation",
+    "Protocol V1 freeze",
+    "S20 transition",
+    "causality weakening",
+    "A5 retuning"
+  ],
+  "sources": [
+    "experiments/LAB-002-social-news-radar/S10_ARCHIVE_FEASIBILITY_D104.md",
+    "experiments/LAB-002-social-news-radar/manifests/d104-archive-feasibility/checkpoint.json",
+    "bluesky-social/jetstream docs/README.md @ 8facdb4daab7fe5ce273f5f182f6eb0136054eb4",
+    "https://bsky.network/docs/jetstream-replay/"
+  ]
+}

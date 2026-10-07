@@ -1774,3 +1774,39 @@ no Code/Fly, locked data, freeze or S20 opens.
 Read [D104 report](experiments/LAB-002-social-news-radar/S10_ARCHIVE_FEASIBILITY_D104.md),
 [journal](journal/2026-10-07-d104-archive-feasibility-blocker.md) and
 [checkpoint](experiments/LAB-002-social-news-radar/manifests/d104-archive-feasibility/checkpoint.json).
+
+## D-105 — Accept D-104 blocker; hosted strict-prefix history not established (2026-10-07)
+
+Independent review accepts D-104 as a correctly bounded S10 blocker checkpoint.
+The four unauthenticated hosted archive requests returning HTTP 401 are consistent
+with the published hosted replay contract requiring an API key. This proves only
+that unauthenticated archive access is rejected. It does not prove a paid service:
+the pinned/current upstream Jetstream design describes the hosted service as free.
+A zero-dollar key plus actual quota/allowance still requires operational proof.
+
+The scientific issue is stronger. Upstream states that Jetstream stores only the
+latest record version, does not store full record history, and physically removes
+superseded create/update rows during compaction; steady-state compaction defaults
+to 4h. Sequence/witness envelopes and current-generation ETags cannot recreate
+payloads already removed because of later events. Public replay endpoints reviewed
+in D-105 expose the current segment generation; no documented consumer selector
+for a pre-compaction generation was found. Backup retention notes are operator
+disaster-recovery design, not a public replay-history contract.
+
+**Decision:** remain **LAB-002 S10 / LAB_READY / UNFROZEN**. Do not resume 48h
+download/replay merely after obtaining a key. First resolve the retained-history
+contract. Unless a public/provider guarantee exposes complete pre-compaction event
+history or selectable retained generations, classify Bluesky-hosted Jetstream v2
+as incompatible with D-102's exact strict-prefix first-observed 48h arena.
+
+Next work is a bounded contract/source survey, not implementation: verify free-key
+quota/terms, seek an explicit retained-history contract, and if absent compare at
+most two zero-dollar alternate historical sources against immutable payload,
+causal order/time, deterministic 48h pinning and reproducibility requirements.
+Return an owner decision matrix. Do not silently substitute a compacted
+current-state history, switch source, open labels, tune Code/Fly, freeze V1 or
+enter S20.
+
+Read experiments/LAB-002-social-news-radar/S10_REVIEW_D105.md and
+journal/2026-10-07-d105-rex-d104-review.md.
+

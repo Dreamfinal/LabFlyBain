@@ -56,3 +56,6 @@ experiments/LAB-002-social-news-radar/S10_ARCHIVE_FEASIBILITY_D104.md -text
 experiments/LAB-002-social-news-radar/probe_archive_access_d104.py -text
 experiments/LAB-002-social-news-radar/manifests/d104-archive-feasibility/* -text
 journal/2026-10-07-d104-archive-feasibility-blocker.md -text
+experiments/LAB-002-social-news-radar/S10_REVIEW_D105.md -text
+experiments/LAB-002-social-news-radar/manifests/d105-rex-review/* -text
+journal/2026-10-07-d105-rex-d104-review.md -text
