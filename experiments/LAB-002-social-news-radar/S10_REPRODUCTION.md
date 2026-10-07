@@ -170,7 +170,36 @@ zero event delivery. D-095 records an unnecessary extra West diagnostic caused
 by that measurement mistake; original East primary/shadow remain the planned
 analysis pair.
 
-## Independent mechanics receipt
+## D100 owner-requested rerun
+
+D100 keeps D099 collector/clustering/reference/joint/finalizer code, fixed issuer
+DIDs, rubric and legacy seed/semantic-ID strings unchanged. Read
+`S10_DECLARATION_D100.md` and `manifests/d100-rerun/checkpoint.json`.
+The selected new capture is identified by `capture-selection.json`; retain every
+attempt and report pooled source coverage. If a retry selects a no-drop interval,
+that conditional interval is not an unbiased provider availability estimate.
+The unchanged >=99% proposal and explicit no-drop condition are separate checks.
+Provider WebSocket disconnection does not by itself prove a host Internet outage.
+
+Before capture, D100 seals the complete retained D099 later-refresh identity
+snapshot and all28 matching response bodies, preserving their original retrieval
+timestamps. These are prelaunch evidence for D100, not a recovery of D099's eight
+lost original bodies. The domain/DID roster must equal the original D099 roster.
+
+Use D100's `source-pins.json`, exact metadata manifest and selected raw capture.
+The same reference/replay/joint CLI commands above reproduce outputs in new
+external directories. Two separate builds must reproduce all ten content
+outputs. Saved fresh D100 judgments plus unchanged finalizer reproduce the
+aggregate; a new semantic judge may disagree. Strict before-label packet/rubric
+pins and actual pass/adjudication timing remain required. No semantic tuning,
+locked acquisition or freeze follows from a connection-stable interval.
+
+The external `archive-check.py` accepts `attempt-1` or `attempt-2`; it checks each
+completed raw archive's file hashes, offsets, sequence, chain, cursor and highwater.
+Its pinned wrapper/script path belongs to D100, while D095's validator below
+continues to describe D095 only. Keep all original archives and receipts.
+
+## D095 independent mechanics receipt
 
 The external `validate-live.py` script and its actual receipt are hash-pinned in
 the D-095 evidence manifest. It checks the previous-frame chain independently;

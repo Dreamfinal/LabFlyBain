@@ -1560,3 +1560,29 @@ No freeze, S20, locked acquisition, Code/Fly, relaxed thresholds or source expan
 Evidence: `experiments/LAB-002-social-news-radar/S10_REFERENCE_QUALITY_D099.md`,
 `manifests/d099-reference-quality/checkpoint.json` under that experiment and
 `journal/2026-10-07-d099-lab002-reference-quality.md`.
+
+## D-100 — fresh source rerun remains S10 (2026-10-07)
+
+D-100 retained 1 source-only capture attempt(s) and selected
+`attempt-1`. Full-wall source coverage is 0.9982217133146059; pooled
+coverage is 0.9982217133146059. A retry-conditioned no-drop result is not an
+unbiased provider-availability estimate, and no whole-host outage is proven.
+
+The scored 1080.0-second window contains 28757
+declared-English cards; primary cards/ROUTE stories are 0/
+0, so primary coverage/fragmentation remain null where the
+denominator is empty. Full-capture singleton fraction 0.9828861119183699
+is a separately scoped descriptive quantity. Internal label instability,
+clustering/reference results, and source availability remain distinct evidence.
+
+Proposals .90/.20/.99 are unchanged. Optional all-UNCERTAIN-as-SAME sensitivity
+is point-estimate only with an empty-population guard. Automated judging timing is
+not human judge-hours; same-model contexts are not Rex approval. The fixed
+source/rubric/legacy seeds are unchanged, prelaunch/prejudge receipts recorded labels_opened=false before judging, and D099's
+lost originals remain unrecovered. Stay S10 / LAB_READY / UNFROZEN; request
+Rex review after the coherent commit/push.
+
+Accepted finalizer wall time is 634.2760694 seconds;
+preserved operational-invalid attempts add 275.8005555 seconds
+under `operational-invalid-passes.json`, with quality-based selection false. Total
+automated judging wall time including those attempts is 910.0766249 seconds.

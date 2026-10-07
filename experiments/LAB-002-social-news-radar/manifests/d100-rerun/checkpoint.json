@@ -1,0 +1,269 @@
+{
+  "a5": "S99 unchanged",
+  "artifact_pins": [
+    {
+      "bytes": 2884,
+      "path": ".gitattributes",
+      "sha256": "56f694af4ae8495411cf5beb48e4f0ec857ec34dfe7b95f9079c42021704ba4a"
+    },
+    {
+      "bytes": 190644,
+      "path": "DECISIONS.md",
+      "sha256": "e0fe40a63992357fade3975b8e4da7cca551587d1e6c4578e03dd2e5b2488c27"
+    },
+    {
+      "bytes": 2133,
+      "path": "current_state.md",
+      "sha256": "5ca870967e9bae340c8490e0495caf24bae22fa081f25db5aa20b9d63949c6d0"
+    },
+    {
+      "bytes": 4070,
+      "path": "experiments/LAB-002-social-news-radar/S10_DECLARATION_D100.md",
+      "sha256": "163177437a9bb99d055a51856a316315dbf93b0ba6fbfff557c002c6eaa397de"
+    },
+    {
+      "bytes": 13222,
+      "path": "experiments/LAB-002-social-news-radar/S10_REPRODUCTION.md",
+      "sha256": "609363d23ce8c2527589486f53816793827c63a3bea39a9ff653232eb615a6df"
+    },
+    {
+      "bytes": 4809,
+      "path": "experiments/LAB-002-social-news-radar/S10_RERUN_D100.md",
+      "sha256": "b1a5b8aa8ded6ba3bdb5d9e8988acea0d6312438700a8dced9bbc11d9d349e3f"
+    },
+    {
+      "bytes": 2121,
+      "path": "journal/2026-10-07-d100-lab002-rerun.md",
+      "sha256": "6a16644d90a8d6d00f1d43d953322d8da5a8a92872a916c7e9fd1c0c25a69323"
+    }
+  ],
+  "base_commit": "aebff9d0b49bdc470523ec79802978bdba628e75",
+  "capture_selection": {
+    "attempt_count": 1,
+    "attempts": [
+      {
+        "complete": true,
+        "connected_fraction_full_wall": 0.9982217133146059,
+        "connected_seconds": 1198.1176355999196,
+        "events": 101583,
+        "manifest_sha256": "1a77dd6cc603d4dea2cb248aa757dfd408f6015eab6b19e54da3561d9801c368",
+        "no_connection_drop": true,
+        "path": "attempt-1",
+        "wall_seconds": 1200.2520278000738
+      }
+    ],
+    "pooled_connected_fraction_full_wall": 0.9982217133146059,
+    "requested_no_drop_obtained": true,
+    "retry_conditioned": false,
+    "selected_capture": "attempt-1",
+    "selection_basis": "source-only; no labels or volume selection"
+  },
+  "date": "2026-10-07",
+  "decision_id": "D-100",
+  "environment": {
+    "packages": {
+      "jsonschema": "4.26.0",
+      "websockets": "16.0"
+    },
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.14.4 (tags/v3.14.4:23116f9, Apr  7 2026, 14:10:54) [MSC v.1944 64 bit (AMD64)]"
+  },
+  "external_catalog": {
+    "bytes": 28573,
+    "path": "experiments/LAB-002-social-news-radar/manifests/d100-rerun/external-catalog.json",
+    "pin_count": 159,
+    "sha256": "a95913e8344407d9fec6880d16494d7df157f20d2724812ae931f89c70a027bf"
+  },
+  "freeze_decision": "NO",
+  "joint_summary": {
+    "all_stream_story_recall": null,
+    "automated_judging_wall_seconds": 634.2760694,
+    "development_only": true,
+    "independence_boundary": "fresh same-model contexts; not Rex/GPT approval",
+    "judging_timing_boundary": "automated pass wall time including overhead; not human judge-hours",
+    "label_disagreement_rate": 0.6416666666666667,
+    "label_disagreements": {
+      "cards": 9,
+      "pairs": 68,
+      "waste": 0
+    },
+    "plausibility": "NOT_ESTABLISHED_FROM_SHORT_FIXED_WINDOW",
+    "primary_pair_audit": {
+      "gate_status": "DESCRIPTIVE_S10_SAMPLE_ONLY",
+      "population_pairs": 0,
+      "proposal_result": "NOT_ESTABLISHED",
+      "sample_pairs": null,
+      "weighted_conservative_precision": null
+    },
+    "primary_reference": {
+      "cards": 0,
+      "fragmentation_rate": null,
+      "fragmented_story_ids": 0,
+      "full_cluster_purity": "UNKNOWN unless all cluster members adjudicated",
+      "represented_story_ids": 0,
+      "route_story_ids": 0,
+      "scoped_layer_coverage": null
+    },
+    "protocol_frozen": false,
+    "semantic_grouping_comparable_card_pairs": 0,
+    "semantic_grouping_disagreements": 0,
+    "state_id": "S10",
+    "waste_reference": {
+      "population": 0,
+      "sample": 0
+    }
+  },
+  "judging_timing": {
+    "accepted_finalizer_wall_seconds": 634.2760694,
+    "invalid_pass_count": 1,
+    "invalid_pass_failure_types": [
+      "one pair row has missing/non-string reason"
+    ],
+    "invalid_pass_receipt": "operational-invalid-passes.json",
+    "invalid_pass_retained_pin_count": 3,
+    "invalid_pass_rows": 1,
+    "invalid_pass_wall_seconds": 275.8005555,
+    "quality_based_selection": false,
+    "total_automated_judging_wall_seconds": 910.0766249
+  },
+  "operational_invalid_passes": {
+    "failure_types": [
+      "one pair row has missing/non-string reason"
+    ],
+    "invalid_pass_count": 1,
+    "invalid_row_count": 1,
+    "invalid_wall_seconds": 275.8005555,
+    "quality_based_selection": false,
+    "receipt": "operational-invalid-passes.json",
+    "replacement": "whole fresh pass B on identical sealed packet/rubric",
+    "retained_pin_count": 3,
+    "status": "PRESERVED_OPERATIONALLY_INVALID"
+  },
+  "prelabel_boundary": {
+    "packet_pin_count": 4,
+    "prejudge_labels_opened": false,
+    "source_labels_opened": false
+  },
+  "proposals": {
+    "fragmentation_maximum": 0.2,
+    "merge_precision_minimum": 0.9,
+    "steady_state_availability_minimum": 0.99
+  },
+  "protocol_frozen": false,
+  "provenance": {
+    "d099_lost_originals_restored": false,
+    "issuer_manifest_sha256": "d877f914329386a1906cad9d84ed4ba6dfcee16c3d8691b707c6a700b3173453",
+    "original_retrieval_times_preserved": true,
+    "roster_unchanged": true,
+    "snapshot_body_count": 28,
+    "snapshot_body_total": 28
+  },
+  "replay_summary": {
+    "clock_domain": "received_monotonic_ns",
+    "clustering": {
+      "clusters": 30969,
+      "fold_active_record_count": 96609,
+      "observed_capture_seconds": 1200.042435,
+      "original_singleton_clusters": 30439,
+      "original_singleton_fraction": 0.9828861119183699
+    }
+  },
+  "reproduction": {
+    "content_outputs_checked": 10,
+    "status": "PASS"
+  },
+  "s20_opened": false,
+  "saved_label_finalization": {
+    "finalization_pin_count": 8,
+    "mismatches": 0,
+    "prejudge_mismatches": 0,
+    "receipt": "postlabel-integrity.json",
+    "recomputed_exact": true
+  },
+  "schema_version": 1,
+  "source_validation": {
+    "acquisition_denominator_connected_fraction": 0.9983960673693809,
+    "acquisition_wall_seconds": 1200.0424227999756,
+    "attempts": 1,
+    "connected_seconds_manifest": 1198.1176355999196,
+    "event_count": 101583,
+    "frame_chain_verified": true,
+    "fsync": false,
+    "proposal_result": "PASS_BOUNDED_STEADY_STATE",
+    "report_full_wall_seconds": 1200.2520278000738,
+    "reported_full_wall_connected_fraction": 0.9982217133146059,
+    "status": "PASS",
+    "unchanged_proposal": 0.99,
+    "unique_cursors": 101583,
+    "upstream_completeness": "UNKNOWN"
+  },
+  "state": "LAB_READY",
+  "state_id": "S10",
+  "status": "FRESH_RERUN_COMPLETE_PENDING_REX_REVIEW",
+  "tests": {
+    "code_changed_from_d099": false,
+    "status": "PASS",
+    "tests_run": 89
+  },
+  "uncertainty_sensitivity": {
+    "all_uncertain_as_same_sensitivity_point_estimate": 0.8655529663685603,
+    "empty_population_guard": false,
+    "proposal": 0.9,
+    "sample_label_counts": {
+      "DIFFERENT": 25,
+      "SAME": 65,
+      "UNCERTAIN": 6
+    },
+    "sample_pairs": 96,
+    "source": "joint-result.json; point estimates only; no confidence bound",
+    "strata": {
+      "exact": {
+        "all_uncertain_as_same_point_estimate": 1.0,
+        "conservative_point_estimate": 1.0,
+        "label_counts": {
+          "DIFFERENT": 0,
+          "SAME": 32,
+          "UNCERTAIN": 0
+        },
+        "population_pairs": 3039,
+        "sample_pairs": 32
+      },
+      "other": {
+        "all_uncertain_as_same_point_estimate": 0.90625,
+        "conservative_point_estimate": 0.90625,
+        "label_counts": {
+          "DIFFERENT": 3,
+          "SAME": 29,
+          "UNCERTAIN": 0
+        },
+        "population_pairs": 3876,
+        "sample_pairs": 32
+      },
+      "url": {
+        "all_uncertain_as_same_point_estimate": 0.3125,
+        "conservative_point_estimate": 0.125,
+        "label_counts": {
+          "DIFFERENT": 22,
+          "SAME": 4,
+          "UNCERTAIN": 6
+        },
+        "population_pairs": 1024,
+        "sample_pairs": 32
+      }
+    },
+    "weighted_conservative_point_estimate": 0.8413685602720745
+  },
+  "volume_schema": {
+    "counts": {
+      "english_distinct_cards": 28757,
+      "fold_applied": 87019,
+      "fold_tombstone": 3051,
+      "third_party_issuer_domain_cards": 41
+    },
+    "residual_populations": {
+      "other_english": 28716,
+      "third_party_issuer_domain": 41
+    },
+    "scored_seconds": 1080.0
+  }
+}

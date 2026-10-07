@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: UNFROZEN_S10
 state_id: S10
 state: LAB_READY
-status: d099_primary_story_supply_and_availability_unestablished
+status: d100_fresh_rerun_complete_pending_rex_review
 last_updated: 2026-10-07
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -15,59 +15,35 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 **LAB-002 remains S10 / LAB_READY / UNFROZEN. A5 remains archived at S99.**
 
-North Star: minimize downstream LLM workload while preserving scoped story recall.
+D-100 completed the declared fresh source-only rerun with 1 retained
+attempt(s), selected `attempt-1`. The selected receipt reports
+101583 events, full-wall coverage 0.9982217133146059, and
+acquisition coverage 0.9983960673693809. Retry-conditioned selection and
+pooled coverage remain descriptive; upstream completeness is UNKNOWN.
 
-D099 completed one separately declared development block on a fresh fixed
-1,200-second canonical capture (1,080 scored seconds). No forced reconnect.
-107,867 events; frame/cursor/archive checks pass, deterministic ten-output
-reproduction passes and 89/89 tests pass. Structural URL/navigation repair was
-sealed before fresh blind judging, with no post-label tuning.
+The scored window is 1080.0 seconds with 28757
+declared-English cards. Primary cards are 0 and primary ROUTE
+stories are 0; empty denominators remain null. The full
+capture singleton fraction 0.9828861119183699 is scoped to
+1200.042435 seconds and is separate from the scored
+pair/reference interval. Internal judging instability is reported separately.
 
-Steady-state connected coverage is **98.97363659%**
-(acquisition-only **98.99977576%**), below
-unchanged >=99%. One spontaneous failure/retry occurred. D097/D098 forced-resume
-correctness remains separately accepted; upstream completeness UNKNOWN; flush
-without fsync.
+The fixed 2-DID roster and retained metadata snapshot remain sealed. The snapshot
+contains 28/28 matching bodies with original retrieval times;
+D099's lost originals remain unrecovered. Source/rule/test pins and
+prelabel/prejudge labels_opened=false were verified.
 
-The metadata-only fixed roster selects Microsoft and Netflix exact corporate
-domain DIDs. Author DID alone defines primary membership. Domain links from
-others remain residual. **Primary cards and ROUTE stories are both zero**;
-primary precision, coverage and fragmentation are null. Global create pair
-precision is **10.52940324%**, FAIL,
-but cannot establish issuer-story joint quality. The pair sample has
-57/96 UNCERTAIN and 71/96 pair disagreements;
-these unstable internal judgments do not establish business quality. 43 domain residual cards;
-24 residual cards audited; primary-owned waste frame empty. >=30 adjudicated
-ROUTE-story plausibility and practical useful locked duration remain unestablished.
-
-An accidental metadata refresh lost exact original bytes for eight of 28
-prelaunch response bodies, including selected-issuer DNS/corporate-root bodies.
-The sealed roster/check results and 20 original bodies remain; later replacement
-bodies are not original evidence. This limitation is explicit in the checkpoint.
-
-## Evidence
-
-- [D099 declaration](experiments/LAB-002-social-news-radar/S10_DECLARATION_D099.md)
-- [D099 report](experiments/LAB-002-social-news-radar/S10_REFERENCE_QUALITY_D099.md)
-- [D099 journal](journal/2026-10-07-d099-lab002-reference-quality.md)
-- [D099 checkpoint](experiments/LAB-002-social-news-radar/manifests/d099-reference-quality/checkpoint.json)
-- [Reproduction](experiments/LAB-002-social-news-radar/S10_REPRODUCTION.md)
-- [Prior independent D098 review](journal/2026-10-07-d098-independent-d097-review.md)
+Accepted finalizer judging wall time is 634.2760694 seconds.
+The preserved operational-invalid receipt records 1 pass(es),
+1 invalid row(s), failure type(s) ['one pair row has missing/non-string reason'],
+3 retained pins, and
+275.8005555 separate invalid-attempt wall seconds. Receipt:
+`operational-invalid-passes.json`; quality-based selection is false. Total automated
+judging wall time including invalid attempts is 910.0766249 seconds.
 
 ## Exact next action
 
-Send the committed D099 evidence to Rex/GPT for independent S10 evidence and
-freeze-readiness review, explicitly including empty primary denominators,
-availability failure and provenance retention loss. Stay S10; no freeze.
-
-After review, separately predeclare a label-free issuer supply study that can
-establish useful primary scope, workload and >=30 story plausibility before
-choosing a locked duration; changed cohort/ownership rules require fresh evidence
-before labels. Separately investigate/retest steady-state >=99% availability.
-Do not score/tune on D099 labels, lower gates, acquire locked data, implement
-Code/Fly, expand sources, use paid embeddings or retune A5.
-
-## Concurrent-file boundary
-
-Unrelated `docs/`, `translations/`, `third_party/` and
-`journal/2026-10-06-s40-b5-technical-vr-smoke.md` remain untouched and unstaged.
+Root stages and commits the D-100 report, journal, checkpoint, reproduction and
+state updates, then requests a fresh Rex review. Keep S10 / LAB_READY / UNFROZEN;
+do not claim >=30 stories, all-stream recall, production quality, or causal
+disconnect effects. Do not tune or relax .90/.20/.99.

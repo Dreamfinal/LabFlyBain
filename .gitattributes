@@ -45,3 +45,7 @@ experiments/LAB-002-social-news-radar/manifests/d099-reference-quality/* -text
 experiments/LAB-002-social-news-radar/S10_DECLARATION_D099.md -text
 experiments/LAB-002-social-news-radar/S10_REFERENCE_QUALITY_D099.md -text
 journal/2026-10-07-d099-lab002-reference-quality.md -text
+experiments/LAB-002-social-news-radar/manifests/d100-rerun/* -text
+experiments/LAB-002-social-news-radar/S10_DECLARATION_D100.md -text
+experiments/LAB-002-social-news-radar/S10_RERUN_D100.md -text
+journal/2026-10-07-d100-lab002-rerun.md -text
