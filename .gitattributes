@@ -49,3 +49,6 @@ experiments/LAB-002-social-news-radar/manifests/d100-rerun/* -text
 experiments/LAB-002-social-news-radar/S10_DECLARATION_D100.md -text
 experiments/LAB-002-social-news-radar/S10_RERUN_D100.md -text
 journal/2026-10-07-d100-lab002-rerun.md -text
+experiments/LAB-002-social-news-radar/manifests/d101-rex-review/* -text
+experiments/LAB-002-social-news-radar/S10_REVIEW_D101.md -text
+journal/2026-10-07-d101-rex-d100-review.md -text

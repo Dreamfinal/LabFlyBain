@@ -1,0 +1,131 @@
+{
+  "a5": "S99 unchanged",
+  "artifact_pins": [
+    {
+      "bytes": 3068,
+      "path": ".gitattributes",
+      "sha256": "aa0f2e571ae84cbf60bdab1adf1e9bf7c74e660e25bb8d42dbb70cbdfa75848f"
+    },
+    {
+      "bytes": 193320,
+      "path": "DECISIONS.md",
+      "sha256": "abbcaf8c84950cea705eafec574768746104e825d77d7f14133bac6f6f6c08ad"
+    },
+    {
+      "bytes": 4572,
+      "path": "current_state.md",
+      "sha256": "81c9f5a150b4957e279f71b029adec49d4c1cd61111a3146efc881e20243fc60"
+    },
+    {
+      "bytes": 15608,
+      "path": "experiments/LAB-002-social-news-radar/S10_REVIEW_D101.md",
+      "sha256": "2ca8babef3eec973c47889a37074986edadcadb3d48d6a5573a1ccb7baf82790"
+    },
+    {
+      "bytes": 6748,
+      "path": "journal/2026-10-07-d101-rex-d100-review.md",
+      "sha256": "648671ae5beef5d6d38730de87827162e82377d5c6ef845359cc2cb49d3d40f6"
+    }
+  ],
+  "d099_history_commit": "aebff9d0b49bdc470523ec79802978bdba628e75",
+  "date": "2026-10-07",
+  "decision_id": "D-101",
+  "disposition": "D100_ACCEPTED_AS_REPRODUCIBLE_BOUNDED_NO_DROP_SOURCE_EVIDENCE_NOT_FREEZE_READY",
+  "exact_next_action": "Prepare separately predeclared S10 issuer supply/reference workload/duration and joint-quality repair plan. No automatic probe, source expansion, labels/rubric/threshold changes, CodeFly, locked acquisition or freeze.",
+  "experiment": "LAB-002-social-news-radar",
+  "external_catalog": {
+    "bytes": 4735,
+    "path": "experiments/LAB-002-social-news-radar/manifests/d101-rex-review/external-catalog.json",
+    "pin_count": 27,
+    "sha256": "4c0175a0dd7d248053c9575aad687ab86c1cb0f99323a938782dacc864784e65"
+  },
+  "freeze_decision": "NO",
+  "gates": {
+    "global_create_pair_quality": {
+      "all_uncertain_as_same_point_estimate": 0.8655529663685603,
+      "primary_quality_claim": false,
+      "status": "FAIL",
+      "threshold": 0.9,
+      "weighted_conservative_precision": 0.8413685602720745
+    },
+    "primary_reference": {
+      "at_least30_story_plausibility": "NOT_ESTABLISHED",
+      "cards": 0,
+      "coverage": null,
+      "fragmentation": null,
+      "precision": null,
+      "raw_selected_author_events": 0,
+      "route_stories": 0,
+      "status": "NOT_ESTABLISHED_EMPTY_DENOMINATOR"
+    },
+    "source": {
+      "connections": 1,
+      "errors": 0,
+      "event_count": 101583,
+      "full_wall_connected_fraction": 0.9982217133146059,
+      "retries": 0,
+      "status": "PASS_BOUNDED_INTERVAL",
+      "unexpected_drops": 0,
+      "upstream_completeness": "UNKNOWN"
+    }
+  },
+  "independent_checks": {
+    "D100_external_pins_verified": 159,
+    "D100_repo_pins_verified_against_commit": 7,
+    "D100_source_seals_verified": 28,
+    "d099_lost_originals_restored": false,
+    "fresh_content_reproductions_exact": 10,
+    "metadata_body_pins_verified": 28,
+    "metadata_times_preserved": true,
+    "no_implementation_changes": true,
+    "no_new_capture_or_judgments": true,
+    "primary_nulls_residual_separation_verified": true,
+    "protected_untracked_files_unchanged": 7,
+    "raw_frame_chain_offsets_cursor_order_verified": true,
+    "roster_unchanged": true,
+    "saved_label_finalization_exact": true,
+    "tests_failed": 0,
+    "tests_passed": 89
+  },
+  "judging": {
+    "accepted_wall_sum_seconds": 634.2760694,
+    "billed_cost": null,
+    "fresh_same_model_context_boundary": "declared, not full technical attestation from saved JSON",
+    "human_judge_hours": null,
+    "invalid_artifact_pins": 3,
+    "invalid_pass_count": 1,
+    "invalid_pass_whole_replacement_predeclared": true,
+    "invalid_wall_seconds": 275.8005555,
+    "label_disagreement_rate": 0.6416666666666667,
+    "label_disagreements": {
+      "cards": 9,
+      "pairs": 68,
+      "waste": 0
+    },
+    "tokens": null,
+    "total_wall_sum_seconds": 910.0766249,
+    "workflow_elapsed_seconds": 903.287392
+  },
+  "proposals_unchanged": {
+    "fragmentation_maximum": 0.2,
+    "merge_precision_minimum": 0.9,
+    "steady_state_availability_minimum": 0.99
+  },
+  "protocol_frozen": false,
+  "remaining_blockers": [
+    "primary reference and >=30 unique ROUTE story supply/duration unestablished",
+    "global merge quality fails unchanged .90",
+    "recurring form/radio URLs still treated as decisive anchors",
+    "same-model judging instability, no human business-quality validation",
+    "scoped coverage/fragmentation cannot be measured on empty primary",
+    "D099 eight original metadata bodies unrecovered; D100 snapshot is later-refresh evidence"
+  ],
+  "reviewed_commit": "c2918800121bb2c92dce222f4521f77f54209ffa",
+  "reviewed_d100_catalog_sha256": "a95913e8344407d9fec6880d16494d7df157f20d2724812ae931f89c70a027bf",
+  "reviewed_d100_checkpoint_sha256": "e5cee0b0688bc8f20c441b6c06c8b8d51db316cf77727e464675d4d43002c8eb",
+  "reviewer": "Rex / Codex Direct Agent",
+  "s20_opened": false,
+  "schema_version": 1,
+  "state": "LAB_READY",
+  "state_id": "S10"
+}

@@ -1586,3 +1586,45 @@ Accepted finalizer wall time is 634.2760694 seconds;
 preserved operational-invalid attempts add 275.8005555 seconds
 under `operational-invalid-passes.json`, with quality-based selection false. Total
 automated judging wall time including those attempts is 910.0766249 seconds.
+
+## D-101 — Rex independent D100 review: source passes, freeze blocked (2026-10-07)
+
+Independently accept D100 commit c2918800121bb2c92dce222f4521f77f54209ffa as
+reproducible bounded S10 evidence and the requested no-drop source interval.
+Seven committed artifact pins,159 external pins,28 source seals, all raw frame
+hashes/chain/cursors/order,28 retained metadata bodies and the unchanged2-DID
+roster pass. Source/test implementation is unchanged from D099; fresh89 tests
+pass and an independent raw replay/reference/joint build reproduces10 content
+outputs exactly. Strict saved-label/adjudication validation and finalization
+reproduce the complete aggregate/label-map.
+
+One connection/no error/retry/drop and .9982217133146059 full-wall coverage pass
+the unchanged.99 proposal for this bounded interval. D099 proves a WebSocket
+disconnect, not a whole-host outage or a causal explanation of quality failures.
+Upstream completeness and fsync/crash durability remain unclaimed.
+
+Freeze is **NO**. Conservative global pair precision .8413685602720745 and
+all-UNCERTAIN-as-SAME .8655529663685603 both fail.90. Common form/radio URLs
+remain decisive anchors in inspected distinct-event merges. Primary cards and
+ROUTE stories are0; independent full-raw author scan confirms no sealed issuer
+events. Primary precision/coverage/fragmentation remain null. Residual2 ROUTE
+cannot fill primary; >=30 unique primary ROUTE supply/duration is unestablished.
+Accepted-pass disagreements77/120 prevent treating reproducibility as human gold.
+
+The invalid firstB is actually rejected for one missing/non-string reason; all3
+pins are retained and whole-pass replacement on identical packet/rubric was
+predeclared. Accepted pass-wall sum634.2760694s plus invalid275.8005555s totals
+910.0766249s; elapsed workflow903.287392s is separate and neither is human hours.
+MetadataD100 is a complete prelaunch retained later-refresh snapshot, not
+recovery of D099's8 lost original bodies. Fresh context isolation is declared,
+not fully technically attested by saved judgment JSON.
+
+Remain **LAB-002 S10 / LAB_READY / UNFROZEN**, A5S99 unchanged. Next is a
+separately predeclared useful issuer supply/reference workload/duration plan
+and joint-quality repair on nonempty reference, not another blind short rerun
+or pair-only tuning loop. Do not lower.90/.20/.99, open S20/freeze/CodeFly/locked
+acquisition/source expansion, change D100 labels/results, or retune A5.
+
+Read [D101 report](experiments/LAB-002-social-news-radar/S10_REVIEW_D101.md),
+[journal](journal/2026-10-07-d101-rex-d100-review.md) and
+[checkpoint](experiments/LAB-002-social-news-radar/manifests/d101-rex-review/checkpoint.json).

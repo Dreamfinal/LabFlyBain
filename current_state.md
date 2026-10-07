@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: UNFROZEN_S10
 state_id: S10
 state: LAB_READY
-status: d100_fresh_rerun_complete_pending_rex_review
+status: d101_rex_review_complete_source_pass_quality_fail_primary_empty_unfrozen
 last_updated: 2026-10-07
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -15,35 +15,67 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 **LAB-002 remains S10 / LAB_READY / UNFROZEN. A5 remains archived at S99.**
 
-D-100 completed the declared fresh source-only rerun with 1 retained
-attempt(s), selected `attempt-1`. The selected receipt reports
-101583 events, full-wall coverage 0.9982217133146059, and
-acquisition coverage 0.9983960673693809. Retry-conditioned selection and
-pooled coverage remain descriptive; upstream completeness is UNKNOWN.
+D-101 Rex independently reviewed D100 commit
+`c2918800121bb2c92dce222f4521f77f54209ffa` against retained raw evidence.
+Accept reproducible bounded S10 evidence; **reject freeze and S20**.
 
-The scored window is 1080.0 seconds with 28757
-declared-English cards. Primary cards are 0 and primary ROUTE
-stories are 0; empty denominators remain null. The full
-capture singleton fraction 0.9828861119183699 is scoped to
-1200.042435 seconds and is separate from the scored
-pair/reference interval. Internal judging instability is reported separately.
+## Verified gates and remaining blockers
 
-The fixed 2-DID roster and retained metadata snapshot remain sealed. The snapshot
-contains 28/28 matching bodies with original retrieval times;
-D099's lost originals remain unrecovered. Source/rule/test pins and
-prelabel/prejudge labels_opened=false were verified.
+- **Source PASS for this interval:** one complete 1200s attempt, 101583 frames,
+  one connection, no error/retry/unexpected drop. Full-wall coverage
+  0.9982217133146059 >=0.99; acquisition coverage 0.9983960673693809.
+  No retry-conditioned selection; pooled coverage equals the sole attempt.
+  Upstream completeness UNKNOWN, no fsync/crash-durability proof. D099 proves
+  a WebSocket disconnect only, not host-wide outage or causal quality failure.
+- **Global clustering quality FAIL:** conservative weighted precision
+  0.8413685602720745; all-UNCERTAIN-as-SAME 0.8655529663685603; both <0.90.
+  URL stratum 4 SAME/22 DIFFERENT/6 UNCERTAIN. Shared form/radio URLs remain
+  decisive anchors in inspected false merges. No D100 label/rule changes.
+- **Primary reference NOT ESTABLISHED:** scored 1080s /28757 English cards,
+  primary cards0, ROUTE stories0. Independent raw scan finds no events by the
+  sealed2 issuer DIDs in full capture. Primary precision/coverage/fragmentation
+  remain null. Residual2 ROUTE do not enter primary. >=30-story supply/duration,
+  reference workload and business-quality readiness remain unestablished.
+- **Judging uncertainty:** accepted passes disagree77/120(.6416666666666667).
+  Exact saved-label finalization does not create human gold. Accepted wall sum
+  634.2760694s + preserved invalidB275.8005555s =910.0766249s;
+  workflow elapsed903.287392s includes overlaps/gaps, not human judge-hours.
+  InvalidB has one missing/non-string reason; whole-pass replacement on same
+  packet/rubric was predeclared. All3 invalid artifact pins retained.
 
-Accepted finalizer judging wall time is 634.2760694 seconds.
-The preserved operational-invalid receipt records 1 pass(es),
-1 invalid row(s), failure type(s) ['one pair row has missing/non-string reason'],
-3 retained pins, and
-275.8005555 separate invalid-attempt wall seconds. Receipt:
-`operational-invalid-passes.json`; quality-based selection is false. Total automated
-judging wall time including invalid attempts is 910.0766249 seconds.
+Verification:7/7 exact D100 committed artifact pins;159/159 external catalog pins;
+28/28 D100 source seals; implementation/tests unchanged from D099;89/89 fresh tests;
+fresh raw replay/reference/joint10 content outputs byte-identical; finalization
+aggregate/label-map exact; metadata28 matching retained bodies with original
+retrieval times and unchanged2-DID roster. D099's8 lost originals remain lost.
+Prelaunch/prejudge receipts precede labels. Same-model fresh-context claims are
+declared, not full technical isolation attestation from saved JSON alone.
 
 ## Exact next action
 
-Root stages and commits the D-100 report, journal, checkpoint, reproduction and
-state updates, then requests a fresh Rex review. Keep S10 / LAB_READY / UNFROZEN;
-do not claim >=30 stories, all-stream recall, production quality, or causal
-disconnect effects. Do not tune or relax .90/.20/.99.
+Read the D101 report/journal/checkpoint below. Prepare a separately predeclared S10
+plan for useful issuer supply/reference workload and duration supporting >=30
+unique primary ROUTE plausibility; repair recurring-URL anchors and validate
+judge reliability/joint quality on a nonempty reference. Do not choose intervals
+from labels, tune pair precision alone, or start another probe automatically.
+Keep .90/.20/.99 unchanged. No Code/Fly, locked acquisition, source expansion,
+S20, Protocol V1 freeze or A5 retuning is authorized by this review.
+
+## Authoritative evidence for next startup
+
+- [D101 Thai report](experiments/LAB-002-social-news-radar/S10_REVIEW_D101.md)
+- [D101 journal](journal/2026-10-07-d101-rex-d100-review.md)
+- [D101 checkpoint](experiments/LAB-002-social-news-radar/manifests/d101-rex-review/checkpoint.json)
+- [D100 declaration](experiments/LAB-002-social-news-radar/S10_DECLARATION_D100.md),
+  [report](experiments/LAB-002-social-news-radar/S10_RERUN_D100.md),
+  [checkpoint](experiments/LAB-002-social-news-radar/manifests/d100-rerun/checkpoint.json),
+  [catalog](experiments/LAB-002-social-news-radar/manifests/d100-rerun/external-catalog.json)
+- [Reproduction](experiments/LAB-002-social-news-radar/S10_REPRODUCTION.md),
+  [D100 journal](journal/2026-10-07-d100-lab002-rerun.md), DECISIONS D099-D101
+
+External workspace:
+`C:/Users/Topkisser/Desktop/Top_Team4_ZeroFootprint_DesktopBridge_v2/workspaces/LabFlyBain-72eb84f3ee`.
+Original evidence `artifacts/lab002-d100-rerun` remains immutable.
+New review receipts/logs/reproductions `artifacts/lab002-d101-rex-review`.
+Raw/text/hidden maps/labels stay external; unrelated preexisting untracked files
+remain preserved and excluded from review staging.

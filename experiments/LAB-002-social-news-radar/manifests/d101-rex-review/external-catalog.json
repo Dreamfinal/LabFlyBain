@@ -1,0 +1,143 @@
+{
+  "created_utc": "2026-10-07T01:00:15.295766+00:00",
+  "external_root": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-72eb84f3ee\\artifacts\\lab002-d101-rex-review",
+  "interpretation": "New independent review outputs only; content/labels remain external; original D100 retained stage not modified.",
+  "pins": [
+    {
+      "bytes": 235,
+      "path": "d099-comparison-review.json",
+      "sha256": "f374a0503f932c38e3899e8329a2dcbd47ffd482551a52a8f1be8c3ac084663a"
+    },
+    {
+      "bytes": 6021,
+      "path": "fresh-finalized-label-map.json",
+      "sha256": "a7b5387d94e726401e641854bf7cfa36f0014ee79be494cf8d8476c7cd26f778"
+    },
+    {
+      "bytes": 3803,
+      "path": "fresh-finalized-result.json",
+      "sha256": "0e2a552173366a9372f8df1f686cb993833a40bcbf6e2550c794b41a5e0a0773"
+    },
+    {
+      "bytes": 111018,
+      "path": "fresh-joint/blind-packet.json",
+      "sha256": "a08a1ea8094531f5ca5313abf3b4dc74a4a8fa2789728f642040892a3002d528"
+    },
+    {
+      "bytes": 13570,
+      "path": "fresh-joint/hidden-map.json",
+      "sha256": "52a4797080d022ff67ead43bacce16f376aa5357258474533297feee54831ae0"
+    },
+    {
+      "bytes": 3,
+      "path": "fresh-reference/primary-cards.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "bytes": 20395,
+      "path": "fresh-reference/residual-cards.json",
+      "sha256": "3af5c13e686ce97ca2ef87714b6fe86a78e2b65021ff8cf1573f10788455a41b"
+    },
+    {
+      "bytes": 993,
+      "path": "fresh-reference/volume.json",
+      "sha256": "53fa3110af180bdcdb734015432aac7979c6ea1ec2ed1b887a262ac194e6f035"
+    },
+    {
+      "bytes": 3,
+      "path": "fresh-reference/warmup-context-cards.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "bytes": 8267,
+      "path": "fresh-replay/aggregate.json",
+      "sha256": "9de061c4cb9f2c5894dc05a466cc249bd06e5124fd227c288d50cfed316884af"
+    },
+    {
+      "bytes": 33819949,
+      "path": "fresh-replay/assignments.ndjson",
+      "sha256": "b30b4addf678d446763324ee49a75248198b7e4ff3943fc772d9403dc90c3401"
+    },
+    {
+      "bytes": 156368,
+      "path": "fresh-replay/blind-packets.json",
+      "sha256": "aefeae2fd7d8254a82b948258bf2ef8f91c067c11fc203180731dcc4fd1a864e"
+    },
+    {
+      "bytes": 29729637,
+      "path": "fresh-replay/documents.json",
+      "sha256": "a933675d1c77677c85bf3eba95b980fa01be2e2ae83dd2f016d4a58aa803c62c"
+    },
+    {
+      "bytes": 1539,
+      "path": "fresh-replay/external-pins.json",
+      "sha256": "663ad875561efa9d234a8b5283b181bccaccbf9a27c7883e66e641333d528f09"
+    },
+    {
+      "bytes": 13881780,
+      "path": "fresh-replay/hidden-audit-map.json",
+      "sha256": "ce5ec97bff75cc817880544a40fa6a70d3a4b5791f83f6a00d77fd5cf0f64b2f"
+    },
+    {
+      "bytes": 1543,
+      "path": "initial-pin-review.json",
+      "sha256": "561fc24615147af97ea8b8627a0e17c5f89551564f64b6f232b9f55c13a088b5"
+    },
+    {
+      "bytes": 160,
+      "path": "joint.log",
+      "sha256": "2cf7550c76e2c30f334dae2367ae5c04c98f5713f00c8e3a774dfe6752b707e2"
+    },
+    {
+      "bytes": 355,
+      "path": "provenance-review.json",
+      "sha256": "0cf582793471ef75f053d386724ea24729c9669967bcf87af9ce6279f484d148"
+    },
+    {
+      "bytes": 277,
+      "path": "raw-issuer-presence-review.json",
+      "sha256": "018a7808bb24659e310cc385dc71884b001d827e800c86d073415337815d1943"
+    },
+    {
+      "bytes": 900,
+      "path": "reference.log",
+      "sha256": "00297486d0c3652cf639471e1e921827b7a0716d128a88e3c1ac09d00e70d5e1"
+    },
+    {
+      "bytes": 3759,
+      "path": "replay.log",
+      "sha256": "65db1729941fe9504ccbe01b578967a433d68fab818ac647398e091db00111fc"
+    },
+    {
+      "bytes": 2727,
+      "path": "reproduction-review.json",
+      "sha256": "b5f204eac126057eb77251220a75603c5f8fbc07bc1cf5149ad19cb8e5e718a7"
+    },
+    {
+      "bytes": 504,
+      "path": "retained-pins-review.json",
+      "sha256": "c4754e6bab2f1d793d2f37d9b0b5ee8fb339c743ae504caf608b1891ed3cbcb6"
+    },
+    {
+      "bytes": 1192,
+      "path": "saved-label-review.json",
+      "sha256": "02515a58487e6810d4c851cb7dd27115ea57f1010871d849b50474d2e00586f1"
+    },
+    {
+      "bytes": 902,
+      "path": "source-review.json",
+      "sha256": "4cf6d8cd6cc1fbe2cb86fc686f5141bc4c961d8fdd963374e26a9f9a5a55ac6e"
+    },
+    {
+      "bytes": 13474,
+      "path": "tests.log",
+      "sha256": "3dfc5112529a735ba9ab7ede678c7401b1ec87f99fc9b0ad767dae064b37aa9e"
+    },
+    {
+      "bytes": 22207,
+      "path": "url-diagnostic-cases.json",
+      "sha256": "63ff6278112be78ed1c3f883dff36340d78b6434d6aaac877bb10a1fbb489beb"
+    }
+  ],
+  "schema_version": 1
+}
