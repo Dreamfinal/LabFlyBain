@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-103",
+  "date": "2026-10-07",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "base_commit": "77f8ade2602f36b4684697cfa809dc780d41ad3b",
+  "state_before": "S10",
+  "state_after": "S10",
+  "state": "LAB_READY",
+  "protocol_frozen": false,
+  "s20_opened": false,
+  "code_fly_started": false,
+  "locked_evaluation_started": false,
+  "runtime_code_changed": false,
+  "strategy": "HISTORICAL_REPLAY_FIRST_PLUS_NO_ORACLE_NEWS_VALUE",
+  "owner_correction": "Code/Fly must decide what deserves downstream LLM/editor attention from cheap causal evidence; no upstream semantic oracle may solve newsworthiness first.",
+  "pre_radar_contract": {
+    "llm_allowed": false,
+    "pretrained_semantic_embedding_allowed": false,
+    "answer_like_editorial_score_allowed": false,
+    "hidden_label_or_future_outcome_allowed": false,
+    "equal_code_fly_evidence": true
+  },
+  "news_value_role": "HIDDEN_TEACHER_REFERENCE_AND_DIAGNOSTICS_ONLY",
+  "answer_assisted_news_value_contestant": false,
+  "d102_preserved": {
+    "historical_source_candidate": "Bluesky Jetstream v2 sealed archive",
+    "historical_order_identity": "seq",
+    "historical_causal_clock": "witnessedAt",
+    "first_development_window_hours": 48,
+    "window_locked_eligible": false,
+    "anti_cherry_pick": true,
+    "pair_precision_min_proposal": 0.9,
+    "story_fragmentation_max_proposal": 0.2,
+    "decisive_locked_route_story_count_min_proposal": 30
+  },
+  "contestant_direction": {
+    "code": "strong bounded cheap sparse statistical/linear family with bounded temporal/change state; exact family remains S10 TBD",
+    "fly": "Fly/Fly-inspired habituation/re-novelty controller over identical evidence-only input",
+    "route_all": "workload reference"
+  },
+  "exact_next_action": "Stay S10. Validate bounded public zero-dollar Jetstream v2 archive access and deterministic causal replay, pin/materialize one recent fully sealed 48h development-only window before labels, run label-free supply sizing, predeclare clustering repair plus evidence-only encoder and News Value rubric, build the blind scoped reference, measure joint clustering/reference quality and return for independent freeze-readiness review.",
+  "verification": {
+    "json_validation": "PASS",
+    "git_diff_check": "PASS",
+    "social_radar_tests": "89 passed, 11 subtests passed",
+    "precommit_main_origin_divergence_at_start": [0, 0]
+  },
+  "artifact_pins": [
+    {
+      "path": "DECISIONS.md",
+      "bytes": 199098,
+      "sha256": "5b043da279a53e785ed5b4d57f36f76cf3981ad7ff33488f34cd8518e2b68671"
+    },
+    {
+      "path": "ROADMAP.md",
+      "bytes": 22679,
+      "sha256": "1cf32ec296b13003d06e0b2bd68de514c42823cc14c6846417ecee8eb4f76386"
+    },
+    {
+      "path": "current_state.md",
+      "bytes": 7086,
+      "sha256": "73af1fe12f26684d07bead0ef3d13c82d382df30bb65c338794ea6deeee67bf3"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/PROTOCOL_V1_DRAFT.md",
+      "bytes": 19474,
+      "sha256": "b7054cc5a3e6bbe30ef4687c83cc0b580af4e925dcf82532518c28ef1797cd7d"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/S10_PLAN_V0.md",
+      "bytes": 11599,
+      "sha256": "dd561a15ec6f210f881f81cfb9a8f32eef05ddef2ed323e7ae316a186c260f8f"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/protocol-v1-draft.json",
+      "bytes": 7103,
+      "sha256": "1ca3ae2c3ded59f7723e44f2641fbe00ad6d60b1fa7370db0e7d8a3e936bd0c4"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/S10_NEWS_VALUE_NO_ORACLE_REPLAN_D103.md",
+      "bytes": 8496,
+      "sha256": "b65a4845637c938c192b446690d6f1f9797712c748791b3b8f6cb4ea67474c62"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/news-value-no-oracle-plan-d103.json",
+      "bytes": 4857,
+      "sha256": "277aafe4a62eb753ff7463bc890ef28107916197deea69b4c46841f87cef86ad"
+    },
+    {
+      "path": "journal/2026-10-07-d103-news-value-no-oracle-replan.md",
+      "bytes": 4272,
+      "sha256": "aeefbe36defb1f711874272a200cb2f79c994f3cb37b04455d44bfbf06d5cab2"
+    }
+  ],
+  "explicit_non_goals": [
+    "Code or Fly implementation/tuning",
+    "benchmark",
+    "locked evaluation",
+    "Protocol V1 freeze",
+    "S20 transition",
+    "gate weakening",
+    "historical-window cherry-picking",
+    "paid historical source",
+    "pre-radar LLM/semantic embedding/editorial score",
+    "A5 retuning"
+  ]
+}

@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: UNFROZEN_S10
 state_id: S10
 state: LAB_READY
-status: d102_historical_replay_first_replan_unfrozen
+status: d103_no_oracle_news_value_replan_unfrozen
 last_updated: 2026-10-07
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -23,6 +23,16 @@ two-issuer primary reference is empty.
 D-102 changes the LAB-002 execution strategy without resetting prior evidence:
 
 > **Live tests the pipe. Historical sealed replay tests the brain.**
+
+D-103 adds the owner-corrected product boundary without undoing D-102:
+
+> **Code/Fly must decide what deserves LLM attention from cheap causal evidence
+> themselves. No LLM, pretrained semantic embedding, or answer-like News Value
+> score may pre-read the stream before the radar decision.**
+
+News Value theory is hidden teacher/evaluation truth. It guides
+ROUTE/WATCH/IGNORE judging and failure diagnosis, but it is not a runtime
+contestant input. Code and Fly must receive the same evidence-only encoding.
 
 ## D-102 strategy
 
@@ -122,17 +132,25 @@ Stay in **S10 / UNFROZEN**.
    semantic labels.
 4. Materialize that fixed 48h development-only historical window.
 5. Run label-free business-surface supply sizing.
-6. Predeclare structural clustering repairs.
-7. Build a blind scoped reference story set.
-8. Measure pair precision + story fragmentation/coverage + reference workload.
+6. Predeclare structural clustering repairs **plus** the evidence-only sensory
+   encoder candidate and hidden News Value judging rubric.
+7. Build a blind scoped reference story set with independent story IDs, causal
+   route times, and hidden News Value reason tags.
+8. Measure pair precision + story fragmentation/coverage + ROUTE supply +
+   reference workload.
 9. Request independent freeze-readiness review.
 
 Do not implement/tune Code or Fly, run a benchmark, open locked evaluation,
 lower gates, choose a news-rich historical window, use paid historical APIs,
-expand sources, freeze Protocol V1, enter S20 or retune A5.
+expand sources, freeze Protocol V1, enter S20, retune A5, or introduce any
+LLM/pretrained semantic embedding/answer-like editorial score before radar output.
 
 ## Authoritative evidence for next startup
 
+- [D-103 no-oracle News Value replan](experiments/LAB-002-social-news-radar/S10_NEWS_VALUE_NO_ORACLE_REPLAN_D103.md)
+- [D-103 machine-readable plan](experiments/LAB-002-social-news-radar/news-value-no-oracle-plan-d103.json)
+- [D-103 journal](journal/2026-10-07-d103-news-value-no-oracle-replan.md)
+- [D-103 checkpoint](experiments/LAB-002-social-news-radar/manifests/d103-news-value-no-oracle-replan/checkpoint.json)
 - [D-102 historical replay plan](experiments/LAB-002-social-news-radar/S10_HISTORICAL_REPLAY_PLAN_D102.md)
 - [D-102 machine-readable plan](experiments/LAB-002-social-news-radar/historical-replay-plan-d102.json)
 - [D-102 journal](journal/2026-10-07-d102-historical-replay-first-replan.md)

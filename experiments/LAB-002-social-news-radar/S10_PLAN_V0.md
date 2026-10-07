@@ -33,7 +33,8 @@ shared cheap normalization + exact/repost dedup
         ↓
 shared cheap topic/cluster construction
         ↓
-shared numeric signal stream per topic
+shared cheap causal evidence encoding
+(temporal + sparse observed text/source/URL structure; no semantic oracle)
         ↓
 Code / Fly / Code+Fly radar
         ↓
@@ -44,27 +45,34 @@ LLM/editor investigates, verifies, decides, writes
 
 The expensive semantic step happens **after** the radar.
 
-## 3. What the radar is allowed to see
+## 3. What the radar is allowed to see — D-103 correction
 
-The contestants should receive the same causal numeric signal for each
-topic/cluster, never raw future outcomes or editorial labels.
+The contestants must receive the same **evidence-only** causal representation.
+The shared front end may encode what was actually observed, but it may not
+compute the editorial answer for them.
 
-Candidate signal fields for S10 design:
-- post/event count in the current time bucket;
-- unique accounts/sources;
-- source diversity;
-- growth/velocity versus recent baseline;
-- acceleration;
-- engagement change if causally available and reproducible;
-- repost/exact-duplicate share;
-- time since this topic was last active;
-- current-versus-baseline novelty/change;
-- missing/coverage state.
+Candidate V1 evidence families:
+- temporal activity: original/repost counts, unique accounts, unique domains,
+  anchor novelty, idle time, cluster age, and coverage state;
+- raw source identity in deterministic bounded form, not an authority score;
+- deterministic sparse hashes of normalized observed text tokens, preserving
+  hashtags, cashtags, and numbers;
+- deterministic sparse hashes of observed URL host/path tokens;
+- native repost/quote/anchor relationships.
 
-These fields are candidates, not frozen V1 schema yet.
+The fixed-dimensional encoding and resource bound must be frozen before S20.
+It must be cheap, deterministic, label-independent, and causal.
 
-The signal extractor itself must be cheap enough that moving work out of the LLM
-is real rather than hidden inside another expensive semantic model.
+Forbidden before the radar:
+- LLM classification/summarization/relevance scoring;
+- pretrained semantic embeddings/rerankers;
+- precomputed News Value, importance, impact, authority, or market-relevance
+  scores;
+- hidden labels, future outcomes, or future hydration.
+
+News Value theory is a hidden teacher/evaluation rubric. Development/reference
+judges may use it to decide ROUTE/WATCH/IGNORE and record reasons, but those
+answers are never contestant inputs.
 
 ## 4. Topic/cluster boundary
 
@@ -160,6 +168,12 @@ locked evaluation.
 
 Reference judges must not see contestant scores/routes.
 
+D-103 uses News Value theory here, on the hidden teacher/evaluator side. Judges
+may record hidden reasons such as material change, trader consequence,
+magnitude, novelty, timeliness, prominence/relevance, and evidence credibility.
+These reasons support training/evaluation and failure analysis; they are not
+collapsed into a runtime score for Code/Fly.
+
 Later information may be used by the evaluator only if the frozen protocol
 explicitly permits it for retrospective ground truth; contestants never receive it.
 
@@ -241,7 +255,7 @@ Freeze before exit:
 - selected free social/community source(s);
 - causal collection/replay semantics;
 - topic/cluster unit;
-- shared signal schema;
+- shared evidence-only sensory schema;
 - contestants;
 - hidden reference taxonomy/process;
 - dev/locked split;
@@ -283,7 +297,7 @@ radar question.
 The smallest credible POC wins:
 - one bounded social/community surface is enough to start;
 - one cheap frozen clustering method;
-- a small numeric signal schema;
+- one small bounded evidence-only sensory schema;
 - Code, Fly, and optional frozen hybrid;
 - one hidden reference process;
 - one locked replay.
@@ -295,8 +309,8 @@ merely because they could be useful later.
 
 1. Perform bounded 2026 source feasibility review under the $0/reproducible rule.
 2. Choose the smallest credible causal social/community stream.
-3. Design the cheap topic/cluster unit and signal schema using a small
-   development-only sample.
+3. Design the cheap topic/cluster unit and evidence-only sensory schema using
+   a small development-only sample.
 4. Draft exact reference labels and blind adjudication process.
 5. Propose numeric Story Recall / LLM Workload continuation and kill criteria.
 6. Only then freeze LAB-002 Protocol V1 and transition S10 → S20.

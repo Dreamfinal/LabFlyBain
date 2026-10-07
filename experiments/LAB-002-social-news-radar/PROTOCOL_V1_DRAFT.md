@@ -1,26 +1,36 @@
 # LAB-002 Social News Radar — Protocol V1 Draft
 
 Date: 2026-10-07 (Asia/Bangkok)
-Checkpoint: D-102 historical-replay-first amendment
+Checkpoint: D-103 no-oracle News Value amendment
 State: **S10 — LAB_READY**
 Status: **DRAFT / NOT FROZEN / NO S20 TRANSITION**
 
 ## 1. Business hypothesis
 
 On a bounded **causal social replay**, a cheap deterministic
-normalization/clustering layer plus a cheap radar should substantially reduce the
-number of downstream LLM/editorial calls while preserving stories that deserve
-investigation. D-102 makes sealed historical replay the primary scientific arena;
-live collection is retained for transport/availability validation.
+normalization/clustering/evidence-encoding layer plus a cheap radar should
+substantially reduce downstream LLM/editorial calls while preserving stories
+that deserve investigation.
+
+The production boundary is binding: no LLM, pretrained semantic embedding, or
+answer-like editorial/News Value score may inspect or score the stream before
+Code/Fly emits its radar decision. Code and Fly must decide from the same cheap
+causal evidence.
+
+News Value theory defines hidden development/reference truth and diagnostic
+failure slices; it is not a runtime oracle. D-102 still makes sealed historical
+replay the primary scientific arena; live collection remains
+transport/availability validation.
 
 Primary hypothesis candidate for V1:
 
-> At >=95% 30-minute Story Recall, a useful radar should reduce downstream
-> Route-All LLM workload by at least 50%. >=70% reduction is the pilot-worthy
-> target.
+> At >=95% 30-minute Story Recall, a useful evidence-only radar should reduce
+> downstream Route-All LLM workload by at least 50%. >=70% reduction is the
+> pilot-worthy target.
 
 Fly is retained only if it creates a predeclared non-dominated result versus a
-strong bounded Code Radar. A negative Fly result is acceptable.
+strong bounded Code Radar on identical permitted evidence. A negative Fly result
+is acceptable.
 
 ## 2. Provisional source contract
 
@@ -115,43 +125,61 @@ is available to Route-All and radar evaluation. The scoped reference and
 residual discovery audit must be reviewed before freeze. Broad all-stream
 Story Recall cannot be inferred from an enriched screen.
 
-## 5. Shared numeric signal schema
+## 5. Shared evidence-only sensory schema
 
-Proposed per-topic 5-minute activity bucket:
+The old eight temporal fields remain candidate evidence, but D-103 expands
+the contract from an attention-only numeric stream to an **evidence-only sensory
+stream** so the radar itself must learn which stories deserve attention.
+
+Candidate causal evidence families per topic/decision bucket:
 
 1. `original_post_count`
 2. `repost_count`
 3. `unique_account_count`
 4. `unique_external_domain_count`
-5. `novel_anchor_fraction` — fraction of URL/hashtag/cashtag/informative-token
-   anchors first seen for this topic in the current bucket
+5. `novel_anchor_fraction`
 6. `idle_seconds_before_bucket`
 7. `cluster_age_seconds`
-8. `coverage_ok` — binary collector/provider coverage state
+8. `coverage_ok`
+9. deterministic bounded representation of observed source identity
+10. deterministic sparse hashes of normalized observed text tokens, retaining
+    hashtags, cashtags, and numbers
+11. deterministic sparse hashes of observed URL host/path tokens
+12. native repost/quote/anchor structure
 
-The shared layer deliberately does **not** precompute a large set of velocity,
-z-score or acceleration features. Code and Fly receive the same small causal
-numeric sequence and may maintain their own temporal state. This keeps the test
-focused on the radar mechanism instead of hiding a detector in feature
-engineering.
+The exact sparse hashing dimension, normalization, and per-bucket retention
+limits remain **TBD in S10 and must freeze before S20**.
+
+The encoder must be deterministic, bounded, reproducible, label-independent, and
+causal. It may not use LLMs, pretrained semantic embeddings/rerankers, a
+precomputed News Value/impact/importance/authority/market-relevance score, hidden
+labels, future outcomes, or future hydration.
+
+Code and Fly receive the identical encoded evidence sequence and may maintain
+their own bounded temporal state.
 
 ## 6. Contestants
 
 ### Code Radar
 
-A strong bounded deterministic temporal baseline over the shared signal.
-Candidate family: EWMA/CUSUM/change detector with a finite declared parameter
-search on development only.
+A strong bounded cheap statistical baseline over the shared evidence-only
+sequence.
+
+D-103 reopens the exact Code family because an EWMA/CUSUM-only attention detector
+may be structurally too weak once the task is to infer newsworthiness from
+evidence rather than threshold a prepared score. A candidate family is a
+regularized sparse linear/statistical classifier with bounded temporal/change
+state. Exact family/search budget must freeze in S10.
 
 One declared development calibration cycle, then freeze.
 
 ### Fly Radar
 
 A Fly/Fly-inspired habituation/re-novelty temporal controller over exactly the
-same numeric signal.
+same encoded causal evidence.
 
 A5 may inform mechanism design, but A5 thresholds, scheduler, arena and gates do
-not transfer.
+not transfer. Fly receives no semantic answer channel unavailable to Code.
 
 One declared development calibration cycle, then freeze.
 
@@ -166,7 +194,10 @@ frozen before S20; otherwise it belongs to a later protocol.
 
 Route-All -> LLM is a workload/cost reference, not a contestant.
 
-## 7. Hidden editorial reference
+There is no D-103 contestant variant that receives a precomputed News Value or
+value cue. That would not represent the intended product.
+
+## 7. Hidden editorial / News Value reference
 
 Reference judges never see contestant scores, routes or thresholds.
 
@@ -184,15 +215,25 @@ choices and must be pinned before labels or locked acquisition. Proposed labels:
 - **IGNORE** — chatter, spam, generic opinion, repetition, or non-event;
 - **UNCERTAIN** — the evidence is insufficient for a reliable editorial label.
 
+D-103 uses News Value theory on this hidden teacher/evaluator side. Judges may
+tag reasons such as concrete new fact/change/allegation, trader/market
+consequence or materiality, magnitude/scale, novelty, timeliness,
+prominence/relevance, and evidence/source credibility.
+
+These reason tags and the final labels are hidden reference truth. They are
+**never contestant features and are never converted into a pre-radar News Value
+score**.
+
 Judging procedure proposal:
 1. two independent blind passes on the same causal snapshot sequence;
 2. disagreements are adjudicated without contestant output;
 3. causal cards describing the same specific underlying event receive a hidden
    `reference_story_id`;
-4. the earliest local monotonic snapshot labelled ROUTE becomes
+4. the earliest causal snapshot adjudicated ROUTE becomes
    `reference_route_time`;
-5. later authoritative information may validate whether the event was real, but
-   may not move the causal earliest-route decision backward using future evidence.
+5. later authoritative information may validate truth if the frozen rubric
+   permits it, but may not move the causal earliest-route decision backward or
+   alter evidence available to contestants.
 
 UNCERTAIN is reported separately and excluded from the primary ROUTE/non-ROUTE
 denominator unless the final frozen protocol says otherwise.
@@ -291,7 +332,14 @@ burden.
 - preprocessing + radar wall time;
 - peak RSS / structural state size;
 - observations processed per second;
-- Code/Fly overlap and unique useful catches.
+- Code/Fly overlap and unique useful catches;
+- high-attention / low-news-value suppression on predeclared attention strata;
+- low-attention ROUTE recall/time-to-route on predeclared attention strata;
+- missed-story taxonomy by hidden News Value reason.
+
+The News Value slices are diagnostics on the same production-like run, not
+answer-assisted contestants. Exact attention strata/quantiles must be frozen
+before locked outcomes.
 
 Cost accounting includes shared preprocessing plus radar cost plus projected
 downstream workload. Fly core cost alone is not sufficient.
@@ -379,8 +427,10 @@ Before S10 -> S20:
 - [ ] blind dev cluster-quality audit passes;
 - [ ] verify two-account eligibility does not hide material single-source stories;
 - [ ] freeze deterministic disjoint historical development/locked window rule and durations;
-- [ ] freeze Code contestant family/search budget;
-- [ ] freeze Fly mapping/search budget;
+- [ ] freeze the no-oracle pre-radar contract and evidence-only encoder dimension/resource bounds;
+- [ ] freeze News Value judge rubric/reason taxonomy; confirm none are contestant inputs;
+- [ ] freeze strong cheap Code contestant family/search budget on the shared evidence;
+- [ ] freeze Fly mapping/search budget on the identical shared evidence;
 - [ ] decide whether hybrid is omitted or explicitly frozen;
 - [ ] freeze judge rubric/adjudication and UNCERTAIN handling;
 - [ ] pin downstream tokenizer/package version;

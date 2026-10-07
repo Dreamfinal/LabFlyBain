@@ -120,7 +120,8 @@ cheap shared normalization / exact-repost dedup
         ↓
 cheap shared topic/cluster construction
         ↓
-shared numeric topic signal
+shared cheap causal evidence encoding
+(temporal + sparse observed text/source/URL structure; no LLM/embedding)
         ↓
 Code / Fly / optional frozen Code+Fly radar
         ↓
@@ -132,6 +133,14 @@ LLM/editor investigates, verifies, decides and writes
 Fly is not expected to understand prose or write news. Its candidate role is a
 cheap temporal attention controller: habituate to repeated activity, react to
 new/change/re-emergent signal, and decide where expensive reasoning should look.
+
+D-103 makes the production boundary explicit: **no LLM, pretrained semantic
+embedding, or answer-like News Value/editorial score may pre-read the stream
+before the radar decision.** Code and Fly must decide from the same cheap causal
+evidence. News Value theory is used to construct hidden development/reference
+truth and failure diagnostics, not as a runtime shortcut. Popularity and
+newsworthiness are intentionally separable: the radar should suppress socially
+loud low-value activity while still surfacing quieter high-value stories.
 
 ### Primary business result
 
@@ -167,6 +176,8 @@ protocol or automatically valid 2026 provider selection.
 **S10 — LAB_READY / protocol unfrozen.**
 
 Current planning artifacts:
+- [D-103 no-oracle News Value replan](experiments/LAB-002-social-news-radar/S10_NEWS_VALUE_NO_ORACLE_REPLAN_D103.md)
+- [D-103 machine-readable plan](experiments/LAB-002-social-news-radar/news-value-no-oracle-plan-d103.json)
 - [D-102 historical-replay-first plan](experiments/LAB-002-social-news-radar/S10_HISTORICAL_REPLAY_PLAN_D102.md)
 - [D-102 machine-readable plan](experiments/LAB-002-social-news-radar/historical-replay-plan-d102.json)
 - [Protocol V1 draft](experiments/LAB-002-social-news-radar/PROTOCOL_V1_DRAFT.md)
@@ -174,7 +185,7 @@ Current planning artifacts:
 - [D-093 decision journal](journal/2026-10-06-d093-archive-a5-open-lab002-social-news-radar.md)
 
 S10 must still freeze the source, causal collection semantics, cheap clustering,
-numeric signal schema, contestants, reference labels, dev/locked split, metrics,
+evidence-only sensory schema, contestants, reference labels, dev/locked split, metrics,
 and numeric continue/kill criteria before S20.
 
 ## 6. LAB-001 — Fly Characterization Program (HISTORICAL / A5 ARCHIVED)

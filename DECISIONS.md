@@ -1686,3 +1686,55 @@ Read
 [D-102 plan](experiments/LAB-002-social-news-radar/S10_HISTORICAL_REPLAY_PLAN_D102.md)
 and
 [D-102 journal](journal/2026-10-07-d102-historical-replay-first-replan.md).
+
+## D-103 — News Value is hidden truth, not a pre-radar semantic oracle (2026-10-07)
+
+Owner corrected a planning drift in LAB-002. The intended product is a cheap
+radar that decides which social stories deserve expensive LLM/editor attention.
+A design that first asks an LLM/semantic model for News Value, impact, relevance,
+or importance and then lets Code/Fly threshold that answer does not test the
+target product.
+
+**Decision:** keep **LAB-002 / S10 / LAB_READY / UNFROZEN** and retain D-102's
+historical-replay-first strategy, but make the pre-radar boundary binding.
+
+Before Code/Fly emits a radar decision:
+- no LLM may classify, summarize, or score the stream;
+- no pretrained semantic embedding/reranker may supply an answer-like shortcut;
+- no News Value/impact/importance/authority/market-relevance scalar may be
+  supplied as contestant input;
+- no hidden labels, later outcomes, future hydration, or answer-derived keyword
+  rules may leak into the shared evidence.
+
+Code and Fly receive the same bounded, deterministic, causal evidence-only
+representation. Candidate evidence includes temporal activity plus deterministic
+sparse representations of observed source identity, normalized text tokens,
+URL host/path structure, and native repost/quote/anchor relations.
+The exact encoding dimension and resource bound remain S10 work and must freeze
+before S20.
+
+News Value theory remains important on the hidden teacher/evaluator side. It
+guides ROUTE/WATCH/IGNORE/UNCERTAIN judgment and may produce hidden reason tags:
+material change, trader consequence/materiality, magnitude, novelty, timeliness,
+prominence/relevance, and evidence credibility. Neither the tags nor a derived
+score are contestant inputs.
+
+The prior EWMA/CUSUM-only Code candidate is reopened as an S10 protocol question:
+the strong Code baseline must be capable of learning from the same evidence-only
+representation rather than being structurally limited to activity spikes. Fly
+receives identical evidence and retains its candidate temporal
+habituation/re-novelty role. No Code/Fly tuning is opened by this decision.
+
+Do not create an answer-assisted News Value contestant. Use the single
+production-like locked comparison and report diagnostic slices for socially loud
+low-value suppression and quieter high-value capture alongside Story Recall vs
+LLM Workload.
+
+D-102 archive access, deterministic replay, anti-cherry-pick 48h development
+window, label-free supply sizing, clustering repair, and joint
+precision/fragmentation work remain the exact prerequisite path. Before opening
+semantic labels, also pin the evidence-only encoder candidate and News Value
+judge rubric.
+
+Read experiments/LAB-002-social-news-radar/S10_NEWS_VALUE_NO_ORACLE_REPLAN_D103.md
+and journal/2026-10-07-d103-news-value-no-oracle-replan.md.

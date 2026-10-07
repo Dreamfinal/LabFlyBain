@@ -17,8 +17,8 @@
     ]
   },
   "contestants_candidate": {
-    "code": "bounded deterministic temporal EWMA/CUSUM/change-detector family",
-    "fly": "Fly/Fly-inspired habituation/re-novelty temporal controller",
+    "code": "strong bounded cheap sparse statistical/linear family with bounded temporal/change state; exact family TBD in S10",
+    "fly": "Fly/Fly-inspired habituation/re-novelty controller over identical evidence-only sensory stream",
     "hybrid": "OMIT_V1_RECOMMENDED_UNLESS_FROZEN_BEFORE_S20",
     "route_all_llm": "workload reference only"
   },
@@ -38,7 +38,7 @@
     "repost_commits": 601
   },
   "date": "2026-10-07",
-  "decision": "D-094_AMENDED_D097_AMENDED_D102_HISTORICAL_REPLAY_FIRST",
+  "decision": "D-094_AMENDED_D097_AMENDED_D102_AMENDED_D103_NO_ORACLE_NEWS_VALUE",
   "experiment_id": "LAB-002-social-news-radar",
   "historical_window_candidate": {
     "locked_rule": "must be deterministic and disjoint from all development-used windows; pin bounds before locked labels/outcomes",
@@ -66,6 +66,18 @@
     "Time-to-Route",
     "Waste / false escalation"
   ],
+  "secondary_diagnostics_candidate": [
+    "high-attention low-news-value suppression on predeclared attention strata",
+    "low-attention ROUTE recall/time-to-route on predeclared attention strata",
+    "missed-story taxonomy by hidden News Value reason"
+  ],
+  "pre_radar_contract": {
+    "answer_like_editorial_scores_allowed": false,
+    "future_or_hidden_labels_allowed": false,
+    "llm_or_semantic_api_allowed": false,
+    "pretrained_semantic_embedding_allowed": false,
+    "shared_input_rule": "Code and Fly receive identical bounded deterministic causal evidence-only encoding"
+  },
   "protocol_status": "DRAFT_NOT_FROZEN",
   "reference_design_candidate": {
     "actual_review_hours": null,
@@ -73,8 +85,18 @@
     "document": "S10_REFERENCE_DESIGN_D097.md",
     "identity": "hidden semantic specific-event descriptor independent of predicted clusters",
     "primary": "all-member causal original cards in predeclared issuer DID/domain surface, including singles",
+    "news_value_reasons": [
+      "concrete_new_fact_change_allegation",
+      "trader_market_consequence_materiality",
+      "magnitude_scale",
+      "novelty",
+      "timeliness",
+      "prominence_relevance",
+      "evidence_source_credibility"
+    ],
+    "news_value_role": "hidden teacher/evaluator metadata only; never contestant input or pre-radar score",
     "residual": "fixed wider-stream card sample; discovery diagnostic only",
-    "route_time": "earliest adjudicated ROUTE local receive monotonic timestamp",
+    "route_time": "earliest adjudicated ROUTE historical causal snapshot using witnessedAt/seq semantics",
     "unique_story_volume": null,
     "waste": "fixed sample of all shared causal decision units before contestant outputs"
   },
@@ -93,9 +115,11 @@
     "freeze lexical candidate window and merge threshold",
     "blind dev cluster-quality audit",
     "review complete bounded reference discovery and preserve single-source material",
-    "freeze Code and Fly calibration budgets",
+    "freeze no-oracle pre-radar contract and bounded evidence-only encoder",
+    "freeze strong cheap Code family/search budget on the shared evidence",
+    "freeze Fly mapping/search budget on identical shared evidence",
     "decide hybrid",
-    "freeze judge/adjudication and UNCERTAIN handling",
+    "freeze News Value judge rubric/reason taxonomy, adjudication and UNCERTAIN handling",
     "pin downstream tokenizer",
     "owner accepts numeric gates",
     "write Protocol V1 freeze manifest"
@@ -120,7 +144,11 @@
     "novel_anchor_fraction",
     "idle_seconds_before_bucket",
     "cluster_age_seconds",
-    "coverage_ok"
+    "coverage_ok",
+    "bounded_observed_source_identity_representation",
+    "sparse_hash_normalized_observed_text_tokens_including_hashtags_cashtags_numbers",
+    "sparse_hash_observed_url_host_path_tokens",
+    "native_repost_quote_anchor_structure"
   ],
   "source_candidate": {
     "archive_access": "SEALED_SEQUENCE_BOUNDED_SNAPSHOT",

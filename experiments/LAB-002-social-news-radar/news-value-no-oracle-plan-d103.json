@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-103",
+  "date": "2026-10-07",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "state": "LAB_READY",
+  "state_id": "S10",
+  "protocol_status": "UNFROZEN",
+  "amends": [
+    "D-102 historical-replay-first",
+    "Protocol V1 draft"
+  ],
+  "owner_correction": "The cheap radar must decide what deserves expensive LLM/editor attention; no upstream semantic oracle may solve newsworthiness first.",
+  "production_path": [
+    "causal social/community evidence",
+    "cheap deterministic folding/dedup/clustering",
+    "cheap deterministic evidence-only encoding",
+    "Code or Fly radar",
+    "small ROUTE shortlist",
+    "LLM/editor investigation and writing"
+  ],
+  "pre_radar_contract": {
+    "llm_allowed": false,
+    "pretrained_semantic_embeddings_allowed": false,
+    "semantic_api_or_reranker_allowed": false,
+    "answer_like_news_value_score_allowed": false,
+    "hidden_labels_or_future_outcomes_allowed": false,
+    "shared_input_rule": "Code and Fly receive identical bounded deterministic causal evidence"
+  },
+  "news_value_role": {
+    "runtime_feature": false,
+    "role": "hidden teacher/reference rubric and diagnostic taxonomy",
+    "reason_tags_candidate": [
+      "concrete_new_fact_change_allegation",
+      "trader_market_consequence_materiality",
+      "magnitude_scale",
+      "novelty",
+      "timeliness",
+      "prominence_relevance",
+      "evidence_source_credibility"
+    ]
+  },
+  "evidence_families_candidate": [
+    "temporal activity and recency fields",
+    "bounded deterministic observed source identity representation",
+    "sparse hashes of normalized observed text tokens including hashtags/cashtags/numbers",
+    "sparse hashes of observed URL host/path tokens",
+    "native repost/quote/anchor structure"
+  ],
+  "encoder_requirements": [
+    "deterministic",
+    "bounded fixed dimension before S20",
+    "label independent",
+    "strict prefix causal",
+    "cheap enough for continuous production use",
+    "no pretrained language or semantic model"
+  ],
+  "contestants_candidate": {
+    "route_all": "workload reference",
+    "code": "strong bounded cheap sparse statistical/linear family with bounded temporal/change state; exact family/search budget to freeze in S10",
+    "fly": "Fly/Fly-inspired habituation/re-novelty controller on identical encoded evidence",
+    "hybrid": "omit unless explicitly justified and frozen before S20"
+  },
+  "answer_assisted_news_value_ablation": "REMOVED_NOT_PRODUCTION_REPRESENTATIVE",
+  "primary_metrics_unchanged": [
+    "Story Recall 30m",
+    "LLM Workload Rate",
+    "LLM Workload Reduction",
+    "Downstream Token Reduction",
+    "Time-to-Route",
+    "Waste / false escalation"
+  ],
+  "diagnostics_candidate": [
+    "high-attention low-news-value suppression",
+    "low-attention ROUTE recall/time-to-route",
+    "missed-story taxonomy by hidden News Value reason",
+    "repeat/burst burden"
+  ],
+  "d102_preserved": {
+    "strategy": "HISTORICAL_REPLAY_FIRST",
+    "historical_order": "seq",
+    "historical_causal_clock": "witnessedAt",
+    "first_development_window_hours": 48,
+    "window_selection": "latest fully sealed recent window pinned before semantic labels",
+    "locked_eligible": false,
+    "anti_cherry_pick": true,
+    "cluster_pair_precision_min_proposal": 0.9,
+    "story_fragmentation_max_proposal": 0.2,
+    "decisive_locked_route_story_count_min_proposal": 30
+  },
+  "before_semantic_labels_on_d103_window": [
+    "pin sealed tip/source/version/witness and seq bounds",
+    "pin filters/planner/hashes",
+    "run label-free business-surface sizing",
+    "predeclare structural clustering repair",
+    "pin candidate evidence-only encoder",
+    "pin News Value judge rubric/reason taxonomy"
+  ],
+  "exact_next_action": [
+    "validate bounded public zero-dollar Jetstream v2 archive access",
+    "prove deterministic causal archive replay on a small slice",
+    "pin and materialize one recent fully sealed 48h development-only window before labels",
+    "run label-free business-surface supply sizing",
+    "predeclare cluster repair plus evidence-only encoder and News Value rubric",
+    "build blind scoped reference with hidden News Value reasons",
+    "measure pair precision, fragmentation/coverage, ROUTE supply and reference workload",
+    "request independent freeze-readiness review"
+  ],
+  "explicit_non_goals": [
+    "implement or tune Code Radar",
+    "implement or tune Fly Radar",
+    "run Code vs Fly benchmark",
+    "open locked evaluation",
+    "freeze Protocol V1",
+    "enter S20",
+    "lower existing gates",
+    "cherry-pick a historical window",
+    "use paid historical source",
+    "put an LLM or pretrained semantic embedding before the radar",
+    "supply Code/Fly a precomputed News Value or editorial relevance score",
+    "retune archived A5"
+  ]
+}
