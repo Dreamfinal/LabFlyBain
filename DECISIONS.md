@@ -1738,3 +1738,39 @@ judge rubric.
 
 Read experiments/LAB-002-social-news-radar/S10_NEWS_VALUE_NO_ORACLE_REPLAN_D103.md
 and journal/2026-10-07-d103-news-value-no-oracle-replan.md.
+
+## D-104 — Unauthenticated archive access blocked; entitlement/history unverified (2026-10-07)
+
+Keep **LAB-002 S10 / LAB_READY / UNFROZEN**, A5 S99 unchanged. Execute the
+owner's archive-feasibility stop rule after the first bounded D102/D103 access
+attempt: POST planSnapshot for seq (0,4096] and GET listSegments?limit=1 each
+return HTTP401 `invalid bearer credential` on both documented public v2 hosts.
+Declaration/source/method/filter/time/body hashes are retained externally. No
+historical event payload, replay proof, 48h declaration, supply sizing or labels.
+
+The official archive endpoints require a key and meter bytes. The documented
+key variable is absent in Process/User scopes. A qualifying zero-dollar archive
+allowance remains UNVERIFIED; authentication/metering is not evidence of a paid
+service. No signup, paid trial/credits, key generation, alternative source or
+live-tail substitution is performed.
+
+Pinned upstream design also documents latest-record retention and compaction
+removing superseded create/update payloads. Inference: an earlier sequence bound
+cannot restore a historical payload removed because of a later event. Stable
+seq/witness envelopes and local hashes alone do not prove strict-prefix history.
+Actual public archive watermarks/generations are NOT_OBSERVED because access
+failed; do not overclaim an empirical full-network history loss result.
+
+D102 strategy/D103 no-oracle contract remain the requested plan. Return the
+blocker checkpoint for independent Rex/GPT prerequisite review. Before resuming,
+establish qualifying zero-dollar archive credentials/allowance AND retained
+historical-generation coverage despite compaction. Then prove a small bounded
+download/deterministic seq-witness replay before pinning the deterministic
+recent fully sealed 48h development-only window. If those conditions cannot be
+met, seek an explicit owner strategy decision; never silently accept a
+current-state snapshot or semantic/source shortcut. No gates are lowered and
+no Code/Fly, locked data, freeze or S20 opens.
+
+Read [D104 report](experiments/LAB-002-social-news-radar/S10_ARCHIVE_FEASIBILITY_D104.md),
+[journal](journal/2026-10-07-d104-archive-feasibility-blocker.md) and
+[checkpoint](experiments/LAB-002-social-news-radar/manifests/d104-archive-feasibility/checkpoint.json).

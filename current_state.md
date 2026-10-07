@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: UNFROZEN_S10
 state_id: S10
 state: LAB_READY
-status: d103_no_oracle_news_value_replan_unfrozen
+status: d104_unauth_archive_access_blocked_entitlement_history_unverified
 last_updated: 2026-10-07
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -14,6 +14,20 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 # Current state
 
 **LAB-002 remains S10 / LAB_READY / UNFROZEN. A5 remains archived at S99.**
+
+D-104 attempted the first D-102/D-103 archive prerequisite and stopped with
+evidence. Both public v2 hosts reject POST planSnapshot for seq (0,4096] and
+GET listSegments?limit=1 with HTTP 401 `invalid bearer credential` (4/4).
+No historical payloads/replay, 48h window, supply sizing or labels were opened.
+The documented API key was absent in Process/User scopes; zero-dollar archive
+entitlement remains unverified, not proven paid. Official pinned design also
+describes compaction removing superseded create/update payloads, so retained
+strict-prefix historical causality needs separate proof even with a key.
+
+The owner-directed archive-feasibility stop rule is active. D-102's strategy and
+D-103's no-oracle boundary remain the requested plan; no alternate source,
+current-state snapshot or semantic shortcut is substituted. Read D-104 report,
+journal and checkpoint before resuming.
 
 D-101 remains accepted independent evidence: the 1,200-second live source-health
 run passes the local >=0.99 connected-coverage proposal, deterministic replay is
@@ -124,21 +138,18 @@ High precision obtained by making nearly every item a singleton is not sufficien
 
 Stay in **S10 / UNFROZEN**.
 
-1. Validate public zero-dollar Jetstream v2 sealed-archive snapshot access on a
-   small bounded historical slice.
-2. Implement/prove deterministic sequence-bounded snapshot replay and hash
-   reproducibility separately from the existing live collector.
-3. Declare and pin the deterministic recent-48h witness/sequence window before
-   semantic labels.
-4. Materialize that fixed 48h development-only historical window.
-5. Run label-free business-surface supply sizing.
-6. Predeclare structural clustering repairs **plus** the evidence-only sensory
-   encoder candidate and hidden News Value judging rubric.
-7. Build a blind scoped reference story set with independent story IDs, causal
-   route times, and hidden News Value reason tags.
-8. Measure pair precision + story fragmentation/coverage + ROUTE supply +
-   reference workload.
-9. Request independent freeze-readiness review.
+Return D-104 for independent Rex/GPT prerequisite review. Before resuming,
+establish a qualifying zero-dollar archive key/allowance and a retained-history
+contract that satisfies strict prefix causality despite compaction. A key alone
+does not prove either zero-dollar reproduction or complete historical evidence.
+If these cannot be established, report infeasibility for an owner strategy
+decision; do not change the strategy autonomously.
+
+Only after those blockers resolve: prove a small bounded archive download and
+deterministic seq/witnessedAt replay, then pin the one recent fully sealed 48h
+development-only window before labels, materialize it, size surfaces label-free,
+predeclare cluster repair/encoder/rubric, build the blind reference and measure
+joint quality/supply/workload before independent freeze-readiness review.
 
 Do not implement/tune Code or Fly, run a benchmark, open locked evaluation,
 lower gates, choose a news-rich historical window, use paid historical APIs,
@@ -147,6 +158,9 @@ LLM/pretrained semantic embedding/answer-like editorial score before radar outpu
 
 ## Authoritative evidence for next startup
 
+- [D-104 archive prerequisite blocker](experiments/LAB-002-social-news-radar/S10_ARCHIVE_FEASIBILITY_D104.md)
+- [D-104 journal](journal/2026-10-07-d104-archive-feasibility-blocker.md)
+- [D-104 checkpoint](experiments/LAB-002-social-news-radar/manifests/d104-archive-feasibility/checkpoint.json)
 - [D-103 no-oracle News Value replan](experiments/LAB-002-social-news-radar/S10_NEWS_VALUE_NO_ORACLE_REPLAN_D103.md)
 - [D-103 machine-readable plan](experiments/LAB-002-social-news-radar/news-value-no-oracle-plan-d103.json)
 - [D-103 journal](journal/2026-10-07-d103-news-value-no-oracle-replan.md)

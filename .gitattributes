@@ -52,3 +52,7 @@ journal/2026-10-07-d100-lab002-rerun.md -text
 experiments/LAB-002-social-news-radar/manifests/d101-rex-review/* -text
 experiments/LAB-002-social-news-radar/S10_REVIEW_D101.md -text
 journal/2026-10-07-d101-rex-d100-review.md -text
+experiments/LAB-002-social-news-radar/S10_ARCHIVE_FEASIBILITY_D104.md -text
+experiments/LAB-002-social-news-radar/probe_archive_access_d104.py -text
+experiments/LAB-002-social-news-radar/manifests/d104-archive-feasibility/* -text
+journal/2026-10-07-d104-archive-feasibility-blocker.md -text

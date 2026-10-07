@@ -1,0 +1,105 @@
+{
+  "archive_download_proven": false,
+  "base_commit": "3967871fe3fd79051a4854a196e2ba31ed298294",
+  "causal_replay_proven": false,
+  "cost_usd_this_probe": 0,
+  "decision_id": "D-104",
+  "deployed_retention_state": "NOT_OBSERVED_ACCESS_REJECTED",
+  "documented_retention": "superseded create/update rows physically removed by compaction",
+  "historical_events_downloaded": 0,
+  "joint_quality": "NOT_RUN",
+  "labels_opened": false,
+  "probe_declaration_sha256": "2193c19c4832af728f99bfde2530ba55381cbfb39d98b33cb91b6064bbffb15f",
+  "probe_source_sha256": "1803281707cbdedb5ecf460fb60706858a092572778d0fd0f047c530ede0171e",
+  "protocol_frozen": false,
+  "rejection_count": 4,
+  "request_count": 4,
+  "requests": [
+    {
+      "body_file": "01-jetstream.us-east.bsky.network-POST.body",
+      "bytes": 37,
+      "finished_utc": "2026-10-07T02:41:45.754106+00:00",
+      "host": "jetstream.us-east.bsky.network",
+      "json_body": {
+        "afterSeq": 0,
+        "beforeSeq": 4096,
+        "collections": [
+          "app.bsky.feed.post",
+          "app.bsky.feed.repost"
+        ]
+      },
+      "method": "POST",
+      "request_body_sha256": "399f3abadfe20541f5c53bab0f607c214d672f99522356b0c97e09c6197d975f",
+      "sha256": "3abfa522772c664c8b3a982e621275462523acf065342c86767c86b5ba70e6b0",
+      "started_utc": "2026-10-07T02:41:44.739086+00:00",
+      "status": 401,
+      "url": "https://jetstream.us-east.bsky.network/xrpc/network.bsky.jetstream.planSnapshot"
+    },
+    {
+      "body_file": "02-jetstream.us-east.bsky.network-GET.body",
+      "bytes": 37,
+      "finished_utc": "2026-10-07T02:41:46.688817+00:00",
+      "host": "jetstream.us-east.bsky.network",
+      "json_body": null,
+      "method": "GET",
+      "request_body_sha256": null,
+      "sha256": "3abfa522772c664c8b3a982e621275462523acf065342c86767c86b5ba70e6b0",
+      "started_utc": "2026-10-07T02:41:45.755227+00:00",
+      "status": 401,
+      "url": "https://jetstream.us-east.bsky.network/xrpc/network.bsky.jetstream.listSegments?limit=1"
+    },
+    {
+      "body_file": "03-jetstream.us-west.bsky.network-POST.body",
+      "bytes": 37,
+      "finished_utc": "2026-10-07T02:41:47.632455+00:00",
+      "host": "jetstream.us-west.bsky.network",
+      "json_body": {
+        "afterSeq": 0,
+        "beforeSeq": 4096,
+        "collections": [
+          "app.bsky.feed.post",
+          "app.bsky.feed.repost"
+        ]
+      },
+      "method": "POST",
+      "request_body_sha256": "399f3abadfe20541f5c53bab0f607c214d672f99522356b0c97e09c6197d975f",
+      "sha256": "3abfa522772c664c8b3a982e621275462523acf065342c86767c86b5ba70e6b0",
+      "started_utc": "2026-10-07T02:41:46.689641+00:00",
+      "status": 401,
+      "url": "https://jetstream.us-west.bsky.network/xrpc/network.bsky.jetstream.planSnapshot"
+    },
+    {
+      "body_file": "04-jetstream.us-west.bsky.network-GET.body",
+      "bytes": 37,
+      "finished_utc": "2026-10-07T02:41:48.553532+00:00",
+      "host": "jetstream.us-west.bsky.network",
+      "json_body": null,
+      "method": "GET",
+      "request_body_sha256": null,
+      "sha256": "3abfa522772c664c8b3a982e621275462523acf065342c86767c86b5ba70e6b0",
+      "started_utc": "2026-10-07T02:41:47.633132+00:00",
+      "status": 401,
+      "url": "https://jetstream.us-west.bsky.network/xrpc/network.bsky.jetstream.listSegments?limit=1"
+    }
+  ],
+  "s20_opened": false,
+  "schema_version": 1,
+  "supply_sizing": "NOT_RUN",
+  "upstream_commit": "8facdb4daab7fe5ce273f5f182f6eb0136054eb4",
+  "verification": {
+    "d103_startup_pins_verified": 9,
+    "declaration_before_all_requests": true,
+    "exact_request_bounds_filters_and_hashes": true,
+    "protected_untracked_unchanged": 7,
+    "request_methods_and_submitted_fields_match_lexicons": true,
+    "retained_response_hashes": true,
+    "social_radar_tests": {
+      "failed": 0,
+      "passed": 89,
+      "scope": "unchanged existing suite"
+    }
+  },
+  "verified_utc": "2026-10-07T02:45:16.449553+00:00",
+  "window_48h_declared": false,
+  "zero_dollar_archive_entitlement": "UNVERIFIED"
+}

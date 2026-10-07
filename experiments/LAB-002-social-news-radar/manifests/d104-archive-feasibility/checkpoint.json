@@ -1,0 +1,137 @@
+{
+  "a5": "S99 unchanged",
+  "artifact_pins": [
+    {
+      "bytes": 3359,
+      "path": ".gitattributes",
+      "sha256": "b9a16caba10f8816758d2d3078093f43e16602856dbc087da7acd2b14646a171"
+    },
+    {
+      "bytes": 201414,
+      "path": "DECISIONS.md",
+      "sha256": "28770b553549cb357bd711702b7d54d035bbaa1283ec61eba9a1bd74dd85edf3"
+    },
+    {
+      "bytes": 8246,
+      "path": "current_state.md",
+      "sha256": "5c9ec53b5366d4c6571bab27c6c37899267efb10f984037b17f2e3d315c09c4a"
+    },
+    {
+      "bytes": 5701,
+      "path": "experiments/LAB-002-social-news-radar/probe_archive_access_d104.py",
+      "sha256": "1803281707cbdedb5ecf460fb60706858a092572778d0fd0f047c530ede0171e"
+    },
+    {
+      "bytes": 7029,
+      "path": "experiments/LAB-002-social-news-radar/S10_ARCHIVE_FEASIBILITY_D104.md",
+      "sha256": "b989c036387e1353e4d3e34eab584f6a8da91007ee46c02f70d71ef4b7060670"
+    },
+    {
+      "bytes": 5599,
+      "path": "journal/2026-10-07-d104-archive-feasibility-blocker.md",
+      "sha256": "4cbe062a63663ccffd9e166cb19ce6a4b70b3ba354ca9f9bd7f8d032a694e65d"
+    },
+    {
+      "bytes": 4041,
+      "path": "experiments/LAB-002-social-news-radar/manifests/d104-archive-feasibility/access-results.json",
+      "sha256": "087729649995defa9aa1a7f82830b682a189a54547dd3449ff19364a07206e6d"
+    },
+    {
+      "bytes": 7327,
+      "path": "experiments/LAB-002-social-news-radar/manifests/d104-archive-feasibility/external-catalog.json",
+      "sha256": "562fcb3a4f10e4e5f7113b7bd6473359b07a3af427292df77ea2ca6240802dfa"
+    }
+  ],
+  "base_commit": "3967871fe3fd79051a4854a196e2ba31ed298294",
+  "causal_retention": {
+    "deployed_generation_watermark_history": "NOT_OBSERVED_ACCESS_REJECTED",
+    "documented": "compaction removes superseded create/update payloads; no full record history",
+    "inference": "sequence bounds cannot restore payloads removed due to later events",
+    "strict_prefix_causal_history_proven": false,
+    "upstream_commit": "8facdb4daab7fe5ce273f5f182f6eb0136054eb4"
+  },
+  "code_fly_started": false,
+  "date": "2026-10-07",
+  "decision_id": "D-104",
+  "exact_next_action": "Independent Rex/GPT prerequisite review. Establish qualifying zero-dollar archive credentials/allowance and retained strict-prefix historical-generation coverage before resuming small bounded download/replay proof; only then declare the deterministic recent fully sealed48h development-only window. If infeasible, seek owner strategy decision; do not switch source/snapshot/semantic strategy autonomously.",
+  "existing_runtime_changed": false,
+  "experiment": "LAB-002-social-news-radar",
+  "external_catalog": {
+    "bytes": 7327,
+    "path": "experiments/LAB-002-social-news-radar/manifests/d104-archive-feasibility/external-catalog.json",
+    "pin_count": 42,
+    "sha256": "562fcb3a4f10e4e5f7113b7bd6473359b07a3af427292df77ea2ca6240802dfa"
+  },
+  "labels_opened": false,
+  "locked_evaluation_started": false,
+  "new_code_scope": "standalone bounded unauthenticated access diagnostic only",
+  "prerequisites": {
+    "blind_reference": "NOT_RUN",
+    "causal_replay_proof": "NOT_RUN",
+    "cluster_encoder_rubric_predeclaration": "NOT_RUN",
+    "freeze_readiness": "NOT_ASSESSED",
+    "joint_metrics": "NOT_RUN",
+    "label_free_supply_sizing": "NOT_RUN",
+    "small_archive_download": "BLOCKED_UNAUTHENTICATED",
+    "window_48h_declaration": "NOT_RUN",
+    "window_48h_materialization": "NOT_RUN"
+  },
+  "proposals_unchanged": {
+    "local_health_min": 0.99,
+    "locked_route_stories_min": 30,
+    "pair_precision_min": 0.9,
+    "story_fragmentation_max": 0.2
+  },
+  "protocol_frozen": false,
+  "raw_historical_content_in_git": false,
+  "remaining_blockers": [
+    "qualifying zero-dollar archive API-key allowance not verified",
+    "documented compaction conflicts with complete strict-prefix history; retained generations not proven",
+    "all downstream D102/D103 prerequisites remain NOT_RUN"
+  ],
+  "s20_opened": false,
+  "schema_version": 1,
+  "source_probe": {
+    "api_key_presence_Process_User": [
+      false,
+      false
+    ],
+    "collections": [
+      "app.bsky.feed.post",
+      "app.bsky.feed.repost"
+    ],
+    "cost_usd_probe": 0,
+    "credential_supplied": false,
+    "historical_events_downloaded": 0,
+    "hosts": [
+      "jetstream.us-east.bsky.network",
+      "jetstream.us-west.bsky.network"
+    ],
+    "http_401": 4,
+    "list_limit": 1,
+    "markers_not_filtered_out": true,
+    "post_seq_window": "(0,4096]",
+    "requests": 4,
+    "retries": 0,
+    "zero_dollar_archive_entitlement": "UNVERIFIED"
+  },
+  "state": "LAB_READY",
+  "state_after": "S10",
+  "state_before": "S10",
+  "status": "UNAUTHENTICATED_ARCHIVE_ACCESS_BLOCKED_ENTITLEMENT_HISTORY_UNVERIFIED",
+  "timezone": "Asia/Bangkok",
+  "verification": {
+    "d103_startup_pins_verified": 9,
+    "decisions_append_only": true,
+    "existing_code_protocol_a5_unchanged": true,
+    "internal_read_only_review": "completed; draft issues corrected and final pins checked",
+    "json_parse": "PASS",
+    "offline_probe_hash_request_chronology_checks": "PASS",
+    "protected_untracked_unchanged": 7,
+    "python_source_syntax": "PASS",
+    "rex_gpt_freeze_approval": false,
+    "social_radar_tests_failed": 0,
+    "social_radar_tests_passed": 89,
+    "submitted_lexicon_field_type_bound_checks": "PASS"
+  }
+}
