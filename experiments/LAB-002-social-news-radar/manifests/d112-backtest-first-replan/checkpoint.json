@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-112",
+  "date": "2026-10-09",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "base_commit": "5aacdcfe43b851806dcc76264610684f9ad441bb",
+  "status": "BACKTEST_FIRST_REPLAN_ONLY",
+  "strategy": "BACKTEST_FIRST_FAST_EXPLORATORY_SCREEN",
+  "state_before": "S10",
+  "state_after": "S10",
+  "state": "LAB_READY",
+  "active_protocol": "UNFROZEN_S10",
+  "a5": "S99 archived unchanged",
+  "protocol_frozen": false,
+  "s20_opened": false,
+  "code_fly_started": false,
+  "labels_opened": false,
+  "locked_evaluation_started": false,
+  "benchmark_started": false,
+  "retrospective_dataset_selected": false,
+  "retrospective_dataset_opened": false,
+  "runtime_code_changed": false,
+  "superseded_initial_path": "D111 proposed D112 24-author/42-day prospective prerequisites; only for initial exploratory POC",
+  "preserved_prior_evidence": "D101-D111 and D107 production target intact; D103 no-oracle intact",
+  "next_decision_id": "D-113",
+  "next_action": "bounded prior-evidence and at-most-two archive source feasibility; grade A/B/C, natural frame and blind split predeclaration, screening Protocol V0 proposal, GO/NO_GO; independent freeze-readiness review before S20",
+  "source_scope": {
+    "first": "D099-D101 retained observed frames; D108 development-only background",
+    "external_candidate_cap": 2,
+    "cost": "$0 unless owner explicitly amends",
+    "grade_A": "contemporaneous witnessed event tape; conditional causal/local-observation latency",
+    "grade_B": "contemporaneous snapshot acquisition; limited justified witnessed-time claims",
+    "grade_C": "historical/current snapshot only; static triage, NO temporal/latency inference",
+    "reject": "unqualified provenance/rights/irreducible future leakage"
+  },
+  "pilot_candidate_bounds_not_frozen": {
+    "eligible_presentations_target_min": 500,
+    "eligible_presentations_target_max": 2000,
+    "definite_route_stories_directional_target": "20-30 if naturally available",
+    "nonroute_presentations_target_min": 200,
+    "not_powered_for": ["95pct confidence recall", "1pp noninferiority", "production/global recall", "Stage2 browser navigation"]
+  },
+  "grade_C_conclusion": "static-only Code dominance cannot reject temporal or browser-navigation Fly hypothesis",
+  "verification": {
+    "json_parse": "PASS",
+    "git_diff_check": "PASS",
+    "browser_mechanics_unittest_pass": 13,
+    "social_radar_unittest_pass": 89,
+    "previous_runtime_protocol_a5_unchanged": true,
+    "untracked_assets_excluded": true
+  },
+
+"artifact_pins": [
+    {
+      "path": ".gitattributes",
+      "bytes": 5448,
+      "sha256": "c46b3d310a07b85ecf313d96bab4a5a0775fa360679459870cdf1cb4c9a7b07c"
+    },
+    {
+      "path": "DECISIONS.md",
+      "bytes": 222872,
+      "sha256": "06fe320b45eade2d148ad765ba981859f373f3a77b68695f11713673894e21a2"
+    },
+    {
+      "path": "LAB_CHARTER.md",
+      "bytes": 13959,
+      "sha256": "7af48400b247391d42eb49ae9694a16bdf395b03652aeaf9497767ef56bc654f"
+    },
+    {
+      "path": "ROADMAP.md",
+      "bytes": 24811,
+      "sha256": "cc69a907cc83187b68f2287a67041e11c6f92fc04d0934dd994b203e81dcf00f"
+    },
+    {
+      "path": "current_state.md",
+      "bytes": 5389,
+      "sha256": "e928bb9bfb568014bda4a09fc982fce085f06819e24bb53831448b3eb293cab3"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/S10_BACKTEST_FIRST_REPLAN_D112.md",
+      "bytes": 15139,
+      "sha256": "f841cbc355a3a60e38dd562be7f80120ad88b6d3c7ecf26e20bdab682d7202c4"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/backtest-first-plan-d112.json",
+      "bytes": 6991,
+      "sha256": "b49ef8a543f8d46dc502d9f24dce6fcad4ab457768ab3c7e95c341e269dfd0c4"
+    },
+    {
+      "path": "journal/2026-10-09-d112-backtest-first-replan.md",
+      "bytes": 2777,
+      "sha256": "4b58dced5f8c180b1bedea676ee483713dc9f4e6399e20907cff1ea87fdcd33b"
+    }
+  ]
+}

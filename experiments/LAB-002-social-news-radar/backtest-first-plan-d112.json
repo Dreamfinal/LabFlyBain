@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-112",
+  "date": "2026-10-09",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "base_commit": "5aacdcfe43b851806dcc76264610684f9ad441bb",
+  "state": "LAB_READY",
+  "state_id": "S10",
+  "protocol_frozen": false,
+  "s20_opened": false,
+  "strategy": "BACKTEST_FIRST_FAST_EXPLORATORY_SCREEN",
+  "owner_approved_replan": true,
+  "business_question": "Does cheap Fly attention selection produce a useful non-dominated signal against strong Code on the same reproducible historical social evidence?",
+  "proof_role": "directional screening, not confirmatory statistical or production validation",
+  "supersedes_for_initial_screen": [
+    "D111 proposed D112 24-lane metadata and live capture prerequisite",
+    "D110 proposed 7d dev plus 7d embargo plus 28d locked prospective acquisition",
+    "D110 3200 observed ROUTE planning target as mandatory gate for the small screening POC"
+  ],
+  "preserves": [
+    "D107 production architecture as future product",
+    "D103 no-oracle News Value boundary",
+    "D101 supply/clustering negative evidence",
+    "D102-D106 retrospective compaction limitations",
+    "Code/Fly equal input and resource budgets",
+    "disjoint development/blind evaluation",
+    "A5 S99 archived",
+    "sequential S10-S90 lifecycle"
+  ],
+  "source_priority": [
+    "existing D099-D101 raw contemporaneously observed LAB002 evidence",
+    "existing D108 only as development mechanics/background, never a clean locked quality set",
+    "at most two new zero-dollar historical social-source candidates if needed"
+  ],
+  "source_no_go": [
+    "no retained social text/versions with verifiable provenance",
+    "unusable access/reuse/deletion conditions",
+    "irreducible future leakage in decision evidence",
+    "no defensible natural sampling frame",
+    "insufficient independent story supply without cherry picking"
+  ],
+  "evidence_grades": {
+    "A": {
+      "meaning": "contemporaneously recorded first-observed event tape with actual receive clock",
+      "may_claim": ["causal attention within covered observed scope", "latency relative to local observation if protocol supports it"]
+    },
+    "B": {
+      "meaning": "contemporaneously saved snapshots with known acquisition time/order and gaps",
+      "may_claim": ["attention and limited observed-prefix time claims justified by receipts"]
+    },
+    "C": {
+      "meaning": "retrospective snapshot with no first-observed or version guarantee",
+      "may_claim": ["static newsworthiness triage/selection at the recorded snapshot state"],
+      "must_not_claim": ["15min/30min detection latency", "original availability time", "re-novelty from missing history", "historical first-seen recall"]
+    },
+    "REJECT": {
+      "meaning": "unqualified source, rights, content provenance or leakage",
+      "may_claim": []
+    }
+  },
+  "data_frame_candidate": {
+    "target_min_eligible_rows": 500,
+    "target_max_eligible_rows": 2000,
+    "target_route_stories_min_for_directional_screen": 20,
+    "target_route_stories_preferred": 30,
+    "target_nonroute_presentations_min": 200,
+    "counts_are": "proposed source feasibility, not observed/frozen or statistically powered",
+    "natural_denominator": true,
+    "window_cherry_picking_forbidden": true,
+    "enriched_challenge_cases": "separate diagnostics only; never folded into natural workload denominators",
+    "development_blind_split": "predeclare disjoint time/source/event-family where possible; no duplicate/revision leakage",
+    "prior_opened_samples": "development only, not fresh locked data"
+  },
+
+"leakage_controls": {
+    "allow_only_snapshot_observed_evidence": true,
+    "unknown_historical_engagement_masked": true,
+    "created_at_not_available_at_clock": true,
+    "future_replies_hydration_outcomes_hidden": true,
+    "no_pre_route_llm_or_embedding_or_news_value_scalar": true,
+    "identical_missingness_to_code_fly": true,
+    "offline_reference_isolated": true
+  },
+  "contestants_candidate": {
+    "strong_code": "regularized sparse statistical model plus causally allowed temporal/novelty/dedup features",
+    "fly": "named connectome-derived circuit or clearly identified Fly-inspired temporal attention mechanism",
+    "route_all": "workload reference only",
+    "actions": ["SKIP", "ROUTE"],
+    "active_browser_navigation": "NOT_TESTED",
+    "equal_budget": "input features, route fraction, tuning evaluations, resource accounting, split",
+    "a5_retune": false
+  },
+  "metrics_candidate": {
+    "exploratory_primary": "story recall vs route/workload at matched quota compared with strong Code",
+    "additional": ["gross attempts", "net dispatch", "gross/net input tokens", "false routes", "duplicate burden", "CPU/RAM", "wall time"],
+    "grade_a_b_latency": "only when clocks/provenance scientifically support it",
+    "grade_c_latency": "NOT_MEASURABLE",
+    "grade_c_fly_temporal_dominance_conclusion": "NOT_SUPPORTED; static-only loss cannot refute temporal/browser hypothesis",
+    "browser_navigation_savings": "NOT_TESTED",
+    "quota_trivial_savings_warning": "35 percent route cap yields about 65 percent gross attempt savings without learned discrimination",
+    "uncertainty": "show counts and intervals; no production/95 percent certification on tiny positive denominator"
+  },
+  "outcomes": [
+    "PROMISING_DIRECTION_NOT_A_WIN",
+    "CODE_DOMINATES",
+    "INCONCLUSIVE",
+    "INVALID"
+  ],
+  "lifecycle": [
+    "S10 replan/source feasibility/protocol declaration and independent freeze review",
+    "S20 materialize/pin retrospective corpus and harness",
+    "S30 data/reference/split/leakage audit",
+    "S40 strong Code dev calibration and freeze",
+    "S50 Fly dev calibration and freeze",
+    "S60 paired fairness and measurement checks",
+    "S70 one frozen blind evaluation",
+    "S80 fixed analysis",
+    "S90 decision"
+  ],
+  "next_block": {
+    "decision_id": "D-113",
+    "title": "Retrospective evidence feasibility and minimal pilot protocol",
+    "allowed": [
+      "inventory existing D099-D101 and D108 external source metadata/provenance",
+      "inspect at most two external historical social sources only if needed",
+      "classify sources A/B/C/REJECT with explicit field-level future leakage masks",
+      "pin one natural bounded frame and a dev/blind split declaration before labels",
+      "draft compact Code/Fly screening protocol, judge rubric, budget and stop gates",
+      "return evidence-backed GO/NO_GO for independent freeze-readiness review"
+    ],
+    "forbidden": [
+      "42-day prospective capture",
+      "24-author scheduler as initial prerequisite",
+      "paid/trial/credit source access",
+      "locked semantic labels",
+      "Code/Fly implementation or tuning",
+      "Code/Fly benchmark",
+      "Protocol freeze or S20",
+      "A5 retuning"
+    ],
+    "fallback": "report honest static-only option vs new qualified source vs separate causal live test; do not pretend causal temporal replay"
+  }
+}

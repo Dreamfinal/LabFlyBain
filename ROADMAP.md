@@ -104,10 +104,12 @@ LAB-002 is the active newsroom-facing experiment after D-093.
 The business problem is simple: social/community streams can produce far more
 activity than an expensive LLM/editor can inspect continuously.
 
-D-107 reframes LAB-002 around the production workflow rather than a prepared
-stream. The experiment asks whether a cheap Code/Fly controller can operate a
-real social/browser environment, allocate limited attention, navigate selectively
-and route only evidence that deserves expensive semantic investigation.
+D-107 reframes the desired PRODUCT as a browser-driven scout: cheap Code/Fly
+allocates attention, navigation and ROUTE decisions before LLM reasoning.
+**D-112 changes the FIRST EXPERIMENT to backtest-first screening**: evaluate
+cheap Code vs Fly SKIP/ROUTE on a small reproducible historical social-evidence
+corpus before funding long prospective capture or active browser navigation.
+A snapshot-only backtest cannot establish real-time or navigation performance.
 
 North Star:
 
@@ -146,10 +148,11 @@ logical actions rather than forcing it to learn raw mouse coordinates/pixel
 motor control.
 
 D-103 makes the production boundary explicit: **no LLM, pretrained semantic
-embedding, or answer-like News Value/editorial score may pre-read the stream
-before the radar decision.** Code and Fly must decide from the same cheap causal
-evidence. News Value theory is used to construct hidden development/reference
-truth and failure diagnostics, not as a runtime shortcut. Popularity and
+embedding, or answer-like News Value/editorial score may pre-read evidence
+before the radar decision.** Code and Fly must decide from the same permitted,
+provenance-graded evidence. News Value theory constructs hidden reference
+truth/diagnostics, not a runtime shortcut. For retrospective snapshots without
+first-observed history, no real-time detection latency may be claimed. Popularity and
 newsworthiness are intentionally separable: the radar should suppress socially
 loud low-value activity while still surfacing quieter high-value stories.
 
@@ -171,10 +174,12 @@ Time or Quality is not a win.
 
 - initial POC acquisition/reproduction access must cost **$0** unless the owner
   explicitly amends that rule;
-- select the first source by production relevance plus permitted automation,
-  stable browser/feed mechanics, causal first-observed capture and reproducibility;
-- prospective first-observed browser episodes are the primary evidence path;
-  historical replay is optional rather than a prerequisite;
+- D-112 first screens existing/published retrospective social evidence
+  before any substantial prospective capture, with honest A/B/C provenance
+  grades and source rights; no perfect historical archive is required for
+  static screening, but unverifiable historical timing is never fabricated;
+- for the later product/browser arena, select live sources by production
+  relevance plus permitted automation, stable mechanics and reproducibility;
 - no hidden labels/future outcomes may create contestant observations/actions;
 - do not hide expensive embeddings/LLMs inside the supposedly cheap front end;
 - LLM is downstream/reference, not the mechanism that performs browsing decisions;
@@ -189,6 +194,9 @@ protocol or automatically valid 2026 provider selection.
 **S10 — LAB_READY / protocol unfrozen.**
 
 Current planning artifacts:
+- [D-112 Backtest-first screening replan](experiments/LAB-002-social-news-radar/S10_BACKTEST_FIRST_REPLAN_D112.md)
+- [D-112 machine-readable plan](experiments/LAB-002-social-news-radar/backtest-first-plan-d112.json)
+- [D-111 independent D110 review](experiments/LAB-002-social-news-radar/S10_REVIEW_D111.md)
 - [D-107 Browser Scout replan](experiments/LAB-002-social-news-radar/S10_BROWSER_SCOUT_REPLAN_D107.md)
 - [D-107 machine-readable plan](experiments/LAB-002-social-news-radar/browser-scout-plan-d107.json)
 - [D-107 journal](journal/2026-10-07-d107-browser-scout-replan.md)
@@ -202,10 +210,13 @@ Current planning artifacts:
 - [S10 Plan V0](experiments/LAB-002-social-news-radar/S10_PLAN_V0.md) — historical background; active strategy superseded by D-107
 - [D-093 decision journal](journal/2026-10-06-d093-archive-a5-open-lab002-social-news-radar.md)
 
-S10 must still freeze the first browser/social source, prospective observation
-semantics, BrowserObservation schema, BrowserAction vocabulary, equal attention/
-action budgets, shared cheap preprocessing, contestants, reference labels,
-dev/locked episode split, metrics and numeric continue/kill criteria before S20.
+For the D-112 exploratory screening POC, S10 must first qualify a fixed
+retrospective social evidence source/frame and its A/B/C history grade, leak-safe
+feature masks, disjoint development/blind split, SKIP/ROUTE action semantics,
+strong Code and named Fly, independent reference, equal budgets and honest
+exploratory stop rules. Freeze a separate small pilot protocol before S20.
+The earlier 24-author/42-day D110 proposal remains unfrozen historical
+confirmatory design; its sample/power/latency gates are NOT pilot achievements.
 
 ## 6. LAB-001 — Fly Characterization Program (HISTORICAL / A5 ARCHIVED)
 

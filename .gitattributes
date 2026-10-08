@@ -88,3 +88,11 @@ journal/2026-10-09-d110-stage1-protocol-design.md -text
 experiments/LAB-002-social-news-radar/S10_REVIEW_D111.md -text
 experiments/LAB-002-social-news-radar/manifests/d111-rex-review/* -text
 journal/2026-10-09-d111-rex-d110-review.md -text
+
+experiments/LAB-002-social-news-radar/S10_BACKTEST_FIRST_REPLAN_D112.md -text
+experiments/LAB-002-social-news-radar/backtest-first-plan-d112.json -text
+experiments/LAB-002-social-news-radar/manifests/d112-backtest-first-replan/* -text
+journal/2026-10-09-d112-backtest-first-replan.md -text
+# D112 pins stabilize previously unspecified planning file checkout bytes.
+ROADMAP.md -text
+LAB_CHARTER.md -text

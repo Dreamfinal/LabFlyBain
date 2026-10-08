@@ -2072,3 +2072,72 @@ retune A5.
 
 See experiments/LAB-002-social-news-radar/S10_REVIEW_D111.md and
 journal/2026-10-09-d111-rex-d110-review.md.
+## D-112 — Owner replan: retrospective backtest FIRST, small Fly-vs-Code screen (2026-10-09)
+
+Owner rejects making LAB-002 wait on an unproven 24-author/42-day prospective
+capture before testing whether Fly's attention selection is useful versus strong
+Code. The immediate experimental path is now a **small retrospective
+backtest-first screening POC** on reproducible real social evidence.
+
+**Canonical state remains LAB-002 S10 / LAB_READY / UNFROZEN; A5 S99 archived.**
+No protocol freeze, new labels, contestant calibration, locked benchmark, S20
+or reactivation of A5 is opened by this planning decision.
+
+D-112 supersedes the pending D111 -> D112 metadata-only 24-lane/rights/synthetic
+capture-prerequisite path for the INITIAL exploratory screen. D110's proposed
+7d development/7d embargo/28d locked acquisition, 24-author roster and
+3,200 observed/1,600 effective ROUTE power requirement remain valid as
+unfrozen historical larger CONFIRMATORY design considerations, NOT as mandatory
+requirements for a separate small directional screening trial.
+
+The first proof asks whether Fly creates an interesting non-dominated
+Story Recall versus downstream workload/resource point on exactly the same
+recorded evidence and route budget as strong bounded Code. The final D107
+business product remains Fly-driven browser automation; static retrospective
+SKIP/ROUTE screening does NOT validate active navigation.
+
+Source evidence MUST be classified before labels:
+- A = contemporaneous first-observed event tape with valid local receive clock;
+- B = contemporaneously retained snapshot with documented acquisition clock
+  and known gaps;
+- C = retrospectively obtained older/current item snapshot with missing
+  first-observed/version history; STATIC TRIAGE ONLY, never early news latency;
+- REJECT = insufficient provenance/rights/usable payload or uncontrolled
+  hindsight leakage.
+
+No future engagement/replies/revisions/market outcomes, hidden News Value score,
+LLM summarization or pretrained semantic embedding before ROUTE. Unverifiable
+historical mutable evidence is masked identically for Code and Fly. D103 no-oracle
+remains binding.
+
+First inventory D099-D101 retained contemporaneous data and D108 development
+mechanics. D101's 101,583 events/28,757 English cards produced ZERO primary
+issuer ROUTE stories; the prior contaminated/judged data may be development
+evidence only and must not be asserted to provide a blind sample. If necessary
+inspect at most TWO external zero-dollar archival source candidates; do not
+repeat D102-D106's perfect historical archive archaeology.
+
+Draft a small natural representative retrospective frame (candidate around
+500-2,000 observed presentations; aim for >=20-30 distinct definite ROUTE
+stories and >=200 non-ROUTE presentations if naturally present), with an
+independent blind holdout, story/source/time leakage controls and human
+reference. These are not observed/frozen or statistically powered quantities:
+no 95% lower-bound recall, 1pp Fly noninferiority or production-ready inference
+from this small pilot. Missing supply is INCONCLUSIVE/NO_GO, not permission to
+select a favorable period.
+
+Continue only for a reproducible directional Fly advantage against strong Code
+at matched recall/route budget and total resource cost; distinguish promising
+screening signal, Code domination, inconclusive and invalid. A Grade-C static
+loss cannot invalidate Fly's causal temporal/browser-navigation hypothesis,
+only the tested static triage role. Route ceilings
+alone imply gross-call savings and are not evidence of intelligence.
+
+Next is **D113 S10 bounded historical evidence feasibility plus minimal
+screening-specific Protocol V0 proposal**, then independent freeze-readiness
+review before S20. All later S20-S90 lifecycle states remain sequential.
+No 42-day acquisition, semantic locked labels, Code/Fly tuning/benchmark,
+source evasion or A5 retuning is authorized.
+
+Read experiments/LAB-002-social-news-radar/S10_BACKTEST_FIRST_REPLAN_D112.md
+and journal/2026-10-09-d112-backtest-first-replan.md.
