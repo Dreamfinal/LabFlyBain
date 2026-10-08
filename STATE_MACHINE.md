@@ -483,6 +483,23 @@ LAB-002 S10 exit requires explicit freeze of:
 - Story Recall vs LLM Workload / Time / Cost metrics;
 - numeric continuation and kill criteria.
 
+### D-116 owner amendment — synthetic-first scope (2026-10-09)
+
+For the initial **synthetic-only temporal-attention experiment**, D-116
+supersedes the social-source prerequisite above: the qualified S10 source/data
+path is one original, deterministic, rights-free synthetic event generator with
+a shared causal encoder and hidden evaluator. A real social/community source is
+not required to enter S20 for this limited synthetic question. The other S10
+freeze requirements remain binding, and any later real-data experiment has a
+separate access, internal-analysis, storage/reuse, deletion, publication, and
+commercial-rights gate. Synthetic results cannot support social-news or
+investment-news claims.
+
+D-116 itself does **not** freeze Protocol V0 or authorize S20. Independent
+Rex/GPT review and explicit owner freeze authorization remain required. Once
+those gates pass, S20 may build and pin only the synthetic generator, shared
+encoder, evaluator, and split controls; later states remain sequential.
+
 The generic S40 wording about an LLM baseline does not require an LLM radar
 contestant for LAB-002. Route-All->LLM is the downstream workload/cost reference;
 the radar contestants are the systems frozen by LAB-002 Protocol V1.

@@ -147,7 +147,7 @@ Read `experiments/LAB-002-social-news-radar/S10_RETROSPECTIVE_FEASIBILITY_D113.m
 `experiments/LAB-002-social-news-radar/manifests/d113-retrospective-feasibility/checkpoint.json`,
 and `journal/2026-10-09-d113-retrospective-feasibility.md`.
 
-## Latest checkpoint: D115 rights-gate NO_GO (2026-10-09)
+## D115 checkpoint — rights-gate NO_GO (2026-10-09; historical next action superseded by D116)
 
 D115 stopped before reading raw post content. Available D099/D100 records do
 not establish project-specific internal processing rights or a workable
@@ -157,12 +157,12 @@ commercial newsroom use. No raw posts, labels, or hidden references were
 opened; no slice, encoder, policies, replay, tests, or benchmark were created.
 LAB-002 remains S10 / LAB_READY / UNFROZEN; A5 remains S99 archived.
 
-**Next action:** obtain documented internal processing rights and workable
-retention/deletion terms for the retained social data, and qualify an
-independently authored Fly-inspired mechanism or compatible license. Repeat
-the rights gate before opening raw post content. The independent GPT review
-accepted the D115 checkpoint. Do not enter S20, search more archives, start
-capture, or retune A5.
+At D115, the next action was to obtain documented internal processing rights
+and workable retention/deletion terms before opening raw content. D116 now
+supersedes that as the immediate LAB-002 path: original synthetic data and an
+independently authored Fly-inspired mechanism remove those dependencies from
+Workstream A. Workstream B retains the rights questions below. The independent
+GPT review accepted the D115 checkpoint. Do not retune A5.
 
 See `experiments/LAB-002-social-news-radar/S10_D115_RIGHTS_GATE_NO_GO.md`,
 `experiments/LAB-002-social-news-radar/manifests/d115-dev-causal-engineering/`,
@@ -191,3 +191,44 @@ and return a single concrete owner permission/source choice.
 - experiments/LAB-002-social-news-radar/S10_REVIEW_D114.md
 - experiments/LAB-002-social-news-radar/manifests/d114-rex-review/checkpoint.json
 - journal/2026-10-09-d114-rex-d113-review.md
+
+## Latest checkpoint: D116 synthetic-first replan (2026-10-09)
+
+**LAB-002 remains S10 / LAB_READY / UNFROZEN; A5 remains S99 archived.** D116
+proposes an original deterministic synthetic temporal-attention arena as
+Workstream A, independent of external social data and FlyWire. Workstream B
+tracks real-social rights separately and does not block A. Protocol V0 is a
+proposal for independent review only; no generator, encoder, controller,
+dataset, fixture, or benchmark was implemented/run, and no freeze or S20
+transition occurred.
+
+The protocol defines a shared causal numeric encoder, strong bounded Code
+candidate, independently authored stateful Fly-inspired candidate, seven
+predeclared scenario families, hidden evaluator truth, disjoint development and
+future locked sets, 32 development configurations per candidate, an equal 8
+ROUTEs per 256 ticks per-episode budget, 100 ms CPU and 64 MiB policy-memory
+envelopes, paired quality/cost/time metrics, and provisional continuation/stop
+rules. The D-116 amendment in `STATE_MACHINE.md` makes the original synthetic
+generator sufficient for this limited S20 source path; all other freeze gates
+remain binding. The protocol expressly does not simulate the FlyWire
+whole-brain connectome and cannot support claims about real investment-news
+performance.
+
+Workstream B separates access, internal analysis, storage/reuse, deletion,
+publication/redistribution, and commercial-use rights. Their status remains
+unresolved where D115 found no affirmative evidence; this is not a finding that
+all internal analysis is prohibited. Do not open D099/D100 raw content before
+its own gate. No new archive search or 42-day capture is planned.
+
+**Exact next action:** independent Rex/GPT review of D116 report, protocol,
+generator specification, rights matrix, and checkpoint. Remain S10 until that
+review is resolved and the owner explicitly authorizes protocol freeze. Then
+build/pin the generator, encoder, evaluator, and split controls in a separate
+S20 checkpoint; continue sequentially through S30–S90.
+
+See `experiments/LAB-002-social-news-radar/S10_SYNTHETIC_FIRST_REPLAN_D116.md`,
+`experiments/LAB-002-social-news-radar/S10_SYNTHETIC_ATTENTION_PROTOCOL_V0_D116.md`,
+`experiments/LAB-002-social-news-radar/synthetic-attention-plan-d116.json`,
+`experiments/LAB-002-social-news-radar/synthetic-generator-spec-d116.md`,
+`experiments/LAB-002-social-news-radar/rights-dependency-matrix-d116.md`,
+and `journal/2026-10-09-d116-synthetic-first-replan.md`.

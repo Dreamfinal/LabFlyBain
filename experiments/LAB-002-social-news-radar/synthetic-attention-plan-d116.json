@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-116",
+  "date": "2026-10-09",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "base_commit": "c5de69c2248d43c0183979cbed63a070dd36081d",
+  "state_before": "S10",
+  "state_after": "S10",
+  "state": "LAB_READY",
+  "protocol_status": "PROPOSED_UNFROZEN",
+  "protocol_frozen": false,
+  "s20_opened": false,
+  "a5": "S99 archived unchanged",
+  "strategy": "SYNTHETIC_FIRST_FAST_EXPERIMENT",
+  "workstreams": {
+    "A_synthetic": {
+      "blocking": false,
+      "data": "original deterministic synthetic signals authored for this experiment",
+      "external_content": false,
+      "flywire_dependency": false,
+      "llm_or_pretrained_embedding_before_route": false,
+      "status": "protocol_and_generator_spec_proposed; no dataset/controller implementation in D116"
+    },
+    "B_real_social_rights": {
+      "blocking_for_A": false,
+      "status": "unresolved_dimensions recorded separately; no raw content opened and no new archive search"
+    }
+  },
+  "question": "Can a cheap independently authored Fly-inspired temporal attention controller provide useful advantage over strong classical Code under equal evidence and resource budgets?",
+  "claim_boundary": [
+    "synthetic temporal-attention behavior only",
+    "not a FlyWire whole-brain/connectome simulation",
+    "not evidence of real social-news or investment-news performance"
+  ],
+  "protocol": {
+    "observation_contract": "shared fixed-width causal numeric features from opaque synthetic events; same bytes/order/missingness to both policies",
+    "actions": ["SKIP", "ROUTE"],
+    "episode_state": "persists across observations; reset only at declared episode boundary",
+    "scenario_families": [
+      "repetitive low-value signals",
+      "weak-signal accumulation",
+      "re-novelty after silence",
+      "sudden high-value change",
+      "high-volume noise",
+      "missing observations and irregular gaps",
+      "misleading activity bursts"
+    ],
+    "contestants": {
+      "strong_code": "per-feature adaptive EWMA/CUSUM, bounded leaky accumulation, exact-repeat memory, budget-aware ranking",
+      "fly_inspired": "independently authored habituation/recovery, novelty/re-novelty, bounded temporal integration, global attention competition",
+      "route_all": "workload reference only"
+    },
+    "per_episode_route_budget": {
+      "max_routes": 8,
+      "observation_ticks": 256,
+      "route_fraction": 0.03125,
+      "quota_transfer": false
+    },
+    "equal_search_and_resource_budget": {
+      "policy_configurations_per_candidate": 32,
+      "development_episodes_per_candidate": 448,
+      "policy_cpu_ms_per_episode": 100,
+      "policy_peak_rss_mib": 64,
+      "cores": 1,
+      "encoder_cost": "measured separately and included in end-to-end cost"
+    },
+    "primary_metrics": [
+      "macro target-event recall",
+      "false ROUTEs per 1000 observations",
+      "recall versus route-workload curve",
+      "missed target events",
+      "signal-to-ROUTE delay"
+    ],
+    "additional_metrics": [
+      "repetition suppression",
+      "re-novelty recovery",
+      "weak-signal accumulation",
+      "noise and misleading-burst robustness",
+      "missingness/gap strata",
+      "CPU and wall time",
+      "peak RAM",
+      "encoder overhead",
+      "route attempts and backlog"
+    ],
+    "provisional_continue": {
+      "condition_a": "at least +5 percentage-point macro recall at matched route fraction within 0.5 pp",
+      "condition_b": "at least 10% lower route fraction at matched recall within 2 pp",
+      "common_guards": "direction across >=5/7 scenario families; <=25% median policy CPU or peak RAM regression; no budget violation; reproduce across locked seeds",
+      "status": "proposal only; independent review and explicit freeze required"
+    },
+    "outcomes": ["PROMISING_SYNTHETIC_DIRECTION", "CODE_DOMINATES", "INCONCLUSIVE", "INVALID"]
+  },
+  "split": {
+    "development": "64 episodes per family, 16 target and 48 non-target, and proposal seed namespace in generator spec; not generated in D116",
+    "locked": "64 episodes per family with disjoint held-out seed and parameter combinations; create only after review/freeze under evaluator control",
+    "locked_data_created": false,
+    "a5_results_reused_as_locked": false
+  },
+  "d116_actions": {
+    "raw_social_content_opened": false,
+    "external_archive_search": false,
+    "controller_implemented_or_calibrated": false,
+    "synthetic_dataset_generated": false,
+    "locked_benchmark_run": false,
+    "tests_added_or_run": false,
+    "state_transition": false
+  },
+  "artifacts": {
+    "report": "experiments/LAB-002-social-news-radar/S10_SYNTHETIC_FIRST_REPLAN_D116.md",
+    "protocol": "experiments/LAB-002-social-news-radar/S10_SYNTHETIC_ATTENTION_PROTOCOL_V0_D116.md",
+    "generator_spec": "experiments/LAB-002-social-news-radar/synthetic-generator-spec-d116.md",
+    "rights_matrix": "experiments/LAB-002-social-news-radar/rights-dependency-matrix-d116.md",
+    "state_machine_amendment": "STATE_MACHINE.md",
+    "journal": "journal/2026-10-09-d116-synthetic-first-replan.md",
+    "checkpoint": "experiments/LAB-002-social-news-radar/manifests/d116-synthetic-first-replan/checkpoint.json"
+  },
+  "next_action": "Independent Rex/GPT review of the D116 checkpoint and protocol proposal; remain S10 until explicit protocol freeze authorization; then enter S20 in a separate checkpoint."
+}

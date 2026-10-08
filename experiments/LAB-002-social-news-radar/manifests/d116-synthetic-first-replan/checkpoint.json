@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-116",
+  "date": "2026-10-09",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "base_commit": "c5de69c2248d43c0183979cbed63a070dd36081d",
+  "state_before": "S10",
+  "state_after": "S10",
+  "state": "LAB_READY",
+  "active_protocol": "UNFROZEN_S10",
+  "a5": "S99_ARCHIVED_UNCHANGED",
+  "verdict": "SYNTHETIC_FIRST_PROTOCOL_PROPOSAL_READY_FOR_INDEPENDENT_REVIEW",
+  "protocol_frozen": false,
+  "s20_opened": false,
+  "raw_social_content_opened": false,
+  "external_archive_search": false,
+  "flywire_dependency": false,
+  "controllers_implemented_or_calibrated": false,
+  "synthetic_dataset_generated": false,
+  "locked_benchmark_run": false,
+  "tests_added_or_run": false,
+  "state_transition": false,
+  "unrelated_untracked_assets_preserved": [
+    "docs/",
+    "third_party/",
+    "translations/",
+    "journal/2026-10-06-s40-b5-technical-vr-smoke.md"
+  ],
+  "artifact_pins": [
+    {
+      "path": "STATE_MACHINE.md",
+      "bytes": 29187,
+      "sha256": "580d3fe519ef08abb85540b4be22be85962bd480f5af14380ed8832f3c0ddcec"
+    },
+    {
+      "path": "current_state.md",
+      "bytes": 13054,
+      "sha256": "78d3af37c2f3d9ce0241193d5bf9e977f3320be2bfb1467d8d208424c93d9a72"
+    },
+    {
+      "path": "DECISIONS.md",
+      "bytes": 231530,
+      "sha256": "e787dfdee95d05a93bde1c71ede784b256cdf3c5dd026acaf5ffc025941eebb2"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/S10_SYNTHETIC_FIRST_REPLAN_D116.md",
+      "bytes": 6019,
+      "sha256": "0f8a41d88bf54a972b66fa95d9793cbd5d24d77dbcdfc6d229e0840397854de8"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/S10_SYNTHETIC_ATTENTION_PROTOCOL_V0_D116.md",
+      "bytes": 9729,
+      "sha256": "1db85389532d494c2b9f35f01f6afabf80e191d102b4e5d0628915a1de87863d"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/synthetic-attention-plan-d116.json",
+      "bytes": 5438,
+      "sha256": "dec0ca583264d4c5260c54cf2c9dbf6f7eba85c221f970b8b84876013fbbaabb"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/synthetic-generator-spec-d116.md",
+      "bytes": 6760,
+      "sha256": "471516fd41b1ebee8e6c786a2ad9ce4d4ded77df13a169dd554179d7ba428975"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/rights-dependency-matrix-d116.md",
+      "bytes": 4130,
+      "sha256": "b1332cd8384442477f3e979d883daf5a0eacc5c471c320923f343a033328d441"
+    },
+    {
+      "path": "journal/2026-10-09-d116-synthetic-first-replan.md",
+      "bytes": 2616,
+      "sha256": "6a439be5567802b68f2db78d96739897639da32dc027b155547e4e7b9f14bb58"
+    }
+  ],
+  "independent_review": "PENDING_AFTER_COMMIT",
+  "next_action": "Independent Rex/GPT review; remain S10 until review is resolved and owner explicitly authorizes protocol freeze, then enter S20 in a separate checkpoint."
+}

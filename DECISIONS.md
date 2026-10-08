@@ -2214,3 +2214,48 @@ Fly capability or news quality.
 Evidence: `experiments/LAB-002-social-news-radar/S10_D115_RIGHTS_GATE_NO_GO.md`,
 `experiments/LAB-002-social-news-radar/manifests/d115-dev-causal-engineering/`,
 and `journal/2026-10-09-d115-dev-causal-engineering-smoke.md`.
+
+## D-116 — Synthetic-first fast experiment replan (2026-10-09)
+
+**Decision:** Keep LAB-002 at S10 / LAB_READY / UNFROZEN and A5 at S99 archived.
+Advance toward a small synthetic-first Code-vs-Fly-inspired temporal-attention
+experiment. Split the work into independent paths: (A) original deterministic
+synthetic signals with an independently authored Fly-inspired mechanism; and
+(B) a separate rights inquiry for real social data. Workstream B does not block
+Workstream A.
+
+The proposed arena uses a shared causal encoder and hidden evaluator, identical
+evidence and ordering, SKIP/ROUTE decisions, a bounded strong Code family, and a
+stateful Fly-inspired family with habituation, novelty/re-novelty, weak-signal
+integration, and attention competition. It preserves state within episodes and
+resets only at declared boundaries. Seven synthetic scenario families,
+development/locked separation, an equal 8-per-256 ROUTE allowance, joint
+quality/cost/time metrics, and practical stop/continue proposals are recorded
+in Protocol V0 and the machine-readable plan.
+
+The Fly-inspired candidate is independently authored and is **not a FlyWire
+whole-brain connectome simulation**. D116 has no external data/code/weights,
+social raw content, controller implementation/calibration, generated dataset,
+locked evaluation, protocol freeze, S20 transition, or A5 changes. Synthetic
+results may support only claims about the specified synthetic temporal-attention
+task; no real-news or investment-news result may be claimed.
+
+Workstream B separately tracks source access, internal analysis, storage/reuse,
+deletion handling, publication/redistribution, and commercial use. D115's
+unresolved evidence neither grants these rights nor establishes that all
+internal analysis is prohibited. Do not open D099/D100 raw content before a
+separate rights gate, do not resume archive search, and do not make a 42-day
+capture the default.
+
+**Next:** independent Rex/GPT review of D116 artifacts. Remain S10 / UNFROZEN
+until review findings are resolved and explicit freeze authorization is given;
+then enter S20 in a separate checkpoint. No controller implementation,
+calibration, or locked benchmark before the corresponding lifecycle gates.
+
+Evidence: `experiments/LAB-002-social-news-radar/S10_SYNTHETIC_FIRST_REPLAN_D116.md`,
+`experiments/LAB-002-social-news-radar/S10_SYNTHETIC_ATTENTION_PROTOCOL_V0_D116.md`,
+`experiments/LAB-002-social-news-radar/synthetic-attention-plan-d116.json`,
+`experiments/LAB-002-social-news-radar/synthetic-generator-spec-d116.md`,
+`experiments/LAB-002-social-news-radar/rights-dependency-matrix-d116.md`,
+`STATE_MACHINE.md`,
+and `journal/2026-10-09-d116-synthetic-first-replan.md`.
