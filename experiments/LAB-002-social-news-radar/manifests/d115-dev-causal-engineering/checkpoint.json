@@ -28,13 +28,13 @@
     },
     {
       "path": "current_state.md",
-      "bytes": 10315,
-      "sha256": "7d67e9b1ad5b914fb8a3a97e48d578e23fcf1015051ad483c458c9d8cf95ddbd"
+      "bytes": 10454,
+      "sha256": "4012cb657249b10dbba07d4c3be2e49dcccadd04f3badec3b901331f4182e7b6"
     },
     {
       "path": "experiments/LAB-002-social-news-radar/S10_D115_RIGHTS_GATE_NO_GO.md",
-      "bytes": 4959,
-      "sha256": "fb4a31b9cb95310a1f8289b42485e589c852673b50338a33026c7afbd13419b5"
+      "bytes": 4955,
+      "sha256": "4a1c72ebfd7797248dae0913015b1d42ea4ad40bf66e0a686143e2a8cc7f5965"
     },
     {
       "path": "experiments/LAB-002-social-news-radar/manifests/d115-dev-causal-engineering/evidence.json",
@@ -43,8 +43,8 @@
     },
     {
       "path": "journal/2026-10-09-d115-dev-causal-engineering-smoke.md",
-      "bytes": 2792,
-      "sha256": "8469d47fa435dbc3d693ad438b86ac443896f783674f1847aba4f2e3cbd9342b"
+      "bytes": 2790,
+      "sha256": "ec94882724ec31dd8fe984fdcff3f599eff9d4376ce2fd20210046cef92acb96"
     }
   ]
 }

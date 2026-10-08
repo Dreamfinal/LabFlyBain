@@ -1,7 +1,6 @@
 # D-115 — Development-only causal engineering smoke rights gate
 
-Date: 2026-10-09, Asia/Bangkok  
-Base commit: `daf2b2ab81f3bb90db3485bc6b639196d415c052`  
+Date: 2026-10-09, Asia/Bangkok; base commit: `daf2b2ab81f3bb90db3485bc6b639196d415c052`.
 State before/after: LAB-002 S10 / LAB_READY / UNFROZEN; A5 S99.
 
 ## Intent

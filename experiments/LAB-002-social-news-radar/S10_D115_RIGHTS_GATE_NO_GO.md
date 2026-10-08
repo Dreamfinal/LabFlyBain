@@ -1,8 +1,7 @@
 # D-115 — Development causal engineering smoke rights gate
 
-Date: 2026-10-09, Asia/Bangkok  
-Base: `daf2b2ab81f3bb90db3485bc6b639196d415c052`  
-State: **LAB-002 S10 / LAB_READY / UNFROZEN**; A5 **S99 archived**.  
+Date: 2026-10-09, Asia/Bangkok; base: `daf2b2ab81f3bb90db3485bc6b639196d415c052`.
+State: **LAB-002 S10 / LAB_READY / UNFROZEN**; A5 **S99 archived**.
 Decision: **NO_GO before raw post content; no smoke run authorized by available rights evidence.**
 
 ## Scope and stop point

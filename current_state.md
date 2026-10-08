@@ -15,7 +15,7 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 **LAB-002 S10 / LAB_READY / UNFROZEN. A5 remains S99 archived.**
 
-**Latest: D114 accepts D113 NO_GO for formal S20/blind benchmarking.**
+**Prior checkpoint: D114 accepts D113 NO_GO for formal S20/blind benchmarking.**
 D113 does NOT demonstrate that Fly cannot be tested in a controlled
 development engineering probe. Existing witnessed D099/D100 data remain
 potentially useful for DEV-only causal mechanics under qualified internal-use,
@@ -168,7 +168,10 @@ See `experiments/LAB-002-social-news-radar/S10_D115_RIGHTS_GATE_NO_GO.md`,
 `experiments/LAB-002-social-news-radar/manifests/d115-dev-causal-engineering/`,
 and `journal/2026-10-09-d115-dev-causal-engineering-smoke.md`.
 
-## Historical next action: D114 review of D113; proposed D115 dev mechanics
+## Historical D114 recommendation — superseded by D115 rights gate
+
+D114's proposed engineering smoke was stopped at the D115 rights gate above;
+the following text records the prior recommendation only.
 
 **Formal retrospective backtest remains NO_GO** until source, rights,
 independent holdout, reference and freeze gates are satisfied.
