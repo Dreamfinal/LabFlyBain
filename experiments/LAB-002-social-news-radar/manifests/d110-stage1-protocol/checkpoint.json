@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-110",
+  "date": "2026-10-09",
+  "timezone": "Asia/Bangkok",
+  "base_commit": "b1b89c6793244ca9e1968572f8a238ec4610941a",
+  "experiment": "LAB-002-social-news-radar",
+  "state_before": "S10",
+  "state_after": "S10",
+  "state": "LAB_READY",
+  "protocol_status": "UNFROZEN",
+  "a5": "S99 unchanged",
+  "status": "DESIGN_DELIVERED_INDEPENDENT_REX_GPT_REVIEW_PENDING",
+  "protocol_frozen": false,
+  "s20_opened": false,
+  "runtime_code_changed": false,
+  "new_social_capture_started": false,
+  "labels_opened": false,
+  "code_fly_started": false,
+  "benchmark_started": false,
+  "locked_evaluation_started": false,
+  "stage2_started": false,
+  "multi_source_adapter_added": false,
+  "rex_gpt_approval": false,
+  "unresolved_gates": [
+    {
+      "id": "G1",
+      "gate": "owner/editor remit/directories/24-DID roster/neutral coverage selection"
+    },
+    {
+      "id": "G2",
+      "gate": "rights/retention/deletion and permitted $0 sustained rate/storage/coverage"
+    },
+    {
+      "id": "G3",
+      "gate": "separate metadata-only roster feasibility and synthetic mechanics revalidation approval"
+    },
+    {
+      "id": "G4",
+      "gate": "owner budgets/human reference hours/power forecast/locked duration"
+    },
+    {
+      "id": "G5",
+      "gate": "pin Code grids/Fly circuit/mapping/schema/encoder/runtime/downstream tokenizer/prompt"
+    },
+    {
+      "id": "G6",
+      "gate": "independent Rex/GPT design acceptance then separate protocol readiness/freeze and lifecycle approvals"
+    }
+  ],
+  "exact_next_action": "Return pushed D110 SHA/report/proposal/plan/journal/checkpoint for independent Rex/GPT review, remain S10 UNFROZEN; any metadata-only prerequisite work requires a separate authorization",
+  "artifact_pins": [
+    {
+      "path": ".gitattributes",
+      "bytes": 4859,
+      "sha256": "9a021507d41af977fa70ef5f6ffd57c79f7e429036c5fb061b432ddf5ea6dffd"
+    },
+    {
+      "path": "DECISIONS.md",
+      "bytes": 216120,
+      "sha256": "f0a5cc049642772a3fb398da76724392df669e15de56221243c9f7022fbeb719"
+    },
+    {
+      "path": "current_state.md",
+      "bytes": 5645,
+      "sha256": "d0b6fbb57ed374b63795e44c2959d3a4102ce9b0c5e76a6bd5f871a09f35c747"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/S10_STAGE1_PROTOCOL_DESIGN_D110.md",
+      "bytes": 6623,
+      "sha256": "ccaea0546733021167807a62ccc3a738ff159a9ff2dc6961f4ed6c81558d07ad"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/STAGE1_ATTENTION_PROTOCOL_D110.md",
+      "bytes": 36069,
+      "sha256": "5311c0aae5862f61e8f56ecfc01974cb3c0546e56b8a8ff9028e04a9e5069f38"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/manifests/d110-stage1-protocol/evidence.json",
+      "bytes": 5792,
+      "sha256": "7b15343a11ae8c9d7303f1fe502a1a28ecb88ae9dfb4546386a29e0af86250fd"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/manifests/d110-stage1-protocol/verification.json",
+      "bytes": 3729,
+      "sha256": "4d8b128fe6b185c30e78f011e0efccbdc8a1925ae9a935d0c84c14254841d87d"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/stage1-attention-plan-d110.json",
+      "bytes": 16607,
+      "sha256": "dc1e2dd263f14b5c1163f9191f0b488d48d6ae71a990070fb5a4d0a8fed5ee84"
+    },
+    {
+      "path": "journal/2026-10-09-d110-stage1-protocol-design.md",
+      "bytes": 3730,
+      "sha256": "4bdbb2d500c4796fb5bcfd701b9d869297c3abcb5363a0e22ba19cb582cb1b6a"
+    }
+  ],
+  "verification": "PASS_DOCUMENT_DESIGN_INTEGRITY_ONLY"
+}

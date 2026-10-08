@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-110",
+  "date": "2026-10-09",
+  "timezone": "Asia/Bangkok",
+  "base_commit": "b1b89c6793244ca9e1968572f8a238ec4610941a",
+  "source_of_truth": "repository; not chat handoff",
+  "startup": {
+    "root_read": [
+      "AGENTS.md",
+      "current_state.md",
+      "ROADMAP.md",
+      "STATE_MACHINE.md",
+      "LAB_CHARTER.md",
+      "DECISIONS.md",
+      "HANDOFF_PROTOCOL.md",
+      "D109 review/journal/checkpoint",
+      "D108 report/plan/schemas/journal/checkpoint/source/external catalogs",
+      "D107 strategy/plan/draft/journal/checkpoint",
+      "D106 source-resolution report"
+    ],
+    "full_decisions_read": "investigator lines1-1985 inclusive in bounded chunks; root relevant D093-D109",
+    "topteam_bootstrap": "exact user fallback, external only, repo_files_created0",
+    "checkout": "separate clean clone; original dirty untracked files preserved",
+    "startup_local_remote_main": "b1b89c6793244ca9e1968572f8a238ec4610941a"
+  },
+  "repository_findings": [
+    {
+      "path": "experiments/LAB-002-social-news-radar/browser_mechanics_d108.py",
+      "finding": "fixed public host, getAuthorFeed actor parameterized; capture guard Reuters-only; no roster scheduler"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/S10_REVIEW_D109.md",
+      "finding": "accepted bounded Stage0, mixed frame and alternate navigation still unproved"
+    },
+    {
+      "path": "DECISIONS.md",
+      "finding": "single-source reference, independent story IDs, no oracle, owner source/$0 decisions and unchanged historic gates"
+    }
+  ],
+  "current_official_docs_checked": "2026-10-09",
+  "official_sources": [
+    {
+      "url": "https://bsky.network/docs/api-directory/",
+      "claim": "public no-auth AppView cached host recommended; not completeness attestation"
+    },
+    {
+      "url": "https://bsky.network/docs/rate-limits/",
+      "claim": "public direct services cached; numeric public-AppView quota not guaranteed by separate PDS limits"
+    },
+    {
+      "url": "https://bsky.network/docs/developer-guidelines/",
+      "claim": "deletion request method, security and report handling obligations"
+    },
+    {
+      "url": "https://bsky.social/about/support/tos",
+      "claim": "user ownership/Bluesky license does not establish project commercial republication right"
+    },
+    {
+      "url": "https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/feed/getAuthorFeed.json",
+      "claim": "same actor author-feed method supports posts/reposts; auth not required; one actor per request"
+    }
+  ],
+  "official_doc_provenance": "live web/official-source review; dynamic bodies not byte-pinned by root; do not claim content hash reproducibility",
+  "feasibility_status": {
+    "technical_same_method": "SUPPORTED_IN_PRINCIPLE",
+    "roster_identity": "UNRESOLVED",
+    "rate": "UNMEASURED",
+    "rights": "UNRESOLVED",
+    "story_supply_power": "UNMEASURED"
+  },
+  "inherited_not_new_test_results": {
+    "d109_mechanics": 13,
+    "d109_radar": 89,
+    "d109_external_pins": 52
+  },
+  "internal_source_investigator": {
+    "synthetic_no_network_mechanics_tests": 13,
+    "stage1_validation": false,
+    "rex_gpt_approval": false
+  },
+  "internal_design_review": {
+    "not_rex_gpt_approval": true,
+    "findings_and_resolutions": [
+      {
+        "finding": "S30 locked semantic counts violate locked barrier",
+        "resolution": "S30 dev reference/label-free locked integrity; locked labels only after S70 output seals; counts/power S80"
+      },
+      {
+        "finding": "transport clocks cause exact cache misses",
+        "resolution": "stable substantive projection excludes row/lane/rank/local clocks; gross attempts remain charged"
+      },
+      {
+        "finding": "Wilson absolute bound ignores family dependence",
+        "resolution": "conservative min Wilson/day2/day4/family bounds; formula/estimator readiness must qualify"
+      },
+      {
+        "finding": "GAP cost and eligible denominators ambiguous",
+        "resolution": "GAP excluded all presentation/call/token denominators; separate failure/resource/coverage charge"
+      },
+      {
+        "finding": "floor quota forces initial skips",
+        "resolution": "ceil fraction rule identical, at most one rounding credit, first row routable"
+      },
+      {
+        "finding": "paired dev discordance unavailable S30",
+        "resolution": "predeclared formula calculated at S60 on frozen-pair dev only, sealed before S70"
+      }
+    ],
+    "recheck_status": "PASS_INTERNAL_TECHNICAL_ONLY_NOT_REX_GPT",
+    "remaining_unresolved_readiness_gates": [
+      "G1",
+      "G2",
+      "G3",
+      "G4",
+      "G5",
+      "G6"
+    ]
+  },
+  "scope_not_run": [
+    "new social capture",
+    "semantic labels",
+    "Code/Fly implementation/tuning",
+    "benchmark",
+    "locked evaluation",
+    "Stage2 navigation",
+    "multi-source adapter",
+    "ProtocolV1 freeze",
+    "S20 transition",
+    "A5 retune"
+  ],
+  "external_source_report_pin": {
+    "absolute_path": "C:\\Users\\Topkisser\\Desktop\\Top_Team4_ZeroFootprint_DesktopBridge_v2\\workspaces\\LabFlyBain-53f2581b7a\\artifacts\\d110-source-feasibility.md",
+    "bytes": 6778,
+    "sha256": "1e61ffee2e91a14f16173dd5bb49ef808c5f280b8b4935122179e31e86b78081"
+  },
+  "statistical_sources": [
+    {
+      "url": "https://itl.nist.gov/div898/handbook/prc/section2/prc241.htm",
+      "checked": "2026-10-09",
+      "supports": "one-sided Wilson binomial method; not a correlated-story coverage guarantee"
+    },
+    {
+      "url": "https://stat.cmu.edu/~cshalizi/dst/20/lectures/16/lecture-16.html",
+      "checked": "2026-10-09",
+      "supports": "dependent-data resampling needs dependence model/block treatment; proposed lengths remain validation assumptions"
+    }
+  ]
+}

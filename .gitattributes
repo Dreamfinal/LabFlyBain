@@ -78,3 +78,9 @@ journal/2026-10-07-d108-browser-environment-feasibility.md -text
 experiments/LAB-002-social-news-radar/S10_REVIEW_D109.md -text
 experiments/LAB-002-social-news-radar/manifests/d109-rex-review/* -text
 journal/2026-10-08-d109-rex-d108-review.md -text
+
+# D110 design/evidence pins preserve exact bytes.
+experiments/LAB-002-social-news-radar/*D110* -text
+experiments/LAB-002-social-news-radar/*d110* -text
+experiments/LAB-002-social-news-radar/manifests/d110-stage1-protocol/* -text
+journal/2026-10-09-d110-stage1-protocol-design.md -text

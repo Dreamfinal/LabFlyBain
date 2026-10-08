@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-110",
+  "date": "2026-10-09",
+  "timezone": "Asia/Bangkok",
+  "status": "PASS_DOCUMENT_DESIGN_INTEGRITY_ONLY",
+  "checks": {
+    "base_head_matches": true,
+    "decisions_append_only": true,
+    "state_invariants": true,
+    "no_protocol_or_execution_authorization": true,
+    "shared_causal_actions": true,
+    "lifecycle_locked_barrier": true,
+    "cache_exact_packet_and_audit_separation": true,
+    "counts_and_power_distinct": true,
+    "round_counts": true,
+    "planning_math": true,
+    "initial_quota_routable": true,
+    "startup_historical_manifest_pins": true,
+    "scoped_diff_only": true,
+    "local_links_and_proposal_tail": true,
+    "strict_json_parse": true,
+    "git_diff_check": true
+  },
+  "startup_manifest_pin_audit": [
+    {
+      "commit": "26f2ee4327b4713b7f0296d91fc9429cc87fb908",
+      "manifest": "experiments/LAB-002-social-news-radar/manifests/d107-browser-scout-replan/checkpoint.json",
+      "checked": 10,
+      "status": "PASS_GIT_BLOB_BYTES"
+    },
+    {
+      "commit": "b3f432c459c28460f5486d754788b5f0b4cb5d57",
+      "manifest": "experiments/LAB-002-social-news-radar/manifests/d108-browser-environment/checkpoint.json",
+      "checked": 13,
+      "status": "PASS_GIT_BLOB_BYTES"
+    },
+    {
+      "commit": "b1b89c6793244ca9e1968572f8a238ec4610941a",
+      "manifest": "experiments/LAB-002-social-news-radar/manifests/d109-rex-review/checkpoint.json",
+      "checked": 5,
+      "status": "PASS_GIT_BLOB_BYTES"
+    }
+  ],
+  "local_links": [
+    {
+      "from": "experiments/LAB-002-social-news-radar/STAGE1_ATTENTION_PROTOCOL_D110.md",
+      "target": "experiments\\LAB-002-social-news-radar\\stage1-attention-plan-d110.json"
+    },
+    {
+      "from": "experiments/LAB-002-social-news-radar/S10_STAGE1_PROTOCOL_DESIGN_D110.md",
+      "target": "experiments\\LAB-002-social-news-radar\\STAGE1_ATTENTION_PROTOCOL_D110.md"
+    },
+    {
+      "from": "experiments/LAB-002-social-news-radar/S10_STAGE1_PROTOCOL_DESIGN_D110.md",
+      "target": "experiments\\LAB-002-social-news-radar\\stage1-attention-plan-d110.json"
+    },
+    {
+      "from": "experiments/LAB-002-social-news-radar/S10_STAGE1_PROTOCOL_DESIGN_D110.md",
+      "target": "experiments\\LAB-002-social-news-radar\\..\\..\\journal\\2026-10-09-d110-stage1-protocol-design.md"
+    },
+    {
+      "from": "experiments/LAB-002-social-news-radar/S10_STAGE1_PROTOCOL_DESIGN_D110.md",
+      "target": "experiments\\LAB-002-social-news-radar\\manifests\\d110-stage1-protocol\\checkpoint.json"
+    },
+    {
+      "from": "experiments/LAB-002-social-news-radar/S10_STAGE1_PROTOCOL_DESIGN_D110.md",
+      "target": "experiments\\LAB-002-social-news-radar\\manifests\\d110-stage1-protocol\\verification.json"
+    }
+  ],
+  "scope_paths": [
+    ".gitattributes",
+    "DECISIONS.md",
+    "current_state.md",
+    "experiments/LAB-002-social-news-radar/S10_STAGE1_PROTOCOL_DESIGN_D110.md",
+    "experiments/LAB-002-social-news-radar/STAGE1_ATTENTION_PROTOCOL_D110.md",
+    "experiments/LAB-002-social-news-radar/manifests/d110-stage1-protocol/checkpoint.json",
+    "experiments/LAB-002-social-news-radar/manifests/d110-stage1-protocol/evidence.json",
+    "experiments/LAB-002-social-news-radar/manifests/d110-stage1-protocol/verification.json",
+    "experiments/LAB-002-social-news-radar/stage1-attention-plan-d110.json",
+    "journal/2026-10-09-d110-stage1-protocol-design.md"
+  ],
+  "new_runtime_tests_or_benchmark": false,
+  "inherited_d109_tests_not_rerun": {
+    "mechanics": 13,
+    "social_radar": 89
+  },
+  "internal_reviewer": "technical assistance, not Rex/GPT approval; see evidence.json",
+  "unresolved_readiness_gates": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6"
+  ]
+}

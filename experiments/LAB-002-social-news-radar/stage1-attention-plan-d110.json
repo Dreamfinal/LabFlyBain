@@ -1,0 +1,389 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-110",
+  "date": "2026-10-09",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "base_commit": "b1b89c6793244ca9e1968572f8a238ec4610941a",
+  "status": "PROPOSAL_ONLY_INDEPENDENT_REVIEW_PENDING",
+  "state_id": "S10",
+  "state": "LAB_READY",
+  "protocol_status": "UNFROZEN",
+  "protocol_frozen": false,
+  "s20_opened": false,
+  "a5": "S99 archived unchanged",
+  "authority": {
+    "design_authorized": true,
+    "execution_authorized": false,
+    "independent_rex_gpt_approval": false
+  },
+  "boundary": {
+    "executor": "HTTP mechanics only",
+    "contestant": "attention policy",
+    "llm": "after ROUTE only, no runtime feedback",
+    "reference": "hidden human News Value adjudication",
+    "pre_route_llm": false,
+    "pretrained_embedding": false,
+    "answer_like_scalar": false
+  },
+  "estimand": "15-minute story recall versus gross/net dispatch and input tokens conditional on observed author24 watchlist prefixes",
+  "frame": {
+    "name": "MIXED-BSKY-AUTHOR24",
+    "approval_status": "OWNER_ROSTER_GATE_UNRESOLVED",
+    "platform": "bluesky",
+    "host": "https://public.api.bsky.app",
+    "method": "app.bsky.feed.getAuthorFeed",
+    "authors": 24,
+    "lanes": {
+      "N_publishers": 6,
+      "R_reporters_analysts": 6,
+      "O_official_institutions": 6,
+      "C_general_community": 6
+    },
+    "remit_proposed": "English investment newsroom; all observed traffic retained for workload",
+    "selection": {
+      "pool": "one owner/editor-approved dated finite identity directory per lane with provenance; no feed content",
+      "cross_lane_did_priority": [
+        "O",
+        "N",
+        "R",
+        "C"
+      ],
+      "hash": "SHA256(D110-roster-v1|lane|DID) ascending; six per lane except reserved Reuters N plus five hashed N",
+      "reserved_reuters_did": "did:plc:jbvnehrrdqoulco4rf5gxg5r",
+      "prohibited": [
+        "story labels",
+        "contestant results",
+        "feed content",
+        "popularity/activity selection",
+        "seed search"
+      ],
+      "required_beats": [
+        "macro/rates",
+        "corporate/earnings",
+        "technology",
+        "regional/geopolitical"
+      ],
+      "empty_or_insufficient": "fail gate, retain exclusions; no result-driven replacement"
+    },
+    "scope": "finite newsroom watchlist, not global social/news recall",
+    "issuer_domain_third_party_links": "discovery only, not issuer-owned primary attribution",
+    "supply": "UNMEASURED",
+    "new_platform_adapters": 0,
+    "d108_adapter_unchanged_usable_for_roster": false,
+    "roster_mechanics_revalidation_required": true
+  },
+  "capture_proposal": {
+    "implemented_or_run": false,
+    "round_seconds": 300,
+    "slot_seconds": 12.5,
+    "order": "fixed lane/DID order; receipt sequence then native rank",
+    "request": {
+      "limit": 10,
+      "filter": "posts_with_replies",
+      "includePins": false,
+      "cursor": null
+    },
+    "requests_per_day_max": 6912,
+    "presentations_per_day_max": 69120,
+    "response_bytes_max": 1048576,
+    "daily_response_bytes_max": 7516192768,
+    "timeout_seconds": 10,
+    "concurrent_requests_max": 1,
+    "retries": 0,
+    "adaptive_pagination_or_backfill": false,
+    "halt": [
+      "401",
+      "403",
+      "429",
+      "access/terms change",
+      "repeated transport failure"
+    ],
+    "gaps": "retain every failed/cancelled slot, no retry/replacement window",
+    "empty": "valid empty snapshot, supply diagnostic",
+    "availability": "full local response receipt only; native time metadata not causal clock",
+    "global_first_observed": "stable URI identity across all lanes",
+    "retention": "external raw evidence, append-only hash chain and receipt seals; deletion receipts invalidate affected replay"
+  },
+  "exposure": {
+    "same_bytes_order_logical_time": true,
+    "unit": "one successful-feed-slot presentation; GAP rows nonselectable",
+    "same_initial_state_and_warmup": true,
+    "native_repeats": "remain eligible, cost each attention/attempt; reference counts each story once",
+    "shared_fields_excluded": [
+      "D108 recorded actions/navigation",
+      "D108 remaining budget",
+      "raw responses",
+      "reference labels/IDs",
+      "future revisions",
+      "other contestant outputs"
+    ],
+    "local_policy_counters": "same initialization and ceilings; diverge only from own actions",
+    "network_or_editor_feedback": false,
+    "branchable_world_claim": false,
+    "input_hash_prefix_attestation_required_at": "S60",
+    "output_clock": "max(row receipt time, previous decision finish)+decision wall+payload/queue delay; count policy backlog, never change exposure/drop rows"
+  },
+  "actions": {
+    "allowed": [
+      "SKIP(current_row_id)",
+      "ROUTE(current_row_id)"
+    ],
+    "per_eligible_row": 1,
+    "route_changes_next_exposure": false,
+    "route_payload": "current bounded row evidence only, local queue, no hydration",
+    "skip": "decline current presentation; may reconsider only upon a later natural presentation",
+    "forbidden": [
+      "OPEN_ITEM",
+      "EXPAND_THREAD",
+      "NEXT_FEED",
+      "BACK",
+      "arbitrary click",
+      "route retained item between rows"
+    ],
+    "timeout": "harness SKIP plus failure ledger",
+    "invalid_action_or_target": "conformance failure, no repair by result selection"
+  },
+  "encoder_proposal": {
+    "version": "stage1-evidence-d110-v0.1",
+    "implemented": false,
+    "text_codepoints_max": 4096,
+    "row_bytes_max": 32768,
+    "author_field_chars_max": 256,
+    "urls_max": 16,
+    "hashtags_max": 16,
+    "cashtags_max": 16,
+    "numbers_max": 32,
+    "normalization": "NFC/casefold; Unicode letter/number runs; no semantic lists",
+    "lexical_tokens_max": 256,
+    "hash_buckets": 4096,
+    "nonzero_max": 128,
+    "hash": "namespace-tagged SHA256; binary bucket, first-occurrence order",
+    "metadata": "native identities, URI/CID, times, engagement, masks, relations; no hydration",
+    "counts": "log1p clipped16",
+    "gap": "clipped24h divided24h",
+    "shared_semantic_clustering": false,
+    "historical_cluster_gates": "not passed/lowered; .90 precision/.20 fragmentation remain prerequisites if clustering reintroduced",
+    "unresolved": [
+      "exact numeric scalar layout",
+      "parser/Unicode/runtime pins",
+      "fixtures",
+      "serialization schema"
+    ]
+  },
+  "equal_budgets_proposed": {
+    "decision_per_presentation": 1,
+    "route_attempt_fraction": 0.35,
+    "route_quota": "ceil(f*n_seen) per UTC day, at most one rounding credit; first row may route; no midnight carry; warmup excluded",
+    "route_fraction_points": [
+      0.1,
+      0.2,
+      0.25,
+      0.3,
+      0.35
+    ],
+    "primary_fraction": 0.35,
+    "opens": 0,
+    "expansions": 0,
+    "navigation": 0,
+    "state_and_weights_bytes_max": 67108864,
+    "whole_process_rss_bytes_max": 268435456,
+    "logical_cores": 1,
+    "cpu_seconds_per_100_rows_max": 1,
+    "decision_wall_p99_ms_max": 100,
+    "decision_wall_max_ms": 1000,
+    "search_full_candidate_evaluations_max": 64,
+    "search_cpu_hours_max_per_arm": 8,
+    "code": "sparse regularized linear learner plus causal temporal/novelty comparator, identical evidence, lexical/source info not withheld",
+    "fly": "connectome-derived or explicitly Fly-inspired named circuit; transduction/mapping/counting required, no A5 retune",
+    "dev_selection": "chronological folds; max15min recall within primary workload/resources; then calls, tokens, CPU, config-ID",
+    "threshold_selection_from_locked": false,
+    "hybrid": "deferred, descriptive complementarity cannot rescue primary claim",
+    "unresolved": [
+      "Code grids/seeds",
+      "Fly circuit/provenance/mapping/grids",
+      "readiness of these limits"
+    ]
+  },
+  "reference_proposal": {
+    "labels": [
+      "ROUTE",
+      "WATCH",
+      "IGNORE",
+      "UNCERTAIN"
+    ],
+    "judges": "two qualified independent human investment-news editors plus third blind adjudicator",
+    "llm_on_unrouted_traffic": false,
+    "complete_eligible_ledger_required": true,
+    "contestant_blind": true,
+    "single_source_preserved": true,
+    "story_id": "editor-created independent event/catalyst/material-phase identity; material update child IDs",
+    "reasons": [
+      "MATERIAL_CHANGE",
+      "TRADER_CONSEQUENCE",
+      "MAGNITUDE",
+      "NOVELTY",
+      "TIMELINESS",
+      "PROMINENCE_RELEVANCE",
+      "EVIDENCE_CREDIBILITY",
+      "REPETITION",
+      "INSUFFICIENT_EVIDENCE"
+    ],
+    "earliest_route": "separate chronological prefix-only pass; decisive row IDs/prefix hash and full receipt clock",
+    "route_credit": "packet contains decisive evidence; t>=t_route_star and t<=t_route_star+15min; each story once",
+    "future_verification_or_market_outcomes": false,
+    "uncertain_fraction_max": 0.05,
+    "uncertain_sensitivity": "add every potential ROUTE uncertain story as missed; absolute bound must still pass; identity ambiguity fails reference gate",
+    "judge_hours": "measured separately from runtime/cost",
+    "dispatchable_reference": "at least one current-row packet must contain decisive evidence; no required combined retained/unseen payload"
+  },
+  "downstream_proposal": {
+    "prompt": "fixed investigation prompt bytes, UNRESOLVED",
+    "tokenizer": "cl100k_base proposed; package/vocabulary hashes UNRESOLVED",
+    "input_tokens_per_packet_max": 4096,
+    "output_tokens_per_call_max": 512,
+    "packet": "canonical final billed substantive fields+all masks/truncation flags+fixed prompt; local clocks/receipt delta/row/lane/rank only non-billed audit envelope; deterministic token truncation",
+    "gross_denominator": "Route-All one packet per eligible presentation",
+    "net_denominator": "Route-All common exact-cache misses",
+    "cache_key": "URI|CID|SHA256(final canonical billed packet); covers all billed fields/prompt/masks/flags; namespace prompt/schema/tokenizer hashes",
+    "cache": "64MiB LRU, same UTC-day reset; per-policy own routed history, hit/eviction ledger",
+    "repeated_route_attempts": "gross actions/calls/input tokens always charged; no reference-ID dedup",
+    "serialized_only_result": "projected dispatch/input workload, not realized total LLM cost",
+    "real_calls_if_later_authorized": "after ROUTE only; record input/output/reasoning/cache/retries/failures/model/cost; no feedback",
+    "reference_cost": "separate human cost ledger",
+    "gap_rows": "nonselectable, excluded from all presentation/call/token denominators; failures/resources/coverage charged separately"
+  },
+  "split_proposal": {
+    "capture_start_rule": "first Monday00:00 UTC >=72h after owner-approved protocol freeze/preflight; exact UTC bounds signed before fetch",
+    "dev_days": 7,
+    "embargo_days": 7,
+    "locked_days": 28,
+    "locked_warmup_hours": 24,
+    "locked_warmup_location": "last24h embargo, unavailable to tuning",
+    "capture_state": "authorized S20 only; custodian seals locked bytes before dev release",
+    "contamination": "carry-in prelocked ROUTE excluded from new-story recall, retained cost; material-update child definition frozen",
+    "right_censor_last_minutes": 15,
+    "locked_replacement_extension_or_optional_stopping": false,
+    "d108_quality_denominator": false,
+    "locked_reference": "S30 dev labels and label-free locked seals only; after S70 output seals human judges create locked labels blind; S80 joins"
+  },
+  "qualification_proposal": {
+    "on_time_scheduled_slot_success_min": 0.99,
+    "reference_inventory_fraction": 1,
+    "definite_route_story_estimation_floor": 300,
+    "populated_utc_day_blocks_min": 24,
+    "watch_ignore_distinct_stories_min": 100,
+    "route_stories_each_slice_min": 30,
+    "slices": [
+      "single-source",
+      "nonpublisher",
+      "engagement<=5 at earliest ROUTE"
+    ],
+    "loud_negative_slice": "engagement>=100 at first judged row; diagnostic, not source filter",
+    "minimum_effective_route_stories_for_primary_comparison": 1600,
+    "planned_observed_route_at_design_effect2": 3200,
+    "recall_noninferiority_margin": 0.01,
+    "planning_discordance": 0.02,
+    "power": 0.8,
+    "one_sided_alpha": 0.025,
+    "planning_formula": "ceil((1.96+.842)^2*q_dev_upper/.01^2), max1600 effective; max(2,dev family/day design effect), computed only on frozen-pair dev at S60",
+    "workload_planning": "assumed true gain .20 vs required minimum .10, sd .15 gives gap .10 and18 independent blocks; require24, validate dependence on dev",
+    "inference": "paired bootstrap10000 seed110; UTC-day moving blocks lengths2,4 and complete event-family clusters; minimum lower/maximum upper across all; absolute Wilson included conservatively",
+    "underpowered": "no advantage/continuation, no locked extension/replacement; owner-reviewed new future version only",
+    "locked_semantic_qualification_state": "S80 after sealed S70 outputs and blind locked reference",
+    "dev_qualification": "S30 reference process/supply assumptions; S60 frozen-pair dev discordance95% upper bound and design effect sealed before S70; no retune"
+  },
+  "gates_proposed": {
+    "absolute_recall_one_sided95_wilson_lower_min": 0.95,
+    "recall_uncertainty_sensitivity_required": true,
+    "workload_measures": [
+      "gross_calls",
+      "net_calls",
+      "gross_input_tokens",
+      "net_input_tokens"
+    ],
+    "continue_reduction_each_min": 0.5,
+    "pilot_reduction_each_min": 0.7,
+    "credited_p90_latency_seconds_max": 300,
+    "story_deadline_seconds": 900,
+    "fly_primary_recall_difference_one_sided975_lower_min": -0.01,
+    "fly_reduction_improvement_one_sided975_lower_each_min": 0.1,
+    "fly_p90_latency_vs_code_max_seconds": 60,
+    "fly_total_cpu_ratio_upper_max": 1.1,
+    "fly_rss_ratio_upper_max": 1.1,
+    "unresolved_cpu": "INCONCLUSIVE resource claim, continuation pending owner review",
+    "kill": "powered valid Code useful and supported dominates Fly, or supported Fly safety failure",
+    "neither_qualifies": "radar/source redesign; no weak-baseline Fly win",
+    "no_supported_dominance_no_continue": "NO_CONTINUATION_EVIDENCE, no Stage2",
+    "secondary_latency_slice_hybrid_rescue": false,
+    "stage2": "separate owner decision and branchable-world fairness after accepted Stage1",
+    "absolute_recall_method": "minimum one-sided95% Wilson/day2/day4/family lower bound, including all potential ROUTE uncertain stories as misses"
+  },
+  "lifecycle": [
+    "S10 design/freeze review",
+    "S20 acquisition/harness only",
+    "S30 dev reference/data/isolation and label-free locked seals",
+    "S40 Code dev freeze",
+    "S50 Fly dev freeze",
+    "S60 paired input/conformance/measurement",
+    "S70 frozen locked outputs sealed before blind human locked reference",
+    "S80 locked reference/power qualification and fixed analysis",
+    "S90 decision"
+  ],
+  "unresolved_gates": [
+    {
+      "id": "G1",
+      "gate": "owner/editor remit/directories/24-DID roster/neutral coverage selection"
+    },
+    {
+      "id": "G2",
+      "gate": "rights/retention/deletion and permitted $0 sustained rate/storage/coverage"
+    },
+    {
+      "id": "G3",
+      "gate": "separate metadata-only roster feasibility and synthetic mechanics revalidation approval"
+    },
+    {
+      "id": "G4",
+      "gate": "owner budgets/human reference hours/power forecast/locked duration"
+    },
+    {
+      "id": "G5",
+      "gate": "pin Code grids/Fly circuit/mapping/schema/encoder/runtime/downstream tokenizer/prompt"
+    },
+    {
+      "id": "G6",
+      "gate": "independent Rex/GPT design acceptance then separate protocol readiness/freeze and lifecycle approvals"
+    }
+  ],
+  "owner_decision_if_source_insufficient": [
+    "accept scoped watchlist POC with limits",
+    "amend source/method with new feasibility gate",
+    "explicitly amend $0 for production access"
+  ],
+  "d110_not_run": [
+    "new social capture",
+    "semantic labels",
+    "Code/Fly implementation/tuning",
+    "benchmark",
+    "locked evaluation",
+    "Stage2 navigation",
+    "multi-source adapter",
+    "ProtocolV1 freeze",
+    "S20 transition",
+    "A5 retune"
+  ],
+  "exact_next_action": "Return pushed D110 SHA/report/proposal/plan/journal/checkpoint for independent Rex/GPT review, remain S10 UNFROZEN; any metadata-only prerequisite work requires a separate authorization",
+  "attention_metrics": {
+    "inspection_rate": 1,
+    "opens": 0,
+    "report": [
+      "decision actions per recalled story",
+      "route attempts per recalled story",
+      "quota exhaustion",
+      "repeated URI/CID presentations",
+      "downstream duplicate burden"
+    ],
+    "navigation_savings_claim": false
+  }
+}

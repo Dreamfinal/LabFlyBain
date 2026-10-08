@@ -1983,3 +1983,44 @@ Protocol V1 freeze, S20 or A5 retuning is authorized.
 
 Read experiments/LAB-002-social-news-radar/S10_REVIEW_D109.md and
 journal/2026-10-08-d109-rex-d108-review.md.
+
+
+## D-110 — Stage-1 Attention Selection design proposal, execution closed (2026-10-09)
+
+Owner-authorized D109 follow-on design delivered on accepted base
+b1b89c6793244ca9e1968572f8a238ec4610941a. Remain LAB-002 S10 / LAB_READY /
+UNFROZEN; A5 S99 unchanged. This is a proposal pending independent Rex/GPT
+and owner decisions, not protocol acceptance or Stage-1 execution approval.
+
+Propose one-platform MIXED-BSKY-AUTHOR24: publisher, professional, official
+and general-community lanes selected from pinned identity directories before
+feed content/labels. Reuters is one publisher slot, not the social universe.
+The same getAuthorFeed method can serve a roster; D108's Reuters allowlist and
+one-body mechanics remain unchanged and require later roster revalidation.
+
+Stage1 actions are SKIP/ROUTE on identical causal tape rows; no counterfactual
+OPEN/EXPAND/NEXT/BACK. Shared sparse evidence has no semantic oracle. Strong
+Code gets lexical/source/temporal learning under equal bounds. Hidden human
+News Value reference covers singles, independent event/phase story IDs,
+prefix-only earliest ROUTE, uncertainty sensitivity and blind adjudication.
+LLM consumes only ROUTE queues. Gross repeated burdens and common-cache net
+dispatch/input-token accounting prevent reference-ID dedup savings.
+
+Proposed future dev7d / embargo7d / locked28d, equal route fraction.35 and
+95% recall lower bound /50% savings (70% pilot-worthy) remain owner-review
+proposals. The one Fly comparative path requires10pp workload improvement,
+1pp recall noninferiority and resource/latency limits; power planning needs
+1,600 effective ROUTE stories, not merely the300 estimation floor. Underpower
+never opens replacement/extension or Stage2. No historic gates are lowered.
+
+Unresolved: roster/remit/coverage, rights/deletion and sustained $0 public
+access/rate, authorized metadata/mechanics prerequisites, judge-hours/power,
+budgets, exact Code/Fly/schema/encoder/tokenizer pins, independent acceptance.
+If existing Bluesky frame cannot qualify, return owner source/method/$0 choices
+without substitution. No capture, labels, implementation/tuning, benchmark,
+locked evaluation, Stage2, multi-source adapter, freeze/S20 or A5 work.
+
+Exact next: independent Rex/GPT review pushed D110 SHA/report/proposal/plan/
+journal/checkpoint; only afterward seek separate metadata-only prerequisite
+authorization. See experiments/LAB-002-social-news-radar/S10_STAGE1_PROTOCOL_DESIGN_D110.md
+and STAGE1_ATTENTION_PROTOCOL_D110.md under that experiment.

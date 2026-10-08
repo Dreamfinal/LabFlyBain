@@ -5,87 +5,79 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: UNFROZEN_S10
 state_id: S10
 state: LAB_READY
-status: d109_d108_mechanics_accepted_stage1_design_only
-last_updated: 2026-10-08
+status: d110_stage1_design_delivered_independent_review_pending
+last_updated: 2026-10-09
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 ---
 
 # Current state
 
-**LAB-002 S10 / LAB_READY / UNFROZEN. A5 remains S99 archived; do not retune.**
+**LAB-002 S10 / LAB_READY / UNFROZEN. A5 S99 archived, immutable.**
 
-D-109 independently ACCEPTS D-108 as bounded Stage-0 HTTP mechanics evidence.
-Fresh replay/test/pin checks passed, but the fixed Reuters author feed is not
-yet a business-valid mixed social discovery reference, and the tape replays
-only one recorded action path (no alternate OPEN/thread branches).
+D109 independently accepts D108 as bounded Stage 0 HTTP mechanics only.
+D110 delivers Stage 1 design only, pending Rex/GPT and owner review.
+**No Stage 1 execution, semantic labels, Code/Fly implementation/calibration,
+locked evaluation, Stage 2, multi-source adapter, Protocol freeze or S20 approval.**
 
-**Next: D-110 Stage-1 protocol DESIGN only, still in S10.** No Code/Fly
-implementation, calibration, reference labeling, locked execution, Protocol
-freeze, S20 or Stage-2 active navigation is authorized by D-109.
+## Complete
 
-D107 Browser Scout remains the strategy: social surface -> deterministic browser/
-HTTP body -> causal bounded BrowserObservation -> Code/Fly attention/navigation
-policy -> logical BrowserAction -> ROUTE only -> LLM/editor. D103 no-oracle boundary
-remains binding. D102–D106 historical evidence is preserved; exact historical 48h
-archive is no longer the critical path. Strong Code and equal contestant budgets
-remain mandatory. Stage 2/3 only follow earned continuation; no pixel/mouse learning.
+- D110 report, protocol proposal, machine-readable plan, evidence, journal and
+  checkpoint on accepted base b1b89c6793244ca9e1968572f8a238ec4610941a.
+- Proposes mixed 24-author Bluesky news/professional/official/community frame,
+  precontent identity selection, identical causal tape and SKIP/ROUTE only.
+- Defines independent human blind News Value reference/story IDs including
+  singles, earliest causal ROUTE, equal bounds, strong sparse/temporal Code,
+  gross/net duplicate workload, prospective split, power and continue/kill rules.
+- Current official source research supports same-method roster feasibility in
+  principle. D108 capture is Reuters-allowlisted and requires later revalidation.
+- Design/document integrity checks only; no Stage 1 result or experiment readiness.
 
-## D108 bounded mechanics evidence (accepted by D109)
+## Unresolved gates
 
-Reviewed exactly three platforms: Bluesky, X, Reddit. Selected one predeclared
-production-relevant publisher lane: public Bluesky Reuters author feed, domain-DNS
-and profile-metadata bound to did:plc:jbvnehrrdqoulco4rf5gxg5r (reuters.com).
-No credentials, signup, payment, trial/credit, bypass or source substitution.
+G1 owner/editor directories/remit/24-DID roster; G2 rights/retention/deletion,
+$0 sustained rate/storage/coverage; G3 separately authorized metadata/synthetic
+roster mechanics; G4 reference judge-hours, supply/power, budgets/split approval;
+G5 Code grid/Fly circuit/mapping/schema/encoder/prompt/tokenizer pins; G6 Rex/GPT
+design acceptance then separate readiness/freeze and lifecycle approvals.
 
-Added preliminary d108-http-v0.1 observation/action schemas and equal budgets;
-tiny HTTP mechanics body, fixed position-based script, append-only first-observed
-tape with raw response/receipt pins, error boundaries and deterministic replay.
-ROUTE writes a local queue only. No LLM reads social content before ROUTE.
+Proposed 7d dev /7d embargo /28d locked duration and numerical gates are not
+frozen.300 ROUTE stories is an estimation floor, not Fly-comparison power.
+Planning>=1,600 effective ROUTE stories (3,200 at assumed design effect2) is
+unverified. Underpower cannot change the locked interval after outcomes.
+No commercial republication license or public-AppView numeric quota is inferred.
+If Bluesky cannot qualify, owner must decide scope/source/method/$0 explicitly.
 
-One bounded capture: 4 HTTP 200 requests, 8 observations, 7 actions, 20 stable IDs,
-22 acquired presentations; no errors/retries. Wall 2.878327s, CPU 0.15625s,
-peak working set 40,390,656B; 53,704 raw bytes / 60,102 tape bytes. Two fresh offline
-replays byte/hash-identical; transport-forbidden causal/BACK/pin audit PASS.
-13 mechanics tests and 89 existing social-radar tests PASS. Internal technical
-review corrections completed before capture; not Rex/GPT approval.
+## Preserved evidence and limits
 
-## Not complete / blockers and limits
-
-- No semantic labels, Code/Fly implementation/tuning, benchmark or locked data.
-- No Protocol freeze or S20 transition; preliminary budgets remain proposals.
-- Provider completeness, inter-request changes, sustained health and useful story
-  supply/recall are unknown. Thread expansion returned root only: live nonempty
-  reply extraction unproved. This is an HTTP window, not rendered UI evidence.
-- Tape replays one recorded path; branchable Stage 2 fairness remains open.
-- Reuters publisher feed is a narrow lane, not proof of broad social discovery.
-- X API paid reads need an explicit owner cost/access decision if production
-  requires X. Reddit commercial entitlement is unresolved. $0 remains binding.
-- Raw content is external only; commercial republication rights not established.
+D107 browser/body vs attention-policy vs downstream LLM strategy and D103
+no-oracle rule remain binding. D102-D106 negative history is preserved.
+D108: 4 HTTP200 requests,8 observations,7 actions,20 IDs,22 presentations;
+2.878327s loop wall,0.15625s CPU,40,390,656B peak process working set.
+D109 independently reproduced recorded-path replay and 13 mechanics/89 radar
+tests; these are inherited evidence, not fresh D110 benchmark results.
+Reuters feed is not mixed social discovery. Recorded tape is not branchable;
+root-only expansion, provider completeness/sustained health/story supply and
+commercial rights remain unproved. Raw social bodies stay outside Git.
 
 ## Exact next action
 
-Stay S10 / UNFROZEN. Run D-110 Stage-1 protocol-design only:
+**Independent Rex/GPT review of pushed D110 SHA/report/proposal/plan/journal/
+checkpoint, while staying S10 UNFROZEN.** Review G1-G6 and numerical proposals.
+After accepted design, owner may authorize a separately declared metadata-only
+roster/rights/supply-mechanics prerequisite block, no labels/controllers.
+Do not acquire new semantic data, freeze V1, transition S20 or run Stage 1 here.
+Preserve sequential S20->S30->S40->S50->S60->S70->S80->S90 requirements.
 
-1. Declare a business-valid mixed social discovery frame beyond the narrow
-   Reuters author feed, without silently switching platform or selecting on
-   semantic ROUTE labels/contestant outputs.
-2. Define identical causal exposure tapes and strictly replayable Stage-1
-   SKIP/ROUTE attention choices. No alternate OPEN/EXPAND/NEXT counterfactual
-   claims until a branchable environment is independently proven.
-3. Define eligibility, independent story/reference units including singles,
-   hidden News Value rubric, judgment scope and prospective dev/locked splits.
-4. Propose equal Code/Fly action/attention limits, workload denominators,
-   downstream payload/tokenizer, numerical continue/kill and underpower gates.
-5. Record source rights/rate/supply limitations and return for owner/independent
-   protocol readiness review.
+## Required next startup
 
-Do not run capture for a new semantic experiment, open labels, implement/tune
-Code or Fly, benchmark, open locked data, freeze Protocol V1, enter S20,
-expand multiple source adapters, begin Stage 2 or retune A5.
-
-## Required next startup evidence
-
+- experiments/LAB-002-social-news-radar/S10_STAGE1_PROTOCOL_DESIGN_D110.md
+- experiments/LAB-002-social-news-radar/STAGE1_ATTENTION_PROTOCOL_D110.md
+- experiments/LAB-002-social-news-radar/stage1-attention-plan-d110.json
+- journal/2026-10-09-d110-stage1-protocol-design.md
+- experiments/LAB-002-social-news-radar/manifests/d110-stage1-protocol/checkpoint.json
+- experiments/LAB-002-social-news-radar/manifests/d110-stage1-protocol/verification.json
+- experiments/LAB-002-social-news-radar/manifests/d110-stage1-protocol/evidence.json
 - experiments/LAB-002-social-news-radar/S10_REVIEW_D109.md
 - journal/2026-10-08-d109-rex-d108-review.md
 - experiments/LAB-002-social-news-radar/manifests/d109-rex-review/checkpoint.json
@@ -93,17 +85,17 @@ expand multiple source adapters, begin Stage 2 or retune A5.
 - experiments/LAB-002-social-news-radar/browser-environment-plan-d108.json
 - experiments/LAB-002-social-news-radar/browser-observation-d108.schema.json
 - experiments/LAB-002-social-news-radar/browser-action-d108.schema.json
-- journal/2026-10-07-d108-browser-environment-feasibility.md
 - experiments/LAB-002-social-news-radar/manifests/d108-browser-environment/checkpoint.json
 - experiments/LAB-002-social-news-radar/manifests/d108-browser-environment/source-catalog.json
 - experiments/LAB-002-social-news-radar/manifests/d108-browser-environment/external-catalog.json
+- journal/2026-10-07-d108-browser-environment-feasibility.md
 - experiments/LAB-002-social-news-radar/S10_BROWSER_SCOUT_REPLAN_D107.md
 - experiments/LAB-002-social-news-radar/browser-scout-plan-d107.json
-- experiments/LAB-002-social-news-radar/PROTOCOL_V1_DRAFT.md
-- experiments/LAB-002-social-news-radar/protocol-v1-draft.json
 - journal/2026-10-07-d107-browser-scout-replan.md
 - experiments/LAB-002-social-news-radar/manifests/d107-browser-scout-replan/checkpoint.json
+- experiments/LAB-002-social-news-radar/PROTOCOL_V1_DRAFT.md
+- experiments/LAB-002-social-news-radar/protocol-v1-draft.json
 - experiments/LAB-002-social-news-radar/S10_CONTRACT_SOURCE_RESOLUTION_D106.md
 
-Original unrelated untracked docs/, translations/, third_party/ and
-journal/2026-10-06-s40-b5-technical-vr-smoke.md remain preserved/excluded.
+Original checkout's unrelated untracked docs/,translations/,third_party/ and
+VR-smoke journal preserved/excluded. D110 uses a separate clone under chat work/.
