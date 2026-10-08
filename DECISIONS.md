@@ -2155,3 +2155,38 @@ Protocol: S10 static C-grade SKIP/ROUTE Protocol V0 is proposed for independent 
 Evidence: `experiments/LAB-002-social-news-radar/S10_RETROSPECTIVE_FEASIBILITY_D113.md`; `experiments/LAB-002-social-news-radar/S10_SCREENING_PROTOCOL_V0_D113.md`; `experiments/LAB-002-social-news-radar/manifests/d113-retrospective-feasibility/evidence.json`; journal `journal/2026-10-09-d113-retrospective-feasibility.md`.
 
 Next: Commit/push and submit D113 artifacts for independent Rex/GPT review. Owner may then stop or specifically authorize renewed S10 source-rights/sampling work. No S20 until separate protocol freeze acceptance.
+## D-114 — Independent D113 NO_GO review; separate development engineering from blind claims (2026-10-09)
+
+Independent Rex/GPT review ACCEPTS D113 as a valid NO_GO for S20 and formal
+blind retrospective evaluation. Existing contemporaneous D099/D100 tapes are
+development/history only; D108 is narrow mechanics data; C-grade public
+archives have unresolved rights, provenance and no witnessed causal history.
+No previous experimental claim or source license is retroactively upgraded.
+
+D101's zero PRIMARY ROUTE finding applies to its frozen two-issuer author
+frame, not the entire residual social corpus. An absence of eligible primary
+author posts is not proof the complete stream contains zero newsworthy items.
+Unreviewed raw rows may be suitable for scoped development engineering, but
+they are not automatically independent locked material.
+
+D113's proposed whole-brain LIF reset every post is a STATIC text selector,
+not a direct test of D107's stateful temporal habituation/re-novelty or browser
+navigation hypothesis. The proposed text-to-neuron mapping and FlyWire
+commercial rights remain unresolved. Do not treat static Code dominance as
+a universal Fly or active-navigation loss.
+
+**Decision:** keep LAB-002 S10 / LAB_READY / UNFROZEN, A5 S99. D113's Protocol
+V0 remains a draft and is NOT accepted for freeze. D114 authorizes no new
+acquisition/labels/runtime tuning/benchmark, S20 or A5 changes.
+
+Recommended D115 only after a separate scoped authorization: a bounded
+development-only engineering/conformance smoke over previously retained A-grade
+first-observed data, subject to internal-use/deletion and Fly source license
+checks. Prove causal stateful sensory input, Code/Fly equivalent observations,
+budgeted SKIP/ROUTE, deterministic replay, resources and trace diagnostics
+without editorial-reference or advantage claims. State resets between episodes,
+not between posts. If it cannot proceed lawfully, return one specific owner
+choice; do not retry archive archaeology or default to 42-day capture.
+
+Read experiments/LAB-002-social-news-radar/S10_REVIEW_D114.md and
+journal/2026-10-09-d114-rex-d113-review.md.

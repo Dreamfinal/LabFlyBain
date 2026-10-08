@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: UNFROZEN_S10
 state_id: S10
 state: LAB_READY
-status: d112_backtest_first_screening_replan_unfrozen
+status: d114_d113_no_go_accepted_dev_engineering_option_pending
 last_updated: 2026-10-09
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -15,7 +15,20 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 **LAB-002 S10 / LAB_READY / UNFROZEN. A5 remains S99 archived.**
 
-## Active decision: D-112 — Backtest-first fast screening
+**Latest: D114 accepts D113 NO_GO for formal S20/blind benchmarking.**
+D113 does NOT demonstrate that Fly cannot be tested in a controlled
+development engineering probe. Existing witnessed D099/D100 data remain
+potentially useful for DEV-only causal mechanics under qualified internal-use,
+deletion and Fly-source rights. Previous primary issuer ROUTE=0 is not a claim
+that all residual traffic contains no news.
+
+D113's static reset-every-post whole-brain proposal is not an accepted test
+of Fly's stateful temporal/browser attention potential. D114 recommends a
+separately authorized small D115 DEV-only causal engineering smoke, with no
+semantic reference, tuning, comparative winner, S20 or locked claims.
+See D114 review and journal before acting.
+
+## Prior active decision: D-112 — Backtest-first fast screening
 
 Owner directs a small retrospective social-evidence POC **before** any large
 prospective browser/newsroom capture.
@@ -65,7 +78,7 @@ Candidate bounded POC: around 500–2,000 naturally sampled presentations,
 figures**, not observed counts or powered certification. Missing supply means
 INCONCLUSIVE / NO_GO, not selective window replacement.
 
-## Exact next action: D-113
+## Superseded historical next action: D-113
 
 Stay S10 / UNFROZEN. Codex takes one bounded historical-data feasibility block:
 
@@ -133,3 +146,24 @@ Read `experiments/LAB-002-social-news-radar/S10_RETROSPECTIVE_FEASIBILITY_D113.m
 `experiments/LAB-002-social-news-radar/manifests/d113-retrospective-feasibility/evidence.json`,
 `experiments/LAB-002-social-news-radar/manifests/d113-retrospective-feasibility/checkpoint.json`,
 and `journal/2026-10-09-d113-retrospective-feasibility.md`.
+
+## Latest next action: D114 review of D113; proposed D115 dev mechanics
+
+**Formal retrospective backtest remains NO_GO** until source, rights,
+independent holdout, reference and freeze gates are satisfied.
+
+For the next separate owner-authorized work block, prefer the existing
+D099/D100 witnessed raw DEV tape instead of searching further archives.
+Run a small, time-bounded engineering/conformance diagnostic ONLY after
+confirming permissible internal processing and Fly mechanism provenance.
+
+It should prove shared causal observations, stateful temporal Fly mapping,
+strong bounded Code interface, equal budget/action semantics, deterministic
+replay and resource accounting. No hidden News Value evaluation, benchmark
+quality/advantage claim, locked data, Code/Fly calibration, S20 or A5 retune.
+If existing raw evidence or an authorized Fly mechanism cannot be used, stop
+and return a single concrete owner permission/source choice.
+
+- experiments/LAB-002-social-news-radar/S10_REVIEW_D114.md
+- experiments/LAB-002-social-news-radar/manifests/d114-rex-review/checkpoint.json
+- journal/2026-10-09-d114-rex-d113-review.md

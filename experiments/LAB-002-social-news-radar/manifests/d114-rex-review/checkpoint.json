@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-114",
+  "date": "2026-10-09",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "reviewed_commit": "cd53fb8fcd0311b5d1e22e999862d034197ccd43",
+  "base_commit": "9b6caf3bf2ea2722bf5638ee536d18950cf112eb",
+  "state_before": "S10",
+  "state_after": "S10",
+  "state": "LAB_READY",
+  "a5": "S99 unchanged",
+  "verdict": "ACCEPT_D113_NO_GO_FOR_S20;STATIC_V0_NOT_A_TEMPORAL_FLY_TEST",
+  "protocol_frozen": false,
+  "s20_opened": false,
+  "labels_opened": false,
+  "benchmark_started": false,
+  "code_fly_started": false,
+  "locked_evaluation_started": false,
+  "runtime_code_changed": false,
+  "evidence": {
+    "d113_repo_pins": "6/6 PASS",
+    "d113_diff_scope": "DOCUMENTATION_ONLY",
+    "fresh_mechanics_tests": "13/13 PASS",
+    "fresh_radar_tests": "89/89 PASS",
+    "core_warning": "zero PRIMARY ROUTE != zero ROUTE in broader stream",
+    "static_warning": "whole-brain LIF reset each post does not test temporal habituation or navigation",
+    "dataset_license_status": "UNRESOLVED; no rights grant inferred",
+    "temporal_inference": "grade C permits static triage only, not early detection"
+  },
+  "next_action": "SEPARATELY authorized D115 S10 dev-only engineering smoke on eligible D099/D100 A-grade retained source, following internal-use and Fly-license checks. No quality/advantage claims, no source search expansion.",
+  "forbidden": [
+    "new social source/data acquisition",
+    "hidden reference labels",
+    "Code/Fly calibration or formal benchmark",
+    "locked data",
+    "Protocol freeze or S20",
+    "A5 retune",
+    "42day prospective default"
+  ],
+  "artifact_pins": [
+    {
+      "path": ".gitattributes",
+      "bytes": 5633,
+      "sha256": "2912a6a8903eaab9f3f455b248c543aa0b968371d1d48deba81d3fc9c804c5da"
+    },
+    {
+      "path": "DECISIONS.md",
+      "bytes": 227366,
+      "sha256": "9cbafb2dad1a19ffaf45e49d1fdb04e6754b2c636b37c001d109285a886a5fa9"
+    },
+    {
+      "path": "current_state.md",
+      "bytes": 9157,
+      "sha256": "87f25c61246b32a2951ed8b007e6f8b63c8fa83652ebf3973e7d408d388d7223"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/S10_REVIEW_D114.md",
+      "bytes": 6159,
+      "sha256": "9a9df9d6efa20b1c614a451cebc43a80ddee98ee516a42b94a6bc62534c30d97"
+    },
+    {
+      "path": "journal/2026-10-09-d114-rex-d113-review.md",
+      "bytes": 2160,
+      "sha256": "a988cbfba1cb3fe9cd0cd14b6da682df596c59d954c1d2abebe81ec2b9fae309"
+    }
+  ]
+}

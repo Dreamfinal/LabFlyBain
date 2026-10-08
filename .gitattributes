@@ -96,3 +96,7 @@ journal/2026-10-09-d112-backtest-first-replan.md -text
 # D112 pins stabilize previously unspecified planning file checkout bytes.
 ROADMAP.md -text
 LAB_CHARTER.md -text
+
+experiments/LAB-002-social-news-radar/S10_REVIEW_D114.md -text
+experiments/LAB-002-social-news-radar/manifests/d114-rex-review/* -text
+journal/2026-10-09-d114-rex-d113-review.md -text
