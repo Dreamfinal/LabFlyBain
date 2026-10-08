@@ -5,8 +5,8 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: UNFROZEN_S10
 state_id: S10
 state: LAB_READY
-status: d108_browser_environment_mechanics_complete_review_pending
-last_updated: 2026-10-07
+status: d109_d108_mechanics_accepted_stage1_design_only
+last_updated: 2026-10-08
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 ---
@@ -15,6 +15,15 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 **LAB-002 S10 / LAB_READY / UNFROZEN. A5 remains S99 archived; do not retune.**
 
+D-109 independently ACCEPTS D-108 as bounded Stage-0 HTTP mechanics evidence.
+Fresh replay/test/pin checks passed, but the fixed Reuters author feed is not
+yet a business-valid mixed social discovery reference, and the tape replays
+only one recorded action path (no alternate OPEN/thread branches).
+
+**Next: D-110 Stage-1 protocol DESIGN only, still in S10.** No Code/Fly
+implementation, calibration, reference labeling, locked execution, Protocol
+freeze, S20 or Stage-2 active navigation is authorized by D-109.
+
 D107 Browser Scout remains the strategy: social surface -> deterministic browser/
 HTTP body -> causal bounded BrowserObservation -> Code/Fly attention/navigation
 policy -> logical BrowserAction -> ROUTE only -> LLM/editor. D103 no-oracle boundary
@@ -22,7 +31,7 @@ remains binding. D102–D106 historical evidence is preserved; exact historical 
 archive is no longer the critical path. Strong Code and equal contestant budgets
 remain mandatory. Stage 2/3 only follow earned continuation; no pixel/mouse learning.
 
-## D108 complete
+## D108 bounded mechanics evidence (accepted by D109)
 
 Reviewed exactly three platforms: Bluesky, X, Reddit. Selected one predeclared
 production-relevant publisher lane: public Bluesky Reuters author feed, domain-DNS
@@ -56,15 +65,30 @@ review corrections completed before capture; not Rex/GPT approval.
 
 ## Exact next action
 
-Stop D108 acquisition. Send this committed checkpoint for fresh independent
-Rex/GPT review before Stage 1/controller calibration. If accepted, authorize a
-separate S10 Stage 1 protocol-design block with business-valid mixed discovery
-frame/supply, identical causal recorded observations, shared cheap preprocessing,
-reference/dev-locked rules and equal budgets. Follow state/protocol gates before
-calibration. No automatic Stage 2, multi-source, freeze, S20 or A5 work.
+Stay S10 / UNFROZEN. Run D-110 Stage-1 protocol-design only:
+
+1. Declare a business-valid mixed social discovery frame beyond the narrow
+   Reuters author feed, without silently switching platform or selecting on
+   semantic ROUTE labels/contestant outputs.
+2. Define identical causal exposure tapes and strictly replayable Stage-1
+   SKIP/ROUTE attention choices. No alternate OPEN/EXPAND/NEXT counterfactual
+   claims until a branchable environment is independently proven.
+3. Define eligibility, independent story/reference units including singles,
+   hidden News Value rubric, judgment scope and prospective dev/locked splits.
+4. Propose equal Code/Fly action/attention limits, workload denominators,
+   downstream payload/tokenizer, numerical continue/kill and underpower gates.
+5. Record source rights/rate/supply limitations and return for owner/independent
+   protocol readiness review.
+
+Do not run capture for a new semantic experiment, open labels, implement/tune
+Code or Fly, benchmark, open locked data, freeze Protocol V1, enter S20,
+expand multiple source adapters, begin Stage 2 or retune A5.
 
 ## Required next startup evidence
 
+- experiments/LAB-002-social-news-radar/S10_REVIEW_D109.md
+- journal/2026-10-08-d109-rex-d108-review.md
+- experiments/LAB-002-social-news-radar/manifests/d109-rex-review/checkpoint.json
 - experiments/LAB-002-social-news-radar/S10_BROWSER_ENVIRONMENT_FEASIBILITY_D108.md
 - experiments/LAB-002-social-news-radar/browser-environment-plan-d108.json
 - experiments/LAB-002-social-news-radar/browser-observation-d108.schema.json

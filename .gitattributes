@@ -74,3 +74,7 @@ experiments/LAB-002-social-news-radar/*D108* -text
 experiments/LAB-002-social-news-radar/manifests/d108-browser-environment/* -text
 tests/browser_scout_d108/* -text
 journal/2026-10-07-d108-browser-environment-feasibility.md -text
+
+experiments/LAB-002-social-news-radar/S10_REVIEW_D109.md -text
+experiments/LAB-002-social-news-radar/manifests/d109-rex-review/* -text
+journal/2026-10-08-d109-rex-d108-review.md -text

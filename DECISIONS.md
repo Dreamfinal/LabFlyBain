@@ -1941,3 +1941,45 @@ next authorize a separate S10 Stage 1 protocol-design/supply/fairness block.
 Read experiments/LAB-002-social-news-radar/S10_BROWSER_ENVIRONMENT_FEASIBILITY_D108.md,
 browser-environment-plan-d108.json, manifests/d108-browser-environment/checkpoint.json,
 and journal/2026-10-07-d108-browser-environment-feasibility.md.
+
+## D-109 — Accept bounded D-108 Stage-0 mechanics; Stage-1 design only (2026-10-08)
+
+Independent Rex/GPT review of D-108 commit
+b3f432c459c28460f5486d754788b5f0b4cb5d57 verifies a limited HTTP
+browser-body mechanics proof for the predeclared public Bluesky Reuters
+author feed.
+
+Fresh offline replay reproduces 8 observations, 8 tape events, exact
+observation/tape/chain hashes and zero replay network requests. The 13 new
+mechanics tests and 89 existing social radar tests pass. Repository pins
+13/13 and external artifact pins 52/52 pass independent size/hash checks.
+Four request receipts match the recorded tape; causal receive ordering,
+first-observed clocks and cached BACK snapshots pass.
+
+D-108's corrected source catalog X-document hash matches retained bytes while
+the original erroneous hash does not. The source correction remains explicitly
+disclosed; it does not affect Reuters capture/tape integrity.
+
+**Decision:** accept D-108 as Stage-0 HTTP mechanics evidence only; remain
+LAB-002 S10 / LAB_READY / UNFROZEN and A5 S99.
+The bounded script is neither a rendered browser/DOM attestation nor a
+branchable counterfactual environment. The thread response contained only
+the root, sustained coverage and real editorial supply remain unknown, and
+the publisher-only Reuters feed is not a representative mixed social
+discovery frame for scientific newsworthiness evaluation.
+
+D-109 authorizes a separate D-110 **S10 Stage-1 protocol-design** block only.
+D-110 must define a business-valid, predeclared mixed observation/reference
+frame; equivalent causal input exposure to Code/Fly; replayable Stage-1
+SKIP/ROUTE action scope, without treating recorded OPEN/EXPAND branches as
+counterfactual; hidden labels/reference story IDs including singletons;
+prospective dev/locked separation, equal budgets, workload accounting,
+continue/kill and underpower gates.
+
+The D-103 no-oracle boundary remains binding. No LLM/semantic score before
+ROUTE, no Code/Fly implementation or tuning, no semantic labels/benchmark,
+no locked execution, Stage-2 branching, multi-source implementation,
+Protocol V1 freeze, S20 or A5 retuning is authorized.
+
+Read experiments/LAB-002-social-news-radar/S10_REVIEW_D109.md and
+journal/2026-10-08-d109-rex-d108-review.md.

@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-109",
+  "date": "2026-10-08",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "reviewed_commit": "b3f432c459c28460f5486d754788b5f0b4cb5d57",
+  "reviewed_base": "26f2ee4327b4713b7f0296d91fc9429cc87fb908",
+  "state_before": "S10",
+  "state_after": "S10",
+  "state": "LAB_READY",
+  "a5": "S99 unchanged",
+  "verdict": "ACCEPT_BOUNDED_D108_STAGE0_MECHANICS_ONLY",
+  "next_decision_id": "D-110",
+  "next_scope": "S10 Stage-1 protocol design only",
+  "protocol_frozen": false,
+  "s20_opened": false,
+  "code_fly_started": false,
+  "labels_opened": false,
+  "locked_evaluation_started": false,
+  "runtime_code_changed": false,
+  "d108_mechanics_code_changed": false,
+  "replay": {
+    "observations": 8,
+    "events": 8,
+    "network_requests": 0,
+    "status": "PASS",
+    "observations_sha256": "b84b5fee17d420fa22ad1b24c5ab4e0ccefa2b685d9174a797794141e29d467b",
+    "final_chain_sha256": "18fb299982db5766b10937fbf9335e22b7f5868c3fca90d5d380c01c92efabfc",
+    "tape_sha256": "dbc25d786d9f7535ce83ab1f8cdbf68730e121d9c636213cf969f6dce75f7227"
+  },
+  "verification": {
+    "mechanics_unittest_pass": 13,
+    "social_radar_unittest_pass": 89,
+    "d108_repository_pins": "13/13 PASS",
+    "d108_external_pins": "52/52 PASS",
+    "request_tape_receipt_equivalence": "4/4 PASS",
+    "causal_prefix_clock_audit": "PASS",
+    "cached_back_snapshot_audit": "PASS",
+    "source_catalog_original_x_hash": "KNOWN_MISMATCH",
+    "source_catalog_corrected_x_hash": "MATCH_RETAINED_BYTES",
+    "code_fly_tuning": "NOT_RUN"
+  },
+  "limits": [
+    "HTTP AppView author-feed proof, not rendered browser/DOM",
+    "Reuters publisher-only lane, no mixed social discovery reference",
+    "fixed recorded action path, not branchable counterfactual world",
+    "thread root only, no nonempty reply expansion evidence",
+    "no sustained coverage/source-global completeness or useful story supply",
+    "no commercial republication entitlement inferred",
+    "stage0 resource values do not prove production cost or Fly advantage"
+  ],
+  "d110_must_define": [
+    "business-valid predeclared mixed discovery frame",
+    "identical causal observations for strong Code and Fly",
+    "replayable SKIP/ROUTE attention actions; no unsupported alternate OPEN branches",
+    "hidden News Value reference and story identity including singletons",
+    "development/locked split and frozen exposure/sampling protocol",
+    "equal budgets, workload denominators and downstream payload/tokenizer",
+    "continue/kill and underpower rules",
+    "source rights/rate/coverage limitations"
+  ],
+  "d110_non_goals": [
+    "semantic labeling or judging",
+    "Code/Fly implementation or tuning",
+    "benchmark",
+    "new locked evaluation",
+    "active-navigation Stage 2",
+    "multi-source adapter implementation",
+    "Protocol V1 freeze",
+    "S20 transition",
+    "A5 retuning"
+  ],
+  "artifact_pins": [
+    {
+      "path": ".gitattributes",
+      "bytes": 4573,
+      "sha256": "40eab497a5f4a6c676f9ced9f6c3ba809e59d5efb78bcf1a38f3bad3ad9037c0"
+    },
+    {
+      "path": "DECISIONS.md",
+      "bytes": 213604,
+      "sha256": "e366b7c0062abebffe410d81f9c472dc93f62acf2fb2eb5c99434391318e1488"
+    },
+    {
+      "path": "current_state.md",
+      "bytes": 6071,
+      "sha256": "af5ec6194d7b9ac15440a1a481d9d6983efedf4dbe6e60090fedecfdd0e92785"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/S10_REVIEW_D109.md",
+      "bytes": 6962,
+      "sha256": "596fa6147245917dacf28ab4385bde1b365f8093365f02cbd3e5ba2f1aa52045"
+    },
+    {
+      "path": "journal/2026-10-08-d109-rex-d108-review.md",
+      "bytes": 3059,
+      "sha256": "8b403356ace7f4096c157cefbfae487269b86276f3352d7c5e27b30a88420642"
+    }
+  ]
+}
