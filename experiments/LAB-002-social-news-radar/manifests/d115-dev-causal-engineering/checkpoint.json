@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-115",
+  "date": "2026-10-09",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "base_commit": "daf2b2ab81f3bb90db3485bc6b639196d415c052",
+  "state_before": "S10",
+  "state_after": "S10",
+  "state": "LAB_READY",
+  "active_protocol": "UNFROZEN_S10",
+  "a5": "S99 archived unchanged",
+  "verdict": "NO_GO_RIGHTS_GATE_BEFORE_RAW_CONTENT",
+  "report": "experiments/LAB-002-social-news-radar/S10_D115_RIGHTS_GATE_NO_GO.md",
+  "evidence": "experiments/LAB-002-social-news-radar/manifests/d115-dev-causal-engineering/evidence.json",
+  "journal": "journal/2026-10-09-d115-dev-causal-engineering-smoke.md",
+  "raw_post_content_opened": false,
+  "code_or_fly_policy_implemented": false,
+  "tests_added_or_run": false,
+  "protocol_frozen": false,
+  "s20_opened": false,
+  "owner_or_independent_review": "PENDING",
+  "artifact_pins": [
+    {
+      "path": "DECISIONS.md",
+      "bytes": 228836,
+      "sha256": "90dfd83fbd6b550a8c8b115fcd66df0522b16714e1d56449ac57720be1583480"
+    },
+    {
+      "path": "current_state.md",
+      "bytes": 10315,
+      "sha256": "7d67e9b1ad5b914fb8a3a97e48d578e23fcf1015051ad483c458c9d8cf95ddbd"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/S10_D115_RIGHTS_GATE_NO_GO.md",
+      "bytes": 4959,
+      "sha256": "fb4a31b9cb95310a1f8289b42485e589c852673b50338a33026c7afbd13419b5"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/manifests/d115-dev-causal-engineering/evidence.json",
+      "bytes": 2544,
+      "sha256": "fdcdf5a0018a6a4d857d154517697a44369c74217e86e7961e4691a935b6881b"
+    },
+    {
+      "path": "journal/2026-10-09-d115-dev-causal-engineering-smoke.md",
+      "bytes": 2792,
+      "sha256": "8469d47fa435dbc3d693ad438b86ac443896f783674f1847aba4f2e3cbd9342b"
+    }
+  ]
+}

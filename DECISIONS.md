@@ -2190,3 +2190,27 @@ choice; do not retry archive archaeology or default to 42-day capture.
 
 Read experiments/LAB-002-social-news-radar/S10_REVIEW_D114.md and
 journal/2026-10-09-d114-rex-d113-review.md.
+
+## D-115 — Stop before D099/D100 content access at rights gate (2026-10-09)
+
+**Decision:** Keep LAB-002 at S10 / LAB_READY / UNFROZEN and A5 at S99 archived.
+Do not open D099/D100 raw post content or implement/run the D115 causal
+engineering smoke until project-specific internal processing rights and a
+workable retention/deletion procedure are documented. Do not use FlyWire v783
+under the currently documented non-commercial license for this commercial
+newsroom project. A separately authored Fly-inspired mechanism with no
+connectome/source dependency may be proposed after the data gate is cleared.
+
+**Reason:** D113/D114 identify rights as unresolved and explicitly condition
+D115 on internal-use, deletion, and Fly-source qualification. The reviewed
+Bluesky Terms grant a limited content license to Bluesky and acknowledge
+limits on downstream deletion; they do not establish a project-specific
+processing grant. FlyWire's current v783 guidance says CC BY-NC 4.0, and D113
+records CC BY-NC-SA 4.0 in local source documentation. The D115 rights gate
+therefore fails closed before raw post content access. This is not a finding
+that private processing is categorically prohibited and makes no claim about
+Fly capability or news quality.
+
+Evidence: `experiments/LAB-002-social-news-radar/S10_D115_RIGHTS_GATE_NO_GO.md`,
+`experiments/LAB-002-social-news-radar/manifests/d115-dev-causal-engineering/`,
+and `journal/2026-10-09-d115-dev-causal-engineering-smoke.md`.

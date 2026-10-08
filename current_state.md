@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: UNFROZEN_S10
 state_id: S10
 state: LAB_READY
-status: d114_d113_no_go_accepted_dev_engineering_option_pending
+status: d115_rights_gate_no_go
 last_updated: 2026-10-09
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -147,7 +147,28 @@ Read `experiments/LAB-002-social-news-radar/S10_RETROSPECTIVE_FEASIBILITY_D113.m
 `experiments/LAB-002-social-news-radar/manifests/d113-retrospective-feasibility/checkpoint.json`,
 and `journal/2026-10-09-d113-retrospective-feasibility.md`.
 
-## Latest next action: D114 review of D113; proposed D115 dev mechanics
+## Latest checkpoint: D115 rights-gate NO_GO (2026-10-09)
+
+D115 stopped before reading raw post content. Available D099/D100 records do
+not establish project-specific internal processing rights or a workable
+retention/deletion procedure. Current FlyWire v783 guidance is CC BY-NC 4.0;
+D113 local documentation also records CC BY-NC-SA 4.0, neither qualified for
+commercial newsroom use. No raw posts, labels, or hidden references were
+opened; no slice, encoder, policies, replay, tests, or benchmark were created.
+LAB-002 remains S10 / LAB_READY / UNFROZEN; A5 remains S99 archived.
+
+**Next action:** obtain documented internal processing rights and workable
+retention/deletion terms for the retained social data, and qualify an
+independently authored Fly-inspired mechanism or compatible license. Repeat
+the rights gate before opening raw post content. Request independent Rex/GPT
+review of D115. Do not enter S20, search more archives, start capture, or retune
+A5.
+
+See `experiments/LAB-002-social-news-radar/S10_D115_RIGHTS_GATE_NO_GO.md`,
+`experiments/LAB-002-social-news-radar/manifests/d115-dev-causal-engineering/`,
+and `journal/2026-10-09-d115-dev-causal-engineering-smoke.md`.
+
+## Historical next action: D114 review of D113; proposed D115 dev mechanics
 
 **Formal retrospective backtest remains NO_GO** until source, rights,
 independent holdout, reference and freeze gates are satisfied.

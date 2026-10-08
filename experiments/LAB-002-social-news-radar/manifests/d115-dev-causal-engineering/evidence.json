@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-115",
+  "date": "2026-10-09",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "base_commit": "daf2b2ab81f3bb90db3485bc6b639196d415c052",
+  "state_before": "S10",
+  "state_after": "S10",
+  "state": "LAB_READY",
+  "protocol_frozen": false,
+  "s20_opened": false,
+  "a5": "S99 archived unchanged",
+  "verdict": "NO_GO_RIGHTS_GATE_BEFORE_RAW_CONTENT",
+  "stop_gate": "internal processing, retention/deletion, and Fly mechanism license qualification",
+  "raw_post_content_opened": false,
+  "labels_or_hidden_reference_opened": false,
+  "slice_selected": false,
+  "encoder_implemented": false,
+  "code_or_fly_policy_implemented": false,
+  "replay_or_benchmark_run": false,
+  "tests_added_or_run": false,
+  "rights": {
+    "D099_D100_internal_processing": "UNRESOLVED; available record has no project-specific grant or legal clearance",
+    "retention_deletion": "UNRESOLVED; no project-specific retention schedule, intake, SLA, or verified purge/reconciliation procedure found",
+    "Bluesky_terms_observation": "users retain content ownership; stated license is granted to Bluesky for specified purposes; Terms acknowledge limited control over deletion by downstream services",
+    "FlyWire_v783": "current FlyWire guidance states CC BY-NC 4.0; D113 local docs state CC BY-NC-SA 4.0; neither is qualified for commercial newsroom use",
+    "independent_fly_inspired": "possible later with original implementation and no connectome/source dependency; not implemented"
+  },
+  "data_status": {
+    "D099_D100_grade": "A for bounded local witnessed prefixes only",
+    "reuse": "development/background only; previously reviewed/judged; never fresh blind",
+    "post_content_or_supply_assessed": false
+  },
+  "human_reference_feasibility": "NO_GO for D099/D100 under current rights and prior-judgment status; supply not assessed",
+  "claims": [],
+  "next_action": "Remain S10. Obtain documented project-specific internal processing rights and workable retention/deletion procedures; qualify an independently authored Fly-inspired mechanism or compatible license; repeat rights gate before any raw-content access.",
+  "source_urls": [
+    "https://bsky.social/about/support/tos",
+    "https://flywire.ai/guidelines"
+  ],
+  "forbidden_or_not_done": [
+    "raw post content access",
+    "locked data",
+    "semantic labeling",
+    "formal benchmark",
+    "protocol freeze",
+    "S20 transition",
+    "A5 retuning",
+    "archive search expansion",
+    "long prospective capture"
+  ]
+}
