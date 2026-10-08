@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: UNFROZEN_S10
 state_id: S10
 state: LAB_READY
-status: d115_rights_gate_no_go
+status: d117_synthetic_strategy_accepted_freeze_blocked_d118_next
 last_updated: 2026-10-09
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -15,7 +15,32 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 **LAB-002 S10 / LAB_READY / UNFROZEN. A5 remains S99 archived.**
 
-**Prior checkpoint: D114 accepts D113 NO_GO for formal S20/blind benchmarking.**
+**D117 independently ACCEPTS D116 SYNTHETIC-FIRST STRATEGY, not its
+readiness for Protocol freeze or S20.** D116 is documentation only:
+no generated synthetic tape, tests, Code/Fly implementation or benchmark.
+Fresh inherited mechanics and radar regression tests pass 13+89;
+D116 pins pass 9/9. Workstream B real-data rights remain separate.
+
+D118 is one bounded S10 protocol-hardening checkpoint to resolve:
+- F1: remove policy-dependent remaining ROUTE allowance from byte-identical
+  shared observations; use policy-local quota and action-state;
+- F2: exact per-family causal target/decoy sufficiency rules and no-oracle
+  feature-label shortcut controls;
+- F3: explicit strong Code/Fly-inspired equations, resource scopes, action
+  attempt/deny/deliver logs, and tick/event scheduling semantics;
+- F4: explicit falsifiable distinction from archived A5 and sensible
+  uncertainty/inconclusive handling for potentially 112 locked targets
+  if the development target prevalence is reused;
+- F5: synthetic episode/reference mapping to S10 lifecycle gates, seed/split
+  custody, and reproducible no-network conformance fixtures.
+
+**D118 may not start S20, generate locked data, implement/tune
+controllers, claim advantage, open D099/D100 posts or retune A5.**
+After independent review and explicit owner freeze authorization, a
+separate checkpoint may advance S10->S20. D117 report/journal/checkpoint
+are authoritative next startup evidence.
+
+**Historical D114:** previously accepted D113 NO_GO for formal S20/blind benchmarking.
 D113 does NOT demonstrate that Fly cannot be tested in a controlled
 development engineering probe. Existing witnessed D099/D100 data remain
 potentially useful for DEV-only causal mechanics under qualified internal-use,
@@ -232,3 +257,13 @@ See `experiments/LAB-002-social-news-radar/S10_SYNTHETIC_FIRST_REPLAN_D116.md`,
 `experiments/LAB-002-social-news-radar/synthetic-generator-spec-d116.md`,
 `experiments/LAB-002-social-news-radar/rights-dependency-matrix-d116.md`,
 and `journal/2026-10-09-d116-synthetic-first-replan.md`.
+
+## D117 independent review pointers (active)
+
+- experiments/LAB-002-social-news-radar/S10_REVIEW_D117.md
+- journal/2026-10-09-d117-rex-d116-review.md
+- experiments/LAB-002-social-news-radar/manifests/d117-rex-review/checkpoint.json
+
+Next: **D118 S10 protocol-hardening ONLY**. Owner freeze/S20 remain CLOSED.
+Prior D116 "exact next action: independent review" is now fulfilled;
+do not re-run D116 research or treat it as an unreviewed proposal.

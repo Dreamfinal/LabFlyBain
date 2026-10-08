@@ -104,12 +104,15 @@ LAB-002 is the active newsroom-facing experiment after D-093.
 The business problem is simple: social/community streams can produce far more
 activity than an expensive LLM/editor can inspect continuously.
 
-D-107 reframes the desired PRODUCT as a browser-driven scout: cheap Code/Fly
-allocates attention, navigation and ROUTE decisions before LLM reasoning.
-**D-112 changes the FIRST EXPERIMENT to backtest-first screening**: evaluate
-cheap Code vs Fly SKIP/ROUTE on a small reproducible historical social-evidence
-corpus before funding long prospective capture or active browser navigation.
-A snapshot-only backtest cannot establish real-time or navigation performance.
+D-107 establishes the desired PRODUCT: a cheap Code/Fly attention/navigation
+controller for real social browsing, with LLM reasoning only after ROUTE.
+**Current first experiment: D-116 synthetic-first**. Independently authored
+synthetic temporal signals and an original Fly-inspired policy avoid the
+D-115 uncleared social-data/FlyWire rights dependencies. D-117 accepts that
+strategy but requires a tightly scoped D-118 protocol-hardening pass before
+freeze or S20. Synthetic findings cannot certify actual news/browser quality.
+D-112 historical backtest-first was superseded by D-116 after D-113/D-115
+source/rights feasibility failed. Read current_state.md and D-117 review.
 
 North Star:
 

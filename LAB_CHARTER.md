@@ -19,13 +19,15 @@ result is valid.
 
 ## Active scope after D-093
 
-**Current D-112 amendment (2026-10-09):** LAB-002 is still the sole active
-experiment in S10, but its immediate scientific path is a **small
-retrospective backtest-first SKIP/ROUTE screen** before any long prospective
-browser capture. D-107 retains the future browser-scout production target.
-D-103's no-oracle rule and Code/Fly fairness remain binding. The older
-stream-only and 24-author/42-day text below is historical planning, not
-the next-work authority. See current_state.md and D-112 plan.
+**Current D-116/D-117 amendment (2026-10-09):** LAB-002 is still the sole
+active S10 experiment. D-116 selects **synthetic-first temporal-attention
+mechanism screening** using an original generator and independently authored
+Fly-inspired controller. D-117 accepts the strategy but finds the experimental
+protocol NOT READY for freeze; next is a single bounded D-118 correction block.
+D-107 browser scout remains the eventual product goal; D-112 retrospective
+backtest-first and older stream/24-author paths are historical rather than
+immediate work. D-103 no-oracle, strong Code, fair evidence, A5 S99 and all
+S10-S90 state gates remain binding. Read current_state.md and D-117 review.
 
 The sole active canonical experiment is **LAB-002 — Social News Radar** at
 **S10 — LAB_READY**. Its protocol is not frozen yet.

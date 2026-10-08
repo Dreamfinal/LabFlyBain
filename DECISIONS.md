@@ -2259,3 +2259,43 @@ Evidence: `experiments/LAB-002-social-news-radar/S10_SYNTHETIC_FIRST_REPLAN_D116
 `experiments/LAB-002-social-news-radar/rights-dependency-matrix-d116.md`,
 `STATE_MACHINE.md`,
 and `journal/2026-10-09-d116-synthetic-first-replan.md`.
+## D-117 — Accept D116 synthetic strategy; hold Protocol freeze (2026-10-09)
+
+Independent Rex/GPT review of D116 commit
+86afa4d75887fa94d61b57f67028354ccc2f2d4b accepts the
+original synthetic-first temporal-attention Workstream A as a valid
+dependency-free research direction. Workstream B's real-social rights,
+retention/deletion and commercial-use issues remain separate and unresolved.
+No FlyWire topology/code/weights or social raw-data dependency was introduced.
+Synthetic results may support only narrow synthetic mechanism claims.
+
+D116 is NOT a freeze-ready Protocol V0. Identified five mandatory corrections:
+F1 shared encoder contains remaining ROUTE allowance even though that
+action-dependent counter differs across Code/Fly; separate immutable shared
+evidence from policy-local budgets/state.
+F2 hidden target and causal-sufficiency evaluator rules, paired decoys,
+first route opportunity and feature-label leakage controls are underspecified.
+F3 exact Code/Fly update equations, search grids, tick/event semantics,
+route attempt/deny/deliver accounting and resource measurement need pins.
+F4 the new arena substantially overlaps archived A5 habituation/novelty
+and attention-budget tasks: predeclare a falsifiable NEW estimand/difference,
+and conservative inconclusive handling given 16 development targets per
+family (112 locked positives only IF that prevalence is reused).
+F5 explicitly map synthetic episode/event identity to legacy topic/cluster
+and Story Recall freeze gates; pin split/seed custody and reproducible fixtures.
+
+D116 artifact pins 9/9 pass independent verification; cumulative DECISIONS
+remains append-only; unchanged mechanics tests 13/13 and social radar
+regression tests 89/89 pass fresh. These are stability checks only,
+not Code/Fly benchmark or synthetic validation.
+
+**Decision:** LAB-002 remains S10 / LAB_READY / UNFROZEN; A5 remains S99.
+Authorize exactly one bounded D118 S10 protocol-hardening/freeze-readiness
+block. Revised executable causal generator/evaluator, Code/Fly minimal
+equations, shared-vs-local state, A5 distinction, paired metric/power and
+fixtures must return for new independent review and explicit owner freeze
+authorization. No S20, controller tuning, locked data, social content,
+new archive search or A5 retuning is opened.
+
+Read experiments/LAB-002-social-news-radar/S10_REVIEW_D117.md and
+journal/2026-10-09-d117-rex-d116-review.md.

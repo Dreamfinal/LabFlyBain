@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-117",
+  "date": "2026-10-09",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "reviewed_commit": "86afa4d75887fa94d61b57f67028354ccc2f2d4b",
+  "base_commit": "c5de69c2248d43c0183979cbed63a070dd36081d",
+  "state_before": "S10",
+  "state_after": "S10",
+  "state": "LAB_READY",
+  "a5": "S99 unchanged",
+  "verdict": "ACCEPT_D116_SYNTHETIC_FIRST_STRATEGY;PROTOCOL_FREEZE_NOT_READY",
+  "protocol_frozen": false,
+  "s20_opened": false,
+  "controllers_implemented": false,
+  "synthetic_data_generated": false,
+  "locked_evaluation_started": false,
+  "social_content_opened": false,
+  "review_checks": {
+    "d116_artifact_pins": "9/9 PASS",
+    "d116_decisions_append_only": true,
+    "d116_git_diff_check": "PASS",
+    "fresh_mechanics_unittest": "13/13 PASS",
+    "fresh_social_radar_unittest": "89/89 PASS",
+    "d116_synthetic_tests": "NONE_IMPLEMENTED",
+    "d117_change_scope": "review docs, journal, checkpoint, append-only decision and current state/roadmap/charter pointers only"
+  },
+  "freeze_blockers": [
+    "F1 shared observation includes action-dependent remaining ROUTE budget; move it to policy-local state",
+    "F2 numerical target/decoy/sufficiency and no-leak evaluator rules missing",
+    "F3 update equations, route attempts-denials-deliveries, tick scheduling, resource scope not frozen",
+    "F4 A5 scientific distinction and directional inference power (112 locked positives only if 16 per family) unresolved",
+    "F5 synthetic alternative to legacy topic/cluster gate and seed/split validation fixtures not frozen"
+  ],
+  "next_action": "D118 single bounded S10 protocol hardening with versioned executable definitions, fixtures and separate independent review; NO freeze/S20 until owner authorization",
+  "d118_forbidden": [
+    "Code/Fly calibration",
+    "locked data generation",
+    "synthetic performance/advantage benchmark",
+    "real social raw content access",
+    "new archive search",
+    "Protocol freeze or S20 without later owner action",
+    "A5 retuning"
+  ],
+  "artifact_pins": [
+    {
+      "path": ".gitattributes",
+      "bytes": 5818,
+      "sha256": "d915ff8feabdd44d72747b3d7976595f480317a229850d70be5546648c764f02"
+    },
+    {
+      "path": "DECISIONS.md",
+      "bytes": 233936,
+      "sha256": "0cb76e21d1df4055df91a7a4f690a41a0531d735ad5dc9be84cd69b5aa8e7c22"
+    },
+    {
+      "path": "LAB_CHARTER.md",
+      "bytes": 14147,
+      "sha256": "195ead6c102e6da631fe2cb08d6d738bc0b6d3a186c6c29d00349d5d163abc58"
+    },
+    {
+      "path": "ROADMAP.md",
+      "bytes": 25025,
+      "sha256": "a25200514f1fb39ecfae105764aefc4c4d838f3e9806dad3d42fd44e006ff990"
+    },
+    {
+      "path": "current_state.md",
+      "bytes": 14983,
+      "sha256": "153906fd3d203dcade42ce5b001b4ddee30caf3a70e5bd2e37f04c72071ee28d"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/S10_REVIEW_D117.md",
+      "bytes": 9747,
+      "sha256": "89ea2d50a8525c5af8529aba4f1e0d9c072ecfc911e98ecc17911135eae45ea2"
+    },
+    {
+      "path": "journal/2026-10-09-d117-rex-d116-review.md",
+      "bytes": 2465,
+      "sha256": "bc76fd27d0f0107efb3ae3b1f72140c3d920ae79893f27013a78aba72dc49087"
+    }
+  ]
+}
