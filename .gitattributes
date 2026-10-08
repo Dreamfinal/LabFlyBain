@@ -84,3 +84,7 @@ experiments/LAB-002-social-news-radar/*D110* -text
 experiments/LAB-002-social-news-radar/*d110* -text
 experiments/LAB-002-social-news-radar/manifests/d110-stage1-protocol/* -text
 journal/2026-10-09-d110-stage1-protocol-design.md -text
+
+experiments/LAB-002-social-news-radar/S10_REVIEW_D111.md -text
+experiments/LAB-002-social-news-radar/manifests/d111-rex-review/* -text
+journal/2026-10-09-d111-rex-d110-review.md -text

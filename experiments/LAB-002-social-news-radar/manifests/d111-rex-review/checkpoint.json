@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-111",
+  "date": "2026-10-09",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "reviewed_commit": "7678545b64962a1d9718a32037ac57a268358c5a",
+  "accepted_base": "b1b89c6793244ca9e1968572f8a238ec4610941a",
+  "state_before": "S10",
+  "state_after": "S10",
+  "state": "LAB_READY",
+  "a5": "S99 unchanged",
+  "verdict": "ACCEPT_D110_DESIGN_ONLY_NOT_EXPERIMENT_READY",
+  "protocol_frozen": false,
+  "s20_opened": false,
+  "labels_opened": false,
+  "code_fly_started": false,
+  "locked_evaluation_started": false,
+  "runtime_code_changed": false,
+  "next_decision_id": "D-112",
+  "next_scope": "S10 metadata/rights/synthetic feasibility only",
+  "open_gates": ["G1", "G2", "G3", "G4", "G5", "G6_OWNER_FREEZE_LIFECYCLE"],
+  "verification": {
+    "d110_zip_crc": "PASS",
+    "d110_zip_tracked_entries_equal_repository": "10/10 PASS",
+    "d110_repo_artifact_pins": "9/9 PASS",
+    "d110_external_source_report_pin": "PASS",
+    "d110_diff_check": "PASS",
+    "previous_code_protocol_unchanged": true,
+    "d110_tests": "NOT_RERUN_DOC_ONLY",
+    "prior_d109_tests": "13 mechanics and 89 radar inherited only"
+  },
+  "material_readiness_risks": {
+    "roster": "24 selected DIDs and dated owner/editor directories not established",
+    "rights_rate": "public AppView no-auth but numeric sustained allowance and content rights unresolved",
+    "mechanics": "D108 single Reuters actor; 24-lane scheduler/reposter/cross-lane duplicate provenance unproved",
+    "max_presentations_per_day": 69120,
+    "max_dev_plus_locked_presentations": 2419200,
+    "planned_locked_route_stories": 3200,
+    "planned_route_stories_per_28day_locked_day": 114.28571428571429,
+    "judging": "full human reference capacity and duplicate/projection savings unmeasured",
+    "power": "discordance q and family/day effective design effect unmeasured",
+    "budget_caution": "route cap 35 percent mechanically yields approximately 65 percent gross call savings, not a learned-news-value finding",
+    "algorithm": "exact Code/Fly/encoder/prompt/tokenizer and runtime pins unresolved"
+  },
+  "d112_allowed": [
+    "candidate directories and actor DID/profile metadata before any feed content",
+    "source rights/retention/deletion/rate/$0 applicability matrix",
+    "synthetic multi-lane/reposter/duplicate/gap/UTC quota fixture without social capture",
+    "storage/human judgment/power feasibility envelope with explicit assumptions",
+    "owner decision matrix and stop/go readiness report"
+  ],
+  "d112_forbidden": [
+    "new social post/body capture",
+    "News Value labels or semantic reference judging",
+    "Code or Fly implementation/tuning",
+    "benchmark or locked data",
+    "42-day capture",
+    "Stage-2 navigation or multi-source implementation",
+    "Protocol freeze or S20",
+    "A5 retuning"
+  ],
+  "artifact_pins": [
+    {
+      "path": ".gitattributes",
+      "bytes": 5044,
+      "sha256": "b9a9a74d9972688ce1a1cc13509d3a5c9812f6314500ade45fca0f47fd11722d"
+    },
+    {
+      "path": "DECISIONS.md",
+      "bytes": 218820,
+      "sha256": "3397e1c225b018f49977c7d45c5e538717a358a9b47b73ad58092e6f83de919a"
+    },
+    {
+      "path": "current_state.md",
+      "bytes": 7154,
+      "sha256": "f4813fc8fec12541f14933e2043da7bf6b1d74e0c1a4c2861a67e7f31a0a5b19"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/S10_REVIEW_D111.md",
+      "bytes": 7913,
+      "sha256": "00ff831d74dff8561e5d4e6be0e72e18810b54e8b9cd7f81fa3ec55e57203f7b"
+    },
+    {
+      "path": "journal/2026-10-09-d111-rex-d110-review.md",
+      "bytes": 3650,
+      "sha256": "4b2ac7b9a70188c7572de5d6b41c9a9f89ba59c7564975060da8bd7ab93ea6b1"
+    }
+  ]
+}

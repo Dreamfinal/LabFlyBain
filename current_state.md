@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: UNFROZEN_S10
 state_id: S10
 state: LAB_READY
-status: d110_stage1_design_delivered_independent_review_pending
+status: d111_d110_design_accepted_readiness_gates_open
 last_updated: 2026-10-09
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -15,10 +15,19 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 **LAB-002 S10 / LAB_READY / UNFROZEN. A5 S99 archived, immutable.**
 
+D111 independently ACCEPTS the D110 Stage-1 proposal **as design only**.
+Experiment readiness, capture, semantic labeling, Code/Fly calibration,
+benchmark, Stage 2, Protocol V1 freeze and S20 remain CLOSED.
+
+Important D111 readiness risks: the proposed 24-author roster has not been
+verified; metadata cannot prove 3,200 locked ROUTE stories in 28 days; the
+potential human-judging volume and expense are unmeasured; public AppView
+sustained quota/rights, multi-lane mechanics and exact contestant/payload pins
+remain unresolved. See D111 review before taking action.
+
 D109 independently accepts D108 as bounded Stage 0 HTTP mechanics only.
-D110 delivers Stage 1 design only, pending Rex/GPT and owner review.
-**No Stage 1 execution, semantic labels, Code/Fly implementation/calibration,
-locked evaluation, Stage 2, multi-source adapter, Protocol freeze or S20 approval.**
+D110 delivers a Stage-1 draft; D111 accepts it only as a proposal, not approval
+to start Stage-1 execution.
 
 ## Complete
 
@@ -36,10 +45,11 @@ locked evaluation, Stage 2, multi-source adapter, Protocol freeze or S20 approva
 ## Unresolved gates
 
 G1 owner/editor directories/remit/24-DID roster; G2 rights/retention/deletion,
-$0 sustained rate/storage/coverage; G3 separately authorized metadata/synthetic
-roster mechanics; G4 reference judge-hours, supply/power, budgets/split approval;
-G5 Code grid/Fly circuit/mapping/schema/encoder/prompt/tokenizer pins; G6 Rex/GPT
-design acceptance then separate readiness/freeze and lifecycle approvals.
+$0 sustained rate/storage/coverage; G3 metadata/synthetic roster mechanics;
+G4 judge-hours and actual ROUTE supply/power (3,200 stories remain unproven),
+budgets/split approval; G5 Code grid/Fly circuit/mapping/schema/encoder/prompt/
+tokenizer pins. D111 supplies independent design review for G6 only; separate
+owner acceptance, readiness/freeze and lifecycle approvals are still required.
 
 Proposed 7d dev /7d embargo /28d locked duration and numerical gates are not
 frozen.300 ROUTE stories is an estimation floor, not Fly-comparison power.
@@ -62,15 +72,31 @@ commercial rights remain unproved. Raw social bodies stay outside Git.
 
 ## Exact next action
 
-**Independent Rex/GPT review of pushed D110 SHA/report/proposal/plan/journal/
-checkpoint, while staying S10 UNFROZEN.** Review G1-G6 and numerical proposals.
-After accepted design, owner may authorize a separately declared metadata-only
-roster/rights/supply-mechanics prerequisite block, no labels/controllers.
-Do not acquire new semantic data, freeze V1, transition S20 or run Stage 1 here.
+Stay **S10 / UNFROZEN**. Prepare a separately scoped **D112 metadata-only
+roster/rights/synthetic feasibility** checkpoint before any full capture:
+
+1. Prepare candidate identity directories and independent DID/profile metadata
+   by N/R/O/C lane; present owner/editor selection and beat-coverage choices
+   without reading feed content or selecting authors from label/engagement.
+2. Resolve public AppView rights/deletion/rate/$0 assumptions; do not confuse
+   generous unspecified limits with a guaranteed 6,912-request/day allowance.
+3. Validate synthetic 24-lane scheduling, per-slot actor/reposter provenance,
+   cross-lane URI repeats, failed/empty slots, UTC-day resets and deterministic
+   causal-tape properties without fetching posts.
+4. Estimate feasible presentation/version counts, storage and human judging
+   workload. Distinguish arithmetic ceilings from observed facts and note that
+   metadata alone cannot establish ROUTE-story supply or statistical power.
+5. Return unresolved owner decisions and readiness stop/go recommendation.
+
+No new semantic data/capture, label work, Code/Fly implementation or tuning,
+benchmark, locked evaluation, Stage 2, Protocol V1 freeze, S20 or A5 retune.
 Preserve sequential S20->S30->S40->S50->S60->S70->S80->S90 requirements.
 
 ## Required next startup
 
+- experiments/LAB-002-social-news-radar/S10_REVIEW_D111.md
+- journal/2026-10-09-d111-rex-d110-review.md
+- experiments/LAB-002-social-news-radar/manifests/d111-rex-review/checkpoint.json
 - experiments/LAB-002-social-news-radar/S10_STAGE1_PROTOCOL_DESIGN_D110.md
 - experiments/LAB-002-social-news-radar/STAGE1_ATTENTION_PROTOCOL_D110.md
 - experiments/LAB-002-social-news-radar/stage1-attention-plan-d110.json

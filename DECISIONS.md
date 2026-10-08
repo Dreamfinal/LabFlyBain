@@ -2024,3 +2024,51 @@ Exact next: independent Rex/GPT review pushed D110 SHA/report/proposal/plan/
 journal/checkpoint; only afterward seek separate metadata-only prerequisite
 authorization. See experiments/LAB-002-social-news-radar/S10_STAGE1_PROTOCOL_DESIGN_D110.md
 and STAGE1_ATTENTION_PROTOCOL_D110.md under that experiment.
+
+## D-111 — Accept D110 Stage-1 design only; experiment readiness blocked (2026-10-09)
+
+Independent Rex/GPT review of D110 commit
+7678545b64962a1d9718a32037ac57a268358c5a accepts the S10
+Stage-1 attention-selection design as a coherent proposal, NOT as protocol
+freeze, capture authorization, benchmark or S20 readiness.
+
+D110's 24-author N/R/O/C watchlist is proposed but no final 24-DID roster,
+owner/editor directories, rights/rate allowance, mixed-lane mechanics,
+human-judging budget, story supply or contestant/payload pins have qualified.
+D110's SKIP/ROUTE on byte-identical causal tape, strong Code baseline,
+D103 no-oracle reference boundary and development/locked isolation are
+scientifically appropriate at the design level.
+
+Independent D111 verification checks D110 ZIP CRC and exact tracked bytes,
+9/9 repository artifact hashes and the pinned external source-report hash.
+D110 code/protocol is unchanged and no Stage-1 runtime result exists.
+
+Major G4 risk: max69,120 presentations/day and seven dev plus28 locked days
+allow up to2,419,200 eligible presentations; independent human reference
+cost is unmeasured. The proposed3,200 observed ROUTE stories over28 locked
+days requires approximately114 distinct ROUTE stories/day, not yet established
+by any data. A metadata-only feasibility run cannot prove ROUTE prevalence.
+The 35% ROUTE-attempt ceiling itself ensures approximately >=65% gross route
+reduction versus uncapped Route-All, so gross-call savings alone do not
+demonstrate learned news value. Recall, net dispatch, both input-token metrics
+and conservative Code-paired inference/resource gates remain binding.
+
+**Decision:** remain LAB-002 S10 / LAB_READY / UNFROZEN, A5 S99.
+D111 provides independent design-level review for G6; G1-G5 and separate
+owner/readiness/freeze/lifecycle gates remain OPEN.
+
+Authorize only a separately scoped D112 S10 metadata/rights/synthetic
+feasibility block: prepare directory/roster candidates without feed content,
+review public-AppView rights/rate/deletion/$0 conditions, test synthetic
+multi-lane scheduler/actor/reposter/duplicate/empty-gap handling, and prepare
+storage/judge-hour/power feasibility bounds with explicit unknowns.
+
+If feasibility cannot credibly support the source/frame, staffing or primary
+power, stop before any long capture and request an owner source/scope/power
+decision. Do not select a better window/source by labels, silently relax
+the historical gates, start full capture, open labels, implement/tune Code/Fly,
+run benchmark, open locked evaluation, freeze V1, enter S20, start Stage2 or
+retune A5.
+
+See experiments/LAB-002-social-news-radar/S10_REVIEW_D111.md and
+journal/2026-10-09-d111-rex-d110-review.md.
