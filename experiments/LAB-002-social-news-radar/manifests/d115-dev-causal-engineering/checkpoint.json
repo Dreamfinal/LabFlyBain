@@ -19,7 +19,7 @@
   "tests_added_or_run": false,
   "protocol_frozen": false,
   "s20_opened": false,
-  "owner_or_independent_review": "PENDING",
+  "owner_or_independent_review": "ACCEPTED_INDEPENDENT_GPT_REVIEW",
   "artifact_pins": [
     {
       "path": "DECISIONS.md",
@@ -28,8 +28,8 @@
     },
     {
       "path": "current_state.md",
-      "bytes": 10454,
-      "sha256": "4012cb657249b10dbba07d4c3be2e49dcccadd04f3badec3b901331f4182e7b6"
+      "bytes": 10467,
+      "sha256": "5bc73402626768b10a57eb84b080c2be0dab5d4963f655a7b6575c2c1493643e"
     },
     {
       "path": "experiments/LAB-002-social-news-radar/S10_D115_RIGHTS_GATE_NO_GO.md",
@@ -43,8 +43,8 @@
     },
     {
       "path": "journal/2026-10-09-d115-dev-causal-engineering-smoke.md",
-      "bytes": 2790,
-      "sha256": "ec94882724ec31dd8fe984fdcff3f599eff9d4376ce2fd20210046cef92acb96"
+      "bytes": 3014,
+      "sha256": "62474c637af31348e75da039675d1ed39b17ef2072ad6b5daaa785ff156b176e"
     }
   ]
 }

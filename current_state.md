@@ -160,9 +160,9 @@ LAB-002 remains S10 / LAB_READY / UNFROZEN; A5 remains S99 archived.
 **Next action:** obtain documented internal processing rights and workable
 retention/deletion terms for the retained social data, and qualify an
 independently authored Fly-inspired mechanism or compatible license. Repeat
-the rights gate before opening raw post content. Request independent Rex/GPT
-review of D115. Do not enter S20, search more archives, start capture, or retune
-A5.
+the rights gate before opening raw post content. The independent GPT review
+accepted the D115 checkpoint. Do not enter S20, search more archives, start
+capture, or retune A5.
 
 See `experiments/LAB-002-social-news-radar/S10_D115_RIGHTS_GATE_NO_GO.md`,
 `experiments/LAB-002-social-news-radar/manifests/d115-dev-causal-engineering/`,

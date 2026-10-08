@@ -47,6 +47,9 @@ assessed.
 - Appended D-115 to `DECISIONS.md` and updated `current_state.md` with the
   rights blocker and exact next action.
 - No code or tests changed.
+- Independent GPT reviewer accepted the checkpoint after confirming the rights
+  evidence, S10/A5 boundaries, current-state handoff, artifact pins, and clean
+  diff. No actionable issues remain.
 
 ## Next action
 
@@ -54,4 +57,5 @@ Remain S10 / UNFROZEN. Obtain documented project-specific internal processing
 rights and a workable retention/deletion procedure for retained social data.
 Qualify an independently authored Fly-inspired temporal mechanism or a
 commercially compatible license. Repeat the rights gate before opening any
-raw post content. Request independent Rex/GPT review of this stop checkpoint.
+raw post content. No code, tests, replay, benchmark, labels, or S20 work is
+authorized by this checkpoint.
