@@ -2141,3 +2141,17 @@ source evasion or A5 retuning is authorized.
 
 Read experiments/LAB-002-social-news-radar/S10_BACKTEST_FIRST_REPLAN_D112.md
 and journal/2026-10-09-d112-backtest-first-replan.md.
+
+## D-113 — Retrospective evidence feasibility and static-screen protocol proposal (2026-10-09)
+
+Status: S10 feasibility complete; proposed source verdict NO_GO for experimental start. This is not an owner-approved protocol freeze.
+
+Decision: Keep LAB-002 at S10 / LAB_READY / UNFROZEN and A5 at S99 archived. Retained D099/D100 tapes are A-grade only for bounded locally observed prefixes and remain development-only because they were previously judged/reviewed and the primary cohort had zero cards/ROUTE stories. D108 remains B-grade mechanics-only background. Two external C-grade snapshot candidates were screened; neither clears source-rights, collection-provenance, natural-sampling/completeness, and fresh blind readiness together. Do not start S20 or default to a 42-day capture.
+
+Reason: Raw volume does not establish useful route supply. D100's 101,583 events coexisted with zero primary issuer cards/stories. The Hugging Face 101,040-row Dec-2025 Bluesky dataset has an uploader CC-BY-4.0 claim but underlying post rights/completeness/sampling are not established. The Zenodo 235M-post archive has coarsened timestamps, a blank visible license field, and opt-out obligations. FlyWire v783/Shiu whole-brain LIF is a real candidate mechanism, but local documentation lists CC BY-NC-SA 4.0 and a news-text transduction is not established; commercial rights remain open.
+
+Protocol: S10 static C-grade SKIP/ROUTE Protocol V0 is proposed for independent Rex/GPT and owner review only. It permits no 15-minute/first-observed/temporal/browser claim, no LLM/embedding/News Value before ROUTE, and requires field-level future-leakage masks, deterministic pre-label frame/split, hidden human reference including singleton stories, strong sparse Code, named Fly provenance, matched budgets, and uncertainty/stop rules.
+
+Evidence: `experiments/LAB-002-social-news-radar/S10_RETROSPECTIVE_FEASIBILITY_D113.md`; `experiments/LAB-002-social-news-radar/S10_SCREENING_PROTOCOL_V0_D113.md`; `experiments/LAB-002-social-news-radar/manifests/d113-retrospective-feasibility/evidence.json`; journal `journal/2026-10-09-d113-retrospective-feasibility.md`.
+
+Next: Commit/push and submit D113 artifacts for independent Rex/GPT review. Owner may then stop or specifically authorize renewed S10 source-rights/sampling work. No S20 until separate protocol freeze acceptance.

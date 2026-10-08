@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-113",
+  "date": "2026-10-09",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "base_commit": "9b6caf3bf2ea2722bf5638ee536d18950cf112eb",
+  "status": "RETROSPECTIVE_SOURCE_FEASIBILITY_NO_GO_PROTOCOL_PROPOSAL_ONLY",
+  "state_before": "S10",
+  "state_after": "S10",
+  "state": "LAB_READY",
+  "active_protocol": "UNFROZEN_S10",
+  "a5": "S99 archived unchanged",
+  "protocol_frozen": false,
+  "s20_opened": false,
+  "labels_opened": false,
+  "benchmark_started": false,
+  "code_fly_implemented_or_tuned": false,
+  "prospective_capture_started": false,
+  "social_content_downloaded": false,
+  "external_candidates_inspected": 2,
+  "verdict": "NO_GO_FOR_EXPERIMENT_START",
+  "no_default_42_day_capture": true,
+  "external_candidate_count_cap": 2,
+  "field_level_leakage_masks_documented": true,
+  "protocol_v0_status": "DRAFT_FOR_REX_GPT_AND_OWNER_REVIEW_NOT_FROZEN",
+  "route_supply": "UNKNOWN_NOT_INFERRED_FROM_RAW_EVENT_COUNTS",
+  "freeze_readiness": "BLOCKED_BY_SOURCE_RIGHTS_PROVENANCE_NATURAL_FRAME_JUDGE_CAPACITY_ROUTE_SUPPLY_AND_FLY_RIGHTS",
+  "artifact_pins": [
+    {
+      "path": "DECISIONS.md",
+      "bytes": 225232,
+      "sha256": "be8c3d96a585ce3b07ad049644da87509b64d92275d1ef2f63bc214c2927e6d8"
+    },
+    {
+      "path": "current_state.md",
+      "bytes": 7245,
+      "sha256": "b4e865d1a4c638876abcb3cb695e3a0ed6011c239a5516b2a9850474561f7565"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/S10_RETROSPECTIVE_FEASIBILITY_D113.md",
+      "bytes": 25168,
+      "sha256": "c28b7f5ec62bd2d95d4c0c12bd8b972180fc68b225af8b493ce43e6a2f2133ba"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/S10_SCREENING_PROTOCOL_V0_D113.md",
+      "bytes": 6254,
+      "sha256": "eb11292fa90259d5f3b34e01dda933823f9495260ea60b43ca301a0ce39fd5da"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/manifests/d113-retrospective-feasibility/evidence.json",
+      "bytes": 12723,
+      "sha256": "64299577cb8d9782c6ede7c910d66f487f96a6d9af4db248527a47e45011ec00"
+    },
+    {
+      "path": "journal/2026-10-09-d113-retrospective-feasibility.md",
+      "bytes": 4680,
+      "sha256": "979a361692ed7ce2c5ef906c9d0dad03265fe965f84c432ca148c8ebeccdaf56"
+    }
+  ]
+}

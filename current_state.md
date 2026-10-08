@@ -103,3 +103,33 @@ or retune A5. Later phases S20->S90 stay sequential.
 D110/D111 and older checkpoints remain historical evidence and are not rewritten.
 Unrelated untracked docs/, translations/, third_party/ and
 journal/2026-10-06-s40-b5-technical-vr-smoke.md must be preserved/excluded.
+
+## D-113 checkpoint — retrospective feasibility (2026-10-09)
+
+Recommendation: **NO_GO for starting the retrospective screening experiment**.
+LAB-002 remains S10 / LAB_READY / UNFROZEN; A5 remains S99 archived. D099 and
+D100 are Grade A only for bounded locally observed capture prefixes, but are
+previously judged development evidence with zero primary issuer ROUTE stories;
+D108 is Grade B mechanics-only background. Two external C-grade candidates
+were screened without downloading content: a 101,040-row Dec-2025 anonymized
+Bluesky dataset and a 235M-post Zenodo archive. Neither clears source rights,
+collection provenance, natural sample completeness and blind readiness.
+ROUTE prevalence remains unknown. FlyWire v783 LIF is a real candidate
+mechanism/provenance, but its local source documentation lists CC BY-NC-SA 4.0
+and no news-text transduction exists; commercial-use rights remain unresolved.
+
+Protocol V0 is an unfrozen proposal only. No social data was downloaded, no
+labels opened, and no Code/Fly implementation/tuning, benchmark, freeze, S20,
+42-day capture, access bypass, or A5 retune occurred. Do not make the 42-day
+capture the default if this source path stops.
+
+Next action: independent Rex/GPT review of D113 report/evidence/protocol and
+this commit; then owner decides whether to stop or return to S10 for specific
+source-rights and sampling clearances. No S20 before a separately accepted
+freeze-ready protocol.
+
+Read `experiments/LAB-002-social-news-radar/S10_RETROSPECTIVE_FEASIBILITY_D113.md`,
+`experiments/LAB-002-social-news-radar/S10_SCREENING_PROTOCOL_V0_D113.md`,
+`experiments/LAB-002-social-news-radar/manifests/d113-retrospective-feasibility/evidence.json`,
+`experiments/LAB-002-social-news-radar/manifests/d113-retrospective-feasibility/checkpoint.json`,
+and `journal/2026-10-09-d113-retrospective-feasibility.md`.
