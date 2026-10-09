@@ -1,0 +1,334 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-118",
+  "experiment": "LAB-002-social-news-radar",
+  "date": "2026-10-09",
+  "timezone": "Asia/Bangkok",
+  "state": {
+    "id": "S10",
+    "name": "LAB_READY",
+    "protocol_status": "UNFROZEN"
+  },
+  "predecessor": {
+    "d116_plan": "synthetic-attention-plan-d116.json",
+    "d117_review": "S10_REVIEW_D117.md",
+    "a5_locked_analysis": "../LAB-001-fly-characterization/manifests/a5-s80-d092/analysis.json"
+  },
+  "question": "Under one immutable causal observation tape and equal policy-local route ceilings, do the fixed Code-32 and independently authored Fly-inspired-32 rules differ on generator-defined causal target patterns, counting every request, denial and delivery?",
+  "claim_boundary": [
+    "specified synthetic temporal-attention mechanism only",
+    "not A5 retuning or replication",
+    "not FlyWire/connectome fidelity",
+    "not real social/news or investment-news quality",
+    "not browser navigation or production economics"
+  ],
+  "a5_distinction": {
+    "d092_quality_advantage": false,
+    "fly_requests": 62688,
+    "code_requests": 11925,
+    "fly_denied": 54655,
+    "code_denied": 5455,
+    "f10_code_delivered": "186/192",
+    "f10_fly_delivered": "102/192",
+    "cpu_cost": "INCONCLUSIVE",
+    "d118_change": "new generator-defined causal predicates, immutable evidence tape, policy-local 8/256 quotas and fully logged request-deny-delivery outcomes",
+    "a5_artifacts_mutated": false
+  },
+  "observation_contract": {
+    "schema": "lab002.synthetic.obs.v1",
+    "ticks_per_episode": 256,
+    "opportunities": "exactly one decision per tick, including empty/missing rows",
+    "rows_per_tick": "one aggregated row; records sorted by opaque key before aggregation",
+    "encoding": "canonical UTF-8 sorted compact JSON integers, LF; same exact bytes/order for both policies",
+    "fields": [
+      "tick",
+      "elapsed_ticks",
+      "missing_count",
+      "coverage_milli",
+      "group_intensity_milli[16] (0..4000)",
+      "group_count[16] (0..4)"
+    ],
+    "forbidden_fields": [
+      "route quota",
+      "action",
+      "remaining budget",
+      "policy state",
+      "target",
+      "event id",
+      "family",
+      "future data",
+      "split",
+      "seed",
+      "raw signal key",
+      "repeat/novelty flag"
+    ],
+    "action_independent": true,
+    "episode_state_reset": "fresh contestant child process per episode; state persists through tick 255; no reset message or cross-episode process state",
+    "process_input": "one canonical row per tick; harness waits for that tick action before sending the next row; future rows are never preloaded; no quota or prior action result",
+    "presentation_order": "same precommitted SplitMix64 stream-0x07 Fisher-Yates permutation for every policy/configuration; policy receives no family, episode ID/index, split, seed, manifest path or schedule ordinal",
+    "value_bounds": {
+      "tick": "0..255",
+      "elapsed_ticks": "1..256",
+      "missing_count": "0..64",
+      "coverage_milli": "0..1000",
+      "group_intensity_milli": "0..4000; sum of received record intensities, max four records at 1000 each",
+      "group_count": "0..4"
+    }
+  },
+  "action_and_budget": {
+    "actions": [
+      "SKIP",
+      "ROUTE_REQUEST(group_index 0..15)"
+    ],
+    "route_ceiling": 8,
+    "ceiling_denominator": "256 per-tick opportunities per episode",
+    "quota_scope": "separate harness-owned state per policy/episode; initialized to 8; no transfer; reset at episode boundary; never part of shared tape",
+    "quota_feedback_to_policy": false,
+    "route_outcome_feedback_to_policy": false,
+    "requested": "every ROUTE_REQUEST output, including repeated requests on successive ticks",
+    "delivered": "same tick if fewer than 8 prior deliveries; consumes one quota token",
+    "denied": "QUOTA_EXHAUSTED when 8 already delivered; logged, no token consumed",
+    "queue": "none",
+    "deadline": "same-tick delivery; one-tick deadline; no retry, coalescing or deferred route",
+    "invariant": "requested = denied + delivered; delivered <= 8; no silent drop"
+  },
+  "generator_evaluator": {
+    "specification": "synthetic-generator-spec-d118.md",
+    "families": [
+      "F1 repetition/low-value background",
+      "F2 weak accumulation",
+      "F3 re-novelty after silence",
+      "F4 sudden change",
+      "F5 high-volume independent noise",
+      "F6 missingness/irregular gaps",
+      "F7 misleading activity burst"
+    ],
+    "per_split": {
+      "episodes_per_family": 64,
+      "positive_episodes_per_family": 16,
+      "negative_episodes_per_family": 48,
+      "total_episodes": 448,
+      "targets": 112,
+      "tick_opportunities": 114688
+    },
+    "target_rule": "first tick whose family predicate on the causal prefix is true; no later data may set an earlier sufficient tick",
+    "decoys": "matched family/start bucket/group-key histograms/record count/intensity multiset/drop schedule; temporal relation alone differs",
+    "evaluator_isolation": "truth sidecar separate; read only after all contestant episodes end",
+    "unobservable_positive_handling": "invalid tape; every scheduled positive has a witness; F6 drop cap ensures at least two received returns",
+    "synthetic_equivalents": {
+      "source": "versioned generated episode tape",
+      "topic_or_cluster": "evaluator-only candidate-event ID mapped to an observed feature group; no text topic",
+      "story_reference": "evaluator-only causal target predicate/sidecar",
+      "workload": "per-tick opportunity and policy-local route ledger",
+      "primary_quality": "macro synthetic target-event recall"
+    }
+  },
+  "splits": {
+    "development": {
+      "master_seed_hex": "0x00000000D118D001",
+      "family_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "episode_indices_per_family": [
+        0,
+        63
+      ],
+      "positive_indices": [
+        0,
+        15
+      ],
+      "matched_decoy_indices": [
+        16,
+        31
+      ],
+      "background_negative_indices": [
+        32,
+        63
+      ]
+    },
+    "locked_batch_a": {
+      "episodes_per_family": 64,
+      "positive_per_family": 16,
+      "master_seed_commitment_sha256_le8": "165dc9226f34289d4e530babf34ee9ebc19d31d088b5bb66c0db179f7f0699b6",
+      "custody": "exact 8-byte seed held in external evaluator escrow; reveal after output and analysis hashes are sealed"
+    },
+    "locked_batch_b": {
+      "episodes_per_family": 64,
+      "positive_per_family": 16,
+      "master_seed_commitment_sha256_le8": "01a98fb7ee8002865e611e013412163eaaa50f9a7a87b278a89f8693d79d7867",
+      "custody": "distinct exact 8-byte seed held in external evaluator escrow; reveal after output and analysis hashes are sealed"
+    },
+    "locked_total_if_both_batches": {
+      "episodes": 896,
+      "targets": 224
+    },
+    "overlap": "none: split role/master seed namespaces disjoint; locked family/episode addresses disjoint from development",
+    "replacement_or_extension": "prohibited; both batches are fixed in advance"
+  },
+  "policies": {
+    "Code-32": {
+      "grid": {
+        "alpha": [
+          125,
+          250
+        ],
+        "kappa": [
+          64,
+          128
+        ],
+        "lambda_milli": [
+          750,
+          875
+        ],
+        "repeat_weight": [
+          16,
+          32
+        ],
+        "theta": [
+          1024,
+          2048
+        ]
+      },
+      "equations": "see generator spec section E",
+      "persistent_policy_state_bytes": 114,
+      "configurations": 32,
+      "development_evaluations": 32
+    },
+    "Fly-inspired-32": {
+      "grid": {
+        "eta": [
+          125,
+          250
+        ],
+        "decay_milli": [
+          875,
+          937
+        ],
+        "beta_milli": [
+          750,
+          875
+        ],
+        "novelty_weight": [
+          1,
+          2
+        ],
+        "theta": [
+          1200,
+          2400
+        ]
+      },
+      "equations": "see generator spec section E",
+      "persistent_policy_state_bytes": 96,
+      "configurations": 32,
+      "development_evaluations": 32
+    },
+    "selection": {
+      "objective": "macro_target_recall - 0.25*delivered_route_fraction - 0.10*min(false_requests_per_1000/1000,1)",
+      "tie_break": "lowest lexicographic tuple index",
+      "runs_per_config": 1,
+      "manual_retries": 0,
+      "family_specific_search": false
+    }
+  },
+  "resources": {
+    "cores": 1,
+    "process_boundary": "fresh contestant child per policy/configuration/episode; child handles one 256-tick tape then exits",
+    "policy_cpu_ms_per_episode_ceiling": 100,
+    "whole_child_process_peak_rss_ceiling_mib": 64,
+    "cpu_scope": "child process CPU ns from launch through exit includes interpreter startup, input parsing, policy initialization, decisions, serialization and shutdown; encoder measured separately; end-to-end CPU is encoder plus child",
+    "wall_scope": "monotonic from first encoder call through child output flush and exit",
+    "warmup": "none; launch/startup work is charged",
+    "clock_inconclusive_if": "positive-step GCD >=1 ms or fewer than 20 positive CPU clock steps for an episode",
+    "exceeding_ceiling": "conformance failure"
+  },
+  "metrics": {
+    "primary": [
+      "paired seven-family macro target recall",
+      "requested/denied/delivered counts",
+      "false request and false delivery rates",
+      "delivered route fraction",
+      "recall-workload curve"
+    ],
+    "secondary": [
+      "256 rows and 256 decision opportunities/episode",
+      "scheduled/received/dropped record totals; dropped=sum(missing_count)",
+      "missing ticks (missing_count>0), empty rows (all group counts zero), maximum empty-row gap",
+      "per-family counts/recall",
+      "first request/delivery delay from sufficiency",
+      "misses/late hits",
+      "requests per tick",
+      "maximum consecutive request burst",
+      "zero queue delay",
+      "gap/missingness strata",
+      "policy CPU/wall/RSS",
+      "encoder and end-to-end cost"
+    ],
+    "uncertainty": {
+      "paired_episode_cluster_bootstrap": 10000,
+      "stratification": "within each family; resample 16 positive episode pairs with replacement and use the same episode indices for Code/Fly",
+      "index_draw": "first_byte(SHA256(seed_le8 || draw_u32_le || family_u8 || slot_u8)) & 0x0f",
+      "analysis_seed_hex": "0x00000000D118A11A",
+      "primary_interval": "95 percent nearest-rank percentile interval for the seven-family macro recall difference",
+      "paired_check": "two-sided exact McNemar binomial test on discordant paired target outcomes",
+      "family_statement_adjustment": "Bonferroni 99.286 percent intervals",
+      "resolution": "one target changes family recall 6.25 pp and macro recall 0.893 pp"
+    },
+    "inconclusive": [
+      "95% interval straddles zero or required practical threshold",
+      "fewer than 5/7 family point estimates in required direction",
+      "any family adverse difference >=10 pp",
+      "timing resolution gate fails for resource comparison",
+      "generator/parity/isolation invalidity"
+    ],
+    "no_outcome_dependent_sample_increase": true
+  },
+  "continue_kill": {
+    "A": "Fly macro recall >=5 pp higher at delivered-route fraction matched within 0.5 pp",
+    "B": "Fly delivered-route fraction >=10% lower at macro recall matched within 2 pp",
+    "common_guards": "95% interval clears practical threshold; >=5/7 family directions; no family adverse recall difference >=10 pp; both precommitted locked batches reproduce; parity and resource ceilings pass",
+    "continue_meaning": "supports only a later separately authorized rights/protocol decision; not real-news evidence",
+    "kill": "Code dominates recall/workload with no Fly non-dominated resource point",
+    "outcomes": [
+      "PROMISING_SYNTHETIC_DIRECTION",
+      "CODE_DOMINATES",
+      "INCONCLUSIVE",
+      "INVALID"
+    ]
+  },
+  "fixture": {
+    "path": "tests/synthetic_attention_d118/fairness-divergence.json",
+    "test": "tests/synthetic_attention_d118/test_protocol_fixtures.py",
+    "purpose": "static no-network schema allowlist and byte-identical evidence under divergent policy-local actions; no generation, controllers or score"
+  },
+  "pins_required_before_freeze": [
+    "protocol",
+    "this plan",
+    "generator spec",
+    "rights matrix",
+    "fixture JSON/test",
+    "schema allowlist",
+    "PRNG test vectors",
+    "runtime version",
+    "evaluator source",
+    "resource and metric rules",
+    "continue/kill gates"
+  ],
+  "d118_forbidden_or_not_done": [
+    "Code/Fly implementation or calibration",
+    "synthetic episode generation",
+    "locked data generation",
+    "winner benchmark",
+    "social raw content",
+    "FlyWire dependency",
+    "A5 retuning",
+    "Protocol freeze",
+    "S20 transition"
+  ],
+  "next_action": "Fresh independent Rex/GPT freeze-readiness review of D118 artifacts; owner separately decides freeze; only then may a separate checkpoint enter S20"
+}

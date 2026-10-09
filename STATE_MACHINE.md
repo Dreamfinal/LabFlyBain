@@ -500,6 +500,36 @@ Rex/GPT review and explicit owner freeze authorization remain required. Once
 those gates pass, S20 may build and pin only the synthetic generator, shared
 encoder, evaluator, and split controls; later states remain sequential.
 
+### D-118 synthetic S10 gate mapping (2026-10-09; still unfrozen)
+
+For this single synthetic-only path, the S10 exit items above map as follows:
+
+| Generic S10 gate | Synthetic equivalent | Required freeze evidence |
+|---|---|---|
+| Reproducible source/data path | Versioned 256-tick generated tape; no external source | Generator/PRNG/runtime pins, split seed commitments, deterministic fixture hashes |
+| Topic/cluster construction | Evaluator-only candidate-event ID mapped to an observed group and one prefix-defined target; no text topic | Exact seven-family group-observable predicates, paired marginal checks, no-leak audit |
+| Shared numeric signal schema | `lab002.synthetic.obs.v1`, allowlisted fixed-width causal rows | Schema hash; same canonical observation bytes to both contestants under divergent actions |
+| Code/Fly definitions | Code-32 and independently authored Fly-inspired-32 | Equations, state/reset/bounds, fixed 32-config grids and search objective |
+| Blind reference labels | Isolated truth sidecar with first sufficient tick and target identity | Evaluator access boundary, causal-prefix verifier and adjudication-free deterministic rules |
+| Development/locked split | 448 dev episodes; two precommitted 448-episode locked batches | Disjoint namespaces, exact dev seed, locked commitments and no replacement rule |
+| Story Recall/workload/time/cost | Macro synthetic target recall versus local route requests, denials, deliveries, CPU/RSS/wall | Denominators, deadlines, accounting, paired uncertainty and inconclusive rule |
+| Continue/kill | Predeclared synthetic direction, Code-dominance, inconclusive/invalid outcomes | Practical thresholds, confidence interval and family/resource guards |
+
+These are explicit synthetic substitutes for source, cluster, story-reference,
+and workload gates; they do not waive a gate silently or support real-news
+claims. D118 adds only static no-network schema/fairness conformance fixtures.
+It does not generate episodes, implement or calibrate policies, select a config,
+freeze Protocol V0, or open S20. Canonical state remains S10 / LAB_READY /
+UNFROZEN until a fresh independent review and separate explicit owner decision.
+After that decision, S20 may implement only the pinned contract; S30 validates
+data; S40/S50 implement and select their respective policies on dev only; S60
+proves runtime/input/resource parity; S70 alone executes the precommitted locked
+batches; S80 analyzes; S90 records the decision. No state may be skipped.
+
+Evidence: D118 protocol, generator spec, machine plan, freeze-readiness matrix,
+static fairness fixture, report, journal and checkpoint under
+`experiments/LAB-002-social-news-radar/` and `journal/`.
+
 The generic S40 wording about an LLM baseline does not require an LLM radar
 contestant for LAB-002. Route-All->LLM is the downstream workload/cost reference;
 the radar contestants are the systems frozen by LAB-002 Protocol V1.

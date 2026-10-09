@@ -2299,3 +2299,49 @@ new archive search or A5 retuning is opened.
 
 Read experiments/LAB-002-social-news-radar/S10_REVIEW_D117.md and
 journal/2026-10-09-d117-rex-d116-review.md.
+
+## D-118 — Synthetic Protocol V0 hardening; remain S10 (2026-10-09)
+
+D118 revises the D116 synthetic temporal-attention protocol after the five
+mandatory D117 findings. LAB-002 remains S10 / LAB_READY / UNFROZEN; A5 remains
+S99 archived and D092's locked result is unchanged. This is a freeze-readiness
+proposal only.
+
+The revised contract separates the immutable action-independent numeric tape
+from each policy's private 8/256 route ledger. It specifies seven causal-prefix
+target/decoy rules, earliest sufficient ticks, route-group success/deadlines,
+unknown-field/leakage controls, Code-32 and independently authored
+Fly-inspired-32 equations and fixed search grids, per-tick requested/denied/
+delivered semantics, resource scopes, paired uncertainty/inconclusive rules,
+locked-seed custody, and explicit synthetic equivalents for source/topic/
+cluster/reference/workload S10 gates. A no-network static fixture checks
+identical observation bytes under divergent actions and local quota accounting;
+it is not an episode, controller, or performance result.
+
+D092 remains the historical A5 answer: no declared Fly quality/cost advantage,
+and transient Fly request overload reduced delivery under its frozen 4/64
+scheduler. D118 asks a distinct experiment question and does not retune, revise,
+or reinterpret A5. With 16 positives/family per 448-episode batch, one hit moves
+family recall 6.25 pp and macro recall 0.893 pp; therefore results are directional
+and INCONCLUSIVE whenever the paired interval does not clear the predeclared
+practical threshold. Two locked batches are committed in advance; no top-up or
+seed replacement follows outcomes.
+
+No generator or synthetic/locked data was created. Two evaluator-held locked
+seed masters were created in external escrow and their SHA-256 commitments are
+pinned in the D118 protocol and plan; the seed bytes are not in the repository.
+No Code/Fly implementation, calibration, benchmark, social raw content, FlyWire
+dependency, A5 retuning, Protocol freeze, or S20 transition occurred.
+Workstream B rights remain independent and unresolved.
+
+**Decision:** return the D118 package for fresh independent Rex/GPT review.
+Freeze and S20 remain closed until that review is accepted and the owner gives
+separate explicit authorization. D118 does not transition state.
+
+Evidence: `experiments/LAB-002-social-news-radar/S10_SYNTHETIC_PROTOCOL_HARDENING_D118.md`,
+`experiments/LAB-002-social-news-radar/S10_SYNTHETIC_ATTENTION_PROTOCOL_V0_D118.md`,
+`experiments/LAB-002-social-news-radar/synthetic-generator-spec-d118.md`,
+`experiments/LAB-002-social-news-radar/synthetic-attention-plan-d118.json`,
+`experiments/LAB-002-social-news-radar/S10_SYNTHETIC_FREEZE_READINESS_D118.md`,
+`experiments/LAB-002-social-news-radar/manifests/d118-synthetic-protocol-hardening/checkpoint.json`,
+and `journal/2026-10-09-d118-synthetic-protocol-hardening.md`.

@@ -108,11 +108,14 @@ D-107 establishes the desired PRODUCT: a cheap Code/Fly attention/navigation
 controller for real social browsing, with LLM reasoning only after ROUTE.
 **Current first experiment: D-116 synthetic-first**. Independently authored
 synthetic temporal signals and an original Fly-inspired policy avoid the
-D-115 uncleared social-data/FlyWire rights dependencies. D-117 accepts that
-strategy but requires a tightly scoped D-118 protocol-hardening pass before
-freeze or S20. Synthetic findings cannot certify actual news/browser quality.
+D-115 uncleared social-data/FlyWire rights dependencies. D-117 accepted that
+strategy but rejected freeze readiness. D-118 has returned a revised protocol,
+generator/evaluator contract, machine plan, static fairness fixture and
+freeze-readiness matrix for a fresh independent review; it remains S10 and
+unfrozen. Synthetic findings cannot certify actual news/browser quality.
 D-112 historical backtest-first was superseded by D-116 after D-113/D-115
-source/rights feasibility failed. Read current_state.md and D-117 review.
+source/rights feasibility failed. Read current_state.md and D-118 report/review
+packet.
 
 North Star:
 
