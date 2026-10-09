@@ -19,7 +19,7 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 R2: a versioned D130 erratum audits all 10 D128 artifact pins against exact committed Git blob bytes at D128 commit ef313b29107a4dcf65dfef9dff8c206d6200a3d7. Eight existing claims match. The two corrected report/journal pins use committed LF blobs; CRLF normalization matches exactly. The historical D128 checkpoint is preserved.
 
-R3: D128 isolation tests create temporary synthetic protected canary files in the trusted parent before the AppContainer children start. Parent reads and verifies exact canary bytes. The probes still require denied absolute, extended, traversal and inheritable-handle access. A fresh isolated Git worktree without any DEV corpus passed the actual Gate 1 command before corpus creation.
+R3: D128 isolation tests create temporary synthetic protected canary files in the trusted parent before the AppContainer children start. Parent reads and verifies exact canary bytes. The probes still require denied absolute, extended, traversal and inheritable-handle access. A fresh isolated Git worktree at source commit 1ac4d80926e02941f804ad44fd3227abaffe779c passed the actual Gate 1 command and post-Gate-1 pin generation with no DEV corpus; generated pin bytes matched the committed blob.
 
 Verification: 173/173 tests pass (the 172-test inherited set plus the D130 EOL pin regression), D125 frozen source pins 10/10, Git-clean implementation pins pass, clean-workspace Gate 1 and post-Gate-1 pinning pass, verify-dev passes, and all four accepted local DEVELOPMENT artifact byte/hash pins match. No S20 production mechanism or frozen protocol changed; the existing corpus remains byte-identical.
 

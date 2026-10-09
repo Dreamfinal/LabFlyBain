@@ -1,15 +1,30 @@
 {
   "schema_version": 1,
   "check_id": "D130-CLEAN-WORKSPACE-GATE1",
-  "status": "PENDING_POST_COMMIT_RUN",
-  "tested_commit": null,
+  "status": "PASS",
+  "tested_commit": "1ac4d80926e02941f804ad44fd3227abaffe779c",
   "checkout": "separate temporary detached Git worktree",
   "tracked_dev_corpus_files_before": 0,
   "dev_corpus_directory_present_before": false,
   "command": "python scripts/lab002_s20.py gate1",
-  "gate1_result": null,
+  "gate1_result": {
+    "status": "PASS",
+    "d125_frozen_source_pins": "10/10 PASS",
+    "s20_implementation_tests": "14/14 PASS (including D130 EOL regression)",
+    "d128_appcontainer_tests": "7/7 PASS",
+    "d124_frozen_contract_tests": "22/22 PASS"
+  },
+  "post_gate1_implementation_pin_step": {
+    "status": "PASS",
+    "operation": "write_implementation_pins(Gate 1 evidence), then verify_implementation_pins",
+    "bytes": 2247,
+    "sha256": "ea358ebaf7a353016b60d31eb9147576f7f0d8fdf679bf47857fd7cf1cf0a858",
+    "generated_bytes_match_tested_commit_blob": true,
+    "git_clean_source_blob_ids_recorded": true
+  },
   "tracked_dev_corpus_files_after": 0,
   "dev_corpus_directory_present_after": false,
-  "temporary_worktree_removed": null,
-  "canonical_dev_corpus_modified": false
+  "temporary_worktree_removed": true,
+  "canonical_dev_corpus_modified": false,
+  "evidence_commit_adds_only_checkpoint_evidence_and_documentation": true
 }
