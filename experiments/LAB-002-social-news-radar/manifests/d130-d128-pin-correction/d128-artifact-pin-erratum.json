@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "erratum_id": "D130-R2",
+  "date": "2026-10-09",
+  "timezone": "Asia/Bangkok",
+  "historical_checkpoint": "experiments/LAB-002-social-news-radar/manifests/d128-s20-isolation-repair/checkpoint.json",
+  "historical_checkpoint_git_commit": "ef313b29107a4dcf65dfef9dff8c206d6200a3d7",
+  "scope": "Correct the two D128 documentary SHA-256/byte-size claims using exact committed Git blob bytes; leave historical D128 checkpoint and artifacts unchanged.",
+  "audit_method": "git cat-file blob <commit>:<path>; SHA-256 computed over returned committed blob bytes",
+  "artifact_pin_count": 10,
+  "exact_committed_blob_pins_verified": 10,
+  "supersedes_only": [
+    "experiments/LAB-002-social-news-radar/S20_IMPLEMENTATION_REPORT_D128.md",
+    "journal/2026-10-09-d128-s20-isolation-repair.md"
+  ],
+  "pins": [
+    {
+      "path": "DECISIONS.md",
+      "original_checkpoint_pin": {
+        "bytes": 262242,
+        "sha256": "78bd84bc25f0285189aa0ae0ca6e0bc5e684b582af62ef912cc96f953cd2c1e0"
+      },
+      "committed_git_blob": {
+        "bytes": 262242,
+        "sha256": "78bd84bc25f0285189aa0ae0ca6e0bc5e684b582af62ef912cc96f953cd2c1e0",
+        "git_blob_sha1": "a13498939575db4880f454f1188d69c92ca0c953"
+      },
+      "matches_original": true
+    },
+    {
+      "path": "current_state.md",
+      "original_checkpoint_pin": {
+        "bytes": 26907,
+        "sha256": "85f9ad567d40b4c80091fdacaab22bbb21b71cd9534e53f77234e29c8ad59765"
+      },
+      "committed_git_blob": {
+        "bytes": 26907,
+        "sha256": "85f9ad567d40b4c80091fdacaab22bbb21b71cd9534e53f77234e29c8ad59765",
+        "git_blob_sha1": "571731deb359f7007bc03c50df7929c3992938c9"
+      },
+      "matches_original": true
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/S20_IMPLEMENTATION_REPORT_D128.md",
+      "original_checkpoint_pin": {
+        "bytes": 6763,
+        "sha256": "3573021ea588d60b0f542aeb0bac9e61295ef4e845f72d5a5dcad3e756fc3fec"
+      },
+      "committed_git_blob": {
+        "bytes": 6635,
+        "sha256": "a9f61aa17f55b2e54a53805463262a030e6b5f90a06aa50238e3eee05098f29b",
+        "git_blob_sha1": "ea4d10d22dff80b01ccad6bbbe6e66c29b193489"
+      },
+      "matches_original": false
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/manifests/s20-implementation/implementation-pins.json",
+      "original_checkpoint_pin": {
+        "bytes": 1952,
+        "sha256": "30513ce7d1a00298a4ab1530047e08cfa595a93b9671c02c469c1aae05ed9abc"
+      },
+      "committed_git_blob": {
+        "bytes": 1952,
+        "sha256": "30513ce7d1a00298a4ab1530047e08cfa595a93b9671c02c469c1aae05ed9abc",
+        "git_blob_sha1": "47c3999f22ef26bba2180ad718b663aae5f655a9"
+      },
+      "matches_original": true
+    },
+    {
+      "path": "scripts/lab002_s20.py",
+      "original_checkpoint_pin": {
+        "bytes": 20515,
+        "sha256": "4d28a9d599e72263894c012735df7f3d17573b273e78222f3a0fea4ae541a01d"
+      },
+      "committed_git_blob": {
+        "bytes": 20515,
+        "sha256": "4d28a9d599e72263894c012735df7f3d17573b273e78222f3a0fea4ae541a01d",
+        "git_blob_sha1": "3cbad63f26f18c6f866bb9d29c1e65f2b1c5a7c4"
+      },
+      "matches_original": true
+    },
+    {
+      "path": "src/lab002_synthetic_s20.py",
+      "original_checkpoint_pin": {
+        "bytes": 33178,
+        "sha256": "ad666b5444bc860c940578e8e6a3e9e3e8176a41932319607dfcb2f38771295e"
+      },
+      "committed_git_blob": {
+        "bytes": 33178,
+        "sha256": "ad666b5444bc860c940578e8e6a3e9e3e8176a41932319607dfcb2f38771295e",
+        "git_blob_sha1": "2092afb98b2d6664d3f94988a964ad3740999370"
+      },
+      "matches_original": true
+    },
+    {
+      "path": "src/lab002_synthetic_isolation.py",
+      "original_checkpoint_pin": {
+        "bytes": 38336,
+        "sha256": "079cc1d5e6a8efa9bf14cb73d70ee893fabc8716a729e498009424ffc516a2d7"
+      },
+      "committed_git_blob": {
+        "bytes": 38336,
+        "sha256": "079cc1d5e6a8efa9bf14cb73d70ee893fabc8716a729e498009424ffc516a2d7",
+        "git_blob_sha1": "745fbc4b0bf0a5a65a67f5e6054fa02623d7840d"
+      },
+      "matches_original": true
+    },
+    {
+      "path": "tests/synthetic_attention_s20/test_implementation.py",
+      "original_checkpoint_pin": {
+        "bytes": 15085,
+        "sha256": "8203f26e8157469a13dd8971a9933b361629e85b51041ede162205d377808e15"
+      },
+      "committed_git_blob": {
+        "bytes": 15085,
+        "sha256": "8203f26e8157469a13dd8971a9933b361629e85b51041ede162205d377808e15",
+        "git_blob_sha1": "7e783f1257b33501b7a46a64e7d07c8b05c0a2d0"
+      },
+      "matches_original": true
+    },
+    {
+      "path": "tests/synthetic_attention_d128/test_isolation.py",
+      "original_checkpoint_pin": {
+        "bytes": 10328,
+        "sha256": "dfb5bb086a570b89ab7e18bff4ac5e0890234fc4ff1eceaf0ec1840ab0385575"
+      },
+      "committed_git_blob": {
+        "bytes": 10328,
+        "sha256": "dfb5bb086a570b89ab7e18bff4ac5e0890234fc4ff1eceaf0ec1840ab0385575",
+        "git_blob_sha1": "4f9ac58f7af50fdc6b04739e20e872eea037576f"
+      },
+      "matches_original": true
+    },
+    {
+      "path": "journal/2026-10-09-d128-s20-isolation-repair.md",
+      "original_checkpoint_pin": {
+        "bytes": 3957,
+        "sha256": "638d96044fb959e7ee5e8b2785511eaab4ee888a4563854096f3037a29aeabb0"
+      },
+      "committed_git_blob": {
+        "bytes": 3886,
+        "sha256": "3896634e700d88f5e821c905097c920405aab42ce593653978078d301ed76822",
+        "git_blob_sha1": "670e8e7d9759017d711e533dd27e71f0516f064e"
+      },
+      "matches_original": false
+    }
+  ]
+}

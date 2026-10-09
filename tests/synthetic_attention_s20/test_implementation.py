@@ -8,7 +8,9 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "scripts"))
 import lab002_synthetic_s20 as s20
+import lab002_s20 as s20_cli
 
 
 def independent_witness(rows, family, group):
@@ -249,6 +251,22 @@ class S20ImplementationTests(unittest.TestCase):
             self.assertEqual(hashlib.sha256(data).hexdigest(), item["sha256"], item["path"])
             pinned = subprocess.check_output(["git", "rev-parse", f"{source}:{item['path']}"], cwd=ROOT, text=True).strip()
             self.assertEqual(pinned, item["git_blob_sha1"], item["path"])
+
+
+
+class ImplementationPinEOLTests(unittest.TestCase):
+    def test_implementation_blob_pins_are_independent_of_checkout_eol(self):
+        path = "tests/synthetic_attention_d128/test_isolation.py"
+        raw = (ROOT / path).read_bytes()
+        lf_bytes = raw.replace(b"\r\n", b"\n")
+        crlf_bytes = lf_bytes.replace(b"\n", b"\r\n")
+        self.assertNotEqual(lf_bytes, crlf_bytes)
+        lf_blob, lf_id = s20_cli.git_blob_bytes(path, lf_bytes)
+        crlf_blob, crlf_id = s20_cli.git_blob_bytes(path, crlf_bytes)
+        self.assertEqual(lf_id, crlf_id)
+        self.assertEqual(lf_blob, crlf_blob)
+        self.assertEqual(hashlib.sha256(lf_blob).hexdigest(),
+                         hashlib.sha256(crlf_blob).hexdigest())
 
 
 if __name__ == "__main__":

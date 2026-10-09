@@ -15,34 +15,22 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 **LAB-002 S20 / EXPERIMENT_LOCKED / Protocol V1 FROZEN. A5 remains S99 archived.**
 
-**Active D129 independent review: ACCEPT D128 Windows AppContainer isolation
-and accepted DEVELOPMENT corpus; HOLD S20 EXIT on two narrow evidence and
-clean-build problems.** A fresh 172/172 regression run passed, including
-seven AppContainer adversarial denials. Frozen source pins 10/10, changed
-implementation pins 5/5 and local corpus files 4/4 match. Fresh verify-dev
-reproduces the 448 episodes / 114,688 rows and original observation/truth
-SHA-256. D127's same-process/future/oracle access R1 is closed.
+**D130 resolves D129 R2/R3. S20 EXIT CANDIDATE is ready for fresh independent Rex/GPT review; the separate owner exit decision is still pending.** D128 AppContainer isolation and the accepted DEVELOPMENT corpus remain intact.
 
-**R2:** D128 checkpoint's documentary artifact pins are 8/10 against exact
-committed Git blob bytes. The report and journal SHA/size values reflect CRLF
-worktree bytes; the committed copies are LF. No substantive content differs,
-but the manifest is incorrectly pinned. Must correct exact Git-blob pins.
+R2: a versioned D130 erratum audits all 10 D128 artifact pins against exact committed Git blob bytes at D128 commit ef313b29107a4dcf65dfef9dff8c206d6200a3d7. Eight existing claims match. The two corrected report/journal pins use committed LF blobs; CRLF normalization matches exactly. The historical D128 checkpoint is preserved.
 
-**R3:** New D128 Gate 1 isolation tests insist D126 DEV observation and
-evaluator truth files already exist on disk, although these files are
-local-only and excluded from Git. This makes a clean-checkout first-build
-Gate 1 impossible before creating the corpus, contrary to D125's frozen
-Gate1-before-acquisition sequence. Replace those dependencies with temporary
-protected adversarial canary files, retaining actual access-denial tests.
+R3: D128 isolation tests create temporary synthetic protected canary files in the trusted parent before the AppContainer children start. Parent reads and verifies exact canary bytes. The probes still require denied absolute, extended, traversal and inheritable-handle access. A fresh isolated Git worktree without any DEV corpus passed the actual Gate 1 command before corpus creation.
 
-**Exact next: ONE D130 narrowly bounded S20 correction of R2/R3 only.**
-Do not alter the approved AppContainer isolation logic, D125 frozen Protocol,
-generator, encoder, evaluator or already-pinned DEV corpus. Correct the
-documentary Git-blob pins, make Gate1 tests corpus-independent, refresh changed
-implementation pins, rerun tests and exact local hashes. Return for
-independent S20 Exit review; separate owner approval precedes S30.
-LAB-002 stays S20/EXPERIMENT_LOCKED/FROZEN, A5 S99 archived and S30 CLOSED.
-No contestant policy, locked data, FlyWire or real social evidence was used.
+Verification: 173/173 tests pass (the 172-test inherited set plus the D130 EOL pin regression), D125 frozen source pins 10/10, Git-clean implementation pins pass, clean-workspace Gate 1 and post-Gate-1 pinning pass, verify-dev passes, and all four accepted local DEVELOPMENT artifact byte/hash pins match. No S20 production mechanism or frozen protocol changed; the existing corpus remains byte-identical.
+
+**Exact next:** fresh independent Rex/GPT S20 exit review. Then await the owner's separate S20 exit decision. Do not transition to S30 automatically. LAB-002 remains S20 / EXPERIMENT_LOCKED / FROZEN, A5 S99 archived, S30 CLOSED. No contestants, locked data, benchmark, FlyWire, or social raw content were accessed.
+
+D130 evidence:
+- experiments/LAB-002-social-news-radar/S20_REPRODUCIBILITY_CORRECTION_D130.md
+- experiments/LAB-002-social-news-radar/manifests/d130-d128-pin-correction/d128-artifact-pin-erratum.json
+- experiments/LAB-002-social-news-radar/manifests/d130-s20-correction/checkpoint.json
+- experiments/LAB-002-social-news-radar/manifests/d130-s20-correction/clean-workspace-gate1.json
+- journal/2026-10-09-d130-s20-reproducibility-repair.md
 
 Active D129 evidence:
 - `experiments/LAB-002-social-news-radar/S20_REVIEW_D129.md`

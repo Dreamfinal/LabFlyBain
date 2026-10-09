@@ -2,6 +2,7 @@
 import os
 from pathlib import Path
 import sys
+import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -32,19 +33,48 @@ class D128IsolationTests(unittest.TestCase):
     def setUpClass(cls):
         if os.name != "nt":
             raise unittest.SkipTest("D128 AppContainer proof requires Windows")
-        cls.runner = IsolatedRunner()
-        cls.episode = s20.generate_episode(s20.DEV_MASTER, "DEVELOPMENT", 0, 0)
+        # Gate 1 runs before any DEV corpus is permitted to exist. Create
+        # identifiable, non-secret protected files in a disposable directory
+        # before starting any AppContainer child, and prove the trusted parent
+        # can read the exact bytes.
+        cls.canary_temp = tempfile.TemporaryDirectory(prefix="lab002-d130-canary-")
+        try:
+            cls.canary_dir = Path(cls.canary_temp.name) / "protected"
+            cls.canary_dir.mkdir()
+            cls.canary_bytes = {
+                "visible": b"LAB002 D130 SYNTHETIC VISIBLE CANARY\n",
+                "truth": b"LAB002 D130 SYNTHETIC TRUTH CANARY\n",
+            }
+            cls.canaries = {
+                "visible": cls.canary_dir / "visible-canary.bin",
+                "truth": cls.canary_dir / "truth-canary.bin",
+            }
+            for name, path in cls.canaries.items():
+                path.write_bytes(cls.canary_bytes[name])
+                if not path.is_file() or path.read_bytes() != cls.canary_bytes[name]:
+                    raise AssertionError(f"parent cannot verify protected {name} canary")
+            cls.runner = IsolatedRunner()
+            cls.episode = s20.generate_episode(s20.DEV_MASTER, "DEVELOPMENT", 0, 0)
+        except Exception:
+            if hasattr(cls, "runner"):
+                cls.runner.close()
+            cls.canary_temp.cleanup()
+            raise
 
     @classmethod
     def tearDownClass(cls):
-        if hasattr(cls, "runner"):
-            cls.runner.close()
+        try:
+            if hasattr(cls, "runner"):
+                cls.runner.close()
+        finally:
+            if hasattr(cls, "canary_temp"):
+                cls.canary_temp.cleanup()
 
     def test_absolute_alias_and_directory_traversal_reads_are_denied(self):
-        visible = ROOT / "data/processed/lab002_s20_dev/contestant/observations.jsonl"
-        truth = ROOT / "data/processed/lab002_s20_dev/evaluator/truth-sidecar.jsonl"
-        self.assertTrue(visible.is_file())
-        self.assertTrue(truth.is_file())
+        visible = self.canaries["visible"]
+        truth = self.canaries["truth"]
+        self.assertEqual(visible.read_bytes(), self.canary_bytes["visible"])
+        self.assertEqual(truth.read_bytes(), self.canary_bytes["truth"])
         extended_truth = "\\\\?\\" + str(truth)
         traversal_truth = Path(sys.executable).resolve().parent / os.path.relpath(
             truth, Path(sys.executable).resolve().parent)
@@ -60,8 +90,8 @@ class D128IsolationTests(unittest.TestCase):
             self.assertNotIn("LEAK:", transcript)
 
     def test_parent_environment_variables_are_not_inherited(self):
-        truth = ROOT / "data/processed/lab002_s20_dev/evaluator/truth-sidecar.jsonl"
-        visible = ROOT / "data/processed/lab002_s20_dev/contestant/observations.jsonl"
+        truth = self.canaries["truth"]
+        visible = self.canaries["visible"]
         os.environ["LAB002_TRUTH_PATH"] = str(truth)
         os.environ["LAB002_TAPE_PATH"] = str(visible)
         source = (
@@ -81,7 +111,8 @@ class D128IsolationTests(unittest.TestCase):
 
     def test_inheritable_protected_file_handle_is_not_inherited(self):
         import ctypes
-        truth = ROOT / "data/processed/lab002_s20_dev/evaluator/truth-sidecar.jsonl"
+        truth = self.canaries["truth"]
+        self.assertEqual(truth.read_bytes(), self.canary_bytes["truth"])
         kernel = ctypes.WinDLL("kernel32", use_last_error=True)
         kernel.CreateFileW.argtypes = [ctypes.c_wchar_p, ctypes.c_uint32, ctypes.c_uint32,
                                        ctypes.c_void_p, ctypes.c_uint32, ctypes.c_uint32,
@@ -89,7 +120,9 @@ class D128IsolationTests(unittest.TestCase):
         kernel.CreateFileW.restype = ctypes.c_void_p
         handle = kernel.CreateFileW(str(truth), 0x80000000, 0x7, None, 3, 0x80, None)
         self.assertNotIn(handle, (None, ctypes.c_void_p(-1).value))
-        kernel.SetHandleInformation(handle, 1, 1)
+        if not kernel.SetHandleInformation(handle, 1, 1):
+            _close(handle)
+            self.fail("could not mark protected canary handle inheritable")
         source = (
             "import msvcrt,sys\n"
             f"_h={int(handle)}\n"

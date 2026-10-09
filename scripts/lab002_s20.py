@@ -28,6 +28,17 @@ def json_bytes(obj) -> bytes:
     return (json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n").encode("utf-8")
 
 
+def git_blob_bytes(path: str, content: bytes | None = None) -> tuple[bytes, str]:
+    """Return Git-clean blob bytes for a worktree path, independent of checkout EOLs."""
+    raw = (ROOT / path).read_bytes() if content is None else content
+    blob_id = subprocess.check_output(
+        ["git", "hash-object", "-w", f"--path={path}", "--stdin"],
+        cwd=ROOT, input=raw,
+    ).decode("ascii").strip()
+    blob = subprocess.check_output(["git", "cat-file", "blob", blob_id], cwd=ROOT)
+    return blob, blob_id
+
+
 def freeze_audit() -> dict:
     frozen = json.loads(MANIFEST.read_text(encoding="utf-8"))
     source = frozen["frozen_source"]["source_commit"]
@@ -70,8 +81,9 @@ def write_implementation_pins(evidence: dict) -> dict:
                "tests/synthetic_attention_d128/test_isolation.py"]
     files = []
     for rel in sources:
-        content = (ROOT / rel).read_bytes()
-        files.append({"path": rel, "bytes": len(content), "sha256": sha(content)})
+        content, blob_id = git_blob_bytes(rel)
+        files.append({"path": rel, "bytes": len(content), "sha256": sha(content),
+                      "git_blob_sha1": blob_id})
     result = {
         "schema_version": 1,
         "gate": "S20_GATE_1_IMPLEMENTATION_PIN",
@@ -111,8 +123,9 @@ def verify_implementation_pins() -> dict:
     if pin["interpreter"]["implementation"] != platform.python_implementation() or pin["interpreter"]["version"] != platform.python_version():
         raise RuntimeError("IMPLEMENTATION_RUNTIME_MISMATCH")
     for item in pin["files"]:
-        data = (ROOT / item["path"]).read_bytes()
-        if len(data) != item["bytes"] or sha(data) != item["sha256"]:
+        data, blob_id = git_blob_bytes(item["path"])
+        if (len(data) != item["bytes"] or sha(data) != item["sha256"]
+                or blob_id != item.get("git_blob_sha1")):
             raise RuntimeError("IMPLEMENTATION_FILE_PIN_MISMATCH:" + item["path"])
     return pin
 
