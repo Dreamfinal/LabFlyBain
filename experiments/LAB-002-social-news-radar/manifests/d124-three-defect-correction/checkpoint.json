@@ -35,20 +35,23 @@
     "C3 separate pair-shared recipe addresses from normative episode-unique identities using episode_identity_v1 stream 7 and literal episode_index; validate sidecar join keys and reject collisions"
   ],
   "review_checks": {
-    "d124_static_tests": "21/21 PASS",
+    "d124_static_tests": "22/22 PASS",
     "d122_fixtures": "16/16 PASS",
     "d120_fixtures": "9/9 PASS",
     "d118_fixtures": "3/3 PASS",
     "d108_mechanics": "13/13 PASS",
     "social_radar_regression": "89/89 PASS",
-    "total_fresh_tests": "151/151 PASS",
+    "total_fresh_tests": "152/152 PASS",
     "json_and_schema_consistency": "PASS",
     "448_dev_episode_identity_uniqueness": "448/448 PASS",
     "decisions_append_only": "PASS",
     "git_diff_check": "PASS",
     "preexisting_untracked_preserved_unstaged": true,
-    "independent_acceptance": "PENDING fresh Rex/GPT review",
-    "owner_freeze_decision": "PENDING"
+    "independent_acceptance": "PENDING fresh review of follow-up commit",
+    "owner_freeze_decision": "PENDING",
+    "d124_machine_plan_disposition_precedence": "PASS; all-vetoed is NOT_COMPETITIVE; NOT_MATCHED requires a surviving Fly tuple",
+    "first_independent_review": "NO_GO on 9b8783537300b83a620bf9e00acf874e9d14fb13; exact machine-plan ambiguity corrected in this follow-up",
+    "fresh_independent_acceptance": "PENDING review of follow-up commit"
   },
   "prohibited_or_not_done": [
     "Code/Fly calibration",
@@ -63,13 +66,13 @@
   "artifact_pins": [
     {
       "path": "DECISIONS.md",
-      "bytes": 251595,
-      "sha256": "246ae66e45878712328aabb265d0ebc8f83324565d4b3deacd818cb196f7c860"
+      "bytes": 252370,
+      "sha256": "9ced6584e773e1ac596e09242491ed1dbed2aefcbd268c7dde6a865fb8b93d2f"
     },
     {
       "path": "current_state.md",
-      "bytes": 22002,
-      "sha256": "5111d103b6728d1deb16887984daa91d88f3fdd5a10d6587e29e254a4ee36b9c"
+      "bytes": 22252,
+      "sha256": "493099292d12794952d241ff22d267063fef8f72ec4739e243d6dce6744479f8"
     },
     {
       "path": "experiments/LAB-002-social-news-radar/S10_SYNTHETIC_ATTENTION_PROTOCOL_V0_D124.md",
@@ -78,18 +81,18 @@
     },
     {
       "path": "experiments/LAB-002-social-news-radar/S10_SYNTHETIC_FREEZE_READINESS_D124.md",
-      "bytes": 3372,
-      "sha256": "26b87bb3c1039958a6839d3b61553d4f6c9670890f728d1f87218db9254f20a5"
+      "bytes": 3490,
+      "sha256": "37f84e44a6d17567969837ca56618d6236122aff79aed3505979013b413c8484"
     },
     {
       "path": "experiments/LAB-002-social-news-radar/S10_SYNTHETIC_PROTOCOL_CORRECTION_D124.md",
-      "bytes": 3763,
-      "sha256": "3da6d5a636a6d93dc2b3acbd12ad6f8cc6d6ca14d2626024c6d01923fc8cf383"
+      "bytes": 4193,
+      "sha256": "d8f9a90c217d69e26fc98d0fc7605228c422e64f4da91cd3669cd558e2e88377"
     },
     {
       "path": "experiments/LAB-002-social-news-radar/synthetic-attention-plan-d124.json",
-      "bytes": 16287,
-      "sha256": "baec2239842e1e03ab20f47e3583c7d8ef0a1ca36e5c193efc7f0e724631ebb7"
+      "bytes": 16562,
+      "sha256": "e862906f44953147826705355651314cf57f1a69a0fa676509fccccad3922af4"
     },
     {
       "path": "experiments/LAB-002-social-news-radar/synthetic-generator-spec-d124.md",
@@ -108,13 +111,13 @@
     },
     {
       "path": "tests/synthetic_attention_d124/test_contract.py",
-      "bytes": 29520,
-      "sha256": "99de8bc2765a09bdb341e221d7375aec5b10cb0af28eeec2f7240f108fbaac98"
+      "bytes": 30172,
+      "sha256": "639a7d8a1938ae708830bb171806eb6f58396c1b2e17de3f422da3a5e0d42591"
     },
     {
       "path": "journal/2026-10-09-d124-three-defect-correction.md",
-      "bytes": 2066,
-      "sha256": "9aa0365a63948224e1971e90a6d4d93665260167812fc1c0ec9b0c278a1733f6"
+      "bytes": 2685,
+      "sha256": "01a7012c1ea05890adb9ad554fc3857c9362332d80202f720a5b77bccc4d01c6"
     }
   ],
   "unchanged_reference_pins": [

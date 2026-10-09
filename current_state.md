@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: UNFROZEN_S10
 state_id: S10
 state: LAB_READY
-status: d124_c1_c2_c3_corrected_freeze_candidate_pending_independent_review
+status: d124_c1_c2_c3_corrected_freeze_candidate_pending_fresh_independent_review
 last_updated: 2026-10-09
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -17,7 +17,7 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 **D124 closes D123's three concrete blockers as a targeted S10 correction.** C1 replays chronological per-episode ROUTE actions through the eight-token ledger; computed totals are 12 requested, 10 delivered, 2 denied, with first denial after eight deliveries in the same episode. C2 applies a global Code Pareto frontier and weak-dominance veto before unchanged symmetric-band matching; out-of-band dominators yield `NOT_COMPETITIVE`. C3 limits pair-shared slots to recipe streams 1–6 and uses literal episode index for stream 7 identity; 448/448 DEV IDs are unique and sidecar collisions reject.
 
-D124 and inherited regressions pass 151/151. JSON/schema and custody consistency, pins, append-only DECISIONS, and `git diff --check` pass. Verdict: **FREEZE_CANDIDATE**, pending fresh independent review. D120 historical artifacts remain unchanged. No controller, generator execution, episode/locked data, benchmark, social raw content, FlyWire, A5 retune, freeze or S20 transition occurred. Owner freeze/S20 remain CLOSED.
+D124 and inherited regressions pass 152/152. The first independent review found and D124 follow-up corrected a machine-plan disposition wording ambiguity: `NOT_MATCHED` now explicitly requires a Fly tuple surviving the global veto; all-vetoed is `NOT_COMPETITIVE`. JSON/schema and custody consistency, pins, append-only DECISIONS, and `git diff --check` pass. Verdict: **FREEZE_CANDIDATE**, pending fresh independent review of the follow-up commit. D120 historical artifacts remain unchanged. No controller, generator execution, episode/locked data, benchmark, social raw content, FlyWire, A5 retune, freeze or S20 transition occurred. Owner freeze/S20 remain CLOSED.
 
 **Historical D117 independently ACCEPTS D116 SYNTHETIC-FIRST STRATEGY, not its
 readiness for Protocol freeze or S20.** D116 is documentation only:

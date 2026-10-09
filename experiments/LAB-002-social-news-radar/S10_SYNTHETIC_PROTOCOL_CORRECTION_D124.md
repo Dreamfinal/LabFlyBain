@@ -15,19 +15,21 @@ D124 computes the Code Pareto frontier over all 32 once-scored DEV configuration
 
 D123's A and B outside-band dominators now produce `NOT_COMPETITIVE`, blocking those apparent Fly advantages. The full frontier, per-Fly dispositions and selected pairs freeze on DEV. Locked analysis and `CODE_DOMINATES` use the same frozen frontier-selected tuple pairs/statuses with no selection, recomputation or rematching.
 
+The first independent D124 review identified overlapping wording in the machine plan's generic `NOT_MATCHED` rule. D124 follow-up makes disposition precedence explicit: all Fly tuples vetoed means `NOT_COMPETITIVE`; `NOT_MATCHED` requires at least one surviving tuple without an eligible comparator; otherwise `MATCHED`. A regression locks this distinction to the all-vetoed C2 case.
+
 ## C3 — Unique episode identity
 
 Pair-shared `recipe_slot` mapping is now limited to recipe streams 1–6. Episode IDs use `episode_identity_v1` with `(family_index, literal episode_index, stream=7, ordinal=0)`, explicitly outside pair-shared addressing. Static PRNG enumeration verifies 448 unique IDs for all DEV episode addresses. A split-level duplicate causes `EPISODE_ID_COLLISION`, with no retry or rekey. Evaluator sidecars join by `(split_namespace, episode_id)` and validate the stored family/index address; duplicate keys and mismatched addresses reject. D120's seed custody, locked batches and bootstrap inputs are unchanged.
 
 ## Verification
 
-- D124 focused static tests: **21/21 PASS**.
+- D124 focused static tests: **22/22 PASS** (including disposition-precedence follow-up).
 - D122 historical fixtures: **16/16 PASS**.
 - D120 fixtures: **9/9 PASS**.
 - D118 fixtures: **3/3 PASS**.
 - D108 browser mechanics: **13/13 PASS**.
 - Social-radar regressions (`PYTHONPATH=src`): **89/89 PASS**.
-- Total freshly run tests: **151/151 PASS**.
+- Total freshly run tests: **152/152 PASS**.
 - JSON/schema consistency, 448-ID vector, artifact pins, `DECISIONS.md` append-only and `git diff --check`: **PASS**.
 
 No generator, controller or policy was implemented or executed. No synthetic episode tape, locked dataset, winner benchmark, social raw content, FlyWire source or A5 controller was accessed or changed.

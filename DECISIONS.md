@@ -2606,3 +2606,16 @@ Protocol freeze and S20 remain closed.
 
 Evidence: D124 protocol/spec/plan/vectors/tests, readiness matrix, correction
 report, journal and checkpoint manifest.
+
+### D-124 independent-review follow-up
+
+The first review of commit `9b8783537300b83a620bf9e00acf874e9d14fb13`
+returned NO_GO because the machine plan's generic `not_matched` wording could
+overlap with the all-vetoed `NOT_COMPETITIVE` disposition. D124 follow-up
+clarifies precedence in the plan and adds a regression binding the all-vetoed
+case to `NOT_COMPETITIVE`; `NOT_MATCHED` now requires at least one surviving
+Fly tuple and no eligible frontier comparator. This closes the wording
+ambiguity without changing the frontier, grid, matching bands, or locked
+selection. Focused D124 tests are now 22/22 and all inherited suites total
+152/152 PASS. Verdict remains FREEZE_CANDIDATE pending a fresh independent
+review of the follow-up commit; owner freeze remains separate.

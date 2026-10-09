@@ -487,6 +487,16 @@ class ParetoFairnessTests(unittest.TestCase):
         self.assertEqual(select_fair_condition(code,fly,"A")["disposition"],"NOT_MATCHED")
         self.assertEqual(select_fair_condition(code,fly,"B")["disposition"],"NOT_MATCHED")
 
+    def test_c2_machine_plan_disposition_precedence_is_nonoverlapping(self):
+        code=[{"index":0,"recall":.9,"route":.01},{"index":1,"recall":.5,"route":.04}]
+        fly=[{"index":0,"recall":.8,"route":.03}]
+        self.assertEqual(select_fair_condition(code,fly,"A")["disposition"],"NOT_COMPETITIVE")
+        plan=json.loads(PLAN.read_text(encoding="utf-8"))
+        rule=plan["scoring"]["not_matched"]
+        self.assertIn("NOT_COMPETITIVE when every Fly tuple is weakly dominated",rule)
+        self.assertIn("NOT_MATCHED only when at least one Fly tuple survives the global veto",rule)
+        self.assertIn("Otherwise emit MATCHED",rule)
+
     def test_c2_locked_uses_frozen_dev_frontier_status_and_tuple_ids(self):
         frozen={"frontier":[1,4,7],"A":{"status":"MATCHED","code":4,"fly":7},"B":{"status":"NOT_COMPETITIVE","code":None,"fly":None}}
         locked_outcomes={"A":{"code":0,"fly":31},"B":{"code":31,"fly":0}}

@@ -12,6 +12,17 @@ Created versioned D124 protocol, generator/evaluator/mechanism spec, machine pla
 
 ## Verification
 
-D124 21/21; D122 16/16; D120 9/9; D118 3/3; D108 13/13; social radar 89/89: **151/151 total**. JSON/schema checks, D120 custody/batch/bootstrap consistency, 448-ID static check, artifact pins and `git diff --check` pass. Exact commit SHA is available after commit/push.
+D124 22/22; D122 16/16; D120 9/9; D118 3/3; D108 13/13; social radar 89/89: **152/152 total**. JSON/schema checks, D120 custody/batch/bootstrap consistency, 448-ID static check, artifact pins and `git diff --check` pass. Exact follow-up commit SHA is recorded after commit/push.
 
 No experiment tape/data, controller, calibration, benchmark, locked set, social raw content, FlyWire dependency, A5 retune, protocol freeze or S20 transition occurred. Canonical state remains LAB-002 S10 / LAB_READY / UNFROZEN; A5 S99 archived. Verdict: FREEZE_CANDIDATE for independent review only.
+
+## Independent-review follow-up
+
+The first fresh review of commit `9b8783537300b83a620bf9e00acf874e9d14fb13`
+returned NO_GO for one wording ambiguity: the machine-plan `not_matched` rule
+could label an all-vetoed condition, despite the adjacent protocol rules
+assigning it `NOT_COMPETITIVE`. Updated the plan to define mutually exclusive
+precedence and added a regression for the all-vetoed case. No selection logic,
+evaluation budget, or locked-data rule changed. The follow-up commit is pending
+fresh independent review; owner freeze remains separate. Regression total after
+the added test is 152/152 PASS.
