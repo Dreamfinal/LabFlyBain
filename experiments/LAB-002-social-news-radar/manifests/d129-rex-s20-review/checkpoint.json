@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-129",
+  "date": "2026-10-09",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "reviewed_commit": "ef313b29107a4dcf65dfef9dff8c206d6200a3d7",
+  "previous_review_commit": "08acff8b198966efa33a0846ad7cdef8e6ac81ad",
+  "state_before": {
+    "id": "S20",
+    "name": "EXPERIMENT_LOCKED",
+    "protocol": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1"
+  },
+  "state_after": {
+    "id": "S20",
+    "name": "EXPERIMENT_LOCKED",
+    "protocol": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1"
+  },
+  "a5": "S99 archived unchanged",
+  "protocol_frozen": true,
+  "s20_exit_accepted": false,
+  "s30_opened": false,
+  "owner_exit_decision": "PENDING",
+  "verdict": "D128_APPCONTAINER_ISOLATION_ACCEPTED;S20_EXIT_NO_GO_R2_R3",
+  "verification": {
+    "fresh_regression_tests": {
+      "d128": "7/7 PASS",
+      "s20": "13/13 PASS",
+      "d124": "22/22 PASS",
+      "d122": "16/16 PASS",
+      "d120": "9/9 PASS",
+      "d118": "3/3 PASS",
+      "d108": "13/13 PASS",
+      "social_radar": "89/89 PASS",
+      "total": "172/172 PASS"
+    },
+    "actual_windows_appcontainer_token_and_sid": "VERIFIED_BY_D128_OS_CALLS_AND_NEGATIVE_SCRIPT_TESTS",
+    "d127_same_process_exposure": "CLOSED_BY_D128",
+    "frozen_d125_source_pins": "10/10 PASS",
+    "updated_s20_implementation_pins": "5/5 PASS",
+    "unchanged_development_corpus_file_pins": "4/4 PASS",
+    "fresh_verify_dev": "PASS;448 episodes,114688 rows,exact observation and truth hashes",
+    "observation_sha256": "cd7b02326586494764bbb95b97ead0aaced687c84a94c11f5d1c21e86cd41ab0",
+    "truth_sha256": "a4f676a0265dac7bf56d7d66af2f333b2c0c3ab309c6d8df38b5f052378ab70d",
+    "d128_exact_git_blob_artifact_pins": "8/10 PASS; report/journal are incorrectly pinned as CRLF worktree bytes",
+    "d128_documentary_content_vs_committed": "Report 128 CRLF and journal 71 CRLF normalization exactly reproduce committed LF bytes; no substantive text drift",
+    "clean_checkout_gate1_before_corpus": "FAIL: D128 test suite asserts local-only corpus artifacts exist",
+    "git_sync_at_review_start": "HEAD == fetched origin/main == ef313b2",
+    "decisions_append_only": "PASS; exact previous HEAD prefix",
+    "d129_artifact_pins": "5/5 pinned from staged Git blob bytes"
+  },
+  "blockers": [
+    {
+      "id": "R2",
+      "kind": "metadata_integrity",
+      "severity": "S20_exit_evidence_repair",
+      "finding": "D128 report and journal checkpoint SHA-256/size pins are CRLF worktree rather than committed LF Git blobs",
+      "report_expected_bytes": 6763,
+      "report_committed_bytes": 6635,
+      "journal_expected_bytes": 3957,
+      "journal_committed_bytes": 3886,
+      "fix": "Versioned re-pin exact committed Git blob hashes and sizes; do not edit historical evidence"
+    },
+    {
+      "id": "R3",
+      "kind": "reproducibility_gate_order",
+      "severity": "S20_exit_clean_bootstrap",
+      "finding": "D128 Gate1 invokes tests requiring preexisting ignored DEV observations and evaluator truth files; D125 frozen contract demands Gate1 before creating corpus",
+      "fix": "Temporary protected adversarial canaries independent of corpus; test a clean Gate1 -> pin -> generate-dev/verify-dev path without modifying accepted DEV"
+    }
+  ],
+  "accepted": [
+    "D128 Windows AppContainer process isolation and adversarial protected-file denial",
+    "Fresh child/row-by-row challenged IPC and private supervisor quota",
+    "Frozen source and implementation hashes",
+    "DEV synthetic corpus content, identity and exact byte regeneration"
+  ],
+  "required_next_action": "ONE bounded D130 S20 fix of documentary pins and corpus-independent Gate1 canaries; independent S20 exit re-review, then separate owner approval before S30",
+  "prohibited": [
+    "Alter frozen D124 Protocol V1",
+    "Rewrite generator/encoder/evaluator mechanics",
+    "Change DEVELOPMENT seed, observation bytes, truth sidecar or hashes",
+    "Code/Fly contestant implementation or tuning",
+    "Locked data or winner benchmark",
+    "Social raw-content access",
+    "FlyWire dependency",
+    "A5 retuning",
+    "S30 transition"
+  ],
+  "evidence": {
+    "report": "experiments/LAB-002-social-news-radar/S20_REVIEW_D129.md",
+    "journal": "journal/2026-10-09-d129-rex-d128-s20-review.md"
+  },
+  "artifact_pins": [
+    {
+      "path": ".gitattributes",
+      "bytes": 7358,
+      "sha256": "1e44db298cf085f27079f0e3203bb462d3fd40893494b6560fd0f942e0eaa9fc"
+    },
+    {
+      "path": "DECISIONS.md",
+      "bytes": 265237,
+      "sha256": "752dda38cb8af83599556f619777b43f1a631b6be315ac3282638da2f28b41ad"
+    },
+    {
+      "path": "current_state.md",
+      "bytes": 27706,
+      "sha256": "08e9759148df9a513798edca58b311979319a310c07cbffd6b6e354adddeaa9c"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/S20_REVIEW_D129.md",
+      "bytes": 6232,
+      "sha256": "6bceb7c077b31198d9d1d4cd29f8ba47b6cb3b712e57acccf3491e72da7bff51"
+    },
+    {
+      "path": "journal/2026-10-09-d129-rex-d128-s20-review.md",
+      "bytes": 2702,
+      "sha256": "a25635149bd87939a32ac09f843122107719f67df63288323f95564574d176f6"
+    }
+  ],
+  "checkpoint_self_pin": "excluded to avoid recursive hash"
+}

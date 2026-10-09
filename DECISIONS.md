@@ -2791,3 +2791,54 @@ benchmark, social content or FlyWire work occurred.
 Evidence: `experiments/LAB-002-social-news-radar/S20_IMPLEMENTATION_REPORT_D128.md`,
 `journal/2026-10-09-d128-s20-isolation-repair.md`, and
 `experiments/LAB-002-social-news-radar/manifests/d128-s20-isolation-repair/checkpoint.json`.
+## D-129 — Independent D128 S20 isolation accepted; exit held for two narrow reproducibility defects (2026-10-09)
+
+Rex/GPT independently reviewed D128 at
+ef313b29107a4dcf65dfef9dff8c206d6200a3d7, with D127 as baseline.
+Fresh Windows tests: 7/7 adversarial D128 AppContainer, 13/13 S20
+implementation, 22/22 D124, 16/16 D122, 9/9 D120, 3/3 D118,
+13/13 D108, 89/89 social radar = **172/172 PASS**.
+D125 frozen Git-blob pins 10/10, D128 implementation pins 5/5,
+and local unchanged DEV corpus/manifest hashes 4/4 all PASS.
+Fresh verify-dev proves 448 episodes and 114,688 observation rows
+with identical evaluator-truth and observation SHA-256. A5 S99 preserved.
+
+**D127 R1 is closed:** D128 actually launches new AppContainer child
+processes, verifies their OS security identity, restricts filesystem/
+inherited handles, and delivers challenged rows one at a time. The
+adversarial tests deny future tape and evaluator-truth access; a
+scripted consumer cannot rely on the former same-process oracle path.
+No real Code/Fly contestants ran and no advantage is claimed.
+
+**R2 — evidence SHA inconsistency:** D128 checkpoint claimed 10 committed
+artifact pins, but independent exact Git-blob audit returned 8/10.
+S20_IMPLEMENTATION_REPORT_D128.md is pinned as 6763 CRLF bytes but the
+committed LF blob is 6635 bytes. D128 journal pinned as 3957 CRLF
+bytes but committed LF blob is 3886 bytes. Both worktree hashes match
+the incorrect pins; after CRLF->LF normalization, their bytes equal
+the committed content. This is bookkeeping, not substantive drift.
+
+**R3 — clean-build Gate 1 ordering:** scripts/lab002_s20.py::run_gate1()
+now invokes the D128 adversarial suite, but two tests require the
+local-only DEV observations/truth files before testing isolation.
+No data/processed/lab002_s20_dev files are tracked in Git. A new
+checkout consequently cannot pass Gate 1 before acquiring a corpus,
+contradicting the frozen D125 Gate1-before-corpus reproducibility gate.
+Use separate temporary protected adversarial canary files instead.
+
+**Decision:** ACCEPT D128's AppContainer mechanism and the D126 corpus;
+HOLD S20 EXIT pending ONE D130 bounded correction of R2/R3 only.
+Preserve frozen Protocol V1, AppContainer mechanics, generator/encoder/
+evaluator, exact DEVELOPMENT data bytes and hashes, and A5 S99.
+Re-pin the two documentary artifacts from committed Git bytes and make
+Gate1 isolation canaries independent of the corpus; refresh test
+implementation hashes and prove clean-build sequence without changing
+data. Then independent S20 exit review plus separate owner S30 approval.
+
+LAB-002 remains S20 / EXPERIMENT_LOCKED / FROZEN. S30 remains CLOSED.
+No Code/Fly policies, locked generation, benchmark, social raw content,
+FlyWire source, A5 retune or automatic lifecycle transition.
+
+Evidence: experiments/LAB-002-social-news-radar/S20_REVIEW_D129.md,
+journal/2026-10-09-d129-rex-d128-s20-review.md, and
+experiments/LAB-002-social-news-radar/manifests/d129-rex-s20-review/checkpoint.json.
