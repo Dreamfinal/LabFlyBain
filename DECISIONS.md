@@ -2619,3 +2619,12 @@ ambiguity without changing the frontier, grid, matching bands, or locked
 selection. Focused D124 tests are now 22/22 and all inherited suites total
 152/152 PASS. Verdict remains FREEZE_CANDIDATE pending a fresh independent
 review of the follow-up commit; owner freeze remains separate.
+
+### D-124 follow-up review disposition
+
+Fresh independent review of follow-up commit
+`54e64a30c4aadd2601de1a5e482d2a9938810356` returned **FREEZE_CANDIDATE**.
+The reviewer confirmed the prior disposition-wording blocker is closed and
+rechecked C1/C2/C3, all 152 regression tests, committed-byte pins, D122
+preservation, append-only history, and preservation of unrelated untracked
+assets. LAB-002 stays S10 / UNFROZEN. Owner freeze approval remains pending.

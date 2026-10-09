@@ -47,11 +47,13 @@
     "decisions_append_only": "PASS",
     "git_diff_check": "PASS",
     "preexisting_untracked_preserved_unstaged": true,
-    "independent_acceptance": "PENDING fresh review of follow-up commit",
-    "owner_freeze_decision": "PENDING",
+    "independent_acceptance": "FREEZE_CANDIDATE; follow-up review completed",
+    "owner_freeze_decision": "PENDING separate owner decision",
     "d124_machine_plan_disposition_precedence": "PASS; all-vetoed is NOT_COMPETITIVE; NOT_MATCHED requires a surviving Fly tuple",
     "first_independent_review": "NO_GO on 9b8783537300b83a620bf9e00acf874e9d14fb13; exact machine-plan ambiguity corrected in this follow-up",
-    "fresh_independent_acceptance": "PENDING review of follow-up commit"
+    "fresh_independent_acceptance": "FREEZE_CANDIDATE; reviewed commit 54e64a30c4aadd2601de1a5e482d2a9938810356",
+    "independent_review_task": "01a11e91-3d00-7531-9fc5-f4fd67997c58",
+    "reviewed_commit": "54e64a30c4aadd2601de1a5e482d2a9938810356"
   },
   "prohibited_or_not_done": [
     "Code/Fly calibration",
@@ -66,13 +68,13 @@
   "artifact_pins": [
     {
       "path": "DECISIONS.md",
-      "bytes": 252370,
-      "sha256": "9ced6584e773e1ac596e09242491ed1dbed2aefcbd268c7dde6a865fb8b93d2f"
+      "bytes": 252829,
+      "sha256": "67474dae64c4862a7d2051465ab9914a965ada45ddf8c998b67050e6705e5da7"
     },
     {
       "path": "current_state.md",
-      "bytes": 22252,
-      "sha256": "493099292d12794952d241ff22d267063fef8f72ec4739e243d6dce6744479f8"
+      "bytes": 22294,
+      "sha256": "b986f572c60934a253ba9e80097ae28f79d7a4f81a58e42161295a5314eefc20"
     },
     {
       "path": "experiments/LAB-002-social-news-radar/S10_SYNTHETIC_ATTENTION_PROTOCOL_V0_D124.md",
@@ -81,13 +83,13 @@
     },
     {
       "path": "experiments/LAB-002-social-news-radar/S10_SYNTHETIC_FREEZE_READINESS_D124.md",
-      "bytes": 3490,
-      "sha256": "37f84e44a6d17567969837ca56618d6236122aff79aed3505979013b413c8484"
+      "bytes": 3702,
+      "sha256": "99b9aad58516a92f2cd91f6e800c5b4799dd4009003a1dabf87c39b61c33e45a"
     },
     {
       "path": "experiments/LAB-002-social-news-radar/S10_SYNTHETIC_PROTOCOL_CORRECTION_D124.md",
-      "bytes": 4193,
-      "sha256": "d8f9a90c217d69e26fc98d0fc7605228c422e64f4da91cd3669cd558e2e88377"
+      "bytes": 4254,
+      "sha256": "525dc48c936d87673cbed051ee67189fc6fcdff3a2eb84933c2527d0f1831a44"
     },
     {
       "path": "experiments/LAB-002-social-news-radar/synthetic-attention-plan-d124.json",
@@ -116,8 +118,8 @@
     },
     {
       "path": "journal/2026-10-09-d124-three-defect-correction.md",
-      "bytes": 2685,
-      "sha256": "01a7012c1ea05890adb9ad554fc3857c9362332d80202f720a5b77bccc4d01c6"
+      "bytes": 2731,
+      "sha256": "86214fae948d5898e89f5b5539ee8ed1ef0780f1b09aebb3df3a39f7416f2438"
     }
   ],
   "unchanged_reference_pins": [

@@ -23,6 +23,6 @@ returned NO_GO for one wording ambiguity: the machine-plan `not_matched` rule
 could label an all-vetoed condition, despite the adjacent protocol rules
 assigning it `NOT_COMPETITIVE`. Updated the plan to define mutually exclusive
 precedence and added a regression for the all-vetoed case. No selection logic,
-evaluation budget, or locked-data rule changed. The follow-up commit is pending
-fresh independent review; owner freeze remains separate. Regression total after
-the added test is 152/152 PASS.
+evaluation budget, or locked-data rule changed. Fresh follow-up review returned
+FREEZE_CANDIDATE for commit `54e64a30c4aadd2601de1a5e482d2a9938810356`; owner
+freeze remains separate. Regression total after the added test is 152/152 PASS.

@@ -36,4 +36,4 @@ No generator, controller or policy was implemented or executed. No synthetic epi
 
 ## Boundary and next step
 
-D124 closes only C1/C2/C3 as an S10 correction. LAB-002 remains **S10 / UNFROZEN**, A5 remains **S99 archived**, Protocol freeze and S20 remain closed. Return this packet for fresh Rex/GPT independent review; owner freeze authorization remains a separate decision.
+D124 closes only C1/C2/C3 as an S10 correction. Fresh Rex/GPT independent review returned **FREEZE_CANDIDATE** for commit `54e64a30c4aadd2601de1a5e482d2a9938810356`. LAB-002 remains **S10 / UNFROZEN**, A5 remains **S99 archived**, Protocol freeze and S20 remain closed. Owner freeze authorization remains a separate decision.
