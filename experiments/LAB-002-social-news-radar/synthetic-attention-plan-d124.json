@@ -1,0 +1,325 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-124",
+  "date": "2026-10-09",
+  "experiment": "LAB-002-social-news-radar",
+  "state": {
+    "id": "S10",
+    "name": "LAB_READY",
+    "protocol_status": "UNFROZEN"
+  },
+  "predecessor": "D-123 independently accepted D122 progress but found C1/C2/C3 contradictions",
+  "question": "Compare fixed Code-32 and Fly-inspired-32 temporal rules on paired generator-defined causal targets using identical observations and policy-local 8-route quotas.",
+  "claim_boundary": [
+    "directional synthetic mechanism screen only",
+    "not real-news quality",
+    "not FlyWire/connectome fidelity",
+    "not browser or production evidence",
+    "A5 S99 and D092 unchanged"
+  ],
+  "source_documents": {
+    "protocol": "S10_SYNTHETIC_ATTENTION_PROTOCOL_V0_D124.md",
+    "generator_spec": "synthetic-generator-spec-d124.md",
+    "schema": "observation-schema-d120.json",
+    "freeze_matrix": "S10_SYNTHETIC_FREEZE_READINESS_D124.md",
+    "golden_vectors": "../../tests/synthetic_attention_d124/golden-vectors-d124.json",
+    "two_consumer_fixture": "../../tests/synthetic_attention_d124/two-consumer-divergence.json"
+  },
+  "observation_contract": {
+    "schema": "lab002.synthetic.obs.v1",
+    "fields": [
+      "coverage_milli",
+      "elapsed_ticks",
+      "group_count",
+      "group_intensity_milli",
+      "missing_count",
+      "schema",
+      "tick"
+    ],
+    "types_and_bounds": {
+      "schema": "constant string lab002.synthetic.obs.v1",
+      "tick": "integer 0..255",
+      "elapsed_ticks": "integer 1..256",
+      "missing_count": "integer 0..64",
+      "coverage_milli": "integer 0..1000",
+      "group_intensity_milli": "integer array length 16, each 0..4000",
+      "group_count": "integer array length 16, each 0..4"
+    },
+    "unknown_or_missing_field": "reject",
+    "canonical_serialization": "UTF-8 no BOM, sorted keys, compact JSON integer values, exactly one LF per row, final LF, 256 rows, SHA-256 over exact tape bytes",
+    "shared_bytes": "two independent consumers read same immutable tape bytes in same order; parity checked under divergent action scripts",
+    "action_and_quota_state": "policy-local, outside shared tape"
+  },
+  "generation": {
+    "specification": "synthetic-generator-spec-d124.md",
+    "prng": "addressed SplitMix64; per-field stream/ordinal/rejection addressing in specification",
+    "episode_slot_mapping": "Recipe streams 1..6: target slots 0..15; paired decoy slots episode_index-16 (0..15); background negative slots literal episode_index 32..63. Episode identity stream 7 is excluded from recipe mapping and always uses literal episode_index; stream 7/family 255 remains presentation shuffle domain.",
+    "families": [
+      "F1 increasing repetition",
+      "F2 weak accumulation",
+      "F3 re-novelty after silence",
+      "F4 sudden change",
+      "F5 high-volume co-occurrence",
+      "F6 irregular-gap returns under missingness",
+      "F7 misleading co-occurrence burst"
+    ],
+    "per_split": {
+      "families": 7,
+      "episodes_per_family": 64,
+      "positive_pairs_per_family": 16,
+      "background_negative_episodes_per_family": 32,
+      "total_episodes": 448,
+      "positive_targets": 112,
+      "ticks_per_episode": 256
+    },
+    "capacity": "at most four scheduled records per tick; deterministic CAPACITY_OVERFLOW invalidation; no clipping or retry",
+    "witness": "each positive exactly one first-prefix witness after drops; assigned-family decoys/background negatives zero; any violation invalidates generation",
+    "nuisance_marginals": [
+      "candidate group",
+      "candidate start tick and 16-tick bucket",
+      "scheduled/received/dropped totals",
+      "same record-index drop mask",
+      "sorted missing-count values",
+      "global per-group received counts and intensity sums",
+      "episode sorted intensity multiset",
+      "background records",
+      "F5/F7 only: per-tick total counts and sorted intensity multisets"
+    ],
+    "intended_differences": [
+      "absolute event tick placement",
+      "temporal order",
+      "gap spacing",
+      "within-tick group co-occurrence"
+    ],
+    "balanced_leakage_audit": "paired target/decoy population, equal pair weights, max one-column balanced accuracy <=0.55; do not use 25%-positive full population",
+    "episode_identity": {
+      "namespace": "episode_identity_v1",
+      "formula": "raw(master,family_index,slot=episode_index,stream=7,ordinal=0)",
+      "unique_within_split": "448 development IDs are pairwise unique before exposure; collision => EPISODE_ID_COLLISION, no retry/rekey",
+      "sidecar_join_key": "(split_namespace, episode_id); verify family_index and episode_index; pair_id is evaluator-only and separate",
+      "target_decoy_pairing": "only recipe streams 1..6 use pair-shared recipe_slot; identity addresses use literal episode_index"
+    }
+  },
+  "scoring": {
+    "requested": "every ROUTE_REQUEST action",
+    "denied": "requests after 8 prior deliveries; denied=requested-delivered",
+    "delivered": "requests before quota exhaustion; same-tick, no queue",
+    "false_requests": "all requests except first correct-group request within target sufficiency/deadline; includes premature, wrong-group, duplicate, late, denied nonqualifying requests",
+    "false_deliveries": "delivered - on_time_delivered_targets; every delivered request not counted as first on-time target success",
+    "false_requests_per_1000": "1000*false_requests/(episodes*256)",
+    "route_fraction": "delivered/(episodes*256)",
+    "recall": "unique on-time delivered targets/positive targets; primary is unweighted mean over seven families",
+    "late_and_missed": "late target has correct-group delivered route after deadline; missed=positive targets minus on-time delivered targets; late is also missed",
+    "objective": "macro_recall - 0.25*route_fraction - 0.10*min(false_requests_per_1000/1000,1)",
+    "development_grid": "each 32 configurations once; maximum objective; ties lowest lexicographic tuple index",
+    "matched_A": "Apply global weak-dominance veto first. For surviving Fly points, match only global Code-frontier points with abs(route gap)<=0.005; select highest Code recall, ties abs route gap, smaller mean route fraction, lower Code index; choose pair maximizing Fly-Code recall, ties gap, mean route, lower Fly then Code index.",
+    "matched_B": "Apply global weak-dominance veto first. For surviving Fly points, match only global Code-frontier points with abs(recall gap)<=0.02; select lowest Code route, ties abs recall gap, smaller mean route fraction, lower Code index; choose pair maximizing Code-Fly route reduction, ties gap, mean route, lower Fly then Code index.",
+    "no_eligible_pair": "Condition disposition NOT_COMPETITIVE when all Fly tuples are weakly dominated/tied; NOT_MATCHED when a Fly tuple survives but no Code-frontier point matches the existing band; these DEV dispositions freeze and cannot be upgraded on locked outcomes.",
+    "conservation_invariants": [
+      "requested = delivered + denied",
+      "false_deliveries = delivered - on_time_delivered_targets",
+      "false_requests includes all non-first-qualifying requests including denied; false_deliveries counts only delivered non-success requests"
+    ],
+    "metric_trace": "../../tests/synthetic_attention_d124/golden-vectors-d124.json#metric_action_trace",
+    "independent_objective_vs_ab": "Independent per-policy objective winners remain general DEV summaries. A/B are secondary condition-specific comparisons over the same once-evaluated 32x32 grid; frontier/veto is post-score selection and adds zero evaluations/tuning.",
+    "not_matched": "If no Fly tuple has any eligible Code comparator, emit NOT_MATCHED; freeze DEV pairs before locked evaluation; exact frozen tuples reused with no locked selection/interpolation/rematch.",
+    "route_trace_executor": "D124 static replay starts 8 tokens per episode; action ticks strictly increase and at most one request/tick; all counts/classifications are computed from actions, never accepted as flags.",
+    "metric_example": "4 positives; 1024 opportunities; requested=12; delivered=10; denied=2; on_time_delivered_targets=2; late_targets=1; false_requests=10; false_deliveries=8. Quota denial only after 8 prior same-episode deliveries.",
+    "code_pareto_dominance": "Compute frontier over all 32 DEV Code points; X dominates Y iff recall_X>=recall_Y and route_X<=route_Y with one strict; identical points retain lowest Code index. Before any match, every Fly tuple with any Code point recall>=Fly and route<=Fly is NOT_COMPETITIVE, even outside the band; exact ties are also noncompetitive.",
+    "selection_dispositions": {
+      "NOT_COMPETITIVE": "all Fly tuples are weakly dominated or metric-tied by a Code DEV point; no Fly comparator/advantage for this condition",
+      "NOT_MATCHED": "at least one Fly tuple survives global veto but no survivor has a Code-frontier point in the existing matching band",
+      "MATCHED": "a surviving eligible pair is selected and frozen on DEV"
+    },
+    "locked_selection": "Freeze full DEV Code frontier indices, each Fly veto result, condition status and selected tuple indices before locked access. Locked outcomes use frozen tuples/status only; never recompute frontier, select, interpolate, rematch or promote another candidate.",
+    "code_dominates": "Use the same frozen frontier-selected A/B pairs and condition statuses; never substitute a dominated in-band Code tuple."
+  },
+  "policies": {
+    "Code-32": {
+      "tuple_order": [
+        "alpha",
+        "kappa",
+        "lambda_milli",
+        "repeat_weight",
+        "theta"
+      ],
+      "grid": [
+        [
+          125,
+          250
+        ],
+        [
+          64,
+          128
+        ],
+        [
+          750,
+          875
+        ],
+        [
+          16,
+          32
+        ],
+        [
+          1024,
+          2048
+        ]
+      ],
+      "equations": "synthetic-generator-spec-d120.md section G",
+      "configurations": 32
+    },
+    "Fly-inspired-32": {
+      "tuple_order": [
+        "eta",
+        "decay_milli",
+        "beta",
+        "novelty_weight",
+        "theta"
+      ],
+      "grid": [
+        [
+          125,
+          250
+        ],
+        [
+          875,
+          937
+        ],
+        [
+          750,
+          875
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1200,
+          2400
+        ]
+      ],
+      "equations": "synthetic-generator-spec-d120.md section G",
+      "configurations": 32
+    },
+    "enumeration": "Cartesian product in tuple order; last component changes fastest; indexes 0..31; ties select lowest index"
+  },
+  "resources": {
+    "one_core": true,
+    "fresh_child_per_policy_config_episode": true,
+    "cpu_ceiling_ms_per_episode": 100,
+    "whole_child_peak_rss_ceiling_mib": 64,
+    "cpu_unqualified_if": "positive-step GCD >=1ms or fewer than 20 positive clock steps",
+    "wall_cpu_rss_scope": "Protocol §5",
+    "hard_ceiling_failure": "INVALID"
+  },
+  "splits_and_locked_custody": {
+    "development_master_hex": "0x00000000D118D001",
+    "development_role_indices": {
+      "positive": [
+        0,
+        15
+      ],
+      "paired_decoy": [
+        16,
+        31
+      ],
+      "background_negative": [
+        32,
+        63
+      ]
+    },
+    "locked_batches_predeclared": [
+      "LAB002-D120-LOCKED-A",
+      "LAB002-D120-LOCKED-B"
+    ],
+    "each_locked_batch": {
+      "episodes": 448,
+      "positive_pairs_per_family": 16,
+      "targets": 112
+    },
+    "extension_replacement_or_batch_selection": "prohibited",
+    "commitment": "SHA-256(domain NUL || batch identity || NUL || exactly 32-byte independently CSPRNG-sampled salt || >=32-byte high-entropy seed)",
+    "commit_before_locked_generation": true,
+    "custody": "seed and salt evaluator-only; absent Git and contestant context; reveal only after output and analysis hashes sealed",
+    "d118_8_byte_commitments_reusable": false
+  },
+  "inference": {
+    "primary": "pooled Fly-minus-Code macro recall difference over 32 positive pairs per family",
+    "bootstrap": {
+      "replicates": 10000,
+      "sampling": "within each family and batch, sample 16 positive pair indices with replacement; same indices for both policies; pool 32 resampled pairs per family per draw",
+      "sample_address": "bounded(16), family=f, slot=draw, stream=8, ordinal=16*batch_index+sample_slot",
+      "ci": "nearest-rank percentile 95% at ceil(.025*N) and ceil(.975*N); one-based endpoints 250 and 9750",
+      "analysis_seed_hex": "0x00000000D120A11A"
+    },
+    "batch_rule": "report A/B separately; A requires each batch Fly-minus-Code recall difference >0 (zero fails); B requires each batch Fly route fraction < Code and recall difference within [-0.02,+0.02] (zero workload reduction fails; zero recall difference is allowed); each condition must also pass its pooled gates",
+    "per_family_guard": "no family recall difference <= -0.10 in either batch or pooled",
+    "mcnemar": "descriptive only, not gating",
+    "outcomes": {
+      "PROMISING_SYNTHETIC_DIRECTION": "all predeclared A or B gates pass on a MATCHED DEV-frozen frontier-selected tuple pair; NOT_COMPETITIVE and NOT_MATCHED cannot pass.",
+      "CODE_DOMINATES": "Code recall>=Fly and route fraction<=Fly at both frozen matched operating points selected from the DEV Code Pareto frontier; one strict inequality each and no Fly non-dominated resource point.",
+      "NO_CONTINUATION": "valid and Code-dominates, neither continuation passes",
+      "INCONCLUSIVE": "valid but no other outcome qualifies, including condition disposition NOT_MATCHED or NOT_COMPETITIVE, CI crossing a practical boundary, failed A/B batch direction, or sparse-family guard failure.",
+      "INVALID": "any conformance, isolation, split, hash, or hard resource failure",
+      "selection_disposition": "Per A/B condition, freeze one of MATCHED, NOT_MATCHED, or NOT_COMPETITIVE from DEV; locked analysis preserves this exact status."
+    }
+  },
+  "freeze_pins": {
+    "s10_design": true,
+    "s10_contents": [
+      "algorithms/draw addressing",
+      "schema/serialization/hash",
+      "expected PRNG/recipe/prefix/metric/inference vectors",
+      "split and seed-commitment procedure",
+      "acceptance criteria"
+    ],
+    "s20_implementation_hashes_before_corpus": true,
+    "s20_contents": [
+      "generator/encoder/evaluator/harness hashes",
+      "runtime version",
+      "vector conformance",
+      "replay/hash consistency",
+      "isolation",
+      "fail-closed parity"
+    ],
+    "mismatch": "stop before corpus; versioned correction returns to S10; no silent repair"
+  },
+  "fixture_and_tests": {
+    "fixture": "../../tests/synthetic_attention_d124/two-consumer-divergence.json",
+    "vectors": "../../tests/synthetic_attention_d124/golden-vectors-d124.json",
+    "test": "../../tests/synthetic_attention_d124/test_contract.py",
+    "no_network": true,
+    "no_controller_or_dataset": true,
+    "counterexamples": [
+      "executable chronological 8-token per-episode ledger and impossible-claim rejection",
+      "D123 A global dominating Code outside route band => NOT_COMPETITIVE",
+      "D123 B global dominating Code outside recall band => NOT_COMPETITIVE",
+      "frontier removes dominated Code; exact ties keep lowest tuple index",
+      "no eligible surviving comparator => NOT_MATCHED",
+      "locked uses frozen DEV frontier/status/tuple indices only",
+      "448 unique DEV episode IDs from literal episode_index identity addresses",
+      "duplicate episode ID and sidecar join collision rejected"
+    ]
+  },
+  "d120_forbidden_or_not_done": [
+    "controller implementation or calibration",
+    "episode or locked data generation",
+    "winner benchmark",
+    "social raw content",
+    "FlyWire dependency",
+    "A5 retuning",
+    "Protocol freeze",
+    "S20 transition"
+  ],
+  "readiness_verdict": "FREEZE_CANDIDATE_PENDING_INDEPENDENT_REVIEW_AND_OWNER_APPROVAL",
+  "d122_scope": [
+    "B1 false-delivery scoring conservation",
+    "B2 strong Code comparator selection",
+    "No other S10 design scope changes"
+  ],
+  "d124_scope": [
+    "C1 executable ROUTE ledger trace",
+    "C2 global Code Pareto dominance fairness",
+    "C3 unique episode identity addressing"
+  ]
+}

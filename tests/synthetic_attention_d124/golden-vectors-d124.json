@@ -1,0 +1,898 @@
+{
+  "schema_version": 1,
+  "purpose": "D124 expected deterministic conformance values; no locked outcomes",
+  "prng": {
+    "algorithm": "D120 addressed SplitMix64",
+    "master_seed_hex": "0x00000000D118D001",
+    "raw_vectors": [
+      {
+        "family": 0,
+        "slot": 0,
+        "stream": 0,
+        "ordinal": 0,
+        "raw_hex": "0x75e8fe05af19ca70"
+      },
+      {
+        "family": 0,
+        "slot": 0,
+        "stream": 0,
+        "ordinal": 1,
+        "raw_hex": "0x31aca3ae346843c1"
+      },
+      {
+        "family": 0,
+        "slot": 0,
+        "stream": 0,
+        "ordinal": 2,
+        "raw_hex": "0x48e6a8782b2c5c94"
+      },
+      {
+        "family": 0,
+        "slot": 0,
+        "stream": 0,
+        "ordinal": 3,
+        "raw_hex": "0x9f9e095aaeec8f7f"
+      }
+    ],
+    "bounded_vectors": [
+      {
+        "family": 0,
+        "slot": 0,
+        "stream": 1,
+        "ordinal": 0,
+        "n": 16,
+        "result": 5,
+        "rejection_attempt": 0
+      },
+      {
+        "family": 0,
+        "slot": 0,
+        "stream": 1,
+        "ordinal": 1,
+        "n": 161,
+        "result": 151,
+        "rejection_attempt": 0
+      },
+      {
+        "family": 0,
+        "slot": 0,
+        "stream": 2,
+        "ordinal": 0,
+        "n": 5,
+        "result": 4,
+        "rejection_attempt": 0
+      },
+      {
+        "family": 2,
+        "slot": 0,
+        "stream": 5,
+        "ordinal": 0,
+        "n": 64,
+        "result": 54,
+        "rejection_attempt": 0
+      }
+    ]
+  },
+  "representative_recipe": {
+    "family": "F1",
+    "family_index": 0,
+    "pair_slot": 0,
+    "candidate_group": 5,
+    "start_tick": 183,
+    "offsets": [
+      0,
+      2,
+      4,
+      6
+    ],
+    "target_values": [
+      200,
+      280,
+      360,
+      440
+    ],
+    "decoy_values": [
+      440,
+      360,
+      280,
+      200
+    ],
+    "target_sufficiency_offset": 6,
+    "decoy_has_target_witness": false
+  },
+  "prefix_witness_vectors": [
+    {
+      "family": "F1",
+      "start_tick": 32,
+      "target_active_rows": [
+        {
+          "tick": 32,
+          "value": 200
+        },
+        {
+          "tick": 34,
+          "value": 280
+        },
+        {
+          "tick": 36,
+          "value": 360
+        },
+        {
+          "tick": 38,
+          "value": 440
+        }
+      ],
+      "target_first_sufficient_tick": 38,
+      "decoy_active_rows": [
+        {
+          "tick": 32,
+          "value": 440
+        },
+        {
+          "tick": 34,
+          "value": 360
+        },
+        {
+          "tick": 36,
+          "value": 280
+        },
+        {
+          "tick": 38,
+          "value": 200
+        }
+      ],
+      "decoy_has_witness": false
+    },
+    {
+      "family": "F2",
+      "start_tick": 40,
+      "target_active_rows": [
+        {
+          "tick": 40,
+          "value": 240
+        },
+        {
+          "tick": 45,
+          "value": 200
+        },
+        {
+          "tick": 50,
+          "value": 160
+        },
+        {
+          "tick": 55,
+          "value": 240
+        }
+      ],
+      "target_first_sufficient_tick": 55,
+      "decoy_active_rows": [
+        {
+          "tick": 40,
+          "value": 240
+        },
+        {
+          "tick": 51,
+          "value": 200
+        },
+        {
+          "tick": 62,
+          "value": 160
+        },
+        {
+          "tick": 72,
+          "value": 240
+        }
+      ],
+      "decoy_has_witness": false
+    },
+    {
+      "family": "F4",
+      "start_tick": 32,
+      "target_prior_values": [
+        600,
+        200,
+        200,
+        600
+      ],
+      "pulse": {
+        "tick": 40,
+        "value": 800
+      },
+      "target_first_sufficient_tick": 40,
+      "decoy_prior_values": [
+        200,
+        600,
+        600,
+        200
+      ],
+      "decoy_pulse": {
+        "tick": 40,
+        "value": 800
+      },
+      "decoy_has_witness": false
+    },
+    {
+      "family": "F6",
+      "start_tick": 40,
+      "dropped_recipe_record_indices": [
+        1,
+        3,
+        5
+      ],
+      "target_received_row_sums": [
+        {
+          "tick": 40,
+          "value": 400
+        },
+        {
+          "tick": 41,
+          "value": 440
+        },
+        {
+          "tick": 42,
+          "value": 480
+        }
+      ],
+      "target_first_sufficient_tick": 41,
+      "decoy_received_row_sums": [
+        {
+          "tick": 40,
+          "value": 400
+        },
+        {
+          "tick": 45,
+          "value": 440
+        },
+        {
+          "tick": 50,
+          "value": 480
+        }
+      ],
+      "decoy_has_witness": false
+    }
+  ],
+  "matched_cooccurrence_vectors": [
+    {
+      "family": "F5",
+      "target_rows": [
+        [
+          [
+            0,
+            [
+              600,
+              600,
+              600
+            ]
+          ]
+        ],
+        [
+          [
+            1,
+            [
+              500
+            ]
+          ],
+          [
+            2,
+            [
+              700
+            ]
+          ]
+        ],
+        [
+          [
+            3,
+            [
+              800
+            ]
+          ],
+          [
+            4,
+            [
+              900
+            ]
+          ]
+        ],
+        [
+          [
+            5,
+            [
+              600
+            ]
+          ]
+        ]
+      ],
+      "decoy_rows": [
+        [
+          [
+            0,
+            [
+              600,
+              600
+            ]
+          ],
+          [
+            5,
+            [
+              600
+            ]
+          ]
+        ],
+        [
+          [
+            1,
+            [
+              500
+            ]
+          ],
+          [
+            2,
+            [
+              700
+            ]
+          ]
+        ],
+        [
+          [
+            3,
+            [
+              800
+            ]
+          ],
+          [
+            4,
+            [
+              900
+            ]
+          ]
+        ],
+        [
+          [
+            0,
+            [
+              600
+            ]
+          ]
+        ]
+      ],
+      "target_group_totals": [
+        [
+          3,
+          1800
+        ],
+        [
+          1,
+          500
+        ],
+        [
+          1,
+          700
+        ],
+        [
+          1,
+          800
+        ],
+        [
+          1,
+          900
+        ],
+        [
+          1,
+          600
+        ]
+      ],
+      "decoy_group_totals": [
+        [
+          3,
+          1800
+        ],
+        [
+          1,
+          500
+        ],
+        [
+          1,
+          700
+        ],
+        [
+          1,
+          800
+        ],
+        [
+          1,
+          900
+        ],
+        [
+          1,
+          600
+        ]
+      ],
+      "target_tick_intensities": [
+        [
+          600,
+          600,
+          600
+        ],
+        [
+          500,
+          700
+        ],
+        [
+          800,
+          900
+        ],
+        [
+          600
+        ]
+      ],
+      "decoy_tick_intensities": [
+        [
+          600,
+          600,
+          600
+        ],
+        [
+          500,
+          700
+        ],
+        [
+          800,
+          900
+        ],
+        [
+          600
+        ]
+      ],
+      "target_pattern": true,
+      "decoy_pattern": false
+    },
+    {
+      "family": "F7",
+      "target_rows": [
+        [
+          [
+            1,
+            [
+              500
+            ]
+          ],
+          [
+            2,
+            [
+              600
+            ]
+          ]
+        ],
+        [
+          [
+            0,
+            [
+              700,
+              800
+            ]
+          ]
+        ],
+        [
+          [
+            3,
+            [
+              500
+            ]
+          ],
+          [
+            4,
+            [
+              600
+            ]
+          ]
+        ],
+        [
+          [
+            5,
+            [
+              700
+            ]
+          ],
+          [
+            6,
+            [
+              800
+            ]
+          ]
+        ]
+      ],
+      "decoy_rows": [
+        [
+          [
+            1,
+            [
+              500
+            ]
+          ],
+          [
+            2,
+            [
+              600
+            ]
+          ]
+        ],
+        [
+          [
+            0,
+            [
+              700
+            ]
+          ],
+          [
+            6,
+            [
+              800
+            ]
+          ]
+        ],
+        [
+          [
+            3,
+            [
+              500
+            ]
+          ],
+          [
+            4,
+            [
+              600
+            ]
+          ]
+        ],
+        [
+          [
+            5,
+            [
+              700
+            ]
+          ],
+          [
+            0,
+            [
+              800
+            ]
+          ]
+        ]
+      ],
+      "target_group_totals": [
+        [
+          2,
+          1500
+        ],
+        [
+          1,
+          500
+        ],
+        [
+          1,
+          600
+        ],
+        [
+          1,
+          500
+        ],
+        [
+          1,
+          600
+        ],
+        [
+          1,
+          700
+        ],
+        [
+          1,
+          800
+        ]
+      ],
+      "decoy_group_totals": [
+        [
+          2,
+          1500
+        ],
+        [
+          1,
+          500
+        ],
+        [
+          1,
+          600
+        ],
+        [
+          1,
+          500
+        ],
+        [
+          1,
+          600
+        ],
+        [
+          1,
+          700
+        ],
+        [
+          1,
+          800
+        ]
+      ],
+      "target_tick_intensities": [
+        [
+          500,
+          600
+        ],
+        [
+          700,
+          800
+        ],
+        [
+          500,
+          600
+        ],
+        [
+          700,
+          800
+        ]
+      ],
+      "decoy_tick_intensities": [
+        [
+          500,
+          600
+        ],
+        [
+          700,
+          800
+        ],
+        [
+          500,
+          600
+        ],
+        [
+          700,
+          800
+        ]
+      ],
+      "target_pattern": true,
+      "decoy_pattern": false
+    }
+  ],
+  "metric_example": {
+    "positive_targets": 4,
+    "opportunities": 1024,
+    "on_time_delivered_targets": 2,
+    "late_targets": 1,
+    "requested": 12,
+    "denied": 2,
+    "delivered": 10,
+    "false_requests": 10,
+    "false_deliveries": 8,
+    "expected": {
+      "recall": 0.5,
+      "route_fraction": 0.009765625,
+      "false_requests_per_1000": 9.765625,
+      "development_objective": 0.49658203125,
+      "false_deliveries": 8
+    }
+  },
+  "analysis_bootstrap": {
+    "seed_hex": "0x00000000D120A11A",
+    "draw": 0,
+    "family": 0,
+    "batch": "A",
+    "slot": 0,
+    "stream": 8,
+    "ordinal": 0,
+    "raw_hex": "0xf6a05d9aab2f1902",
+    "sample_index": 2
+  },
+  "metric_action_trace": {
+    "semantics": "Input contains only ordered route actions and evaluator target truth; ledger outcomes and all classifications are computed by the D124 replay, not supplied as action flags. Ledger resets to eight tokens per episode.",
+    "quota_per_episode": 8,
+    "one_request_per_tick": true,
+    "tick_order": "strictly increasing within each episode; episode blocks ordered by episode_index",
+    "scored_population_example": {
+      "positive_targets": 4,
+      "opportunities": 1024,
+      "episodes": [
+        {
+          "episode_index": 0,
+          "episode_id": "dev-episode-000",
+          "targets": {
+            "t0": {
+              "target_group": 3,
+              "first_sufficient_tick": 1,
+              "deadline_tick": 10
+            }
+          },
+          "actions": [
+            {
+              "tick": 0,
+              "target_id": "t0",
+              "requested_group": 3
+            },
+            {
+              "tick": 1,
+              "target_id": "t0",
+              "requested_group": 3
+            },
+            {
+              "tick": 2,
+              "target_id": "t0",
+              "requested_group": 3
+            },
+            {
+              "tick": 3,
+              "target_id": "t0",
+              "requested_group": 3
+            },
+            {
+              "tick": 4,
+              "target_id": "t0",
+              "requested_group": 3
+            },
+            {
+              "tick": 5,
+              "target_id": "t0",
+              "requested_group": 3
+            },
+            {
+              "tick": 6,
+              "target_id": "t0",
+              "requested_group": 3
+            },
+            {
+              "tick": 7,
+              "target_id": "t0",
+              "requested_group": 2
+            },
+            {
+              "tick": 8,
+              "target_id": "t0",
+              "requested_group": 3
+            },
+            {
+              "tick": 9,
+              "target_id": "t0",
+              "requested_group": 3
+            }
+          ]
+        },
+        {
+          "episode_index": 1,
+          "episode_id": "dev-episode-001",
+          "targets": {
+            "t1": {
+              "target_group": 4,
+              "first_sufficient_tick": 0,
+              "deadline_tick": 5
+            }
+          },
+          "actions": [
+            {
+              "tick": 6,
+              "target_id": "t1",
+              "requested_group": 4
+            }
+          ]
+        },
+        {
+          "episode_index": 2,
+          "episode_id": "dev-episode-002",
+          "targets": {
+            "t2": {
+              "target_group": 8,
+              "first_sufficient_tick": 3,
+              "deadline_tick": 8
+            }
+          },
+          "actions": [
+            {
+              "tick": 3,
+              "target_id": "t2",
+              "requested_group": 8
+            }
+          ]
+        },
+        {
+          "episode_index": 3,
+          "episode_id": "dev-episode-003",
+          "targets": {
+            "t3": {
+              "target_group": 1,
+              "first_sufficient_tick": 0,
+              "deadline_tick": 5
+            }
+          },
+          "actions": []
+        }
+      ],
+      "expected_derived_metrics": {
+        "requested": 12,
+        "delivered": 10,
+        "denied": 2,
+        "on_time_delivered_targets": 2,
+        "late_targets": 1,
+        "false_requests": 10,
+        "false_deliveries": 8,
+        "premature_requests": 1,
+        "duplicate_requests": 7,
+        "wrong_group_requests": 1,
+        "invariants": {
+          "requested_equals_delivered_plus_denied": true,
+          "false_deliveries_equals_delivered_minus_on_time_successes": true
+        }
+      }
+    },
+    "negative_impossible_claim": {
+      "actions": [
+        {
+          "tick": 0,
+          "target_id": "x",
+          "requested_group": 3
+        },
+        {
+          "tick": 1,
+          "target_id": "x",
+          "requested_group": 3
+        },
+        {
+          "tick": 2,
+          "target_id": "x",
+          "requested_group": 3
+        },
+        {
+          "tick": 3,
+          "target_id": "x",
+          "requested_group": 3
+        },
+        {
+          "tick": 4,
+          "target_id": "x",
+          "requested_group": 3
+        }
+      ],
+      "targets": {
+        "x": {
+          "target_group": 3,
+          "first_sufficient_tick": 0,
+          "deadline_tick": 4
+        }
+      },
+      "declared_legacy_claims": {
+        "requested": 5,
+        "delivered": 4,
+        "denied": 1
+      },
+      "expected_rejection": "DECLARED_LEDGER_MISMATCH; replay computes 5 requested, 5 delivered, 0 denied under quota 8"
+    },
+    "collision_rejection": {
+      "duplicate_ids": [
+        "d124-duplicate",
+        "d124-duplicate"
+      ],
+      "expected_error": "EPISODE_ID_COLLISION"
+    }
+  },
+  "episode_identity_vectors": {
+    "namespace": "episode_identity_v1",
+    "master_seed_hex": "0x00000000D118D001",
+    "stream": 7,
+    "ordinal": 0,
+    "episode_count": 448,
+    "expected_unique_count": 448,
+    "sorted_id_sha256": "3b900f8797e54a07b50ed1023cce79ff4ebb9649acd6f4d5c3abb75c0f2dda49",
+    "sample_pair": {
+      "family_index": 0,
+      "target_episode_index": 0,
+      "decoy_episode_index": 16,
+      "shared_recipe_slot": 0,
+      "target_id": "6a487953d06ed736",
+      "decoy_id": "8f8f5c82528d851a",
+      "ids_differ": true
+    },
+    "collision_policy": "EPISODE_ID_COLLISION; no retry or rekey"
+  }
+}

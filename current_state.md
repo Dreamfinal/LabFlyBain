@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: UNFROZEN_S10
 state_id: S10
 state: LAB_READY
-status: d123_d122_progress_accepted_freeze_blocked_c1_c2_c3_d124_next
+status: d124_c1_c2_c3_corrected_freeze_candidate_pending_independent_review
 last_updated: 2026-10-09
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -15,32 +15,9 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 **LAB-002 S10 / LAB_READY / UNFROZEN. A5 remains S99 archived.**
 
-**Latest D123 independently ACCEPTS D122 B1/B2 targeted progress,
-but REJECTS Freeze readiness in the exact D122 bytes.** Three concrete
-contradictions remain:
-- C1 the golden action trace denies a request due to quota exhaustion
-  after only four deliveries overall, though quota is eight per episode.
-  The explicit trace is also out of chronological order.
-- C2 Code's best WITHIN a symmetric matching band can still be dominated
-  by a stronger Code at lower ROUTE fraction AND higher recall just outside
-  that band. The D122 test helper reproduced false apparent Fly advantages.
-- C3 generator slot mapping applies to every stream, including episode-ID
-  stream 7, causing 112 target/decoy duplicate IDs in 448 episodes under
-  its literal rule; the unique-ID carve-out is contradictory/implicit.
+**D124 closes D123's three concrete blockers as a targeted S10 correction.** C1 replays chronological per-episode ROUTE actions through the eight-token ledger; computed totals are 12 requested, 10 delivered, 2 denied, with first denial after eight deliveries in the same episode. C2 applies a global Code Pareto frontier and weak-dominance veto before unchanged symmetric-band matching; out-of-band dominators yield `NOT_COMPETITIVE`. C3 limits pair-shared slots to recipe streams 1–6 and uses literal episode index for stream 7 identity; 448/448 DEV IDs are unique and sidecar collisions reject.
 
-**Exact next: ONE D124 S10 targeted correction C1/C2/C3 ONLY.**
-Keep D122 golden arithmetic and matched-band improvements, and preserve
-the existing source-free generator, A5 archive, no-oracle, seed custody and
-two-batch design. Correct the executable per-episode ledger trace,
-global strong-Code Pareto veto, and episode-unique ID stream/domain. Return
-a binary fresh independent readiness review and a separate owner Freeze
-decision. Do NOT freeze or enter S20 in D123/D124.
-
-D122 tests passed 130/130 and committed historical/current pins verified
-29/29 in D123, but those tests did not cover the three counterexamples.
-LAB-002 remains S10/LAB_READY/UNFROZEN; A5 remains S99 archived;
-Workstream B rights remain separate. No generator/controller/data
-or synthetic quality benchmark has run.
+D124 and inherited regressions pass 151/151. JSON/schema and custody consistency, pins, append-only DECISIONS, and `git diff --check` pass. Verdict: **FREEZE_CANDIDATE**, pending fresh independent review. D120 historical artifacts remain unchanged. No controller, generator execution, episode/locked data, benchmark, social raw content, FlyWire, A5 retune, freeze or S20 transition occurred. Owner freeze/S20 remain CLOSED.
 
 **Historical D117 independently ACCEPTS D116 SYNTHETIC-FIRST STRATEGY, not its
 readiness for Protocol freeze or S20.** D116 is documentation only:
@@ -383,3 +360,9 @@ D124: S10 **single bounded** repair of impossible 8-token golden trace,
 global strong-Code Pareto comparator oversight, and the duplicate
 episode-ID PRNG address ambiguity. No unrelated source/protocol redesign.
 Return a binary independent review before separate owner freeze approval.
+
+## Latest checkpoint: D124 three-defect correction (2026-10-09)
+
+Read `experiments/LAB-002-social-news-radar/S10_SYNTHETIC_PROTOCOL_CORRECTION_D124.md`, `S10_SYNTHETIC_ATTENTION_PROTOCOL_V0_D124.md`, `synthetic-generator-spec-d124.md`, `synthetic-attention-plan-d124.json`, `S10_SYNTHETIC_FREEZE_READINESS_D124.md`, `tests/synthetic_attention_d124/`, `journal/2026-10-09-d124-three-defect-correction.md`, and `experiments/LAB-002-social-news-radar/manifests/d124-three-defect-correction/checkpoint.json`.
+
+D124 is FREEZE_CANDIDATE pending fresh independent review and separate owner authorization. LAB-002 remains S10 / LAB_READY / UNFROZEN; A5 remains S99 archived. Protocol freeze and S20 remain closed.

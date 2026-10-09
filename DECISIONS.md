@@ -2561,3 +2561,48 @@ No controller tuning, locked data, benchmark or S20 work is authorized.
 
 Evidence: experiments/LAB-002-social-news-radar/S10_REVIEW_D123.md,
 journal/2026-10-09-d123-rex-d122-review.md.
+
+
+## D-124 — Targeted S10 correction closes C1/C2/C3 (2026-10-09)
+
+D124 addresses only the three concrete D123 findings. D122 files and prior
+accepted evidence remain historical and unchanged.
+
+C1: The metric example is now a chronological per-episode action input replayed
+through a fresh eight-token ledger at each episode boundary. It derives all
+request/delivery counts and false, late, duplicate, premature and wrong-group
+classifications. The worked example yields requested=12, delivered=10,
+denied=2; its first quota denial follows eight deliveries in that same episode.
+A five-action claim of four deliveries plus one quota denial is rejected after
+execution as DECLARED_LEDGER_MISMATCH. Ticks must strictly increase, one route
+is allowed per tick, and outcome flags cannot be supplied by the vector.
+
+C2: D124 computes the global Pareto frontier across all 32 DEV Code tuples and
+vetoes every Fly tuple weakly dominated or metric-tied by any Code point before
+matching, including dominators outside the existing symmetric tolerance.
+Condition matches use only non-dominated frontier points and existing A/B
+tolerances. All-vetoed gives NOT_COMPETITIVE; a surviving point without an
+eligible frontier point gives NOT_MATCHED; otherwise MATCHED. Ties are
+deterministic. Frontier, per-Fly dispositions and selected tuples freeze on
+DEV; continuation and CODE_DOMINATES use only those same frozen tuples/statuses.
+No additional DEV evaluations or tuning are added.
+
+C3: Pair-shared recipe slots apply only to streams 1–6. The episode_identity_v1
+namespace uses `(family_index, literal episode_index, stream=7, ordinal=0)`.
+Static enumeration verifies 448/448 unique DEV identities. Collisions fail
+closed without retry/rekey. Sidecars join on `(split_namespace, episode_id)`
+and validate family/index addresses. D120 seed custody, locked batch IDs and
+bootstrap design are retained.
+
+Fresh suites: D124 21/21; D122 16/16; D120 9/9; D118 3/3; D108 13/13;
+social radar 89/89; 151/151 total. JSON/schema and custody consistency, pins,
+append-only DECISIONS, and `git diff --check` pass. No generator execution,
+controller/calibration, synthetic/locked data, benchmark, social raw access,
+FlyWire or A5 retune occurred. A5 remains S99 archived.
+
+Disposition: **FREEZE_CANDIDATE** pending fresh independent review and a
+separate owner Freeze decision. LAB-002 remains S10 / LAB_READY / UNFROZEN;
+Protocol freeze and S20 remain closed.
+
+Evidence: D124 protocol/spec/plan/vectors/tests, readiness matrix, correction
+report, journal and checkpoint manifest.
