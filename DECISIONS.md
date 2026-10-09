@@ -2706,3 +2706,49 @@ remains S20; S30 is not opened and A5 remains S99 ARCHIVED. See
 experiments/LAB-002-social-news-radar/S20_IMPLEMENTATION_REPORT_D126.md,
 journal/2026-10-09-d126-s20-implementation.md, and
 experiments/LAB-002-social-news-radar/manifests/s20-implementation/checkpoint.json.
+## D-127 — Independent D126 S20 review accepts DEV reproducibility, holds isolation exit (2026-10-09)
+
+Reviewed D126 code commit 05c871600132df126395210d3a0f57a9a19ffb7a
+and final checkpoint e279ba5ce22c8c797c744bd1bd23bf42a36fa7a4.
+Frozen D125 LAB002 Synthetic Attention Protocol V1 and A5 S99 remain unchanged.
+
+Fresh regressions 165/165 PASS. D125 frozen source pins 10/10 PASS;
+fresh gate1 and verify-dev both PASS. All FOUR local generated files
+(contestant tape and manifest; evaluator truth-sidecar and manifest)
+match D126 SHA-256/byte pins. Independently verified 448/448 per-episode
+tape hashes, exactly 114,688 rows, role counts 112 positives /
+112 decoys / 224 background negatives and 448 unique evaluator IDs.
+These are genuine synthetic mechanics/reproducibility results, NOT
+Code/Fly contestant scores or real-news findings.
+
+**Independent Gate 1 isolation finding R1:**
+src/lab002_synthetic_s20.py::replay_two invokes contestant-like
+callbacks in the SAME Python process and preloads the tape.
+The full future observation JSONL and evaluator-only truth-sidecar
+are readable through ordinary pathlib filesystem calls from a
+consumer callback. A direct dynamic canary read both files in all
+256 callback invocations while replay still claimed
+byte_identical=True. The callback returned SKIP; no contestant
+policy used an oracle. This demonstrates mechanical byte parity,
+not enforced future/evaluator access control or a fresh-child
+execution boundary. A separate evaluator/ subdirectory alone does
+not meet the frozen D125 process/isolation requirement.
+
+**Decision:** ACCEPT D126 Gate 2 DEV corpus fidelity/reproducibility,
+HOLD S20 EXIT because full Gate 1 isolation proof is not met.
+LAB-002 remains S20 / EXPERIMENT_LOCKED, Protocol V1 FROZEN;
+S30 CLOSED; A5 S99 ARCHIVED unchanged.
+
+One bounded D128 S20 implementation repair is authorized:
+real fresh-child one-row-at-a-time mechanics replay with a
+consumer-inaccessible evaluator and future-tape boundary, adversarial
+negative access tests, and updated code/source/runtime pins.
+Retain all D126 DEV hashes and frozen generator/evaluator algorithms.
+No protocol rewrite, social raw data, FlyWire, Code/Fly policy
+implementation/calibration, locked data generation, benchmark, A5
+retuning or automatic S30 transition. After conformance, return for
+independent S20 exit review and a separate owner decision.
+
+Evidence: experiments/LAB-002-social-news-radar/S20_REVIEW_D127.md,
+journal/2026-10-09-d127-rex-d126-s20-review.md,
+and manifests/d127-rex-s20-review/checkpoint.json.

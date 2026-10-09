@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-127",
+  "date": "2026-10-09",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "reviewed_checkpoint": "e279ba5ce22c8c797c744bd1bd23bf42a36fa7a4",
+  "reviewed_implementation": "05c871600132df126395210d3a0f57a9a19ffb7a",
+  "state_before": "S20",
+  "state_after": "S20",
+  "state": "EXPERIMENT_LOCKED",
+  "active_protocol": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1",
+  "protocol_frozen": true,
+  "s20_exit_accepted": false,
+  "s30_opened": false,
+  "a5": "S99 archived unchanged",
+  "verdict": "ACCEPT_S20_DEV_CORPUS_REPRODUCIBILITY;HOLD_S20_EXIT_GATE1_CONSUMER_EVALUATOR_ISOLATION",
+  "independent_verification": {
+    "fresh_tests": {
+      "s20": "13/13 PASS",
+      "d124": "22/22 PASS",
+      "d122": "16/16 PASS",
+      "d120": "9/9 PASS",
+      "d118": "3/3 PASS",
+      "d108": "13/13 PASS",
+      "social_radar": "89/89 PASS",
+      "total": "165/165 PASS"
+    },
+    "frozen_d125_source_pins": "10/10 PASS",
+    "fresh_gate1": "PASS only the checks implemented in D126; isolation not established",
+    "fresh_verify_dev": "PASS; regenerated complete observation and truth bytes",
+    "local_corpus_files_and_manifests": "4/4 SHA-256 and size match D126 checkpoint",
+    "independent_per_episode_observation_hashes": "448/448 PASS",
+    "observation_rows": 114688,
+    "truth_records": 448,
+    "roles": {
+      "positive": 112,
+      "paired_decoy": 112,
+      "background_negative": 224
+    },
+    "unique_evaluator_episode_ids": 448,
+    "observation_sha256": "cd7b02326586494764bbb95b97ead0aaced687c84a94c11f5d1c21e86cd41ab0",
+    "truth_sha256": "a4f676a0265dac7bf56d7d66af2f333b2c0c3ab309c6d8df38b5f052378ab70d",
+    "invalid_locked_or_policy_claims": false
+  },
+  "s20_gate_dispositions": {
+    "gate1": "PARTIAL; existing PRNG/schema/fixture tests PASS, actual independent consumer/evaluator process/access isolation NO_GO",
+    "gate2": "ACCEPT; fixed DEV synthetic corpus content, shape, identity and reproducibility confirmed",
+    "exit": "NO_GO pending D128 targeted harness isolation repair"
+  },
+  "blocker": {
+    "id": "R1",
+    "component": "src/lab002_synthetic_s20.py::replay_two and data/processed/lab002_s20_dev layout",
+    "evidence": "Scripted consumer callback running in the same process read entire future observations file and evaluator truth-sidecar on each of 256 ticks using pathlib; replay_two still returned byte_identical=True",
+    "scope": "Frozen D125 S20 Gate1 no-future and evaluator isolation; not generator/pair truth or a real contestant quality result",
+    "remedy": "Actual fresh-child one-row IPC and restricted evaluator/future-file access with negative canaries, pinned conformance and unchanged exact DEV corpus hashes"
+  },
+  "next_action": "D128 one bounded S20 harness/process isolation repair; independent S20 exit review and separate owner S20-exit/S30 authorization",
+  "forbidden": [
+    "Protocol V1 re-freeze or substantive mutation",
+    "Code/Fly policy implementation or calibration",
+    "locked-seed/data generation",
+    "Fly/Code winner benchmark",
+    "Bluesky/D099-D100 raw content",
+    "FlyWire",
+    "A5 retune",
+    "S30 transition before exit approval"
+  ],
+  "artifact_pins": [
+    {
+      "path": ".gitattributes",
+      "bytes": 7165,
+      "sha256": "ff402240bd7f001e2fa6f6f3fc5e4ca5fc672b9129acc3641fc69355b7666592"
+    },
+    {
+      "path": "DECISIONS.md",
+      "bytes": 259867,
+      "sha256": "daba072eab14c6a33907deeb8741ab8ca99aba9b03a6e57f22b9306f3476bc3b"
+    },
+    {
+      "path": "current_state.md",
+      "bytes": 26660,
+      "sha256": "a92e63c80bb38d663a07259a9968c36b1ab8461bdb1309083dea30ebacc11f82"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/S20_REVIEW_D127.md",
+      "bytes": 6725,
+      "sha256": "8a4c985cc57ce0ecbb38d862e0e09af95ac87c741be4d7fd309532b20f7aeb6b"
+    },
+    {
+      "path": "journal/2026-10-09-d127-rex-d126-s20-review.md",
+      "bytes": 2624,
+      "sha256": "3ee74344849e5f415bc699f59f3cbc38bb9cc3f37d7eccb183030dfabf46e3d9"
+    }
+  ],
+  "self_pin": "excluded to avoid recursive hash"
+}

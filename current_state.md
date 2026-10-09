@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1
 state_id: S20
 state: EXPERIMENT_LOCKED
-status: d125_owner_approved_d124_protocol_v1_frozen_s20_implementation_open
+status: d127_s20_exit_review_pending_harness_repair
 last_updated: 2026-10-09
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -14,6 +14,35 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 # Current state
 
 **LAB-002 S20 / EXPERIMENT_LOCKED / Protocol V1 FROZEN. A5 remains S99 archived.**
+
+**Active D127 independent review:** D126's DEV acquisition and reproducibility
+are accepted: fresh tests 165/165, frozen source pins 10/10, local corpus +
+manifests 4/4 matched, per-episode tape hashes 448/448, visible rows 114,688,
+truth 448 records and all 448 evaluator IDs distinct. Gate 2 synthetic data
+content is valid on current evidence; no Code/Fly quality result exists.
+
+**S20 EXIT IS NOT YET ACCEPTED.** D126's `replay_two` invokes consumers
+in the same Python interpreter, with no evaluator filesystem access boundary
+or fresh contestant child process. An independent scripted consumer could
+read both the complete future tape and evaluator truth-sidecar in all 256
+per-tick callbacks while byte parity still passed. The D125 frozen Gate 1
+requires actual causal/evaluator isolation, not merely separate file paths.
+
+**Exact next:** ONE bounded D128 S20 isolation/harness repair: fresh-child
+one-row IPC, consumer-inaccessible future/evaluator content, negative
+adversarial access checks and coherent implementation pins, preserving exact
+frozen D124 design and the already-pinned DEV corpus bytes. Then independent
+S20 exit review and SEPARATE owner decision. S30 remains CLOSED;
+no locked data, Code/Fly contestant implementation, social content, FlyWire
+or A5 changes.
+
+Active D127 evidence:
+- `experiments/LAB-002-social-news-radar/S20_REVIEW_D127.md`
+- `journal/2026-10-09-d127-rex-d126-s20-review.md`
+- `experiments/LAB-002-social-news-radar/manifests/d127-rex-s20-review/checkpoint.json`
+
+**Historical D126** reported S20 EXIT CANDIDATE; D127 accepts its data
+claims but qualifies its Gate 1 isolation and therefore holds S20 exit.
 
 **D125 OWNER FREEZE and S20 opening are now the active authority.**
 The owner explicitly approved Freeze D124 and proceeding to S20 on 2026-10-09.
