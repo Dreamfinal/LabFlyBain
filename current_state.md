@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1
 state_id: S20
 state: EXPERIMENT_LOCKED
-status: d129_d128_isolation_accepted_s20_exit_held_r2_r3
+status: d131_s20_exit_independently_accepted_owner_s30_decision_pending
 last_updated: 2026-10-09
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -15,7 +15,17 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 **LAB-002 S20 / EXPERIMENT_LOCKED / Protocol V1 FROZEN. A5 remains S99 archived.**
 
-**D130 resolves D129 R2/R3. S20 EXIT CANDIDATE is ready for fresh independent Rex/GPT review; the separate owner exit decision is still pending.** D128 AppContainer isolation and the accepted DEVELOPMENT corpus remain intact.
+**D131 independently ACCEPTS the S20 EXIT gate after D130; owner transition
+decision is still PENDING.** No material S20 blocker remains on current
+reproducibility/isolation evidence. D131 independently validated exact
+D128 historical erratum 10/10, D130 current Git pins 10/10, frozen
+source pins 10/10, implementation pins 5/5, DEV artifacts 4/4, and
+fresh verify-dev 448 episodes / 114,688 rows. In a new detached
+FINAL-D130-commit worktree with NO DEV corpus, actual Gate 1 passed
+S20 14/14 + D128 AppContainer 7/7 + D124 22/22; generated pins
+matched the committed Git blob exactly, and the worktree was removed.
+Inherited fresh regressions passed 130/130; total 173/173.
+Protocol V1 remains FROZEN, A5 S99 archived and S30 CLOSED.
 
 R2: a versioned D130 erratum audits all 10 D128 artifact pins against exact committed Git blob bytes at D128 commit ef313b29107a4dcf65dfef9dff8c206d6200a3d7. Eight existing claims match. The two corrected report/journal pins use committed LF blobs; CRLF normalization matches exactly. The historical D128 checkpoint is preserved.
 
@@ -23,9 +33,17 @@ R3: D128 isolation tests create temporary synthetic protected canary files in th
 
 Verification: 173/173 tests pass (the 172-test inherited set plus the D130 EOL pin regression), D125 frozen source pins 10/10, Git-clean implementation pins pass, clean-workspace Gate 1 and post-Gate-1 pinning pass, verify-dev passes, and all four accepted local DEVELOPMENT artifact byte/hash pins match. No S20 production mechanism or frozen protocol changed; the existing corpus remains byte-identical.
 
-**Exact next:** fresh independent Rex/GPT S20 exit review. Then await the owner's separate S20 exit decision. Do not transition to S30 automatically. LAB-002 remains S20 / EXPERIMENT_LOCKED / FROZEN, A5 S99 archived, S30 CLOSED. No contestants, locked data, benchmark, FlyWire, or social raw content were accessed.
+**Exact next:** obtain the owner's SEPARATE explicit S20-exit approval
+and authorization to open S30 in a NEW state-transition checkpoint.
+D131 review does not change state. Do not enter S30 automatically,
+create contestants, use locked data or claim real-news quality.
 
-D130 evidence:
+D131 accepted independent S20 exit evidence:
+- experiments/LAB-002-social-news-radar/S20_REVIEW_D131.md
+- journal/2026-10-09-d131-rex-d130-s20-exit-review.md
+- experiments/LAB-002-social-news-radar/manifests/d131-rex-s20-exit-review/checkpoint.json
+
+Historical D130 candidate evidence:
 - experiments/LAB-002-social-news-radar/S20_REPRODUCIBILITY_CORRECTION_D130.md
 - experiments/LAB-002-social-news-radar/manifests/d130-d128-pin-correction/d128-artifact-pin-erratum.json
 - experiments/LAB-002-social-news-radar/manifests/d130-s20-correction/checkpoint.json

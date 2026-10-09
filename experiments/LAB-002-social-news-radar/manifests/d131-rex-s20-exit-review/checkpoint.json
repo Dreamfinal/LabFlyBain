@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-131",
+  "date": "2026-10-09",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "reviewed_final_d130_commit": "4463392e7063f7818f08c94719c0a21b484c445b",
+  "reviewed_d130_source_commit": "1ac4d80926e02941f804ad44fd3227abaffe779c",
+  "previous_review_commit": "51c1aa86b26965fa04ab7c856fa496b67a4f6936",
+  "state_before": {
+    "id": "S20",
+    "name": "EXPERIMENT_LOCKED",
+    "protocol": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1"
+  },
+  "state_after": {
+    "id": "S20",
+    "name": "EXPERIMENT_LOCKED",
+    "protocol": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1"
+  },
+  "a5": "S99 archived unchanged",
+  "protocol_frozen": true,
+  "s20_exit_independent_acceptance": true,
+  "s20_exit_owner_approval": "PENDING",
+  "s30_opened": false,
+  "verdict": "ACCEPT_S20_EXIT_GATE_REVIEW;OWNER_S20_TO_S30_DECISION_PENDING",
+  "findings_closed": [
+    {
+      "finding": "R2",
+      "conclusion": "ACCEPTED_VERSIONED_D128_DOCUMENTARY_ERRATUM",
+      "historical_committed_blob_pins": "10/10 PASS",
+      "original_correct": "8/10",
+      "corrected_exact_paths": [
+        "experiments/LAB-002-social-news-radar/S20_IMPLEMENTATION_REPORT_D128.md",
+        "journal/2026-10-09-d128-s20-isolation-repair.md"
+      ]
+    },
+    {
+      "finding": "R3",
+      "conclusion": "CLEAN_CHECKOUT_GATE1_BEFORE_CORPUS_INDEPENDENTLY_REPRODUCED",
+      "tested_final_d130_commit": "4463392e7063f7818f08c94719c0a21b484c445b",
+      "corpus_before": false,
+      "corpus_after": false,
+      "command": "CPython 3.14.4 scripts/lab002_s20.py gate1",
+      "frozen_pins": "10/10 PASS",
+      "gate1_tests": {
+        "s20": "14/14 PASS",
+        "d128_windows_appcontainer": "7/7 PASS",
+        "d124": "22/22 PASS"
+      },
+      "implementation_pins_generated_after_gate1": "PASS;exact committed Git blob equality, 2247 bytes",
+      "temporary_worktree_removed": true,
+      "canonical_local_dev_unmodified": true
+    }
+  ],
+  "verification": {
+    "fresh_inherited_tests": {
+      "d122": "16/16",
+      "d120": "9/9",
+      "d118": "3/3",
+      "d108": "13/13",
+      "social_radar": "89/89",
+      "total": "130/130 PASS"
+    },
+    "combined_fresh_unique_tests": "173/173 PASS (43 Gate1 clean-worktree plus 130 inherited main-worktree)",
+    "d125_frozen_git_blob_pins": "10/10 PASS",
+    "d130_final_committed_artifact_pins": "10/10 PASS;SHA-256/size/Git blob SHA-1",
+    "d130_implementation_file_pins": "5/5 PASS",
+    "historical_d128_pin_erratum": "10/10 PASS",
+    "unchanged_local_development_artifact_pins": "4/4 PASS",
+    "fresh_verify_dev": "448 episodes, 114688 rows; exact bytes and SHA match",
+    "observation_sha256": "cd7b02326586494764bbb95b97ead0aaced687c84a94c11f5d1c21e86cd41ab0",
+    "truth_sha256": "a4f676a0265dac7bf56d7d66af2f333b2c0c3ab309c6d8df38b5f052378ab70d",
+    "tracked_git_clean_at_review_start": true,
+    "original_origin_main_equal_at_review_start": true,
+    "new_d131_artifact_pins": "5/5 staged Git blobs",
+    "decisions_append_only": "PASS exact prior committed Git blob prefix",
+    "git_diff_check": "PASS staged"
+  },
+  "scientific_claims": {
+    "synthetic_mechanics_conformance": true,
+    "code_fly_winner_benchmark": false,
+    "real_social_news_quality": false
+  },
+  "forbidden_or_not_done": [
+    "S30 transition",
+    "Code/Fly contestant policy implementation or calibration",
+    "locked dataset/seed creation",
+    "FlyWire dependency",
+    "D099/D100 social raw content",
+    "A5 retune",
+    "frozen Protocol V1 change",
+    "accepted DEV data content change"
+  ],
+  "next_action": "ASK_OWNER_EXPLICIT_S20_EXIT_ACCEPTANCE_AND_S30_TRANSITION_AUTHORIZATION",
+  "evidence": {
+    "review": "experiments/LAB-002-social-news-radar/S20_REVIEW_D131.md",
+    "journal": "journal/2026-10-09-d131-rex-d130-s20-exit-review.md",
+    "d130_checkpoint": "experiments/LAB-002-social-news-radar/manifests/d130-s20-correction/checkpoint.json"
+  },
+  "artifact_pins": [
+    {
+      "path": ".gitattributes",
+      "bytes": 7561,
+      "sha256": "89c5d2c497de99c0c4f1ca61b7e985bddc7261cf893241af28446e318cac4821",
+      "git_blob_sha1": "97c4f744a4af5610a3ace69a020a9851a84f14f2"
+    },
+    {
+      "path": "DECISIONS.md",
+      "bytes": 269556,
+      "sha256": "fce89113221c4b33d95ecee8690f745458e409f00619a33c839ab96c4211e5d7",
+      "git_blob_sha1": "b7d575c7ae253e71dc5099484a6ed8cbcc9c0e74"
+    },
+    {
+      "path": "current_state.md",
+      "bytes": 28828,
+      "sha256": "9dafb7e9b0648b46ab472e7140991a9c82f0ab97e42dd87b60d7c7c5dba5290e",
+      "git_blob_sha1": "a473aec41fcee1069b76737cc1c87cb0b029b7c2"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/S20_REVIEW_D131.md",
+      "bytes": 5895,
+      "sha256": "1cf352f1ffaa0fd9053e13666d2b60d37e0ac44af4d9084d58c611b8024b9528",
+      "git_blob_sha1": "78aead31140cda9d980bb3fb486849ca800f1d70"
+    },
+    {
+      "path": "journal/2026-10-09-d131-rex-d130-s20-exit-review.md",
+      "bytes": 2805,
+      "sha256": "21fffc020713386c7e73eec547f06e9c1aa4986c1d3ee78c9c0ab6731a3e3878",
+      "git_blob_sha1": "cd08c6156d0a46e769a17cf63fbda32d205e066a"
+    }
+  ],
+  "checkpoint_self_pin": "excluded to avoid recursive SHA"
+}

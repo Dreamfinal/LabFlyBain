@@ -2853,3 +2853,50 @@ D128 adversarial tests now create and parent-verify temporary synthetic protecte
 Fresh verification passes 173/173 tests (172 inherited plus one D130 EOL regression), D125 source pins 10/10, Git-clean implementation pins with blob SHA-1s, verify-dev, and all four existing DEVELOPMENT file pins. Frozen Protocol V1, D128 isolation production code and accepted DEV bytes remain unchanged. Keep LAB-002 at S20 / EXPERIMENT_LOCKED and A5 S99 archived. **S20 EXIT CANDIDATE pending fresh independent Rex/GPT review and separate owner decision; S30 remains closed.**
 
 Evidence: experiments/LAB-002-social-news-radar/S20_REPRODUCIBILITY_CORRECTION_D130.md, experiments/LAB-002-social-news-radar/manifests/d130-d128-pin-correction/d128-artifact-pin-erratum.json, experiments/LAB-002-social-news-radar/manifests/d130-s20-correction/checkpoint.json, and journal/2026-10-09-d130-s20-reproducibility-repair.md.
+## D-131 — Independent acceptance of LAB-002 S20 Exit; owner transition pending (2026-10-09)
+
+Rex/GPT independently reviewed D130 final commit
+4463392e7063f7818f08c94719c0a21b484c445b after D129 had held
+S20 Exit for R2 (incorrect two historical CRLF worktree pins) and
+R3 (Gate 1's circular dependency on locally generated DEV corpus).
+
+R2 independently CLOSED: D130's versioned erratum matches exact Git
+blob bytes/size/SHA-256/object ID for all 10 historical D128 files.
+Only the D128 report and journal pins were corrected (6635 and 3886
+committed LF bytes); historical D128 checkpoint remains intact.
+
+R3 independently CLOSED: created a temporary detached Git worktree
+at FINAL D130 HEAD (not just its preceding source commit), with
+no DEV corpus before or after. Ran actual Gate 1 successfully:
+14 S20 conformance, 7 Windows AppContainer adversarial isolation,
+22 frozen D124 contract tests and 10/10 D125 frozen source pins.
+The real implementation pin writer/validator then produced
+2247 bytes IDENTICAL to the exact committed implementation-pin blob.
+Temporary worktree cleaned without touching the owner's DEV files.
+
+Fresh inherited tests: D122 16, D120 9, D118 3, D108 13,
+social radar 89 = 130 PASS. Combined unique tests 173/173 PASS.
+D130's own committed artifact pins 10/10, implementation pins 5/5
+and unchanged local DEV corpus/manifest hashes 4/4 all PASS. Fresh
+verify-dev confirms 448 synthetic episodes/114688 observation rows
+and identical contest-visible and evaluator-only hashes.
+
+D128 OS AppContainer isolation remains accepted; frozen D125
+Synthetic Attention Protocol V1 and D124 normative content unchanged.
+These are engineering reproducibility/isolation findings, not Fly
+vs Code performance evidence or real news-quality findings.
+
+**Independent decision: ACCEPT S20 EXIT GATE SATISFIED.** D131 is
+review-only and does NOT authorize or perform S20->S30.
+LAB-002 remains S20/EXPERIMENT_LOCKED/FROZEN; A5 S99 archived,
+S30 CLOSED; owner exit approval remains PENDING.
+
+**Next:** ask owner for explicit acceptance of S20 exit and
+authorization for a separate S30 transition checkpoint. Once approved,
+S30 is only data validation (labels/splits/leakage/reference checks),
+not Code/Fly implementation/tuning or locked evaluation.
+No additional S20 patch required.
+
+Evidence: experiments/LAB-002-social-news-radar/S20_REVIEW_D131.md,
+journal/2026-10-09-d131-rex-d130-s20-exit-review.md, and
+experiments/LAB-002-social-news-radar/manifests/d131-rex-s20-exit-review/checkpoint.json.
