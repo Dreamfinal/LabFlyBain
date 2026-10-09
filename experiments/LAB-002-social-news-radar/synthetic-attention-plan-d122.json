@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-122",
+  "date": "2026-10-09",
+  "experiment": "LAB-002-social-news-radar",
+  "state": {
+    "id": "S10",
+    "name": "LAB_READY",
+    "protocol_status": "UNFROZEN"
+  },
+  "predecessor": "D-121 review identifies B1 scoring conservation and B2 weak Code comparator selection",
+  "question": "Compare fixed Code-32 and Fly-inspired-32 temporal rules on paired generator-defined causal targets using identical observations and policy-local 8-route quotas.",
+  "claim_boundary": [
+    "directional synthetic mechanism screen only",
+    "not real-news quality",
+    "not FlyWire/connectome fidelity",
+    "not browser or production evidence",
+    "A5 S99 and D092 unchanged"
+  ],
+  "source_documents": {
+    "protocol": "S10_SYNTHETIC_ATTENTION_PROTOCOL_V0_D122.md",
+    "generator_spec": "synthetic-generator-spec-d122.md",
+    "schema": "observation-schema-d120.json",
+    "freeze_matrix": "S10_SYNTHETIC_FREEZE_READINESS_D122.md",
+    "golden_vectors": "../../tests/synthetic_attention_d122/golden-vectors-d122.json",
+    "two_consumer_fixture": "../../tests/synthetic_attention_d122/two-consumer-divergence.json"
+  },
+  "observation_contract": {
+    "schema": "lab002.synthetic.obs.v1",
+    "fields": [
+      "coverage_milli",
+      "elapsed_ticks",
+      "group_count",
+      "group_intensity_milli",
+      "missing_count",
+      "schema",
+      "tick"
+    ],
+    "types_and_bounds": {
+      "schema": "constant string lab002.synthetic.obs.v1",
+      "tick": "integer 0..255",
+      "elapsed_ticks": "integer 1..256",
+      "missing_count": "integer 0..64",
+      "coverage_milli": "integer 0..1000",
+      "group_intensity_milli": "integer array length 16, each 0..4000",
+      "group_count": "integer array length 16, each 0..4"
+    },
+    "unknown_or_missing_field": "reject",
+    "canonical_serialization": "UTF-8 no BOM, sorted keys, compact JSON integer values, exactly one LF per row, final LF, 256 rows, SHA-256 over exact tape bytes",
+    "shared_bytes": "two independent consumers read same immutable tape bytes in same order; parity checked under divergent action scripts",
+    "action_and_quota_state": "policy-local, outside shared tape"
+  },
+  "generation": {
+    "specification": "synthetic-generator-spec-d120.md",
+    "prng": "addressed SplitMix64; per-field stream/ordinal/rejection addressing in specification",
+    "episode_slot_mapping": "targets: slot=episode_index 0..15; paired decoys: slot=episode_index-16 0..15, shared with target; background negatives: slot=episode_index 32..63, independent; applies to every addressed draw",
+    "families": [
+      "F1 increasing repetition",
+      "F2 weak accumulation",
+      "F3 re-novelty after silence",
+      "F4 sudden change",
+      "F5 high-volume co-occurrence",
+      "F6 irregular-gap returns under missingness",
+      "F7 misleading co-occurrence burst"
+    ],
+    "per_split": {
+      "families": 7,
+      "episodes_per_family": 64,
+      "positive_pairs_per_family": 16,
+      "background_negative_episodes_per_family": 32,
+      "total_episodes": 448,
+      "positive_targets": 112,
+      "ticks_per_episode": 256
+    },
+    "capacity": "at most four scheduled records per tick; deterministic CAPACITY_OVERFLOW invalidation; no clipping or retry",
+    "witness": "each positive exactly one first-prefix witness after drops; assigned-family decoys/background negatives zero; any violation invalidates generation",
+    "nuisance_marginals": [
+      "candidate group",
+      "candidate start tick and 16-tick bucket",
+      "scheduled/received/dropped totals",
+      "same record-index drop mask",
+      "sorted missing-count values",
+      "global per-group received counts and intensity sums",
+      "episode sorted intensity multiset",
+      "background records",
+      "F5/F7 only: per-tick total counts and sorted intensity multisets"
+    ],
+    "intended_differences": [
+      "absolute event tick placement",
+      "temporal order",
+      "gap spacing",
+      "within-tick group co-occurrence"
+    ],
+    "balanced_leakage_audit": "paired target/decoy population, equal pair weights, max one-column balanced accuracy <=0.55; do not use 25%-positive full population"
+  },
+  "scoring": {
+    "requested": "every ROUTE_REQUEST action",
+    "denied": "requests after 8 prior deliveries; denied=requested-delivered",
+    "delivered": "requests before quota exhaustion; same-tick, no queue",
+    "false_requests": "all requests except first correct-group request within target sufficiency/deadline; includes premature, wrong-group, duplicate, late, denied nonqualifying requests",
+    "false_deliveries": "delivered - on_time_delivered_targets; every delivered request not counted as first on-time target success",
+    "false_requests_per_1000": "1000*false_requests/(episodes*256)",
+    "route_fraction": "delivered/(episodes*256)",
+    "recall": "unique on-time delivered targets/positive targets; primary is unweighted mean over seven families",
+    "late_and_missed": "late target has correct-group delivered route after deadline; missed=positive targets minus on-time delivered targets; late is also missed",
+    "objective": "macro_recall - 0.25*route_fraction - 0.10*min(false_requests_per_1000/1000,1)",
+    "development_grid": "each 32 configurations once; maximum objective; ties lowest lexicographic tuple index",
+    "matched_A": "For each Fly tuple, eligible Code has abs(route fraction gap)<=0.005; choose highest Code macro recall, ties abs route gap, smaller mean route fraction, lower Code index. Then choose Fly/comparator pair maximizing Fly-Code recall; ties gap, smaller mean route fraction, lower Fly index, lower Code index.",
+    "matched_B": "For each Fly tuple, eligible Code has abs(macro recall gap)<=0.02; choose lowest Code delivered route fraction, ties abs recall gap, smaller mean route fraction, lower Code index. Then choose Fly/comparator pair maximizing Code-Fly route reduction; ties gap, smaller mean route fraction, lower Fly index, lower Code index.",
+    "no_eligible_pair": "NOT_MATCHED; locked uses frozen dev tuple(s), no interpolation/rematch/selection",
+    "conservation_invariants": [
+      "requested = delivered + denied",
+      "false_deliveries = delivered - on_time_delivered_targets",
+      "false_requests includes all non-first-qualifying requests including denied; false_deliveries counts only delivered non-success requests"
+    ],
+    "metric_trace": "../../tests/synthetic_attention_d122/golden-vectors-d122.json#metric_action_trace",
+    "independent_objective_vs_ab": "Select each policy objective winner independently from its existing 32 DEV configurations for general per-policy characterization; condition-specific A/B pairs are secondary comparisons over all already-evaluated same-grid DEV points and use strongest qualifying Code envelope. No added evaluations or tuning.",
+    "not_matched": "If no Fly tuple has any eligible Code comparator, emit NOT_MATCHED; freeze DEV pairs before locked evaluation; exact frozen tuples reused with no locked selection/interpolation/rematch."
+  },
+  "policies": {
+    "Code-32": {
+      "tuple_order": [
+        "alpha",
+        "kappa",
+        "lambda_milli",
+        "repeat_weight",
+        "theta"
+      ],
+      "grid": [
+        [
+          125,
+          250
+        ],
+        [
+          64,
+          128
+        ],
+        [
+          750,
+          875
+        ],
+        [
+          16,
+          32
+        ],
+        [
+          1024,
+          2048
+        ]
+      ],
+      "equations": "synthetic-generator-spec-d120.md section G",
+      "configurations": 32
+    },
+    "Fly-inspired-32": {
+      "tuple_order": [
+        "eta",
+        "decay_milli",
+        "beta",
+        "novelty_weight",
+        "theta"
+      ],
+      "grid": [
+        [
+          125,
+          250
+        ],
+        [
+          875,
+          937
+        ],
+        [
+          750,
+          875
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1200,
+          2400
+        ]
+      ],
+      "equations": "synthetic-generator-spec-d120.md section G",
+      "configurations": 32
+    },
+    "enumeration": "Cartesian product in tuple order; last component changes fastest; indexes 0..31; ties select lowest index"
+  },
+  "resources": {
+    "one_core": true,
+    "fresh_child_per_policy_config_episode": true,
+    "cpu_ceiling_ms_per_episode": 100,
+    "whole_child_peak_rss_ceiling_mib": 64,
+    "cpu_unqualified_if": "positive-step GCD >=1ms or fewer than 20 positive clock steps",
+    "wall_cpu_rss_scope": "Protocol §5",
+    "hard_ceiling_failure": "INVALID"
+  },
+  "splits_and_locked_custody": {
+    "development_master_hex": "0x00000000D118D001",
+    "development_role_indices": {
+      "positive": [
+        0,
+        15
+      ],
+      "paired_decoy": [
+        16,
+        31
+      ],
+      "background_negative": [
+        32,
+        63
+      ]
+    },
+    "locked_batches_predeclared": [
+      "LAB002-D120-LOCKED-A",
+      "LAB002-D120-LOCKED-B"
+    ],
+    "each_locked_batch": {
+      "episodes": 448,
+      "positive_pairs_per_family": 16,
+      "targets": 112
+    },
+    "extension_replacement_or_batch_selection": "prohibited",
+    "commitment": "SHA-256(domain NUL || batch identity || NUL || exactly 32-byte independently CSPRNG-sampled salt || >=32-byte high-entropy seed)",
+    "commit_before_locked_generation": true,
+    "custody": "seed and salt evaluator-only; absent Git and contestant context; reveal only after output and analysis hashes sealed",
+    "d118_8_byte_commitments_reusable": false
+  },
+  "inference": {
+    "primary": "pooled Fly-minus-Code macro recall difference over 32 positive pairs per family",
+    "bootstrap": {
+      "replicates": 10000,
+      "sampling": "within each family and batch, sample 16 positive pair indices with replacement; same indices for both policies; pool 32 resampled pairs per family per draw",
+      "sample_address": "bounded(16), family=f, slot=draw, stream=8, ordinal=16*batch_index+sample_slot",
+      "ci": "nearest-rank percentile 95% at ceil(.025*N) and ceil(.975*N); one-based endpoints 250 and 9750",
+      "analysis_seed_hex": "0x00000000D120A11A"
+    },
+    "batch_rule": "report A/B separately; A requires each batch Fly-minus-Code recall difference >0 (zero fails); B requires each batch Fly route fraction < Code and recall difference within [-0.02,+0.02] (zero workload reduction fails; zero recall difference is allowed); each condition must also pass its pooled gates",
+    "per_family_guard": "no family recall difference <= -0.10 in either batch or pooled",
+    "mcnemar": "descriptive only, not gating",
+    "outcomes": {
+      "PROMISING_SYNTHETIC_DIRECTION": "all A or B predeclared gates pass",
+      "CODE_DOMINATES": "Code recall>=Fly and route fraction<=Fly at both frozen matched points, one strict inequality each, no Fly non-dominated resource point",
+      "NO_CONTINUATION": "valid and Code-dominates, neither continuation passes",
+      "INCONCLUSIVE": "valid but no other outcome qualifies, including NOT_MATCHED or a failed A/B batch direction gate",
+      "INVALID": "any conformance, isolation, split, hash, or hard resource failure"
+    }
+  },
+  "freeze_pins": {
+    "s10_design": true,
+    "s10_contents": [
+      "algorithms/draw addressing",
+      "schema/serialization/hash",
+      "expected PRNG/recipe/prefix/metric/inference vectors",
+      "split and seed-commitment procedure",
+      "acceptance criteria"
+    ],
+    "s20_implementation_hashes_before_corpus": true,
+    "s20_contents": [
+      "generator/encoder/evaluator/harness hashes",
+      "runtime version",
+      "vector conformance",
+      "replay/hash consistency",
+      "isolation",
+      "fail-closed parity"
+    ],
+    "mismatch": "stop before corpus; versioned correction returns to S10; no silent repair"
+  },
+  "fixture_and_tests": {
+    "fixture": "../../tests/synthetic_attention_d122/two-consumer-divergence.json",
+    "vectors": "../../tests/synthetic_attention_d122/golden-vectors-d122.json",
+    "test": "../../tests/synthetic_attention_d122/test_contract.py",
+    "no_network": true,
+    "no_controller_or_dataset": true,
+    "counterexamples": [
+      "matched route: Code recall .90 selected over .50",
+      "matched recall: Code route .02 selected over .08",
+      "equal performance deterministic tie",
+      "no eligible comparator => NOT_MATCHED",
+      "locked uses only frozen DEV-selected tuples"
+    ]
+  },
+  "d120_forbidden_or_not_done": [
+    "controller implementation or calibration",
+    "episode or locked data generation",
+    "winner benchmark",
+    "social raw content",
+    "FlyWire dependency",
+    "A5 retuning",
+    "Protocol freeze",
+    "S20 transition"
+  ],
+  "readiness_verdict": "FREEZE_CANDIDATE_PENDING_INDEPENDENT_REVIEW_AND_OWNER_APPROVAL",
+  "d122_scope": [
+    "B1 false-delivery scoring conservation",
+    "B2 strong Code comparator selection",
+    "No other S10 design scope changes"
+  ]
+}

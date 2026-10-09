@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: UNFROZEN_S10
 state_id: S10
 state: LAB_READY
-status: d121_d120_design_progress_freeze_blocked_two_contradictions_d122_next
+status: d122_targeted_b1_b2_repair_freeze_candidate_pending_independent_review
 last_updated: 2026-10-09
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -15,27 +15,9 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 **LAB-002 S10 / LAB_READY / UNFROZEN. A5 remains S99 archived.**
 
-**D121 independently accepts D120 as bounded S10 design progress but
-does NOT accept freeze readiness in its exact current bytes.** Two concrete
-contract contradictions remain (not a new broad replan):
-- B1: D120 golden example says 4 delivered, 2 on-time target deliveries
-  and 1 false delivery. The protocol definition requires 2 false deliveries;
-  existing tests did not check the conservation invariant.
-- B2: D120 all-pair A/B DEV matching maximizes Fly's advantage and may
-  deliberately choose a Code tuple dominated by another Code configuration
-  with the same budget or recall. This is unfair to the declared strong Code
-  baseline; choose Code's best qualifying comparison envelope instead.
+**D122 closes D121's two concrete freeze blockers as a targeted S10 correction.** B1 now asserts `false_deliveries = delivered - on_time_delivered_targets` (4-2=2) and `requested = delivered + denied` (5=4+1), with explicit action classifications. B2 selects Code's highest-recall qualifying point for matched ROUTE A and lowest-route qualifying point for matched-recall B, then selects the condition pair from the unchanged 32x32 DEV grids. Ties are deterministic and no eligible pair is `NOT_MATCHED`.
 
-**Exact next: one D122 S10 targeted repair B1+B2 only** with synced protocol,
-machine plan, golden vectors and static tests; retain all D120 generator,
-source-free synthetic rights, split, high-entropy seed custody, two-batch
-inference and A5 boundaries. Return a new independent freeze-readiness review.
-Owner freeze and S20 remain CLOSED; no generator/controller/locked benchmark
-work, social raw data or FlyWire use is authorized.
-
-Historical D120 FREEZE_CANDIDATE was its author's pre-review verdict, now
-qualified by D121 independent findings. LAB-002 remains S10/UNFROZEN;
-A5 remains S99 archived.
+D122 focused and inherited tests pass 130/130; JSON/schema consistency, artifact pins and `git diff --check` pass. D120 files remain historical and unchanged. Verdict: **FREEZE_CANDIDATE**, pending fresh independent review. LAB-002 remains S10/LAB_READY/UNFROZEN; A5 remains S99 archived. Owner freeze and S20 remain CLOSED. No controller/generator implementation, data generation, winner benchmark, social raw-data access or FlyWire use occurred.
 
 **Historical D117 independently ACCEPTS D116 SYNTHETIC-FIRST STRATEGY, not its
 readiness for Protocol freeze or S20.** D116 is documentation only:
@@ -358,3 +340,9 @@ freeze remains a separate decision after D122 repair and independent review.
 D122 is a surgical S10 correction of the two recorded contradictions ONLY,
 followed by a new independent freeze candidate check and separate owner
 approval. Until then S10/UNFROZEN and A5 S99 remain authoritative.
+
+## Latest checkpoint: D122 targeted protocol correction (2026-10-09)
+
+Read `experiments/LAB-002-social-news-radar/S10_SYNTHETIC_PROTOCOL_CORRECTION_D122.md`, `S10_SYNTHETIC_ATTENTION_PROTOCOL_V0_D122.md`, `synthetic-generator-spec-d122.md`, `synthetic-attention-plan-d122.json`, `S10_SYNTHETIC_FREEZE_READINESS_D122.md`, `tests/synthetic_attention_d122/`, `journal/2026-10-09-d122-targeted-protocol-correction.md`, and `experiments/LAB-002-social-news-radar/manifests/d122-targeted-protocol-correction/checkpoint.json`.
+
+D122 verdict is FREEZE_CANDIDATE pending fresh independent review and a separate owner freeze decision. LAB-002 remains S10 / LAB_READY / UNFROZEN; A5 remains S99 archived. D120 is preserved unchanged. No freeze or S20 is authorized by this checkpoint.

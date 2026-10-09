@@ -1,0 +1,21 @@
+{
+  "fixture_version": 1,
+  "purpose": "no-network contract fixture; not an episode, generated tape, policy result, or benchmark",
+  "schema": "lab002.synthetic.obs.v1",
+  "route_quota": 8,
+  "expected_tape_sha256": "b5b7fbbc0797d6f96576f8273728f33e4e4e4f32f3d7376e4dcce0d39e842527",
+  "observations": [
+    {"schema":"lab002.synthetic.obs.v1","tick":0,"elapsed_ticks":1,"missing_count":0,"coverage_milli":1000,"group_intensity_milli":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"group_count":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},
+    {"schema":"lab002.synthetic.obs.v1","tick":1,"elapsed_ticks":1,"missing_count":0,"coverage_milli":1000,"group_intensity_milli":[1800,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"group_count":[3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},
+    {"schema":"lab002.synthetic.obs.v1","tick":2,"elapsed_ticks":1,"missing_count":0,"coverage_milli":1000,"group_intensity_milli":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"group_count":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},
+    {"schema":"lab002.synthetic.obs.v1","tick":3,"elapsed_ticks":1,"missing_count":0,"coverage_milli":1000,"group_intensity_milli":[900,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"group_count":[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}
+  ],
+  "actions": {
+    "Code-32-script": ["ROUTE_REQUEST(0)","ROUTE_REQUEST(0)","SKIP","SKIP"],
+    "Fly-inspired-32-script": ["SKIP","SKIP","SKIP","SKIP"]
+  },
+  "expected_policy_local_ledgers": {
+    "Code-32-script": {"requested":2,"denied":0,"delivered":2,"remaining":6},
+    "Fly-inspired-32-script": {"requested":0,"denied":0,"delivered":0,"remaining":8}
+  }
+}

@@ -2472,3 +2472,41 @@ Code/Fly calibration, benchmark, or automatic owner freeze action.
 
 Evidence: experiments/LAB-002-social-news-radar/S10_REVIEW_D121.md,
 journal/2026-10-09-d121-rex-d120-review.md.
+
+
+## D-122 — Targeted S10 correction closes scoring and comparator blockers (2026-10-09)
+
+D122 addresses only D121's B1/B2 findings. The D120 history remains unchanged.
+
+B1: false deliveries now equal delivered ROUTEs minus on-time delivered target
+successes. The D120 example is corrected from 1 to 2 (`4 - 2 = 2`), and the
+conservation identities `requested = delivered + denied` and
+`false_deliveries = delivered - on_time_delivered_targets` are asserted in
+static tests. False requests and false deliveries are separately defined and
+tested with successful, denied, duplicate, late, premature, wrong-group and
+false-delivery examples.
+
+B2: condition A now uses, for each Fly DEV candidate, the highest-recall Code
+configuration whose delivered ROUTE fraction is within the unchanged 0.005
+tolerance. Condition B uses the lowest-ROUTE Code configuration whose recall
+is within the unchanged 0.02 tolerance. Deterministic tie-breaks are explicit;
+no qualifying Code comparator yields `NOT_MATCHED`. The independent per-policy
+objective winners remain separate from condition-specific A/B comparisons
+across the same once-evaluated 32-by-32 DEV grids. There is no extra search
+budget. DEV-selected A/B tuples are frozen and reused without locked selection,
+interpolation or rematching. Counterexample, tie, no-match and frozen-tuple
+tests pass.
+
+D122 tests: focused 16/16; D120 historical 9/9; D118 3/3; D108 13/13; social
+radar 89/89; 130/130 total. D122 JSON/schema consistency, file pins and
+`git diff --check` pass. No controller/generator implementation, synthetic
+or locked-data generation, winner benchmark, social raw-content access,
+FlyWire dependency, or A5 retuning occurred. A5 remains S99 archived.
+
+Disposition: **FREEZE_CANDIDATE** pending fresh independent review and separate
+owner freeze approval. LAB-002 remains S10 / LAB_READY / UNFROZEN; protocol
+freeze and S20 remain closed. Workstream B rights stay independent and
+unresolved.
+
+Evidence: D122 protocol/spec/plan, D122 golden vectors/tests, freeze-readiness
+matrix, correction report, journal and checkpoint manifest.

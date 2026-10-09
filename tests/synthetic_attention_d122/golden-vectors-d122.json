@@ -1,0 +1,815 @@
+{
+  "schema_version": 1,
+  "purpose": "D122 expected deterministic conformance values; no locked outcomes",
+  "prng": {
+    "algorithm": "D120 addressed SplitMix64",
+    "master_seed_hex": "0x00000000D118D001",
+    "raw_vectors": [
+      {
+        "family": 0,
+        "slot": 0,
+        "stream": 0,
+        "ordinal": 0,
+        "raw_hex": "0x75e8fe05af19ca70"
+      },
+      {
+        "family": 0,
+        "slot": 0,
+        "stream": 0,
+        "ordinal": 1,
+        "raw_hex": "0x31aca3ae346843c1"
+      },
+      {
+        "family": 0,
+        "slot": 0,
+        "stream": 0,
+        "ordinal": 2,
+        "raw_hex": "0x48e6a8782b2c5c94"
+      },
+      {
+        "family": 0,
+        "slot": 0,
+        "stream": 0,
+        "ordinal": 3,
+        "raw_hex": "0x9f9e095aaeec8f7f"
+      }
+    ],
+    "bounded_vectors": [
+      {
+        "family": 0,
+        "slot": 0,
+        "stream": 1,
+        "ordinal": 0,
+        "n": 16,
+        "result": 5,
+        "rejection_attempt": 0
+      },
+      {
+        "family": 0,
+        "slot": 0,
+        "stream": 1,
+        "ordinal": 1,
+        "n": 161,
+        "result": 151,
+        "rejection_attempt": 0
+      },
+      {
+        "family": 0,
+        "slot": 0,
+        "stream": 2,
+        "ordinal": 0,
+        "n": 5,
+        "result": 4,
+        "rejection_attempt": 0
+      },
+      {
+        "family": 2,
+        "slot": 0,
+        "stream": 5,
+        "ordinal": 0,
+        "n": 64,
+        "result": 54,
+        "rejection_attempt": 0
+      }
+    ]
+  },
+  "representative_recipe": {
+    "family": "F1",
+    "family_index": 0,
+    "pair_slot": 0,
+    "candidate_group": 5,
+    "start_tick": 183,
+    "offsets": [
+      0,
+      2,
+      4,
+      6
+    ],
+    "target_values": [
+      200,
+      280,
+      360,
+      440
+    ],
+    "decoy_values": [
+      440,
+      360,
+      280,
+      200
+    ],
+    "target_sufficiency_offset": 6,
+    "decoy_has_target_witness": false
+  },
+  "prefix_witness_vectors": [
+    {
+      "family": "F1",
+      "start_tick": 32,
+      "target_active_rows": [
+        {
+          "tick": 32,
+          "value": 200
+        },
+        {
+          "tick": 34,
+          "value": 280
+        },
+        {
+          "tick": 36,
+          "value": 360
+        },
+        {
+          "tick": 38,
+          "value": 440
+        }
+      ],
+      "target_first_sufficient_tick": 38,
+      "decoy_active_rows": [
+        {
+          "tick": 32,
+          "value": 440
+        },
+        {
+          "tick": 34,
+          "value": 360
+        },
+        {
+          "tick": 36,
+          "value": 280
+        },
+        {
+          "tick": 38,
+          "value": 200
+        }
+      ],
+      "decoy_has_witness": false
+    },
+    {
+      "family": "F2",
+      "start_tick": 40,
+      "target_active_rows": [
+        {
+          "tick": 40,
+          "value": 240
+        },
+        {
+          "tick": 45,
+          "value": 200
+        },
+        {
+          "tick": 50,
+          "value": 160
+        },
+        {
+          "tick": 55,
+          "value": 240
+        }
+      ],
+      "target_first_sufficient_tick": 55,
+      "decoy_active_rows": [
+        {
+          "tick": 40,
+          "value": 240
+        },
+        {
+          "tick": 51,
+          "value": 200
+        },
+        {
+          "tick": 62,
+          "value": 160
+        },
+        {
+          "tick": 72,
+          "value": 240
+        }
+      ],
+      "decoy_has_witness": false
+    },
+    {
+      "family": "F4",
+      "start_tick": 32,
+      "target_prior_values": [
+        600,
+        200,
+        200,
+        600
+      ],
+      "pulse": {
+        "tick": 40,
+        "value": 800
+      },
+      "target_first_sufficient_tick": 40,
+      "decoy_prior_values": [
+        200,
+        600,
+        600,
+        200
+      ],
+      "decoy_pulse": {
+        "tick": 40,
+        "value": 800
+      },
+      "decoy_has_witness": false
+    },
+    {
+      "family": "F6",
+      "start_tick": 40,
+      "dropped_recipe_record_indices": [
+        1,
+        3,
+        5
+      ],
+      "target_received_row_sums": [
+        {
+          "tick": 40,
+          "value": 400
+        },
+        {
+          "tick": 41,
+          "value": 440
+        },
+        {
+          "tick": 42,
+          "value": 480
+        }
+      ],
+      "target_first_sufficient_tick": 41,
+      "decoy_received_row_sums": [
+        {
+          "tick": 40,
+          "value": 400
+        },
+        {
+          "tick": 45,
+          "value": 440
+        },
+        {
+          "tick": 50,
+          "value": 480
+        }
+      ],
+      "decoy_has_witness": false
+    }
+  ],
+  "matched_cooccurrence_vectors": [
+    {
+      "family": "F5",
+      "target_rows": [
+        [
+          [
+            0,
+            [
+              600,
+              600,
+              600
+            ]
+          ]
+        ],
+        [
+          [
+            1,
+            [
+              500
+            ]
+          ],
+          [
+            2,
+            [
+              700
+            ]
+          ]
+        ],
+        [
+          [
+            3,
+            [
+              800
+            ]
+          ],
+          [
+            4,
+            [
+              900
+            ]
+          ]
+        ],
+        [
+          [
+            5,
+            [
+              600
+            ]
+          ]
+        ]
+      ],
+      "decoy_rows": [
+        [
+          [
+            0,
+            [
+              600,
+              600
+            ]
+          ],
+          [
+            5,
+            [
+              600
+            ]
+          ]
+        ],
+        [
+          [
+            1,
+            [
+              500
+            ]
+          ],
+          [
+            2,
+            [
+              700
+            ]
+          ]
+        ],
+        [
+          [
+            3,
+            [
+              800
+            ]
+          ],
+          [
+            4,
+            [
+              900
+            ]
+          ]
+        ],
+        [
+          [
+            0,
+            [
+              600
+            ]
+          ]
+        ]
+      ],
+      "target_group_totals": [
+        [
+          3,
+          1800
+        ],
+        [
+          1,
+          500
+        ],
+        [
+          1,
+          700
+        ],
+        [
+          1,
+          800
+        ],
+        [
+          1,
+          900
+        ],
+        [
+          1,
+          600
+        ]
+      ],
+      "decoy_group_totals": [
+        [
+          3,
+          1800
+        ],
+        [
+          1,
+          500
+        ],
+        [
+          1,
+          700
+        ],
+        [
+          1,
+          800
+        ],
+        [
+          1,
+          900
+        ],
+        [
+          1,
+          600
+        ]
+      ],
+      "target_tick_intensities": [
+        [
+          600,
+          600,
+          600
+        ],
+        [
+          500,
+          700
+        ],
+        [
+          800,
+          900
+        ],
+        [
+          600
+        ]
+      ],
+      "decoy_tick_intensities": [
+        [
+          600,
+          600,
+          600
+        ],
+        [
+          500,
+          700
+        ],
+        [
+          800,
+          900
+        ],
+        [
+          600
+        ]
+      ],
+      "target_pattern": true,
+      "decoy_pattern": false
+    },
+    {
+      "family": "F7",
+      "target_rows": [
+        [
+          [
+            1,
+            [
+              500
+            ]
+          ],
+          [
+            2,
+            [
+              600
+            ]
+          ]
+        ],
+        [
+          [
+            0,
+            [
+              700,
+              800
+            ]
+          ]
+        ],
+        [
+          [
+            3,
+            [
+              500
+            ]
+          ],
+          [
+            4,
+            [
+              600
+            ]
+          ]
+        ],
+        [
+          [
+            5,
+            [
+              700
+            ]
+          ],
+          [
+            6,
+            [
+              800
+            ]
+          ]
+        ]
+      ],
+      "decoy_rows": [
+        [
+          [
+            1,
+            [
+              500
+            ]
+          ],
+          [
+            2,
+            [
+              600
+            ]
+          ]
+        ],
+        [
+          [
+            0,
+            [
+              700
+            ]
+          ],
+          [
+            6,
+            [
+              800
+            ]
+          ]
+        ],
+        [
+          [
+            3,
+            [
+              500
+            ]
+          ],
+          [
+            4,
+            [
+              600
+            ]
+          ]
+        ],
+        [
+          [
+            5,
+            [
+              700
+            ]
+          ],
+          [
+            0,
+            [
+              800
+            ]
+          ]
+        ]
+      ],
+      "target_group_totals": [
+        [
+          2,
+          1500
+        ],
+        [
+          1,
+          500
+        ],
+        [
+          1,
+          600
+        ],
+        [
+          1,
+          500
+        ],
+        [
+          1,
+          600
+        ],
+        [
+          1,
+          700
+        ],
+        [
+          1,
+          800
+        ]
+      ],
+      "decoy_group_totals": [
+        [
+          2,
+          1500
+        ],
+        [
+          1,
+          500
+        ],
+        [
+          1,
+          600
+        ],
+        [
+          1,
+          500
+        ],
+        [
+          1,
+          600
+        ],
+        [
+          1,
+          700
+        ],
+        [
+          1,
+          800
+        ]
+      ],
+      "target_tick_intensities": [
+        [
+          500,
+          600
+        ],
+        [
+          700,
+          800
+        ],
+        [
+          500,
+          600
+        ],
+        [
+          700,
+          800
+        ]
+      ],
+      "decoy_tick_intensities": [
+        [
+          500,
+          600
+        ],
+        [
+          700,
+          800
+        ],
+        [
+          500,
+          600
+        ],
+        [
+          700,
+          800
+        ]
+      ],
+      "target_pattern": true,
+      "decoy_pattern": false
+    }
+  ],
+  "metric_example": {
+    "positive_targets": 4,
+    "opportunities": 1024,
+    "on_time_delivered_targets": 2,
+    "late_targets": 1,
+    "requested": 5,
+    "denied": 1,
+    "delivered": 4,
+    "false_requests": 2,
+    "false_deliveries": 2,
+    "expected": {
+      "recall": 0.5,
+      "route_fraction": 0.00390625,
+      "false_requests_per_1000": 1.953125,
+      "development_objective": 0.498828125,
+      "false_deliveries": 2
+    }
+  },
+  "analysis_bootstrap": {
+    "seed_hex": "0x00000000D120A11A",
+    "draw": 0,
+    "family": 0,
+    "batch": "A",
+    "slot": 0,
+    "stream": 8,
+    "ordinal": 0,
+    "raw_hex": "0xf6a05d9aab2f1902",
+    "sample_index": 2
+  },
+  "metric_action_trace": {
+    "semantics": "D122 classification examples; opportunities unrelated to route quota; one request per listed tick",
+    "scored_population_example": {
+      "positive_targets": 4,
+      "opportunities": 1024,
+      "target_group": 3,
+      "first_sufficient_tick": 10,
+      "deadline_tick": 15,
+      "requests": [
+        {
+          "tick": 10,
+          "requested_group": 3,
+          "quota_before": 8,
+          "delivered": true,
+          "classification": "successful on-time first target delivery",
+          "false_request": false,
+          "false_delivery": false
+        },
+        {
+          "tick": 11,
+          "requested_group": 2,
+          "quota_before": 7,
+          "delivered": true,
+          "classification": "successful on-time first delivery for second target",
+          "false_request": false,
+          "false_delivery": false
+        },
+        {
+          "tick": 12,
+          "requested_group": 7,
+          "quota_before": 6,
+          "delivered": true,
+          "classification": "wrong-group false request delivered",
+          "false_request": true,
+          "false_delivery": true
+        },
+        {
+          "tick": 16,
+          "requested_group": 3,
+          "quota_before": 5,
+          "delivered": true,
+          "classification": "late correct-group route for third target",
+          "false_request": true,
+          "false_delivery": true
+        },
+        {
+          "tick": 13,
+          "requested_group": 3,
+          "quota_before": 0,
+          "delivered": false,
+          "classification": "denied first qualifying request for fourth target; request hit, delivery miss",
+          "false_request": false,
+          "false_delivery": false
+        }
+      ],
+      "requested": 5,
+      "delivered": 4,
+      "denied": 1,
+      "on_time_delivered_targets": 2,
+      "false_requests": 2,
+      "false_deliveries": 2,
+      "invariants": {
+        "requested_equals_delivered_plus_denied": true,
+        "false_deliveries_equals_delivered_minus_on_time_successes": true
+      }
+    },
+    "classification_only_examples": [
+      {
+        "kind": "premature ROUTE",
+        "tick": 9,
+        "group_correct": true,
+        "before_sufficiency": true,
+        "delivered": true,
+        "false_request": true,
+        "false_delivery": true
+      },
+      {
+        "kind": "false delivery / wrong-group ROUTE",
+        "tick": 10,
+        "group_correct": false,
+        "before_sufficiency": false,
+        "delivered": true,
+        "false_request": true,
+        "false_delivery": true
+      },
+      {
+        "kind": "denied ROUTE",
+        "tick": 10,
+        "group_correct": true,
+        "before_sufficiency": false,
+        "delivered": false,
+        "false_request": true,
+        "false_delivery": false
+      },
+      {
+        "kind": "late ROUTE",
+        "tick": 16,
+        "group_correct": true,
+        "after_deadline": true,
+        "delivered": true,
+        "false_request": true,
+        "false_delivery": true
+      },
+      {
+        "kind": "duplicate ROUTE",
+        "tick": 11,
+        "group_correct": true,
+        "target_already_hit": true,
+        "delivered": true,
+        "false_request": true,
+        "false_delivery": true
+      },
+      {
+        "kind": "successful on-time ROUTE",
+        "tick": 10,
+        "group_correct": true,
+        "within_sufficiency_deadline": true,
+        "target_not_yet_hit": true,
+        "delivered": true,
+        "false_request": false,
+        "false_delivery": false
+      }
+    ]
+  }
+}

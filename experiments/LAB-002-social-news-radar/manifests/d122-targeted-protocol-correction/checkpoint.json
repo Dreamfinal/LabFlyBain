@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-122",
+  "date": "2026-10-09",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "base_commit": "ee0e045ba28bd7f9c07e98206cb03961ba3a3cad",
+  "base_origin_main": "ee0e045ba28bd7f9c07e98206cb03961ba3a3cad",
+  "branch": "main",
+  "state_before": {
+    "id": "S10",
+    "name": "LAB_READY",
+    "protocol_status": "UNFROZEN"
+  },
+  "state_after": {
+    "id": "S10",
+    "name": "LAB_READY",
+    "protocol_status": "UNFROZEN"
+  },
+  "a5": "S99 archived unchanged",
+  "verdict": "FREEZE_CANDIDATE",
+  "protocol_frozen": false,
+  "s20_opened": false,
+  "blockers_closed": [
+    "B1 false-delivery scoring conservation",
+    "B2 strong Code comparator fairness"
+  ],
+  "changes": {
+    "false_deliveries": "delivered - on_time_delivered_targets; corrected example 4-2=2",
+    "requested": "requested=delivered+denied; example 5=4+1",
+    "comparator_A": "for each Fly DEV tuple select highest-recall Code within route-fraction tolerance 0.005, then choose condition pair",
+    "comparator_B": "for each Fly DEV tuple select lowest-route Code within recall tolerance 0.02, then choose condition pair",
+    "dev_grid": "same 32 Code and 32 Fly tuples, each evaluated once; no added search budget",
+    "locked": "freeze selected DEV tuples; no selection/interpolation/rematch on locked outcomes"
+  },
+  "review_checks": {
+    "d122_static_tests": "16/16 PASS",
+    "d120_fixture_regression": "9/9 PASS",
+    "d118_fixture_regression": "3/3 PASS",
+    "d108_mechanics": "13/13 PASS",
+    "social_radar": "89/89 PASS",
+    "total_fresh_tests": "130/130 PASS",
+    "json_schema_consistency": "PASS",
+    "unchanged_d120_artifact_pins": "13/13 PASS",
+    "d121_reference_pins": "5/5 PASS",
+    "git_diff_check": "PASS",
+    "decisions_append_only": "PASS",
+    "preexisting_untracked_preserved": true
+  },
+  "prohibited_or_not_done": [
+    "controller implementation or calibration",
+    "generator implementation or execution",
+    "synthetic episode or locked data generation",
+    "winner benchmark",
+    "social raw content access",
+    "FlyWire dependency",
+    "A5 retuning",
+    "Protocol freeze",
+    "S20 transition"
+  ],
+  "owner_freeze_decision": "PENDING separate explicit owner decision",
+  "independent_acceptance": "PENDING fresh independent review",
+  "artifact_pins": [
+    {
+      "path": "DECISIONS.md",
+      "bytes": 246112,
+      "sha256": "5d43e9a72830005e3c99ee95a93daa94ae9503fc36c3b9809c2b201766404743"
+    },
+    {
+      "path": "current_state.md",
+      "bytes": 20665,
+      "sha256": "88f4e7307b8aa5c7d6e632fc16aa2cd1afd0b512968e64102245fe33c156bd56"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/S10_SYNTHETIC_ATTENTION_PROTOCOL_V0_D122.md",
+      "bytes": 18102,
+      "sha256": "a636efecbd6a93b2b13e30a9186b234215eea77d8d79768a3eae032c9aa20d53"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/synthetic-generator-spec-d122.md",
+      "bytes": 18780,
+      "sha256": "173990818424921c095c0182a5fd8ed4f26be447a7ab839207c15214911569d0"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/synthetic-attention-plan-d122.json",
+      "bytes": 12968,
+      "sha256": "fabb5552d0ea9d321eff53feef13a68dcea68b45d761ae9888b610dfc02967f9"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/S10_SYNTHETIC_FREEZE_READINESS_D122.md",
+      "bytes": 3034,
+      "sha256": "3007432bf9449d18cc41481fae5d2d3373cc757148d990683336f80343533e66"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/S10_SYNTHETIC_PROTOCOL_CORRECTION_D122.md",
+      "bytes": 3172,
+      "sha256": "1a2daa4d70a6e857e400b9f1982269f7141f0cb02204ae7fad841a5c8c8f2f5c"
+    },
+    {
+      "path": "tests/synthetic_attention_d122/golden-vectors-d122.json",
+      "bytes": 14368,
+      "sha256": "531138522dc1c8c129c4ad63b9df02dc822d49ccb67db90a06eac865601ef2ba"
+    },
+    {
+      "path": "tests/synthetic_attention_d122/two-consumer-divergence.json",
+      "bytes": 1536,
+      "sha256": "768b8064e79dfad2df95ad5f1984bdf6908f6c4da020c950b548e75989a356c7"
+    },
+    {
+      "path": "tests/synthetic_attention_d122/test_contract.py",
+      "bytes": 18631,
+      "sha256": "f00e741291da7f9bf7eb366e8e377b54275a85ff93d05128925021b340fb0c6b"
+    },
+    {
+      "path": "journal/2026-10-09-d122-targeted-protocol-correction.md",
+      "bytes": 2052,
+      "sha256": "fdc5b4445e71b55f0b95d6942623656da96d682ac25345d4c7fd18371531019b"
+    }
+  ],
+  "historical_d120_pins": [
+    {
+      "path": "LAB_CHARTER.md",
+      "bytes": 14338,
+      "sha256": "b6e33d0d1a81dc1bded92bddb2f3297f5eff01e03457edf81774b49372c8bd9f"
+    },
+    {
+      "path": "ROADMAP.md",
+      "bytes": 25233,
+      "sha256": "86acd3f9874f9de56631bf237559dcf0c075dba3dc41ede2debc788e3afb65cf"
+    },
+    {
+      "path": "STATE_MACHINE.md",
+      "bytes": 33435,
+      "sha256": "d9d3d68387b9d068e7fc7a69294c04174d0255475934e470444da6e1b8d4cf93"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/S10_SYNTHETIC_ATTENTION_PROTOCOL_V0_D120.md",
+      "bytes": 16606,
+      "sha256": "d1e93588edafded271b931e926966890b3b6244124c20ffdedede2a81043b94c"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/synthetic-generator-spec-d120.md",
+      "bytes": 18247,
+      "sha256": "da589328313dfda0b33f5c26d106195b558b5642af2b5af064fcde8321988f9f"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/synthetic-attention-plan-d120.json",
+      "bytes": 9949,
+      "sha256": "e706d7df78b6c23435240de4f7fe4d40a517aae6b8760d4b3b5b5cbff1a7bc57"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/observation-schema-d120.json",
+      "bytes": 1161,
+      "sha256": "2ce5b3c5d84566d74ea0ac00c836703198c0cb4c573baaf13a6992a3f7a6e562"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/S10_SYNTHETIC_FREEZE_READINESS_D120.md",
+      "bytes": 3849,
+      "sha256": "b2a24f9ce6ea4a2b9533fb7a23d83e27f5454bc6ef816e85e848474334172b17"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/S10_SYNTHETIC_PROTOCOL_COMPLETION_D120.md",
+      "bytes": 4233,
+      "sha256": "11552709fdd306be182a5be16a0654ba8ab7bad6b55d662c3532a9e86731b13d"
+    },
+    {
+      "path": "tests/synthetic_attention_d120/golden-vectors-d120.json",
+      "bytes": 4367,
+      "sha256": "cb92d0bf449e2e1f9b1a8e4cba06fa1f6efc026b7c0517724c2cb7a2e10654c6"
+    },
+    {
+      "path": "tests/synthetic_attention_d120/two-consumer-divergence.json",
+      "bytes": 1536,
+      "sha256": "768b8064e79dfad2df95ad5f1984bdf6908f6c4da020c950b548e75989a356c7"
+    },
+    {
+      "path": "tests/synthetic_attention_d120/test_contract.py",
+      "bytes": 11737,
+      "sha256": "5df144cfb3b32fc4b9d268fb08538f1d2638bee9253ae596e45bd6efd1e318ce"
+    },
+    {
+      "path": "journal/2026-10-09-d120-synthetic-contract-completion.md",
+      "bytes": 3489,
+      "sha256": "803445f944a09542d5df470057a26dd097c5a574f1ec3fdadf90b83b592a1a45"
+    }
+  ],
+  "d121_reference_pins": [
+    {
+      "path": ".gitattributes",
+      "bytes": 6188,
+      "sha256": "5f13447cf0cc4d7c453db4f43918e5f356031ba940d40c441ca7035d42dc6eae"
+    },
+    {
+      "path": "DECISIONS.md",
+      "bytes": 244017,
+      "sha256": "f8d88da27361702952fd547914a57a2d004c10f9ac560b5cb476bb4e5d713876"
+    },
+    {
+      "path": "current_state.md",
+      "bytes": 20245,
+      "sha256": "ed5db4156fd423d5a0c0eaca286996684da5ff8bbbe727386e136899b7b8b455"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/S10_REVIEW_D121.md",
+      "bytes": 8072,
+      "sha256": "b55325e250de36299be95701bf30908eea4a5ab2d68e5bbdf00d0df81157e920"
+    },
+    {
+      "path": "journal/2026-10-09-d121-rex-d120-review.md",
+      "bytes": 2550,
+      "sha256": "c21f070816979d2beab0642bd386fdcfd54401cda2cc0830253cddaa95c2577d"
+    }
+  ],
+  "tracked_scope": [
+    "DECISIONS.md",
+    "current_state.md",
+    "experiments/LAB-002-social-news-radar/S10_SYNTHETIC_ATTENTION_PROTOCOL_V0_D122.md",
+    "experiments/LAB-002-social-news-radar/synthetic-generator-spec-d122.md",
+    "experiments/LAB-002-social-news-radar/synthetic-attention-plan-d122.json",
+    "experiments/LAB-002-social-news-radar/S10_SYNTHETIC_FREEZE_READINESS_D122.md",
+    "experiments/LAB-002-social-news-radar/S10_SYNTHETIC_PROTOCOL_CORRECTION_D122.md",
+    "tests/synthetic_attention_d122/golden-vectors-d122.json",
+    "tests/synthetic_attention_d122/two-consumer-divergence.json",
+    "tests/synthetic_attention_d122/test_contract.py",
+    "journal/2026-10-09-d122-targeted-protocol-correction.md"
+  ],
+  "preexisting_untracked_preserved_unstaged": [
+    "docs/",
+    "translations/",
+    "third_party/",
+    "journal/2026-10-06-s40-b5-technical-vr-smoke.md"
+  ],
+  "checkpoint_self_pin": "excluded to avoid recursive hash; exact final commit SHA is provided by Git after commit/push"
+}
