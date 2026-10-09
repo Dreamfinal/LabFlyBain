@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-119",
+  "date": "2026-10-09",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "reviewed_commit": "6748f8191a766ea81a62c38623bb34fd12e9471c",
+  "prior_commit": "03674d4d6d56ea0f22e808783f26216840e0ba58",
+  "state_before": "S10",
+  "state_after": "S10",
+  "state": "LAB_READY",
+  "protocol_frozen": false,
+  "s20_opened": false,
+  "a5": "S99 unchanged",
+  "verdict": "ACCEPT_D118_S10_HARDENING;REJECT_PROTOCOL_FREEZE_READINESS",
+  "next_decision_id": "D-120",
+  "next_scope": "ONE_BOUNDED_S10_CONTRACT_COMPLETION_AND_BINARY_FREEZE_READINESS_REVIEW",
+  "independent_verification": {
+    "d118_artifact_and_unchanged_reference_pins": "21/21 PASS",
+    "d118_synthetic_fixture_tests": "3/3 PASS",
+    "browser_mechanics_regression": "13/13 PASS",
+    "social_radar_regression": "89/89 PASS",
+    "d118_decisions_append_only": true,
+    "d118_diff_check": "PASS",
+    "synthetic_dataset_or_locked_run": "NOT_RUN",
+    "no_policy_tuning_or_benchmark": true
+  },
+  "freeze_blockers": [
+    "F1 canonical field allowlist includes schema in fixture/protocol but omits it from plan",
+    "F2 exact random draw placement/drop masks/overflow and F6 causal witness and balanced-pair diagnostics",
+    "F3 false_requests_per_1000 and dev-selected matched operating-point rule",
+    "F4 pooled-vs-per-batch 2-batch confidence and reproducibility decision",
+    "F5 design-vs-implementation pins and new high-entropy domain-separated locked seed commitments"
+  ],
+  "d120_forbidden": [
+    "S20",
+    "Protocol freeze",
+    "synthetic locked generation",
+    "Code/Fly calibration",
+    "synthetic winner benchmark",
+    "social raw content",
+    "FlyWire source",
+    "A5 retuning"
+  ],
+  "artifact_pins": [
+    {
+      "path": ".gitattributes",
+      "bytes": 6003,
+      "sha256": "8dc08f6b5cef7b822f12623d083e0ebafdf3ba6f16891053787a63e213a9c300"
+    },
+    {
+      "path": "DECISIONS.md",
+      "bytes": 239165,
+      "sha256": "e2e4b0ac9882cff082a09bea639ca06964df075e259f74d5fc21950527c94ed4"
+    },
+    {
+      "path": "current_state.md",
+      "bytes": 18040,
+      "sha256": "f4a3a4c8184e10f532e6d1b6fe747513a098f0520a18a99dbbfaa36e74122d84"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/S10_REVIEW_D119.md",
+      "bytes": 6567,
+      "sha256": "44ecb43a6f543cb621889b5f50f501b7fe85e33a833cab2622b18c9ba4f76b73"
+    },
+    {
+      "path": "journal/2026-10-09-d119-rex-d118-review.md",
+      "bytes": 2278,
+      "sha256": "ad0d642741e672661862e93eb5d3545056297a12a0dbfb8241af166866d94331"
+    }
+  ]
+}

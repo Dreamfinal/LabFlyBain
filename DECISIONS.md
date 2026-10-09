@@ -2345,3 +2345,47 @@ Evidence: `experiments/LAB-002-social-news-radar/S10_SYNTHETIC_PROTOCOL_HARDENIN
 `experiments/LAB-002-social-news-radar/S10_SYNTHETIC_FREEZE_READINESS_D118.md`,
 `experiments/LAB-002-social-news-radar/manifests/d118-synthetic-protocol-hardening/checkpoint.json`,
 and `journal/2026-10-09-d118-synthetic-protocol-hardening.md`.
+
+## D-119 — Accept D118 S10 hardening; HOLD freeze for five exact contract gaps (2026-10-09)
+
+Independent Rex/GPT review of D118 commit
+6748f8191a766ea81a62c38623bb34fd12e9471c accepts the bounded
+synthetic-first hardening evidence, NOT Protocol freeze/S20 readiness.
+D118 pins 21/21 pass independent SHA/size verification; fresh fixture
+tests 3/3, mechanics 13/13 and social radar 89/89 pass. Existing
+cumulative decisions remain append-only; no synthetic controller or
+dataset/locked benchmark was run.
+
+Remaining F1: machine plan observation fields omit the literal schema
+field that the Protocol/spec/fixture include; the static fixture is not
+an independent two-consumer adapter byte-parity proof.
+F2: SplitMix64 recipe draw/placement/drop/overflow generation is not a
+single executable deterministic procedure; in F6 a three-of-six drop
+limit does not ensure two intensity-matched qualifying rows. F5/F7
+matched marginals and balanced leakage-audit population also need
+clear definitions.
+
+F3: false_requests_per_1000 numerator/denominator and locked matched
+route-fraction/recall operating point are unpinned; development-only
+selection and NOT_MATCHED behavior need one algorithm.
+F4: pooled versus per-batch bootstrap/replication and final decision
+for two precommitted locked batches need one exact rule.
+F5: the stated S10 pre-freeze requirement for runtime/evaluator source
+hashes and PRNG vectors conflicts with S20 implementation plans;
+separate frozen design/expected vectors from S20 verified executable
+hashes. Replace locked eight-byte seed commitments with new high-
+entropy domain-separated evaluator-owned commitments.
+
+**Decision:** LAB-002 stays S10 / LAB_READY / UNFROZEN; A5 S99.
+D116 synthetic-first strategy and D118 hardening progress are accepted;
+D118 Protocol V0 must NOT be frozen in its current form.
+Authorize ONE consolidated D120 S10 contract-completion checkpoint
+with static no-network validation examples, synchronized protocol/spec/
+JSON/fixture/freeze rules and an explicit binary next readiness decision.
+
+No data source expansion, social raw content, FlyWire rights workaround,
+Code/Fly calibration, locked dataset, benchmark, protocol freeze, S20
+or A5 retuning is authorized by D119.
+
+Read experiments/LAB-002-social-news-radar/S10_REVIEW_D119.md and
+journal/2026-10-09-d119-rex-d118-review.md.

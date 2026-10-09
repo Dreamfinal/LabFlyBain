@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: UNFROZEN_S10
 state_id: S10
 state: LAB_READY
-status: d118_protocol_hardening_complete_fresh_independent_review_pending
+status: d119_d118_accepted_freeze_blocked_d120_single_correction_next
 last_updated: 2026-10-09
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -15,7 +15,22 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 **LAB-002 S10 / LAB_READY / UNFROZEN. A5 remains S99 archived.**
 
-**D117 independently ACCEPTS D116 SYNTHETIC-FIRST STRATEGY, not its
+**D119 independently ACCEPTS D118 AS A BOUNDED HARDENING CHECKPOINT ONLY.
+Protocol freeze / S20 remains BLOCKED.** D118 fixtures/regressions and
+artifact pins were verified, but five contract gaps remain: literal schema
+field parity, exact generator draw/overflow/witness procedure, scoring and
+matched operating-point selection, two-batch inference rule, and separation
+of S10 design from S20 implementation pins plus high-entropy locked seed
+escrow.
+
+**Exact next: ONE D120 S10 contract-completion checkpoint.** Update Protocol,
+generator spec, machine plan, static tests/vectors and freeze matrix
+together. Do NOT implement or tune controllers, generate locked data,
+open social content, freeze Protocol or enter S20. After D120 independent
+review, return a binary FREEZE_CANDIDATE / NO_GO to the owner.
+See D119 review/journal/checkpoint before following historical instructions.
+
+**Historical D117 independently ACCEPTS D116 SYNTHETIC-FIRST STRATEGY, not its
 readiness for Protocol freeze or S20.** D116 is documentation only:
 no generated synthetic tape, tests, Code/Fly implementation or benchmark.
 Fresh inherited mechanics and radar regression tests pass 13+89;
@@ -284,9 +299,11 @@ calibrated or benchmarked; no locked data, social content, FlyWire dependency,
 A5 retuning, protocol freeze or S20 transition occurred. D118 is a design and
 static-fixture checkpoint only. Workstream B rights remain separate.
 
-**Exact next action:** complete fresh independent Rex/GPT review of the D118
-report/protocol/spec/plan/fixture and checkpoint. Only after acceptance may the
-owner separately authorize Protocol freeze and S20 in a new checkpoint.
+**Historical D118 action (fulfilled by D119):** D119 completed the fresh
+independent review and accepted only the S10 hardening checkpoint. D118
+Protocol is NOT freeze-ready; next is one D120 synchronized S10 correction
+of the five contract gaps listed at the top of this file. Owner freeze and
+S20 remain closed.
 
 Read `experiments/LAB-002-social-news-radar/S10_SYNTHETIC_PROTOCOL_HARDENING_D118.md`,
 `experiments/LAB-002-social-news-radar/S10_SYNTHETIC_ATTENTION_PROTOCOL_V0_D118.md`,
@@ -295,3 +312,11 @@ Read `experiments/LAB-002-social-news-radar/S10_SYNTHETIC_PROTOCOL_HARDENING_D11
 `experiments/LAB-002-social-news-radar/S10_SYNTHETIC_FREEZE_READINESS_D118.md`,
 `experiments/LAB-002-social-news-radar/manifests/d118-synthetic-protocol-hardening/checkpoint.json`,
 and `journal/2026-10-09-d118-synthetic-protocol-hardening.md`.
+
+## Active D119 review and D120 handoff pointers
+
+- experiments/LAB-002-social-news-radar/S10_REVIEW_D119.md
+- journal/2026-10-09-d119-rex-d118-review.md
+- experiments/LAB-002-social-news-radar/manifests/d119-rex-review/checkpoint.json
+
+D120 is **S10 protocol correction only**, not automatic freeze or S20.
