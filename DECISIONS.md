@@ -2389,3 +2389,42 @@ or A5 retuning is authorized by D119.
 
 Read experiments/LAB-002-social-news-radar/S10_REVIEW_D119.md and
 journal/2026-10-09-d119-rex-d118-review.md.
+
+## D-120 — Final synthetic protocol contract completion (2026-10-09)
+
+**Decision:** LAB-002 remains S10 / LAB_READY / UNFROZEN; A5 remains S99
+archived. D-120 returns a synchronized synthetic protocol package with a
+**FREEZE_CANDIDATE** readiness verdict. This is not Protocol freeze approval,
+an S20 transition, or authorization to create experiment or locked data.
+
+D-120 resolves D-119's five contract findings at design level: one seven-field
+wire schema including `schema` and canonical UTF-8/LF/hash rules; a no-network
+two-consumer fixture with independent readers, divergent actions and private
+quotas; addressed PRNG draws, exact recipes, pair-shared nuisance controls,
+post-drop causal witnesses and fail-closed capacity; executable route scoring,
+development-only matched operating points and `NOT_MATCHED`; and a pooled
+two-batch inference decision rule. S10 design pins are separated from S20
+executable hashes/runtime and conformance. Future locked seed custody requires
+two independent >=32-byte secret seeds, separate salts and batch-specific
+domain-separated commitments; D-118's 8-byte commitments are excluded.
+
+Static no-network D-120 fixtures check PRNG, representative recipe and causal
+prefix/decoy vectors, metric arithmetic, canonical wire bounds, two-consumer
+byte/hash parity, divergent policy-local ledgers, and F5/F7 matched nuisance
+marginals with intended co-occurrence differences. They are contract evidence,
+not generated episodes, controller results, or scientific findings.
+
+No controller implementation/calibration, synthetic episode or locked-data
+generation, winner benchmark, social raw-content access, FlyWire dependency,
+A5 retuning, protocol freeze, or S20 transition occurred. Workstream B rights
+remain separate.
+
+Evidence: `experiments/LAB-002-social-news-radar/S10_SYNTHETIC_ATTENTION_PROTOCOL_V0_D120.md`,
+`synthetic-generator-spec-d120.md`, `synthetic-attention-plan-d120.json`,
+`observation-schema-d120.json`, `S10_SYNTHETIC_FREEZE_READINESS_D120.md`,
+`tests/synthetic_attention_d120/`, D-120 report, journal and checkpoint.
+
+**Next:** fresh independent review of the D-120 package; then owner decides
+whether to freeze the Protocol. Until both gates pass, remain S10 and do not
+start S20. If review finds a concrete reproducibility/fairness contradiction,
+return NO_GO with that specific contradiction.

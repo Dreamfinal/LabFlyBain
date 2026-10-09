@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lab002.synthetic.obs.v1",
+  "title": "LAB-002 canonical shared observation row",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "tick", "elapsed_ticks", "missing_count", "coverage_milli", "group_intensity_milli", "group_count"],
+  "properties": {
+    "schema": {"const": "lab002.synthetic.obs.v1"},
+    "tick": {"type": "integer", "minimum": 0, "maximum": 255},
+    "elapsed_ticks": {"type": "integer", "minimum": 1, "maximum": 256},
+    "missing_count": {"type": "integer", "minimum": 0, "maximum": 64},
+    "coverage_milli": {"type": "integer", "minimum": 0, "maximum": 1000},
+    "group_intensity_milli": {"type": "array", "minItems": 16, "maxItems": 16, "items": {"type": "integer", "minimum": 0, "maximum": 4000}},
+    "group_count": {"type": "array", "minItems": 16, "maxItems": 16, "items": {"type": "integer", "minimum": 0, "maximum": 4}}
+  },
+  "serialization": {"encoding": "UTF-8", "bom": false, "key_order": "lexicographic", "whitespace": "none", "line_ending": "LF", "final_lf": true, "hash": "SHA-256 over exact concatenated 256 row bytes"}
+}

@@ -109,13 +109,14 @@ controller for real social browsing, with LLM reasoning only after ROUTE.
 **Current first experiment: D-116 synthetic-first**. Independently authored
 synthetic temporal signals and an original Fly-inspired policy avoid the
 D-115 uncleared social-data/FlyWire rights dependencies. D-117 accepted that
-strategy but rejected freeze readiness. D-118 has returned a revised protocol,
-generator/evaluator contract, machine plan, static fairness fixture and
-freeze-readiness matrix for a fresh independent review; it remains S10 and
-unfrozen. Synthetic findings cannot certify actual news/browser quality.
+strategy but rejected freeze readiness. D-119 accepted D-118 hardening only;
+D-120 completed one synchronized S10 contract correction and records a
+FREEZE_CANDIDATE pending fresh independent acceptance and separate owner
+authorization. It remains S10 and unfrozen. Synthetic findings cannot certify
+actual news/browser quality.
 D-112 historical backtest-first was superseded by D-116 after D-113/D-115
-source/rights feasibility failed. Read current_state.md and D-118 report/review
-packet.
+source/rights feasibility failed. Read current_state.md and the D-120
+protocol/spec/plan/readiness packet.
 
 North Star:
 

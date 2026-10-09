@@ -537,6 +537,31 @@ the radar contestants are the systems frozen by LAB-002 Protocol V1.
 No A5 threshold, 4/64 scheduler, F01-F13 task or post-locked retuning carries
 forward automatically.
 
+### D-120 S10 contract completion (2026-10-09; freeze candidate only)
+
+D-120 synchronizes the synthetic observation wire contract, exact addressed
+generator construction, target/decoy nuisance and co-occurrence rules, scoring,
+development-only matched operating points, two-batch inference, S10/S20 pins,
+and high-entropy evaluator seed commitment protocol. Its readiness verdict is
+**FREEZE_CANDIDATE**, pending fresh independent acceptance and a separate
+owner freeze decision. LAB-002 remains **S10 / LAB_READY / UNFROZEN**; this
+candidate does not transition the state or authorize S20.
+
+S10 freezes algorithms/design, schema and expected golden vectors, split rules,
+seed generation/commitment protocol, metrics, inference, and acceptance gates.
+S20 must pin actual generator/encoder/evaluator/harness hashes and runtime,
+pass PRNG/recipe/metric vectors, canonical replay/hash, two-consumer parity,
+isolation, and fail-closed checks before creating any experiment corpus. A
+mismatch blocks corpus creation and requires a versioned correction to S10.
+D-118 eight-byte seed commitments are historical and are not D-120 locked
+seeds. No controller, corpus, locked output, benchmark, A5 change, or real
+social content is authorized by D-120.
+
+Authoritative D-120 files are `S10_SYNTHETIC_ATTENTION_PROTOCOL_V0_D120.md`,
+`synthetic-generator-spec-d120.md`, `synthetic-attention-plan-d120.json`,
+`observation-schema-d120.json`, `S10_SYNTHETIC_FREEZE_READINESS_D120.md`,
+and the no-network fixtures under `tests/synthetic_attention_d120/`.
+
 Evidence:
 [D-093 journal](journal/2026-10-06-d093-archive-a5-open-lab002-social-news-radar.md)
 and [checkpoint](experiments/LAB-002-social-news-radar/manifests/d093-s10-open/checkpoint.json).
