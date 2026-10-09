@@ -19,22 +19,22 @@ result is valid.
 
 ## Active scope after D-093
 
-**Current D-116/D-120 amendment (2026-10-09):** LAB-002 is still the sole
-active S10 experiment. D-116 selects **synthetic-first temporal-attention
-mechanism screening** using an original generator and independently authored
-Fly-inspired controller. D-117 accepted the strategy but found the protocol not
-ready. D-119 accepted D-118 as hardening only. D-120 synchronized the final S10
-contract and records a FREEZE_CANDIDATE pending fresh independent acceptance
-and separate owner authorization; it remains unfrozen, and authorization is
-still required before S20.
-D-107 browser scout remains the eventual product goal; D-112 retrospective
-backtest-first and older stream/24-author paths are historical rather than
-immediate work. D-103 no-oracle, strong Code, fair evidence, A5 S99 and all
-S10-S90 state gates remain binding. Read current_state.md and D-120 readiness
-packet.
+**Current D-125 amendment (2026-10-09):** LAB-002 is the sole active
+experiment and has an owner-approved **Synthetic Attention Protocol V1**
+frozen from the exact independent-review-accepted D124 Git blob bytes.
+The canonical state is **S20 / EXPERIMENT_LOCKED**. S20 builds only the
+generator, shared causal encoder, evaluator and harness and must qualify
+implementation/runtime/vector/parity/isolation BEFORE generating its
+reproducible development dataset. Code/Fly implementation, selection
+and benchmark remain for later sequential gates. A5 remains S99 archived.
+D-107 browser scout stays the future product; real social-data licensing
+and deletion remain a separate unresolved Workstream B. D-103 no-oracle,
+strong Code, fair evidence and the full lifecycle remain binding.
+Read current_state.md, D125 freeze manifest and S20 handoff.
 
 The sole active canonical experiment is **LAB-002 — Social News Radar** at
-**S10 — LAB_READY**. Its protocol is not frozen yet.
+**S20 — EXPERIMENT_LOCKED**. Protocol V1 is frozen; implementation is not
+yet qualified and no scientific result is claimed.
 
 The business role is pre-reasoning attention allocation for social/community
 activity:

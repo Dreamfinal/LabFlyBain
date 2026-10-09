@@ -2628,3 +2628,54 @@ The reviewer confirmed the prior disposition-wording blocker is closed and
 rechecked C1/C2/C3, all 152 regression tests, committed-byte pins, D122
 preservation, append-only history, and preservation of unrelated untracked
 assets. LAB-002 stays S10 / UNFROZEN. Owner freeze approval remains pending.
+## D-125 — Owner approves D124 Protocol V1 freeze; LAB-002 S10 -> S20 (2026-10-09)
+
+The owner explicitly authorized **Freeze D124 and proceed into S20**
+in the 2026-10-09 conversation following the independent D124
+FREEZE_CANDIDATE review. This fulfills the separate owner approval
+reserved by D124. The accepted independent reviewer inspected commit
+`54e64a30c4aadd2601de1a5e482d2a9938810356`; final
+pre-freeze evidence commit is
+`badde387b315dae7c9f3fed7f7829582e21cb2b6`.
+D125 verified that the normative protocol/spec/plan and static
+tests/vectors in these two commits are byte-identical. D124 baseline
+checkpoint has 22/22 artifact/reference pins valid; 152/152 existing
+regressions were passed at D124.
+
+**Decision:** Freeze the EXACT existing D124 Synthetic Attention Protocol
+V0 candidate Git blob bytes, without rewriting protocol text, under
+immutable freeze ID `LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1`.
+The authoritative D125 freeze manifest pins its source commit, Git
+blob SHA-1, SHA-256 and byte size for normative Protocol, generator/
+evaluator/mechanism specification, machine-readable plan, canonical
+seven-field observation schema, D124 vectors/fixtures/tests, plus
+supporting readiness and rights-boundary evidence. The D124 document
+headings that call it an unfrozen S10 candidate are historical;
+the D125 owner freeze and manifest supersede those status labels.
+
+**Canonical transition:** sole active LAB-002 moves
+S10/LAB_READY/UNFROZEN -> **S20/EXPERIMENT_LOCKED/FROZEN**.
+A5 remains S99 ARCHIVED and unchanged. This is the experiment's
+first owner-approved synthetic S20 entry, not a fresh benchmark.
+
+S20 is limited to reproducing the approved synthetic generator,
+shared causal encoder, evaluator-only hidden reference and harness.
+Before generation of ANY experiment corpus, pin source/runtime versions
+and pass frozen PRNG/recipe/wire/metric/static vectors, independent
+byte-for-byte replay, action-independent Code/Fly consumer parity,
+truth isolation, identity uniqueness and deterministic fail-closed
+rules. Once qualified, acquire exactly the approved DEV address set;
+locked data/secrets remain isolated and unused for contestant scoring.
+S20 needs a separate reproducible dataset/schema acceptance before S30.
+
+No Code/Fly contestant tuning/implementation (S40/S50), locked score
+or winner (S70+), social raw content, FlyWire/connectome derivative
+or A5 retune occurs in the D125 freeze block. A failed S20 conformance
+requires STOP and versioned return to S10; do not patch frozen input,
+rewrite golden expectations or choose favorable seeds.
+
+Evidence:
+- `experiments/LAB-002-social-news-radar/manifests/d125-owner-freeze-s20-open/lab002-synthetic-protocol-v1-freeze.json`
+- `experiments/LAB-002-social-news-radar/manifests/d125-owner-freeze-s20-open/checkpoint.json`
+- `experiments/LAB-002-social-news-radar/S20_IMPLEMENTATION_HANDOFF_D125.md`
+- `journal/2026-10-09-d125-owner-freeze-open-s20.md`

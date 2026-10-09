@@ -2,10 +2,10 @@
 schema_version: 1
 lab: LabFlyBain
 active_experiment: LAB-002-social-news-radar
-active_protocol: UNFROZEN_S10
-state_id: S10
-state: LAB_READY
-status: d124_freeze_candidate_independently_reviewed_owner_decision_pending
+active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1
+state_id: S20
+state: EXPERIMENT_LOCKED
+status: d125_owner_approved_d124_protocol_v1_frozen_s20_implementation_open
 last_updated: 2026-10-09
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,11 +13,38 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-**LAB-002 S10 / LAB_READY / UNFROZEN. A5 remains S99 archived.**
+**LAB-002 S20 / EXPERIMENT_LOCKED / Protocol V1 FROZEN. A5 remains S99 archived.**
 
-**D124 closes D123's three concrete blockers as a targeted S10 correction.** C1 replays chronological per-episode ROUTE actions through the eight-token ledger; computed totals are 12 requested, 10 delivered, 2 denied, with first denial after eight deliveries in the same episode. C2 applies a global Code Pareto frontier and weak-dominance veto before unchanged symmetric-band matching; out-of-band dominators yield `NOT_COMPETITIVE`. C3 limits pair-shared slots to recipe streams 1–6 and uses literal episode index for stream 7 identity; 448/448 DEV IDs are unique and sidecar collisions reject.
+**D125 OWNER FREEZE and S20 opening are now the active authority.**
+The owner explicitly approved Freeze D124 and proceeding to S20 on 2026-10-09.
+Independent D124 review had accepted FREEZE_CANDIDATE at
+`54e64a30c4aadd2601de1a5e482d2a9938810356`; accepted normative
+D124 Git blob bytes are identical in the final evidence commit
+`badde387b315dae7c9f3fed7f7829582e21cb2b6`.
+D125 freezes exactly those bytes under
+`LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1` without rewriting any D124
+candidate content. Historical D124 S10/pending language is superseded
+ONLY for lifecycle authority by the D125 freeze manifest.
 
-D124 and inherited regressions pass 152/152. The first independent review found and D124 follow-up corrected a machine-plan disposition wording ambiguity: `NOT_MATCHED` now explicitly requires a Fly tuple surviving the global veto; all-vetoed is `NOT_COMPETITIVE`. Fresh independent review returned **FREEZE_CANDIDATE** for commit `54e64a30c4aadd2601de1a5e482d2a9938810356`. JSON/schema and custody consistency, pins, append-only DECISIONS, and `git diff --check` pass. D120 historical artifacts remain unchanged. No controller, generator execution, episode/locked data, benchmark, social raw content, FlyWire, A5 retune, freeze or S20 transition occurred. Owner freeze/S20 remain CLOSED and pending owner decision.
+**Active freeze source of truth:**
+`experiments/LAB-002-social-news-radar/manifests/d125-owner-freeze-s20-open/lab002-synthetic-protocol-v1-freeze.json`.
+See D125 checkpoint and journal, plus
+`experiments/LAB-002-social-news-radar/S20_IMPLEMENTATION_HANDOFF_D125.md`.
+
+**Exact next S20 work:** implement and pin the frozen original synthetic
+generator, causal encoder, evaluator-only sidecar and deterministic
+replay/harness. Prove conformance to every frozen PRNG, schema, fixture,
+consumer-parity, leak/isolation and failure vector BEFORE any synthetic DEV
+corpus generation. S20 may then create its predefined 448-episode DEV
+source if fully valid, and stop for independent S20-exit review. No Code/Fly
+contestants or calibration, locked competition, real social content,
+FlyWire or A5 retuning are authorized. No scientific winner is known.
+
+**Historical D124:** C1/8-token replay, C2/global Code Pareto veto and
+C3/unique episode IDs passed independent review. D124 tests/regressions
+were 152/152 PASS; D124 current/reference pins 22/22 PASS at the
+owner-freeze baseline. These support the design freeze only, not
+generator implementation or a Fly advantage claim.
 
 **Historical D117 independently ACCEPTS D116 SYNTHETIC-FIRST STRATEGY, not its
 readiness for Protocol freeze or S20.** D116 is documentation only:
@@ -365,4 +392,19 @@ Return a binary independent review before separate owner freeze approval.
 
 Read `experiments/LAB-002-social-news-radar/S10_SYNTHETIC_PROTOCOL_CORRECTION_D124.md`, `S10_SYNTHETIC_ATTENTION_PROTOCOL_V0_D124.md`, `synthetic-generator-spec-d124.md`, `synthetic-attention-plan-d124.json`, `S10_SYNTHETIC_FREEZE_READINESS_D124.md`, `tests/synthetic_attention_d124/`, `journal/2026-10-09-d124-three-defect-correction.md`, and `experiments/LAB-002-social-news-radar/manifests/d124-three-defect-correction/checkpoint.json`.
 
-D124 is FREEZE_CANDIDATE pending fresh independent review and separate owner authorization. LAB-002 remains S10 / LAB_READY / UNFROZEN; A5 remains S99 archived. Protocol freeze and S20 remain closed.
+Historical D124 status: FREEZE_CANDIDATE, accepted by independent review.
+The owner subsequently approved Freeze and opening S20 in D125; see active
+freeze manifest at the TOP of this file. The D124 historical artifacts
+remain unchanged and their old lifecycle headers do not override D125.
+
+## Active D125 owner freeze / S20 work (2026-10-09)
+
+- experiments/LAB-002-social-news-radar/manifests/d125-owner-freeze-s20-open/lab002-synthetic-protocol-v1-freeze.json
+- experiments/LAB-002-social-news-radar/manifests/d125-owner-freeze-s20-open/checkpoint.json
+- experiments/LAB-002-social-news-radar/S20_IMPLEMENTATION_HANDOFF_D125.md
+- journal/2026-10-09-d125-owner-freeze-open-s20.md
+
+**S20 allowed scope:** generator, encoder, evaluator-only sidecar, harness,
+source/hashes/fixtures/DEV acquisition after validated conformance. S20 is
+OPEN; its exit is NOT yet satisfied, S30 CLOSED, Code/Fly contestants and
+locked scientific evaluation NOT STARTED.

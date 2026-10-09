@@ -565,3 +565,32 @@ and the no-network fixtures under `tests/synthetic_attention_d120/`.
 Evidence:
 [D-093 journal](journal/2026-10-06-d093-archive-a5-open-lab002-social-news-radar.md)
 and [checkpoint](experiments/LAB-002-social-news-radar/manifests/d093-s10-open/checkpoint.json).
+### D-125 owner-approved LAB-002 Synthetic Attention Protocol V1 freeze (2026-10-09)
+
+The owner explicitly approved freezing the D124 synthetic protocol and
+proceeding to S20 after independent D124 FREEZE_CANDIDATE acceptance
+(reviewed commit `54e64a30c4aadd2601de1a5e482d2a9938810356`).
+The accepted normative protocol/source/plan/static-vector Git blobs are
+identical in final pre-freeze commit
+`badde387b315dae7c9f3fed7f7829582e21cb2b6`.
+
+**D-125 freezes the exact existing D124 candidate content without
+substantive edits under ID `LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1`.
+Canonical LAB-002 transitions S10 -> S20 / EXPERIMENT_LOCKED.**
+The authoritative source is the D125 freeze manifest under
+`manifests/d125-owner-freeze-s20-open/`; historical D124
+`S10/UNFROZEN/FREEZE_CANDIDATE` headers are superseded ONLY for lifecycle
+authority, not rewritten.
+
+S20 may implement and pin the frozen original synthetic generator,
+shared causal encoder, isolated evaluator/sidecar, causal replay/harness,
+and then acquire the declared DEV corpus only after independent
+implementation-vector, schema, replay/hash, parity, role/split and isolation
+conformance. A mismatch or invalid generation blocks dataset acquisition;
+never silently modify frozen algorithms or choose replacement seeds.
+
+S20 does NOT authorize Code or Fly policy implementation/calibration,
+benchmark/winner or locked evaluation, real social raw content, FlyWire,
+A5 retuning or skipping S30-S90. No implementation or dataset was created
+by the D125 freeze checkpoint. S20 exit must independently demonstrate
+a reproducible corpus/schema before transition to S30.

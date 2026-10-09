@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "protocol_id": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1",
+  "status": "FROZEN",
+  "freeze_decision": "D-125",
+  "freeze_date": "2026-10-09",
+  "timezone": "Asia/Bangkok",
+  "repo": "Dreamfinal/LabFlyBain",
+  "owner_approval": "Owner explicitly authorized D124 protocol freeze and proceeding to S20 in the current conversation on 2026-10-09",
+  "independent_acceptance": {
+    "verdict": "FREEZE_CANDIDATE",
+    "reviewed_commit": "54e64a30c4aadd2601de1a5e482d2a9938810356",
+    "recorded_in": "badde387b315dae7c9f3fed7f7829582e21cb2b6",
+    "reference": "D124 checkpoint and freeze-readiness matrix"
+  },
+  "frozen_source": {
+    "authoritative_file": "experiments/LAB-002-social-news-radar/S10_SYNTHETIC_ATTENTION_PROTOCOL_V0_D124.md",
+    "source_commit": "badde387b315dae7c9f3fed7f7829582e21cb2b6",
+    "git_object_format": "sha1",
+    "mode": "exact Git blob bytes, no protocol text rewrite",
+    "accepted_candidate_filename_retained": true,
+    "protocol_label": "V1 is the approved freeze designation for exact D124 V0 candidate bytes"
+  },
+  "pinned_files": [
+    {
+      "path": "experiments/LAB-002-social-news-radar/S10_SYNTHETIC_ATTENTION_PROTOCOL_V0_D124.md",
+      "role": "normative_protocol",
+      "bytes": 18960,
+      "sha256": "f19560e46a18377b27fd57c8523edd60006b39266c1719c36f64dc547a7ff649",
+      "git_blob_sha1": "549abbd26f00d27b3c052b175a1b9523383afe9e",
+      "content_commit": "badde387b315dae7c9f3fed7f7829582e21cb2b6",
+      "reviewed_blob_same": true
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/synthetic-generator-spec-d124.md",
+      "role": "normative_generator_evaluator_mechanisms",
+      "bytes": 19948,
+      "sha256": "28e7f0854840669d2705814a2542296df10c7d22c7524b9c37e8c69d12ecc1c3",
+      "git_blob_sha1": "ed26b39040900f11ea9e4b8965107d93219a4b51",
+      "content_commit": "badde387b315dae7c9f3fed7f7829582e21cb2b6",
+      "reviewed_blob_same": true
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/synthetic-attention-plan-d124.json",
+      "role": "normative_machine_plan",
+      "bytes": 16562,
+      "sha256": "e862906f44953147826705355651314cf57f1a69a0fa676509fccccad3922af4",
+      "git_blob_sha1": "71bb03b0ba8e23b9bbfdb23dfb53135573d4d391",
+      "content_commit": "badde387b315dae7c9f3fed7f7829582e21cb2b6",
+      "reviewed_blob_same": true
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/observation-schema-d120.json",
+      "role": "normative_wire_schema",
+      "bytes": 1161,
+      "sha256": "2ce5b3c5d84566d74ea0ac00c836703198c0cb4c573baaf13a6992a3f7a6e562",
+      "git_blob_sha1": "c7363cf87786a0f342f4ec64f28dc90306cd05be",
+      "content_commit": "badde387b315dae7c9f3fed7f7829582e21cb2b6",
+      "reviewed_blob_same": true
+    },
+    {
+      "path": "tests/synthetic_attention_d124/golden-vectors-d124.json",
+      "role": "normative_expected_vectors",
+      "bytes": 16308,
+      "sha256": "509c4b96fa598fc1095ccdbbc0c87b720e0ebf99ee4c26218ddadd8c1925ca72",
+      "git_blob_sha1": "1a5978366335fb4961a45bab41ebc9523b381161",
+      "content_commit": "badde387b315dae7c9f3fed7f7829582e21cb2b6",
+      "reviewed_blob_same": true
+    },
+    {
+      "path": "tests/synthetic_attention_d124/two-consumer-divergence.json",
+      "role": "normative_parity_fixture",
+      "bytes": 1536,
+      "sha256": "768b8064e79dfad2df95ad5f1984bdf6908f6c4da020c950b548e75989a356c7",
+      "git_blob_sha1": "5d7fd0903b2537d879e70b6b79d8d6c4328d9efa",
+      "content_commit": "badde387b315dae7c9f3fed7f7829582e21cb2b6",
+      "reviewed_blob_same": true
+    },
+    {
+      "path": "tests/synthetic_attention_d124/test_contract.py",
+      "role": "normative_static_conformance_tests",
+      "bytes": 30172,
+      "sha256": "639a7d8a1938ae708830bb171806eb6f58396c1b2e17de3f422da3a5e0d42591",
+      "git_blob_sha1": "ebdc809d7ec8dec6e140c1780ffd00fa0fd2507c",
+      "content_commit": "badde387b315dae7c9f3fed7f7829582e21cb2b6",
+      "reviewed_blob_same": true
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/S10_SYNTHETIC_FREEZE_READINESS_D124.md",
+      "role": "supporting_reviewed_readiness",
+      "bytes": 3702,
+      "sha256": "99b9aad58516a92f2cd91f6e800c5b4799dd4009003a1dabf87c39b61c33e45a",
+      "git_blob_sha1": "e24ac1c605bdbdfb6f3a13d8ba81171e5a6292a2",
+      "content_commit": "badde387b315dae7c9f3fed7f7829582e21cb2b6",
+      "reviewed_blob_same": false
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/S10_SYNTHETIC_PROTOCOL_CORRECTION_D124.md",
+      "role": "supporting_reviewed_correction",
+      "bytes": 4254,
+      "sha256": "525dc48c936d87673cbed051ee67189fc6fcdff3a2eb84933c2527d0f1831a44",
+      "git_blob_sha1": "6b8a87148239882a0743e228c0d7786815d23724",
+      "content_commit": "badde387b315dae7c9f3fed7f7829582e21cb2b6",
+      "reviewed_blob_same": false
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/rights-dependency-matrix-d116.md",
+      "role": "supporting_rights_boundary",
+      "bytes": 4130,
+      "sha256": "b1332cd8384442477f3e979d883daf5a0eacc5c471c320923f343a033328d441",
+      "git_blob_sha1": "325707792f023e29c370df347841312c30ac4b6f",
+      "content_commit": "badde387b315dae7c9f3fed7f7829582e21cb2b6",
+      "reviewed_blob_same": true
+    }
+  ],
+  "lifecycle": {
+    "sole_active_experiment": "LAB-002-social-news-radar",
+    "canonical_state_id": "S20",
+    "canonical_state": "EXPERIMENT_LOCKED",
+    "a5": "S99 ARCHIVED unchanged",
+    "s20_scope": "Generator/encoder/evaluator/harness implementation and acquisition only; do not implement or tune Code/Fly policies"
+  },
+  "guardrails": [
+    "No social raw content or FlyWire dependencies",
+    "No locked dataset/candidate outcome generation or policy calibration in freeze checkpoint",
+    "S20 must prove frozen PRNG/vector/schema/byte parity/evaluator isolation and pin runtime/code hashes before any experiment corpus",
+    "Any material discrepancy requires fail closed and versioned return to S10, never silent repair",
+    "Dev/locked split and secret custody remain frozen; no locked performance run before S70"
+  ],
+  "evidence_status": {
+    "generator_implemented": false,
+    "synthetic_corpus_generated": false,
+    "locked_seeds_created": false,
+    "code_fly_contestants_implemented": false,
+    "benchmark_run": false,
+    "real_news_claim": false
+  },
+  "freeze_checkpoint_boundary": "Owner-approved documentation/state transition; S20 implementation is a separate subsequent work block"
+}

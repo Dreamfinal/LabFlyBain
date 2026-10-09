@@ -106,17 +106,18 @@ activity than an expensive LLM/editor can inspect continuously.
 
 D-107 establishes the desired PRODUCT: a cheap Code/Fly attention/navigation
 controller for real social browsing, with LLM reasoning only after ROUTE.
-**Current first experiment: D-116 synthetic-first**. Independently authored
-synthetic temporal signals and an original Fly-inspired policy avoid the
-D-115 uncleared social-data/FlyWire rights dependencies. D-117 accepted that
-strategy but rejected freeze readiness. D-119 accepted D-118 hardening only;
-D-120 completed one synchronized S10 contract correction and records a
-FREEZE_CANDIDATE pending fresh independent acceptance and separate owner
-authorization. It remains S10 and unfrozen. Synthetic findings cannot certify
-actual news/browser quality.
-D-112 historical backtest-first was superseded by D-116 after D-113/D-115
-source/rights feasibility failed. Read current_state.md and the D-120
-protocol/spec/plan/readiness packet.
+**Current first experiment: D-125 owner-approved synthetic Protocol V1 freeze,
+LAB-002 S20 / EXPERIMENT_LOCKED.** D-116 selected original synthetic temporal
+signals and an independent Fly-inspired mechanism; D-124 corrected the last
+S10 design issues and passed independent review. On 2026-10-09 the owner
+explicitly authorized freezing the exact D124 bytes and opening S20.
+S20 implements the frozen generator, shared causal encoder, isolated
+evaluator and harness only; it does not tune or race Code/Fly contestants.
+The S10 design freeze is not a dataset or performance result.
+D-112 retrospective backtest-first and D-115 rights-gate attempts remain
+historical. Real social-data rights are separately unresolved. Synthetic
+findings cannot certify real news/browser quality. See current_state.md,
+D-125 freeze manifest and S20 implementation handoff.
 
 North Star:
 

@@ -116,3 +116,7 @@ journal/2026-10-09-d121-rex-d120-review.md -text
 experiments/LAB-002-social-news-radar/S10_REVIEW_D123.md -text
 experiments/LAB-002-social-news-radar/manifests/d123-rex-review/* -text
 journal/2026-10-09-d123-rex-d122-review.md -text
+
+experiments/LAB-002-social-news-radar/manifests/d125-owner-freeze-s20-open/* -text
+experiments/LAB-002-social-news-radar/S20_IMPLEMENTATION_HANDOFF_D125.md -text
+journal/2026-10-09-d125-owner-freeze-open-s20.md -text

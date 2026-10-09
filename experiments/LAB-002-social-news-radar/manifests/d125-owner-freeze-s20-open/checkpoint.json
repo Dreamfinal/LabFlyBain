@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-125",
+  "date": "2026-10-09",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "repository": "Dreamfinal/LabFlyBain",
+  "base_commit": "badde387b315dae7c9f3fed7f7829582e21cb2b6",
+  "accepted_review_commit": "54e64a30c4aadd2601de1a5e482d2a9938810356",
+  "owner_decision": "APPROVED_PROTOCOL_FREEZE_D124_AND_OPEN_S20",
+  "owner_approval_context": "Owner directly replied 'โอเคเดินหน้าสิ' to explicit Freeze D124 and proceed to S20 request in 2026-10-09 conversation",
+  "state_before": {
+    "id": "S10",
+    "name": "LAB_READY",
+    "active_protocol": "UNFROZEN_S10"
+  },
+  "state_after": {
+    "id": "S20",
+    "name": "EXPERIMENT_LOCKED",
+    "active_protocol": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1"
+  },
+  "a5": "S99 archived unchanged",
+  "protocol_frozen": true,
+  "freeze_status": "FROZEN_EXACT_D124_ACCEPTED_CANDIDATE_BYTES",
+  "freeze_manifest": "experiments/LAB-002-social-news-radar/manifests/d125-owner-freeze-s20-open/lab002-synthetic-protocol-v1-freeze.json",
+  "freeze_source_ref": "badde387b315dae7c9f3fed7f7829582e21cb2b6",
+  "normative_frozen_content_count": 7,
+  "next_action": "S20 implementation per S20_IMPLEMENTATION_HANDOFF_D125.md; Gate 1 code/runtime hashes+golden-vector/parity/isolation tests before any DEV corpus; Gate 2 acquire deterministic DEV only if valid; separate independent S20 exit review before S30",
+  "s20_exit_met": false,
+  "s30_opened": false,
+  "code_fly_contestants_implemented_or_calibrated": false,
+  "synthetic_development_episodes_generated": false,
+  "locked_data_or_secrets_generated": false,
+  "winner_benchmark_executed": false,
+  "social_raw_content_opened": false,
+  "flywire_dependency_added": false,
+  "a5_modified": false,
+  "verification": {
+    "pre_freeze_d124_pins": "22/22 PASS",
+    "reviewed_vs_final_normative_git_blob_bytes": "7/7 IDENTICAL",
+    "fresh_d124_fixtures": "22/22 PASS",
+    "fresh_d122_fixtures": "16/16 PASS",
+    "fresh_d120_fixtures": "9/9 PASS",
+    "fresh_d118_fixtures": "3/3 PASS",
+    "fresh_d108_mechanics": "13/13 PASS",
+    "fresh_social_radar": "89/89 PASS",
+    "fresh_total_tests": "152/152 PASS",
+    "freeze_manifest_json": "PASS",
+    "decisions_append_only": "PASS_STAGED_GIT_BYTES",
+    "git_diff_check": "PASS_STAGED",
+    "freeze_manifest_sha_and_git_blob_pins": "10/10 PASS",
+    "origin_main_sync": "PENDING_POST_PUSH_CONFIRMATION"
+  },
+  "evidence": {
+    "journal": "journal/2026-10-09-d125-owner-freeze-open-s20.md",
+    "implementation_handoff": "experiments/LAB-002-social-news-radar/S20_IMPLEMENTATION_HANDOFF_D125.md",
+    "d124_acceptance_checkpoint": "experiments/LAB-002-social-news-radar/manifests/d124-three-defect-correction/checkpoint.json"
+  },
+  "unrelated_untracked_preserved_unstaged": [
+    "docs/",
+    "third_party/",
+    "translations/",
+    "journal/2026-10-06-s40-b5-technical-vr-smoke.md"
+  ],
+  "artifact_pins": [
+    {
+      "path": ".gitattributes",
+      "bytes": 6591,
+      "sha256": "aaf40f85ff19611faef29032aea6b1fa98869ece8105cef2c22bf283b5fbed17"
+    },
+    {
+      "path": "DECISIONS.md",
+      "bytes": 255765,
+      "sha256": "8da4e6042df9c97538efec981353c929c50c8a905b9279fd61cd802379d8cffc"
+    },
+    {
+      "path": "current_state.md",
+      "bytes": 23560,
+      "sha256": "4b507141bd5a489cb090d4dfe3bad49cb239fdc8b6c2ad45ffbfdc468b0dd877"
+    },
+    {
+      "path": "ROADMAP.md",
+      "bytes": 25352,
+      "sha256": "9e8198da6d88565fdd2df8ec3afc50590468b6fa23e1b435371e5f25943de624"
+    },
+    {
+      "path": "LAB_CHARTER.md",
+      "bytes": 14376,
+      "sha256": "0be1344fbb8de81c6bc9bc29cf02b19cfa27ac92fb48f2def045b76a4b79a63c"
+    },
+    {
+      "path": "STATE_MACHINE.md",
+      "bytes": 35062,
+      "sha256": "85915339ec817863141f5a249d73fb6a10ee3cb86c39dc1260437f66ef71f1ae"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/S20_IMPLEMENTATION_HANDOFF_D125.md",
+      "bytes": 6008,
+      "sha256": "3eb43248b32c1c73fca9a157107fb1fc2dae5856ed48504b51a32b076e7fbdcf"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/manifests/d125-owner-freeze-s20-open/lab002-synthetic-protocol-v1-freeze.json",
+      "bytes": 6487,
+      "sha256": "7fa99e713b97cb784f6ba2aa78598518fb61b688f523210e423c445674a00ba9"
+    },
+    {
+      "path": "journal/2026-10-09-d125-owner-freeze-open-s20.md",
+      "bytes": 3905,
+      "sha256": "05298d743521ed2effc0d2039cbc550a4e1acbe99cd40521c4eac6c9b26e412e"
+    }
+  ],
+  "self_pin": "EXCLUDED_TO_AVOID_RECURSIVE_HASH"
+}
