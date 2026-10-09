@@ -2679,3 +2679,30 @@ Evidence:
 - `experiments/LAB-002-social-news-radar/manifests/d125-owner-freeze-s20-open/checkpoint.json`
 - `experiments/LAB-002-social-news-radar/S20_IMPLEMENTATION_HANDOFF_D125.md`
 - `journal/2026-10-09-d125-owner-freeze-open-s20.md`
+
+## D-126 — Frozen Protocol V1 S20 implementation and DEV acquisition (2026-10-09)
+
+D126 implements the owner-frozen D124 Protocol V1 under the existing LAB-002
+S20 / EXPERIMENT_LOCKED state. The exact D125 frozen Git blobs were verified
+10/10 before implementation. The addressed SplitMix64 generator, canonical
+seven-field encoder, hidden evaluator/sidecar, scoring, and one-row causal
+replay harness are pinned with CPython 3.14.4 and a standard-library-only
+dependency inventory before DEV generation.
+
+Gate 1: PASS. S20 executable tests 13/13; frozen D124 contract tests 22/22.
+Gate 2: PASS. Exactly 448 DEVELOPMENT episodes (112 targets, 112 paired
+decoys, 224 background negatives), each with 256 rows. All 448 IDs are unique;
+112 target/decoy pairs pass nuisance checks; audited one-column nuisance
+balanced accuracy is 0.50. A full regeneration matched all per-episode hashes
+and both visible and evaluator-only output streams.
+
+Contestant observations and evaluator truth are in separate local-only,
+gitignored data/processed outputs with separate manifests and hashes. No
+locked data/secrets, contestant policy, winner benchmark, social raw content,
+FlyWire dependency, or A5 change was created.
+
+Disposition: S20 EXIT CANDIDATE for independent Rex/GPT review. LAB-002
+remains S20; S30 is not opened and A5 remains S99 ARCHIVED. See
+experiments/LAB-002-social-news-radar/S20_IMPLEMENTATION_REPORT_D126.md,
+journal/2026-10-09-d126-s20-implementation.md, and
+experiments/LAB-002-social-news-radar/manifests/s20-implementation/checkpoint.json.

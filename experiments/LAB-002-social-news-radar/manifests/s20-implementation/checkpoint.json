@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-126",
+  "date": "2026-10-09",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "protocol_id": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1",
+  "base_commit": "91e847bd21115353511a5b30f3a4921bce0d5eb7",
+  "base_origin_main": "91e847bd21115353511a5b30f3a4921bce0d5eb7",
+  "state": {
+    "id": "S20",
+    "name": "EXPERIMENT_LOCKED",
+    "exit_verdict": "S20_EXIT_CANDIDATE",
+    "s30_opened": false,
+    "a5": "S99_ARCHIVED_UNCHANGED"
+  },
+  "gate_1": {
+    "status": "PASS",
+    "frozen_source_commit": "badde387b315dae7c9f3fed7f7829582e21cb2b6",
+    "frozen_git_blob_pins": "10/10 PASS",
+    "s20_executable_tests": "13/13 PASS",
+    "d124_frozen_contract_tests": "22/22 PASS",
+    "implementation_pin": "experiments/LAB-002-social-news-radar/manifests/s20-implementation/implementation-pins.json",
+    "runtime": "CPython 3.14.4",
+    "third_party_dependencies": [],
+    "implementation_pin_sha256": "852df67b8b9f3713af7524bff0082877519795e16196cc182f6226848bf95508"
+  },
+  "gate_2": {
+    "status": "PASS",
+    "split_namespace": "DEVELOPMENT",
+    "master_seed_hex": "0x00000000D118D001",
+    "episode_count": 448,
+    "ticks_per_episode": 256,
+    "observation_rows": 114688,
+    "role_counts": {
+      "positive": 112,
+      "paired_decoy": 112,
+      "background_negative": 224
+    },
+    "per_family_counts": {
+      "positive": 16,
+      "paired_decoy": 16,
+      "background_negative": 32
+    },
+    "unique_episode_ids": 448,
+    "target_prefix_witnesses": 112,
+    "matched_pairs_checked": 112,
+    "nuisance_scalar_columns_checked": 820,
+    "max_one_column_balanced_accuracy": 0.5,
+    "deterministic_regeneration": "448/448 tape hashes and complete visible/truth byte streams match",
+    "contestant_visible": {
+      "path": "data/processed/lab002_s20_dev/contestant/observations.jsonl",
+      "bytes": 24371638,
+      "sha256": "cd7b02326586494764bbb95b97ead0aaced687c84a94c11f5d1c21e86cd41ab0",
+      "manifest": "data/processed/lab002_s20_dev/contestant/manifest.json",
+      "manifest_bytes": 59516,
+      "manifest_sha256": "92534c18f98ef6368e872e2efee2374b57231ce34342c60a5776afeed2e2d757"
+    },
+    "evaluator_only": {
+      "path": "data/processed/lab002_s20_dev/evaluator/truth-sidecar.jsonl",
+      "bytes": 898894,
+      "sha256": "a4f676a0265dac7bf56d7d66af2f333b2c0c3ab309c6d8df38b5f052378ab70d",
+      "manifest": "data/processed/lab002_s20_dev/evaluator/manifest.json",
+      "manifest_bytes": 918,
+      "manifest_sha256": "90ecce83b5c6c30dc849086a0c5d47fa9f5d4a5448d8b01071ffbb36ee4fc6c6"
+    },
+    "output_policy": "payloads remain local-only under gitignored data/processed; hashes and provenance are pinned here",
+    "implementation_pin_sha256": "852df67b8b9f3713af7524bff0082877519795e16196cc182f6226848bf95508"
+  },
+  "verification": {
+    "s20": "13/13 PASS",
+    "d124": "22/22 PASS",
+    "d122": "16/16 PASS",
+    "d120": "9/9 PASS",
+    "d118": "3/3 PASS",
+    "d108": "13/13 PASS",
+    "social_radar": "89/89 PASS",
+    "total": "165/165 PASS",
+    "git_diff_check": "PASS",
+    "origin_main_sync": "PENDING_COMMIT_PUSH_CONFIRMATION"
+  },
+  "prohibited_or_not_done": [
+    "locked dataset or seed generation",
+    "Code/Fly contestant implementation or calibration",
+    "winner benchmark or comparative result",
+    "real-news quality claim",
+    "social raw-content access",
+    "FlyWire dependency",
+    "A5 retuning"
+  ],
+  "preexisting_untracked_preserved_unstaged": [
+    "docs/",
+    "third_party/",
+    "translations/",
+    "journal/2026-10-06-s40-b5-technical-vr-smoke.md"
+  ],
+  "checkpoint_self_pin": "EXCLUDED_TO_AVOID_RECURSIVE_HASH; final commit SHA is recorded by Git",
+  "tracked_artifact_pins": [
+    {
+      "path": ".gitattributes",
+      "bytes": 6972,
+      "sha256": "bdd1dde39472835c06ee6e277ee0ff5b96d498d3cd0c35be09c3976596977b01"
+    },
+    {
+      "path": "src/lab002_synthetic_s20.py",
+      "bytes": 33429,
+      "sha256": "559a7e2dff4dc952882337c8f16f0ab8d9cc8368f9a04e1de9045c6de54cf683"
+    },
+    {
+      "path": "scripts/lab002_s20.py",
+      "bytes": 19288,
+      "sha256": "1e1a64f4d3775eb3afcc043819f3e44db139c9e8105b50ac0fa005b06ae6000b"
+    },
+    {
+      "path": "tests/synthetic_attention_s20/test_implementation.py",
+      "bytes": 14642,
+      "sha256": "6dfe4946f65e9a5145539d3f7e4409f1479b99c0d403af937ebf86864dac5af4"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/manifests/s20-implementation/implementation-pins.json",
+      "bytes": 1067,
+      "sha256": "852df67b8b9f3713af7524bff0082877519795e16196cc182f6226848bf95508"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/S20_IMPLEMENTATION_REPORT_D126.md",
+      "bytes": 4171,
+      "sha256": "656d7886c6376e9fd86ab4c80468d0fce3a9bf4dad56f2b65f9d9098de156cb1"
+    },
+    {
+      "path": "journal/2026-10-09-d126-s20-implementation.md",
+      "bytes": 4032,
+      "sha256": "83fd2c667a3a4d9b98fe01806a1dc8c511be1c80bfc22ae43e265b6dab2b66e8"
+    },
+    {
+      "path": "DECISIONS.md",
+      "bytes": 257319,
+      "sha256": "1ef257675f14d91c8c86b8d55d557d8708efa658027f9676a473163e11cf5a41"
+    },
+    {
+      "path": "current_state.md",
+      "bytes": 25030,
+      "sha256": "2b7a2413f7f9e6be6531ff232d50b81bb5f7e0edeaa213774ff1d9e1f25f3070"
+    }
+  ],
+  "changed_tracked_files": [
+    ".gitattributes",
+    "src/lab002_synthetic_s20.py",
+    "scripts/lab002_s20.py",
+    "tests/synthetic_attention_s20/test_implementation.py",
+    "experiments/LAB-002-social-news-radar/manifests/s20-implementation/implementation-pins.json",
+    "experiments/LAB-002-social-news-radar/S20_IMPLEMENTATION_REPORT_D126.md",
+    "journal/2026-10-09-d126-s20-implementation.md",
+    "DECISIONS.md",
+    "current_state.md",
+    "experiments/LAB-002-social-news-radar/manifests/s20-implementation/checkpoint.json"
+  ],
+  "tracked_artifact_hash_basis": "SHA-256 over staged Git blob bytes; D126 source/runtime pins preserve exact LF source bytes."
+}

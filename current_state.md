@@ -408,3 +408,29 @@ remain unchanged and their old lifecycle headers do not override D125.
 source/hashes/fixtures/DEV acquisition after validated conformance. S20 is
 OPEN; its exit is NOT yet satisfied, S30 CLOSED, Code/Fly contestants and
 locked scientific evaluation NOT STARTED.
+
+## Latest checkpoint: D126 S20 implementation and DEV corpus (2026-10-09)
+
+LAB-002 remains **S20 / EXPERIMENT_LOCKED / Protocol V1 FROZEN**. A5 remains
+**S99 ARCHIVED**. Gate 1 and Gate 2 pass. The frozen generator, canonical
+observation encoder, isolated evaluator/sidecar, and one-row causal replay
+harness are implemented and pinned before corpus generation.
+
+The fixed DEVELOPMENT set contains 448 episodes and 114,688 rows: 112 target
+positives, 112 paired decoys, and 224 background negatives. Episode IDs are
+448/448 unique; all 112 pairs pass nuisance checks; maximum audited one-column
+nuisance balanced accuracy is 0.50. Deterministic regeneration matched all
+448 tape hashes and the complete contestant-visible and evaluator-only byte
+streams. The local-only corpus is in data/processed/lab002_s20_dev/; separate
+manifests/hashes and full source/runtime provenance are pinned in D126
+checkpoint and the local manifests.
+
+Fresh suites pass 165/165 total (S20 13, D124 22, D122 16, D120 9, D118 3,
+D108 13, social-radar 89). No locked data/secret, Code/Fly policy, comparison,
+social raw content, FlyWire use, or A5 modification occurred.
+
+**Verdict: S20 EXIT CANDIDATE.** Stop for independent Rex/GPT review; do not
+advance to S30 automatically. Read
+experiments/LAB-002-social-news-radar/S20_IMPLEMENTATION_REPORT_D126.md,
+journal/2026-10-09-d126-s20-implementation.md, and
+experiments/LAB-002-social-news-radar/manifests/s20-implementation/checkpoint.json.

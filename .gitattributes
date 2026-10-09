@@ -120,3 +120,11 @@ journal/2026-10-09-d123-rex-d122-review.md -text
 experiments/LAB-002-social-news-radar/manifests/d125-owner-freeze-s20-open/* -text
 experiments/LAB-002-social-news-radar/S20_IMPLEMENTATION_HANDOFF_D125.md -text
 journal/2026-10-09-d125-owner-freeze-open-s20.md -text
+
+# D126 pins hash the exact executable source and implementation manifests.
+src/lab002_synthetic_s20.py -text
+scripts/lab002_s20.py -text
+tests/synthetic_attention_s20/* -text
+experiments/LAB-002-social-news-radar/S20_IMPLEMENTATION_REPORT_D126.md -text
+experiments/LAB-002-social-news-radar/manifests/s20-implementation/* -text
+journal/2026-10-09-d126-s20-implementation.md -text
