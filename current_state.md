@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: UNFROZEN_S10
 state_id: S10
 state: LAB_READY
-status: d120_s10_complete_freeze_candidate_pending_independent_review_and_owner_decision
+status: d121_d120_design_progress_freeze_blocked_two_contradictions_d122_next
 last_updated: 2026-10-09
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -15,17 +15,27 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 **LAB-002 S10 / LAB_READY / UNFROZEN. A5 remains S99 archived.**
 
-**D119 accepted D118 hardening only and rejected freeze readiness. D120 has
-completed the one consolidated S10 contract correction.** The D120 readiness
-verdict is **FREEZE_CANDIDATE**, pending fresh independent review and a separate
-owner freeze decision. LAB-002 remains S10 / LAB_READY / UNFROZEN; A5 remains
-S99 archived. No S20 or protocol freeze is open.
+**D121 independently accepts D120 as bounded S10 design progress but
+does NOT accept freeze readiness in its exact current bytes.** Two concrete
+contract contradictions remain (not a new broad replan):
+- B1: D120 golden example says 4 delivered, 2 on-time target deliveries
+  and 1 false delivery. The protocol definition requires 2 false deliveries;
+  existing tests did not check the conservation invariant.
+- B2: D120 all-pair A/B DEV matching maximizes Fly's advantage and may
+  deliberately choose a Code tuple dominated by another Code configuration
+  with the same budget or recall. This is unfair to the declared strong Code
+  baseline; choose Code's best qualifying comparison envelope instead.
 
-**Exact next: fresh independent D120 acceptance review.** If accepted, return
-the package and binary verdict to the owner for a separate freeze decision.
-Until that decision, do not implement/tune controllers, generate experiment or
-locked data, access social content, freeze the Protocol, or enter S20. D120
-static vectors validate contract examples, not a generator or experiment.
+**Exact next: one D122 S10 targeted repair B1+B2 only** with synced protocol,
+machine plan, golden vectors and static tests; retain all D120 generator,
+source-free synthetic rights, split, high-entropy seed custody, two-batch
+inference and A5 boundaries. Return a new independent freeze-readiness review.
+Owner freeze and S20 remain CLOSED; no generator/controller/locked benchmark
+work, social raw data or FlyWire use is authorized.
+
+Historical D120 FREEZE_CANDIDATE was its author's pre-review verdict, now
+qualified by D121 independent findings. LAB-002 remains S10/UNFROZEN;
+A5 remains S99 archived.
 
 **Historical D117 independently ACCEPTS D116 SYNTHETIC-FIRST STRATEGY, not its
 readiness for Protocol freeze or S20.** D116 is documentation only:
@@ -335,5 +345,16 @@ benchmark, social data, FlyWire, A5 retune, freeze or S20 transition occurred.
 
 Read the D120 protocol/spec/plan/readiness files, `journal/2026-10-09-d120-synthetic-contract-completion.md`,
 `experiments/LAB-002-social-news-radar/manifests/d120-synthetic-contract-completion/checkpoint.json`,
-and the D120 report. The exact next action is fresh independent review; owner
-freeze remains a separate decision.
+and the D120 report. The former next action of fresh independent review
+was fulfilled by D121. D121 identified two precise freeze blockers; owner
+freeze remains a separate decision after D122 repair and independent review.
+
+## Active D121 review (2026-10-09)
+
+- experiments/LAB-002-social-news-radar/S10_REVIEW_D121.md
+- journal/2026-10-09-d121-rex-d120-review.md
+- experiments/LAB-002-social-news-radar/manifests/d121-rex-review/checkpoint.json
+
+D122 is a surgical S10 correction of the two recorded contradictions ONLY,
+followed by a new independent freeze candidate check and separate owner
+approval. Until then S10/UNFROZEN and A5 S99 remain authoritative.

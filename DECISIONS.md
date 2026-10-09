@@ -2428,3 +2428,47 @@ Evidence: `experiments/LAB-002-social-news-radar/S10_SYNTHETIC_ATTENTION_PROTOCO
 whether to freeze the Protocol. Until both gates pass, remain S10 and do not
 start S20. If review finds a concrete reproducibility/fairness contradiction,
 return NO_GO with that specific contradiction.
+## D-121 — Independent D120 review: TWO concrete blockers to freeze (2026-10-09)
+
+Independent Rex/GPT reviewed committed D120
+d18136cea7f9244d0694e02d712aeccc21cc6282. Validated 27/27
+D120 current/inherited SHA-256+size pins against Git blobs, append-only
+DECISIONS and diff-check. Fresh tests 9 D120 + 3 D118 + 13 D108 +
+89 social radar all pass (114/114). These tests establish only the
+currently asserted design/fixture contract, not synthetic performance.
+
+**D120 readiness becomes HOLD FOR TWO NARROW FIXES.**
+
+B1: Golden vector declares delivered=4, on_time_delivered_targets=2,
+false_deliveries=1. D120 Protocol defines false delivery as a delivered
+route not counted as a first on-time target success; conservation requires
+false_deliveries=delivered-on_time_delivered_targets=2. The included
+metric test does not assert this field; correct vector and regression
+invariant, including denied/late/duplicate examples.
+
+B2: D120 A/B DEV operating-point rules maximize Fly advantage over ALL
+eligible Code/Fly grid pairs. This can choose a weaker Code tuple despite a
+stronger Code tuple at the same ROUTE budget or recall, defeating the
+project's required strong classical comparator. A proof uses Fly recall
+.80, route .03 and Code variants (.90,.03),(.50,.03): current A
+selects weak Code and reports Fly +.30 although Code .90 dominates.
+At same recall .80, Fly route .04 and Code variants .02,.08:
+current B selects .08 and reports savings despite Code .02 being better.
+Protect a Code Pareto/strong comparator envelope in DEV-only matching,
+lock both arms' tuples before S70 and keep NOT_MATCHED if no fair pair.
+The independent best-objective policy selection and pair-selection
+procedure must no longer conflict silently.
+
+The D120 schema, deterministic generator/seed custody, S10/S20 pin split,
+two precommitted locked batches and synthetic-only claim boundary remain
+accepted as bounded DESIGN progress; no generator/policy/corpus evidence
+or Fly win is inferred. A5 stays S99. Workstream B rights remain separate.
+
+LAB-002 remains **S10 / LAB_READY / UNFROZEN**; Protocol freeze and S20
+remain CLOSED. Recommend ONE strictly scoped D122 S10 repair of B1/B2,
+synced protocol/spec/plan/golden/test/pins and independent re-review.
+No A5 retune, real social content, locked generation, source search,
+Code/Fly calibration, benchmark, or automatic owner freeze action.
+
+Evidence: experiments/LAB-002-social-news-radar/S10_REVIEW_D121.md,
+journal/2026-10-09-d121-rex-d120-review.md.

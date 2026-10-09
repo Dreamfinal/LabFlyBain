@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-121",
+  "date": "2026-10-09",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "reviewed_commit": "d18136cea7f9244d0694e02d712aeccc21cc6282",
+  "predecessor": "ba00ab5ac650bff3e9b56b79a7d9f95daff27fc3",
+  "state_before": "S10",
+  "state_after": "S10",
+  "state": "LAB_READY",
+  "a5": "S99 archived unchanged",
+  "protocol_frozen": false,
+  "s20_opened": false,
+  "verdict": "ACCEPT_D120_S10_PROGRESS;NO_GO_FREEZE_CURRENT_PROTOCOL_TWO_CONTRADICTIONS",
+  "d120_verification": {
+    "original_artifact_pins": "15/15 PASS",
+    "unchanged_reference_pins": "12/12 PASS",
+    "reviewed_git_blob_pins": "27/27 PASS",
+    "current_d120_test_count": 9,
+    "d120_static_tests": "9/9 PASS",
+    "d118_fixture_tests": "3/3 PASS",
+    "d108_mechanics_tests": "13/13 PASS",
+    "social_radar_regressions": "89/89 PASS",
+    "total_fresh_tests": "114/114 PASS",
+    "d120_diff_check": "PASS",
+    "decisions_append_only": "PASS",
+    "no_runtime_controller_or_locked_results": true
+  },
+  "freeze_blockers": [
+    {
+      "id": "B1",
+      "path": "tests/synthetic_attention_d120/golden-vectors-d120.json",
+      "contradiction": "false_deliveries is 1 but delivered 4 minus 2 on-time target deliveries = 2",
+      "remedy": "correct coherent golden sample and assert conservation plus denied/late/duplicate route classification"
+    },
+    {
+      "id": "B2",
+      "path": "experiments/LAB-002-social-news-radar/S10_SYNTHETIC_ATTENTION_PROTOCOL_V0_D120.md",
+      "contradiction": "A/B dev all-pair objective maximizes Fly advantage by selecting a possibly Code-dominated comparator",
+      "remedy": "DEV-only strongest comparable Code Pareto-envelope selection, deterministically frozen, and regression counterexamples"
+    }
+  ],
+  "next_decision_id": "D-122",
+  "next_scope": "surgical S10 correction B1/B2 only; new independent freeze-readiness review; owner approval separate",
+  "prohibited": [
+    "Protocol freeze",
+    "S20",
+    "Code/Fly calibration",
+    "locked material creation",
+    "Fly/Code winner benchmark",
+    "social raw post access",
+    "FlyWire source",
+    "A5 retuning"
+  ],
+  "artifacts": [
+    "experiments/LAB-002-social-news-radar/S10_REVIEW_D121.md",
+    "journal/2026-10-09-d121-rex-d120-review.md"
+  ],
+  "artifact_pins": [
+    {
+      "path": ".gitattributes",
+      "bytes": 6188,
+      "sha256": "5f13447cf0cc4d7c453db4f43918e5f356031ba940d40c441ca7035d42dc6eae"
+    },
+    {
+      "path": "DECISIONS.md",
+      "bytes": 244017,
+      "sha256": "f8d88da27361702952fd547914a57a2d004c10f9ac560b5cb476bb4e5d713876"
+    },
+    {
+      "path": "current_state.md",
+      "bytes": 20245,
+      "sha256": "ed5db4156fd423d5a0c0eaca286996684da5ff8bbbe727386e136899b7b8b455"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/S10_REVIEW_D121.md",
+      "bytes": 8072,
+      "sha256": "b55325e250de36299be95701bf30908eea4a5ab2d68e5bbdf00d0df81157e920"
+    },
+    {
+      "path": "journal/2026-10-09-d121-rex-d120-review.md",
+      "bytes": 2550,
+      "sha256": "c21f070816979d2beab0642bd386fdcfd54401cda2cc0830253cddaa95c2577d"
+    }
+  ]
+}
