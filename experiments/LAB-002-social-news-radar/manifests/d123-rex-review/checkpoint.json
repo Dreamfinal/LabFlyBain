@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-123",
+  "date": "2026-10-09",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "reviewed_commit": "acfb615661a1b566c0dfa18e7e933494605103b3",
+  "reviewed_predecessor": "ee0e045ba28bd7f9c07e98206cb03961ba3a3cad",
+  "state_before": "S10",
+  "state_after": "S10",
+  "state": "LAB_READY",
+  "active_protocol": "UNFROZEN_S10",
+  "a5": "S99 archived unchanged",
+  "verdict": "ACCEPT_D122_B1_B2_LOCAL_CORRECTIONS;NO_GO_PROTOCOL_FREEZE_DUE_TO_C1_C2_C3",
+  "protocol_frozen": false,
+  "s20_opened": false,
+  "code_fly_calibration_started": false,
+  "synthetic_data_generated": false,
+  "locked_benchmark_started": false,
+  "social_raw_content_opened": false,
+  "flywire_data_used": false,
+  "d122_evidence": {
+    "d122_pins": "11/11 PASS",
+    "unchanged_d120_pins": "13/13 PASS",
+    "historical_d121_pins": "5/5 PASS",
+    "committed_decisions_append_only": "PASS",
+    "git_diff_check": "PASS",
+    "d122_focused_static_tests": "16/16 PASS",
+    "d120_static_tests": "9/9 PASS",
+    "d118_static_tests": "3/3 PASS",
+    "d108_mechanics_tests": "13/13 PASS",
+    "social_radar_regressions": "89/89 PASS",
+    "all_fresh_tests": "130/130 PASS",
+    "d122_report_test_count_bookkeeping": "D122 prose says 15, committed suite contains 16"
+  },
+  "adversarial_findings": [
+    {
+      "id": "C1",
+      "scope": "golden scoring executable ledger",
+      "finding": "D122 scored trace reports requested 5, delivered 4, denied 1 with 8-token episode allowance; quota-exhaustion denial requires 8 prior deliveries in a single episode; tick list is out of chronological order",
+      "fix": "replace hand-flagged impossible fixture with chronological per-episode scripted actual quota replay and tested 9-request denial case"
+    },
+    {
+      "id": "C2",
+      "scope": "strong Code comparator global Pareto fairness",
+      "finding": "D122 per-Fly symmetric match bands can select Code that is strictly dominated by a Code tuple outside matching band but at lower route fraction and higher recall; select_a/select_b reproduced false apparent Fly benefit",
+      "fix": "add DEV-only global Code Pareto dominance veto or one-sided best-under-budget/at-least-recall envelope; frozen locked comparator; negative static tests"
+    },
+    {
+      "id": "C3",
+      "scope": "pair-shared PRNG slot vs unique episode ID",
+      "finding": "D122 §A universal target/decoy slot mapping on ID stream7 gives 336 unique IDs for 448 dev episode addresses, 112 duplicated target/decoy pairs; §E says IDs are independently rekeyed using episode_index",
+      "fix": "explicit unique episode-identity stream/index domain separate from pair-shared draws; test duplicate-free 448 IDs, evaluator join"
+    }
+  ],
+  "next_decision_id": "D-124",
+  "next_scope": "ONE_BOUND_S10_C1_C2_C3_CORRECTION_ONLY_WITH_BOUNDED_TESTS",
+  "forbidden": [
+    "Protocol freeze",
+    "S20 transition",
+    "Code/Fly calibration",
+    "synthetic locked generation",
+    "Fly/Code benchmark",
+    "Bluesky/D099-D100 raw post access",
+    "FlyWire source",
+    "A5 retune"
+  ],
+  "artifact_pins": [
+    {
+      "path": ".gitattributes",
+      "bytes": 6373,
+      "sha256": "f2b7ab1e8ca8ce81a6163b2866e1edd3bc01dedadda2e51723102e34bb817522"
+    },
+    {
+      "path": "DECISIONS.md",
+      "bytes": 249035,
+      "sha256": "550b639bcf6367fccefa37fa857b931e963d11492b85603548b509bcde9bb15c"
+    },
+    {
+      "path": "current_state.md",
+      "bytes": 21864,
+      "sha256": "7afe91501d63c5d85e0623c6425dc800660fa606b55bffebe3f04147c911897a"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/S10_REVIEW_D123.md",
+      "bytes": 9300,
+      "sha256": "3e42c7087288b37bb223a3b6b213d77364201f23bb9fb5f6ff9db2465035cd37"
+    },
+    {
+      "path": "journal/2026-10-09-d123-rex-d122-review.md",
+      "bytes": 2951,
+      "sha256": "a6acc6a71ddb2ad3c7f22d4df9216fe431b7fac07af4b883cd4387f882fa606c"
+    }
+  ]
+}

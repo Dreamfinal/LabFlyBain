@@ -2510,3 +2510,54 @@ unresolved.
 
 Evidence: D122 protocol/spec/plan, D122 golden vectors/tests, freeze-readiness
 matrix, correction report, journal and checkpoint manifest.
+## D-123 — Independent D122 S10 review: hold freeze for three exact contradictions (2026-10-09)
+
+Rex/GPT independently reviewed D122 commit
+acfb615661a1b566c0dfa18e7e933494605103b3.
+D122 closes D121's original scalar false-delivery arithmetic (4-2=2)
+and the weak-Code choice WITHIN each matching band. The targeted design
+improvements are ACCEPTED, but the exact D122 bytes are not freeze-ready.
+
+Fresh regression tests: D122 16, D120 9, D118 3, D108 13, social-radar
+89 = 130/130 PASS. Committed artifact/reference hashes and byte sizes:
+11 current + 13 unchanged D120 + 5 historical D121 = 29/29 PASS.
+Committed DECISIONS remains exact append-only; reviewed diff check passes.
+No code/controller/dataset performance was measured.
+
+Independent critical findings:
+
+C1: D122 metric_action_trace is physically impossible: a quota-exhausted
+denial with only 4 deliveries and 5 requests overall when the per-episode
+delivery quota is 8. No other requests are recorded. Tick order in the
+example is also nonmonotonic. Fixture assertions sum declared flags
+instead of running the eight-token ledger; fix chronological executable
+trace and test actual quota exhaustion, not just conservation counts.
+
+C2: D122 matched-comparator selects best Code within ABSOLUTE matching
+tolerances but can still exclude a globally Pareto-dominating Code at
+strictly LOWER route fraction AND HIGHER recall. Demonstrated using
+D122 select_a/select_b directly on Code(.90,.015625) vs Fly(.80,.03125)
+and Code(.90,.0078125) vs Fly(.80,.0234375), with dominated in-band Code
+alternatives. A/B can advertise Fly benefit against the weaker in-band
+point despite stronger Code using fewer resources. Add a DEV-only
+global Code Pareto dominance veto or equivalent one-sided resource/
+recall envelope; freeze any comparator on DEV, no locked selection.
+
+C3: D122 generator §A maps target i and decoy i+16 to the same addressed
+slot for every stream, whereas stream 7 also generates opaque episode IDs.
+Literal use yields 336 distinct IDs from 448 episode addresses
+(112 target/decoy collisions) on the published dev master.
+§E requires unique independently rekeyed IDs. Explicitly separate
+pair-shared recipe draws from episode-unique ID draw addressing and add
+uniqueness tests; evaluator sidecar joins must not alias targets/decoys.
+
+**Decision:** LAB-002 stays S10 / LAB_READY / UNFROZEN, A5 stays S99.
+D122 is useful S10 correction evidence but NO_GO for separate owner
+Freeze or S20 on current bytes. Recommend ONE bounded D124 S10 repair of
+C1/C2/C3 only, with re-review and explicit owner Freeze decision afterward.
+Do not revisit social rights, A5, source search, synthetic families, seed
+custody or prior passed design areas without new concrete evidence.
+No controller tuning, locked data, benchmark or S20 work is authorized.
+
+Evidence: experiments/LAB-002-social-news-radar/S10_REVIEW_D123.md,
+journal/2026-10-09-d123-rex-d122-review.md.
