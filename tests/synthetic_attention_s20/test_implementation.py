@@ -60,6 +60,12 @@ class S20ImplementationTests(unittest.TestCase):
     def setUpClass(cls):
         cls.vectors = json.loads(VECTORS.read_text(encoding="utf-8"))
         cls.fixture = json.loads(FIXTURE.read_text(encoding="utf-8"))
+        from lab002_synthetic_isolation import IsolatedRunner
+        cls.isolation_runner = IsolatedRunner()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.isolation_runner.close()
 
     def test_addressed_splitmix64_and_bounded_vectors(self):
         master = int(self.vectors["prng"]["master_seed_hex"], 16)
@@ -197,36 +203,34 @@ class S20ImplementationTests(unittest.TestCase):
 
     def test_two_consumers_get_identical_ordered_rows_with_private_quota_ledgers(self):
         tape = s20.generate_episode(s20.DEV_MASTER, "DEVELOPMENT", 0, 0).tape
-        received = [[], []]
-        def make_consumer(index):
-            def consume(raw):
-                received[index].append(raw)
-                # Deliberately divergent mechanics scripts; no truth argument exists.
-                return 3 if index == 0 and len(received[index]) <= 10 else "SKIP"
-            return consume
-        result = s20.replay_two(tape, [make_consumer(0), make_consumer(1)], quota=8)
+        scripts = (
+            "calls=0\ndef consume(row):\n global calls\n calls += 1\n return 3 if calls <= 10 else 'SKIP'\n",
+            "def consume(row):\n return 'SKIP'\n",
+        )
+        result = s20.replay_two(tape, scripts, quota=8,
+                                isolation_runner=self.isolation_runner)
         self.assertTrue(result["byte_identical"])
-        self.assertEqual(received[0], received[1])
+        self.assertEqual(result["consumed_sha256"], [result["input_sha256"]] * 2)
         self.assertEqual(result["consumed_sha256"][0], result["consumed_sha256"][1])
         self.assertEqual(result["ledgers"][0], {"requested": 10, "delivered": 8, "denied": 2, "remaining": 0})
         self.assertEqual(result["ledgers"][1], {"requested": 0, "delivered": 0, "denied": 0, "remaining": 8})
+        self.assertEqual(result["resources"][0]["identity"]["is_app_container"], True)
+        self.assertEqual(result["resources"][0]["affinity_mask"], 1)
 
     def test_replay_resets_each_consumers_private_state_and_quota_per_episode(self):
         episode = s20.generate_episode(s20.DEV_MASTER, "DEVELOPMENT", 1, 32)
-        def request_every_tick_factory():
-            state = {"calls": 0}
-            def consumer(raw):
-                state["calls"] += 1
-                return 0
-            return consumer
-        results = s20.replay_population([episode, episode],
-                                        [request_every_tick_factory, request_every_tick_factory])
+        scripts = ("calls=0\ndef consume(row):\n global calls\n calls += 1\n return 0\n",) * 2
+        results = s20.replay_population([episode, episode], scripts,
+                                        isolation_runner=self.isolation_runner)
         self.assertEqual(len(results), 2)
         for result in results:
             self.assertTrue(result["byte_identical"])
             self.assertEqual(result["ledgers"], [
                 {"requested": 256, "delivered": 8, "denied": 248, "remaining": 0},
                 {"requested": 256, "delivered": 8, "denied": 248, "remaining": 0}])
+        self.assertEqual(results[0]["action_histories"], results[1]["action_histories"])
+        self.assertEqual(results[0]["consumed_sha256"], [results[0]["input_sha256"]] * 2)
+        self.assertEqual(results[1]["consumed_sha256"], [results[1]["input_sha256"]] * 2)
 
     def test_generation_rejects_invalid_address_key_collision_and_capacity_overflow(self):
         with self.assertRaisesRegex(ValueError, "INVALID_EPISODE_ADDRESS"):

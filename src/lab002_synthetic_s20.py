@@ -554,37 +554,32 @@ class QuotaLedger:
                 "denied": self.denied, "remaining": self.quota-self.delivered}
 
 
-def replay_two(tape: bytes, consumers: Sequence[Callable[[bytes], object]], quota: int = 8) -> dict:
-    """Drive two stateless callback endpoints one row at a time; callbacks get only row bytes."""
-    if len(consumers) != 2:
-        raise ValueError("exactly two mechanics consumers required")
-    decode_tape(tape)
-    rows = tape.splitlines(keepends=True)
-    ledgers = [QuotaLedger(quota), QuotaLedger(quota)]
-    consumed = [[], []]
-    action_history = [[], []]
-    for tick, raw in enumerate(rows):
-        for i, consumer in enumerate(consumers):
-            consumed[i].append(raw)
-            action = consumer(raw)
-            action_history[i].append(ledgers[i].apply(action, tick))
-    return {"input_sha256": hashlib.sha256(tape).hexdigest(),
-            "consumed_sha256": [hashlib.sha256(b"".join(x)).hexdigest() for x in consumed],
-            "byte_identical": consumed[0] == consumed[1],
-            "action_histories": action_history,
-            "ledgers": [ledger.snapshot() for ledger in ledgers]}
+def replay_two(tape: bytes, consumer_sources: tuple[str, str], quota: int = 8,
+               isolation_runner=None) -> dict:
+    """Run two scripted consumers in OS-isolated fresh children, one episode each.
+
+    Consumer source is an explicit mechanics script defining ``consume(row_bytes)``.
+    The callbacks formerly used here ran in the supervisor interpreter and are no
+    longer an accepted execution path.
+    """
+    from lab002_synthetic_isolation import replay_two_isolated
+    return replay_two_isolated(tape, consumer_sources, quota, isolation_runner)
 
 
 def replay_population(episodes: Sequence[Episode],
-                     consumer_factories: Sequence[Callable[[], Callable[[bytes], object]]],
-                     quota: int = 8) -> list[dict]:
-    """Replay episodes with fresh policy callbacks and quota ledgers at every boundary."""
-    if len(consumer_factories) != 2:
-        raise ValueError("exactly two consumer factories required")
+                      consumer_sources: tuple[str, str],
+                      quota: int = 8, isolation_runner=None) -> list[dict]:
+    """Replay episodes with fresh isolated child processes and reset quota/state."""
+    if len(consumer_sources) != 2:
+        raise ValueError("exactly two scripted consumer sources required")
+    from lab002_synthetic_isolation import IsolatedRunner
     results = []
-    for episode in episodes:
-        callbacks = [factory() for factory in consumer_factories]
-        results.append(replay_two(episode.tape, callbacks, quota))
+    if isolation_runner is not None:
+        return [isolation_runner.run_episode(ep.tape, consumer_sources, quota)
+                for ep in episodes]
+    with IsolatedRunner() as owned_runner:
+        for episode in episodes:
+            results.append(owned_runner.run_episode(episode.tape, consumer_sources, quota))
     return results
 
 

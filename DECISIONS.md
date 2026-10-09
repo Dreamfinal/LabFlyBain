@@ -2752,3 +2752,42 @@ independent S20 exit review and a separate owner decision.
 Evidence: experiments/LAB-002-social-news-radar/S20_REVIEW_D127.md,
 journal/2026-10-09-d127-rex-d126-s20-review.md,
 and manifests/d127-rex-s20-review/checkpoint.json.
+
+## D-128 — Windows AppContainer closes the S20 consumer isolation gap (2026-10-09)
+
+D128 repairs only the D127 S20 implementation blocker. The frozen D124 Protocol
+V1 source bytes, generator/evaluator algorithms and existing DEVELOPMENT corpus
+remain unchanged.
+
+The trusted harness now launches each scripted consumer in a fresh Windows
+AppContainer process with a unique package SID, one-core affinity and one-process
+job. It sends one challenged canonical observation row over IPC and waits for
+the matching action before releasing the next row. The child receives only
+standard IPC handles and a minimized environment. The supervisor retains the
+future tape, truth and private quota. Consumer AppContainer state is cleared at
+episode boundaries; per-episode eight-delivery quotas reset independently.
+CPU and peak RSS enforcement retain the frozen 100 ms and 64 MiB limits.
+
+Adversarial D128 tests pass 7/7: protected absolute, extended and traversal
+paths are denied; parent truth/tape environment values are absent; a marked
+inheritable sidecar handle fails as invalid in the child; cross-consumer state
+cannot be read; early/extra or malformed actions fail closed; CPU/RSS excess
+terminates; repeated fresh children preserve 256-row byte parity and private
+quota resets. Runtime provenance is CPython 3.14.4 on Windows 11 build
+10.0.26200. Temporary package-SID ACLs on the Python runtime were removed after
+verification; no elevated or machine-wide security change was made.
+
+Gate 1 passes: frozen source pins 10/10, S20 tests 13/13, D128 tests 7/7 and
+D124 tests 22/22. Full inherited regressions pass 165/165; total with D128 is
+172/172. `verify-dev` passes with the exact D126 visible and truth hashes and
+all four local payload/manifest pins unchanged. These are mechanics and data
+reproducibility results only, not Code/Fly performance evidence.
+
+**Disposition:** S20 EXIT CANDIDATE pending independent review and separate
+owner exit decision. LAB-002 remains S20 / EXPERIMENT_LOCKED; S30 stays CLOSED;
+A5 stays S99 archived. No Code/Fly policy, locked corpus, comparative
+benchmark, social content or FlyWire work occurred.
+
+Evidence: `experiments/LAB-002-social-news-radar/S20_IMPLEMENTATION_REPORT_D128.md`,
+`journal/2026-10-09-d128-s20-isolation-repair.md`, and
+`experiments/LAB-002-social-news-radar/manifests/d128-s20-isolation-repair/checkpoint.json`.

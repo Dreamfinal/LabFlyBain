@@ -45,6 +45,7 @@ def run_gate1() -> dict:
     frozen = freeze_audit()
     commands = [
         [sys.executable, "-m", "unittest", "discover", "-s", "tests/synthetic_attention_s20", "-v"],
+        [sys.executable, "-m", "unittest", "discover", "-s", "tests/synthetic_attention_d128", "-v"],
         [sys.executable, "-m", "unittest", "tests.synthetic_attention_d124.test_contract", "-v"],
     ]
     outputs = []
@@ -57,14 +58,16 @@ def run_gate1() -> dict:
             raise RuntimeError("GATE1_TEST_FAILURE\n" + completed.stdout)
     counts = [int(__import__("re").search(r"Ran (\d+) tests?", item["output"]).group(1)) for item in outputs]
     return {"freeze": frozen, "tests": outputs, "new_tests_passed": counts[0],
-            "d124_static_tests_passed": counts[1], "gate1_status": "PASS"}
+            "isolation_tests_passed": counts[1],
+            "d124_static_tests_passed": counts[2], "gate1_status": "PASS"}
 
 
 def write_implementation_pins(evidence: dict) -> dict:
     if evidence.get("gate1_status") != "PASS":
         raise RuntimeError("GATE1_REQUIRED_BEFORE_PIN")
-    sources = ["src/lab002_synthetic_s20.py", "scripts/lab002_s20.py",
-               "tests/synthetic_attention_s20/test_implementation.py"]
+    sources = ["src/lab002_synthetic_s20.py", "src/lab002_synthetic_isolation.py",
+               "scripts/lab002_s20.py", "tests/synthetic_attention_s20/test_implementation.py",
+               "tests/synthetic_attention_d128/test_isolation.py"]
     files = []
     for rel in sources:
         content = (ROOT / rel).read_bytes()
@@ -78,8 +81,19 @@ def write_implementation_pins(evidence: dict) -> dict:
         "interpreter": {"implementation": platform.python_implementation(),
                         "version": platform.python_version(),
                         "executable": str(Path(sys.executable).resolve())},
-        "dependencies": {"runtime": "Python standard library only", "third_party": []},
+        "dependencies": {"runtime": "Python standard library only",
+                          "windows_tools": ["AppContainer Win32 APIs", "icacls.exe"],
+                          "third_party": []},
+        "isolation_runtime": {"mechanism": "Windows AppContainer low-integrity process",
+                              "windows_version": platform.platform(),
+                              "process_creation": "CreateProcessW + PROC_THREAD_ATTRIBUTE_SECURITY_CAPABILITIES",
+                              "filesystem_access": "package-SID read/execute ACL on pinned Python runtime only; temporary ACL removed on runner close",
+                              "capabilities_granted": [], "network_access": False,
+                              "child_handles": ["stdin", "stdout", "stderr"],
+                              "child_environment": ["SystemRoot", "WINDIR", "PATH", "USERPROFILE",
+                                                    "LOCALAPPDATA", "APPDATA", "TEMP", "TMP"]},
         "conformance": {"new_tests": evidence["new_tests_passed"],
+                        "isolation_tests": evidence["isolation_tests_passed"],
                         "d124_static_tests": evidence["d124_static_tests_passed"],
                         "freeze_manifest_pins": evidence["freeze"]["checked_count"]},
         "files": files,

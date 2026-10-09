@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1
 state_id: S20
 state: EXPERIMENT_LOCKED
-status: d127_s20_exit_review_pending_harness_repair
+status: d128_s20_exit_candidate_pending_independent_review
 last_updated: 2026-10-09
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -15,26 +15,31 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 **LAB-002 S20 / EXPERIMENT_LOCKED / Protocol V1 FROZEN. A5 remains S99 archived.**
 
-**Active D127 independent review:** D126's DEV acquisition and reproducibility
-are accepted: fresh tests 165/165, frozen source pins 10/10, local corpus +
-manifests 4/4 matched, per-episode tape hashes 448/448, visible rows 114,688,
-truth 448 records and all 448 evaluator IDs distinct. Gate 2 synthetic data
-content is valid on current evidence; no Code/Fly quality result exists.
+**D128 implementation repair complete; S20 EXIT CANDIDATE pending independent
+review.** A Windows AppContainer runner now launches a fresh, one-core child per
+consumer/episode, exposes one challenged row over IPC at a time, keeps quota and
+truth in the trusted parent, strips inherited environment/handles, and clears
+private consumer storage at episode boundaries. Adversarial tests deny direct,
+extended and traversal reads of the complete future tape and evaluator sidecar;
+the deliberately inheritable sidecar handle is invalid in the child. Resource
+limits remain 100 ms process CPU and 64 MiB peak RSS.
 
-**S20 EXIT IS NOT YET ACCEPTED.** D126's `replay_two` invokes consumers
-in the same Python interpreter, with no evaluator filesystem access boundary
-or fresh contestant child process. An independent scripted consumer could
-read both the complete future tape and evaluator truth-sidecar in all 256
-per-tick callbacks while byte parity still passed. The D125 frozen Gate 1
-requires actual causal/evaluator isolation, not merely separate file paths.
+Gate 1: frozen source pins 10/10; S20 tests 13/13; D128 isolation tests 7/7;
+D124 frozen contract tests 22/22. Inherited regressions 165/165 also pass, for
+172 total with D128. Gate 2 remains the accepted D126 DEVELOPMENT corpus:
+448 episodes, 114,688 rows, 112 positives, 112 paired decoys and 224 background
+negatives. `verify-dev` and independent payload/manifest hashes match exactly.
+No Code/Fly policy or quality result exists.
 
-**Exact next:** ONE bounded D128 S20 isolation/harness repair: fresh-child
-one-row IPC, consumer-inaccessible future/evaluator content, negative
-adversarial access checks and coherent implementation pins, preserving exact
-frozen D124 design and the already-pinned DEV corpus bytes. Then independent
-S20 exit review and SEPARATE owner decision. S30 remains CLOSED;
-no locked data, Code/Fly contestant implementation, social content, FlyWire
-or A5 changes.
+**Exact next:** create and push the coherent D128 checkpoint, then stop for
+independent Rex/GPT review and a separate owner S20 exit decision. S30 remains
+CLOSED; no locked data, Code/Fly implementation, social content, FlyWire or A5
+changes.
+
+D128 evidence:
+- `experiments/LAB-002-social-news-radar/S20_IMPLEMENTATION_REPORT_D128.md`
+- `journal/2026-10-09-d128-s20-isolation-repair.md`
+- `experiments/LAB-002-social-news-radar/manifests/d128-s20-isolation-repair/checkpoint.json`
 
 Active D127 evidence:
 - `experiments/LAB-002-social-news-radar/S20_REVIEW_D127.md`
