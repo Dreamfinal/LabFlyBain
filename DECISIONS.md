@@ -2900,3 +2900,51 @@ No additional S20 patch required.
 Evidence: experiments/LAB-002-social-news-radar/S20_REVIEW_D131.md,
 journal/2026-10-09-d131-rex-d130-s20-exit-review.md, and
 experiments/LAB-002-social-news-radar/manifests/d131-rex-s20-exit-review/checkpoint.json.
+## D-132 — Owner APPROVES LAB-002 S20 exit and transition to S30 DATA_READY (2026-10-10)
+
+After independent D131 ACCEPTED the S20 exit and explicitly reserved a
+separate owner decision before S30, the owner approved ("โอเคอนุมัติ")
+on 2026-10-10 (Asia/Bangkok). This is authorization to close S20 and
+open ONLY S30. No other phase or benchmark was authorized.
+
+**Decision:** Sole active LAB-002 transitions
+**S20/EXPERIMENT_LOCKED -> S30/DATA_READY**. The synthetic experiment
+Protocol V1 remains FROZEN from exact D125/D124 source bytes. The D131
+independent S20 exit receipt (commit
+5ee10b1ab58112937810b6848dbe4c77dd488a26) remains immutable
+historical evidence; D132 adds the owner transition authority.
+
+S20 exit basis: D131 independently accepted D130's R2 historical
+Git-blob pin corrections and R3 clean-checkout Gate1-before-corpus
+repair, verified 173/173 inherited+fresh tests, 10/10 frozen source
+pins, 5/5 implementation pins, 4/4 DEV artifact pins, actual Windows
+AppContainer isolation and exact causal DEV regeneration. D132 freshly
+checked D131 committed-review pins 5/5 and ran verify-dev: 448
+episodes/114688 rows with unchanged observation/truth SHA-256. These
+prove engineering reproducibility and permission to validate data;
+they do NOT establish Fly vs Code advantage.
+
+**S30 scope:** Independently validate frozen DEVELOPMENT data schema,
+provenance, evaluator-only target truth, causal-prefix sufficiency,
+7-family role counts, 112 matched target/decoy pairs, nuisance
+matching, split controls, label/data-leakage guardrails and
+fail-closed behavior. Existing local-only DEV bytes remain pinned;
+no reseeding, regeneration to improve quality, data correction or
+unauthorized access to future locked batches. Workstream B social
+rights remain unresolved independently.
+
+S30 Exit is NOT yet met; S40, S50, S60, S70 and later phases remain
+CLOSED. No Code/Fly contestant implementation or tuning, locked data,
+scientific benchmark, FlyWire source, raw social posts or A5 retune
+occurs in D132. A5 remains S99 archived.
+
+Next action: run S30 QA in a fresh work block from
+`experiments/LAB-002-social-news-radar/S30_DATA_VALIDATION_HANDOFF_D132.md`.
+S30 worker must return versioned evidence and S30 EXIT CANDIDATE or
+S30 BLOCKED. Independent S30 exit review and a separate owner
+S30->S40 decision are required before baseline implementation.
+
+Evidence:
+- `experiments/LAB-002-social-news-radar/manifests/d132-owner-s20-exit-open-s30/checkpoint.json`
+- `journal/2026-10-10-d132-owner-approve-s20-exit-open-s30.md`
+- `experiments/LAB-002-social-news-radar/S30_DATA_VALIDATION_HANDOFF_D132.md`.

@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-132",
+  "date": "2026-10-10",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "repository": "Dreamfinal/LabFlyBain",
+  "base_commit": "5ee10b1ab58112937810b6848dbe4c77dd488a26",
+  "base_origin_main": "5ee10b1ab58112937810b6848dbe4c77dd488a26",
+  "owner_decision": "EXPLICIT_APPROVAL_S20_EXIT_AND_S30_ENTRY",
+  "owner_reply": "โอเคอนุมัติ",
+  "owner_approval_context": "Owner approved in direct reply to D131 independent S20 exit acceptance and the assistant's explicit request to close S20 and open S30.",
+  "previous_independent_review": {
+    "id": "D-131",
+    "commit": "5ee10b1ab58112937810b6848dbe4c77dd488a26",
+    "path": "experiments/LAB-002-social-news-radar/manifests/d131-rex-s20-exit-review/checkpoint.json",
+    "verdict": "ACCEPT_S20_EXIT_GATE_REVIEW",
+    "frozen_protocol_unchanged": true
+  },
+  "state_before": {
+    "id": "S20",
+    "name": "EXPERIMENT_LOCKED",
+    "active_protocol": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1",
+    "protocol_status": "FROZEN"
+  },
+  "state_after": {
+    "id": "S30",
+    "name": "DATA_READY",
+    "active_protocol": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1",
+    "protocol_status": "FROZEN"
+  },
+  "s20_exit_independently_accepted": true,
+  "s20_exit_owner_approved": true,
+  "s20_closed": true,
+  "s30_opened": true,
+  "s30_exit_accepted": false,
+  "s40_opened": false,
+  "a5": "S99 archived unchanged",
+  "verification": {
+    "exact_d131_committed_artifact_pins": "5/5 PASS",
+    "fresh_s20_verify_dev": "PASS",
+    "dev_episodes": 448,
+    "rows_per_episode": 256,
+    "dev_observation_rows": 114688,
+    "role_count_expected": {
+      "positive": 112,
+      "paired_decoy": 112,
+      "background_negative": 224
+    },
+    "visible_observations_sha256": "cd7b02326586494764bbb95b97ead0aaced687c84a94c11f5d1c21e86cd41ab0",
+    "truth_sidecar_sha256": "a4f676a0265dac7bf56d7d66af2f333b2c0c3ab309c6d8df38b5f052378ab70d",
+    "inherited_d131_regression": "173/173 PASS independently reviewed in D131; not rerun in D132 transition-only block",
+    "d125_frozen_protocol": "unchanged",
+    "implementation_source": "unchanged",
+    "dev_corpus": "untouched, local-only",
+    "owner_decision_recorded": "APPROVED",
+    "decisions_append_only": "PASS staged Git bytes preserve entire D131 prefix",
+    "git_diff_check": "PASS staged",
+    "git_origin_sync": "PENDING_POST_PUSH_CONFIRMATION"
+  },
+  "s30_scope": "Independent validation of DEVELOPMENT schema, labels, role/splits, causal prefixes, target/decoy pair nuisance balance, one-column leakage guards and evaluator-only truth; no policy implementation or tuning.",
+  "next_action": "Run one S30 QA/data-validation work block from S30_DATA_VALIDATION_HANDOFF_D132.md; return S30 EXIT CANDIDATE or S30 BLOCKED, then independent review and separate owner decision before S40.",
+  "prohibited_or_not_done": [
+    "Code/Fly policy implementation/calibration/tuning",
+    "Locked dataset or secret generation",
+    "Scientific winner benchmark",
+    "Future holdout access",
+    "Real social raw-content access or archive search",
+    "FlyWire data/connectome dependency",
+    "A5 modification/retuning",
+    "Frozen Protocol V1 modification",
+    "Accepted DEV corpus modification or reseeding",
+    "S40 transition"
+  ],
+  "evidence": {
+    "s30_handoff": "experiments/LAB-002-social-news-radar/S30_DATA_VALIDATION_HANDOFF_D132.md",
+    "journal": "journal/2026-10-10-d132-owner-approve-s20-exit-open-s30.md",
+    "frozen_manifest": "experiments/LAB-002-social-news-radar/manifests/d125-owner-freeze-s20-open/lab002-synthetic-protocol-v1-freeze.json",
+    "independent_exit_review": "experiments/LAB-002-social-news-radar/S20_REVIEW_D131.md"
+  },
+  "unrelated_untracked_preserved_unstaged": [
+    "docs/",
+    "translations/",
+    "third_party/",
+    "journal/2026-10-06-s40-b5-technical-vr-smoke.md",
+    "journal/2026-10-09-s70-r3-owner-partial-vr-ui-english.md"
+  ],
+  "artifact_pins": [
+    {
+      "path": ".gitattributes",
+      "bytes": 7792,
+      "sha256": "63f6475d55e84d2e42da10838ea5e4ab39805e2ae717a0a2425e63047cf51148",
+      "git_blob_sha1": "16c284ce66d2fcf622df8d6a67698ef2f91d202d"
+    },
+    {
+      "path": "DECISIONS.md",
+      "bytes": 272194,
+      "sha256": "808dbf84e1c5cf2bc0a727166f753550c9c085ca3c6d60c1ee9fc015f78bf489",
+      "git_blob_sha1": "a6d1bc669f28358dde89e40bc44d4094b07434ed"
+    },
+    {
+      "path": "LAB_CHARTER.md",
+      "bytes": 14575,
+      "sha256": "eff2dea7fc87541ccc47e0336c1e941da3048fc9c6f76aa92b9ca4ed9a9cf74a",
+      "git_blob_sha1": "f9d11cf7163122ad82d225f1cc29ca69dffd7f3c"
+    },
+    {
+      "path": "ROADMAP.md",
+      "bytes": 25426,
+      "sha256": "29b48c4291c05ab8aa6fc73917bdcc1e8f538b62813d6cdce3d2e50edb992600",
+      "git_blob_sha1": "84aa70e38f0f55a640887e8446c31ddad190c970"
+    },
+    {
+      "path": "STATE_MACHINE.md",
+      "bytes": 36814,
+      "sha256": "b9cf2117237a318010b653773654fa233903725b508c7d35acbf89ecb441a881",
+      "git_blob_sha1": "d5c7e9fd97a631048771776df1d4f09c545adb87"
+    },
+    {
+      "path": "current_state.md",
+      "bytes": 30430,
+      "sha256": "b2a8da68e436a9546bcf733ed89333f659a84a6d54a6bf4f2b51287117aee28c",
+      "git_blob_sha1": "0077a9bb509ec7602f20d6b07b5d2e9f5b58522b"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/S30_DATA_VALIDATION_HANDOFF_D132.md",
+      "bytes": 7105,
+      "sha256": "1fe65ba6b8bcea8d62d03605ad7be2f0104caae1c7f561f724d879d0ef642880",
+      "git_blob_sha1": "70ce0a2e6f22ef12d701a9b8fb90af5f8afce2b5"
+    },
+    {
+      "path": "journal/2026-10-10-d132-owner-approve-s20-exit-open-s30.md",
+      "bytes": 3174,
+      "sha256": "8a6f1412873d8b6ef57be0692da24fe3cdfd5637b6c9c49eb218c4005380ab71",
+      "git_blob_sha1": "2bcdeed0402ddfabacbea448ac5428751821fede"
+    }
+  ],
+  "checkpoint_self_pin": "EXCLUDED_TO_AVOID_RECURSIVE_SHA"
+}

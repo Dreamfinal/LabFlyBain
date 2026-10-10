@@ -106,18 +106,20 @@ activity than an expensive LLM/editor can inspect continuously.
 
 D-107 establishes the desired PRODUCT: a cheap Code/Fly attention/navigation
 controller for real social browsing, with LLM reasoning only after ROUTE.
-**Current first experiment: D-125 owner-approved synthetic Protocol V1 freeze,
-LAB-002 S20 / EXPERIMENT_LOCKED.** D-116 selected original synthetic temporal
-signals and an independent Fly-inspired mechanism; D-124 corrected the last
-S10 design issues and passed independent review. On 2026-10-09 the owner
-explicitly authorized freezing the exact D124 bytes and opening S20.
-S20 implements the frozen generator, shared causal encoder, isolated
-evaluator and harness only; it does not tune or race Code/Fly contestants.
-The S10 design freeze is not a dataset or performance result.
-D-112 retrospective backtest-first and D-115 rights-gate attempts remain
-historical. Real social-data rights are separately unresolved. Synthetic
-findings cannot certify real news/browser quality. See current_state.md,
-D-125 freeze manifest and S20 implementation handoff.
+**Current first experiment: D-132 owner-approved S30 / DATA_READY.**
+D-125 froze the original synthetic Protocol V1 on 2026-10-09; D-126/D-128
+implemented the generator, shared causal encoder, isolated evaluator and
+AppContainer harness; D-130 closed final S20 reproducibility findings.
+Independent D-131 accepted S20 Exit, and on 2026-10-10 the owner
+explicitly authorized transition to S30. S30 checks the frozen
+DEVELOPMENT dataset, labels, provenance, pair balance, causal validity
+and label leakage; no Code/Fly contestant calibration or benchmark
+is permitted until later sequential phases. S30 Exit is NOT yet met.
+D-112 backtest-first and D-115 external rights paths are historical.
+Real social-data processing rights remain a separate unresolved
+Workstream B. Synthetic results cannot certify real news/browser quality.
+See current_state.md, D-125 freeze manifest, D-131 review, D-132
+owner checkpoint and S30 handoff.
 
 North Star:
 

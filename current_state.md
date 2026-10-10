@@ -3,19 +3,48 @@ schema_version: 1
 lab: LabFlyBain
 active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1
-state_id: S20
-state: EXPERIMENT_LOCKED
-status: d131_s20_exit_independently_accepted_owner_s30_decision_pending
-last_updated: 2026-10-09
+state_id: S30
+state: DATA_READY
+status: d132_owner_s20_exit_approved_s30_data_validation_open
+last_updated: 2026-10-10
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 ---
 
 # Current state
 
-**LAB-002 S20 / EXPERIMENT_LOCKED / Protocol V1 FROZEN. A5 remains S99 archived.**
+**LAB-002 S30 / DATA_READY / Protocol V1 FROZEN. A5 remains S99 archived.**
 
-**D131 independently ACCEPTS the S20 EXIT gate after D130; owner transition
+## Active D132 — Owner-approved S20 Exit and S30 entry (2026-10-10)
+
+Owner explicitly approved S20 exit and opening S30 after D131 independent
+S20 acceptance. The sole active canonical experiment has transitioned
+S20 / EXPERIMENT_LOCKED -> **S30 / DATA_READY**. S20 is CLOSED and
+ACCEPTED; **S30 data validation is OPEN, but its exit is NOT YET MET**.
+The exact D125/D124 Protocol V1 remains FROZEN; A5 remains S99 ARCHIVED.
+
+**Exact next:** S30 independent DATA QUALITY/REFERENCE VALIDATION ONLY,
+following `experiments/LAB-002-social-news-radar/S30_DATA_VALIDATION_HANDOFF_D132.md`.
+Independently verify 448-episode DEVELOPMENT wire/schema/hash provenance,
+112 positives and their 112 decoys, 224 negatives, 7-family causal
+witness/deadline truth, pair nuisance matching, split boundaries and
+label/oracle leakage guards. Only existing DEV; no locked corpus/outcomes.
+Do not implement/tune Code/Fly, modify source/seed/data, open social
+raw content or FlyWire, retune A5, or enter S40 prematurely.
+
+**D132 transition evidence:**
+- `experiments/LAB-002-social-news-radar/manifests/d132-owner-s20-exit-open-s30/checkpoint.json`
+- `journal/2026-10-10-d132-owner-approve-s20-exit-open-s30.md`
+- `experiments/LAB-002-social-news-radar/S30_DATA_VALIDATION_HANDOFF_D132.md`
+
+Fresh D132 entry audit: D131 Git review pins 5/5 PASS and `verify-dev`
+448 episodes/114688 rows with unchanged observation/truth SHA. D131 had
+independently accepted S20 with 173/173 conformance and regression tests.
+This D132 transition is documentation/state only; NO new S30 QA run.
+
+## Historical D131 independent S20 Exit acceptance (fulfilled by D132)
+
+**D131 independently ACCEPTED the S20 EXIT gate after D130; owner transition
 decision is still PENDING.** No material S20 blocker remains on current
 reproducibility/isolation evidence. D131 independently validated exact
 D128 historical erratum 10/10, D130 current Git pins 10/10, frozen
@@ -33,10 +62,10 @@ R3: D128 isolation tests create temporary synthetic protected canary files in th
 
 Verification: 173/173 tests pass (the 172-test inherited set plus the D130 EOL pin regression), D125 frozen source pins 10/10, Git-clean implementation pins pass, clean-workspace Gate 1 and post-Gate-1 pinning pass, verify-dev passes, and all four accepted local DEVELOPMENT artifact byte/hash pins match. No S20 production mechanism or frozen protocol changed; the existing corpus remains byte-identical.
 
-**Exact next:** obtain the owner's SEPARATE explicit S20-exit approval
-and authorization to open S30 in a NEW state-transition checkpoint.
-D131 review does not change state. Do not enter S30 automatically,
-create contestants, use locked data or claim real-news quality.
+**Historical D131 next action fulfilled by D132:** the owner approved
+S20 exit / S30 opening. D131 itself was review-only; the current
+state and next action are the active D132 section above. Do not
+confuse historical D131 pending language with S30 authorization.
 
 D131 accepted independent S20 exit evidence:
 - experiments/LAB-002-social-news-radar/S20_REVIEW_D131.md

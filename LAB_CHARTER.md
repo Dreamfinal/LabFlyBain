@@ -19,22 +19,26 @@ result is valid.
 
 ## Active scope after D-093
 
-**Current D-125 amendment (2026-10-09):** LAB-002 is the sole active
-experiment and has an owner-approved **Synthetic Attention Protocol V1**
-frozen from the exact independent-review-accepted D124 Git blob bytes.
-The canonical state is **S20 / EXPERIMENT_LOCKED**. S20 builds only the
-generator, shared causal encoder, evaluator and harness and must qualify
-implementation/runtime/vector/parity/isolation BEFORE generating its
-reproducible development dataset. Code/Fly implementation, selection
-and benchmark remain for later sequential gates. A5 remains S99 archived.
-D-107 browser scout stays the future product; real social-data licensing
-and deletion remain a separate unresolved Workstream B. D-103 no-oracle,
-strong Code, fair evidence and the full lifecycle remain binding.
-Read current_state.md, D125 freeze manifest and S20 handoff.
+**Current D-132 amendment (2026-10-10):** LAB-002 is the sole active
+experiment at **S30 / DATA_READY**, entered by explicit owner approval
+after D-131 independently ACCEPTED S20 Exit. The original owner-approved
+**Synthetic Attention Protocol V1** remains frozen from exact D124
+committed source bytes under D125. S20 completed original synthetic
+generator, encoder, evaluator, verified Windows AppContainer harness,
+and reproducible 448-episode DEVELOPMENT acquisition. S30 now
+validates source/schema/hidden labels/splits, target-decoy nuisance
+balance and causal/no-oracle protections. No Code/Fly implementation,
+selection, tuning or scientific locked benchmark is authorized yet.
+S30 Exit requires independent QA and a separate owner decision.
+A5 remains S99 archived. D-107 browser scout remains the future
+product; rights to real social data remain separate and unresolved.
+D-103 no-oracle, strong Code, fair evidence and lifecycle gates apply.
+Read current_state.md, D125 freeze manifest, D131 accepted review
+and D132 S30 handoff.
 
-The sole active canonical experiment is **LAB-002 — Social News Radar** at
-**S20 — EXPERIMENT_LOCKED**. Protocol V1 is frozen; implementation is not
-yet qualified and no scientific result is claimed.
+The sole active canonical experiment is **LAB-002 — Social News Radar**
+at **S30 — DATA_READY**. Protocol V1 remains frozen; no scientific
+Code/Fly winner result or real-news performance claim exists.
 
 The business role is pre-reasoning attention allocation for social/community
 activity:

@@ -594,3 +594,36 @@ benchmark/winner or locked evaluation, real social raw content, FlyWire,
 A5 retuning or skipping S30-S90. No implementation or dataset was created
 by the D125 freeze checkpoint. S20 exit must independently demonstrate
 a reproducible corpus/schema before transition to S30.
+### D-132 Owner-Approved S20 Exit and LAB-002 S30 DATA_READY entry (2026-10-10)
+
+The sole active LAB-002 experiment completed S20's frozen implementation
+and reproducible DEVELOPMENT data gate. D-131 independently ACCEPTED
+S20 Exit from final D-130 evidence (all 173 relevant tests, exact
+frozen/source/data pins, clean Gate1-before-corpus and genuine
+AppContainer no-oracle isolation).
+
+On 2026-10-10 the owner separately and explicitly approved the
+S20 Exit and authorized S30. This authorizes the sequential canonical
+transition **S20 / EXPERIMENT_LOCKED -> S30 / DATA_READY**; the original
+D125 `LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1` remains FROZEN.
+A5 stays S99 ARCHIVED. Historical D125/D131 pending wording
+does not override this later D132 owner state-transition decision.
+
+S30 is restricted to independent DEVELOPMENT data quality/reference
+validation: canonical schema/provenance/hashes; deterministic
+target/decoy/background role and split membership; assigned-family
+causal first-sufficient prefixes/deadlines; nuisance pair balance,
+label leakage and hidden evaluator isolation. There is no frozen
+locked dataset or unlocked benchmark data to inspect in S30.
+A S30 QA failure blocks S30 exit; do not replace seeds, silently
+edit frozen algorithms or discard inconvenient episodes.
+
+S30 Exit is NOT automatic. Only after data-quality checks pass,
+fresh independent S30 exit review and a separate owner decision
+may the project transition S30 -> S40. Code/Fly contestant
+implementation/tuning and locked comparison are not authorized
+by D132; neither real social content nor FlyWire dependency nor
+A5 retuning is permitted here.
+
+Source: D131 S20_REVIEW_D131.md and D132 owner journal/checkpoint,
+plus S30_DATA_VALIDATION_HANDOFF_D132.md.
