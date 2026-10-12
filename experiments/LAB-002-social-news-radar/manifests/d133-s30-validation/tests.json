@@ -1,0 +1,104 @@
+{
+  "decision_id": "D-133",
+  "overall": "S30 BLOCKED",
+  "required_gates": {
+    "identity_roles_pairs_prefixes": "PASS",
+    "nuisance_and_leakage": "PASS",
+    "provenance_and_hashes": "PASS",
+    "scheduled_missingness_and_coverage_accounting": "FAIL",
+    "split_custody_and_isolation_boundary": "PASS",
+    "wire_schema_and_canonical_bytes": "PASS"
+  },
+  "schema_version": 1,
+  "secondary_full_corpus_crosscheck": {
+    "method": "Standalone D124 recipe key/index reconstruction; no S20 or primary S30 validator imports",
+    "path": "experiments/LAB-002-social-news-radar/manifests/d133-s30-validation/mask-crosscheck.json",
+    "result": "CONFIRMS_S30_MISSINGNESS_BLOCKER",
+    "sorted_mask_to_role_tick_mismatches": 158,
+    "wire_internal_coverage_formula_mismatches": 86,
+    "wire_rows": 114688
+  },
+  "tests": [
+    {
+      "name": "F1 inclusive 240 delta",
+      "status": "PASS"
+    },
+    {
+      "name": "F1 below 240 rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "F2 inclusive threshold",
+      "status": "PASS"
+    },
+    {
+      "name": "F2 below sum rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "F4 inclusive 700 and 300 rise",
+      "status": "PASS"
+    },
+    {
+      "name": "F4 below rise rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "F5 inclusive bounds",
+      "status": "PASS"
+    },
+    {
+      "name": "F5 above upper bound rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "F3 inclusive 32-tick gap",
+      "status": "PASS"
+    },
+    {
+      "name": "F3 below 32-tick gap rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "F6 inclusive five idle ticks and four-tick return",
+      "status": "PASS"
+    },
+    {
+      "name": "F6 over four-tick return rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "F7 inclusive threshold",
+      "status": "PASS"
+    },
+    {
+      "name": "F7 below threshold rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "duplicate JSON key fail closed",
+      "status": "PASS"
+    },
+    {
+      "name": "CRLF fail closed",
+      "status": "PASS"
+    },
+    {
+      "name": "missing final LF fail closed",
+      "status": "PASS"
+    },
+    {
+      "name": "zero scheduled coverage convention",
+      "status": "PASS"
+    },
+    {
+      "name": "coverage mismatch fail closed",
+      "status": "PASS"
+    },
+    {
+      "name": "paired balanced sample returns chance on equal values",
+      "status": "PASS"
+    }
+  ],
+  "unittest_command": "python -m unittest discover -s tests/synthetic_attention_s30 -v"
+}

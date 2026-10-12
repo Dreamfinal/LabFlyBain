@@ -5,17 +5,56 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1
 state_id: S30
 state: DATA_READY
-status: d132_owner_s20_exit_approved_s30_data_validation_open
-last_updated: 2026-10-10
+status: d133_s30_data_validation_blocked
+last_updated: 2026-10-12
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 ---
 
 # Current state
 
-**LAB-002 S30 / DATA_READY / Protocol V1 FROZEN. A5 remains S99 archived.**
+**LAB-002 S30 / DATA_READY / Protocol V1 FROZEN. S30 validation is BLOCKED by per-tick missingness/coverage accounting defects in the pinned DEV corpus. A5 remains S99 archived.**
 
-## Active D132 — Owner-approved S20 Exit and S30 entry (2026-10-10)
+## Active D133 — Independent S30 data validation blocked (2026-10-12)
+
+S30 validation independently recomputed the four canonical corpus file sizes
+and SHA-256 pins, historical D126 generation-source/runtime pins, current D130
+implementation pins, 448 per-episode hashes, all 114,688 wire rows, episode
+identity/order, role counts, assigned-family prefix truth, all 112 pair checks,
+and the 50/50 one-column nuisance leakage audit. These checks passed except
+per-tick missingness/coverage accounting. **S30 EXIT is BLOCKED; the corpus
+remains unchanged.**
+
+The frozen D124 recipe-index mask maps 158 dropped recipe records to ticks that
+do not match `missing_count` in the DEV observation stream. The same 158 rows
+also fail the frozen scheduled/received coverage relation; received group
+counts still match the independently reconstructed schedule. For example,
+presentation ordinal 0, row ordinal 62 / tick 62 has 2 scheduled and 2
+received records, but reports `missing_count=1` and `coverage_milli=500`
+(expected 0 and 1000). At row ordinal 67 / tick 67, 1 of 2 scheduled records
+is masked, but reports `missing_count=0` and coverage 1000 (expected 1 and
+500). The D126 generator code counts `recipes[i].tick` using original recipe
+order after the mask indices were defined over records sorted by opaque key.
+A second standalone D124 mask-to-tick reconstruction, without importing the
+primary checker or S20 code, independently confirmed the same 158 mismatches.
+This is an implementation/data invalidity finding, not a reason to rewrite
+Protocol V1 or repair this corpus in S30.
+
+**Exact next:** preserve the local DEV corpus and frozen source. A separately
+authorized, versioned return through the state machine is required before any
+S20 source correction or replacement corpus; then repeat independent review
+and S30 validation from the corrected evidence. Do not enter S40.
+
+D133 evidence:
+- `experiments/LAB-002-social-news-radar/S30_DATA_VALIDATION_D133.md`
+- `experiments/LAB-002-social-news-radar/manifests/d133-s30-validation/checkpoint.json`
+- `experiments/LAB-002-social-news-radar/manifests/d133-s30-validation/measurements.json`
+- `experiments/LAB-002-social-news-radar/manifests/d133-s30-validation/tests.json`
+- `scripts/lab002_s30_validation.py`
+- `tests/synthetic_attention_s30/test_validation.py`
+- `journal/2026-10-12-d133-s30-data-validation.md`
+
+## Historical D132 — Owner-approved S20 Exit and S30 entry (2026-10-10)
 
 Owner explicitly approved S20 exit and opening S30 after D131 independent
 S20 acceptance. The sole active canonical experiment has transitioned
@@ -23,7 +62,7 @@ S20 / EXPERIMENT_LOCKED -> **S30 / DATA_READY**. S20 is CLOSED and
 ACCEPTED; **S30 data validation is OPEN, but its exit is NOT YET MET**.
 The exact D125/D124 Protocol V1 remains FROZEN; A5 remains S99 ARCHIVED.
 
-**Exact next:** S30 independent DATA QUALITY/REFERENCE VALIDATION ONLY,
+**Historical next action, completed by D133:** S30 independent DATA QUALITY/REFERENCE VALIDATION ONLY,
 following `experiments/LAB-002-social-news-radar/S30_DATA_VALIDATION_HANDOFF_D132.md`.
 Independently verify 448-episode DEVELOPMENT wire/schema/hash provenance,
 112 positives and their 112 decoys, 224 negatives, 7-family causal
@@ -40,7 +79,7 @@ raw content or FlyWire, retune A5, or enter S40 prematurely.
 Fresh D132 entry audit: D131 Git review pins 5/5 PASS and `verify-dev`
 448 episodes/114688 rows with unchanged observation/truth SHA. D131 had
 independently accepted S20 with 173/173 conformance and regression tests.
-This D132 transition is documentation/state only; NO new S30 QA run.
+This D132 transition was documentation/state only; no S30 QA was run in that checkpoint.
 
 ## Historical D131 independent S20 Exit acceptance (fulfilled by D132)
 
@@ -63,9 +102,9 @@ R3: D128 isolation tests create temporary synthetic protected canary files in th
 Verification: 173/173 tests pass (the 172-test inherited set plus the D130 EOL pin regression), D125 frozen source pins 10/10, Git-clean implementation pins pass, clean-workspace Gate 1 and post-Gate-1 pinning pass, verify-dev passes, and all four accepted local DEVELOPMENT artifact byte/hash pins match. No S20 production mechanism or frozen protocol changed; the existing corpus remains byte-identical.
 
 **Historical D131 next action fulfilled by D132:** the owner approved
-S20 exit / S30 opening. D131 itself was review-only; the current
-state and next action are the active D132 section above. Do not
-confuse historical D131 pending language with S30 authorization.
+S20 exit / S30 opening. D131 itself was review-only; D133 above the D132
+transition records the active S30 disposition. Do not confuse historical
+D131 pending language with current lifecycle authority.
 
 D131 accepted independent S20 exit evidence:
 - experiments/LAB-002-social-news-radar/S20_REVIEW_D131.md

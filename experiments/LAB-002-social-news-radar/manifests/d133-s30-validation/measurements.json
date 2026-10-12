@@ -1,0 +1,464 @@
+{
+  "boundary_tests": [
+    {
+      "name": "F1 inclusive 240 delta",
+      "status": "PASS"
+    },
+    {
+      "name": "F1 below 240 rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "F2 inclusive threshold",
+      "status": "PASS"
+    },
+    {
+      "name": "F2 below sum rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "F4 inclusive 700 and 300 rise",
+      "status": "PASS"
+    },
+    {
+      "name": "F4 below rise rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "F5 inclusive bounds",
+      "status": "PASS"
+    },
+    {
+      "name": "F5 above upper bound rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "F3 inclusive 32-tick gap",
+      "status": "PASS"
+    },
+    {
+      "name": "F3 below 32-tick gap rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "F6 inclusive five idle ticks and four-tick return",
+      "status": "PASS"
+    },
+    {
+      "name": "F6 over four-tick return rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "F7 inclusive threshold",
+      "status": "PASS"
+    },
+    {
+      "name": "F7 below threshold rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "duplicate JSON key fail closed",
+      "status": "PASS"
+    },
+    {
+      "name": "CRLF fail closed",
+      "status": "PASS"
+    },
+    {
+      "name": "missing final LF fail closed",
+      "status": "PASS"
+    },
+    {
+      "name": "zero scheduled coverage convention",
+      "status": "PASS"
+    },
+    {
+      "name": "coverage mismatch fail closed",
+      "status": "PASS"
+    },
+    {
+      "name": "paired balanced sample returns chance on equal values",
+      "status": "PASS"
+    }
+  ],
+  "custody": {
+    "appcontainer_evidence_reused": "D128/D130/D131 accepted isolation evidence; no production isolation code changed",
+    "contestant_directory_files": [
+      "manifest.json",
+      "observations.jsonl"
+    ],
+    "current_environment_evaluator_path_hits": 0,
+    "evaluator_auxiliary_files": [
+      {
+        "bytes": 62300,
+        "custody": "evaluator-only directory; no per-episode identity/truth fields",
+        "file": "build-report.json",
+        "sha256": "0988c3ad561afc00f614c5fd4a3fb2cd89aae37606abdf8e131a2c63f4317b28"
+      }
+    ],
+    "evaluator_directory_files": [
+      "build-report.json",
+      "manifest.json",
+      "truth-sidecar.jsonl"
+    ],
+    "locked_batches_predeclared": [
+      "LAB002-D120-LOCKED-A",
+      "LAB002-D120-LOCKED-B"
+    ],
+    "locked_evidence_generated_or_inspected": false,
+    "only_development_present": true
+  },
+  "dataset": {
+    "episodes": 448,
+    "identity_keys_unique": 448,
+    "observation_rows": 114688,
+    "per_family": {
+      "F1": {
+        "background_negative": 32,
+        "paired_decoy": 16,
+        "positive": 16
+      },
+      "F2": {
+        "background_negative": 32,
+        "paired_decoy": 16,
+        "positive": 16
+      },
+      "F3": {
+        "background_negative": 32,
+        "paired_decoy": 16,
+        "positive": 16
+      },
+      "F4": {
+        "background_negative": 32,
+        "paired_decoy": 16,
+        "positive": 16
+      },
+      "F5": {
+        "background_negative": 32,
+        "paired_decoy": 16,
+        "positive": 16
+      },
+      "F6": {
+        "background_negative": 32,
+        "paired_decoy": 16,
+        "positive": 16
+      },
+      "F7": {
+        "background_negative": 32,
+        "paired_decoy": 16,
+        "positive": 16
+      }
+    },
+    "role_counts": {
+      "background_negative": 224,
+      "paired_decoy": 112,
+      "positive": 112
+    },
+    "split_namespace": "DEVELOPMENT",
+    "ticks_per_episode": 256
+  },
+  "decision_id": "D-133",
+  "episodes": {
+    "per_episode_hashes_checked": 448,
+    "presentation_order_sha256": "2ce015b85e540ccb2b9adb0b772829df9c27bb7456178487b8bc9f84b08ab47d",
+    "target_ids_consistent": true,
+    "wire_rows_checked": 114688
+  },
+  "failure_reasons": [
+    {
+      "code": "WIRE_COVERAGE_MISSINGNESS_ACCOUNTING",
+      "coverage_field_mismatches": 158,
+      "examples": [
+        {
+          "coverage_milli": 500,
+          "coverage_milli_expected": 1000,
+          "coverage_mismatch": true,
+          "dropped_records_expected": 0,
+          "missing_count_mismatch": true,
+          "presentation_ordinal": 0,
+          "received_count": 2,
+          "received_count_mismatch": false,
+          "received_records_expected": 2,
+          "reported_missing_count": 1,
+          "row_ordinal": 62,
+          "scheduled_records_expected": 2,
+          "tick": 62
+        },
+        {
+          "coverage_milli": 1000,
+          "coverage_milli_expected": 500,
+          "coverage_mismatch": true,
+          "dropped_records_expected": 1,
+          "missing_count_mismatch": true,
+          "presentation_ordinal": 0,
+          "received_count": 1,
+          "received_count_mismatch": false,
+          "received_records_expected": 1,
+          "reported_missing_count": 0,
+          "row_ordinal": 67,
+          "scheduled_records_expected": 2,
+          "tick": 67
+        },
+        {
+          "coverage_milli": 500,
+          "coverage_milli_expected": 1000,
+          "coverage_mismatch": true,
+          "dropped_records_expected": 0,
+          "missing_count_mismatch": true,
+          "presentation_ordinal": 1,
+          "received_count": 2,
+          "received_count_mismatch": false,
+          "received_records_expected": 2,
+          "reported_missing_count": 1,
+          "row_ordinal": 289,
+          "scheduled_records_expected": 2,
+          "tick": 33
+        },
+        {
+          "coverage_milli": 500,
+          "coverage_milli_expected": 0,
+          "coverage_mismatch": true,
+          "dropped_records_expected": 2,
+          "missing_count_mismatch": true,
+          "presentation_ordinal": 1,
+          "received_count": 0,
+          "received_count_mismatch": false,
+          "received_records_expected": 0,
+          "reported_missing_count": 1,
+          "row_ordinal": 291,
+          "scheduled_records_expected": 2,
+          "tick": 35
+        },
+        {
+          "coverage_milli": 333,
+          "coverage_milli_expected": 1000,
+          "coverage_mismatch": true,
+          "dropped_records_expected": 0,
+          "missing_count_mismatch": true,
+          "presentation_ordinal": 8,
+          "received_count": 3,
+          "received_count_mismatch": false,
+          "received_records_expected": 3,
+          "reported_missing_count": 2,
+          "row_ordinal": 2180,
+          "scheduled_records_expected": 3,
+          "tick": 132
+        },
+        {
+          "coverage_milli": 1000,
+          "coverage_milli_expected": 500,
+          "coverage_mismatch": true,
+          "dropped_records_expected": 1,
+          "missing_count_mismatch": true,
+          "presentation_ordinal": 8,
+          "received_count": 1,
+          "received_count_mismatch": false,
+          "received_records_expected": 1,
+          "reported_missing_count": 0,
+          "row_ordinal": 2181,
+          "scheduled_records_expected": 2,
+          "tick": 133
+        },
+        {
+          "coverage_milli": 1000,
+          "coverage_milli_expected": 500,
+          "coverage_mismatch": true,
+          "dropped_records_expected": 1,
+          "missing_count_mismatch": true,
+          "presentation_ordinal": 8,
+          "received_count": 1,
+          "received_count_mismatch": false,
+          "received_records_expected": 1,
+          "reported_missing_count": 0,
+          "row_ordinal": 2182,
+          "scheduled_records_expected": 2,
+          "tick": 134
+        },
+        {
+          "coverage_milli": 1000,
+          "coverage_milli_expected": 500,
+          "coverage_mismatch": true,
+          "dropped_records_expected": 1,
+          "missing_count_mismatch": true,
+          "presentation_ordinal": 10,
+          "received_count": 1,
+          "received_count_mismatch": false,
+          "received_records_expected": 1,
+          "reported_missing_count": 0,
+          "row_ordinal": 2746,
+          "scheduled_records_expected": 2,
+          "tick": 186
+        },
+        {
+          "coverage_milli": 500,
+          "coverage_milli_expected": 1000,
+          "coverage_mismatch": true,
+          "dropped_records_expected": 0,
+          "missing_count_mismatch": true,
+          "presentation_ordinal": 10,
+          "received_count": 2,
+          "received_count_mismatch": false,
+          "received_records_expected": 2,
+          "reported_missing_count": 1,
+          "row_ordinal": 2749,
+          "scheduled_records_expected": 2,
+          "tick": 189
+        },
+        {
+          "coverage_milli": 666,
+          "coverage_milli_expected": 1000,
+          "coverage_mismatch": true,
+          "dropped_records_expected": 0,
+          "missing_count_mismatch": true,
+          "presentation_ordinal": 12,
+          "received_count": 3,
+          "received_count_mismatch": false,
+          "received_records_expected": 3,
+          "reported_missing_count": 1,
+          "row_ordinal": 3162,
+          "scheduled_records_expected": 3,
+          "tick": 90
+        }
+      ],
+      "mismatch_count": 158,
+      "missing_count_field_mismatches": 158,
+      "received_count_mismatches": 0
+    }
+  ],
+  "file_pins": {
+    "contestant/manifest.json": {
+      "bytes": 59516,
+      "sha256": "92534c18f98ef6368e872e2efee2374b57231ce34342c60a5776afeed2e2d757"
+    },
+    "contestant/observations.jsonl": {
+      "bytes": 24371638,
+      "sha256": "cd7b02326586494764bbb95b97ead0aaced687c84a94c11f5d1c21e86cd41ab0"
+    },
+    "evaluator/manifest.json": {
+      "bytes": 918,
+      "sha256": "90ecce83b5c6c30dc849086a0c5d47fa9f5d4a5448d8b01071ffbb36ee4fc6c6"
+    },
+    "evaluator/truth-sidecar.jsonl": {
+      "bytes": 898894,
+      "sha256": "a4f676a0265dac7bf56d7d66af2f333b2c0c3ab309c6d8df38b5f052378ab70d"
+    }
+  },
+  "limitations": [
+    "No locked data was generated or inspected.",
+    "S30 data/reference quality only; no contestant, policy benchmark, or performance claim.",
+    "Opaque recipe record keys are evaluator-only; the frozen recipe index mask was independently mapped onto role-specific ticks to test per-tick missingness."
+  ],
+  "missingness_by_family": {
+    "F1": {
+      "row_mismatches": 0,
+      "rows_checked": 16384
+    },
+    "F2": {
+      "row_mismatches": 0,
+      "rows_checked": 16384
+    },
+    "F3": {
+      "row_mismatches": 0,
+      "rows_checked": 16384
+    },
+    "F4": {
+      "row_mismatches": 0,
+      "rows_checked": 16384
+    },
+    "F5": {
+      "row_mismatches": 54,
+      "rows_checked": 16384
+    },
+    "F6": {
+      "row_mismatches": 40,
+      "rows_checked": 16384
+    },
+    "F7": {
+      "row_mismatches": 64,
+      "rows_checked": 16384
+    }
+  },
+  "pairs": {
+    "audit_population": "112 target/decoy pairs; 50/50 paired members",
+    "f5_f7_tickwise_multisets_checked": 32,
+    "matched_pairs_checked": 112,
+    "max_column": null,
+    "max_one_column_balanced_accuracy": 0.5,
+    "mismatch_count": 0,
+    "nuisance_numeric_columns": 820,
+    "threshold": 0.55
+  },
+  "phase": "S30 / DATA_READY",
+  "protocol_id": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1",
+  "provenance": {
+    "current_generator_sha256": "ad666b5444bc860c940578e8e6a3e9e3e8176a41932319607dfcb2f38771295e",
+    "frozen_source_commit": "badde387b315dae7c9f3fed7f7829582e21cb2b6",
+    "frozen_source_pin_count": 10,
+    "generation_implementation_pin_commit": "05c871600132df126395210d3a0f57a9a19ffb7a",
+    "generation_implementation_pin_sha256": "852df67b8b9f3713af7524bff0082877519795e16196cc182f6226848bf95508",
+    "generation_runtime_pin_matches": true,
+    "generator_sha256": "559a7e2dff4dc952882337c8f16f0ab8d9cc8368f9a04e1de9045c6de54cf683",
+    "implementation_pin_count": 5,
+    "implementation_pins_sha256": "ea358ebaf7a353016b60d31eb9147576f7f0d8fdf679bf47857fd7cf1cf0a858",
+    "runtime": {
+      "executable": "C:\\Users\\Topkisser\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+      "implementation": "CPython",
+      "platform": "Windows-11-10.0.26200-SP0",
+      "version": "3.14.4"
+    },
+    "runtime_pin_matches": true,
+    "third_party_dependency_count": 0
+  },
+  "reference": {
+    "deadline_rule": "inclusive; frozen family-specific deadline",
+    "negative_assigned_family_zero_witnesses": 336,
+    "per_family": {
+      "F1": {
+        "deadline_consistency_checked": 16,
+        "negative_zero_witness_checked": 48,
+        "positive_checked": 16
+      },
+      "F2": {
+        "deadline_consistency_checked": 16,
+        "negative_zero_witness_checked": 48,
+        "positive_checked": 16
+      },
+      "F3": {
+        "deadline_consistency_checked": 16,
+        "negative_zero_witness_checked": 48,
+        "positive_checked": 16
+      },
+      "F4": {
+        "deadline_consistency_checked": 16,
+        "negative_zero_witness_checked": 48,
+        "positive_checked": 16
+      },
+      "F5": {
+        "deadline_consistency_checked": 16,
+        "negative_zero_witness_checked": 48,
+        "positive_checked": 16
+      },
+      "F6": {
+        "deadline_consistency_checked": 16,
+        "negative_zero_witness_checked": 48,
+        "positive_checked": 16
+      },
+      "F7": {
+        "deadline_consistency_checked": 16,
+        "negative_zero_witness_checked": 48,
+        "positive_checked": 16
+      }
+    },
+    "positive_prefixes_checked": 112
+  },
+  "schema_version": 1,
+  "secondary_mask_crosscheck": {
+    "method": "Standalone D124 recipe key/index reconstruction; no S20 or primary S30 validator imports",
+    "path": "experiments/LAB-002-social-news-radar/manifests/d133-s30-validation/mask-crosscheck.json",
+    "result": "CONFIRMS_S30_MISSINGNESS_BLOCKER",
+    "rows_checked": 114688,
+    "sorted_mask_to_role_tick_mismatches": 158,
+    "wire_internal_coverage_formula_mismatches": 86
+  },
+  "verdict": "S30 BLOCKED"
+}

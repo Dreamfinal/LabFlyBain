@@ -1,0 +1,96 @@
+{
+  "corpus_modified": false,
+  "decision_id": "D-133",
+  "examples": [
+    {
+      "mask_derived_missing_count": 0,
+      "presentation_ordinal": 0,
+      "row_ordinal": 62,
+      "tick": 62,
+      "wire_missing_count": 1
+    },
+    {
+      "mask_derived_missing_count": 1,
+      "presentation_ordinal": 0,
+      "row_ordinal": 67,
+      "tick": 67,
+      "wire_missing_count": 0
+    },
+    {
+      "mask_derived_missing_count": 0,
+      "presentation_ordinal": 1,
+      "row_ordinal": 289,
+      "tick": 33,
+      "wire_missing_count": 1
+    },
+    {
+      "mask_derived_missing_count": 2,
+      "presentation_ordinal": 1,
+      "row_ordinal": 291,
+      "tick": 35,
+      "wire_missing_count": 1
+    },
+    {
+      "mask_derived_missing_count": 0,
+      "presentation_ordinal": 8,
+      "row_ordinal": 2180,
+      "tick": 132,
+      "wire_missing_count": 2
+    },
+    {
+      "mask_derived_missing_count": 1,
+      "presentation_ordinal": 8,
+      "row_ordinal": 2181,
+      "tick": 133,
+      "wire_missing_count": 0
+    },
+    {
+      "mask_derived_missing_count": 1,
+      "presentation_ordinal": 8,
+      "row_ordinal": 2182,
+      "tick": 134,
+      "wire_missing_count": 0
+    },
+    {
+      "mask_derived_missing_count": 1,
+      "presentation_ordinal": 10,
+      "row_ordinal": 2746,
+      "tick": 186,
+      "wire_missing_count": 0
+    },
+    {
+      "mask_derived_missing_count": 0,
+      "presentation_ordinal": 10,
+      "row_ordinal": 2749,
+      "tick": 189,
+      "wire_missing_count": 1
+    },
+    {
+      "mask_derived_missing_count": 0,
+      "presentation_ordinal": 12,
+      "row_ordinal": 3162,
+      "tick": 90,
+      "wire_missing_count": 1
+    }
+  ],
+  "input_sha256": {
+    "observations.jsonl": "cd7b02326586494764bbb95b97ead0aaced687c84a94c11f5d1c21e86cd41ab0",
+    "truth-sidecar.jsonl": "a4f676a0265dac7bf56d7d66af2f333b2c0c3ab309c6d8df38b5f052378ab70d"
+  },
+  "method": "Standalone D124 recipe key/index reconstruction; no S20 or primary S30 validator imports",
+  "mismatches_by_family": {
+    "F1": 0,
+    "F2": 0,
+    "F3": 0,
+    "F4": 0,
+    "F5": 54,
+    "F6": 40,
+    "F7": 64
+  },
+  "schema_version": 1,
+  "sidecar_records": 448,
+  "sorted_mask_to_role_tick_mismatches": 158,
+  "verdict": "CONFIRMS_S30_MISSINGNESS_BLOCKER",
+  "wire_internal_coverage_formula_mismatches": 86,
+  "wire_rows": 114688
+}

@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-133",
+  "date": "2026-10-12",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "repository": "Dreamfinal/LabFlyBain",
+  "base_commit": "11f64f1c5b411835ff07c538c58c0eccca50b6d7",
+  "base_origin_main": "11f64f1c5b411835ff07c538c58c0eccca50b6d7",
+  "phase": {
+    "before": "S30 / DATA_READY",
+    "after": "S30 / DATA_READY",
+    "exit_status": "BLOCKED",
+    "s30_exit_accepted": false,
+    "s40_opened": false,
+    "protocol_id": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1",
+    "protocol_status": "FROZEN",
+    "a5": "S99 archived unchanged"
+  },
+  "verdict": "S30_BLOCKED_PER_TICK_MISSINGNESS_COVERAGE_ACCOUNTING",
+  "canonical_file_pins": [
+    {
+      "path": "data/processed/lab002_s20_dev/contestant/observations.jsonl",
+      "bytes": 24371638,
+      "sha256": "cd7b02326586494764bbb95b97ead0aaced687c84a94c11f5d1c21e86cd41ab0"
+    },
+    {
+      "path": "data/processed/lab002_s20_dev/contestant/manifest.json",
+      "bytes": 59516,
+      "sha256": "92534c18f98ef6368e872e2efee2374b57231ce34342c60a5776afeed2e2d757"
+    },
+    {
+      "path": "data/processed/lab002_s20_dev/evaluator/truth-sidecar.jsonl",
+      "bytes": 898894,
+      "sha256": "a4f676a0265dac7bf56d7d66af2f333b2c0c3ab309c6d8df38b5f052378ab70d"
+    },
+    {
+      "path": "data/processed/lab002_s20_dev/evaluator/manifest.json",
+      "bytes": 918,
+      "sha256": "90ecce83b5c6c30dc849086a0c5d47fa9f5d4a5448d8b01071ffbb36ee4fc6c6"
+    }
+  ],
+  "validation": {
+    "method": "Independent stdlib parser/reference audit; does not import S20 generator, encoder, or evaluator",
+    "canonical_files_verified": "4/4 exact sizes and SHA-256",
+    "d125_frozen_source_git_blob_pins": "10/10 PASS",
+    "d126_generation_time_pin_file_sha256": "852df67b8b9f3713af7524bff0082877519795e16196cc182f6226848bf95508",
+    "d126_generation_source_pins": "3/3 PASS",
+    "d130_current_implementation_pins": "5/5 PASS",
+    "generation_runtime": "CPython 3.14.4; Windows-11-10.0.26200-SP0; exact pinned executable",
+    "episodes": 448,
+    "ticks_per_episode": 256,
+    "observation_rows": 114688,
+    "per_episode_hashes": "448/448 PASS",
+    "identity_and_presentation_order": "448/448 unique and address-consistent",
+    "role_counts": {
+      "positive": 112,
+      "paired_decoy": 112,
+      "background_negative": 224
+    },
+    "role_counts_per_family": {
+      "positive": 16,
+      "paired_decoy": 16,
+      "background_negative": 32
+    },
+    "prefix_and_deadline": {
+      "positive_earliest_prefixes": "112/112 PASS",
+      "negative_zero_assigned_family_witnesses": "336/336 PASS"
+    },
+    "pairs": {
+      "nuisance_pairs": "112/112 PASS",
+      "pair_mismatches": 0,
+      "f5_f7_tickwise_count_and_sorted_intensity_pairs": "32/32 PASS",
+      "one_column_nuisance_numeric_scalars": 820,
+      "audit_population": "112 matched pairs, 50/50 target/decoy",
+      "max_balanced_accuracy": 0.5,
+      "threshold": 0.55
+    },
+    "missingness_coverage": {
+      "mismatching_rows": 158,
+      "missing_count_field_mismatches": 158,
+      "coverage_field_mismatches": 158,
+      "received_count_mismatches": 0,
+      "per_family_rows": {
+        "F1": 0,
+        "F2": 0,
+        "F3": 0,
+        "F4": 0,
+        "F5": 54,
+        "F6": 40,
+        "F7": 64
+      },
+      "first_counterexample": {
+        "presentation_ordinal": 0,
+        "row_ordinal": 62,
+        "tick": 62,
+        "scheduled": 2,
+        "expected_dropped": 0,
+        "received": 2,
+        "reported_missing_count": 1,
+        "reported_coverage_milli": 500,
+        "expected_coverage_milli": 1000
+      },
+      "second_counterexample": {
+        "row_ordinal": 67,
+        "tick": 67,
+        "scheduled": 2,
+        "expected_dropped": 1,
+        "received": 1,
+        "reported_missing_count": 0,
+        "reported_coverage_milli": 1000,
+        "expected_coverage_milli": 500
+      },
+      "cause": "D126 generator maps sorted-key drop-mask indices through original recipes order when assigning per-tick missing_count"
+    },
+    "split_custody": {
+      "development_only_present": true,
+      "locked_batches_declared": [
+        "LAB002-D120-LOCKED-A",
+        "LAB002-D120-LOCKED-B"
+      ],
+      "locked_data_generated_or_inspected": false,
+      "contestant_directory_contains_only_manifest_and_observations": true,
+      "current_environment_evaluator_path_hits": 0,
+      "appcontainer_evidence_reused": "D128/D130/D131"
+    },
+    "boundary_fail_closed_vectors": "20/20 PASS",
+    "standalone_unittest": "6/6 PASS",
+    "secondary_mask_crosscheck": {
+      "method": "Standalone D124 address/recipe reconstruction; no primary checker or S20 imports",
+      "result": "CONFIRMS_S30_MISSINGNESS_BLOCKER",
+      "rows_checked": 114688,
+      "sorted_mask_to_role_tick_mismatches": 158,
+      "wire_internal_coverage_formula_mismatches": 86
+    }
+  },
+  "failure_reason": {
+    "code": "WIRE_COVERAGE_MISSINGNESS_ACCOUNTING",
+    "protocol_rule": "missing_count is scheduled minus received; coverage_milli is 1000 for zero scheduled, otherwise floor(1000*received/scheduled)",
+    "impact": "DEVELOPMENT data/reference invalid for S30 certification",
+    "frozen_protocol_modified": false,
+    "corpus_modified_or_reseeded": false
+  },
+  "next_action": "Keep S30 blocked and preserve the corpus. A separately authorized, versioned state-machine return is required before S20 source correction or replacement data; then repeat independent implementation review and S30 validation.",
+  "decisions_append_only": "No entry; no new owner decision was made.",
+  "prohibited_or_not_done": [
+    "No Code/Fly policy implementation or calibration",
+    "No benchmark or winner comparison",
+    "No locked secret or episode generation, holdout inspection, or future-data access",
+    "No social raw content, Bluesky acquisition, archive search, or FlyWire dependency",
+    "No A5 retuning",
+    "No Protocol V1, schema, generator, or evaluator changes",
+    "No accepted corpus repair, replacement, or reseed",
+    "No S30-to-S40 transition"
+  ],
+  "evidence": {
+    "report": "experiments/LAB-002-social-news-radar/S30_DATA_VALIDATION_D133.md",
+    "measurements": "experiments/LAB-002-social-news-radar/manifests/d133-s30-validation/measurements.json",
+    "tests": "experiments/LAB-002-social-news-radar/manifests/d133-s30-validation/tests.json",
+    "mask_crosscheck": "experiments/LAB-002-social-news-radar/manifests/d133-s30-validation/mask-crosscheck.json",
+    "validator": "scripts/lab002_s30_validation.py",
+    "secondary_validator": "scripts/lab002_s30_mask_crosscheck.py",
+    "validator_tests": "tests/synthetic_attention_s30/test_validation.py",
+    "journal": "journal/2026-10-12-d133-s30-data-validation.md"
+  },
+  "unrelated_untracked_preserved_unstaged": [
+    "docs/",
+    "third_party/",
+    "translations/",
+    "journal/2026-10-06-s40-b5-technical-vr-smoke.md",
+    "journal/2026-10-09-s70-r3-owner-partial-vr-ui-english.md"
+  ],
+  "artifact_pins": [
+    {
+      "path": "current_state.md",
+      "bytes": 32950,
+      "sha256": "b38f3472c426566252bbd347729a1c0f07ee372b66f3fa2f2fb0366bb8978f0c",
+      "git_blob_sha1": "793f8c4b1de5702b2d23ac6dc793b68197e35e47"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/S30_DATA_VALIDATION_D133.md",
+      "bytes": 7925,
+      "sha256": "d9eca7e528316872acda4c84882a4251429f2bbd918b87ef57ef83f34035782e",
+      "git_blob_sha1": "89bf3ad60f83e48218ecf323e67a0f67d6fc9a10"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/manifests/d133-s30-validation/measurements.json",
+      "bytes": 14264,
+      "sha256": "cffa36bc54a5d62daa8e7b4d0e61a6f76f5c16588a60b1791011dc16e37fda43",
+      "git_blob_sha1": "342e00f85a22865454ccbfed664da24d84ca7034"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/manifests/d133-s30-validation/tests.json",
+      "bytes": 2663,
+      "sha256": "1f0cb212b325fb70a74193924c3253907a2977dcce1abdfeb97304c34d76c7e3",
+      "git_blob_sha1": "b11e1b972a553968d2f92bd3711bb0f33965d7dc"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/manifests/d133-s30-validation/mask-crosscheck.json",
+      "bytes": 2436,
+      "sha256": "8b1c5cc5adbc3800a198a0b5970d78b55543b759cf80af4a635efcef94acf191",
+      "git_blob_sha1": "80c8f463dde48382054ad93b276a08580f3d77f0"
+    },
+    {
+      "path": "journal/2026-10-12-d133-s30-data-validation.md",
+      "bytes": 5683,
+      "sha256": "86a3d4364cc4fbb4540409898ea7dcb2d9cc8c2fa8e826b0ebab21636ae510cd",
+      "git_blob_sha1": "13989db8bf76b66dc17b8a5d96fa5fc835fe6f26"
+    },
+    {
+      "path": "scripts/lab002_s30_validation.py",
+      "bytes": 51003,
+      "sha256": "b0f18f6ac28d4c1f21da35f83b4a0368f82f0fb100bcd6300d4299e90340dd28",
+      "git_blob_sha1": "bd67b3a291103a0dc18dbea99049d34678a143da"
+    },
+    {
+      "path": "scripts/lab002_s30_mask_crosscheck.py",
+      "bytes": 5734,
+      "sha256": "0a1115978da2ce1649f58889bedf70776667b5f07e4d8577e1bdf12b836bd0c6",
+      "git_blob_sha1": "cbc13b1a641b4e7b55b747d690f8051a1521985c"
+    },
+    {
+      "path": "tests/synthetic_attention_s30/test_validation.py",
+      "bytes": 2391,
+      "sha256": "1396f5c7e2769b30fe2593f62044afb2ef185b586d90bbb23dbabc72490fa8da",
+      "git_blob_sha1": "bb2f8a23a59fb01b27eab4c0cd571b4790fc4253"
+    }
+  ],
+  "checkpoint_self_pin": "EXCLUDED_TO_AVOID_RECURSIVE_SHA"
+}
