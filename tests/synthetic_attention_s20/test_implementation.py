@@ -146,6 +146,50 @@ class S20ImplementationTests(unittest.TestCase):
         rows = s20.decode_tape(target.tape)
         self.assertEqual(s20._witness(rows, 5, target.sidecar["candidate_group"]), witness)
 
+    def test_missingness_maps_sorted_opaque_mask_positions_to_ticks(self):
+        for family in range(7):
+            for episode_index in range(32):
+                episode = s20.generate_episode(
+                    s20.DEV_MASTER, "DEVELOPMENT", family, episode_index
+                )
+                slot = episode_index if episode_index < 16 else episode_index - 16
+                group = episode.sidecar["candidate_group"]
+                start = episode.sidecar["start_tick"]
+                raw = s20._family_recipe(
+                    family, group, start, s20.DEV_MASTER, slot,
+                    decoy=(episode_index >= 16),
+                )
+                keys = [
+                    f"{s20.addressed(s20.DEV_MASTER, family, slot, 3, k):016x}"
+                    for k in range(len(raw))
+                ]
+                recipes = [
+                    s20.Record(tick, grp, intensity, keys[i], i)
+                    for i, (tick, grp, intensity) in enumerate(raw)
+                ]
+                sorted_recipes = sorted(recipes, key=lambda record: record.key)
+                expected_missing = [0] * 256
+                for index in episode.sidecar["dropped_recipe_indices"]:
+                    expected_missing[sorted_recipes[index].tick] += 1
+
+                rows = s20.decode_tape(episode.tape)
+                self.assertEqual(
+                    [row["missing_count"] for row in rows],
+                    expected_missing,
+                    (family, episode_index),
+                )
+                for tick, row in enumerate(rows):
+                    received = sum(row["group_count"])
+                    scheduled = received + expected_missing[tick]
+                    expected_coverage = (
+                        1000 if scheduled == 0 else (1000 * received) // scheduled
+                    )
+                    self.assertEqual(
+                        row["coverage_milli"],
+                        expected_coverage,
+                        (family, episode_index, tick),
+                    )
+
     def test_route_actions_are_scored_through_episode_local_eight_token_ledgers(self):
         trace = self.vectors["metric_action_trace"]["scored_population_example"]
         total = {key: 0 for key in ("requested", "delivered", "denied", "on_time_delivered_targets",

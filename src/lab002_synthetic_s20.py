@@ -360,24 +360,25 @@ def _build_episode(master: int, split: str, family: int, episode_index: int,
         # Capacity and opaque-key uniqueness apply to the scheduled tape before
         # masking; dropped records do not make an over-capacity schedule valid.
         _make_rows(events)
+        recipes_by_opaque_key = sorted(recipes, key=lambda e: e.key)
         if role == "positive":
             # Pair decoy uses same shared key namespace (recipe slot), with its own schedule.
             decoy_raw = _family_recipe(family, g, start, master, slot, decoy=True)
             decoy = [Record(t, gr, val, recipe_keys[i], i) for i, (t, gr, val) in enumerate(decoy_raw)]
             dropped_indices = _drop_mask(family, recipes, decoy, g, master, slot)
             drop_set = set(dropped_indices)
-            events = [e for i, e in enumerate(sorted(recipes, key=lambda e:e.key)) if i not in drop_set] + background
+            events = [e for i, e in enumerate(recipes_by_opaque_key) if i not in drop_set] + background
         elif role == "paired_decoy":
             # Decoy receives the same mask determined from its pair's target schedule.
             target_raw = _family_recipe(family, g, start, master, slot, decoy=False)
             target = [Record(t, gr, val, recipe_keys[i], i) for i, (t, gr, val) in enumerate(target_raw)]
             dropped_indices = _drop_mask(family, target, recipes, g, master, slot)
             drop_set = set(dropped_indices)
-            events = [e for i, e in enumerate(sorted(recipes, key=lambda e:e.key)) if i not in drop_set] + background
+            events = [e for i, e in enumerate(recipes_by_opaque_key) if i not in drop_set] + background
         rows = list(_make_rows(events))
         scheduled_by_tick = [sum(e.tick == t for e in recipes) + sum(e.tick == t for e in background)
                              for t in range(256)]
-        dropped_by_tick = [sum(recipes[i].tick == t for i in dropped_indices) for t in range(256)]
+        dropped_by_tick = [sum(recipes_by_opaque_key[i].tick == t for i in dropped_indices) for t in range(256)]
         received_by_tick = [scheduled_by_tick[t]-dropped_by_tick[t] for t in range(256)]
         for t in range(256):
             rows[t]["missing_count"] = dropped_by_tick[t]
