@@ -3,19 +3,32 @@ schema_version: 1
 lab: LabFlyBain
 active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1
-state_id: S30
-state: DATA_READY
-status: d133_s30_data_validation_blocked
-last_updated: 2026-10-12
+state_id: S20
+state: EXPERIMENT_LOCKED
+status: d134_owner_return_for_d133_missingness_repair
+last_updated: 2026-10-13
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 ---
 
 # Current state
 
-**LAB-002 S30 / DATA_READY / Protocol V1 FROZEN. S30 validation is BLOCKED by per-tick missingness/coverage accounting defects in the pinned DEV corpus. A5 remains S99 archived.**
+**LAB-002 S20 / EXPERIMENT_LOCKED / Protocol V1 FROZEN. D134 owner-authorized return from blocked S30 is open solely to repair the D133 missingness/coverage implementation defect and build replacement DEVELOPMENT evidence. A5 remains S99 archived.**
 
-## Active D133 — Independent S30 data validation blocked (2026-10-12)
+## Active D134 — Owner-authorized return S30 -> S20 for D133 repair (2026-10-13)
+
+The owner explicitly approved the previously proposed return from S30 to S20 after D133 independently blocked S30 on 158 per-tick missingness/coverage mismatches. This is a bounded implementation/data-replacement authorization, not a protocol rewrite or permission to open S40.
+
+Protocol V1, the D124 normative bytes, master seed, split rules, role counts, AppContainer isolation design, and all later-stage restrictions remain frozen. The invalid D126 DEVELOPMENT corpus must be preserved as historical D133 evidence before any canonical replacement. S20 may now correct only the sorted opaque-key mask-position-to-tick mapping, refresh implementation pins after Gate 1, generate a deterministic replacement DEVELOPMENT corpus under the unchanged frozen address/seed rules, and return fresh S20 evidence for independent review.
+
+**Exact next:** integrate the already isolated candidate fix only after this D134 transition checkpoint is committed; run S20 Gate 1, refresh implementation pins, preserve the D126 corpus, generate and verify a replacement DEV corpus, and stop for independent S20 exit review. S30 and S40 remain closed until separately authorized.
+
+D134 evidence:
+- `experiments/LAB-002-social-news-radar/manifests/d134-owner-return-s20-d133-repair/checkpoint.json`
+- `experiments/LAB-002-social-news-radar/S20_MISSINGNESS_CORRECTION_HANDOFF_D134.md`
+- `journal/2026-10-13-d134-owner-return-s20-d133-repair.md`
+
+## Historical D133 — Independent S30 data validation blocked (2026-10-12)
 
 S30 validation independently recomputed the four canonical corpus file sizes
 and SHA-256 pins, historical D126 generation-source/runtime pins, current D130
@@ -40,10 +53,10 @@ primary checker or S20 code, independently confirmed the same 158 mismatches.
 This is an implementation/data invalidity finding, not a reason to rewrite
 Protocol V1 or repair this corpus in S30.
 
-**Exact next:** preserve the local DEV corpus and frozen source. A separately
-authorized, versioned return through the state machine is required before any
-S20 source correction or replacement corpus; then repeat independent review
-and S30 validation from the corrected evidence. Do not enter S40.
+**Historical exact next, fulfilled by D134:** preserve the local DEV corpus and
+frozen source until a separately authorized, versioned return through the state
+machine. D134 records that owner-authorized return; the D133 corpus remains
+historical invalid evidence and S40 remains closed.
 
 D133 evidence:
 - `experiments/LAB-002-social-news-radar/S30_DATA_VALIDATION_D133.md`

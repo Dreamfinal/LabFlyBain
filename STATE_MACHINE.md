@@ -627,3 +627,27 @@ A5 retuning is permitted here.
 
 Source: D131 S20_REVIEW_D131.md and D132 owner journal/checkpoint,
 plus S30_DATA_VALIDATION_HANDOFF_D132.md.
+
+### D-134 Owner-Authorized Return from Blocked S30 to S20 (2026-10-13)
+
+D-133 independently blocked LAB-002 S30 after proving 158 per-tick
+missingness/coverage mismatches in the D126 DEVELOPMENT corpus. The
+frozen drop mask addresses recipe records after opaque-key sorting, while
+the D126 generator's per-tick accounting dereferences those positions
+through original recipe order.
+
+On 2026-10-13 the owner explicitly approved the proposed bounded return.
+Canonical LAB-002 therefore transitions **S30 / DATA_READY -> S20 /
+EXPERIMENT_LOCKED** solely to correct this implementation/data defect.
+The D125/D124 Protocol V1 normative bytes, DEV seed/address/split rules,
+role counts and isolation requirements remain frozen.
+
+S20 may correct the mapping, refresh implementation pins after Gate 1,
+preserve the invalid D126 corpus as historical evidence, and generate a
+deterministic replacement DEVELOPMENT corpus. No Code/Fly policy work,
+locked generation, benchmark, real social content, FlyWire or A5 change
+is authorized. S30 and S40 are closed. Fresh S20 evidence must receive
+independent exit review and a separate owner decision before S30 reopens.
+
+Source: D133 validation plus D134 journal/checkpoint and
+S20_MISSINGNESS_CORRECTION_HANDOFF_D134.md.

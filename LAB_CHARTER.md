@@ -19,25 +19,23 @@ result is valid.
 
 ## Active scope after D-093
 
-**Current D-132 amendment (2026-10-10):** LAB-002 is the sole active
-experiment at **S30 / DATA_READY**, entered by explicit owner approval
-after D-131 independently ACCEPTED S20 Exit. The original owner-approved
-**Synthetic Attention Protocol V1** remains frozen from exact D124
-committed source bytes under D125. S20 completed original synthetic
-generator, encoder, evaluator, verified Windows AppContainer harness,
-and reproducible 448-episode DEVELOPMENT acquisition. S30 now
-validates source/schema/hidden labels/splits, target-decoy nuisance
-balance and causal/no-oracle protections. No Code/Fly implementation,
-selection, tuning or scientific locked benchmark is authorized yet.
-S30 Exit requires independent QA and a separate owner decision.
-A5 remains S99 archived. D-107 browser scout remains the future
-product; rights to real social data remain separate and unresolved.
-D-103 no-oracle, strong Code, fair evidence and lifecycle gates apply.
-Read current_state.md, D125 freeze manifest, D131 accepted review
-and D132 S30 handoff.
+**Current D-134 amendment (2026-10-13):** LAB-002 is the sole active
+experiment at **S20 / EXPERIMENT_LOCKED** after the owner explicitly
+authorized a bounded return from blocked S30. D-133 independently found
+158 per-tick missingness/coverage mismatches in the D126 DEVELOPMENT
+corpus: drop-mask positions are defined over opaque-key-sorted recipe
+records but the implementation counted their ticks through original
+recipe order. The original owner-approved **Synthetic Attention Protocol
+V1** remains frozen from exact D124 committed source bytes under D125.
+S20 may correct only this implementation/data defect, refresh pins, and
+create deterministic replacement DEVELOPMENT evidence under unchanged
+seed/split/protocol rules. No Code/Fly implementation, selection, tuning,
+locked generation, scientific benchmark, real social data or FlyWire work
+is authorized. Fresh independent S20 exit review and a separate owner
+decision are required before S30 can reopen. A5 remains S99 archived.
 
 The sole active canonical experiment is **LAB-002 — Social News Radar**
-at **S30 — DATA_READY**. Protocol V1 remains frozen; no scientific
+at **S20 — EXPERIMENT_LOCKED**. Protocol V1 remains frozen; no scientific
 Code/Fly winner result or real-news performance claim exists.
 
 The business role is pre-reasoning attention allocation for social/community

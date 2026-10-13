@@ -2948,3 +2948,31 @@ Evidence:
 - `experiments/LAB-002-social-news-radar/manifests/d132-owner-s20-exit-open-s30/checkpoint.json`
 - `journal/2026-10-10-d132-owner-approve-s20-exit-open-s30.md`
 - `experiments/LAB-002-social-news-radar/S30_DATA_VALIDATION_HANDOFF_D132.md`.
+
+## D-134 — Owner authorizes bounded S30 -> S20 return for D133 repair (2026-10-13)
+
+D133 independently blocked S30 because the pinned D126 DEVELOPMENT
+corpus has 158 per-tick `missing_count` and `coverage_milli`
+mismatches. The frozen mask indices refer to recipe records sorted by
+opaque key, but D126 computes dropped ticks through original recipe order.
+
+After this defect and the required lifecycle return were explained, the
+owner explicitly replied `อนุมัติ`. **Decision:** canonical LAB-002
+returns **S30 / DATA_READY -> S20 / EXPERIMENT_LOCKED** for one bounded
+repair path. Protocol V1 remains frozen; D124 normative bytes, DEV seed,
+split/address rules, role counts and AppContainer isolation requirements
+are unchanged.
+
+Authorized S20 work: correct only the mask-position-to-tick mapping, add
+regression coverage, pass Gate 1, refresh implementation pins, preserve
+the invalid D126 corpus as historical D133 evidence, and generate/verify
+a deterministic replacement DEVELOPMENT corpus under the unchanged
+frozen rules.
+
+No S40, Code/Fly policy implementation/tuning, locked generation,
+benchmark, real social content, FlyWire or A5 work is authorized.
+After corrected S20 evidence is complete, stop for fresh independent S20
+exit review and another owner decision before reopening S30.
+
+Evidence: D133 validation; D134 journal/checkpoint; and
+S20_MISSINGNESS_CORRECTION_HANDOFF_D134.md.

@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-134",
+  "date": "2026-10-13",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "repository": "Dreamfinal/LabFlyBain",
+  "base_commit": "8fb64258238fb345308785686bb0614462943d21",
+  "base_origin_main": "8fb64258238fb345308785686bb0614462943d21",
+  "owner_decision": "EXPLICIT_APPROVAL_RETURN_S30_TO_S20_FOR_D133_REPAIR",
+  "owner_reply": "อนุมัติ",
+  "owner_approval_context": "Owner approved immediately after the assistant explained the D133 bug in ELI5 form and asked to authorize the S30->S20 return for repair.",
+  "state_before": {
+    "id": "S30",
+    "name": "DATA_READY",
+    "status": "d133_s30_data_validation_blocked"
+  },
+  "state_after": {
+    "id": "S20",
+    "name": "EXPERIMENT_LOCKED",
+    "status": "d134_owner_return_for_d133_missingness_repair"
+  },
+  "active_protocol": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1",
+  "protocol_status": "FROZEN",
+  "d133_blocker": {
+    "missingness_mismatches": 158,
+    "coverage_mismatches": 158,
+    "wire_internal_coverage_formula_mismatches": 86,
+    "root_cause": "Drop-mask positions are over opaque-key-sorted recipe records but D126 per-tick accounting dereferences original recipe order."
+  },
+  "authorized_scope": [
+    "Correct only the sorted opaque-key mask-position-to-tick implementation defect.",
+    "Add regression coverage for per-tick missingness and coverage accounting.",
+    "Run S20 Gate 1 and refresh implementation pins.",
+    "Preserve the D126 invalid DEVELOPMENT corpus as historical D133 evidence.",
+    "Generate and verify a deterministic replacement DEVELOPMENT corpus under unchanged frozen seed/split rules.",
+    "Return fresh S20 evidence for independent review."
+  ],
+  "pre_authorization_candidate_evidence": {
+    "branch": "assistant/s20-missingness-candidate-20261013",
+    "commit": "38b5823",
+    "canonical_main_modified": false,
+    "regression_before_fix": "FAIL at family index 4 / episode 0",
+    "regression_after_fix": "PASS",
+    "s20_implementation_tests": "15/15 PASS",
+    "d124_contract_tests": "22/22 PASS",
+    "s30_validator_unit_tests": "6/6 PASS",
+    "py_compile": "PASS",
+    "git_diff_check": "PASS"
+  },
+  "transition_checkpoint": {
+    "generator_source_changed": false,
+    "implementation_pins_changed": false,
+    "dev_corpus_changed": false,
+    "locked_data_generated": false,
+    "contestants_run": false
+  },
+  "s30_open": false,
+  "s40_open": false,
+  "a5": "S99 archived unchanged",
+  "prohibited_or_not_done": [
+    "Protocol V1 rewrite",
+    "DEV master seed or address/split change",
+    "Code/Fly policy implementation or tuning",
+    "Locked dataset or secret generation",
+    "Scientific winner benchmark",
+    "Real social raw-content access",
+    "FlyWire dependency work",
+    "A5 modification or retuning",
+    "Automatic S20->S30 or S30->S40 transition"
+  ],
+  "next_action": "Commit D134 transition first; then integrate the bounded repair, Gate 1, re-pin, preserve old corpus, regenerate/verify replacement DEV, and stop at S20 exit candidate for independent review.",
+  "evidence": {
+    "d133_report": "experiments/LAB-002-social-news-radar/S30_DATA_VALIDATION_D133.md",
+    "d133_checkpoint": "experiments/LAB-002-social-news-radar/manifests/d133-s30-validation/checkpoint.json",
+    "handoff": "experiments/LAB-002-social-news-radar/S20_MISSINGNESS_CORRECTION_HANDOFF_D134.md",
+    "journal": "journal/2026-10-13-d134-owner-return-s20-d133-repair.md"
+  },
+  "unrelated_untracked_preserved_unstaged": [
+    "docs/",
+    "translations/",
+    "third_party/",
+    "journal/2026-10-06-s40-b5-technical-vr-smoke.md",
+    "journal/2026-10-09-s70-r3-owner-partial-vr-ui-english.md"
+  ]
+}
