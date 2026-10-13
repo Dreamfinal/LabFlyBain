@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-135",
+  "date": "2026-10-13",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "protocol_id": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1",
+  "protocol_status": "FROZEN",
+  "state": "S20 / EXPERIMENT_LOCKED",
+  "status": "S20_EXIT_CANDIDATE_PENDING_INDEPENDENT_REVIEW",
+  "authority": {
+    "owner_return_decision": "D-134",
+    "transition_commit": "29104ba2aa65442aa481aa66e70deb89e012df47",
+    "scope": "Repair only the D133 sorted-mask-position-to-tick implementation/data defect."
+  },
+  "implementation": {
+    "fix_commit": "983cc43f3197b9cdcb9664084fc7c55b0e8909a5",
+    "pin_commit": "39222cbee95d5a7aae4ba5c11a3ce4aaa900a577",
+    "generator_git_blob_sha1": "5548afe31dee1d055f3377d334ed7797e27d6da1",
+    "generator_sha256": "1b25fca85f9b0fea4945957af95962352a2c38034c39456713dd297334940dc6",
+    "regression_test_git_blob_sha1": "cf2a70abc43a2818099ba96d44abb1ca6ab1d118",
+    "implementation_pins_sha256": "4d89ecd9c01ea500228c59cca3bb2344becb35671d0af96ab9cdad36c1acc89e",
+    "implementation_pins_bytes": 2247
+  },
+  "gate1": {
+    "status": "PASS",
+    "s20_tests": 15,
+    "appcontainer_isolation_tests": 7,
+    "d124_contract_tests": 22,
+    "frozen_source_pins": 10,
+    "rerun_during_pin_generation": "PASS"
+  },
+  "inherited_regressions": {
+    "d122": 16,
+    "d120": 9,
+    "d118": 3,
+    "d108": 13,
+    "social_radar": 89,
+    "total": 130,
+    "status": "PASS"
+  },
+  "total_tests": {
+    "gate1_unique": 44,
+    "inherited": 130,
+    "combined": 174,
+    "status": "PASS"
+  },
+  "replacement_development": {
+    "canonical_path": "data/processed/lab002_s20_dev",
+    "episodes": 448,
+    "rows": 114688,
+    "roles": {
+      "positive": 112,
+      "paired_decoy": 112,
+      "background_negative": 224
+    },
+    "pair_checks": 112,
+    "max_one_column_nuisance_balanced_accuracy": 0.5,
+    "deterministic_regeneration": "448/448 identical tape hashes",
+    "verify_dev": true,
+    "observations_sha256": "2f71a15d3aa43d2617ee430f9b60f4e413dd439a22240dba280abb079e18ea7d",
+    "truth_sidecar_sha256": "09faa9a88f798d45b4a61bfc8b970696d6a2b2aa41d574ac3403262a936a1b32"
+  },
+  "d133_blocker_recheck": {
+    "standalone_checker": "scripts/lab002_s30_mask_crosscheck.py",
+    "sorted_mask_to_role_tick_mismatches_before": 158,
+    "sorted_mask_to_role_tick_mismatches_after": 0,
+    "wire_internal_coverage_formula_mismatches_before": 86,
+    "wire_internal_coverage_formula_mismatches_after": 0,
+    "families_after": {
+      "F1": 0,
+      "F2": 0,
+      "F3": 0,
+      "F4": 0,
+      "F5": 0,
+      "F6": 0,
+      "F7": 0
+    }
+  },
+  "corpus_delta": {
+    "observation_rows_changed": 158,
+    "observation_field_changes": {
+      "missing_count": 158,
+      "coverage_milli": 158,
+      "tick": 0,
+      "elapsed_ticks": 0,
+      "group_count": 0,
+      "group_intensity_milli": 0,
+      "schema": 0
+    },
+    "sidecar_records_changed": 18,
+    "target_truth_changed": 0,
+    "address_or_role_fields_changed": 0,
+    "dropped_recipe_indices_changed": 0,
+    "background_fingerprint_changed": 0
+  },
+  "historical_invalid_corpus": {
+    "archive_path": "data/processed/lab002_s20_dev_d126_invalid_d133",
+    "reverified_after_swap": true,
+    "observations_sha256": "cd7b02326586494764bbb95b97ead0aaced687c84a94c11f5d1c21e86cd41ab0",
+    "truth_sidecar_sha256": "a4f676a0265dac7bf56d7d66af2f333b2c0c3ab309c6d8df38b5f052378ab70d"
+  },
+  "future_locked_generation": false,
+  "contestants_run": false,
+  "s30_open": false,
+  "s40_open": false,
+  "a5": "S99 archived unchanged",
+  "next_action": "Fresh independent S20 exit review of D134-D135 evidence. If accepted, obtain a separate owner decision before reopening S30 and rerunning full independent data validation.",
+  "evidence": {
+    "report": "experiments/LAB-002-social-news-radar/S20_MISSINGNESS_CORRECTION_D135.md",
+    "journal": "journal/2026-10-13-d135-s20-missingness-repair.md",
+    "mask_crosscheck": "experiments/LAB-002-social-news-radar/manifests/d135-s20-missingness-repair/mask-crosscheck.json",
+    "corpus_delta": "experiments/LAB-002-social-news-radar/manifests/d135-s20-missingness-repair/corpus-delta.json"
+  }
+}

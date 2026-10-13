@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-135",
+  "old_archive_path": "data/processed/lab002_s20_dev_d126_invalid_d133",
+  "new_canonical_path": "data/processed/lab002_s20_dev",
+  "observation_delta": {
+    "rows_total": 114688,
+    "rows_changed": 158,
+    "field_change_counts": {
+      "missing_count": 158,
+      "coverage_milli": 158,
+      "tick": 0,
+      "elapsed_ticks": 0,
+      "group_count": 0,
+      "group_intensity_milli": 0,
+      "schema": 0
+    }
+  },
+  "sidecar_delta": {
+    "records_total": 448,
+    "records_changed": 18,
+    "target_truth_changed": 0,
+    "address_or_role_fields_changed": 0,
+    "audit_field_changed": 18,
+    "dropped_recipe_indices_changed": 0,
+    "background_fingerprint_changed": 0
+  },
+  "old_pins": {
+    "contestant/observations.jsonl": {
+      "bytes": 24371638,
+      "sha256": "cd7b02326586494764bbb95b97ead0aaced687c84a94c11f5d1c21e86cd41ab0"
+    },
+    "contestant/manifest.json": {
+      "bytes": 59516,
+      "sha256": "92534c18f98ef6368e872e2efee2374b57231ce34342c60a5776afeed2e2d757"
+    },
+    "evaluator/truth-sidecar.jsonl": {
+      "bytes": 898894,
+      "sha256": "a4f676a0265dac7bf56d7d66af2f333b2c0c3ab309c6d8df38b5f052378ab70d"
+    },
+    "evaluator/manifest.json": {
+      "bytes": 918,
+      "sha256": "90ecce83b5c6c30dc849086a0c5d47fa9f5d4a5448d8b01071ffbb36ee4fc6c6"
+    },
+    "evaluator/build-report.json": {
+      "bytes": 62300,
+      "sha256": "0988c3ad561afc00f614c5fd4a3fb2cd89aae37606abdf8e131a2c63f4317b28"
+    }
+  },
+  "new_pins": {
+    "contestant/observations.jsonl": {
+      "bytes": 24371640,
+      "sha256": "2f71a15d3aa43d2617ee430f9b60f4e413dd439a22240dba280abb079e18ea7d"
+    },
+    "contestant/manifest.json": {
+      "bytes": 59573,
+      "sha256": "2d70d09752e9689ccfe89a197594870b3e3d7ede756d0904732bc9ae664dc481"
+    },
+    "evaluator/truth-sidecar.jsonl": {
+      "bytes": 898894,
+      "sha256": "09faa9a88f798d45b4a61bfc8b970696d6a2b2aa41d574ac3403262a936a1b32"
+    },
+    "evaluator/manifest.json": {
+      "bytes": 975,
+      "sha256": "ead9be979c137362dab508f6e195c2966753000f2094a087b8a9ed903c874626"
+    },
+    "evaluator/build-report.json": {
+      "bytes": 62501,
+      "sha256": "e2cf58a270ef1155cc8aae196d1bc3f971992788dba787afe3173285eaa5adcf"
+    }
+  },
+  "old_archive_reverified_after_swap": true,
+  "new_canonical_verify_dev": {
+    "verified": true,
+    "episodes": 448,
+    "rows": 114688
+  }
+}

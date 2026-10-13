@@ -106,23 +106,22 @@ activity than an expensive LLM/editor can inspect continuously.
 
 D-107 establishes the desired PRODUCT: a cheap Code/Fly attention/navigation
 controller for real social browsing, with LLM reasoning only after ROUTE.
-**Current first experiment: D-134 owner-authorized return to S20 / EXPERIMENT_LOCKED.**
-D-125 froze the original synthetic Protocol V1 on 2026-10-09; D-126/D-128
-implemented the generator, shared causal encoder, isolated evaluator and
-AppContainer harness; D-130 closed prior S20 reproducibility findings.
-D-132 opened S30 after independent D-131 acceptance, but D-133 independently
-found 158 per-tick missingness/coverage mismatches caused by mapping opaque-key
-sorted mask positions back through original recipe order. On 2026-10-13 the
-owner explicitly authorized a bounded S30 -> S20 return to correct that
-implementation defect and replace the invalid DEVELOPMENT corpus under the
-unchanged frozen protocol/seed rules. No Code/Fly contestant calibration or
-benchmark is permitted; S30 and S40 remain closed pending fresh S20 evidence,
-independent review, and a separate owner transition.
+**Current first experiment: D-135 S20 / EXPERIMENT_LOCKED EXIT CANDIDATE.**
+D-133 blocked S30 on 158 per-tick missingness/coverage mismatches. D-134
+owner-authorized a bounded return to S20, and D-135 corrected only the
+opaque-key mask-position-to-tick mapping, refreshed implementation pins and
+generated deterministic replacement DEVELOPMENT evidence under unchanged
+Protocol V1 seed/split rules. Gate 1 passes 15+7+22 tests, inherited
+regressions pass 130/130, verify-dev passes 448 episodes / 114,688 rows, and
+the unchanged standalone D133 checker now finds 0 mask/tick and 0 internal
+coverage mismatches. The invalid D126 corpus is preserved. No Code/Fly
+calibration or benchmark is permitted; S30 and S40 remain closed pending
+fresh independent S20 exit review and a separate owner transition.
 D-112 backtest-first and D-115 external rights paths are historical.
 Real social-data processing rights remain a separate unresolved
 Workstream B. Synthetic results cannot certify real news/browser quality.
-See current_state.md, D-125 freeze manifest, D-133 validation and the D-134
-owner-return checkpoint/S20 correction handoff.
+See current_state.md, D-125 freeze manifest, D-133 validation, D-134
+owner-return authority, and D-135 S20 correction evidence.
 
 North Star:
 

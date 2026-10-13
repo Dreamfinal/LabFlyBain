@@ -19,20 +19,19 @@ result is valid.
 
 ## Active scope after D-093
 
-**Current D-134 amendment (2026-10-13):** LAB-002 is the sole active
-experiment at **S20 / EXPERIMENT_LOCKED** after the owner explicitly
-authorized a bounded return from blocked S30. D-133 independently found
-158 per-tick missingness/coverage mismatches in the D126 DEVELOPMENT
-corpus: drop-mask positions are defined over opaque-key-sorted recipe
-records but the implementation counted their ticks through original
-recipe order. The original owner-approved **Synthetic Attention Protocol
-V1** remains frozen from exact D124 committed source bytes under D125.
-S20 may correct only this implementation/data defect, refresh pins, and
-create deterministic replacement DEVELOPMENT evidence under unchanged
-seed/split/protocol rules. No Code/Fly implementation, selection, tuning,
-locked generation, scientific benchmark, real social data or FlyWire work
-is authorized. Fresh independent S20 exit review and a separate owner
-decision are required before S30 can reopen. A5 remains S99 archived.
+**Current D-135 amendment (2026-10-13):** LAB-002 remains the sole active
+experiment at **S20 / EXPERIMENT_LOCKED** and is now an **S20 EXIT
+CANDIDATE** after the D134 owner-authorized repair return. D135 corrected
+only the D133 opaque-key mask-position-to-tick accounting defect, refreshed
+implementation pins and generated deterministic replacement DEVELOPMENT
+evidence under unchanged Protocol V1 seed/split rules. Gate 1, inherited
+regressions, verify-dev and the standalone D133 blocker check all pass; the
+latter now reports 0 mask/tick and 0 internal coverage mismatches. The invalid
+D126 corpus remains preserved as historical evidence. No Code/Fly
+implementation, tuning, locked generation, scientific benchmark, real social
+data or FlyWire work is authorized. Fresh independent S20 exit review and a
+separate owner decision are required before S30 can reopen. A5 remains S99
+archived.
 
 The sole active canonical experiment is **LAB-002 — Social News Radar**
 at **S20 — EXPERIMENT_LOCKED**. Protocol V1 remains frozen; no scientific

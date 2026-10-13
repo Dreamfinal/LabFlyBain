@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1
 state_id: S20
 state: EXPERIMENT_LOCKED
-status: d134_owner_return_for_d133_missingness_repair
+status: d135_s20_missingness_repair_exit_candidate
 last_updated: 2026-10-13
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,15 +13,32 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-**LAB-002 S20 / EXPERIMENT_LOCKED / Protocol V1 FROZEN. D134 owner-authorized return from blocked S30 is open solely to repair the D133 missingness/coverage implementation defect and build replacement DEVELOPMENT evidence. A5 remains S99 archived.**
+**LAB-002 S20 / EXPERIMENT_LOCKED / Protocol V1 FROZEN. D135 corrected the D133 missingness/coverage defect, generated and verified replacement DEVELOPMENT evidence, and is an S20 EXIT CANDIDATE pending fresh independent review. S30 remains closed. A5 remains S99 archived.**
 
-## Active D134 — Owner-authorized return S30 -> S20 for D133 repair (2026-10-13)
+## Active D135 — S20 missingness repair EXIT CANDIDATE (2026-10-13)
+
+D134 owner authority was committed before source correction. D135 then integrated the minimal opaque-key mask-order mapping fix, added a regression over all 7 families x 32 paired-role addresses, passed Gate 1 (15 S20 + 7 AppContainer + 22 D124; 10/10 frozen source pins), refreshed implementation pins, and built a deterministic replacement DEVELOPMENT corpus under unchanged Protocol V1 seed/address/split rules.
+
+Canonical replacement DEV verifies at 448 episodes / 114,688 rows with observation SHA-256 `2f71a15d3aa43d2617ee430f9b60f4e413dd439a22240dba280abb079e18ea7d` and truth-sidecar SHA-256 `09faa9a88f798d45b4a61bfc8b970696d6a2b2aa41d574ac3403262a936a1b32`. The unchanged standalone D133 mask checker now finds 0 sorted-mask-to-tick mismatches and 0 wire coverage-formula mismatches (previously 158 and 86). Old-versus-new observations differ on exactly 158 rows and only in `missing_count` / `coverage_milli`; target truth and address/role identity are unchanged.
+
+The invalid D126 corpus remains byte-preserved at `data/processed/lab002_s20_dev_d126_invalid_d133` with its D133 hashes reverified. Inherited D122/D120/D118/D108/social-radar regressions pass 130/130; combined unique total with Gate 1 is 174/174 PASS.
+
+**Exact next:** fresh independent S20 exit review of D134-D135. If accepted, request a separate owner decision before reopening S30 and rerunning full independent data validation. Do not enter S30 or S40 automatically.
+
+D135 evidence:
+- `experiments/LAB-002-social-news-radar/S20_MISSINGNESS_CORRECTION_D135.md`
+- `experiments/LAB-002-social-news-radar/manifests/d135-s20-missingness-repair/checkpoint.json`
+- `experiments/LAB-002-social-news-radar/manifests/d135-s20-missingness-repair/mask-crosscheck.json`
+- `experiments/LAB-002-social-news-radar/manifests/d135-s20-missingness-repair/corpus-delta.json`
+- `journal/2026-10-13-d135-s20-missingness-repair.md`
+
+## Historical D134 — Owner-authorized return S30 -> S20 for D133 repair (2026-10-13)
 
 The owner explicitly approved the previously proposed return from S30 to S20 after D133 independently blocked S30 on 158 per-tick missingness/coverage mismatches. This is a bounded implementation/data-replacement authorization, not a protocol rewrite or permission to open S40.
 
 Protocol V1, the D124 normative bytes, master seed, split rules, role counts, AppContainer isolation design, and all later-stage restrictions remain frozen. The invalid D126 DEVELOPMENT corpus must be preserved as historical D133 evidence before any canonical replacement. S20 may now correct only the sorted opaque-key mask-position-to-tick mapping, refresh implementation pins after Gate 1, generate a deterministic replacement DEVELOPMENT corpus under the unchanged frozen address/seed rules, and return fresh S20 evidence for independent review.
 
-**Exact next:** integrate the already isolated candidate fix only after this D134 transition checkpoint is committed; run S20 Gate 1, refresh implementation pins, preserve the D126 corpus, generate and verify a replacement DEV corpus, and stop for independent S20 exit review. S30 and S40 remain closed until separately authorized.
+**Historical exact next, fulfilled by D135:** integrate the bounded fix after the D134 transition commit, run Gate 1, refresh implementation pins, preserve the D126 corpus, generate/verify replacement DEV, and stop for independent S20 exit review.
 
 D134 evidence:
 - `experiments/LAB-002-social-news-radar/manifests/d134-owner-return-s20-d133-repair/checkpoint.json`
