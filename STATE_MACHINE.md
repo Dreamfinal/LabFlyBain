@@ -915,3 +915,29 @@ groups 0..15 through isolated tests/smoke, followed by a new precommitted
 one-pass selection plan. Fly, locked data and benchmark remain closed.
 
 Source: D144 blocker report, journal and manifest evidence.
+
+
+### D-145 S40 Action Transport Correction (2026-10-14)
+
+D-145 corrects only the S40-local action transport defect identified by D144.
+Frozen S20 source remains unchanged. S40 child actions are framed as ASCII:
+SKIP=`S`, ROUTE=`R00`..`R15`; malformed actions fail closed. This removes
+the group-10/LF collision without changing Code-32 equations, grid, scoring,
+objective, tie rule or Pareto rule.
+
+Fresh conformance passes S40 11/11, D124 22/22, S20 15/15 and S30 6/6.
+A real two-lane AppContainer smoke forces groups 0..15 in order and returns
+group 10 correctly on both lanes, with matching input/consumed tape hashes,
+one-core affinity, no capabilities and no tape/truth grants. A fresh post-timeout
+rerun again passes, with max child CPU 0.015625 s and max peak RSS 10,854,400
+bytes.
+
+No official Code-32 DEVELOPMENT retry occurred in D145. D143 remains immutable
+historical failed-run evidence and **must not be rerun**.
+
+State remains **S40 / BASELINES_READY**. Exact next is to freeze and commit a
+new D146 one-pass Code-32 DEVELOPMENT run plan referencing correction commit
+`89e83b5`; only then may a second official S40 selection attempt begin.
+Fly/locked data/benchmark remain closed.
+
+Source: D145 report, journal and manifest evidence.

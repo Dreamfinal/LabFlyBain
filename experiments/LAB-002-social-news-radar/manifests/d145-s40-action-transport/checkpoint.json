@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-145",
+  "date": "2026-10-14",
+  "phase": "S40 / BASELINES_READY",
+  "status": "ACTION_TRANSPORT_CORRECTED_NEW_PLAN_REQUIRED",
+  "correction_commit": "89e83b5bd0b27e4c666c49bb00c4da0acacf1ca5",
+  "d144_blocker": "raw ROUTE group byte 10 collided with LF record framing",
+  "correction": "S40-local ASCII framing: S or R00..R15",
+  "frozen_s20_source_changed": false,
+  "development_data_changed": false,
+  "code_equations_changed": false,
+  "tests": {
+    "s40": "11/11 PASS",
+    "d124": "22/22 PASS",
+    "s20": "15/15 PASS",
+    "s30": "6/6 PASS",
+    "appcontainer_transport_groups_0_15": "PASS"
+  },
+  "transport_smoke": "experiments/LAB-002-social-news-radar/manifests/d145-s40-action-transport/transport-smoke.json",
+  "post_timeout_reverification": "experiments/LAB-002-social-news-radar/manifests/d145-s40-action-transport/post-timeout-verification.json",
+  "official_dev_retry_started": false,
+  "d143_rerun_allowed": false,
+  "fly_run": false,
+  "locked_data_used": false,
+  "next_action": "Freeze a new D146 one-pass Code-32 DEVELOPMENT plan referencing D145; only then may a new official S40 selection attempt begin."
+}

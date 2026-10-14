@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-145",
+  "smoke": "S40 delimiter-safe AppContainer route framing",
+  "lanes": 2,
+  "action_count_per_lane": [
+    256,
+    256
+  ],
+  "expected_prefix": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "lane0_prefix": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "lane1_prefix": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "group10_lane0": 10,
+  "group10_lane1": 10,
+  "remaining_all_skip": true,
+  "lane_actions_equal": true,
+  "input_sha256": "974ece04e5aff15e89681ff7b573da2434461acbc235d2d27c537f9bc4a8f0d1",
+  "consumed_sha256": [
+    "974ece04e5aff15e89681ff7b573da2434461acbc235d2d27c537f9bc4a8f0d1",
+    "974ece04e5aff15e89681ff7b573da2434461acbc235d2d27c537f9bc4a8f0d1"
+  ],
+  "resource_summary": {
+    "max_process_cpu_seconds": 0.0625,
+    "max_peak_rss_bytes": 10854400,
+    "hard_cpu_ceiling_seconds": 0.1,
+    "hard_peak_rss_ceiling_bytes": 67108864,
+    "all_one_core": true
+  },
+  "isolation": {
+    "mechanism": "Windows AppContainer low-integrity token",
+    "no_capabilities_granted": true,
+    "inherited_handles": [
+      "stdin",
+      "stdout",
+      "stderr"
+    ],
+    "tape_or_truth_files_granted": false
+  },
+  "verdict": "PASS"
+}

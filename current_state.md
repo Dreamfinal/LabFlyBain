@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1
 state_id: S40
 state: BASELINES_READY
-status: d144_s40_blocked_action_transport_framing
+status: d145_s40_action_transport_corrected_new_plan_required
 last_updated: 2026-10-14
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,9 +13,28 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-**LAB-002 S40 / BASELINES_READY / Protocol V1 FROZEN. D144 BLOCKED the first official Code-32 DEV sweep before config 0 completed because inherited action framing cannot represent ROUTE group 10 without colliding with LF. No config summary, winner or Pareto frontier was produced. D143 will not be rerun. Fly and locked data remain closed. A5 remains S99 archived.**
+**LAB-002 S40 / BASELINES_READY / Protocol V1 FROZEN. D145 corrected D144's action-framing defect at the S40-local transport layer and revalidated all route groups 0..15 plus inherited gates. No official Code-32 retry has begun. A new precommitted one-pass plan is required before selection resumes. Fly and locked data remain closed. A5 remains S99 archived.**
 
-## Active D144 — Official Code-32 run BLOCKED on action framing (2026-10-14)
+## Active D145 — S40 action transport corrected; new plan required (2026-10-14)
+
+D145 preserves frozen S20 source and fixes only the S40-local child action framing that blocked D144. S40 now encodes SKIP as ASCII `S` and ROUTE groups as fixed-width ASCII `R00`..`R15`; malformed actions remain fail-closed. This removes the group-10/LF collision without changing Code-32 equations, grid, scoring, objective, tie or Pareto rules.
+
+Exhaustive pure framing tests cover groups 0..15 and malformed payloads. Real two-lane AppContainer smoke forces groups 0..15 in order and confirms group 10 arrives correctly in both lanes, all 256 actions match, input/consumed tape hashes match, one-core affinity holds, no capabilities are granted, and no tape/truth files are exposed.
+
+Fresh post-timeout verification passes S40 11/11, D124 22/22, S20 15/15 and S30 6/6. Fresh transport smoke again passes with max child CPU 0.015625 s and max peak RSS 10,854,400 bytes.
+
+**No official Code-32 DEV retry has started. D143 must never be rerun.**
+
+**Exact next:** commit D145 evidence, then freeze a new D146 one-pass Code-32 DEVELOPMENT run plan referencing correction commit `89e83b5`. Only after D146 is committed may a second official S40 selection attempt begin.
+
+D145 evidence:
+- `experiments/LAB-002-social-news-radar/S40_ACTION_TRANSPORT_CORRECTION_D145.md`
+- `experiments/LAB-002-social-news-radar/manifests/d145-s40-action-transport/checkpoint.json`
+- `experiments/LAB-002-social-news-radar/manifests/d145-s40-action-transport/transport-smoke.json`
+- `experiments/LAB-002-social-news-radar/manifests/d145-s40-action-transport/post-timeout-verification.json`
+- `journal/2026-10-14-d145-s40-action-transport.md`
+
+## Historical D144 — Official Code-32 run BLOCKED on action framing (fulfilled by D145 transport correction)
 
 The committed D143 plan verified successfully at `72b60ab`, then the first official one-pass DEV sweep failed before configuration 0 completed with `CHILD_EXTRA_OR_EARLY_RESPONSE`. No configuration summary line was printed and no `code32-dev-result.json` file was created.
 
@@ -25,7 +44,7 @@ This is an action-transport implementation defect, not a DEVELOPMENT data, Code 
 
 **D143 will not be rerun.** Any new selection attempt must follow a versioned S40-local transport correction with exhaustive route-group 0..15 tests and a new precommitted run plan. Frozen S20 source/data pins remain untouched.
 
-**Exact next:** create the versioned S40 action-framing correction, prove all groups 0..15 (especially 10) through isolated transport smoke, freeze a new one-pass plan, then attempt a new official S40 selection run. Fly/locked data remain prohibited.
+**Historical exact next, fulfilled by D145:** the S40-local framing correction and groups-0..15 AppContainer proof are complete. A new D146 one-pass plan is now required before any retry.
 
 D144 evidence:
 - `experiments/LAB-002-social-news-radar/S40_CODE_RUN_BLOCKER_D144.md`

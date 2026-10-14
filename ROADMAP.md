@@ -106,19 +106,21 @@ activity than an expensive LLM/editor can inspect continuously.
 
 D-107 establishes the desired PRODUCT: a cheap Code/Fly attention/navigation
 controller for real social browsing, with LLM reasoning only after ROUTE.
-**Current first experiment: D-144 S40 / BASELINES_READY — Code-32 official run BLOCKED on action framing.**
-The committed D143 one-pass plan was attempted once. Before configuration 0
-completed, the inherited child transport failed closed with
-`CHILD_EXTRA_OR_EARLY_RESPONSE`.
+**Current first experiment: D-145 S40 / BASELINES_READY — action transport corrected; new plan required.**
+D-144 blocked the first official Code-32 sweep before config 0 completed because
+raw ROUTE group 10 (`0x0A`) collided with LF framing. D-145 fixes only the
+S40-local transport: SKIP=`S`, ROUTE=`R00`..`R15`, malformed actions fail
+closed. Frozen S20 source and Code-32 science remain unchanged.
 
-Root cause: ROUTE used a raw group byte followed by LF; requested group 10 is
-byte `0x0A` (LF), colliding with the response record delimiter. No config
-summary, winner, Pareto frontier or final result artifact was produced.
+Fresh gates pass S40 11/11, D124 22/22, S20 15/15 and S30 6/6. Real two-lane
+AppContainer smoke returns groups 0..15 exactly, including group 10, with
+matching input/consumed tape hashes, one-core affinity, no capabilities and no
+tape/truth grants.
 
-D143 will not be rerun. State remains S40. Exact next is a versioned S40-local
-action transport correction with exhaustive groups 0..15 tests, isolated
-synthetic smoke and a new precommitted one-pass plan. Frozen S20 source/data
-pins stay unchanged. Fly, locked LAB-002 data and benchmark remain closed.
+No official retry has started and D143 must never be rerun. Exact next is a new
+precommitted D146 one-pass Code-32 DEVELOPMENT plan referencing D145 commit
+`89e83b5`; only after that plan is committed may the second official selection
+attempt begin. Fly, locked LAB-002 data and benchmark remain closed.
 
 North Star:
 
