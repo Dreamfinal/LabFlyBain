@@ -860,3 +860,33 @@ block. S40 exit requires reproducible frozen baseline evidence, a fresh
 independent S40 exit review and a separate owner S40 -> S50 decision.
 
 Source: D141 review and D142 owner journal/checkpoint.
+
+
+### D-143 LAB-002 S40 Code-32 Pre-Run Freeze (2026-10-14)
+
+D-143 freezes the S40 Code-32 implementation and official one-pass DEVELOPMENT
+selection plan before any Code-32 DEV grid outcome is observed. The
+implementation source is committed at
+`58c3865cab0959e6a2f829b7ad089717fe5a33d8`.
+
+The run plan pins the five Code tuple dimensions and 32-point lexicographic
+grid, exact DEVELOPMENT objective/tie rule, Code recall/route Pareto rule,
+CPython 3.14.4 runtime, implementation/inherited source blobs and all five
+corrected DEVELOPMENT artifact hashes.
+
+Official selection is predeclared as exactly 32 configurations x 448 episodes
+= 14,336 fresh AppContainer child runs, one pass only. Each child receives one
+current row at a time, has one-core affinity and an 8-delivery parent ledger,
+and receives no evaluator truth or tape files. Fly and locked data remain
+closed.
+
+Pre-run conformance passes S40 9/9, D124 22/22, S20 15/15 and S30 6/6. A
+concurrent two-lane synthetic AppContainer smoke also passes with identical
+action/tape hashes and child resource ceilings satisfied.
+
+**Official Code-32 DEVELOPMENT grid status at D143: NOT STARTED.**
+State remains **S40 / BASELINES_READY**. Exact next is the committed one-pass
+Code-32 DEV sweep and freeze of its winner, 32-point evidence and Code Pareto
+frontier. No manual selection rerun is authorized.
+
+Source: D143 report, journal, checkpoint and run plan.

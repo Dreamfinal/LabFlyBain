@@ -106,24 +106,20 @@ activity than an expensive LLM/editor can inspect continuously.
 
 D-107 establishes the desired PRODUCT: a cheap Code/Fly attention/navigation
 controller for real social browsing, with LLM reasoning only after ROUTE.
-**Current first experiment: D-142 S40 / BASELINES_READY — Code-32 DEV baseline OPEN.**
-D-141 independently accepted the S30 exit gate. On 2026-10-14 the owner
-explicitly replied `อนุมัติ`, accepting D141 and authorizing the separate
-**S30 -> S40 / BASELINES_READY** transition.
+**Current first experiment: D-143 S40 / BASELINES_READY — Code-32 implementation and one-pass DEV plan FROZEN.**
+D142 owner-opened S40. D143 then implemented the frozen Code-32 equations and
+committed the implementation at `58c3865cab0959e6a2f829b7ad089717fe5a33d8`
+before observing any Code DEV grid outcome.
 
-Fresh transition `verify-dev` still reproduces the corrected 448-episode /
-114,688-row DEVELOPMENT corpus and D141-approved hashes. D142 changes
-lifecycle state/documentation only.
+The committed D143 run plan pins source/blob bytes, inherited isolation/scoring,
+all five corrected DEVELOPMENT artifacts, CPython 3.14.4, exact 32-tuple
+enumeration/objective/tie/Pareto rules and exactly 14,336 fresh child runs.
+Pre-run conformance passes S40 9/9 + D124 22/22 + S20 15/15 + S30 6/6 plus a
+two-lane synthetic AppContainer smoke under resource ceilings.
 
-S40 now authorizes the frozen **Code-32** path on DEVELOPMENT only: implement
-the frozen equations, evaluate the 32 lexicographic tuples exactly once,
-select by the frozen DEV objective with lower-index tie break, record/freeze
-the Code DEV winner and full Code Pareto frontier, and pin reproducible
-source/config/runtime/input evidence. `Route-All -> LLM` remains a downstream
-workload/cost reference rather than a separate LAB-002 radar contestant.
-
-Fly-inspired-32 remains closed until S50. Locked LAB-002 generation/inspection,
-benchmark/winner claims and S50+ transitions remain closed.
+**Official Code-32 DEVELOPMENT grid status: NOT STARTED.** Exact next is the
+single precommitted one-pass sweep, after which winner/frontier/evidence are
+frozen. Fly, locked LAB-002 data and benchmark remain closed.
 
 North Star:
 

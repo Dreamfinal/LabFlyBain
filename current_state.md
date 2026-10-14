@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1
 state_id: S40
 state: BASELINES_READY
-status: d142_owner_opened_s40_code_baseline
+status: d143_s40_code_prerun_frozen
 last_updated: 2026-10-14
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,9 +13,25 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-**LAB-002 S40 / BASELINES_READY / Protocol V1 FROZEN. D142 records the owner's explicit acceptance of D141 and opens S40 for Code-32 implementation/calibration/freeze on DEVELOPMENT only. Fly remains closed until S50; locked LAB-002 data and benchmark remain closed. A5 remains S99 archived.**
+**LAB-002 S40 / BASELINES_READY / Protocol V1 FROZEN. D143 froze the Code-32 implementation and one-pass DEVELOPMENT run plan before observing any Code-32 DEV outcome. Official 32-grid run is NOT STARTED. Fly remains closed until S50; locked LAB-002 data and benchmark remain closed. A5 remains S99 archived.**
 
-## Active D142 — Owner accepts D141 and opens S40 / BASELINES_READY (2026-10-14)
+## Active D143 — Code-32 implementation + one-pass DEV run plan frozen (2026-10-14)
+
+The frozen Code-32 implementation is committed at `58c3865cab0959e6a2f829b7ad089717fe5a33d8`. D143 pins that source plus inherited isolation/scoring dependencies, the corrected five-file DEVELOPMENT corpus, CPython 3.14.4 runtime, exact 32-tuple grid/order, exact-rational objective selection, lower-index tie rule and Code recall/route Pareto rule.
+
+Pre-run conformance passed: S40 9/9 + D124 22/22 + S20 15/15 + S30 6/6. A concurrent two-lane synthetic AppContainer smoke also passed: both fresh one-core children consumed identical 256-row tape bytes, returned the same action digest, stayed under 100 ms CPU / 64 MiB RSS hard ceilings, and received no truth/tape files.
+
+**No official Code-32 DEVELOPMENT grid outcome has been observed yet.** The committed run plan predeclares exactly 32 configs x 448 episodes = 14,336 fresh child runs, one pass only, with no manual rerun for selection.
+
+**Exact next:** after D143 is committed, execute exactly one official Code-32 DEVELOPMENT grid sweep using the pinned implementation/run plan; freeze the winner, all 32 metrics/action digests and full Code Pareto frontier. Fly and locked data remain prohibited.
+
+D143 evidence:
+- `experiments/LAB-002-social-news-radar/S40_CODE_PRERUN_D143.md`
+- `experiments/LAB-002-social-news-radar/manifests/d143-s40-code-prerun/run-plan.json`
+- `experiments/LAB-002-social-news-radar/manifests/d143-s40-code-prerun/checkpoint.json`
+- `journal/2026-10-14-d143-s40-code-prerun.md`
+
+## Historical D142 — Owner opened S40 / BASELINES_READY (fulfilled by D143 pre-run freeze)
 
 The owner explicitly replied `อนุมัติ` after D141 independently accepted the S30 exit gate. This authorizes the canonical transition **S30 / DATA_READY -> S40 / BASELINES_READY** only.
 
@@ -25,7 +41,7 @@ Fresh `verify-dev` immediately before this checkpoint still reproduces 448 DEVEL
 
 **Still closed:** Fly-inspired-32 until S50; locked LAB-002 batch generation/inspection; benchmark/winner claims; S50/S60/S70 transition; real social raw content; FlyWire; A5 changes; protocol/schema/seed/split/DEV corpus changes.
 
-**Exact next:** run a separate S40 work block to implement/evaluate/freeze Code-32 on DEVELOPMENT only and return reproducible S40 exit-candidate evidence or BLOCK. Fresh independent S40 exit review and a separate owner S40 -> S50 decision are required before Fly work.
+**Historical exact next, partially fulfilled by D143:** Code-32 implementation and one-pass plan are frozen before outcomes; the official one-pass DEV grid execution is now the exact active action.
 
 D142 evidence:
 - `experiments/LAB-002-social-news-radar/manifests/d142-owner-accept-d141-open-s40/checkpoint.json`

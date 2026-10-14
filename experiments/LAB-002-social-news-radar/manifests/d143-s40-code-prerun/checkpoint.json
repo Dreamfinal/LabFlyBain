@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-143",
+  "date": "2026-10-14",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "phase": "S40 / BASELINES_READY",
+  "status": "CODE32_IMPLEMENTATION_AND_ONE_PASS_PLAN_FROZEN",
+  "implementation_commit": "58c3865cab0959e6a2f829b7ad089717fe5a33d8",
+  "official_dev_run_started": false,
+  "official_dev_outcome_observed": false,
+  "pre_run_tests": {
+    "s40": "9/9 PASS",
+    "d124": "22/22 PASS",
+    "s20": "15/15 PASS",
+    "s30": "6/6 PASS",
+    "synthetic_pool_smoke": "PASS"
+  },
+  "run_plan": "experiments/LAB-002-social-news-radar/manifests/d143-s40-code-prerun/run-plan.json",
+  "report": "experiments/LAB-002-social-news-radar/S40_CODE_PRERUN_D143.md",
+  "journal": "journal/2026-10-14-d143-s40-code-prerun.md",
+  "next_action": "Commit D143, then execute exactly one official Code-32 DEVELOPMENT grid sweep and freeze result; no selection rerun."
+}

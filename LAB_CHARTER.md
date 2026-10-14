@@ -19,24 +19,20 @@ result is valid.
 
 ## Active scope after D-093
 
-**Current D-142 amendment (2026-10-14):** LAB-002 is now the sole active
-experiment at **S40 / BASELINES_READY** after the owner explicitly replied
-`อนุมัติ` to D141's independent S30 exit acceptance.
+**Current D-143 amendment (2026-10-14):** LAB-002 remains at
+**S40 / BASELINES_READY**. The frozen Code-32 implementation is now committed
+before outcomes at `58c3865cab0959e6a2f829b7ad089717fe5a33d8`, and the
+one-pass DEVELOPMENT selection plan is precommitted.
 
-Fresh transition verification still reproduces the corrected DEVELOPMENT
-corpus and D141-approved hashes. D142 itself changes lifecycle state and
-documentation only; Protocol V1, source, implementation pins, seed/split rules
-and corpus bytes are unchanged.
+D143 pins 32 fixed tuples, 448 fixed DEVELOPMENT episodes per tuple, 14,336
+fresh one-core AppContainer child runs, exact objective/tie/Pareto rules,
+runtime/source/data hashes and resource hard ceilings. Pre-run conformance and
+synthetic two-lane causal isolation smoke pass.
 
-S40 authorizes only the frozen **Code-32** DEVELOPMENT path: implement,
-evaluate/calibrate and freeze all 32 tuples under the frozen objective and tie
-rules, then freeze the Code winner/frontier and reproducibility evidence.
-LAB-002 does not require a separate LLM radar contestant; `Route-All -> LLM`
-remains a workload/cost reference.
-
-Fly implementation/tuning remains closed until S50. Locked LAB-002 generation,
-benchmark execution/winner claims, S50+ transitions, real social raw content,
-FlyWire work and A5 changes remain prohibited.
+**No official Code-32 DEVELOPMENT outcome has been observed at D143.** Exact
+next is the single frozen one-pass grid sweep; no manual rerun is allowed for
+selection. Fly remains closed until S50, and locked data/benchmark remain
+closed.
 
 The sole active canonical experiment is **LAB-002 — Social News Radar**
 at **S40 — BASELINES_READY**. Protocol V1 remains frozen; no scientific
