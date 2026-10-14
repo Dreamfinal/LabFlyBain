@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-138",
+  "phase": "S30 / DATA_READY",
+  "required_gates": {
+    "canonical_file_pins": "PASS",
+    "frozen_source_and_current_implementation_provenance": "PASS",
+    "canonical_json_schema_bounds_and_episode_hashes": "PASS",
+    "identity_roles_and_presentation_order": "PASS",
+    "positive_prefix_truth_and_deadlines": "PASS",
+    "negative_zero_witnesses": "PASS",
+    "matched_pair_nuisance_checks": "PASS",
+    "one_column_leakage_guard": "PASS",
+    "corrected_missingness_and_coverage": "PASS",
+    "split_custody_and_evaluator_boundary": "PASS",
+    "boundary_fail_closed_vectors": "PASS"
+  },
+  "broad_validator": {
+    "snapshot": "experiments/LAB-002-social-news-radar/manifests/d138-s30-validation/validator_snapshot.py",
+    "measurements": "experiments/LAB-002-social-news-radar/manifests/d138-s30-validation/measurements.json",
+    "verdict": "S30 EXIT CANDIDATE",
+    "failure_reasons": 0,
+    "wire_rows": 114688,
+    "episode_hashes": 448,
+    "positive_prefixes": 112,
+    "negative_zero_witnesses": 336,
+    "matched_pairs": 112,
+    "nuisance_columns": 820,
+    "max_balanced_accuracy": 0.5,
+    "leakage_threshold": 0.55,
+    "boundary_vectors": "20/20 PASS"
+  },
+  "validator_unit_tests": {
+    "command": "python -m unittest discover -s tests/synthetic_attention_s30 -v",
+    "result": "6/6 PASS"
+  },
+  "independent_truth_pair_crosscheck": {
+    "script": "experiments/LAB-002-social-news-radar/manifests/d138-s30-validation/truth_pair_crosscheck.py",
+    "evidence": "experiments/LAB-002-social-news-radar/manifests/d138-s30-validation/truth-pair-crosscheck.json",
+    "truth_errors": 0,
+    "audit_errors": 0,
+    "pair_errors": 0,
+    "matched_pairs": 112,
+    "nuisance_columns": 820,
+    "max_balanced_accuracy": 0.5,
+    "verdict": "PASS"
+  },
+  "independent_mask_crosscheck": {
+    "source_checker": "scripts/lab002_s30_mask_crosscheck.py (unchanged D133 checker)",
+    "evidence": "experiments/LAB-002-social-news-radar/manifests/d138-s30-validation/mask-crosscheck.json",
+    "wire_rows": 114688,
+    "mask_tick_mismatches": 0,
+    "wire_internal_coverage_formula_mismatches": 0,
+    "verdict": "NO_MASK_TICK_MISMATCH"
+  },
+  "overall": "S30 EXIT CANDIDATE"
+}

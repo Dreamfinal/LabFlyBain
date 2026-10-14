@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-138",
+  "date": "2026-10-14",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "repository": "Dreamfinal/LabFlyBain",
+  "base_commit": "8be31c9",
+  "phase": {
+    "before": "S30 / DATA_READY",
+    "after": "S30 / DATA_READY",
+    "status": "S30_EXIT_CANDIDATE",
+    "s30_exit_accepted": false,
+    "s40_opened": false
+  },
+  "protocol_id": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1",
+  "protocol_status": "FROZEN",
+  "authority": "D137 owner-approved S30 reopening",
+  "validator": {
+    "broad_snapshot": "experiments/LAB-002-social-news-radar/manifests/d138-s30-validation/validator_snapshot.py",
+    "derived_from": "scripts/lab002_s30_validation.py",
+    "derivation_diff": "experiments/LAB-002-social-news-radar/manifests/d138-s30-validation/validator-derivation.diff",
+    "logic_relaxed": false,
+    "changed_only": [
+      "D138 decision/output path",
+      "corrected D135 canonical file size/SHA pins",
+      "D135 generation implementation-pin commit and SHA"
+    ],
+    "imports_s20_generator_encoder_evaluator": false
+  },
+  "canonical_file_pins": {
+    "contestant/observations.jsonl": {
+      "bytes": 24371640,
+      "sha256": "2f71a15d3aa43d2617ee430f9b60f4e413dd439a22240dba280abb079e18ea7d"
+    },
+    "contestant/manifest.json": {
+      "bytes": 59573,
+      "sha256": "2d70d09752e9689ccfe89a197594870b3e3d7ede756d0904732bc9ae664dc481"
+    },
+    "evaluator/truth-sidecar.jsonl": {
+      "bytes": 898894,
+      "sha256": "09faa9a88f798d45b4a61bfc8b970696d6a2b2aa41d574ac3403262a936a1b32"
+    },
+    "evaluator/manifest.json": {
+      "bytes": 975,
+      "sha256": "ead9be979c137362dab508f6e195c2966753000f2094a087b8a9ed903c874626"
+    },
+    "evaluator/build-report.json": {
+      "bytes": 62501,
+      "sha256": "e2cf58a270ef1155cc8aae196d1bc3f971992788dba787afe3173285eaa5adcf"
+    }
+  },
+  "provenance": {
+    "frozen_source_pins": "10/10 PASS",
+    "current_implementation_pins": "5/5 PASS",
+    "generation_implementation_pin_commit": "39222cbee95d5a7aae4ba5c11a3ce4aaa900a577",
+    "generation_implementation_pins_sha256": "4d89ecd9c01ea500228c59cca3bb2344becb35671d0af96ab9cdad36c1acc89e",
+    "generator_sha256": "1b25fca85f9b0fea4945957af95962352a2c38034c39456713dd297334940dc6",
+    "runtime": "CPython 3.14.4 / Windows-11-10.0.26200-SP0"
+  },
+  "validation": {
+    "episodes": 448,
+    "observation_rows": 114688,
+    "per_episode_hashes": "448/448 PASS",
+    "identity_keys_unique": 448,
+    "roles": {
+      "positive": 112,
+      "paired_decoy": 112,
+      "background_negative": 224
+    },
+    "positive_earliest_prefixes": "112/112 PASS",
+    "negative_zero_witnesses": "336/336 PASS",
+    "matched_pairs": "112/112 PASS",
+    "pair_mismatches": 0,
+    "nuisance_numeric_columns": 820,
+    "max_one_column_balanced_accuracy": 0.5,
+    "leakage_threshold": 0.55,
+    "boundary_fail_closed_vectors": "20/20 PASS",
+    "validator_unit_tests": "6/6 PASS",
+    "missingness_coverage_mismatch_rows": 0,
+    "per_family_missingness_mismatches": {
+      "F1": 0,
+      "F2": 0,
+      "F3": 0,
+      "F4": 0,
+      "F5": 0,
+      "F6": 0,
+      "F7": 0
+    },
+    "failure_reasons": []
+  },
+  "independent_crosschecks": {
+    "truth_pair": {
+      "script": "experiments/LAB-002-social-news-radar/manifests/d138-s30-validation/truth_pair_crosscheck.py",
+      "truth_errors": 0,
+      "audit_errors": 0,
+      "pair_errors": 0,
+      "max_balanced_accuracy": 0.5,
+      "verdict": "PASS"
+    },
+    "mask": {
+      "source_checker": "scripts/lab002_s30_mask_crosscheck.py (unchanged D133 checker)",
+      "mask_tick_mismatches": 0,
+      "wire_internal_coverage_formula_mismatches": 0,
+      "verdict": "NO_MASK_TICK_MISMATCH"
+    }
+  },
+  "custody": {
+    "only_development_inspected": true,
+    "locked_lab002_data_generated_or_inspected": false,
+    "contestant_directory_files": [
+      "manifest.json",
+      "observations.jsonl"
+    ],
+    "current_environment_evaluator_path_hits": 0,
+    "canonical_corpus_modified": false
+  },
+  "prohibited_or_not_done": [
+    "No corpus repair or regeneration",
+    "No Code/Fly implementation or tuning",
+    "No benchmark or winner comparison",
+    "No locked LAB-002 generation or inspection",
+    "No real social raw-content processing",
+    "No FlyWire work",
+    "No A5 modification",
+    "No S30->S40 transition"
+  ],
+  "verdict": "S30_EXIT_CANDIDATE_PENDING_FRESH_INDEPENDENT_REVIEW",
+  "next_action": "Perform a fresh independent S30 exit review of D138 evidence. If accepted, request a separate owner decision before S30->S40."
+}

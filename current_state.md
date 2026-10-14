@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1
 state_id: S30
 state: DATA_READY
-status: d137_owner_reopened_s30_after_d136
+status: d138_s30_exit_candidate_pending_independent_review
 last_updated: 2026-10-14
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,9 +13,30 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-**LAB-002 S30 / DATA_READY / Protocol V1 FROZEN. D137 records the owner's explicit acceptance of D136 and reopens S30 for fresh independent validation of the corrected D135 DEVELOPMENT corpus. S30 exit is not yet met; S40 remains closed. A5 remains S99 archived.**
+**LAB-002 S30 / DATA_READY / Protocol V1 FROZEN. D138 completed fresh independent DEVELOPMENT data/reference validation of the corrected D135 corpus and returns S30 EXIT CANDIDATE with no material blocker. Fresh independent S30 exit review is still required; S40 remains closed. A5 remains S99 archived.**
 
-## Active D137 — Owner accepts D136 and reopens S30 / DATA_READY (2026-10-14)
+## Active D138 — S30 data validation EXIT CANDIDATE (2026-10-14)
+
+D138 validated the corrected D135 DEVELOPMENT corpus without importing the S20 generator/encoder/evaluator. A versioned validator snapshot derived from the D133 checker changed only corrected file/provenance pins and D138 evidence paths; its validation logic was not relaxed. The exact derivation diff is preserved.
+
+The broad audit checked 448 episodes / 114,688 rows, 448/448 per-episode hashes and unique identities, 112 positive / 112 paired decoy / 224 background-negative roles, 112/112 positive earliest causal prefixes/deadlines, 336/336 negative zero-witness checks, all 112 target/decoy pairs, 820 nuisance columns, 20/20 fail-closed boundary vectors, 10/10 frozen source pins and 5/5 current implementation pins.
+
+Results: pair mismatches 0; maximum one-column nuisance balanced accuracy 0.50 <= frozen 0.55 threshold; missingness/coverage mismatches 0 in every family; failure reasons none. A separately authored truth/pair checker found 0 truth errors, 0 audit/wire errors and 0 pair errors. The unchanged standalone D133 mask checker found 0 mask/tick and 0 internal coverage mismatches.
+
+All five canonical DEVELOPMENT file hashes were rechecked after validation and remain exactly D135/D136. No corpus byte, source, pin, seed or split rule changed. No locked LAB-002 data, contestant work or benchmark occurred.
+
+**Verdict: S30 EXIT CANDIDATE.** This is not S30 exit acceptance.
+
+**Exact next:** fresh independent S30 exit review of D138. If accepted, request a separate owner decision before S30 -> S40 / BASELINES_READY. Do not open S40 automatically.
+
+D138 evidence:
+- `experiments/LAB-002-social-news-radar/S30_DATA_VALIDATION_D138.md`
+- `experiments/LAB-002-social-news-radar/manifests/d138-s30-validation/checkpoint.json`
+- `experiments/LAB-002-social-news-radar/manifests/d138-s30-validation/measurements.json`
+- `experiments/LAB-002-social-news-radar/manifests/d138-s30-validation/tests.json`
+- `journal/2026-10-14-d138-s30-validation.md`
+
+## Historical D137 — Owner reopened S30 / DATA_READY (fulfilled by D138 validation)
 
 The owner explicitly replied `อนุมัติ เปิดเลย` after D136 independently accepted the corrected S20 exit gate. This is authority to transition LAB-002 from S20 / EXPERIMENT_LOCKED to **S30 / DATA_READY** only.
 
@@ -23,7 +44,7 @@ Fresh transition `verify-dev` passed immediately before this checkpoint: 448 epi
 
 **S30 scope:** fresh independent DEVELOPMENT data-quality/reference validation only. Validate schema/provenance/hashes, evaluator truth, causal prefixes/deadlines, 112 target/decoy pairs, nuisance/leakage controls, split/address identity, corrected missingness/coverage and fail-closed behavior. Do not repair or regenerate data during S30; any material defect blocks S30.
 
-**Exact next:** run one fresh full independent S30 validation work block against the corrected D135 corpus and return S30 EXIT CANDIDATE or S30 BLOCKED. S40 remains closed until fresh independent S30 exit review and another separate owner decision.
+**Historical exact next, fulfilled by D138:** fresh full independent S30 validation completed and returned S30 EXIT CANDIDATE. Fresh independent S30 exit review is now required; S40 remains closed.
 
 D137 evidence:
 - `experiments/LAB-002-social-news-radar/manifests/d137-owner-accept-d136-open-s30/checkpoint.json`

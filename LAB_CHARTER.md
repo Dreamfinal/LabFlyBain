@@ -19,23 +19,24 @@ result is valid.
 
 ## Active scope after D-093
 
-**Current D-137 amendment (2026-10-14):** LAB-002 is now the sole active
-experiment at **S30 / DATA_READY**. D136 independently accepted the corrected
-D135 S20 exit gate; the owner then explicitly replied `อนุมัติ เปิดเลย`,
-accepting D136 and authorizing the separate S20 -> S30 transition.
+**Current D-138 amendment (2026-10-14):** LAB-002 remains the sole active
+experiment at **S30 / DATA_READY** and is now an **S30 EXIT CANDIDATE** after
+fresh validation of the corrected D135 DEVELOPMENT corpus.
 
-Fresh transition verification still reproduces the corrected 448-episode /
-114,688-row DEVELOPMENT corpus with the D136-accepted hashes. D137 is
-state/documentation only: Protocol V1, source, implementation pins, master
-seed, split/address rules and corpus bytes are unchanged.
+D138 validates 448 episodes / 114,688 rows, all episode identities/hashes,
+positive and negative reference semantics, all 112 target/decoy pairs,
+nuisance/leakage controls, corrected missingness/coverage, provenance, custody
+and fail-closed boundaries. It reports 0 pair mismatches, 0
+missingness/coverage mismatches, maximum one-column nuisance balanced accuracy
+0.50 versus the frozen 0.55 stop threshold, and no failure reasons. Separate
+truth/pair and mask cross-checkers agree. Canonical data hashes are unchanged
+after validation.
 
-S30 is restricted to fresh independent DEVELOPMENT data quality/reference
-validation. No corpus repair/regeneration is permitted during validation; any
-material defect blocks S30. No Code/Fly implementation, tuning, locked LAB-002
-generation, scientific benchmark, real social data or FlyWire work is
-authorized. **S40 remains closed until S30 validation passes, receives a fresh
-independent exit review, and the owner makes another separate transition
-decision.** A5 remains S99 archived.
+No corpus repair/regeneration, Code/Fly implementation, tuning, locked LAB-002
+generation, scientific benchmark, real social data or FlyWire work occurred.
+**D138 is not S30 exit acceptance. S40 remains closed until a fresh independent
+S30 exit review and another separate owner transition decision.** A5 remains
+S99 archived.
 
 The sole active canonical experiment is **LAB-002 — Social News Radar**
 at **S30 — DATA_READY**. Protocol V1 remains frozen; no scientific

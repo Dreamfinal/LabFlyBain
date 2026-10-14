@@ -708,3 +708,32 @@ Only after S30 validation passes, receives a fresh independent S30 exit review,
 and the owner makes another explicit decision may S30 -> S40 occur.
 
 Source: D136 review/checkpoint and D137 owner journal/checkpoint.
+
+
+### D-138 Fresh S30 Validation EXIT CANDIDATE (2026-10-14)
+
+D-138 performed one fresh read-only S30 validation work block against the
+corrected D135 DEVELOPMENT corpus under D137 authority. The broad validator
+does not import the S20 generator/encoder/evaluator and was derived from the
+D133 validator by updating only corrected file/provenance pins and D138
+evidence paths; the exact derivation diff is preserved.
+
+Validation covers 448 episodes / 114,688 rows, all per-episode hashes and
+identities, 112 positive earliest prefixes/deadlines, 336 negative zero-witness
+checks, all 112 matched target/decoy pairs, 820 nuisance columns, canonical
+schema/provenance, split custody and 20 fail-closed boundary vectors.
+Pair mismatches are 0, maximum one-column nuisance balanced accuracy is 0.50
+against the frozen 0.55 threshold, and missingness/coverage mismatches are 0
+in every family. A separately authored truth/pair cross-check and the unchanged
+D133 mask checker independently agree.
+
+All canonical DEVELOPMENT hashes remain unchanged after validation. No corpus
+repair/regeneration, Code/Fly implementation/tuning, locked LAB-002 data,
+benchmark, real social content, FlyWire or A5 work occurred.
+
+**D138 verdict: S30 EXIT CANDIDATE.** State remains **S30 / DATA_READY**.
+This is not S30 exit acceptance and does not open S40. Exact next is a fresh
+independent S30 exit review of D138 evidence. Only after that review accepts
+the gate may the owner make a separate S30 -> S40 decision.
+
+Source: D138 report, journal and manifest evidence.
