@@ -3080,3 +3080,36 @@ implementation or tuning begins before that owner decision.
 Evidence: `experiments/LAB-002-social-news-radar/S30_REVIEW_D141.md`,
 `experiments/LAB-002-social-news-radar/manifests/d141-independent-s30-exit-review/checkpoint.json`,
 and `journal/2026-10-14-d141-independent-s30-exit-review.md`.
+
+
+## D-142 — Owner accepts D141 and opens LAB-002 S40 BASELINES_READY (2026-10-14)
+
+D141 independently accepted the corrected LAB-002 S30 exit gate and reserved
+the transition for a separate owner decision. The owner now replied
+`อนุมัติ`.
+
+**Decision:** accept D141 and transition the sole active LAB-002 experiment
+**S30 / DATA_READY -> S40 / BASELINES_READY**.
+
+Fresh `verify-dev` immediately before the transition passed with 448
+DEVELOPMENT episodes / 114,688 rows and the unchanged D141-approved
+observation/truth hashes. D142 changes state/documentation only.
+
+**Authorized S40 scope:** implement, evaluate/calibrate and freeze the frozen
+Code-32 baseline on DEVELOPMENT only. Evaluate all 32 frozen lexicographic
+tuples exactly once, use the frozen DEV objective and lower-index tie rule, and
+freeze the selected Code tuple, complete Code Pareto frontier and
+source/config/runtime/input evidence. `Route-All -> LLM` remains the
+downstream workload/cost reference; no separate LLM radar contestant is
+required by LAB-002.
+
+Fly-inspired-32 remains closed until S50. No locked LAB-002 batch generation
+or inspection, benchmark/winner claim, S50+ transition, real social raw
+content, FlyWire or A5 modification is authorized.
+
+Next: run a separate S40 Code-32 work block and return reproducible S40
+exit-candidate evidence or BLOCK. Fresh independent S40 exit review and a
+separate owner S40 -> S50 decision are required before Fly implementation.
+
+Evidence: `experiments/LAB-002-social-news-radar/manifests/d142-owner-accept-d141-open-s40/checkpoint.json`
+and `journal/2026-10-14-d142-owner-accept-d141-open-s40.md`.

@@ -827,3 +827,36 @@ A separate explicit owner decision is required before
 tuning begins.
 
 Source: D141 report, journal and manifest evidence.
+
+
+### D-142 Owner-Accepted D141 and Opened LAB-002 S40 (2026-10-14)
+
+After D141 independently accepted the LAB-002 S30 exit gate, the owner
+explicitly replied `อนุมัติ`. This accepts D141 and authorizes the canonical
+transition **S30 / DATA_READY -> S40 / BASELINES_READY**.
+
+Fresh `verify-dev` immediately before transition reproduced the corrected
+DEVELOPMENT corpus: 448 episodes / 114,688 rows, observations SHA-256
+`2f71a15d3aa43d2617ee430f9b60f4e413dd439a22240dba280abb079e18ea7d`
+and truth-sidecar SHA-256
+`09faa9a88f798d45b4a61bfc8b970696d6a2b2aa41d574ac3403262a936a1b32`.
+D142 changes lifecycle state/documentation only; Protocol V1, source,
+implementation pins, seed/split rules and corpus bytes are unchanged.
+
+For LAB-002, S40 authorizes the frozen **Code-32** DEVELOPMENT baseline only:
+implement the frozen equations, evaluate the 32 lexicographically ordered
+tuples exactly once, select the maximum frozen DEV objective with lower-index
+tie break, and freeze the selected Code tuple plus full DEV Code Pareto
+frontier and reproducibility evidence. The generic S40 LLM wording does not
+create a separate LAB-002 LLM radar contestant; `Route-All -> LLM` remains
+the downstream workload/cost reference.
+
+Fly-inspired-32 implementation/tuning remains closed until S50. Locked LAB-002
+generation/inspection, benchmark/winner claims, S50/S60/S70 transition, real
+social raw content, FlyWire and A5 changes remain prohibited.
+
+Exact next is a separate S40 Code-32 implementation/calibration/freeze work
+block. S40 exit requires reproducible frozen baseline evidence, a fresh
+independent S40 exit review and a separate owner S40 -> S50 decision.
+
+Source: D141 review and D142 owner journal/checkpoint.

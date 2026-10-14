@@ -3,9 +3,9 @@ schema_version: 1
 lab: LabFlyBain
 active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1
-state_id: S30
-state: DATA_READY
-status: d141_s30_exit_accepted_owner_transition_pending
+state_id: S40
+state: BASELINES_READY
+status: d142_owner_opened_s40_code_baseline
 last_updated: 2026-10-14
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,9 +13,25 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-**LAB-002 S30 / DATA_READY / Protocol V1 FROZEN. D141 independently ACCEPTED the D140 S30 exit gate after reproducing final committed evidence from a fresh clean worktree and verifying real source drift still fails closed. Owner transition approval is required before S40; S40 remains closed. A5 remains S99 archived.**
+**LAB-002 S40 / BASELINES_READY / Protocol V1 FROZEN. D142 records the owner's explicit acceptance of D141 and opens S40 for Code-32 implementation/calibration/freeze on DEVELOPMENT only. Fly remains closed until S50; locked LAB-002 data and benchmark remain closed. A5 remains S99 archived.**
 
-## Active D141 — Independent S30 exit ACCEPTED; owner transition pending (2026-10-14)
+## Active D142 — Owner accepts D141 and opens S40 / BASELINES_READY (2026-10-14)
+
+The owner explicitly replied `อนุมัติ` after D141 independently accepted the S30 exit gate. This authorizes the canonical transition **S30 / DATA_READY -> S40 / BASELINES_READY** only.
+
+Fresh `verify-dev` immediately before this checkpoint still reproduces 448 DEVELOPMENT episodes / 114,688 rows with observations SHA-256 `2f71a15d3aa43d2617ee430f9b60f4e413dd439a22240dba280abb079e18ea7d` and truth SHA-256 `09faa9a88f798d45b4a61bfc8b970696d6a2b2aa41d574ac3403262a936a1b32`. D142 changes lifecycle state/documentation only; no source, implementation pin, seed, split rule or corpus byte changed.
+
+**S40 authority:** implement, evaluate, calibrate and freeze the frozen **Code-32** baseline on DEVELOPMENT only. Evaluate all 32 lexicographically ordered tuples exactly once using the frozen objective `macro_recall - 0.25*route_fraction - 0.10*min(false_requests_per_1000/1000,1)`; ties select the lower tuple index. Record/freeze the full DEV Code Pareto frontier required by Protocol V1. `Route-All -> LLM` remains a downstream workload/cost reference, not a separate LLM radar contestant.
+
+**Still closed:** Fly-inspired-32 until S50; locked LAB-002 batch generation/inspection; benchmark/winner claims; S50/S60/S70 transition; real social raw content; FlyWire; A5 changes; protocol/schema/seed/split/DEV corpus changes.
+
+**Exact next:** run a separate S40 work block to implement/evaluate/freeze Code-32 on DEVELOPMENT only and return reproducible S40 exit-candidate evidence or BLOCK. Fresh independent S40 exit review and a separate owner S40 -> S50 decision are required before Fly work.
+
+D142 evidence:
+- `experiments/LAB-002-social-news-radar/manifests/d142-owner-accept-d141-open-s40/checkpoint.json`
+- `journal/2026-10-14-d142-owner-accept-d141-open-s40.md`
+
+## Historical D141 — Independent S30 exit ACCEPTED; fulfilled by D142 owner transition
 
 D141 reviewed exact final D140 commit `7706a62` from a fresh detached clean worktree with the corrected DEVELOPMENT corpus copied in read-only. The committed D140 broad validator returned S30 EXIT CANDIDATE with 0 failure reasons; EOL/Git-clean regression passed; truth/pair cross-check passed; S30 unit tests passed 6/6; and the unchanged mask checker found 0 mask/tick and 0 internal coverage mismatches.
 
@@ -27,7 +43,7 @@ Git scope review confirms D139 -> final D140 changes no canonical `src/`, `scrip
 
 **Independent verdict: ACCEPT S30 EXIT GATE SATISFIED.** D141 is review-only and does not open S40.
 
-**Exact next:** owner must explicitly accept D141 and authorize a separate S30 -> S40 / BASELINES_READY transition. No Code/Fly implementation or tuning begins before that decision.
+**Historical exact next, fulfilled by D142:** owner accepted D141 and opened S40 / BASELINES_READY. Code-32 DEVELOPMENT-only baseline work is now the active next action; Fly remains closed until S50.
 
 D141 evidence:
 - `experiments/LAB-002-social-news-radar/S30_REVIEW_D141.md`

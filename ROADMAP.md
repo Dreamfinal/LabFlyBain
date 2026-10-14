@@ -106,22 +106,24 @@ activity than an expensive LLM/editor can inspect continuously.
 
 D-107 establishes the desired PRODUCT: a cheap Code/Fly attention/navigation
 controller for real social browsing, with LLM reasoning only after ROUTE.
-**Current first experiment: D-141 S30 / DATA_READY — S30 EXIT ACCEPTED, OWNER TRANSITION PENDING.**
-D-140 repaired D139's clean-checkout validator EOL dependency without changing
-corpus/scientific bytes. D-141 then independently reviewed exact final D140
-commit `7706a62` from a fresh detached worktree.
+**Current first experiment: D-142 S40 / BASELINES_READY — Code-32 DEV baseline OPEN.**
+D-141 independently accepted the S30 exit gate. On 2026-10-14 the owner
+explicitly replied `อนุมัติ`, accepting D141 and authorizing the separate
+**S30 -> S40 / BASELINES_READY** transition.
 
-Fresh committed-tool reruns reproduce D140 exactly: broad validator returns
-S30 EXIT CANDIDATE with 0 failure reasons, EOL regression PASS, truth/pair PASS,
-S30 unit tests 6/6 PASS, and unchanged mask checker 0/0. Fresh D141 outputs are
-semantically identical to committed D140 evidence. An adversarial content
-mutation of a pinned source correctly triggers
-`IMPLEMENTATION_WORKTREE_GIT_CLEAN_MISMATCH`, then restores clean.
+Fresh transition `verify-dev` still reproduces the corrected 448-episode /
+114,688-row DEVELOPMENT corpus and D141-approved hashes. D142 changes
+lifecycle state/documentation only.
 
-**D-141 independently ACCEPTS the S30 EXIT GATE.** This is review-only; state
-remains S30 / DATA_READY and S40 stays closed until the owner separately
-accepts D141 and authorizes S30 -> S40 / BASELINES_READY. No Code/Fly
-implementation or tuning begins before that owner decision.
+S40 now authorizes the frozen **Code-32** path on DEVELOPMENT only: implement
+the frozen equations, evaluate the 32 lexicographic tuples exactly once,
+select by the frozen DEV objective with lower-index tie break, record/freeze
+the Code DEV winner and full Code Pareto frontier, and pin reproducible
+source/config/runtime/input evidence. `Route-All -> LLM` remains a downstream
+workload/cost reference rather than a separate LAB-002 radar contestant.
+
+Fly-inspired-32 remains closed until S50. Locked LAB-002 generation/inspection,
+benchmark/winner claims and S50+ transitions remain closed.
 
 North Star:
 
@@ -453,18 +455,18 @@ Planning source:
 After Protocol V1 freezes, implement and seal acquisition, clustering, signal
 materialization and hidden-label infrastructure exactly to that contract.
 
-**LAB-002 status: NOT STARTED.**
+**LAB-002 status: COMPLETE — corrected S20 exit accepted at D136.**
 
 ### S30 — DATA_READY
 Validate chronology, source coverage, cluster quality, reference labels,
 dev/locked separation and leakage boundaries.
 
-**LAB-002 status: NOT STARTED.**
+**LAB-002 status: COMPLETE — D141 independently accepted S30 exit.**
 
 ### S40 — BASELINES_READY
 Implement/calibrate/freeze strong Code Radar on development data only.
 
-**LAB-002 status: NOT STARTED.**
+**LAB-002 status: ACTIVE — D142 owner-opened Code-32 DEVELOPMENT baseline phase.**
 
 ### S50 — FLY_READY
 Implement/map/calibrate/freeze Fly Radar on development data only.

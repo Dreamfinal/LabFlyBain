@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-142",
+  "date": "2026-10-14",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "repository": "Dreamfinal/LabFlyBain",
+  "base_commit": "c1dbd1d",
+  "owner_decision": "APPROVE_D141_AND_OPEN_S40_BASELINES_READY",
+  "owner_reply": "อนุมัติ",
+  "state_before": {
+    "id": "S30",
+    "name": "DATA_READY",
+    "status": "d141_s30_exit_accepted_owner_transition_pending"
+  },
+  "state_after": {
+    "id": "S40",
+    "name": "BASELINES_READY",
+    "status": "d142_owner_opened_s40_code_baseline"
+  },
+  "active_protocol": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1",
+  "protocol_status": "FROZEN",
+  "d141_review_commit": "c1dbd1d",
+  "d141_verdict": "ACCEPT_S30_EXIT_GATE_SATISFIED_OWNER_TRANSITION_PENDING",
+  "fresh_transition_verify_dev": {
+    "verified": true,
+    "episodes": 448,
+    "rows": 114688,
+    "observations_sha256": "2f71a15d3aa43d2617ee430f9b60f4e413dd439a22240dba280abb079e18ea7d",
+    "truth_sidecar_sha256": "09faa9a88f798d45b4a61bfc8b970696d6a2b2aa41d574ac3403262a936a1b32",
+    "runtime": {
+      "implementation": "CPython",
+      "version": "3.14.4"
+    }
+  },
+  "transition_only": true,
+  "source_changed": false,
+  "implementation_pins_changed": false,
+  "dev_corpus_changed": false,
+  "locked_lab002_data_generated_or_inspected": false,
+  "contestants_run": false,
+  "s50_open": false,
+  "s60_open": false,
+  "s70_open": false,
+  "a5": "S99 archived unchanged",
+  "s40_scope": [
+    "Implement, evaluate, calibrate and freeze Code-32 on the fixed DEVELOPMENT corpus only.",
+    "Use the frozen Code-32 Cartesian grid of 32 tuples exactly once each, lexicographic order, ties to lower tuple index.",
+    "Use the frozen DEV objective macro_recall - 0.25*route_fraction - 0.10*min(false_requests_per_1000/1000,1).",
+    "Freeze the Code development winner and full Code Pareto frontier required by Protocol V1 before any future locked access.",
+    "Route-All->LLM remains a downstream workload/cost reference; no separate LLM radar contestant is required for LAB-002."
+  ],
+  "prohibited": [
+    "No Fly-inspired-32 implementation or tuning before S50.",
+    "No locked LAB-002 batch generation or inspection.",
+    "No benchmark/winner claim.",
+    "No S50/S60/S70 transition.",
+    "No real social raw-content processing or FlyWire dependency.",
+    "No A5 modification.",
+    "No protocol, schema, seed, split, or DEVELOPMENT corpus change."
+  ],
+  "next_action": "Run a separate S40 work block to implement/evaluate/freeze the frozen Code-32 baseline on DEVELOPMENT only, produce reproducible evidence, and stop for independent S40 exit review before any S50 transition."
+}

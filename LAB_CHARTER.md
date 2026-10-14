@@ -19,25 +19,27 @@ result is valid.
 
 ## Active scope after D-093
 
-**Current D-141 amendment (2026-10-14):** LAB-002 remains the sole active
-experiment at **S30 / DATA_READY**, and the S30 exit gate is now
-**independently ACCEPTED pending owner transition**.
+**Current D-142 amendment (2026-10-14):** LAB-002 is now the sole active
+experiment at **S40 / BASELINES_READY** after the owner explicitly replied
+`อนุมัติ` to D141's independent S30 exit acceptance.
 
-D141 independently reproduced final committed D140 evidence from a fresh
-detached worktree at `7706a62`. Broad validation, EOL regression, truth/pair
-cross-check, S30 unit tests and the unchanged mask checker all pass exactly as
-committed. Fresh outputs are semantically identical to D140 evidence. A
-temporary real-content mutation of a pinned source is correctly rejected,
-proving the EOL-safe correction still fails closed on semantic drift.
+Fresh transition verification still reproduces the corrected DEVELOPMENT
+corpus and D141-approved hashes. D142 itself changes lifecycle state and
+documentation only; Protocol V1, source, implementation pins, seed/split rules
+and corpus bytes are unchanged.
 
-D141 is review-only. **S40 remains closed until a separate owner decision
-explicitly accepts D141 and authorizes S30 -> S40 / BASELINES_READY.** No
-corpus/source/pin change, Code/Fly implementation, tuning, locked LAB-002
-generation, scientific benchmark, real social data or FlyWire work is
-authorized. A5 remains S99 archived.
+S40 authorizes only the frozen **Code-32** DEVELOPMENT path: implement,
+evaluate/calibrate and freeze all 32 tuples under the frozen objective and tie
+rules, then freeze the Code winner/frontier and reproducibility evidence.
+LAB-002 does not require a separate LLM radar contestant; `Route-All -> LLM`
+remains a workload/cost reference.
+
+Fly implementation/tuning remains closed until S50. Locked LAB-002 generation,
+benchmark execution/winner claims, S50+ transitions, real social raw content,
+FlyWire work and A5 changes remain prohibited.
 
 The sole active canonical experiment is **LAB-002 — Social News Radar**
-at **S30 — DATA_READY**. Protocol V1 remains frozen; no scientific
+at **S40 — BASELINES_READY**. Protocol V1 remains frozen; no scientific
 Code/Fly winner result or real-news performance claim exists.
 
 The business role is pre-reasoning attention allocation for social/community
