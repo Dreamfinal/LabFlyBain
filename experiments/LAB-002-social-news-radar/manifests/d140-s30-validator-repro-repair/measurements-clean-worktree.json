@@ -1,0 +1,296 @@
+{
+  "boundary_tests": [
+    {
+      "name": "F1 inclusive 240 delta",
+      "status": "PASS"
+    },
+    {
+      "name": "F1 below 240 rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "F2 inclusive threshold",
+      "status": "PASS"
+    },
+    {
+      "name": "F2 below sum rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "F4 inclusive 700 and 300 rise",
+      "status": "PASS"
+    },
+    {
+      "name": "F4 below rise rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "F5 inclusive bounds",
+      "status": "PASS"
+    },
+    {
+      "name": "F5 above upper bound rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "F3 inclusive 32-tick gap",
+      "status": "PASS"
+    },
+    {
+      "name": "F3 below 32-tick gap rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "F6 inclusive five idle ticks and four-tick return",
+      "status": "PASS"
+    },
+    {
+      "name": "F6 over four-tick return rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "F7 inclusive threshold",
+      "status": "PASS"
+    },
+    {
+      "name": "F7 below threshold rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "duplicate JSON key fail closed",
+      "status": "PASS"
+    },
+    {
+      "name": "CRLF fail closed",
+      "status": "PASS"
+    },
+    {
+      "name": "missing final LF fail closed",
+      "status": "PASS"
+    },
+    {
+      "name": "zero scheduled coverage convention",
+      "status": "PASS"
+    },
+    {
+      "name": "coverage mismatch fail closed",
+      "status": "PASS"
+    },
+    {
+      "name": "paired balanced sample returns chance on equal values",
+      "status": "PASS"
+    }
+  ],
+  "custody": {
+    "appcontainer_evidence_reused": "D128/D130/D131 accepted isolation evidence; no production isolation code changed",
+    "contestant_directory_files": [
+      "manifest.json",
+      "observations.jsonl"
+    ],
+    "current_environment_evaluator_path_hits": 0,
+    "evaluator_auxiliary_files": [
+      {
+        "bytes": 62501,
+        "custody": "evaluator-only directory; no per-episode identity/truth fields",
+        "file": "build-report.json",
+        "sha256": "e2cf58a270ef1155cc8aae196d1bc3f971992788dba787afe3173285eaa5adcf"
+      }
+    ],
+    "evaluator_directory_files": [
+      "build-report.json",
+      "manifest.json",
+      "truth-sidecar.jsonl"
+    ],
+    "locked_batches_predeclared": [
+      "LAB002-D120-LOCKED-A",
+      "LAB002-D120-LOCKED-B"
+    ],
+    "locked_evidence_generated_or_inspected": false,
+    "only_development_present": true
+  },
+  "dataset": {
+    "episodes": 448,
+    "identity_keys_unique": 448,
+    "observation_rows": 114688,
+    "per_family": {
+      "F1": {
+        "background_negative": 32,
+        "paired_decoy": 16,
+        "positive": 16
+      },
+      "F2": {
+        "background_negative": 32,
+        "paired_decoy": 16,
+        "positive": 16
+      },
+      "F3": {
+        "background_negative": 32,
+        "paired_decoy": 16,
+        "positive": 16
+      },
+      "F4": {
+        "background_negative": 32,
+        "paired_decoy": 16,
+        "positive": 16
+      },
+      "F5": {
+        "background_negative": 32,
+        "paired_decoy": 16,
+        "positive": 16
+      },
+      "F6": {
+        "background_negative": 32,
+        "paired_decoy": 16,
+        "positive": 16
+      },
+      "F7": {
+        "background_negative": 32,
+        "paired_decoy": 16,
+        "positive": 16
+      }
+    },
+    "role_counts": {
+      "background_negative": 224,
+      "paired_decoy": 112,
+      "positive": 112
+    },
+    "split_namespace": "DEVELOPMENT",
+    "ticks_per_episode": 256
+  },
+  "decision_id": "D-140",
+  "episodes": {
+    "per_episode_hashes_checked": 448,
+    "presentation_order_sha256": "2ce015b85e540ccb2b9adb0b772829df9c27bb7456178487b8bc9f84b08ab47d",
+    "target_ids_consistent": true,
+    "wire_rows_checked": 114688
+  },
+  "failure_reasons": [],
+  "file_pins": {
+    "contestant/manifest.json": {
+      "bytes": 59573,
+      "sha256": "2d70d09752e9689ccfe89a197594870b3e3d7ede756d0904732bc9ae664dc481"
+    },
+    "contestant/observations.jsonl": {
+      "bytes": 24371640,
+      "sha256": "2f71a15d3aa43d2617ee430f9b60f4e413dd439a22240dba280abb079e18ea7d"
+    },
+    "evaluator/manifest.json": {
+      "bytes": 975,
+      "sha256": "ead9be979c137362dab508f6e195c2966753000f2094a087b8a9ed903c874626"
+    },
+    "evaluator/truth-sidecar.jsonl": {
+      "bytes": 898894,
+      "sha256": "09faa9a88f798d45b4a61bfc8b970696d6a2b2aa41d574ac3403262a936a1b32"
+    }
+  },
+  "limitations": [
+    "No locked data was generated or inspected.",
+    "S30 data/reference quality only; no contestant, policy benchmark, or performance claim.",
+    "Opaque recipe record keys are evaluator-only; the frozen recipe index mask was independently mapped onto role-specific ticks to test per-tick missingness."
+  ],
+  "missingness_by_family": {
+    "F1": {
+      "row_mismatches": 0,
+      "rows_checked": 16384
+    },
+    "F2": {
+      "row_mismatches": 0,
+      "rows_checked": 16384
+    },
+    "F3": {
+      "row_mismatches": 0,
+      "rows_checked": 16384
+    },
+    "F4": {
+      "row_mismatches": 0,
+      "rows_checked": 16384
+    },
+    "F5": {
+      "row_mismatches": 0,
+      "rows_checked": 16384
+    },
+    "F6": {
+      "row_mismatches": 0,
+      "rows_checked": 16384
+    },
+    "F7": {
+      "row_mismatches": 0,
+      "rows_checked": 16384
+    }
+  },
+  "pairs": {
+    "audit_population": "112 target/decoy pairs; 50/50 paired members",
+    "f5_f7_tickwise_multisets_checked": 32,
+    "matched_pairs_checked": 112,
+    "max_column": null,
+    "max_one_column_balanced_accuracy": 0.5,
+    "mismatch_count": 0,
+    "nuisance_numeric_columns": 820,
+    "threshold": 0.55
+  },
+  "phase": "S30 / DATA_READY",
+  "protocol_id": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1",
+  "provenance": {
+    "current_generator_sha256": "1b25fca85f9b0fea4945957af95962352a2c38034c39456713dd297334940dc6",
+    "frozen_source_commit": "badde387b315dae7c9f3fed7f7829582e21cb2b6",
+    "frozen_source_pin_count": 10,
+    "generation_implementation_pin_commit": "39222cbee95d5a7aae4ba5c11a3ce4aaa900a577",
+    "generation_implementation_pin_sha256": "4d89ecd9c01ea500228c59cca3bb2344becb35671d0af96ab9cdad36c1acc89e",
+    "generation_runtime_pin_matches": true,
+    "generator_sha256": "1b25fca85f9b0fea4945957af95962352a2c38034c39456713dd297334940dc6",
+    "implementation_pin_count": 5,
+    "implementation_pins_sha256": "4d89ecd9c01ea500228c59cca3bb2344becb35671d0af96ab9cdad36c1acc89e",
+    "runtime": {
+      "executable": "C:\\Users\\Topkisser\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+      "implementation": "CPython",
+      "platform": "Windows-11-10.0.26200-SP0",
+      "version": "3.14.4"
+    },
+    "runtime_pin_matches": true,
+    "third_party_dependency_count": 0
+  },
+  "reference": {
+    "deadline_rule": "inclusive; frozen family-specific deadline",
+    "negative_assigned_family_zero_witnesses": 336,
+    "per_family": {
+      "F1": {
+        "deadline_consistency_checked": 16,
+        "negative_zero_witness_checked": 48,
+        "positive_checked": 16
+      },
+      "F2": {
+        "deadline_consistency_checked": 16,
+        "negative_zero_witness_checked": 48,
+        "positive_checked": 16
+      },
+      "F3": {
+        "deadline_consistency_checked": 16,
+        "negative_zero_witness_checked": 48,
+        "positive_checked": 16
+      },
+      "F4": {
+        "deadline_consistency_checked": 16,
+        "negative_zero_witness_checked": 48,
+        "positive_checked": 16
+      },
+      "F5": {
+        "deadline_consistency_checked": 16,
+        "negative_zero_witness_checked": 48,
+        "positive_checked": 16
+      },
+      "F6": {
+        "deadline_consistency_checked": 16,
+        "negative_zero_witness_checked": 48,
+        "positive_checked": 16
+      },
+      "F7": {
+        "deadline_consistency_checked": 16,
+        "negative_zero_witness_checked": 48,
+        "positive_checked": 16
+      }
+    },
+    "positive_prefixes_checked": 112
+  },
+  "schema_version": 1,
+  "verdict": "S30 EXIT CANDIDATE"
+}

@@ -1,0 +1,26 @@
+{
+  "corpus_modified": false,
+  "decision_id": "D-140",
+  "examples": [],
+  "input_sha256": {
+    "observations.jsonl": "2f71a15d3aa43d2617ee430f9b60f4e413dd439a22240dba280abb079e18ea7d",
+    "truth-sidecar.jsonl": "09faa9a88f798d45b4a61bfc8b970696d6a2b2aa41d574ac3403262a936a1b32"
+  },
+  "method": "Standalone D124 recipe key/index reconstruction; no S20 or primary S30 validator imports",
+  "mismatches_by_family": {
+    "F1": 0,
+    "F2": 0,
+    "F3": 0,
+    "F4": 0,
+    "F5": 0,
+    "F6": 0,
+    "F7": 0
+  },
+  "schema_version": 1,
+  "sidecar_records": 448,
+  "sorted_mask_to_role_tick_mismatches": 0,
+  "source_checker": "scripts/lab002_s30_mask_crosscheck.py (unchanged D133 checker)",
+  "verdict": "NO_MASK_TICK_MISMATCH",
+  "wire_internal_coverage_formula_mismatches": 0,
+  "wire_rows": 114688
+}

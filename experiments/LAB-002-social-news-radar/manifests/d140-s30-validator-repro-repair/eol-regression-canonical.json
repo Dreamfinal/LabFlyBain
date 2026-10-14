@@ -1,0 +1,61 @@
+{
+  "actual_worktree_all_pass": true,
+  "decision_id": "D-140",
+  "files_checked": 5,
+  "rows": [
+    {
+      "actual_worktree_clean_blob_sha1": "5548afe31dee1d055f3377d334ed7797e27d6da1",
+      "actual_worktree_pass": true,
+      "eol_equivalence_required": false,
+      "exact_blob_clean_hash_pass": true,
+      "path": "src/lab002_synthetic_s20.py",
+      "pinned_git_blob_sha1": "5548afe31dee1d055f3377d334ed7797e27d6da1",
+      "text_attr": "unset"
+    },
+    {
+      "actual_worktree_clean_blob_sha1": "745fbc4b0bf0a5a65a67f5e6054fa02623d7840d",
+      "actual_worktree_pass": true,
+      "crlf_clean_blob_sha1": "745fbc4b0bf0a5a65a67f5e6054fa02623d7840d",
+      "crlf_pass": true,
+      "eol_equivalence_required": true,
+      "lf_clean_blob_sha1": "745fbc4b0bf0a5a65a67f5e6054fa02623d7840d",
+      "lf_pass": true,
+      "path": "src/lab002_synthetic_isolation.py",
+      "pinned_git_blob_sha1": "745fbc4b0bf0a5a65a67f5e6054fa02623d7840d",
+      "text_attr": "unspecified"
+    },
+    {
+      "actual_worktree_clean_blob_sha1": "1cb1b4c10f1ea5780d7dd409aa55b4d928fb7656",
+      "actual_worktree_pass": true,
+      "eol_equivalence_required": false,
+      "exact_blob_clean_hash_pass": true,
+      "path": "scripts/lab002_s20.py",
+      "pinned_git_blob_sha1": "1cb1b4c10f1ea5780d7dd409aa55b4d928fb7656",
+      "text_attr": "unset"
+    },
+    {
+      "actual_worktree_clean_blob_sha1": "cf2a70abc43a2818099ba96d44abb1ca6ab1d118",
+      "actual_worktree_pass": true,
+      "eol_equivalence_required": false,
+      "exact_blob_clean_hash_pass": true,
+      "path": "tests/synthetic_attention_s20/test_implementation.py",
+      "pinned_git_blob_sha1": "cf2a70abc43a2818099ba96d44abb1ca6ab1d118",
+      "text_attr": "unset"
+    },
+    {
+      "actual_worktree_clean_blob_sha1": "9e007fb66fadc16f900128d596326d76d652813a",
+      "actual_worktree_pass": true,
+      "crlf_clean_blob_sha1": "9e007fb66fadc16f900128d596326d76d652813a",
+      "crlf_pass": true,
+      "eol_equivalence_required": true,
+      "lf_clean_blob_sha1": "9e007fb66fadc16f900128d596326d76d652813a",
+      "lf_pass": true,
+      "path": "tests/synthetic_attention_d128/test_isolation.py",
+      "pinned_git_blob_sha1": "9e007fb66fadc16f900128d596326d76d652813a",
+      "text_attr": "unspecified"
+    }
+  ],
+  "schema_version": 1,
+  "text_eol_variants_all_pass": true,
+  "verdict": "PASS"
+}

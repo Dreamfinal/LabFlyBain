@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1
 state_id: S30
 state: DATA_READY
-status: d139_s30_exit_review_blocked_validator_reproducibility
+status: d140_s30_exit_candidate_validator_repro_repaired
 last_updated: 2026-10-14
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,9 +13,31 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-**LAB-002 S30 / DATA_READY / Protocol V1 FROZEN. D139 independently reviewed D138 and BLOCKED S30 exit acceptance because the committed broad validator is clean-checkout EOL-dependent. No new corpus/data defect was found. S40 remains closed. A5 remains S99 archived.**
+**LAB-002 S30 / DATA_READY / Protocol V1 FROZEN. D140 corrected D139's clean-checkout validator EOL dependency and reproduced identical S30 validation results on canonical and fresh clean worktrees. D140 returns S30 EXIT CANDIDATE pending fresh independent review; S40 remains closed. A5 remains S99 archived.**
 
-## Active D139 — Independent S30 exit review BLOCKED on validator reproducibility (2026-10-14)
+## Active D140 — Validator reproducibility repaired; S30 EXIT CANDIDATE (2026-10-14)
+
+D140 changes validation tooling/evidence only. The D138 broad validator's raw checkout-byte comparison was replaced with path-aware Git-clean hashing (`git hash-object --path=<path> --stdin`) against the pinned Git blob id. No DEVELOPMENT corpus byte, scientific source, implementation pin, seed, split rule, contestant code or benchmark input changed.
+
+A dedicated EOL regression now respects repository attributes: `-text` paths retain exact raw/blob semantics, while text-normalized paths must map both LF and CRLF representations to the same pinned blob. All five implementation-pinned files pass.
+
+The corrected validator source was committed first at `6b6d59b`. Fresh validation on both the canonical tree and a detached clean worktree at that exact commit returns the same result: **S30 EXIT CANDIDATE**, failure reasons 0, 448 episodes / 114,688 rows, 112/112 matched pairs, pair mismatches 0, maximum one-column balanced accuracy 0.50, and missingness/coverage mismatches 0. EOL regression, truth/pair cross-check and S30 unit tests 6/6 pass in both environments. Canonical and clean-worktree outputs are semantically identical and the clean worktree remains Git-clean.
+
+The unchanged D133 mask checker again reports 0 mask/tick and 0 wire-internal coverage mismatches. All five canonical DEVELOPMENT hashes remain exactly D135/D136/D138, proving no data write occurred.
+
+**Verdict: D139 validator reproducibility blocker CLOSED. D140 = S30 EXIT CANDIDATE.** This is not S30 exit acceptance.
+
+**Exact next:** fresh independent S30 exit review of D140 evidence from the committed checkpoint. If accepted, request a separate owner decision before S30 -> S40 / BASELINES_READY. Do not open S40 automatically.
+
+D140 evidence:
+- `experiments/LAB-002-social-news-radar/S30_VALIDATOR_REPRO_CORRECTION_D140.md`
+- `experiments/LAB-002-social-news-radar/manifests/d140-s30-validator-repro-repair/checkpoint.json`
+- `experiments/LAB-002-social-news-radar/manifests/d140-s30-validator-repro-repair/tests.json`
+- `experiments/LAB-002-social-news-radar/manifests/d140-s30-validator-repro-repair/measurements-canonical.json`
+- `experiments/LAB-002-social-news-radar/manifests/d140-s30-validator-repro-repair/measurements-clean-worktree.json`
+- `journal/2026-10-14-d140-s30-validator-repro-repair.md`
+
+## Historical D139 — S30 exit review blocked on validator reproducibility (fulfilled by D140 correction)
 
 D139 reviewed exact D138 commit `1d581fc` from a fresh detached clean worktree. The corrected DEVELOPMENT corpus was copied in for read-only review. The committed D138 truth/pair cross-check passed and S30 validator unit tests passed 6/6, but the committed broad validator failed with `IMPLEMENTATION_WORKTREE_BYTES_MISMATCH`.
 
@@ -23,7 +45,7 @@ The failure is isolated to Windows checkout EOL representation. Two pinned files
 
 **Finding:** no new corpus/data defect is demonstrated. The blocker is D138 validation-tool reproducibility: raw checkout bytes were compared directly to Git blob bytes, making the validator environment-dependent. Applying the lab's clean-checkout reproducibility standard, D139 cannot accept D138 S30 exit yet.
 
-**Exact next:** stay S30 and perform a separate validation-tool correction only. Preserve D138 evidence, change worktree pin verification to Git-clean/path-aware normalization, add LF/CRLF regression coverage, rerun corrected validation on canonical and fresh clean worktrees, then return fresh S30 candidate evidence for another independent review. No data/source repair is authorized.
+**Historical exact next, fulfilled by D140:** validator-only reproducibility correction completed with canonical/clean semantic-equivalent reruns. Fresh independent S30 exit review of D140 is now required; S40 remains closed.
 
 D139 evidence:
 - `experiments/LAB-002-social-news-radar/S30_REVIEW_D139.md`

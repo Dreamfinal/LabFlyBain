@@ -1,0 +1,85 @@
+diff --git a/experiments/LAB-002-social-news-radar/manifests/d138-s30-validation/validator_snapshot.py b/experiments/LAB-002-social-news-radar/manifests/d140-s30-validator-repro-repair/validator_snapshot.py
+index 2d1d626..36ab804 100644
+--- a/experiments/LAB-002-social-news-radar/manifests/d138-s30-validation/validator_snapshot.py
++++ b/experiments/LAB-002-social-news-radar/manifests/d140-s30-validator-repro-repair/validator_snapshot.py
+@@ -1,4 +1,4 @@
+-"""D138 independent, read-only S30 audit of the corrected LAB-002 DEVELOPMENT corpus.
++"""D140 corrected, clean-checkout-reproducible S30 audit of the LAB-002 DEVELOPMENT corpus.
+
+ This module intentionally does not import the S20 generator, encoder, or
+ evaluator. It reads the existing local-only corpus and frozen Git blobs,
+@@ -20,7 +20,7 @@ from typing import Any
+
+ ROOT = Path(__file__).resolve().parents[4]
+ CORPUS = ROOT / "data/processed/lab002_s20_dev"
+-OUT = ROOT / "experiments/LAB-002-social-news-radar/manifests/d138-s30-validation"
++OUT = ROOT / "experiments/LAB-002-social-news-radar/manifests/d140-s30-validator-repro-repair"
+ FREEZE = ROOT / "experiments/LAB-002-social-news-radar/manifests/d125-owner-freeze-s20-open/lab002-synthetic-protocol-v1-freeze.json"
+ IMPL_PINS = ROOT / "experiments/LAB-002-social-news-radar/manifests/s20-implementation/implementation-pins.json"
+ GENERATION_COMMIT = "39222cbee95d5a7aae4ba5c11a3ce4aaa900a577"
+@@ -407,8 +407,12 @@ def audit() -> dict[str, Any]:
+                 or blob_sha1(data) != pin["git_blob_sha1"]):
+             raise InvalidData("IMPLEMENTATION_PIN_MISMATCH")
+         work = (ROOT / pin["path"]).read_bytes()
+-        if data != work:
+-            raise InvalidData("IMPLEMENTATION_WORKTREE_BYTES_MISMATCH")
++        work_blob_id = subprocess.run(
++            ["git", "hash-object", f"--path={pin['path']}", "--stdin"],
++            cwd=ROOT, input=work, check=True, stdout=subprocess.PIPE
++        ).stdout.decode("ascii").strip()
++        if work_blob_id != pin["git_blob_sha1"]:
++            raise InvalidData("IMPLEMENTATION_WORKTREE_GIT_CLEAN_MISMATCH")
+     if sha(generation_impl_bytes) != "4d89ecd9c01ea500228c59cca3bb2344becb35671d0af96ab9cdad36c1acc89e":
+         raise InvalidData("GENERATION_IMPLEMENTATION_PIN_FILE_HASH")
+     generation_files = generation_impl["files"]
+@@ -779,7 +783,7 @@ def audit() -> dict[str, Any]:
+         raise InvalidData("BOUNDARY_TEST_FAILURE")
+     return {
+         "schema_version": 1,
+-        "decision_id": "D-138",
++        "decision_id": "D-140",
+         "phase": "S30 / DATA_READY",
+         "protocol_id": PROTOCOL_ID,
+         "dataset": {"split_namespace": "DEVELOPMENT", "episodes": 448, "ticks_per_episode": 256,
+@@ -832,7 +836,7 @@ def write_evidence(measurements: dict[str, Any]) -> None:
+     if crosscheck_path.is_file():
+         crosscheck = json.loads(crosscheck_path.read_bytes())
+         measurements["secondary_mask_crosscheck"] = {
+-            "path": "experiments/LAB-002-social-news-radar/manifests/d133-s30-validation/mask-crosscheck.json",
++            "path": "experiments/LAB-002-social-news-radar/manifests/d140-s30-validator-repro-repair/mask-crosscheck.json",
+             "method": crosscheck.get("method"),
+             "result": crosscheck.get("verdict"),
+             "rows_checked": crosscheck.get("wire_rows"),
+@@ -840,7 +844,7 @@ def write_evidence(measurements: dict[str, Any]) -> None:
+             "wire_internal_coverage_formula_mismatches": crosscheck.get("wire_internal_coverage_formula_mismatches")}
+     (OUT / "measurements.json").write_text(json.dumps(measurements, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+     failure_codes = {item.get("code") for item in measurements.get("failure_reasons", [])}
+-    test_doc = {"schema_version": 1, "decision_id": "D-138", "tests": measurements["boundary_tests"],
++    test_doc = {"schema_version": 1, "decision_id": "D-140", "tests": measurements["boundary_tests"],
+                 "required_gates": {"wire_schema_and_canonical_bytes": "PASS",
+                                    "scheduled_missingness_and_coverage_accounting": "FAIL" if "WIRE_COVERAGE_MISSINGNESS_ACCOUNTING" in failure_codes else "PASS",
+                                    "provenance_and_hashes": "PASS",
+@@ -851,7 +855,7 @@ def write_evidence(measurements: dict[str, Any]) -> None:
+     if crosscheck_path.is_file():
+         crosscheck = json.loads(crosscheck_path.read_bytes())
+         test_doc["secondary_full_corpus_crosscheck"] = {
+-            "path": "experiments/LAB-002-social-news-radar/manifests/d133-s30-validation/mask-crosscheck.json",
++            "path": "experiments/LAB-002-social-news-radar/manifests/d140-s30-validator-repro-repair/mask-crosscheck.json",
+             "method": crosscheck.get("method"),
+             "result": crosscheck.get("verdict"),
+             "wire_rows": crosscheck.get("wire_rows"),
+@@ -862,12 +866,12 @@ def write_evidence(measurements: dict[str, Any]) -> None:
+
+ def main() -> int:
+     parser = argparse.ArgumentParser()
+-    parser.add_argument("--write", action="store_true", help="write aggregate evidence into the D133 manifest directory")
++    parser.add_argument("--write", action="store_true", help="write aggregate evidence into the D140 manifest directory")
+     args = parser.parse_args()
+     try:
+         result = audit()
+     except Exception as exc:
+-        result = {"schema_version": 1, "decision_id": "D-138", "phase": "S30 / DATA_READY",
++        result = {"schema_version": 1, "decision_id": "D-140", "phase": "S30 / DATA_READY",
+                   "verdict": "S30 BLOCKED", "failure_reason": str(exc).split(":", 1)[0],
+                   "failure_detail": str(exc)[:400], "dataset_modified": False,
+                   "frozen_sources_modified": False}

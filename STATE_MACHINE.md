@@ -765,3 +765,33 @@ for another independent review. No corpus/source/seed/split repair, contestant
 work, locked data or benchmark is authorized.
 
 Source: D139 review, journal and manifest evidence.
+
+
+### D-140 S30 Validator Reproducibility Repair — EXIT CANDIDATE (2026-10-14)
+
+D-140 closes D139's validation-tool clean-checkout blocker without changing
+canonical DEVELOPMENT data or scientific source. The D138 validator's raw
+worktree-byte equality check was replaced by path-aware Git-clean hashing
+(`git hash-object --path=<path> --stdin`) against each pinned Git blob id.
+
+An attribute-aware regression verifies exact semantics for `-text` paths and
+LF/CRLF equivalence for text-normalized paths. All five current
+implementation-pinned files pass.
+
+The corrected validator source was committed first at `6b6d59b`. Canonical
+and fresh detached worktree validation at that exact commit both return
+**S30 EXIT CANDIDATE** with zero failure reasons, zero pair mismatches,
+maximum nuisance balanced accuracy 0.50 and zero missingness/coverage
+mismatches. EOL regression, truth/pair cross-check and S30 unit tests pass in
+both environments. Canonical and clean-worktree outputs are semantically
+identical and the clean worktree remains Git-clean.
+
+The unchanged D133 mask checker again reports zero mask/tick and zero internal
+coverage mismatches. All canonical DEVELOPMENT file hashes remain unchanged.
+
+**D140 closes the D139 tooling blocker but does not accept S30 exit.** State
+remains **S30 / DATA_READY**; S40 stays closed. Exact next is a fresh
+independent S30 exit review of the committed D140 evidence. Only after that
+review accepts the gate may the owner make a separate S30 -> S40 decision.
+
+Source: D140 report, journal and manifest evidence.

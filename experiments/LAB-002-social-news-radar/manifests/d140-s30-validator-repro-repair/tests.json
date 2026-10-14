@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-140",
+  "phase": "S30 / DATA_READY",
+  "d139_blocker": "IMPLEMENTATION_WORKTREE_BYTES_MISMATCH from raw checkout-byte comparison",
+  "correction": "Git-clean/path-aware worktree pin verification via git hash-object --path",
+  "canonical": {
+    "broad_validator": "S30 EXIT CANDIDATE",
+    "failure_reasons": 0,
+    "eol_regression": "PASS",
+    "truth_pair_crosscheck": "PASS",
+    "s30_unit_tests": "6/6 PASS"
+  },
+  "clean_detached_worktree": {
+    "commit": "6b6d59b",
+    "broad_validator": "S30 EXIT CANDIDATE",
+    "failure_reasons": 0,
+    "eol_regression": "PASS",
+    "truth_pair_crosscheck": "PASS",
+    "s30_unit_tests": "6/6 PASS",
+    "git_clean_after": true
+  },
+  "equivalence": {
+    "measurements_semantic_equal": true,
+    "eol_regression_semantic_equal": true,
+    "truth_pair_semantic_equal": true
+  },
+  "data_quality": {
+    "rows": 114688,
+    "episodes": 448,
+    "matched_pairs": 112,
+    "pair_mismatches": 0,
+    "max_one_column_balanced_accuracy": 0.5,
+    "leakage_threshold": 0.55,
+    "missingness_coverage_mismatches": 0,
+    "mask_tick_mismatches": 0,
+    "wire_internal_coverage_formula_mismatches": 0
+  },
+  "overall": "S30 EXIT CANDIDATE"
+}

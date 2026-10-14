@@ -106,25 +106,25 @@ activity than an expensive LLM/editor can inspect continuously.
 
 D-107 establishes the desired PRODUCT: a cheap Code/Fly attention/navigation
 controller for real social browsing, with LLM reasoning only after ROUTE.
-**Current first experiment: D-139 S30 / DATA_READY — EXIT REVIEW BLOCKED ON VALIDATOR REPRODUCIBILITY.**
-D-138's data validation found no material corpus defect and returned S30 EXIT
-CANDIDATE. D-139 then reviewed exact D138 commit `1d581fc` from a fresh
-Windows worktree. The committed truth/pair cross-check and 6/6 S30 unit tests
-pass, but the committed broad validator fails with
-`IMPLEMENTATION_WORKTREE_BYTES_MISMATCH`.
+**Current first experiment: D-140 S30 / DATA_READY — S30 EXIT CANDIDATE after validator reproducibility repair.**
+D-139 blocked D138 exit acceptance because the broad validator compared raw
+Windows checkout bytes to pinned Git blob bytes. D-140 fixes only that evidence
+path: worktree files are now verified through path-aware Git-clean hashing
+against the pinned blob id, with explicit LF/CRLF regression coverage.
 
-The failure is checkout-EOL dependent, not a new data defect. Two pinned text
-files are committed LF blobs but clean-checkout CRLF; CRLF->LF normalization
-reproduces the exact pinned blobs. Therefore D139 blocks **exit acceptance**
-until the validation evidence is clean-checkout reproducible.
+The corrected validator was committed first at `6b6d59b` and rerun on both the
+canonical tree and a fresh detached worktree at that exact commit. Broad
+measurements, EOL regression and truth/pair outputs are semantically identical
+between the two environments; both return S30 EXIT CANDIDATE with no failure
+reasons, 0 pair mismatches, BA 0.50, and 0 missingness/coverage mismatches.
+The clean worktree remains Git-clean and canonical DEVELOPMENT hashes are
+unchanged.
 
-State stays S30 / DATA_READY. Exact next is a versioned validator-only
-reproducibility correction: preserve D138 evidence, use Git-clean/path-aware
-worktree pin verification, add LF/CRLF regression coverage, rerun canonical
-and clean-worktree S30 validation, then return fresh candidate evidence for
-another independent review. Corpus/source/seed/split repair is not authorized.
-S40, Code/Fly implementation/tuning, locked LAB-002 generation and benchmark
-remain closed.
+D-140 closes the D139 tooling blocker but is still **S30 EXIT CANDIDATE only**.
+S40 remains closed until a fresh independent S30 exit review accepts D140 and
+the owner makes a separate S30 -> S40 decision. No corpus/source/pin change,
+Code/Fly implementation/tuning, locked LAB-002 generation or benchmark is
+authorized.
 
 North Star:
 

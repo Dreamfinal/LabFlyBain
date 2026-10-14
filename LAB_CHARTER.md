@@ -19,21 +19,22 @@ result is valid.
 
 ## Active scope after D-093
 
-**Current D-139 amendment (2026-10-14):** LAB-002 remains the sole active
-experiment at **S30 / DATA_READY**. D138 found no material DEVELOPMENT corpus
-defect, but D139's fresh independent exit review blocks acceptance because the
-committed broad validator is not clean-checkout reproducible on Windows.
+**Current D-140 amendment (2026-10-14):** LAB-002 remains the sole active
+experiment at **S30 / DATA_READY** and is again an **S30 EXIT CANDIDATE** after
+closing D139's validation-tool clean-checkout blocker.
 
-The defect is validation tooling only: two pinned LF Git blobs check out as
-CRLF, and D138 incorrectly compares raw worktree bytes directly to blob bytes.
-Git-clean normalization reproduces all pinned content exactly. D139 does not
-identify a new corpus/data defect and does not authorize data/source repair.
+D140 changes only validation evidence tooling. Worktree implementation pins are
+verified through path-aware Git-clean hashing rather than raw checkout-byte
+equality, with explicit attribute-aware LF/CRLF regression coverage. The
+corrected validator produces semantically identical passing results on the
+canonical tree and a fresh clean worktree at committed correction source
+`6b6d59b`: failure reasons 0, pair mismatches 0, max nuisance BA 0.50, and
+missingness/coverage mismatches 0. Canonical corpus hashes remain unchanged.
 
-Stay S30. The next work is a versioned validator-only reproducibility
-correction with LF/CRLF regression coverage and fresh canonical + clean
-worktree reruns, followed by another independent S30 exit review. **S40
-remains closed.** No Code/Fly implementation, tuning, locked LAB-002
-generation, scientific benchmark, real social data or FlyWire work is
+D140 does not accept S30 exit and does not open S40. A fresh independent S30
+exit review is still required, followed by another separate owner transition
+decision. No corpus/source/pin repair, Code/Fly implementation, tuning, locked
+LAB-002 generation, scientific benchmark, real social data or FlyWire work is
 authorized. A5 remains S99 archived.
 
 The sole active canonical experiment is **LAB-002 — Social News Radar**
