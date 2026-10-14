@@ -967,3 +967,30 @@ S40 / BASELINES_READY. Exact next is commit/push D146, then execute exactly one
 D147 official sweep. Fly/locked data/benchmark remain closed.
 
 Source: D146 report, journal, checkpoint and run plan.
+
+
+### D-147 S40 Replacement Code Run BLOCKED on Hard CPU Ceiling (2026-10-14)
+
+The committed D146 replacement one-pass Code-32 DEVELOPMENT plan was pushed and
+attempted exactly once. Before configuration 0 aggregate completion, one
+isolated child failed closed at finish with
+`EPISODE_CPU_LIMIT_EXCEEDED:0.109375s`.
+
+Frozen Protocol V1 and the isolation harness require process CPU <= 0.100000 s
+per policy/configuration/episode child. The observed value is a hard resource
+ceiling breach, not merely an unqualified comparative CPU timing measurement.
+
+No configuration summary, result file, winner or Code Pareto frontier was
+produced. D146 is consumed historical run authority and **must not be rerun**.
+The 100 ms ceiling must not be weakened.
+
+State remains **S40 / BASELINES_READY**. A new S40-local implementation
+engineering correction may proceed only if it preserves the exact frozen
+Code-32 equations/grid/action semantics/scoring/objective/tie/Pareto rules,
+retains D145 delimiter-safe transport, proves exact action equivalence and real
+AppContainer resource headroom, passes inherited gates, and is followed by a
+new precommitted one-pass plan.
+
+Fly/locked data/benchmark remain closed.
+
+Source: D147 report, journal and manifest evidence.

@@ -106,19 +106,22 @@ activity than an expensive LLM/editor can inspect continuously.
 
 D-107 establishes the desired PRODUCT: a cheap Code/Fly attention/navigation
 controller for real social browsing, with LLM reasoning only after ROUTE.
-**Current first experiment: D-146 S40 / BASELINES_READY — replacement Code-32 one-pass plan FROZEN.**
-D-145 corrected only the S40-local action transport and passed fresh
-S40/D124/S20/S30 plus real groups-0..15 AppContainer transport checks. D-146
-now freezes the replacement official selection plan before any new outcome.
+**Current first experiment: D-147 S40 / BASELINES_READY — official Code-32 run BLOCKED on 100 ms CPU ceiling.**
+The committed D146 replacement plan was pushed before launch and attempted
+exactly once. Before config 0 aggregate completion, one isolated child reached
+0.109375 s process CPU and the frozen harness failed closed above the 0.100000 s
+per-episode hard ceiling.
 
-The plan pins correction commit `89e83b5`, exact Code-32 grid/order/objective,
-lower-index tie rule, Code Pareto rule, runtime/isolation, inherited source
-blobs and all five corrected DEVELOPMENT hashes. It predeclares exactly
-32 x 448 = 14,336 fresh child runs, one pass only, with new D147 output.
+No config summary, result artifact, winner or Code Pareto frontier was produced.
+D146 is consumed historical run authority and must not be rerun. The 100 ms
+ceiling is immutable.
 
-D143 is permanently retired and cannot be rerun. No D146 config result, winner
-or frontier has been observed. Exact next is commit/push D146, then execute the
-single D147 official sweep. Fly, locked LAB-002 data and benchmark remain closed.
+State stays S40. Exact next is a versioned S40-local semantics-preserving
+performance correction only: Code equations/grid/actions/scoring/objective/tie/
+Pareto rules must remain exact, D145 framing stays intact, action equivalence
+and real AppContainer headroom must be proven, inherited gates must pass, and a
+new plan must be frozen before another official attempt. Fly, locked data and
+benchmark remain closed.
 
 North Star:
 

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-147",
+  "date": "2026-10-14",
+  "phase": "S40 / BASELINES_READY",
+  "status": "BLOCKED_HARD_CPU_CEILING",
+  "official_run_plan": "D-146",
+  "run_plan_commit": "8fb4826",
+  "result_file_created": false,
+  "completed_configurations": 0,
+  "winner_selected": false,
+  "frontier_selected": false,
+  "failure_code": "EPISODE_CPU_LIMIT_EXCEEDED",
+  "measured_process_cpu_seconds": 0.109375,
+  "frozen_cpu_hard_ceiling_seconds": 0.1,
+  "d146_rerun_allowed": false,
+  "state_transition": false,
+  "fly_run": false,
+  "locked_data_used": false,
+  "next_action": "Versioned S40-local performance correction preserving Code-32 semantics and 100ms ceiling; action-equivalence/resource tests; new precommitted plan required before another official run."
+}

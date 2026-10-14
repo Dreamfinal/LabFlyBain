@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1
 state_id: S40
 state: BASELINES_READY
-status: d146_s40_code32_replacement_plan_frozen
+status: d147_s40_blocked_hard_cpu_ceiling
 last_updated: 2026-10-14
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,9 +13,25 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-**LAB-002 S40 / BASELINES_READY / Protocol V1 FROZEN. D146 froze a new one-pass Code-32 DEVELOPMENT run plan referencing the D145 delimiter-safe transport correction. D143 is permanently retired and no D146 outcome has been observed yet. The new official attempt may begin only from the committed D146 plan. Fly and locked data remain closed. A5 remains S99 archived.**
+**LAB-002 S40 / BASELINES_READY / Protocol V1 FROZEN. D147 BLOCKED the replacement official Code-32 DEV sweep before config 0 aggregate completion because one isolated child used 0.109375 s process CPU, exceeding the frozen 0.100000 s hard ceiling. No config summary, winner or Pareto frontier was produced. D146 must not be rerun. Fly and locked data remain closed. A5 remains S99 archived.**
 
-## Active D146 — Replacement Code-32 one-pass plan frozen; run not started (2026-10-14)
+## Active D147 — Replacement Code-32 run BLOCKED on 100 ms CPU ceiling (2026-10-14)
+
+The committed D146 plan at `8fb4826` was pushed before launch, the new D147 output path was absent, and the second official one-pass Code-32 DEVELOPMENT attempt then began.
+
+Before configuration 0 aggregate completion, one isolated child failed closed in `child.finish()` with `EPISODE_CPU_LIMIT_EXCEEDED:0.109375s`. The frozen Protocol V1 hard ceiling is 0.100000 s process CPU per policy/configuration/episode child. The result file remains absent; no configuration summary, winner or Code Pareto frontier exists.
+
+This is a hard resource gate, not a comparative timer-qualification warning. The 100 ms ceiling is immutable. D146 is consumed historical run authority and **must not be rerun**.
+
+**Exact next:** preserve D147 and make a versioned S40-local semantics-preserving Code implementation performance correction only. It must leave the frozen equations/grid/actions/scoring/objective/tie/Pareto rules and 100 ms ceiling unchanged, prove exact action equivalence, retain D145 delimiter-safe framing, demonstrate AppContainer resource headroom, pass inherited gates, then freeze another new plan before any official retry.
+
+D147 evidence:
+- `experiments/LAB-002-social-news-radar/S40_CODE_RUN_BLOCKER_D147.md`
+- `experiments/LAB-002-social-news-radar/manifests/d147-s40-code-baseline/run-failure.json`
+- `experiments/LAB-002-social-news-radar/manifests/d147-s40-code-baseline/checkpoint.json`
+- `journal/2026-10-14-d147-s40-code-run-blocker.md`
+
+## Historical D146 — Replacement one-pass plan (official attempt blocked by D147)
 
 D146 replaces the failed D143 run plan and references the D145 correction source commit `89e83b5bd0b27e4c666c49bb00c4da0acacf1ca5`. The plan pins the corrected S40 source blobs, inherited S20 source blobs, all five corrected DEVELOPMENT artifact hashes, CPython 3.14.4, two-lane Windows AppContainer isolation, exact Code-32 grid/order, exact DEV objective/tie rule, and Code Pareto rule.
 
@@ -25,7 +41,7 @@ Fresh pre-run gates remain S40 11/11, D124 22/22, S20 15/15, S30 6/6 plus D145 r
 
 **No D146 Code configuration result, winner or Pareto frontier has been observed yet.**
 
-**Exact next:** commit and push D146. Only then execute exactly one D147 Code-32 DEVELOPMENT sweep using the committed D146 plan. If it completes, freeze winner/frontier; otherwise fail closed. Do not rerun D143.
+**Historical exact next, attempted by D147:** D146 was committed/pushed and the single D147 sweep was launched. It failed closed on the 100 ms CPU hard ceiling before config 0 aggregate completion. D146 must not be rerun.
 
 D146 evidence:
 - `experiments/LAB-002-social-news-radar/S40_CODE_PRERUN_D146.md`

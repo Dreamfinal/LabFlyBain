@@ -19,18 +19,19 @@ result is valid.
 
 ## Active scope after D-093
 
-**Current D-146 amendment (2026-10-14):** LAB-002 remains at
-**S40 / BASELINES_READY**. D146 freezes a new replacement Code-32 DEVELOPMENT
-run plan after D145 corrected D144's S40-local action transport blocker.
+**Current D-147 amendment (2026-10-14):** LAB-002 remains at
+**S40 / BASELINES_READY**, but the D146 replacement Code-32 official run is
+BLOCKED on the frozen 100 ms child process-CPU hard ceiling.
 
-The replacement plan pins D145 correction commit `89e83b5`, exact frozen
-Code-32 grid/equations/objective/tie/Pareto rules, runtime/isolation, source
-blobs and corrected DEVELOPMENT hashes. It predeclares one official pass:
-32 configurations x 448 episodes = 14,336 fresh AppContainer children, with a
-new D147 result path.
+The one-pass attempt was launched from committed D146 and failed before config 0
+aggregate completion when one isolated child measured 0.109375 s CPU versus the
+0.100000 s ceiling. No Code config metrics, winner or Pareto frontier were
+produced. D146 must not be rerun and the ceiling may not be weakened.
 
-No replacement-run outcome has been observed while preparing D146. D143 remains
-historical and must not be rerun. Fly/locked data/benchmark remain closed.
+Exact next is a versioned S40-local implementation performance correction that
+preserves all frozen Code-32 semantics, proves exact action equivalence and real
+AppContainer headroom, then freezes another new plan. Fly/locked data/benchmark
+remain closed.
 
 The sole active canonical experiment is **LAB-002 — Social News Radar**
 at **S40 — BASELINES_READY**. Protocol V1 remains frozen; no scientific
