@@ -15,16 +15,24 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 **LAB-002 S20 / EXPERIMENT_LOCKED / Protocol V1 FROZEN. D135 corrected the D133 missingness/coverage defect, generated and verified replacement DEVELOPMENT evidence, and is an S20 EXIT CANDIDATE pending fresh independent review. S30 remains closed. A5 remains S99 archived.**
 
-## 2026-10-14 ChatGPT repository inspection / handoff checkpoint — no state transition
+## 2026-10-14 ChatGPT repository inspection checkpoint — no state transition
 
-A fresh ChatGPT session connected to the authorized host through RDC Local, confirmed Rex Desktop availability, activated/read the canonical `LabFlyBain` project through Serena, followed the repository startup/handoff documents, and verified entry Git state `main == origin/main` at D135 commit `6160542`. The session confirmed the committed D135 status/evidence and preserved unrelated pre-existing untracked paths.
+A fresh ChatGPT session connected to the authorized host through RDC Local, confirmed Rex Desktop availability, activated/read the canonical `LabFlyBain` project through Serena, followed the repository startup/state documents, and verified entry Git state `main == origin/main` at D135 commit `6160542`. The session confirmed the committed D135 status/evidence and preserved unrelated pre-existing untracked paths.
 
 **This was an inspection/documentation checkpoint only.** No scientific source code, protocol, seed, data, manifest, contestant implementation, or lifecycle state changed. The D135 174/174 result was not rerun in this inspection session, and a fresh independent S20 exit review of D134-D135 has **not** yet been performed. S30 and S40 remain closed.
 
 **Exact next remains unchanged:** perform a fresh independent S20 exit review of D134-D135. If accepted, request a separate owner decision before reopening S30 and rerunning full independent data validation.
 
 Inspection evidence:
-- `journal/2026-10-14-chatgpt-repo-inspection-handoff.md`
+- `journal/2026-10-14-chatgpt-repo-inspection-checkpoint.md`
+
+**Repository navigation cleanup (2026-10-14):** separate human/agent handoff
+documents and the stale `PROJECT_PROGRESS_TH.md` summary were retired from the
+working tree so new sessions have one unambiguous route. Checkpoint rules now
+live directly in `AGENTS.md`. The startup path is `AGENTS.md -> current_state.md`;
+follow only evidence explicitly named by the current checkpoint. Historical
+machine `handoff-seal.json` files and `a5_*_handoff.py` scripts remain because
+they are experiment evidence/code, not session instructions.
 
 ## Active D135 — S20 missingness repair EXIT CANDIDATE (2026-10-13)
 
@@ -53,7 +61,6 @@ Protocol V1, the D124 normative bytes, master seed, split rules, role counts, Ap
 
 D134 evidence:
 - `experiments/LAB-002-social-news-radar/manifests/d134-owner-return-s20-d133-repair/checkpoint.json`
-- `experiments/LAB-002-social-news-radar/S20_MISSINGNESS_CORRECTION_HANDOFF_D134.md`
 - `journal/2026-10-13-d134-owner-return-s20-d133-repair.md`
 
 ## Historical D133 — Independent S30 data validation blocked (2026-10-12)
@@ -104,7 +111,7 @@ ACCEPTED; **S30 data validation is OPEN, but its exit is NOT YET MET**.
 The exact D125/D124 Protocol V1 remains FROZEN; A5 remains S99 ARCHIVED.
 
 **Historical next action, completed by D133:** S30 independent DATA QUALITY/REFERENCE VALIDATION ONLY,
-following `experiments/LAB-002-social-news-radar/S30_DATA_VALIDATION_HANDOFF_D132.md`.
+under the D132 checkpoint/journal scope.
 Independently verify 448-episode DEVELOPMENT wire/schema/hash provenance,
 112 positives and their 112 decoys, 224 negatives, 7-family causal
 witness/deadline truth, pair nuisance matching, split boundaries and
@@ -115,7 +122,6 @@ raw content or FlyWire, retune A5, or enter S40 prematurely.
 **D132 transition evidence:**
 - `experiments/LAB-002-social-news-radar/manifests/d132-owner-s20-exit-open-s30/checkpoint.json`
 - `journal/2026-10-10-d132-owner-approve-s20-exit-open-s30.md`
-- `experiments/LAB-002-social-news-radar/S30_DATA_VALIDATION_HANDOFF_D132.md`
 
 Fresh D132 entry audit: D131 Git review pins 5/5 PASS and `verify-dev`
 448 episodes/114688 rows with unchanged observation/truth SHA. D131 had
@@ -190,8 +196,7 @@ ONLY for lifecycle authority by the D125 freeze manifest.
 
 **Active freeze source of truth:**
 `experiments/LAB-002-social-news-radar/manifests/d125-owner-freeze-s20-open/lab002-synthetic-protocol-v1-freeze.json`.
-See D125 checkpoint and journal, plus
-`experiments/LAB-002-social-news-radar/S20_IMPLEMENTATION_HANDOFF_D125.md`.
+See the D125 checkpoint and journal.
 
 **Exact next S20 work:** implement and pin the frozen original synthetic
 generator, causal encoder, evaluator-only sidecar and deterministic
@@ -491,7 +496,7 @@ Read `experiments/LAB-002-social-news-radar/S10_SYNTHETIC_PROTOCOL_HARDENING_D11
 `experiments/LAB-002-social-news-radar/manifests/d118-synthetic-protocol-hardening/checkpoint.json`,
 and `journal/2026-10-09-d118-synthetic-protocol-hardening.md`.
 
-## Active D119 review and D120 handoff pointers
+## Historical D119 review pointers
 
 - experiments/LAB-002-social-news-radar/S10_REVIEW_D119.md
 - journal/2026-10-09-d119-rex-d118-review.md
@@ -563,7 +568,6 @@ remain unchanged and their old lifecycle headers do not override D125.
 
 - experiments/LAB-002-social-news-radar/manifests/d125-owner-freeze-s20-open/lab002-synthetic-protocol-v1-freeze.json
 - experiments/LAB-002-social-news-radar/manifests/d125-owner-freeze-s20-open/checkpoint.json
-- experiments/LAB-002-social-news-radar/S20_IMPLEMENTATION_HANDOFF_D125.md
 - journal/2026-10-09-d125-owner-freeze-open-s20.md
 
 **S20 allowed scope:** generator, encoder, evaluator-only sidecar, harness,

@@ -625,8 +625,7 @@ implementation/tuning and locked comparison are not authorized
 by D132; neither real social content nor FlyWire dependency nor
 A5 retuning is permitted here.
 
-Source: D131 S20_REVIEW_D131.md and D132 owner journal/checkpoint,
-plus S30_DATA_VALIDATION_HANDOFF_D132.md.
+Source: D131 S20_REVIEW_D131.md and D132 owner journal/checkpoint.
 
 ### D-134 Owner-Authorized Return from Blocked S30 to S20 (2026-10-13)
 
@@ -649,5 +648,4 @@ locked generation, benchmark, real social content, FlyWire or A5 change
 is authorized. S30 and S40 are closed. Fresh S20 evidence must receive
 independent exit review and a separate owner decision before S30 reopens.
 
-Source: D133 validation plus D134 journal/checkpoint and
-S20_MISSINGNESS_CORRECTION_HANDOFF_D134.md.
+Source: D133 validation plus the D134 journal/checkpoint.

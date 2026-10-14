@@ -1,4 +1,4 @@
-# 2026-10-14 — ChatGPT repository inspection / handoff checkpoint
+# 2026-10-14 — ChatGPT repository inspection checkpoint
 
 Date: 2026-10-14 (Asia/Bangkok)
 State: S20 / EXPERIMENT_LOCKED
@@ -19,8 +19,7 @@ continues LAB-002, so repository state rather than chat history remains authorit
 - Confirmed Serena project `LabFlyBain` was active and its language server ready.
 - Followed the repository startup path by reading `AGENTS.md`,
   `current_state.md`, relevant `ROADMAP.md`, `STATE_MACHINE.md`,
-  `LAB_CHARTER.md`, recent `DECISIONS.md`, the D135 journal, and
-  `HANDOFF_PROTOCOL.md`.
+  `LAB_CHARTER.md`, recent `DECISIONS.md`, and the D135 journal.
 - Confirmed entry Git state was `main == origin/main` at
   `6160542` (`Record D135 S20 missingness repair candidate`).
 - Confirmed the canonical state remains D135:
@@ -45,11 +44,37 @@ continues LAB-002, so repository state rather than chat history remains authorit
 - No S20 exit acceptance, S30 reopening, S40 work, Code/Fly tuning, locked-data
   work, or benchmark execution was performed or authorized.
 
-## Checkpoint change
+## Repository navigation cleanup
 
-This checkpoint changes documentation only:
-- this journal entry;
-- a short dated handoff note in `current_state.md`.
+At the owner's request, separate human/agent handoff documents were retired so
+future sessions have one unambiguous startup path.
+
+Removed from the working tree:
+- `HANDOFF_PROTOCOL.md`;
+- stale `PROJECT_PROGRESS_TH.md`;
+- historical LAB-001 `CODEX_HANDOFF_V4.md` and
+  `CODEX_HANDOFF_RAW_GRAPH_V4.md`;
+- LAB-002 D125/D132/D134 standalone handoff markdown files.
+
+The checkpoint procedure formerly in `HANDOFF_PROTOCOL.md` was consolidated
+into `AGENTS.md`. `README.md` now points new sessions to
+`AGENTS.md -> current_state.md`, and active `current_state.md` /
+`STATE_MACHINE.md` references to the retired handoff files were removed.
+This journal was renamed from `...-handoff.md` to `...-checkpoint.md`.
+
+Historical machine `handoff-seal.json` files and `a5_*_handoff.py` scripts
+were intentionally preserved because they are experiment evidence/code, not
+session instructions. Historical manifests/journals may still name retired
+files; those bytes remain recoverable from Git history and are not active
+instructions.
+
+Validation:
+- `git diff --check`: PASS;
+- frozen D124 contract tests: 22/22 PASS;
+- legacy `tests/test_raw_news_signal_arena_v4.py` remains stale and fails
+  because it asserts that canonical `current_state.md` contains D-049,
+  while the repository entered this cleanup already at D135. This failure is
+  unrelated to the handoff-document retirement.
 
 The canonical experimental state remains unchanged.
 

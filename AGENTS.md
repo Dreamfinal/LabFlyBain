@@ -19,7 +19,7 @@ Every new session MUST do these steps before changing code, data, experiment par
 
 - Repository files are authoritative; chat history is not.
 - `ROADMAP.md` is the durable project/business/research overview.
-- `current_state.md` is the canonical handoff pointer, not a diary.
+- `current_state.md` is the single canonical active-state pointer, not a diary.
 - `DECISIONS.md` is append-only for durable decisions and rationale.
 - `journal/` contains session/checkpoint detail and evidence.
 - Raw proprietary datasets must not be committed unless explicitly approved.
@@ -38,13 +38,23 @@ Prefer semantic/structured operations over CLI, and CLI over GUI interaction.
 Do not skip states. Transition only when the exit criteria in `STATE_MACHINE.md` are satisfied.
 Update `current_state.md` after every state transition and any meaningful checkpoint another session would need.
 
-## Handoff discipline
+## Checkpoint discipline
+
+There are no separate active handoff documents. Do not look for or resume work from
+historical `*HANDOFF*` files. If an old journal, decision, or manifest names one,
+treat that reference as historical evidence recoverable from Git history, not as
+current instructions.
 
 Before ending a coherent work block:
 - record evidence in `journal/`;
-- update `DECISIONS.md` for durable decisions;
-- update `current_state.md` with completed work, blockers, and exact next action;
+- update `DECISIONS.md` only for durable decisions;
+- update `current_state.md` with the current state/status, what is complete,
+  what is not complete, blockers/risks, exact next action, and only the
+  journal/result files the next session actually needs;
+- keep long reasoning and raw logs out of `current_state.md`;
 - run state-appropriate completion checks;
+- inspect Git status and preserve unrelated work;
 - commit and push when the checkpoint is coherent.
 
-Read `HANDOFF_PROTOCOL.md` for the exact checkpoint format.
+On every new session, follow the mandatory startup sequence above and continue
+only from the exact next action in `current_state.md`.

@@ -3,23 +3,25 @@
 R&D workspace for testing whether fly-connectome / fly-inspired neural circuits can
 improve the Cost–Time–Quality frontier of an AI investment-news pipeline.
 
-The active D-070 program is **Fly Characterization + Dedup / Novelty**:
-- identify operating regimes where Fly is measurably better than or complementary
-  to bounded strong deterministic Code;
-- test a newsroom business problem where independent scouts/writers may create
-  duplicate stories, especially gray-zone paraphrases and material updates.
+## Canonical startup path
 
-**Luna is paused and is not a contestant in D-070.**
+For every new agent/session, use exactly this path:
 
-The previous D-063–D-069 Raw EventGraph/AtomicFact angle-generation route is
-preserved historical work and is no longer the active next action. Its >=687
-usable-angle business target remains unproven.
+`AGENTS.md` → `current_state.md`
 
-This repository is state-machine driven so multiple agent sessions can hand off
-safely.
+Then follow only the documents explicitly named by `current_state.md` for the
+current checkpoint. Do not reconstruct the active task from chat history,
+historical experiment folders, or old handoff references in Git history.
 
-Start with:
+`current_state.md` is the single active-state pointer. `ROADMAP.md`,
+`STATE_MACHINE.md`, `LAB_CHARTER.md`, and `DECISIONS.md` provide durable
+context and lifecycle rules.
 
-`AGENTS.md` → `current_state.md` → `ROADMAP.md`
+## Current program
 
-Thai handoff summary: [PROJECT_PROGRESS_TH.md](PROJECT_PROGRESS_TH.md)
+The sole active canonical experiment is LAB-002 — Social News Radar. The exact
+state, blockers, evidence, and next action change over time and are intentionally
+not duplicated here; read `current_state.md`.
+
+Historical LAB-001 work remains in the repository as evidence and must not be
+mistaken for the active next action.

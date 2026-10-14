@@ -118,7 +118,6 @@ experiments/LAB-002-social-news-radar/manifests/d123-rex-review/* -text
 journal/2026-10-09-d123-rex-d122-review.md -text
 
 experiments/LAB-002-social-news-radar/manifests/d125-owner-freeze-s20-open/* -text
-experiments/LAB-002-social-news-radar/S20_IMPLEMENTATION_HANDOFF_D125.md -text
 journal/2026-10-09-d125-owner-freeze-open-s20.md -text
 
 # D126 pins hash the exact executable source and implementation manifests.
@@ -141,6 +140,5 @@ experiments/LAB-002-social-news-radar/S20_REVIEW_D131.md -text
 experiments/LAB-002-social-news-radar/manifests/d131-rex-s20-exit-review/* -text
 journal/2026-10-09-d131-rex-d130-s20-exit-review.md -text
 
-experiments/LAB-002-social-news-radar/S30_DATA_VALIDATION_HANDOFF_D132.md -text
 experiments/LAB-002-social-news-radar/manifests/d132-owner-s20-exit-open-s30/* -text
 journal/2026-10-10-d132-owner-approve-s20-exit-open-s30.md -text
