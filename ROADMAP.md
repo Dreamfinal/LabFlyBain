@@ -106,21 +106,19 @@ activity than an expensive LLM/editor can inspect continuously.
 
 D-107 establishes the desired PRODUCT: a cheap Code/Fly attention/navigation
 controller for real social browsing, with LLM reasoning only after ROUTE.
-**Current first experiment: D-145 S40 / BASELINES_READY — action transport corrected; new plan required.**
-D-144 blocked the first official Code-32 sweep before config 0 completed because
-raw ROUTE group 10 (`0x0A`) collided with LF framing. D-145 fixes only the
-S40-local transport: SKIP=`S`, ROUTE=`R00`..`R15`, malformed actions fail
-closed. Frozen S20 source and Code-32 science remain unchanged.
+**Current first experiment: D-146 S40 / BASELINES_READY — replacement Code-32 one-pass plan FROZEN.**
+D-145 corrected only the S40-local action transport and passed fresh
+S40/D124/S20/S30 plus real groups-0..15 AppContainer transport checks. D-146
+now freezes the replacement official selection plan before any new outcome.
 
-Fresh gates pass S40 11/11, D124 22/22, S20 15/15 and S30 6/6. Real two-lane
-AppContainer smoke returns groups 0..15 exactly, including group 10, with
-matching input/consumed tape hashes, one-core affinity, no capabilities and no
-tape/truth grants.
+The plan pins correction commit `89e83b5`, exact Code-32 grid/order/objective,
+lower-index tie rule, Code Pareto rule, runtime/isolation, inherited source
+blobs and all five corrected DEVELOPMENT hashes. It predeclares exactly
+32 x 448 = 14,336 fresh child runs, one pass only, with new D147 output.
 
-No official retry has started and D143 must never be rerun. Exact next is a new
-precommitted D146 one-pass Code-32 DEVELOPMENT plan referencing D145 commit
-`89e83b5`; only after that plan is committed may the second official selection
-attempt begin. Fly, locked LAB-002 data and benchmark remain closed.
+D143 is permanently retired and cannot be rerun. No D146 config result, winner
+or frontier has been observed. Exact next is commit/push D146, then execute the
+single D147 official sweep. Fly, locked LAB-002 data and benchmark remain closed.
 
 North Star:
 

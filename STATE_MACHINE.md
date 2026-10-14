@@ -941,3 +941,29 @@ new D146 one-pass Code-32 DEVELOPMENT run plan referencing correction commit
 Fly/locked data/benchmark remain closed.
 
 Source: D145 report, journal and manifest evidence.
+
+
+### D-146 Replacement S40 Code-32 Pre-Run Freeze (2026-10-14)
+
+D-146 freezes a replacement official Code-32 DEVELOPMENT selection plan after
+D144 blocked D143 and D145 corrected only the S40-local action transport.
+
+The plan references correction commit
+`89e83b5bd0b27e4c666c49bb00c4da0acacf1ca5` and pins corrected S40 source,
+inherited S20 source, all five corrected DEVELOPMENT artifact hashes, CPython
+3.14.4, two-lane AppContainer isolation, exact 32-tuple Code grid/order,
+exact DEV objective/lower-index tie rule and Code recall/route Pareto rule.
+
+The replacement attempt is exactly 32 configurations x 448 episodes =
+14,336 fresh children, one pass only. D143 is permanently retired and must not
+be rerun. D146 uses a new D147 result path.
+
+Fresh pre-run evidence remains S40 11/11, D124 22/22, S20 15/15, S30 6/6
+plus D145 real route-groups-0..15 AppContainer smoke PASS. The D146 plan passed
+`verify_plan()` before commit.
+
+**No replacement Code-32 outcome has been observed in D146.** State remains
+S40 / BASELINES_READY. Exact next is commit/push D146, then execute exactly one
+D147 official sweep. Fly/locked data/benchmark remain closed.
+
+Source: D146 report, journal, checkpoint and run plan.

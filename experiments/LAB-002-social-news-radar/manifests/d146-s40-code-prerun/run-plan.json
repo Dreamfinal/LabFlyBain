@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-146",
+  "phase": "S40 / BASELINES_READY",
+  "policy": "Code-32",
+  "replaces_failed_run_plan": "D-143",
+  "d143_rerun_allowed": false,
+  "d144_failure": "CHILD_EXTRA_OR_EARLY_RESPONSE caused by raw group-10 LF collision",
+  "d145_transport_correction_commit": "89e83b5bd0b27e4c666c49bb00c4da0acacf1ca5",
+  "implementation_commit": "89e83b5bd0b27e4c666c49bb00c4da0acacf1ca5",
+  "development_evaluations": 32,
+  "episodes_per_configuration": 448,
+  "fresh_child_runs": 14336,
+  "one_pass_only": true,
+  "manual_reruns_for_selection_prohibited": true,
+  "tuple_order": [
+    "alpha",
+    "kappa",
+    "lambda_milli",
+    "repeat_weight",
+    "theta"
+  ],
+  "grid": [
+    [
+      125,
+      250
+    ],
+    [
+      64,
+      128
+    ],
+    [
+      750,
+      875
+    ],
+    [
+      16,
+      32
+    ],
+    [
+      1024,
+      2048
+    ]
+  ],
+  "enumeration": "Cartesian product in tuple order; last component changes fastest; indexes 0..31.",
+  "objective": "macro_recall - 0.25*route_fraction - 0.10*min(false_requests_per_1000/1000,1)",
+  "selection_rule": "Maximum exact DEVELOPMENT objective; ties select lower tuple index.",
+  "pareto_rule": "Code point X dominates Y iff recall_X>=recall_Y and route_fraction_X<=route_fraction_Y with at least one strict; exact metric ties retain lower index.",
+  "implementation_files": [
+    {
+      "path": "src/lab002_code_s40.py",
+      "bytes": 18505,
+      "sha256": "a52e88e88fba8586f609cb0f177dd49998e0cd560a10a7fd1b1a33af82e7505e",
+      "git_blob_sha1": "55e0d561472f8bf4959273ada9649f308a98a63e"
+    },
+    {
+      "path": "scripts/lab002_s40.py",
+      "bytes": 13697,
+      "sha256": "4c4c94ee2c9d85c6b173fc86d7145cec18b79e8c2535dc001af40d82ee0a5114",
+      "git_blob_sha1": "8f1780eb384bae024c7d5fc180dcd19bfaacc364"
+    },
+    {
+      "path": "tests/synthetic_attention_s40/test_code_baseline.py",
+      "bytes": 7028,
+      "sha256": "7a66479921b2a307d218e3e5f746c7bec42b25fce43413117a862eab5906c65b",
+      "git_blob_sha1": "6cdcab1c715ab69038352e244b0c58f36123a1de"
+    },
+    {
+      "path": "src/lab002_synthetic_isolation.py",
+      "bytes": 38336,
+      "sha256": "079cc1d5e6a8efa9bf14cb73d70ee893fabc8716a729e498009424ffc516a2d7",
+      "git_blob_sha1": "745fbc4b0bf0a5a65a67f5e6054fa02623d7840d"
+    },
+    {
+      "path": "src/lab002_synthetic_s20.py",
+      "bytes": 33233,
+      "sha256": "1b25fca85f9b0fea4945957af95962352a2c38034c39456713dd297334940dc6",
+      "git_blob_sha1": "5548afe31dee1d055f3377d334ed7797e27d6da1"
+    }
+  ],
+  "development_files": [
+    {
+      "path": "data/processed/lab002_s20_dev/contestant/observations.jsonl",
+      "bytes": 24371640,
+      "sha256": "2f71a15d3aa43d2617ee430f9b60f4e413dd439a22240dba280abb079e18ea7d"
+    },
+    {
+      "path": "data/processed/lab002_s20_dev/contestant/manifest.json",
+      "bytes": 59573,
+      "sha256": "2d70d09752e9689ccfe89a197594870b3e3d7ede756d0904732bc9ae664dc481"
+    },
+    {
+      "path": "data/processed/lab002_s20_dev/evaluator/truth-sidecar.jsonl",
+      "bytes": 898894,
+      "sha256": "09faa9a88f798d45b4a61bfc8b970696d6a2b2aa41d574ac3403262a936a1b32"
+    },
+    {
+      "path": "data/processed/lab002_s20_dev/evaluator/manifest.json",
+      "bytes": 975,
+      "sha256": "ead9be979c137362dab508f6e195c2966753000f2094a087b8a9ed903c874626"
+    },
+    {
+      "path": "data/processed/lab002_s20_dev/evaluator/build-report.json",
+      "bytes": 62501,
+      "sha256": "e2cf58a270ef1155cc8aae196d1bc3f971992788dba787afe3173285eaa5adcf"
+    }
+  ],
+  "runtime": {
+    "implementation": "CPython",
+    "version": "3.14.4",
+    "executable": "C:\\Users\\Topkisser\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+    "third_party": []
+  },
+  "execution": {
+    "isolation": "Windows AppContainer low-integrity process",
+    "lanes": 2,
+    "lane_identity": "separate AppContainer SID/private storage per lane",
+    "fresh_process_per_policy_configuration_episode": true,
+    "one_core_affinity_per_child": true,
+    "no_capabilities_granted": true,
+    "inherited_handles": [
+      "stdin",
+      "stdout",
+      "stderr"
+    ],
+    "evaluator_truth_or_tape_files_granted": false,
+    "parent_releases_one_current_row_then_waits_for_action": true,
+    "quota_tokens_per_episode": 8,
+    "action_framing": "S40-local ASCII: S or R00..R15; malformed fails closed",
+    "child_cpu_hard_ceiling_seconds": 0.1,
+    "child_peak_rss_hard_ceiling_bytes": 67108864,
+    "supervisor_polling": "busy-poll; changes parent wait only, not child semantics/limits"
+  },
+  "pre_run_conformance": {
+    "s40_unit_tests": "11/11 PASS",
+    "d124_contract_tests": "22/22 PASS",
+    "s20_tests": "15/15 PASS",
+    "s30_tests": "6/6 PASS",
+    "d145_transport_smoke": "PASS groups 0..15 including group 10 in both AppContainer lanes",
+    "post_timeout_verification": "experiments/LAB-002-social-news-radar/manifests/d145-s40-action-transport/post-timeout-verification.json"
+  },
+  "output_path": "experiments/LAB-002-social-news-radar/manifests/d147-s40-code-baseline/code32-dev-result.json",
+  "official_run_status": "NOT_STARTED",
+  "official_retry_ordinal": 2,
+  "fly_evaluation_authorized": false,
+  "locked_data_authorized": false,
+  "benchmark_authorized": false,
+  "next_action": "After this D146 run plan is committed and pushed, execute exactly one new Code-32 DEVELOPMENT grid sweep to D147 output and freeze winner/frontier from that result. Do not rerun D143."
+}

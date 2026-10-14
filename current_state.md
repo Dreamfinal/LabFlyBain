@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1
 state_id: S40
 state: BASELINES_READY
-status: d145_s40_action_transport_corrected_new_plan_required
+status: d146_s40_code32_replacement_plan_frozen
 last_updated: 2026-10-14
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,9 +13,27 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-**LAB-002 S40 / BASELINES_READY / Protocol V1 FROZEN. D145 corrected D144's action-framing defect at the S40-local transport layer and revalidated all route groups 0..15 plus inherited gates. No official Code-32 retry has begun. A new precommitted one-pass plan is required before selection resumes. Fly and locked data remain closed. A5 remains S99 archived.**
+**LAB-002 S40 / BASELINES_READY / Protocol V1 FROZEN. D146 froze a new one-pass Code-32 DEVELOPMENT run plan referencing the D145 delimiter-safe transport correction. D143 is permanently retired and no D146 outcome has been observed yet. The new official attempt may begin only from the committed D146 plan. Fly and locked data remain closed. A5 remains S99 archived.**
 
-## Active D145 — S40 action transport corrected; new plan required (2026-10-14)
+## Active D146 — Replacement Code-32 one-pass plan frozen; run not started (2026-10-14)
+
+D146 replaces the failed D143 run plan and references the D145 correction source commit `89e83b5bd0b27e4c666c49bb00c4da0acacf1ca5`. The plan pins the corrected S40 source blobs, inherited S20 source blobs, all five corrected DEVELOPMENT artifact hashes, CPython 3.14.4, two-lane Windows AppContainer isolation, exact Code-32 grid/order, exact DEV objective/tie rule, and Code Pareto rule.
+
+The new official attempt is predeclared as exactly **32 configurations x 448 episodes = 14,336 fresh child runs**, one pass only, no manual rerun for selection. Output is a new D147 result path; D143/D144 output is not reused.
+
+Fresh pre-run gates remain S40 11/11, D124 22/22, S20 15/15, S30 6/6 plus D145 real groups-0..15 AppContainer transport PASS. The uncommitted D146 plan also passed `verify_plan()` before this checkpoint.
+
+**No D146 Code configuration result, winner or Pareto frontier has been observed yet.**
+
+**Exact next:** commit and push D146. Only then execute exactly one D147 Code-32 DEVELOPMENT sweep using the committed D146 plan. If it completes, freeze winner/frontier; otherwise fail closed. Do not rerun D143.
+
+D146 evidence:
+- `experiments/LAB-002-social-news-radar/S40_CODE_PRERUN_D146.md`
+- `experiments/LAB-002-social-news-radar/manifests/d146-s40-code-prerun/run-plan.json`
+- `experiments/LAB-002-social-news-radar/manifests/d146-s40-code-prerun/checkpoint.json`
+- `journal/2026-10-14-d146-s40-code-prerun.md`
+
+## Historical D145 — S40 action transport corrected (fulfilled by D146 replacement plan)
 
 D145 preserves frozen S20 source and fixes only the S40-local child action framing that blocked D144. S40 now encodes SKIP as ASCII `S` and ROUTE groups as fixed-width ASCII `R00`..`R15`; malformed actions remain fail-closed. This removes the group-10/LF collision without changing Code-32 equations, grid, scoring, objective, tie or Pareto rules.
 
@@ -25,7 +43,7 @@ Fresh post-timeout verification passes S40 11/11, D124 22/22, S20 15/15 and S30 
 
 **No official Code-32 DEV retry has started. D143 must never be rerun.**
 
-**Exact next:** commit D145 evidence, then freeze a new D146 one-pass Code-32 DEVELOPMENT run plan referencing correction commit `89e83b5`. Only after D146 is committed may a second official S40 selection attempt begin.
+**Historical exact next, fulfilled by D146:** D145 evidence is committed and a new D146 one-pass plan is frozen. The D147 official attempt is now gated only on committing/pushing D146.
 
 D145 evidence:
 - `experiments/LAB-002-social-news-radar/S40_ACTION_TRANSPORT_CORRECTION_D145.md`

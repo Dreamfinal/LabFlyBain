@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-146",
+  "date": "2026-10-14",
+  "phase": "S40 / BASELINES_READY",
+  "status": "CODE32_REPLACEMENT_RUN_PLAN_FROZEN",
+  "replaces_failed_plan": "D-143",
+  "d143_rerun_allowed": false,
+  "d144_blocker": "raw route group 10 collided with LF action framing",
+  "d145_correction_commit": "89e83b5bd0b27e4c666c49bb00c4da0acacf1ca5",
+  "run_plan": "experiments/LAB-002-social-news-radar/manifests/d146-s40-code-prerun/run-plan.json",
+  "development_evaluations": 32,
+  "episodes_per_configuration": 448,
+  "fresh_child_runs": 14336,
+  "one_pass_only": true,
+  "official_run_started": false,
+  "result_path": "experiments/LAB-002-social-news-radar/manifests/d147-s40-code-baseline/code32-dev-result.json",
+  "pre_run_verification": {
+    "run_plan_verify": "PASS",
+    "s40": "11/11 PASS",
+    "d124": "22/22 PASS",
+    "s20": "15/15 PASS",
+    "s30": "6/6 PASS",
+    "d145_transport_groups_0_15": "PASS"
+  },
+  "fly_run": false,
+  "locked_data_used": false,
+  "benchmark": false,
+  "next_action": "Commit and push D146, then execute exactly one D147 Code-32 DEVELOPMENT grid sweep using the D146 plan. Do not rerun D143."
+}
