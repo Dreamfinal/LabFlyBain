@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1
 state_id: S30
 state: DATA_READY
-status: d138_s30_exit_candidate_pending_independent_review
+status: d139_s30_exit_review_blocked_validator_reproducibility
 last_updated: 2026-10-14
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,9 +13,26 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-**LAB-002 S30 / DATA_READY / Protocol V1 FROZEN. D138 completed fresh independent DEVELOPMENT data/reference validation of the corrected D135 corpus and returns S30 EXIT CANDIDATE with no material blocker. Fresh independent S30 exit review is still required; S40 remains closed. A5 remains S99 archived.**
+**LAB-002 S30 / DATA_READY / Protocol V1 FROZEN. D139 independently reviewed D138 and BLOCKED S30 exit acceptance because the committed broad validator is clean-checkout EOL-dependent. No new corpus/data defect was found. S40 remains closed. A5 remains S99 archived.**
 
-## Active D138 — S30 data validation EXIT CANDIDATE (2026-10-14)
+## Active D139 — Independent S30 exit review BLOCKED on validator reproducibility (2026-10-14)
+
+D139 reviewed exact D138 commit `1d581fc` from a fresh detached clean worktree. The corrected DEVELOPMENT corpus was copied in for read-only review. The committed D138 truth/pair cross-check passed and S30 validator unit tests passed 6/6, but the committed broad validator failed with `IMPLEMENTATION_WORKTREE_BYTES_MISMATCH`.
+
+The failure is isolated to Windows checkout EOL representation. Two pinned files are committed as LF Git blobs but clean-checkout as CRLF: `src/lab002_synthetic_isolation.py` (+847 CR bytes) and `tests/synthetic_attention_d128/test_isolation.py` (+237 CR bytes). CRLF->LF normalization reproduces the pinned Git blobs exactly for all five implementation-pinned files.
+
+**Finding:** no new corpus/data defect is demonstrated. The blocker is D138 validation-tool reproducibility: raw checkout bytes were compared directly to Git blob bytes, making the validator environment-dependent. Applying the lab's clean-checkout reproducibility standard, D139 cannot accept D138 S30 exit yet.
+
+**Exact next:** stay S30 and perform a separate validation-tool correction only. Preserve D138 evidence, change worktree pin verification to Git-clean/path-aware normalization, add LF/CRLF regression coverage, rerun corrected validation on canonical and fresh clean worktrees, then return fresh S30 candidate evidence for another independent review. No data/source repair is authorized.
+
+D139 evidence:
+- `experiments/LAB-002-social-news-radar/S30_REVIEW_D139.md`
+- `experiments/LAB-002-social-news-radar/manifests/d139-independent-s30-exit-review/checkpoint.json`
+- `experiments/LAB-002-social-news-radar/manifests/d139-independent-s30-exit-review/clean-worktree-rerun.json`
+- `experiments/LAB-002-social-news-radar/manifests/d139-independent-s30-exit-review/eol-diagnostic.json`
+- `journal/2026-10-14-d139-independent-s30-exit-review.md`
+
+## Historical D138 — S30 data validation EXIT CANDIDATE (blocked by D139 review)
 
 D138 validated the corrected D135 DEVELOPMENT corpus without importing the S20 generator/encoder/evaluator. A versioned validator snapshot derived from the D133 checker changed only corrected file/provenance pins and D138 evidence paths; its validation logic was not relaxed. The exact derivation diff is preserved.
 
@@ -27,7 +44,7 @@ All five canonical DEVELOPMENT file hashes were rechecked after validation and r
 
 **Verdict: S30 EXIT CANDIDATE.** This is not S30 exit acceptance.
 
-**Exact next:** fresh independent S30 exit review of D138. If accepted, request a separate owner decision before S30 -> S40 / BASELINES_READY. Do not open S40 automatically.
+**Historical exact next, attempted by D139:** independent S30 exit review found a clean-checkout validator reproducibility blocker. D138 remains historical candidate evidence; S40 stays closed.
 
 D138 evidence:
 - `experiments/LAB-002-social-news-radar/S30_DATA_VALIDATION_D138.md`

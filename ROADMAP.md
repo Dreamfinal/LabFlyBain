@@ -106,28 +106,25 @@ activity than an expensive LLM/editor can inspect continuously.
 
 D-107 establishes the desired PRODUCT: a cheap Code/Fly attention/navigation
 controller for real social browsing, with LLM reasoning only after ROUTE.
-**Current first experiment: D-138 S30 / DATA_READY — S30 EXIT CANDIDATE.**
-D-133 blocked the earlier S30 attempt on 158 per-tick missingness/coverage
-mismatches. D-134 owner-authorized a bounded return to S20, D-135 corrected
-the mapping defect, D-136 independently accepted the corrected S20 exit, and
-D-137 owner-authorized reopening S30.
+**Current first experiment: D-139 S30 / DATA_READY — EXIT REVIEW BLOCKED ON VALIDATOR REPRODUCIBILITY.**
+D-138's data validation found no material corpus defect and returned S30 EXIT
+CANDIDATE. D-139 then reviewed exact D138 commit `1d581fc` from a fresh
+Windows worktree. The committed truth/pair cross-check and 6/6 S30 unit tests
+pass, but the committed broad validator fails with
+`IMPLEMENTATION_WORKTREE_BYTES_MISMATCH`.
 
-D-138 has now completed fresh DEVELOPMENT data/reference validation without
-modifying corpus bytes. It checked 448 episodes / 114,688 rows, 448/448
-episode hashes and identities, 112 positive prefixes/deadlines, 336 negative
-zero-witness checks, all 112 matched pairs, 820 nuisance columns, provenance,
-custody and fail-closed boundaries. Pair mismatches are 0; maximum one-column
-balanced accuracy is 0.50; missingness/coverage mismatches are 0 in every
-family; failure reasons are empty. Independent truth/pair and mask checkers
-agree.
+The failure is checkout-EOL dependent, not a new data defect. Two pinned text
+files are committed LF blobs but clean-checkout CRLF; CRLF->LF normalization
+reproduces the exact pinned blobs. Therefore D139 blocks **exit acceptance**
+until the validation evidence is clean-checkout reproducible.
 
-**D-138 is S30 EXIT CANDIDATE only.** S40 remains closed until a fresh
-independent S30 exit review accepts the gate and the owner makes another
-separate S30 -> S40 transition decision. No Code/Fly implementation/tuning,
-locked LAB-002 generation or benchmark is permitted. D-112 backtest-first and
-D-115 external-rights paths are historical. Real social-data processing
-rights remain a separate unresolved Workstream B. Synthetic results cannot
-certify real news/browser quality. See current_state.md and D138 evidence.
+State stays S30 / DATA_READY. Exact next is a versioned validator-only
+reproducibility correction: preserve D138 evidence, use Git-clean/path-aware
+worktree pin verification, add LF/CRLF regression coverage, rerun canonical
+and clean-worktree S30 validation, then return fresh candidate evidence for
+another independent review. Corpus/source/seed/split repair is not authorized.
+S40, Code/Fly implementation/tuning, locked LAB-002 generation and benchmark
+remain closed.
 
 North Star:
 

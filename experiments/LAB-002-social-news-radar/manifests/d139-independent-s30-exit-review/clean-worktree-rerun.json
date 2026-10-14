@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-139",
+  "reviewed_commit": "1d581fc",
+  "clean_detached_worktree": true,
+  "canonical_corpus_copied_exactly_for_review": true,
+  "broad_validator": {
+    "path": "experiments/LAB-002-social-news-radar/manifests/d138-s30-validation/validator_snapshot.py",
+    "verdict": "S30 BLOCKED",
+    "failure_reason": "IMPLEMENTATION_WORKTREE_BYTES_MISMATCH"
+  },
+  "corroborating_checks": {
+    "truth_pair_crosscheck": "PASS",
+    "s30_validator_unit_tests": "6/6 PASS"
+  },
+  "git_clean_after_review": true,
+  "interpretation": "D138 broad validator is checkout-EOL dependent and therefore not clean-checkout reproducible."
+}

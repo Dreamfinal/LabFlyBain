@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-139",
+  "files": [
+    {
+      "path": "src/lab002_synthetic_s20.py",
+      "blob_bytes": 33233,
+      "worktree_bytes": 33233,
+      "blob_sha256": "1b25fca85f9b0fea4945957af95962352a2c38034c39456713dd297334940dc6",
+      "worktree_sha256": "1b25fca85f9b0fea4945957af95962352a2c38034c39456713dd297334940dc6",
+      "crlf_count": 0,
+      "normalized_equals_blob": true
+    },
+    {
+      "path": "src/lab002_synthetic_isolation.py",
+      "blob_bytes": 38336,
+      "worktree_bytes": 39183,
+      "blob_sha256": "079cc1d5e6a8efa9bf14cb73d70ee893fabc8716a729e498009424ffc516a2d7",
+      "worktree_sha256": "c36b6ba52ec4cc7ce3e25faf7172d55cc7ac12a79bbc8022d111c57a2823497b",
+      "crlf_count": 847,
+      "normalized_equals_blob": true
+    },
+    {
+      "path": "scripts/lab002_s20.py",
+      "blob_bytes": 21142,
+      "worktree_bytes": 21142,
+      "blob_sha256": "53589fd27e8ff15364ef821c953aae49cbba2cff2909c6dcdd5f660c0904d1e7",
+      "worktree_sha256": "53589fd27e8ff15364ef821c953aae49cbba2cff2909c6dcdd5f660c0904d1e7",
+      "crlf_count": 0,
+      "normalized_equals_blob": true
+    },
+    {
+      "path": "tests/synthetic_attention_s20/test_implementation.py",
+      "blob_bytes": 17938,
+      "worktree_bytes": 17938,
+      "blob_sha256": "3759e6fc64e91d657075fae37e5ed7668d6ac09ea18800053f3b923c678b371f",
+      "worktree_sha256": "3759e6fc64e91d657075fae37e5ed7668d6ac09ea18800053f3b923c678b371f",
+      "crlf_count": 0,
+      "normalized_equals_blob": true
+    },
+    {
+      "path": "tests/synthetic_attention_d128/test_isolation.py",
+      "blob_bytes": 11763,
+      "worktree_bytes": 12000,
+      "blob_sha256": "f3c0499df6f0cea4aa67944eeb83bf8674b5b20dd27df695dfc6939168958066",
+      "worktree_sha256": "ff75d1ad87bd75304fd77efe30e11f6cf071c3353468c1bde454d8b87cf1e38f",
+      "crlf_count": 237,
+      "normalized_equals_blob": true
+    }
+  ],
+  "root_cause": "D138 validator compares committed Git blob bytes directly to checkout bytes. Two text files are checked out with CRLF in a clean Windows worktree, although Git-clean normalized bytes match the pinned LF blobs exactly.",
+  "data_validity_implication": "No corpus defect demonstrated; this is validator reproducibility evidence failure.",
+  "exit_review_implication": "D138 S30 exit cannot be independently accepted until validation tooling is corrected and rerun."
+}

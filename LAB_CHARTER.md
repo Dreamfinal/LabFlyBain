@@ -19,24 +19,22 @@ result is valid.
 
 ## Active scope after D-093
 
-**Current D-138 amendment (2026-10-14):** LAB-002 remains the sole active
-experiment at **S30 / DATA_READY** and is now an **S30 EXIT CANDIDATE** after
-fresh validation of the corrected D135 DEVELOPMENT corpus.
+**Current D-139 amendment (2026-10-14):** LAB-002 remains the sole active
+experiment at **S30 / DATA_READY**. D138 found no material DEVELOPMENT corpus
+defect, but D139's fresh independent exit review blocks acceptance because the
+committed broad validator is not clean-checkout reproducible on Windows.
 
-D138 validates 448 episodes / 114,688 rows, all episode identities/hashes,
-positive and negative reference semantics, all 112 target/decoy pairs,
-nuisance/leakage controls, corrected missingness/coverage, provenance, custody
-and fail-closed boundaries. It reports 0 pair mismatches, 0
-missingness/coverage mismatches, maximum one-column nuisance balanced accuracy
-0.50 versus the frozen 0.55 stop threshold, and no failure reasons. Separate
-truth/pair and mask cross-checkers agree. Canonical data hashes are unchanged
-after validation.
+The defect is validation tooling only: two pinned LF Git blobs check out as
+CRLF, and D138 incorrectly compares raw worktree bytes directly to blob bytes.
+Git-clean normalization reproduces all pinned content exactly. D139 does not
+identify a new corpus/data defect and does not authorize data/source repair.
 
-No corpus repair/regeneration, Code/Fly implementation, tuning, locked LAB-002
-generation, scientific benchmark, real social data or FlyWire work occurred.
-**D138 is not S30 exit acceptance. S40 remains closed until a fresh independent
-S30 exit review and another separate owner transition decision.** A5 remains
-S99 archived.
+Stay S30. The next work is a versioned validator-only reproducibility
+correction with LF/CRLF regression coverage and fresh canonical + clean
+worktree reruns, followed by another independent S30 exit review. **S40
+remains closed.** No Code/Fly implementation, tuning, locked LAB-002
+generation, scientific benchmark, real social data or FlyWire work is
+authorized. A5 remains S99 archived.
 
 The sole active canonical experiment is **LAB-002 — Social News Radar**
 at **S30 — DATA_READY**. Protocol V1 remains frozen; no scientific

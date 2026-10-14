@@ -737,3 +737,31 @@ independent S30 exit review of D138 evidence. Only after that review accepts
 the gate may the owner make a separate S30 -> S40 decision.
 
 Source: D138 report, journal and manifest evidence.
+
+
+### D-139 Independent S30 Exit Review — BLOCKED on Validator Reproducibility (2026-10-14)
+
+D-139 reviewed exact D138 commit `1d581fc` from a fresh detached Windows
+worktree with the corrected DEVELOPMENT corpus copied in read-only. The D138
+truth/pair cross-check passes and S30 validator tests pass 6/6, but the
+committed broad validator fails with `IMPLEMENTATION_WORKTREE_BYTES_MISMATCH`.
+
+The failure is isolated to checkout EOL representation, not corpus content.
+`src/lab002_synthetic_isolation.py` has 847 CRLF sequences in the clean
+worktree versus the pinned LF Git blob, and
+`tests/synthetic_attention_d128/test_isolation.py` has 237. CRLF->LF
+normalization reproduces the exact pinned Git blob bytes for all five current
+implementation-pinned files.
+
+Applying the lab's clean-checkout reproducibility standard, **D139 blocks D138
+S30 exit acceptance**. No new DEVELOPMENT data defect is established. State
+remains **S30 / DATA_READY** and S40 stays closed.
+
+Exact next is a separate validator-only reproducibility correction: preserve
+D138 evidence, replace raw checkout-byte equality with Git-clean/path-aware
+worktree pin verification, add LF/CRLF regression coverage, rerun validation
+on canonical and fresh clean worktrees, and return fresh S30 candidate evidence
+for another independent review. No corpus/source/seed/split repair, contestant
+work, locked data or benchmark is authorized.
+
+Source: D139 review, journal and manifest evidence.

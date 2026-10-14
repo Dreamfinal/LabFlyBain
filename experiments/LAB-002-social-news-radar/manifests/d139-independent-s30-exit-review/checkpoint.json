@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-139",
+  "date": "2026-10-14",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "reviewed_commit": "1d581fc",
+  "reviewed_candidate": "D-138 S30 EXIT CANDIDATE",
+  "state": "S30 / DATA_READY",
+  "verdict": "BLOCK_D138_S30_EXIT_ACCEPTANCE_VALIDATOR_REPRODUCIBILITY",
+  "corpus_data_defect_found": false,
+  "clean_detached_worktree": {
+    "commit": "1d581fc",
+    "canonical_corpus_copied_for_read_only_review": true,
+    "truth_pair_crosscheck": "PASS",
+    "s30_validator_unit_tests": "6/6 PASS",
+    "broad_validator": "FAIL",
+    "broad_validator_failure": "IMPLEMENTATION_WORKTREE_BYTES_MISMATCH",
+    "git_clean_after": true
+  },
+  "root_cause": {
+    "class": "WINDOWS_CHECKOUT_EOL_REPRESENTATION",
+    "validator_behavior": "compares pinned Git blob bytes directly to raw worktree bytes",
+    "files": [
+      {
+        "path": "src/lab002_synthetic_isolation.py",
+        "blob_bytes": 38336,
+        "worktree_bytes": 39183,
+        "crlf_count": 847,
+        "normalized_equals_blob": true
+      },
+      {
+        "path": "tests/synthetic_attention_d128/test_isolation.py",
+        "blob_bytes": 11763,
+        "worktree_bytes": 12000,
+        "crlf_count": 237,
+        "normalized_equals_blob": true
+      }
+    ],
+    "all_five_pinned_files_git_clean_normalized_match": true
+  },
+  "impact": {
+    "d138_data_quality_results_contradicted": false,
+    "d138_broad_validation_clean_checkout_reproducible": false,
+    "s30_exit_can_be_accepted": false,
+    "s40_open": false
+  },
+  "required_correction": [
+    "Preserve D138 evidence unchanged.",
+    "Create versioned S30 validator correction using Git-clean/path-aware normalization for worktree pin verification.",
+    "Add LF/CRLF regression coverage.",
+    "Rerun corrected broad validation on canonical corpus.",
+    "Rerun corrected validation in fresh clean detached worktree.",
+    "Return fresh S30 exit candidate evidence for another independent review."
+  ],
+  "prohibited_or_not_done": [
+    "No corpus regeneration or repair",
+    "No scientific source repair",
+    "No seed/split change",
+    "No Code/Fly implementation or tuning",
+    "No locked LAB-002 data",
+    "No benchmark",
+    "No S30->S40 transition"
+  ],
+  "evidence": {
+    "report": "experiments/LAB-002-social-news-radar/S30_REVIEW_D139.md",
+    "journal": "journal/2026-10-14-d139-independent-s30-exit-review.md",
+    "clean_worktree": "experiments/LAB-002-social-news-radar/manifests/d139-independent-s30-exit-review/clean-worktree-rerun.json",
+    "eol_diagnostic": "experiments/LAB-002-social-news-radar/manifests/d139-independent-s30-exit-review/eol-diagnostic.json"
+  },
+  "next_action": "Stay S30 and perform a separate validator reproducibility correction only; then rerun S30 validation evidence and independent review."
+}
