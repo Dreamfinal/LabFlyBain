@@ -100,10 +100,41 @@ class Code32S40Tests(unittest.TestCase):
                 self.assertEqual(reference.consume(item), consume(row_bytes(item)),
                                  (config.index, item["tick"]))
 
+    def test_optimized_child_matches_reference_full_synthetic_tape_all_configs(self):
+        sequence = []
+        for tick in range(256):
+            counts = [0] * 16
+            intensities = [0] * 16
+            for group in range(16):
+                count = (tick + 3 * group) % 5
+                counts[group] = count
+                if count:
+                    intensities[group] = (tick * 137 + group * 251) % 4001
+            if tick in (0, 31, 63, 127, 191, 255):
+                counts[tick % 16] = 4
+                intensities[tick % 16] = 4000
+            sequence.append(row(tick, intensities, counts))
+        for config in code_configs():
+            reference = CodePolicy(config)
+            ns = {}
+            exec(compile(consumer_source(config), "<consumer>", "exec"), ns, ns)
+            consume = ns["consume"]
+            for item in sequence:
+                expected = reference.consume(item)
+                actual = consume(row_bytes(item))
+                self.assertEqual(expected, actual, (config.index, item["tick"]))
+                self.assertEqual(reference.m, ns["_m"], (config.index, item["tick"], "m"))
+                self.assertEqual(reference.c, ns["_c"], (config.index, item["tick"], "c"))
+                self.assertEqual(reference.a, ns["_a"], (config.index, item["tick"], "a"))
+                self.assertEqual(reference.d, ns["_d"], (config.index, item["tick"], "d"))
+                self.assertEqual(reference.prior_nonzero, ns["_prior_nonzero"],
+                                 (config.index, item["tick"], "prior"))
+
     def test_child_source_has_no_file_network_or_truth_access(self):
         source = consumer_source(code_configs()[0])
-        self.assertIn("import json", source)
-        for forbidden in ("open(", "import os", "import sys", "subprocess",
+        self.assertIn("_CM=b'\"group_count\":[", source)
+        self.assertIn("_IM=b'\"group_intensity_milli\":[", source)
+        for forbidden in ("import json", "open(", "import os", "import sys", "subprocess",
                           "pathlib", "socket", "truth", "sidecar", "quota"):
             self.assertNotIn(forbidden, source)
 
@@ -119,7 +150,12 @@ class Code32S40Tests(unittest.TestCase):
 
     def test_s40_bootstrap_uses_ascii_route_payload(self):
         wrapper = _s40_bootstrap("def consume(row):\n return 10\n")
-        self.assertIn("b'R%02d'%_action", wrapper)
+        self.assertIn("_routes=(b'R00'", wrapper)
+        self.assertIn("_encoded=_routes[_action]", wrapper)
+        self.assertIn("_nonce=_line[:32]", wrapper)
+        self.assertIn("_tick=_line[33:36]", wrapper)
+        self.assertIn("_row=_line[37:-1]", wrapper)
+        self.assertNotIn("split(b'\\t',2)", wrapper)
         self.assertNotIn("b'R'+bytes((_action,))", wrapper)
 
     def test_exact_objective_aggregation(self):

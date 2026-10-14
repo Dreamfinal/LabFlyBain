@@ -123,9 +123,16 @@ class CodePolicy:
 
 
 def consumer_source(config: CodeConfig) -> str:
-    """Return self-contained stdlib-only child code for one frozen tuple."""
+    """Return optimized self-contained child code for one frozen tuple.
+
+    The parent has already fail-closed validated canonical wire bytes.  The
+    child extracts only the two policy-visible vectors from those exact bytes,
+    avoiding generic JSON import/decoding overhead while preserving CodePolicy
+    algebra exactly.
+    """
     alpha, kappa, lam, repeat_weight, theta = config.values
-    return f"""import json
+    return f"""_CM=b'"group_count":['
+_IM=b'"group_intensity_milli":['
 _ALPHA={alpha}
 _KAPPA={kappa}
 _LAMBDA={lam}
@@ -137,48 +144,68 @@ _a=[0]*16
 _d=[0]*16
 _prior_nonzero=0
 
-def _clip(v,lo,hi):
-    return max(lo,min(hi,v))
-
 def consume(row_bytes):
     global _prior_nonzero
-    row=json.loads(row_bytes)
-    counts=row["group_count"]
-    intensities=row["group_intensity_milli"]
-    scores=[0]*16
+    cs=row_bytes.find(_CM)+15
+    ce=row_bytes.find(b']',cs)
+    xs=row_bytes.find(_IM,ce)+25
+    xe=row_bytes.find(b']',xs)
+    counts=row_bytes[cs:ce].split(b',')
+    intensities=row_bytes[xs:xe].split(b',')
+    m=_m; c=_c; a=_a; d=_d
+    prior=_prior_nonzero
     next_nonzero=0
+    best=-1000000000
+    best_group=0
     for g in range(16):
-        x=intensities[g]
-        count=counts[g]
-        old_m=_m[g]
-        _m[g]=_clip(old_m+(_ALPHA*(x-old_m))//1000,0,4000)
-        u=max(0,abs(x-old_m)-_KAPPA)
-        _c[g]=_clip(max(0,_c[g]+u-_KAPPA),0,4095)
-        _a[g]=_clip((_LAMBDA*_a[g])//1000+u+_c[g],0,8191)
-        repeat=count if (_prior_nonzero & (1<<g)) else 0
-        _d[g]=_clip((7*_d[g])//8+repeat,0,255)
-        scores[g]=_a[g]+_c[g]//2-_REPEAT_WEIGHT*_d[g]
+        x=int(intensities[g])
+        count=counts[g][0]-48
+        old_m=m[g]
+        mv=old_m+(_ALPHA*(x-old_m))//1000
+        if mv<0: mv=0
+        elif mv>4000: mv=4000
+        m[g]=mv
+        u=abs(x-old_m)-_KAPPA
+        if u<0: u=0
+        cv=c[g]+u-_KAPPA
+        if cv<0: cv=0
+        elif cv>4095: cv=4095
+        c[g]=cv
+        av=(_LAMBDA*a[g])//1000+u+cv
+        if av<0: av=0
+        elif av>8191: av=8191
+        a[g]=av
+        repeat=count if (prior & (1<<g)) else 0
+        dv=(7*d[g])//8+repeat
+        if dv<0: dv=0
+        elif dv>255: dv=255
+        d[g]=dv
+        score=av+cv//2-_REPEAT_WEIGHT*dv
+        if score>best:
+            best=score
+            best_group=g
         if count>0:
             next_nonzero |= 1<<g
     _prior_nonzero=next_nonzero
-    best=max(scores)
-    return scores.index(best) if best>=_THETA else "SKIP"
+    return best_group if best>=_THETA else "SKIP"
 """
 
 
 def _s40_bootstrap(consumer_source: str) -> str:
-    """S40-local child wrapper with delimiter-safe ASCII action framing."""
+    """S40-local child wrapper with delimiter-safe low-overhead framing."""
     source_literal = repr(consumer_source)
+    routes = repr(tuple(f"R{group:02d}".encode("ascii") for group in range(16)))
     return (
         "import sys\n"
         f"_ns={{}}; exec(compile({source_literal}, '<consumer>', 'exec'), _ns, _ns)\n"
         "_fn=_ns.get('consume')\n"
         "if not callable(_fn): raise SystemExit(71)\n"
+        f"_routes={routes}\n"
         "for _line in sys.stdin.buffer:\n"
-        " _nonce,_tick,_row=_line[:-1].split(b'\\t',2)\n"
+        " _nonce=_line[:32]; _tick=_line[33:36]; _row=_line[37:-1]\n"
         " _action=_fn(_row)\n"
         " if _action is None or _action=='SKIP': _encoded=b'S'\n"
-        " elif type(_action) is int and 0<=_action<16: _encoded=b'R%02d'%_action\n"
+        " elif type(_action) is int and 0<=_action<16: _encoded=_routes[_action]\n"
         " else: _encoded=b'X'\n"
         " _out=_nonce+b'\\t'+_tick+b'\\t'+_encoded+b'\\n'\n"
         " sys.stdout.buffer.write(_out)\n"
