@@ -649,3 +649,33 @@ is authorized. S30 and S40 are closed. Fresh S20 evidence must receive
 independent exit review and a separate owner decision before S30 reopens.
 
 Source: D133 validation plus the D134 journal/checkpoint.
+
+
+### D-136 Independent Acceptance of Corrected S20 Exit (2026-10-14)
+
+D-136 independently reviewed the D134-D135 repair path and **ACCEPTS the
+S20 exit gate as technically satisfied**. Fresh Gate 1 passed on both the
+canonical tree and an exact clean detached D135 worktree with no local DEV
+corpus. Fresh inherited regressions passed 130/130. Fresh verification and a
+separate temporary regeneration reproduced the corrected 448-episode /
+114,688-row DEVELOPMENT corpus and its pinned hashes.
+
+Independent reviewer code outside the repository reconstructed the frozen
+opaque-key mask-position-to-tick mapping without importing the S20 generator
+or previous D133/D135 checkers and found zero mask/tick and coverage
+mismatches. A separate schema/provenance audit found zero canonical
+JSON/schema/bounds/order/manifest errors.
+
+D136 records two non-blocking findings: pre-D134 isolated candidate source work
+was a lifecycle/process deviation even though canonical main/pins/corpus were
+untouched until after authorization; and one historical raw-news test is stale
+because it asserts D-049 in canonical current state. Neither invalidates D135
+technical S20 evidence.
+
+**D136 does not transition state.** LAB-002 remains
+**S20 / EXPERIMENT_LOCKED**; S30 and S40 stay closed. A separate explicit
+owner decision is required before S20 -> S30. If approved, the next S30 work
+is a fresh full independent data-quality/reference validation of the corrected
+D135 DEVELOPMENT corpus.
+
+Source: D136 review, journal and checkpoint.

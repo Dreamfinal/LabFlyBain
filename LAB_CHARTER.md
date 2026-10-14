@@ -19,19 +19,25 @@ result is valid.
 
 ## Active scope after D-093
 
-**Current D-135 amendment (2026-10-13):** LAB-002 remains the sole active
-experiment at **S20 / EXPERIMENT_LOCKED** and is now an **S20 EXIT
-CANDIDATE** after the D134 owner-authorized repair return. D135 corrected
-only the D133 opaque-key mask-position-to-tick accounting defect, refreshed
-implementation pins and generated deterministic replacement DEVELOPMENT
-evidence under unchanged Protocol V1 seed/split rules. Gate 1, inherited
-regressions, verify-dev and the standalone D133 blocker check all pass; the
-latter now reports 0 mask/tick and 0 internal coverage mismatches. The invalid
-D126 corpus remains preserved as historical evidence. No Code/Fly
-implementation, tuning, locked generation, scientific benchmark, real social
-data or FlyWire work is authorized. Fresh independent S20 exit review and a
-separate owner decision are required before S30 can reopen. A5 remains S99
-archived.
+**Current D-136 amendment (2026-10-14):** LAB-002 remains the sole active
+experiment at **S20 / EXPERIMENT_LOCKED**, but the corrected D135 evidence has
+now received a fresh independent **S20 EXIT ACCEPTANCE**. D136 reran Gate 1 on
+both the canonical tree and a clean detached D135 worktree with no DEV corpus,
+reran 130/130 inherited regressions, regenerated/verified the 448-episode /
+114,688-row DEVELOPMENT corpus, and independently checked frozen
+mask-position-to-tick semantics plus schema/provenance without importing the
+generator or earlier checker.
+
+D136 records no technical S20 blocker. It also records two non-blocking
+findings: isolated candidate source work occurred before D134 owner authority,
+which is a lifecycle/process deviation that must not be repeated; and one
+historical raw-news test is stale because it asserts D-049 in current state.
+Neither finding invalidates the corrected D135 DEVELOPMENT evidence.
+
+No Code/Fly implementation, tuning, locked LAB-002 generation, scientific
+benchmark, real social data or FlyWire work is authorized. **S30 remains
+closed until a separate owner decision explicitly accepts D136 and authorizes
+S20 -> S30.** A5 remains S99 archived.
 
 The sole active canonical experiment is **LAB-002 — Social News Radar**
 at **S20 — EXPERIMENT_LOCKED**. Protocol V1 remains frozen; no scientific

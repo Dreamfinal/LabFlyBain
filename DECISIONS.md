@@ -2976,3 +2976,44 @@ exit review and another owner decision before reopening S30.
 
 Evidence: D133 validation; D134 journal/checkpoint; and
 S20_MISSINGNESS_CORRECTION_HANDOFF_D134.md.
+
+
+## D-136 — Independent acceptance of corrected LAB-002 S20 exit (2026-10-14)
+
+D136 independently reviewed the D134-D135 missingness repair path without
+accepting D135's report as proof. Fresh Gate 1 passed on both the canonical
+tree and a clean detached D135 worktree with no DEV corpus: 15/15 S20
+implementation, 7/7 AppContainer isolation, 22/22 D124 contract and 10/10
+frozen-source pins. Fresh inherited regressions passed 130/130.
+
+Fresh `verify-dev` and a separate temporary full regeneration reproduced
+448 episodes / 114,688 rows with observations SHA-256
+`2f71a15d3aa43d2617ee430f9b60f4e413dd439a22240dba280abb079e18ea7d`
+and truth SHA-256
+`09faa9a88f798d45b4a61bfc8b970696d6a2b2aa41d574ac3403262a936a1b32`.
+Reviewer-authored code outside the repository independently reconstructed the
+frozen opaque-key mask mapping and found 0 mask/tick mismatches, 0 coverage
+mismatches and no unexpected old/new field changes. A separate schema and
+provenance pass found no wire/manifest errors.
+
+**Decision:** ACCEPT the corrected S20 EXIT GATE as technically satisfied.
+This is review-only and does not authorize or perform S20 -> S30. LAB-002
+remains S20 / EXPERIMENT_LOCKED / Protocol V1 FROZEN; S30 and S40 remain
+closed pending a separate explicit owner decision.
+
+D136 also records two non-blocking findings. P1: candidate source fix
+`38b5823` was developed on an isolated branch before D134 authorization while
+canonical state was still S30; canonical main/pins/corpus were untouched until
+after D134, so this is a process/lifecycle deviation rather than a D135 data
+validity failure. Do not repeat the pattern. P2:
+`tests/test_raw_news_signal_arena_v4.py` is a stale historical test asserting
+D-049 in current state; retire or rewrite it separately rather than treating it
+as a current LAB-002 gate.
+
+Next: ask the owner for explicit acceptance of D136 and authorization for a
+separate S20 -> S30 transition. If approved, rerun full independent S30 data
+validation against the corrected D135 DEVELOPMENT corpus.
+
+Evidence: `experiments/LAB-002-social-news-radar/S20_REVIEW_D136.md`,
+`experiments/LAB-002-social-news-radar/manifests/d136-independent-s20-exit-review/checkpoint.json`,
+and `journal/2026-10-14-d136-independent-s20-exit-review.md`.

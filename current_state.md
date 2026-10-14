@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1
 state_id: S20
 state: EXPERIMENT_LOCKED
-status: d135_s20_missingness_repair_exit_candidate
+status: d136_s20_exit_accepted_owner_transition_pending
 last_updated: 2026-10-14
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,18 +13,28 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-**LAB-002 S20 / EXPERIMENT_LOCKED / Protocol V1 FROZEN. D135 corrected the D133 missingness/coverage defect, generated and verified replacement DEVELOPMENT evidence, and is an S20 EXIT CANDIDATE pending fresh independent review. S30 remains closed. A5 remains S99 archived.**
+**LAB-002 S20 / EXPERIMENT_LOCKED / Protocol V1 FROZEN. D136 independently ACCEPTED the corrected D135 S20 exit gate after fresh clean-worktree, regeneration, schema/provenance and non-importing mask/coverage checks. Owner transition approval is still required; S30 remains closed. A5 remains S99 archived.**
 
-## 2026-10-14 ChatGPT repository inspection checkpoint — no state transition
+## Active D136 — Independent S20 exit ACCEPTED; owner transition pending (2026-10-14)
 
-A fresh ChatGPT session connected to the authorized host through RDC Local, confirmed Rex Desktop availability, activated/read the canonical `LabFlyBain` project through Serena, followed the repository startup/state documents, and verified entry Git state `main == origin/main` at D135 commit `6160542`. The session confirmed the committed D135 status/evidence and preserved unrelated pre-existing untracked paths.
+D136 independently reviewed D134-D135 without trusting the prior report as proof. Fresh Gate 1 passed on the canonical tree and again in a clean detached worktree at exact D135 commit `6160542` with no DEV corpus present: 15/15 S20 implementation, 7/7 Windows AppContainer isolation, 22/22 D124 contract, and 10/10 frozen-source pins. The clean worktree remained Git-clean.
 
-**This was an inspection/documentation checkpoint only.** No scientific source code, protocol, seed, data, manifest, contestant implementation, or lifecycle state changed. The D135 174/174 result was not rerun in this inspection session, and a fresh independent S20 exit review of D134-D135 has **not** yet been performed. S30 and S40 remain closed.
+Fresh inherited regressions pass 130/130. Fresh `verify-dev` reproduces 448 episodes / 114,688 rows with observations SHA-256 `2f71a15d3aa43d2617ee430f9b60f4e413dd439a22240dba280abb079e18ea7d` and truth SHA-256 `09faa9a88f798d45b4a61bfc8b970696d6a2b2aa41d574ac3403262a936a1b32`. A new temporary full DEV generation outside the repository is byte-identical to canonical data/manifests.
 
-**Exact next remains unchanged:** perform a fresh independent S20 exit review of D134-D135. If accepted, request a separate owner decision before reopening S30 and rerunning full independent data validation.
+A reviewer-authored checker that imported neither the generator nor prior D133/D135 checkers independently reconstructed frozen opaque-key mask positions and found 0 mask/tick mismatches, 0 coverage mismatches, exactly 158 old/new changed rows, and no unexpected changed observation fields. A separate schema/provenance audit found 0 canonical JSON/schema/bounds/order/manifest errors and verified all 448 unique addresses/IDs.
 
-Inspection evidence:
-- `journal/2026-10-14-chatgpt-repo-inspection-checkpoint.md`
+**Independent verdict: ACCEPT S20 EXIT GATE SATISFIED.** This review does not reopen S30.
+
+Non-blocking findings:
+- **P1 process:** candidate fix `38b5823` was developed on an isolated branch before D134 owner authorization while canonical state was still S30. Canonical main/pins/corpus were untouched until after D134; do not repeat this lifecycle pattern.
+- **P2 hygiene:** `tests/test_raw_news_signal_arena_v4.py` is stale and still asserts D-049. It is not part of the LAB-002 S20 gate and should be retired or rewritten separately.
+
+**Exact next:** owner must explicitly accept D136 and authorize a separate S20 -> S30 transition. Only then rerun full independent S30 data validation against the corrected D135 corpus. Do not enter S30 or S40 automatically.
+
+D136 evidence:
+- `experiments/LAB-002-social-news-radar/S20_REVIEW_D136.md`
+- `experiments/LAB-002-social-news-radar/manifests/d136-independent-s20-exit-review/checkpoint.json`
+- `journal/2026-10-14-d136-independent-s20-exit-review.md`
 
 **Repository navigation cleanup (2026-10-14):** separate human/agent handoff
 documents and the stale `PROJECT_PROGRESS_TH.md` summary were retired from the
@@ -34,7 +44,7 @@ follow only evidence explicitly named by the current checkpoint. Historical
 machine `handoff-seal.json` files and `a5_*_handoff.py` scripts remain because
 they are experiment evidence/code, not session instructions.
 
-## Active D135 — S20 missingness repair EXIT CANDIDATE (2026-10-13)
+## Historical D135 — S20 missingness repair EXIT CANDIDATE (fulfilled by D136 review)
 
 D134 owner authority was committed before source correction. D135 then integrated the minimal opaque-key mask-order mapping fix, added a regression over all 7 families x 32 paired-role addresses, passed Gate 1 (15 S20 + 7 AppContainer + 22 D124; 10/10 frozen source pins), refreshed implementation pins, and built a deterministic replacement DEVELOPMENT corpus under unchanged Protocol V1 seed/address/split rules.
 
@@ -42,7 +52,7 @@ Canonical replacement DEV verifies at 448 episodes / 114,688 rows with observati
 
 The invalid D126 corpus remains byte-preserved at `data/processed/lab002_s20_dev_d126_invalid_d133` with its D133 hashes reverified. Inherited D122/D120/D118/D108/social-radar regressions pass 130/130; combined unique total with Gate 1 is 174/174 PASS.
 
-**Exact next:** fresh independent S20 exit review of D134-D135. If accepted, request a separate owner decision before reopening S30 and rerunning full independent data validation. Do not enter S30 or S40 automatically.
+**Historical exact next, fulfilled by D136:** fresh independent S20 exit review of D134-D135, followed by a separate owner decision before any S30 reopening. D136 accepted the S20 exit gate; owner transition remains pending.
 
 D135 evidence:
 - `experiments/LAB-002-social-news-radar/S20_MISSINGNESS_CORRECTION_D135.md`

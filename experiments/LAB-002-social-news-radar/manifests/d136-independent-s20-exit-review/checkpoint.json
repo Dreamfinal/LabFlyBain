@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-136",
+  "date": "2026-10-14",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "protocol_id": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1",
+  "protocol_status": "FROZEN",
+  "reviewed_state": "S20 / EXPERIMENT_LOCKED",
+  "reviewed_commits": {
+    "d134_transition": "29104ba2aa65442aa481aa66e70deb89e012df47",
+    "d135_evidence": "6160542",
+    "d135_fix": "983cc43f3197b9cdcb9664084fc7c55b0e8909a5",
+    "d135_pin": "39222cbee95d5a7aae4ba5c11a3ce4aaa900a577"
+  },
+  "verdict": "ACCEPT_S20_EXIT_GATE_SATISFIED_OWNER_TRANSITION_PENDING",
+  "gate1_fresh": {
+    "s20": 15,
+    "appcontainer": 7,
+    "d124": 22,
+    "frozen_source_pins": 10,
+    "status": "PASS"
+  },
+  "clean_detached_d135_gate1": {
+    "commit": "6160542",
+    "dev_corpus_present": false,
+    "s20": 15,
+    "appcontainer": 7,
+    "d124": 22,
+    "frozen_source_pins": 10,
+    "git_clean_after": true,
+    "status": "PASS"
+  },
+  "inherited_regressions": {
+    "d122": 16,
+    "d120": 9,
+    "d118": 3,
+    "d108": 13,
+    "social_radar": 89,
+    "total": 130,
+    "status": "PASS"
+  },
+  "verify_dev": {
+    "episodes": 448,
+    "rows": 114688,
+    "observations_sha256": "2f71a15d3aa43d2617ee430f9b60f4e413dd439a22240dba280abb079e18ea7d",
+    "truth_sidecar_sha256": "09faa9a88f798d45b4a61bfc8b970696d6a2b2aa41d574ac3403262a936a1b32",
+    "status": "PASS"
+  },
+  "independent_non_importing_check": {
+    "rows_checked": 114688,
+    "invalid_drop_indices": 0,
+    "mask_tick_mismatches": 0,
+    "coverage_mismatches": 0,
+    "old_new_rows_changed": 158,
+    "changed_fields": [
+      "missing_count",
+      "coverage_milli"
+    ],
+    "unexpected_changed_fields": 0,
+    "stable_sidecar_mismatches": 0,
+    "changed_sidecar_records": 18,
+    "changed_audit_subfields": [
+      "sorted_missing_counts"
+    ],
+    "status": "PASS"
+  },
+  "independent_schema_provenance_check": {
+    "rows": 114688,
+    "sidecars": 448,
+    "schema_errors": 0,
+    "canonical_json_errors": 0,
+    "bounds_errors": 0,
+    "tick_errors": 0,
+    "manifest_episode_errors": 0,
+    "sidecar_errors": 0,
+    "unique_episode_ids": 448,
+    "unique_addresses": 448,
+    "presentation_order_hash_match": true,
+    "provenance_generator_sha_match": true,
+    "provenance_pin_sha_match": true,
+    "status": "PASS"
+  },
+  "temporary_regeneration": {
+    "output_outside_repository": true,
+    "observations_byte_identical": true,
+    "contestant_manifest_byte_identical": true,
+    "truth_sidecar_byte_identical": true,
+    "evaluator_manifest_byte_identical": true,
+    "build_report_equal_ignoring_absolute_output_paths": true,
+    "quality_pair_checks": 112,
+    "quality_max_one_column_nuisance_balanced_accuracy": 0.5,
+    "status": "PASS"
+  },
+  "findings": [
+    {
+      "id": "P1",
+      "severity": "PROCESS_NON_BLOCKING",
+      "finding": "Candidate source fix 38b5823 was developed on an isolated branch before D134 owner authorization while canonical state was still S30. Canonical main, pins and corpus were unchanged until after D134.",
+      "disposition": "Record as lifecycle/process deviation; do not repeat. Does not invalidate D135 technical evidence."
+    },
+    {
+      "id": "P2",
+      "severity": "REPO_HYGIENE_NON_BLOCKING",
+      "finding": "tests/test_raw_news_signal_arena_v4.py is stale and fails because it asserts current_state contains D-049 although canonical state entered review at D135.",
+      "disposition": "Retire or rewrite in a separate cleanup checkpoint; it is not part of the LAB-002 S20 gate."
+    }
+  ],
+  "s30_open": false,
+  "s40_open": false,
+  "contestants_run": false,
+  "locked_lab002_data_generated": false,
+  "next_action": "Ask owner for explicit acceptance of D136 and a separate S20->S30 transition. If approved, rerun full independent S30 data validation against corrected D135 corpus."
+}
