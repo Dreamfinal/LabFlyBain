@@ -142,3 +142,15 @@ journal/2026-10-09-d131-rex-d130-s20-exit-review.md -text
 
 experiments/LAB-002-social-news-radar/manifests/d132-owner-s20-exit-open-s30/* -text
 journal/2026-10-10-d132-owner-approve-s20-exit-open-s30.md -text
+
+
+# LAB-002 S40 Code-32 baseline implementation pins.
+src/lab002_code_s40.py -text
+scripts/lab002_s40.py -text
+tests/synthetic_attention_s40/* -text
+experiments/LAB-002-social-news-radar/manifests/d143-s40-code-prerun/* -text
+experiments/LAB-002-social-news-radar/manifests/d144-s40-code-baseline/* -text
+experiments/LAB-002-social-news-radar/S40_*D143* -text
+experiments/LAB-002-social-news-radar/S40_*D144* -text
+journal/2026-10-14-d143-s40-code-prerun.md -text
+journal/2026-10-14-d144-s40-code-baseline.md -text
