@@ -679,3 +679,32 @@ is a fresh full independent data-quality/reference validation of the corrected
 D135 DEVELOPMENT corpus.
 
 Source: D136 review, journal and checkpoint.
+
+
+### D-137 Owner-Accepted D136 and Reopened LAB-002 S30 (2026-10-14)
+
+After D136 independently accepted the corrected S20 exit gate, the owner
+explicitly replied `อนุมัติ เปิดเลย`. This accepts D136 and authorizes the
+separate canonical transition **S20 / EXPERIMENT_LOCKED -> S30 / DATA_READY**.
+
+Fresh `verify-dev` immediately before the transition reproduced the corrected
+D135 DEVELOPMENT corpus: 448 episodes / 114,688 rows, observations SHA-256
+`2f71a15d3aa43d2617ee430f9b60f4e413dd439a22240dba280abb079e18ea7d`
+and truth-sidecar SHA-256
+`09faa9a88f798d45b4a61bfc8b970696d6a2b2aa41d574ac3403262a936a1b32`.
+D137 changes lifecycle state/documentation only; Protocol V1, source,
+implementation pins, seed/address/split rules and corpus bytes are unchanged.
+
+S30 is restricted to fresh independent DEVELOPMENT data-quality/reference
+validation: canonical schema/provenance/hashes, role and split identity,
+evaluator truth, causal first-sufficient prefixes/deadlines, all 112 matched
+pairs, nuisance/leakage controls, corrected missingness/coverage accounting
+and fail-closed behavior. S30 validation may not repair or regenerate data.
+Any material defect blocks S30 and requires a separately authorized return.
+
+Code/Fly implementation/tuning, locked LAB-002 generation, benchmark, real
+social content, FlyWire and A5 changes remain prohibited. S40 stays closed.
+Only after S30 validation passes, receives a fresh independent S30 exit review,
+and the owner makes another explicit decision may S30 -> S40 occur.
+
+Source: D136 review/checkpoint and D137 owner journal/checkpoint.

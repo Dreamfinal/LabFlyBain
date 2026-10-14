@@ -19,28 +19,26 @@ result is valid.
 
 ## Active scope after D-093
 
-**Current D-136 amendment (2026-10-14):** LAB-002 remains the sole active
-experiment at **S20 / EXPERIMENT_LOCKED**, but the corrected D135 evidence has
-now received a fresh independent **S20 EXIT ACCEPTANCE**. D136 reran Gate 1 on
-both the canonical tree and a clean detached D135 worktree with no DEV corpus,
-reran 130/130 inherited regressions, regenerated/verified the 448-episode /
-114,688-row DEVELOPMENT corpus, and independently checked frozen
-mask-position-to-tick semantics plus schema/provenance without importing the
-generator or earlier checker.
+**Current D-137 amendment (2026-10-14):** LAB-002 is now the sole active
+experiment at **S30 / DATA_READY**. D136 independently accepted the corrected
+D135 S20 exit gate; the owner then explicitly replied `อนุมัติ เปิดเลย`,
+accepting D136 and authorizing the separate S20 -> S30 transition.
 
-D136 records no technical S20 blocker. It also records two non-blocking
-findings: isolated candidate source work occurred before D134 owner authority,
-which is a lifecycle/process deviation that must not be repeated; and one
-historical raw-news test is stale because it asserts D-049 in current state.
-Neither finding invalidates the corrected D135 DEVELOPMENT evidence.
+Fresh transition verification still reproduces the corrected 448-episode /
+114,688-row DEVELOPMENT corpus with the D136-accepted hashes. D137 is
+state/documentation only: Protocol V1, source, implementation pins, master
+seed, split/address rules and corpus bytes are unchanged.
 
-No Code/Fly implementation, tuning, locked LAB-002 generation, scientific
-benchmark, real social data or FlyWire work is authorized. **S30 remains
-closed until a separate owner decision explicitly accepts D136 and authorizes
-S20 -> S30.** A5 remains S99 archived.
+S30 is restricted to fresh independent DEVELOPMENT data quality/reference
+validation. No corpus repair/regeneration is permitted during validation; any
+material defect blocks S30. No Code/Fly implementation, tuning, locked LAB-002
+generation, scientific benchmark, real social data or FlyWire work is
+authorized. **S40 remains closed until S30 validation passes, receives a fresh
+independent exit review, and the owner makes another separate transition
+decision.** A5 remains S99 archived.
 
 The sole active canonical experiment is **LAB-002 — Social News Radar**
-at **S20 — EXPERIMENT_LOCKED**. Protocol V1 remains frozen; no scientific
+at **S30 — DATA_READY**. Protocol V1 remains frozen; no scientific
 Code/Fly winner result or real-news performance claim exists.
 
 The business role is pre-reasoning attention allocation for social/community

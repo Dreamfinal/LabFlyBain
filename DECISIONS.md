@@ -3017,3 +3017,38 @@ validation against the corrected D135 DEVELOPMENT corpus.
 Evidence: `experiments/LAB-002-social-news-radar/S20_REVIEW_D136.md`,
 `experiments/LAB-002-social-news-radar/manifests/d136-independent-s20-exit-review/checkpoint.json`,
 and `journal/2026-10-14-d136-independent-s20-exit-review.md`.
+
+
+## D-137 — Owner accepts D136 and reopens LAB-002 S30 DATA_READY (2026-10-14)
+
+D136 independently accepted the corrected D135 S20 exit gate and explicitly
+reserved the state transition for a separate owner decision. The owner now
+replied `อนุมัติ เปิดเลย`.
+
+**Decision:** accept D136 and transition the sole active LAB-002 experiment
+**S20 / EXPERIMENT_LOCKED -> S30 / DATA_READY**. This authorization opens S30
+only. Protocol V1 remains frozen; S40 and all later stages remain closed.
+
+Fresh `verify-dev` immediately before the transition reproduced the corrected
+D135 corpus: 448 episodes / 114,688 rows, observations SHA-256
+`2f71a15d3aa43d2617ee430f9b60f4e413dd439a22240dba280abb079e18ea7d`
+and truth-sidecar SHA-256
+`09faa9a88f798d45b4a61bfc8b970696d6a2b2aa41d574ac3403262a936a1b32`.
+No source, implementation pin, seed/split rule or corpus byte changed in D137.
+
+**S30 scope:** fresh independent DEVELOPMENT data-quality/reference validation
+only. Validate schema/provenance/hashes, evaluator truth, causal prefixes and
+deadlines, role/address identity, all 112 target/decoy pairs, nuisance/leakage
+guards, corrected missingness/coverage and fail-closed behavior. Do not repair
+or regenerate data during S30. Any material defect blocks S30.
+
+No Code/Fly implementation or tuning, locked LAB-002 generation, benchmark,
+real social raw-content processing, FlyWire work or A5 modification is
+authorized. Even if S30 validation passes, S40 requires a fresh independent
+S30 exit review and another separate owner transition decision.
+
+Next: run one fresh full independent S30 validation work block against the
+corrected D135 DEVELOPMENT corpus and return S30 EXIT CANDIDATE or S30 BLOCKED.
+
+Evidence: `experiments/LAB-002-social-news-radar/manifests/d137-owner-accept-d136-open-s30/checkpoint.json`
+and `journal/2026-10-14-d137-owner-accept-d136-open-s30.md`.

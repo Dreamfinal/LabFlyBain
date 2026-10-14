@@ -3,9 +3,9 @@ schema_version: 1
 lab: LabFlyBain
 active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1
-state_id: S20
-state: EXPERIMENT_LOCKED
-status: d136_s20_exit_accepted_owner_transition_pending
+state_id: S30
+state: DATA_READY
+status: d137_owner_reopened_s30_after_d136
 last_updated: 2026-10-14
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,9 +13,23 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-**LAB-002 S20 / EXPERIMENT_LOCKED / Protocol V1 FROZEN. D136 independently ACCEPTED the corrected D135 S20 exit gate after fresh clean-worktree, regeneration, schema/provenance and non-importing mask/coverage checks. Owner transition approval is still required; S30 remains closed. A5 remains S99 archived.**
+**LAB-002 S30 / DATA_READY / Protocol V1 FROZEN. D137 records the owner's explicit acceptance of D136 and reopens S30 for fresh independent validation of the corrected D135 DEVELOPMENT corpus. S30 exit is not yet met; S40 remains closed. A5 remains S99 archived.**
 
-## Active D136 — Independent S20 exit ACCEPTED; owner transition pending (2026-10-14)
+## Active D137 — Owner accepts D136 and reopens S30 / DATA_READY (2026-10-14)
+
+The owner explicitly replied `อนุมัติ เปิดเลย` after D136 independently accepted the corrected S20 exit gate. This is authority to transition LAB-002 from S20 / EXPERIMENT_LOCKED to **S30 / DATA_READY** only.
+
+Fresh transition `verify-dev` passed immediately before this checkpoint: 448 episodes / 114,688 rows, observations SHA-256 `2f71a15d3aa43d2617ee430f9b60f4e413dd439a22240dba280abb079e18ea7d`, truth SHA-256 `09faa9a88f798d45b4a61bfc8b970696d6a2b2aa41d574ac3403262a936a1b32`. These are the exact corrected D135 bytes accepted by D136. D137 changes lifecycle documentation/state only; no source, implementation pin, seed, split rule or corpus byte changed.
+
+**S30 scope:** fresh independent DEVELOPMENT data-quality/reference validation only. Validate schema/provenance/hashes, evaluator truth, causal prefixes/deadlines, 112 target/decoy pairs, nuisance/leakage controls, split/address identity, corrected missingness/coverage and fail-closed behavior. Do not repair or regenerate data during S30; any material defect blocks S30.
+
+**Exact next:** run one fresh full independent S30 validation work block against the corrected D135 corpus and return S30 EXIT CANDIDATE or S30 BLOCKED. S40 remains closed until fresh independent S30 exit review and another separate owner decision.
+
+D137 evidence:
+- `experiments/LAB-002-social-news-radar/manifests/d137-owner-accept-d136-open-s30/checkpoint.json`
+- `journal/2026-10-14-d137-owner-accept-d136-open-s30.md`
+
+## Historical D136 — Independent S20 exit ACCEPTED; fulfilled by D137 owner transition
 
 D136 independently reviewed D134-D135 without trusting the prior report as proof. Fresh Gate 1 passed on the canonical tree and again in a clean detached worktree at exact D135 commit `6160542` with no DEV corpus present: 15/15 S20 implementation, 7/7 Windows AppContainer isolation, 22/22 D124 contract, and 10/10 frozen-source pins. The clean worktree remained Git-clean.
 
@@ -29,7 +43,7 @@ Non-blocking findings:
 - **P1 process:** candidate fix `38b5823` was developed on an isolated branch before D134 owner authorization while canonical state was still S30. Canonical main/pins/corpus were untouched until after D134; do not repeat this lifecycle pattern.
 - **P2 hygiene:** `tests/test_raw_news_signal_arena_v4.py` is stale and still asserts D-049. It is not part of the LAB-002 S20 gate and should be retired or rewritten separately.
 
-**Exact next:** owner must explicitly accept D136 and authorize a separate S20 -> S30 transition. Only then rerun full independent S30 data validation against the corrected D135 corpus. Do not enter S30 or S40 automatically.
+**Historical exact next, fulfilled by D137:** owner explicitly accepted D136 and authorized S20 -> S30. Full independent S30 data validation is now the active next action; S40 remains closed.
 
 D136 evidence:
 - `experiments/LAB-002-social-news-radar/S20_REVIEW_D136.md`

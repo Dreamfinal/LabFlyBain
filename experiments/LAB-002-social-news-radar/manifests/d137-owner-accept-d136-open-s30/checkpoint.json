@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-137",
+  "date": "2026-10-14",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "repository": "Dreamfinal/LabFlyBain",
+  "base_commit": "c90edb8",
+  "owner_decision": "APPROVE_D136_AND_OPEN_S30_DATA_READY",
+  "owner_reply": "อนุมัติ เปิดเลย",
+  "owner_approval_context": "Owner explicitly approved the D136 independent S20 exit acceptance and instructed to open the next state.",
+  "state_before": {
+    "id": "S20",
+    "name": "EXPERIMENT_LOCKED",
+    "status": "d136_s20_exit_accepted_owner_transition_pending"
+  },
+  "state_after": {
+    "id": "S30",
+    "name": "DATA_READY",
+    "status": "d137_owner_reopened_s30_after_d136"
+  },
+  "active_protocol": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1",
+  "protocol_status": "FROZEN",
+  "d136_review_commit": "c90edb8",
+  "d136_verdict": "ACCEPT_S20_EXIT_GATE_SATISFIED_OWNER_TRANSITION_PENDING",
+  "fresh_transition_verify_dev": {
+    "verified": true,
+    "episodes": 448,
+    "rows": 114688,
+    "observations_sha256": "2f71a15d3aa43d2617ee430f9b60f4e413dd439a22240dba280abb079e18ea7d",
+    "truth_sidecar_sha256": "09faa9a88f798d45b4a61bfc8b970696d6a2b2aa41d574ac3403262a936a1b32",
+    "runtime": {
+      "implementation": "CPython",
+      "version": "3.14.4"
+    }
+  },
+  "transition_only": true,
+  "source_changed": false,
+  "implementation_pins_changed": false,
+  "dev_corpus_changed": false,
+  "locked_lab002_data_generated": false,
+  "contestants_run": false,
+  "s40_open": false,
+  "a5": "S99 archived unchanged",
+  "s30_scope": [
+    "Run fresh independent DEVELOPMENT data quality/reference validation against the corrected D135 canonical corpus.",
+    "Validate canonical schema/provenance/hashes, roles, evaluator truth, causal prefixes/deadlines, pair nuisance matching, leakage guards, split controls and fail-closed behavior.",
+    "Do not modify source, seed, split rules, corpus bytes or implementation pins while validating.",
+    "Do not implement or tune Code/Fly contestants, generate locked LAB-002 data, run benchmarks, access real social raw content, add FlyWire work or modify A5."
+  ],
+  "next_action": "Run a fresh full independent S30 validation work block against corrected D135 DEVELOPMENT evidence. Return S30 EXIT CANDIDATE or S30 BLOCKED. A fresh independent S30 exit review and a separate owner S30->S40 decision are required before baseline implementation.",
+  "evidence": {
+    "d136_review": "experiments/LAB-002-social-news-radar/S20_REVIEW_D136.md",
+    "d136_checkpoint": "experiments/LAB-002-social-news-radar/manifests/d136-independent-s20-exit-review/checkpoint.json",
+    "d137_journal": "journal/2026-10-14-d137-owner-accept-d136-open-s30.md"
+  }
+}
