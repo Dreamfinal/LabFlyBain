@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-144",
+  "date": "2026-10-14",
+  "timezone": "Asia/Bangkok",
+  "phase": "S40 / BASELINES_READY",
+  "run_plan_commit": "72b60ab",
+  "implementation_commit": "58c3865cab0959e6a2f829b7ad089717fe5a33d8",
+  "official_run_attempt": 1,
+  "status": "BLOCKED_BEFORE_CONFIG_0_COMPLETION",
+  "result_file_created": false,
+  "completed_config_summaries": 0,
+  "winner_selected": false,
+  "pareto_frontier_selected": false,
+  "failure": {
+    "type": "lab002_synthetic_isolation.ChildFailure",
+    "code": "CHILD_EXTRA_OR_EARLY_RESPONSE",
+    "location": "src/lab002_synthetic_isolation.py::_read_response",
+    "observed_during": "Code-32 config 0 before aggregate metrics/output"
+  },
+  "root_cause": {
+    "class": "ACTION_TRANSPORT_FRAMING",
+    "inherited_bootstrap_encoding": "ROUTE => b'R' + bytes((group,)) + b'\\n'",
+    "inherited_parent_framing": "read until first LF byte",
+    "counterexample_group": 10,
+    "counterexample_byte_hex": "0a",
+    "explanation": "ROUTE group 10 embeds LF inside the action payload, so the parent treats the group byte as the line terminator and the actual terminator as extra output.",
+    "protocol_action_semantics_changed": false,
+    "development_data_defect": false,
+    "policy_equation_defect": false
+  },
+  "run_integrity": {
+    "d143_plan_will_not_be_rerun": true,
+    "no_config_metric_printed": true,
+    "no_final_selection_artifact": true,
+    "no_fly_run": true,
+    "no_locked_data": true,
+    "tracked_tree_clean_after_failure": true
+  },
+  "required_correction": [
+    "Preserve D143 and D144 evidence.",
+    "Create a versioned S40-local action framing correction without modifying frozen S20 source/data pins.",
+    "Add exhaustive route-group transport tests for groups 0..15, including group 10.",
+    "Re-run synthetic AppContainer transport smoke before any new DEV selection attempt.",
+    "Freeze a new one-pass run plan before a new official selection attempt."
+  ],
+  "next_action": "Perform a versioned S40 transport correction and new pre-run freeze. Do not rerun the D143 one-pass plan."
+}

@@ -19,20 +19,19 @@ result is valid.
 
 ## Active scope after D-093
 
-**Current D-143 amendment (2026-10-14):** LAB-002 remains at
-**S40 / BASELINES_READY**. The frozen Code-32 implementation is now committed
-before outcomes at `58c3865cab0959e6a2f829b7ad089717fe5a33d8`, and the
-one-pass DEVELOPMENT selection plan is precommitted.
+**Current D-144 amendment (2026-10-14):** LAB-002 remains at
+**S40 / BASELINES_READY**, but the first official Code-32 DEV run is BLOCKED.
 
-D143 pins 32 fixed tuples, 448 fixed DEVELOPMENT episodes per tuple, 14,336
-fresh one-core AppContainer child runs, exact objective/tie/Pareto rules,
-runtime/source/data hashes and resource hard ceilings. Pre-run conformance and
-synthetic two-lane causal isolation smoke pass.
+The D143 plan was attempted once and failed before config 0 aggregate completion
+because inherited action framing encodes the route group as a raw byte while
+using LF as the response delimiter. Group 10 is `0x0A`, so the transport
+self-delimits and fails closed.
 
-**No official Code-32 DEVELOPMENT outcome has been observed at D143.** Exact
-next is the single frozen one-pass grid sweep; no manual rerun is allowed for
-selection. Fly remains closed until S50, and locked data/benchmark remain
-closed.
+No Code config metric, winner or Pareto frontier was produced. D143 is
+historical and will not be rerun. Exact next is a versioned S40-local transport
+correction with exhaustive group 0..15 tests and a new run plan. This is not a
+corpus/protocol-equation change; frozen S20 source/data pins remain untouched.
+Fly/locked data/benchmark remain closed.
 
 The sole active canonical experiment is **LAB-002 — Social News Radar**
 at **S40 — BASELINES_READY**. Protocol V1 remains frozen; no scientific

@@ -890,3 +890,28 @@ Code-32 DEV sweep and freeze of its winner, 32-point evidence and Code Pareto
 frontier. No manual selection rerun is authorized.
 
 Source: D143 report, journal, checkpoint and run plan.
+
+
+### D-144 LAB-002 S40 Official Code Run BLOCKED on Action Framing (2026-10-14)
+
+The committed D143 one-pass Code-32 DEVELOPMENT plan was verified and attempted
+once from commit `72b60ab`. The run failed before configuration 0 aggregate
+completion with `CHILD_EXTRA_OR_EARLY_RESPONSE`.
+
+Root cause is inherited action transport framing: the child encodes ROUTE as
+`b"R" + bytes((group,)) + b"\n"` while the parent terminates at the first LF.
+Requested group 10 is raw byte `0x0A` (LF), so the payload terminates early
+and the final LF appears as extra output.
+
+No Code configuration summary, winner, Pareto frontier or final result artifact
+was produced. D143 is immutable historical evidence and **must not be rerun**.
+
+This is an S40 transport implementation defect, not a DEVELOPMENT data,
+frozen Code-equation, scoring/objective or protocol-semantics change. State
+remains **S40 / BASELINES_READY**. Frozen S20 source/data pins remain untouched.
+
+Exact next is a versioned S40-local transport correction that proves all ROUTE
+groups 0..15 through isolated tests/smoke, followed by a new precommitted
+one-pass selection plan. Fly, locked data and benchmark remain closed.
+
+Source: D144 blocker report, journal and manifest evidence.

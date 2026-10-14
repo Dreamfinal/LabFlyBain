@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1
 state_id: S40
 state: BASELINES_READY
-status: d143_s40_code_prerun_frozen
+status: d144_s40_blocked_action_transport_framing
 last_updated: 2026-10-14
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,9 +13,27 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-**LAB-002 S40 / BASELINES_READY / Protocol V1 FROZEN. D143 froze the Code-32 implementation and one-pass DEVELOPMENT run plan before observing any Code-32 DEV outcome. Official 32-grid run is NOT STARTED. Fly remains closed until S50; locked LAB-002 data and benchmark remain closed. A5 remains S99 archived.**
+**LAB-002 S40 / BASELINES_READY / Protocol V1 FROZEN. D144 BLOCKED the first official Code-32 DEV sweep before config 0 completed because inherited action framing cannot represent ROUTE group 10 without colliding with LF. No config summary, winner or Pareto frontier was produced. D143 will not be rerun. Fly and locked data remain closed. A5 remains S99 archived.**
 
-## Active D143 — Code-32 implementation + one-pass DEV run plan frozen (2026-10-14)
+## Active D144 — Official Code-32 run BLOCKED on action framing (2026-10-14)
+
+The committed D143 plan verified successfully at `72b60ab`, then the first official one-pass DEV sweep failed before configuration 0 completed with `CHILD_EXTRA_OR_EARLY_RESPONSE`. No configuration summary line was printed and no `code32-dev-result.json` file was created.
+
+Root cause is the inherited S20 child-action wire: ROUTE is encoded as `b"R" + bytes((group,)) + b"\n"`, while the parent terminates the response at the first LF. Requested group 10 is raw byte `0x0A` (LF), so the payload self-terminates before the actual record terminator and the parser fails closed.
+
+This is an action-transport implementation defect, not a DEVELOPMENT data, Code equation, scoring/objective or frozen protocol semantics defect. Some config-0 child episodes began, but **zero aggregate config metrics, zero winner and zero Pareto frontier** were produced or persisted.
+
+**D143 will not be rerun.** Any new selection attempt must follow a versioned S40-local transport correction with exhaustive route-group 0..15 tests and a new precommitted run plan. Frozen S20 source/data pins remain untouched.
+
+**Exact next:** create the versioned S40 action-framing correction, prove all groups 0..15 (especially 10) through isolated transport smoke, freeze a new one-pass plan, then attempt a new official S40 selection run. Fly/locked data remain prohibited.
+
+D144 evidence:
+- `experiments/LAB-002-social-news-radar/S40_CODE_RUN_BLOCKER_D144.md`
+- `experiments/LAB-002-social-news-radar/manifests/d144-s40-code-baseline/run-failure.json`
+- `experiments/LAB-002-social-news-radar/manifests/d144-s40-code-baseline/checkpoint.json`
+- `journal/2026-10-14-d144-s40-code-run-blocker.md`
+
+## Historical D143 — Code-32 pre-run freeze (official run blocked by D144)
 
 The frozen Code-32 implementation is committed at `58c3865cab0959e6a2f829b7ad089717fe5a33d8`. D143 pins that source plus inherited isolation/scoring dependencies, the corrected five-file DEVELOPMENT corpus, CPython 3.14.4 runtime, exact 32-tuple grid/order, exact-rational objective selection, lower-index tie rule and Code recall/route Pareto rule.
 
@@ -23,7 +41,7 @@ Pre-run conformance passed: S40 9/9 + D124 22/22 + S20 15/15 + S30 6/6. A concur
 
 **No official Code-32 DEVELOPMENT grid outcome has been observed yet.** The committed run plan predeclares exactly 32 configs x 448 episodes = 14,336 fresh child runs, one pass only, with no manual rerun for selection.
 
-**Exact next:** after D143 is committed, execute exactly one official Code-32 DEVELOPMENT grid sweep using the pinned implementation/run plan; freeze the winner, all 32 metrics/action digests and full Code Pareto frontier. Fly and locked data remain prohibited.
+**Historical outcome:** the official D143 run was attempted once and blocked by D144 before config 0 aggregate completion. D143 is immutable historical evidence and must not be rerun.
 
 D143 evidence:
 - `experiments/LAB-002-social-news-radar/S40_CODE_PRERUN_D143.md`

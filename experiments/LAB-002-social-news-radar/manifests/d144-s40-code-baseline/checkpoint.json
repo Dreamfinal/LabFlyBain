@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-144",
+  "date": "2026-10-14",
+  "phase": "S40 / BASELINES_READY",
+  "status": "BLOCKED_ACTION_TRANSPORT_FRAMING",
+  "official_run_plan": "D143",
+  "run_plan_commit": "72b60ab",
+  "completed_configurations": 0,
+  "result_file_created": false,
+  "winner_selected": false,
+  "frontier_selected": false,
+  "failure_code": "CHILD_EXTRA_OR_EARLY_RESPONSE",
+  "root_cause": "Raw ROUTE group byte 10 equals LF and collides with line framing.",
+  "d143_rerun_allowed": false,
+  "state_transition": false,
+  "fly_run": false,
+  "locked_data_used": false,
+  "next_action": "Versioned S40-local action framing correction, exhaustive groups 0..15 transport tests, synthetic smoke, then new precommitted one-pass plan."
+}

@@ -106,20 +106,19 @@ activity than an expensive LLM/editor can inspect continuously.
 
 D-107 establishes the desired PRODUCT: a cheap Code/Fly attention/navigation
 controller for real social browsing, with LLM reasoning only after ROUTE.
-**Current first experiment: D-143 S40 / BASELINES_READY — Code-32 implementation and one-pass DEV plan FROZEN.**
-D142 owner-opened S40. D143 then implemented the frozen Code-32 equations and
-committed the implementation at `58c3865cab0959e6a2f829b7ad089717fe5a33d8`
-before observing any Code DEV grid outcome.
+**Current first experiment: D-144 S40 / BASELINES_READY — Code-32 official run BLOCKED on action framing.**
+The committed D143 one-pass plan was attempted once. Before configuration 0
+completed, the inherited child transport failed closed with
+`CHILD_EXTRA_OR_EARLY_RESPONSE`.
 
-The committed D143 run plan pins source/blob bytes, inherited isolation/scoring,
-all five corrected DEVELOPMENT artifacts, CPython 3.14.4, exact 32-tuple
-enumeration/objective/tie/Pareto rules and exactly 14,336 fresh child runs.
-Pre-run conformance passes S40 9/9 + D124 22/22 + S20 15/15 + S30 6/6 plus a
-two-lane synthetic AppContainer smoke under resource ceilings.
+Root cause: ROUTE used a raw group byte followed by LF; requested group 10 is
+byte `0x0A` (LF), colliding with the response record delimiter. No config
+summary, winner, Pareto frontier or final result artifact was produced.
 
-**Official Code-32 DEVELOPMENT grid status: NOT STARTED.** Exact next is the
-single precommitted one-pass sweep, after which winner/frontier/evidence are
-frozen. Fly, locked LAB-002 data and benchmark remain closed.
+D143 will not be rerun. State remains S40. Exact next is a versioned S40-local
+action transport correction with exhaustive groups 0..15 tests, isolated
+synthetic smoke and a new precommitted one-pass plan. Frozen S20 source/data
+pins stay unchanged. Fly, locked LAB-002 data and benchmark remain closed.
 
 North Star:
 
