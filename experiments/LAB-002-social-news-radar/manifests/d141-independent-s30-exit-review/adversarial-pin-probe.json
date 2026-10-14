@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-141",
+  "reviewed_commit": "7706a62",
+  "worktree": "fresh detached clean worktree",
+  "probe": {
+    "path": "src/lab002_synthetic_isolation.py",
+    "mutation": "append a temporary harmless comment in review worktree only",
+    "expected_validator_result": "S30 BLOCKED",
+    "actual_validator_result": "S30 BLOCKED",
+    "expected_failure": "IMPLEMENTATION_WORKTREE_GIT_CLEAN_MISMATCH",
+    "actual_failure": "IMPLEMENTATION_WORKTREE_GIT_CLEAN_MISMATCH",
+    "demonstrates": "Git-clean pin verification tolerates checkout EOL representation but rejects real content drift."
+  },
+  "canonical_repository_modified": false,
+  "corpus_modified": false,
+  "mutation_restored": true,
+  "post_restore_git_clean": true,
+  "verdict": "PASS"
+}

@@ -106,25 +106,22 @@ activity than an expensive LLM/editor can inspect continuously.
 
 D-107 establishes the desired PRODUCT: a cheap Code/Fly attention/navigation
 controller for real social browsing, with LLM reasoning only after ROUTE.
-**Current first experiment: D-140 S30 / DATA_READY — S30 EXIT CANDIDATE after validator reproducibility repair.**
-D-139 blocked D138 exit acceptance because the broad validator compared raw
-Windows checkout bytes to pinned Git blob bytes. D-140 fixes only that evidence
-path: worktree files are now verified through path-aware Git-clean hashing
-against the pinned blob id, with explicit LF/CRLF regression coverage.
+**Current first experiment: D-141 S30 / DATA_READY — S30 EXIT ACCEPTED, OWNER TRANSITION PENDING.**
+D-140 repaired D139's clean-checkout validator EOL dependency without changing
+corpus/scientific bytes. D-141 then independently reviewed exact final D140
+commit `7706a62` from a fresh detached worktree.
 
-The corrected validator was committed first at `6b6d59b` and rerun on both the
-canonical tree and a fresh detached worktree at that exact commit. Broad
-measurements, EOL regression and truth/pair outputs are semantically identical
-between the two environments; both return S30 EXIT CANDIDATE with no failure
-reasons, 0 pair mismatches, BA 0.50, and 0 missingness/coverage mismatches.
-The clean worktree remains Git-clean and canonical DEVELOPMENT hashes are
-unchanged.
+Fresh committed-tool reruns reproduce D140 exactly: broad validator returns
+S30 EXIT CANDIDATE with 0 failure reasons, EOL regression PASS, truth/pair PASS,
+S30 unit tests 6/6 PASS, and unchanged mask checker 0/0. Fresh D141 outputs are
+semantically identical to committed D140 evidence. An adversarial content
+mutation of a pinned source correctly triggers
+`IMPLEMENTATION_WORKTREE_GIT_CLEAN_MISMATCH`, then restores clean.
 
-D-140 closes the D139 tooling blocker but is still **S30 EXIT CANDIDATE only**.
-S40 remains closed until a fresh independent S30 exit review accepts D140 and
-the owner makes a separate S30 -> S40 decision. No corpus/source/pin change,
-Code/Fly implementation/tuning, locked LAB-002 generation or benchmark is
-authorized.
+**D-141 independently ACCEPTS the S30 EXIT GATE.** This is review-only; state
+remains S30 / DATA_READY and S40 stays closed until the owner separately
+accepts D141 and authorizes S30 -> S40 / BASELINES_READY. No Code/Fly
+implementation or tuning begins before that owner decision.
 
 North Star:
 

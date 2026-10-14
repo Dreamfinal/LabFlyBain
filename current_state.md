@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1
 state_id: S30
 state: DATA_READY
-status: d140_s30_exit_candidate_validator_repro_repaired
+status: d141_s30_exit_accepted_owner_transition_pending
 last_updated: 2026-10-14
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,9 +13,30 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-**LAB-002 S30 / DATA_READY / Protocol V1 FROZEN. D140 corrected D139's clean-checkout validator EOL dependency and reproduced identical S30 validation results on canonical and fresh clean worktrees. D140 returns S30 EXIT CANDIDATE pending fresh independent review; S40 remains closed. A5 remains S99 archived.**
+**LAB-002 S30 / DATA_READY / Protocol V1 FROZEN. D141 independently ACCEPTED the D140 S30 exit gate after reproducing final committed evidence from a fresh clean worktree and verifying real source drift still fails closed. Owner transition approval is required before S40; S40 remains closed. A5 remains S99 archived.**
 
-## Active D140 — Validator reproducibility repaired; S30 EXIT CANDIDATE (2026-10-14)
+## Active D141 — Independent S30 exit ACCEPTED; owner transition pending (2026-10-14)
+
+D141 reviewed exact final D140 commit `7706a62` from a fresh detached clean worktree with the corrected DEVELOPMENT corpus copied in read-only. The committed D140 broad validator returned S30 EXIT CANDIDATE with 0 failure reasons; EOL/Git-clean regression passed; truth/pair cross-check passed; S30 unit tests passed 6/6; and the unchanged mask checker found 0 mask/tick and 0 internal coverage mismatches.
+
+Fresh D141 broad measurements, EOL regression and truth/pair outputs are semantically identical to the committed D140 clean-worktree evidence. The broad result again covers 448 episodes / 114,688 rows, 112/112 matched pairs, 112 positive earliest prefixes/deadlines, 336 negative zero-witness checks, 820 nuisance columns, maximum one-column balanced accuracy 0.50 and zero missingness/coverage mismatch rows.
+
+D141 also adversarially modified one implementation-pinned source file only inside the detached review worktree. The corrected validator correctly failed closed with `IMPLEMENTATION_WORKTREE_GIT_CLEAN_MISMATCH`; the mutation was restored and the worktree returned clean. Thus D140 tolerates legitimate checkout EOL differences but still rejects real content drift.
+
+Git scope review confirms D139 -> final D140 changes no canonical `src/`, `scripts/`, `tests/` or `data/`. All five canonical DEVELOPMENT hashes remain unchanged.
+
+**Independent verdict: ACCEPT S30 EXIT GATE SATISFIED.** D141 is review-only and does not open S40.
+
+**Exact next:** owner must explicitly accept D141 and authorize a separate S30 -> S40 / BASELINES_READY transition. No Code/Fly implementation or tuning begins before that decision.
+
+D141 evidence:
+- `experiments/LAB-002-social-news-radar/S30_REVIEW_D141.md`
+- `experiments/LAB-002-social-news-radar/manifests/d141-independent-s30-exit-review/checkpoint.json`
+- `experiments/LAB-002-social-news-radar/manifests/d141-independent-s30-exit-review/tests.json`
+- `experiments/LAB-002-social-news-radar/manifests/d141-independent-s30-exit-review/adversarial-pin-probe.json`
+- `journal/2026-10-14-d141-independent-s30-exit-review.md`
+
+## Historical D140 — Validator reproducibility repaired; S30 EXIT CANDIDATE (accepted by D141)
 
 D140 changes validation tooling/evidence only. The D138 broad validator's raw checkout-byte comparison was replaced with path-aware Git-clean hashing (`git hash-object --path=<path> --stdin`) against the pinned Git blob id. No DEVELOPMENT corpus byte, scientific source, implementation pin, seed, split rule, contestant code or benchmark input changed.
 

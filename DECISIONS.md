@@ -3052,3 +3052,31 @@ corrected D135 DEVELOPMENT corpus and return S30 EXIT CANDIDATE or S30 BLOCKED.
 
 Evidence: `experiments/LAB-002-social-news-radar/manifests/d137-owner-accept-d136-open-s30/checkpoint.json`
 and `journal/2026-10-14-d137-owner-accept-d136-open-s30.md`.
+
+
+## D-141 — Independently ACCEPT LAB-002 S30 exit gate (2026-10-14)
+
+D141 independently reviewed final D140 commit `7706a62` from a fresh detached
+worktree. The committed corrected broad validator again returned S30 EXIT
+CANDIDATE with zero failure reasons; EOL regression, truth/pair cross-check,
+S30 unit tests 6/6 and the unchanged mask checker all passed.
+
+Fresh D141 broad measurements, EOL results and truth/pair results are
+semantically identical to the committed D140 clean-worktree evidence. An
+adversarial temporary content mutation of a pinned source was correctly
+rejected with `IMPLEMENTATION_WORKTREE_GIT_CLEAN_MISMATCH`, then restored.
+
+Git scope review found no canonical `src/`, `scripts/`, `tests/` or
+`data/` changes from D139 through final D140, and all canonical DEVELOPMENT
+hashes remain unchanged.
+
+**Decision:** ACCEPT S30 EXIT GATE SATISFIED.
+
+This is review-only. LAB-002 remains **S30 / DATA_READY**; S40 remains CLOSED.
+The next action is an explicit owner decision on whether to accept D141 and
+authorize a separate **S30 -> S40 / BASELINES_READY** transition. No Code/Fly
+implementation or tuning begins before that owner decision.
+
+Evidence: `experiments/LAB-002-social-news-radar/S30_REVIEW_D141.md`,
+`experiments/LAB-002-social-news-radar/manifests/d141-independent-s30-exit-review/checkpoint.json`,
+and `journal/2026-10-14-d141-independent-s30-exit-review.md`.

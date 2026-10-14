@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-141",
+  "date": "2026-10-14",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "protocol_id": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1",
+  "protocol_status": "FROZEN",
+  "reviewed_state": "S30 / DATA_READY",
+  "reviewed_commit": "7706a62",
+  "reviewed_candidate": "D140 S30 EXIT CANDIDATE",
+  "verdict": "ACCEPT_S30_EXIT_GATE_SATISFIED_OWNER_TRANSITION_PENDING",
+  "clean_detached_review": {
+    "commit": "7706a62",
+    "broad_validator": "S30 EXIT CANDIDATE",
+    "failure_reasons": 0,
+    "eol_regression": "PASS",
+    "truth_pair_crosscheck": "PASS",
+    "s30_unit_tests": "6/6 PASS",
+    "mask_tick_mismatches": 0,
+    "wire_internal_coverage_formula_mismatches": 0,
+    "git_clean_after": true
+  },
+  "committed_evidence_reproduction": {
+    "broad_measurements_semantic_equal": true,
+    "eol_regression_semantic_equal": true,
+    "truth_pair_semantic_equal": true
+  },
+  "validation_summary": {
+    "episodes": 448,
+    "observation_rows": 114688,
+    "matched_pairs": 112,
+    "pair_mismatches": 0,
+    "positive_prefixes": 112,
+    "negative_zero_witnesses": 336,
+    "nuisance_columns": 820,
+    "max_one_column_balanced_accuracy": 0.5,
+    "leakage_threshold": 0.55,
+    "missingness_coverage_mismatches": 0
+  },
+  "correction_scope_review": {
+    "d139_to_final_d140_scientific_source_script_test_data_diff_empty": true,
+    "data_quality_rules_relaxed": false,
+    "change": "worktree implementation pin verification uses path-aware Git-clean blob hashing instead of raw checkout-byte equality"
+  },
+  "adversarial_pin_probe": {
+    "path": "src/lab002_synthetic_isolation.py",
+    "temporary_review_worktree_mutation": "append harmless comment",
+    "expected_failure": "IMPLEMENTATION_WORKTREE_GIT_CLEAN_MISMATCH",
+    "actual_failure": "IMPLEMENTATION_WORKTREE_GIT_CLEAN_MISMATCH",
+    "mutation_restored": true,
+    "worktree_clean_after": true,
+    "verdict": "PASS"
+  },
+  "canonical_file_pins": {
+    "contestant/observations.jsonl": {
+      "bytes": 24371640,
+      "sha256": "2f71a15d3aa43d2617ee430f9b60f4e413dd439a22240dba280abb079e18ea7d"
+    },
+    "contestant/manifest.json": {
+      "bytes": 59573,
+      "sha256": "2d70d09752e9689ccfe89a197594870b3e3d7ede756d0904732bc9ae664dc481"
+    },
+    "evaluator/truth-sidecar.jsonl": {
+      "bytes": 898894,
+      "sha256": "09faa9a88f798d45b4a61bfc8b970696d6a2b2aa41d574ac3403262a936a1b32"
+    },
+    "evaluator/manifest.json": {
+      "bytes": 975,
+      "sha256": "ead9be979c137362dab508f6e195c2966753000f2094a087b8a9ed903c874626"
+    },
+    "evaluator/build-report.json": {
+      "bytes": 62501,
+      "sha256": "e2cf58a270ef1155cc8aae196d1bc3f971992788dba787afe3173285eaa5adcf"
+    }
+  },
+  "corpus_modified": false,
+  "scientific_source_modified": false,
+  "locked_lab002_data_generated_or_inspected": false,
+  "contestants_run": false,
+  "s40_open": false,
+  "next_action": "Ask owner for explicit acceptance of D141 and separate authorization for S30->S40 / BASELINES_READY.",
+  "evidence": {
+    "report": "experiments/LAB-002-social-news-radar/S30_REVIEW_D141.md",
+    "journal": "journal/2026-10-14-d141-independent-s30-exit-review.md",
+    "tests": "experiments/LAB-002-social-news-radar/manifests/d141-independent-s30-exit-review/tests.json",
+    "adversarial_probe": "experiments/LAB-002-social-news-radar/manifests/d141-independent-s30-exit-review/adversarial-pin-probe.json",
+    "fresh_measurements": "experiments/LAB-002-social-news-radar/manifests/d141-independent-s30-exit-review/fresh-clean-measurements.json",
+    "fresh_eol": "experiments/LAB-002-social-news-radar/manifests/d141-independent-s30-exit-review/fresh-clean-eol-regression.json",
+    "fresh_truth_pair": "experiments/LAB-002-social-news-radar/manifests/d141-independent-s30-exit-review/fresh-clean-truth-pair.json",
+    "fresh_mask": "experiments/LAB-002-social-news-radar/manifests/d141-independent-s30-exit-review/fresh-clean-mask-crosscheck.json"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-141",
+  "reviewed_commit": "7706a62",
+  "fresh_clean_worktree": {
+    "broad_validator": "S30 EXIT CANDIDATE",
+    "failure_reasons": 0,
+    "eol_regression": "PASS",
+    "truth_pair_crosscheck": "PASS",
+    "s30_unit_tests": "6/6 PASS",
+    "mask_tick_mismatches": 0,
+    "wire_internal_coverage_formula_mismatches": 0,
+    "git_clean_after": true
+  },
+  "committed_evidence_reproduction": {
+    "broad_measurements_semantic_equal": true,
+    "eol_regression_semantic_equal": true,
+    "truth_pair_semantic_equal": true
+  },
+  "adversarial_pin_probe": "PASS",
+  "correction_scope": {
+    "scientific_source_script_test_data_diff_from_d139": "",
+    "data_or_scientific_code_changed": false
+  },
+  "canonical_data_hashes_unchanged": true,
+  "verdict": "ACCEPT_S30_EXIT_GATE"
+}

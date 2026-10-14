@@ -1,0 +1,19 @@
+{
+  "audit_error_examples": [],
+  "audit_errors": 0,
+  "max_balanced_accuracy": 0.5,
+  "max_column": null,
+  "nuisance_columns": 820,
+  "pair_checks": 112,
+  "pair_error_examples": [],
+  "pair_errors": 0,
+  "role_counts": {
+    "background_negative": 224,
+    "paired_decoy": 112,
+    "positive": 112
+  },
+  "threshold": 0.55,
+  "truth_error_examples": [],
+  "truth_errors": 0,
+  "verdict": "PASS"
+}

@@ -795,3 +795,35 @@ independent S30 exit review of the committed D140 evidence. Only after that
 review accepts the gate may the owner make a separate S30 -> S40 decision.
 
 Source: D140 report, journal and manifest evidence.
+
+
+### D-141 Independent Acceptance of LAB-002 S30 Exit (2026-10-14)
+
+D-141 independently reviewed final committed D140 evidence at exact commit
+`7706a62` from a fresh detached clean worktree with the corrected
+DEVELOPMENT corpus copied in read-only.
+
+Fresh committed-tool reruns reproduced D140:
+- broad validator: S30 EXIT CANDIDATE, zero failure reasons;
+- EOL/Git-clean regression: PASS;
+- truth/pair cross-check: PASS;
+- S30 validator unit tests: 6/6 PASS;
+- unchanged D133 mask checker: zero mask/tick and zero coverage mismatches.
+
+Fresh D141 broad, EOL and truth/pair outputs are semantically identical to the
+committed D140 clean-worktree evidence. An adversarial temporary source-content
+mutation correctly triggered `IMPLEMENTATION_WORKTREE_GIT_CLEAN_MISMATCH`;
+the file was restored and the worktree returned clean. This demonstrates the
+D140 EOL-safe correction still rejects real semantic drift.
+
+Git scope review confirms D139 through final D140 changed no canonical
+`src/`, `scripts/`, `tests/` or `data/` content. Canonical DEVELOPMENT
+hashes remain unchanged.
+
+**D141 independent decision: ACCEPT S30 EXIT GATE SATISFIED.**
+D141 is review-only. State remains **S30 / DATA_READY** and S40 stays closed.
+A separate explicit owner decision is required before
+**S30 -> S40 / BASELINES_READY** and before any Code/Fly implementation or
+tuning begins.
+
+Source: D141 report, journal and manifest evidence.
