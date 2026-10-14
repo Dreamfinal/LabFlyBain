@@ -166,6 +166,87 @@ def consume(row_bytes):
 """
 
 
+def _s40_bootstrap(consumer_source: str) -> str:
+    """S40-local child wrapper with delimiter-safe ASCII action framing."""
+    source_literal = repr(consumer_source)
+    return (
+        "import sys\n"
+        f"_ns={{}}; exec(compile({source_literal}, '<consumer>', 'exec'), _ns, _ns)\n"
+        "_fn=_ns.get('consume')\n"
+        "if not callable(_fn): raise SystemExit(71)\n"
+        "for _line in sys.stdin.buffer:\n"
+        " _nonce,_tick,_row=_line[:-1].split(b'\\t',2)\n"
+        " _action=_fn(_row)\n"
+        " if _action is None or _action=='SKIP': _encoded=b'S'\n"
+        " elif type(_action) is int and 0<=_action<16: _encoded=b'R%02d'%_action\n"
+        " else: _encoded=b'X'\n"
+        " _out=_nonce+b'\\t'+_tick+b'\\t'+_encoded+b'\\n'\n"
+        " sys.stdout.buffer.write(_out)\n"
+    )
+
+
+def _decode_s40_action(action_bytes: bytes) -> int | str:
+    if action_bytes == b"S":
+        return "SKIP"
+    if len(action_bytes) == 3 and action_bytes[:1] == b"R":
+        digits = action_bytes[1:]
+        if all(48 <= byte <= 57 for byte in digits):
+            group = int(digits)
+            if 0 <= group < 16:
+                return group
+    return "INVALID_ACTION"
+
+
+class S40ChildProcess(_ChildProcess):
+    """Inherited AppContainer process with S40-safe action response decoding."""
+
+    def _read_response(self, tick: int, nonce: str) -> object:
+        deadline = _isolation.time.perf_counter() + _isolation.TICK_TIMEOUT_SECONDS
+        while True:
+            self._sample()
+            self._drain_stderr()
+            available = _isolation._pipe_peek(self.parent_out)
+            if available < 0:
+                self._drain_stderr()
+                code = _isolation.W.DWORD()
+                _isolation._kernel.GetExitCodeProcess(
+                    _isolation._HANDLE(self.process), _isolation.C.byref(code)
+                )
+                detail = bytes(self.stderr).decode("utf-8", "replace")[-1000:]
+                raise _isolation.ChildFailure(
+                    f"CHILD_EXITED_BEFORE_ACTION_TICK_{tick}:exit={code.value}:"
+                    f"stderr={detail}"
+                )
+            if available:
+                self.stdout_buffer.extend(
+                    _isolation._read_available(self.parent_out, min(available, 65537))
+                )
+                if len(self.stdout_buffer) > 65536:
+                    raise _isolation.ChildFailure("CHILD_RESPONSE_TOO_LARGE")
+                newline = self.stdout_buffer.find(b"\n")
+                if newline >= 0:
+                    line = bytes(self.stdout_buffer[:newline])
+                    extra = bytes(self.stdout_buffer[newline + 1:])
+                    self.stdout_buffer.clear()
+                    if extra:
+                        raise _isolation.ChildFailure("CHILD_EXTRA_OR_EARLY_RESPONSE")
+                    try:
+                        response_nonce, response_tick, action_bytes = line.split(b"\t", 2)
+                        response_tick = int(response_tick)
+                        response_action = _decode_s40_action(action_bytes)
+                    except (UnicodeDecodeError, ValueError) as exc:
+                        raise _isolation.ChildFailure("CHILD_RESPONSE_MALFORMED") from exc
+                    if response_nonce.decode("ascii", "replace") != nonce or response_tick != tick:
+                        raise _isolation.ChildFailure("CHILD_RESPONSE_DESYNCHRONIZED")
+                    return response_action
+            if (_isolation._kernel.WaitForSingleObject(
+                    _isolation._HANDLE(self.process), 0) == _isolation._WAIT_OBJECT_0):
+                raise _isolation.ChildFailure(f"CHILD_EXITED_BEFORE_ACTION_TICK_{tick}")
+            if _isolation.time.perf_counter() >= deadline:
+                raise _isolation.ChildFailure(f"CHILD_ACTION_TIMEOUT_TICK_{tick}")
+            _isolation.time.sleep(0.001)
+
+
 def encode_actions(actions: Sequence[int | str]) -> bytes:
     if len(actions) != 256:
         raise S40Invalid("ACTION_COUNT")
@@ -192,10 +273,13 @@ class CodeRunnerPool:
 
     def __init__(self):
         self._old_sleep = _isolation.time.sleep
+        self._old_bootstrap = _isolation._bootstrap
         _isolation.time.sleep = lambda _seconds: None
+        _isolation._bootstrap = _s40_bootstrap
         try:
             self._owner = IsolatedRunner()
         except BaseException:
+            _isolation._bootstrap = self._old_bootstrap
             _isolation.time.sleep = self._old_sleep
             raise
 
@@ -225,7 +309,7 @@ class CodeRunnerPool:
         actions: list[int | str] = []
         consumed = bytearray()
         try:
-            child = _ChildProcess(
+            child = S40ChildProcess(
                 self._owner.sids[lane],
                 self._owner.sid_texts[lane],
                 self._owner.runtime,
@@ -258,6 +342,7 @@ class CodeRunnerPool:
         try:
             self._owner.close()
         finally:
+            _isolation._bootstrap = self._old_bootstrap
             _isolation.time.sleep = self._old_sleep
 
     def __enter__(self):

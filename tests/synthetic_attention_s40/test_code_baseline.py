@@ -12,6 +12,8 @@ from lab002_code_s40 import (  # noqa: E402
     CodeConfig,
     CodePolicy,
     LoadedEpisode,
+    _decode_s40_action,
+    _s40_bootstrap,
     aggregate_config,
     code_configs,
     code_pareto_frontier,
@@ -104,6 +106,21 @@ class Code32S40Tests(unittest.TestCase):
         for forbidden in ("open(", "import os", "import sys", "subprocess",
                           "pathlib", "socket", "truth", "sidecar", "quota"):
             self.assertNotIn(forbidden, source)
+
+    def test_s40_action_ascii_framing_all_groups(self):
+        self.assertEqual("SKIP", _decode_s40_action(b"S"))
+        for group in range(16):
+            payload = f"R{group:02d}".encode("ascii")
+            self.assertEqual(group, _decode_s40_action(payload))
+            self.assertNotIn(b"\n", payload)
+            self.assertNotIn(b"\t", payload)
+        for invalid in (b"R", b"R0", b"R16", b"R99", b"RX0", b"R\n", b"X"):
+            self.assertEqual("INVALID_ACTION", _decode_s40_action(invalid))
+
+    def test_s40_bootstrap_uses_ascii_route_payload(self):
+        wrapper = _s40_bootstrap("def consume(row):\n return 10\n")
+        self.assertIn("b'R%02d'%_action", wrapper)
+        self.assertNotIn("b'R'+bytes((_action,))", wrapper)
 
     def test_exact_objective_aggregation(self):
         episodes = []

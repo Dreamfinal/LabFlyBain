@@ -254,10 +254,56 @@ def isolation_smoke() -> dict:
     }
 
 
+def transport_smoke() -> dict:
+    empty = {
+        "coverage_milli": 1000,
+        "elapsed_ticks": 1,
+        "group_count": [0] * 16,
+        "group_intensity_milli": [0] * 16,
+        "missing_count": 0,
+        "schema": "lab002.synthetic.obs.v1",
+        "tick": 0,
+    }
+    lines = []
+    for tick in range(256):
+        row = dict(empty)
+        row["tick"] = tick
+        row["elapsed_ticks"] = min(256, tick + 1)
+        lines.append(json.dumps(row, sort_keys=True, separators=(",", ":")).encode() + b"\n")
+    tape = b"".join(lines)
+    source = """_calls=0
+def consume(row):
+ global _calls
+ action=_calls if _calls < 16 else "SKIP"
+ _calls += 1
+ return action
+"""
+    with CodeRunnerPool() as runner, ThreadPoolExecutor(max_workers=2) as pool:
+        f0 = pool.submit(runner.run_episode, 0, tape, source)
+        f1 = pool.submit(runner.run_episode, 1, tape, source)
+        actions0, resources0 = f0.result()
+        actions1, resources1 = f1.result()
+        isolation = runner.isolation_summary
+    expected_prefix = list(range(16))
+    return {
+        "lane0_prefix": actions0[:16],
+        "lane1_prefix": actions1[:16],
+        "expected_prefix": expected_prefix,
+        "group10_lane0": actions0[10],
+        "group10_lane1": actions1[10],
+        "remaining_all_skip": all(x == "SKIP" for x in actions0[16:] + actions1[16:]),
+        "lane_actions_equal": actions0 == actions1,
+        "action_count_per_lane": [len(actions0), len(actions1)],
+        "resources": [resources0, resources1],
+        "isolation": isolation,
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     sub = parser.add_subparsers(dest="cmd", required=True)
     sub.add_parser("smoke")
+    sub.add_parser("transport-smoke")
     run = sub.add_parser("evaluate")
     run.add_argument("--plan", required=True)
     run.add_argument("--output", required=True)
@@ -267,6 +313,18 @@ def main() -> int:
         print(json.dumps(result, indent=2, sort_keys=True))
         return 0 if (result["all_skip"] and result["lane_actions_equal"]
                      and result["action_count_per_lane"] == [256, 256]) else 2
+    if args.cmd == "transport-smoke":
+        result = transport_smoke()
+        print(json.dumps(result, indent=2, sort_keys=True))
+        passed = (
+            result["lane0_prefix"] == result["expected_prefix"]
+            and result["lane1_prefix"] == result["expected_prefix"]
+            and result["group10_lane0"] == result["group10_lane1"] == 10
+            and result["remaining_all_skip"]
+            and result["lane_actions_equal"]
+            and result["action_count_per_lane"] == [256, 256]
+        )
+        return 0 if passed else 2
     plan = json.loads(Path(args.plan).read_bytes())
     result = evaluate_once(plan)
     write_atomic(Path(args.output), result)

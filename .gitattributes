@@ -154,3 +154,15 @@ experiments/LAB-002-social-news-radar/S40_*D143* -text
 experiments/LAB-002-social-news-radar/S40_*D144* -text
 journal/2026-10-14-d143-s40-code-prerun.md -text
 journal/2026-10-14-d144-s40-code-baseline.md -text
+
+
+# LAB-002 S40 action transport correction and subsequent Code-32 rerun evidence.
+experiments/LAB-002-social-news-radar/manifests/d145-s40-action-transport/* -text
+experiments/LAB-002-social-news-radar/manifests/d146-s40-code-prerun/* -text
+experiments/LAB-002-social-news-radar/manifests/d147-s40-code-baseline/* -text
+experiments/LAB-002-social-news-radar/S40_*D145* -text
+experiments/LAB-002-social-news-radar/S40_*D146* -text
+experiments/LAB-002-social-news-radar/S40_*D147* -text
+journal/2026-10-14-d145-s40-action-transport.md -text
+journal/2026-10-14-d146-s40-code-prerun.md -text
+journal/2026-10-14-d147-s40-code-baseline.md -text
