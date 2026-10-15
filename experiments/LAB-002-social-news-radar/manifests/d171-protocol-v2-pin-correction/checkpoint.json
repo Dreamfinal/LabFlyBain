@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-171",
+  "date": "2026-10-15",
+  "state": "S70 / RUNNING",
+  "protocol_candidate": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2",
+  "correction_from": "D-169",
+  "blocked_review": "D-170",
+  "correction_scope": "historical evidence pin representation only",
+  "scientific_rule_change": false,
+  "pin_base_commit": "2d5c39e",
+  "pin_semantics": "Git-clean committed blob bytes/SHA-256/blob-SHA1",
+  "corrected_spec": "experiments/LAB-002-social-news-radar/manifests/d171-protocol-v2-pin-correction/protocol-v2.json",
+  "v2_cpu_hard_ceiling_seconds": 600,
+  "v2_rss_hard_ceiling_bytes": 67108864,
+  "frozen_pair": {
+    "condition": "A",
+    "code_index": 9,
+    "fly_index": 1,
+    "condition_B": "NOT_MATCHED"
+  },
+  "v2_active": false,
+  "v2_source_implemented": false,
+  "v2_secrets_generated": false,
+  "v2_locked_batches_generated": false,
+  "v2_locked_execution_started": false,
+  "verdict": "CORRECTED_FREEZE_CANDIDATE_PENDING_D172_REVIEW",
+  "next_action": "Fresh D172 independent semantics+Git-clean-pin review before V2 activation."
+}

@@ -3463,3 +3463,29 @@ Evidence:
 - `experiments/LAB-002-social-news-radar/manifests/d170-independent-v2-freeze-review/checkpoint.json`
 - `experiments/LAB-002-social-news-radar/manifests/d170-independent-v2-freeze-review/independent-protocol-review.json`
 - `journal/2026-10-15-d170-v2-freeze-review-blocker.md`.
+
+
+## D-171 — Correct V2 historical pins to Git-clean blob semantics (2026-10-15)
+
+D170 blocked V2 activation only because D169 historical pins were based on
+checkout/worktree bytes.
+
+**Decision:** correct historical pin representation only.
+
+All tracked historical artifacts are now pinned by Git-clean committed blob
+length, SHA-256 and blob SHA-1 at fixed commit `2d5c39e`. Verification uses
+Git object bytes rather than checkout bytes.
+
+No V2 scientific rule changes. The 600 s CPU ceiling, 64 MiB RSS, Code9/Fly1,
+B=NOT_MATCHED, generator/isolation/measurement/inference/one-pass rules and
+fresh V2 custody are unchanged.
+
+D171 creates no V2 implementation or locked custody.
+
+Exact next: fresh D172 independent semantics+pin review before V2 activation.
+
+Evidence:
+- `experiments/LAB-002-social-news-radar/S70_RECOVERY_PROTOCOL_V2_PIN_CORRECTION_D171.md`
+- `experiments/LAB-002-social-news-radar/manifests/d171-protocol-v2-pin-correction/protocol-v2.json`
+- `experiments/LAB-002-social-news-radar/manifests/d171-protocol-v2-pin-correction/checkpoint.json`
+- `journal/2026-10-15-d171-v2-pin-correction.md`.

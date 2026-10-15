@@ -1863,3 +1863,38 @@ semantics for all historical tracked artifacts, then fresh independent review.
 V2 remains inactive; no V2 source, secret, commitment, batch or run exists.
 
 Source: D170 report/checkpoint/tests/review/journal.
+
+
+### D-171 LAB-002 Protocol V2 Historical Pin Correction (2026-10-15)
+
+D-171 corrects only the historical evidence pin representation blocked by D170.
+
+Every tracked historical artifact in the V2 freeze is now pinned as:
+- Git-clean committed blob byte length;
+- SHA-256 of Git-clean blob bytes;
+- Git blob SHA-1;
+- fixed pin commit `2d5c39e`.
+
+Verification must use `git cat-file` / `git rev-parse`, never checkout or
+worktree bytes.
+
+Scientific Protocol V2 rules are unchanged from D169:
+- child CPU validity ceiling 600.0 s;
+- RSS 64 MiB;
+- Code9/Fly1 A and B=NOT_MATCHED;
+- no retuning/reselection/rematching/hybrid;
+- frozen generator/schema/causal/isolation/quota rules;
+- measurement and timer qualification unchanged;
+- inference/continuation unchanged;
+- hard breach INVALID;
+- one-pass/no-manual-rerun;
+- fresh V2 identities/domains/secrets/batches;
+- no V1 reuse/reveal.
+
+D171 creates no V2 implementation, secret, commitment, batch or run.
+
+Exact next: fresh D172 review must prove D169->D171 scientific semantic
+equivalence and verify every historical pin from Git-clean blobs before V2
+activation.
+
+Source: D171 report/spec/builder/checkpoint/journal.

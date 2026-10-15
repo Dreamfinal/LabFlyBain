@@ -106,19 +106,19 @@ activity than an expensive LLM/editor can inspect continuously.
 
 D-107 establishes the desired PRODUCT: a cheap Code/Fly attention/navigation
 controller for real social browsing, with LLM reasoning only after ROUTE.
-**Current first experiment: D-170 S70 / RUNNING — V2 freeze BLOCKED on historical pin normalization.**
-Independent D170 review confirms owner authority, exact allowed V2 change set,
-600 s CPU ceiling, 64 MiB RSS, Code9/Fly1, B=NOT_MATCHED, fresh V2 custody and
-preserved V1 INVALID history. D168->D169 has no scientific source/data diff and
-no V2 locked artifact exists.
+**Current first experiment: D-171 S70 / RUNNING — V2 Git-clean pin correction FROZEN; D172 review pending.**
+D171 copies the D169 V2 scientific rules unchanged and corrects only historical
+evidence pin representation. Every tracked historical artifact is now pinned by
+Git-clean committed blob byte length, SHA-256 and blob SHA-1 at fixed commit
+`2d5c39e`; checkout/worktree bytes are explicitly forbidden for verification.
 
-Activation is blocked because D169 historical tracked-artifact pins used checkout
-bytes, which are not stable across Git EOL normalization. This is evidence-only:
-no V2 scientific rule is rejected.
+V2 remains 600 s CPU / 64 MiB RSS with frozen Code9/Fly1, B=NOT_MATCHED,
+unchanged generator/isolation/measurement/inference/one-pass rules and fresh V2
+custody. No V2 implementation/secret/batch/run exists.
 
-Exact next is D171 versioned correction to Git-clean committed-blob byte/hash
-semantics for all historical pins, followed by a fresh independent review. V2
-remains inactive and no V2 source/secret/batch/run exists.
+Exact next is D172 independent semantics+pin review. V2 remains inactive until
+that review proves D169↔D171 scientific equivalence and validates every Git-clean
+pin.
 
 North Star:
 
@@ -479,7 +479,7 @@ is ready.
 Run the frozen locked chronological social replay/collection evaluation exactly
 under the frozen protocol.
 
-**LAB-002 status: ACTIVE / V2-PIN-CORRECTION — D170 blocked V2 activation on historical Git pin normalization only; D171 correction + fresh review required before implementation/custody.**
+**LAB-002 status: ACTIVE / V2-REVIEW — D171 Git-clean pin correction frozen; D172 independent equivalence+pin review required before V2 activation.**
 
 ### S80 — ANALYZING
 Calculate the predeclared Story Recall, LLM Workload/Token Reduction,

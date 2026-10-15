@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1
 state_id: S70
 state: RUNNING
-status: d170_v2_freeze_blocked_historical_pin_normalization
+status: d171_v2_pin_correction_frozen_pending_d172_review
 last_updated: 2026-10-15
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,9 +13,26 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-**LAB-002 S70 / RUNNING / historical Protocol V1 preserved. D170 independently reviewed the D169 Protocol V2 freeze candidate and BLOCKED activation on historical evidence pin normalization only: V2 scientific rules/600s ceiling/change-set were accepted, but tracked historical artifacts must be pinned as Git-clean committed blobs rather than checkout bytes. No V2 source/secret/commitment/batch/run exists. A5 remains S99 archived.**
+**LAB-002 S70 / RUNNING / historical Protocol V1 preserved. D171 applies the versioned correction required by D170: Protocol V2 scientific rules remain unchanged, while every historical tracked-artifact pin is now defined as Git-clean committed blob bytes/SHA-256/blob-SHA1 at a fixed pin commit. V2 remains inactive pending fresh D172 semantics+pin review. No V2 implementation/secret/commitment/batch/run exists. A5 remains S99 archived.**
 
-## Active D170 — V2 freeze review BLOCKED on Git-clean pin normalization (2026-10-15)
+## Active D171 — V2 Git-clean pin correction frozen; D172 review pending (2026-10-15)
+
+D171 copies D169 scientific V2 rules unchanged and changes only historical evidence pin representation. All tracked historical artifacts now pin Git-clean committed blob byte length, SHA-256 and Git blob SHA-1 at pin base commit `2d5c39e`; verification must use `git cat-file`/`git rev-parse`, not checkout bytes.
+
+Unchanged from D169: V2 `600.0s` child CPU hard ceiling, `64 MiB` RSS, Code9/Fly1 A, B=NOT_MATCHED, no retuning/reselection/rematching/hybrid, generator/schema/causal/isolation/quota rules, measurement/timer qualification, inference/continuation, hard-breach=>INVALID, one-pass/no-manual-rerun, fresh V2 batch identities/domains/custody and no V1 reuse/reveal.
+
+**Boundary:** V2 active=false; source=false; secrets/commitments/batches/run=false; S80 closed.
+
+**Exact next:** fresh D172 independent review must prove D169↔D171 scientific semantics are identical after removing pin/correction metadata and independently verify every Git-clean pin. Only then may V2 activate.
+
+D171 evidence:
+- `experiments/LAB-002-social-news-radar/S70_RECOVERY_PROTOCOL_V2_PIN_CORRECTION_D171.md`
+- `experiments/LAB-002-social-news-radar/manifests/d171-protocol-v2-pin-correction/protocol-v2.json`
+- `experiments/LAB-002-social-news-radar/manifests/d171-protocol-v2-pin-correction/build_corrected_spec.py`
+- `experiments/LAB-002-social-news-radar/manifests/d171-protocol-v2-pin-correction/checkpoint.json`
+- `journal/2026-10-15-d171-v2-pin-correction.md`
+
+## Historical D170 — V2 freeze review blocker fulfilled by D171 pin correction
 
 D170 confirms owner authority, exact allowed change set, `600.0s` CPU validity ceiling, `64 MiB` RSS, Code9/Fly1, B=NOT_MATCHED, fresh V2 batch identities/custody, preserved V1 INVALID history, empty D168->D169 scientific diff and absence of V2 locked artifacts.
 
@@ -25,7 +42,7 @@ Review failed because D169 historical tracked-artifact pins were expressed as ch
 
 **Boundary:** V2 active=false; source=false; secrets/commitments/batches/run=false; S80 closed.
 
-**Exact next:** D171 versioned correction copies D169 rules unchanged and replaces historical pins with explicit Git-clean committed-blob semantics, then a fresh independent review is required.
+**Historical exact next, fulfilled by D171:** Git-clean historical pin correction is frozen. Fresh D172 independent review is now required before V2 activation.
 
 D170 evidence:
 - `experiments/LAB-002-social-news-radar/S70_RECOVERY_PROTOCOL_V2_REVIEW_D170.md`
