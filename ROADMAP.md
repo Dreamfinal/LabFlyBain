@@ -106,20 +106,21 @@ activity than an expensive LLM/editor can inspect continuously.
 
 D-107 establishes the desired PRODUCT: a cheap Code/Fly attention/navigation
 controller for real social browsing, with LLM reasoning only after ROUTE.
-**Current first experiment: D-162 S70 / RUNNING — locked protocol OPEN, transition-only checkpoint.**
-D161 independently accepted the S60 exit gate. The owner explicitly replied
-`เอาเลยลุย`, accepting D161 and authorizing **S60 -> S70 / RUNNING**.
+**Current first experiment: D-163 S70 / RUNNING — locked adapter VALIDATED; D164 commitments next.**
+D163 freezes versioned S70-only generation/execution/sealing source at
+implementation commit `8749d51` without changing the frozen S20 generator,
+Code, Fly, S60 harness or DEVELOPMENT bytes.
 
-D162 itself creates no locked seed/salt, commitment, batch, tape, controller
-output or S80 analysis. Frozen Code/Fly/harness evidence remains immutable.
-Condition A remains Code9/Fly1; condition B remains NOT_MATCHED and is not
-eligible for locked execution.
+Clean-checkout S70 conformance passes 5/5, including literal commitment/master
+vectors, fail-closed secret shapes, a full dummy-secret 448-episode generation,
+exact D135 DEV byte compatibility and secret-free public seals. A real
+AppContainer DEV probe reproduces frozen Code9/Fly1 action hashes on ordinals
+0/1/223/447 with zero errors. D150/D155/D160 verifiers also pass.
 
-Exact next is a separate commitment-only S70 checkpoint: generate evaluator-only
-seed/salt secrets outside Git/shared workspace, publish both domain-separated
-commitments plus frozen generation/execution pins, and commit/push them before
-any locked batch generation. Only then may the two fixed 448-episode locked
-batches A/B be generated and executed exactly once.
+No real locked seed/salt, commitment, batch, tape or controller output exists.
+Exact next is D164 commitment-only: generate real evaluator secrets outside
+Git/shared workspace, publish only commitments and frozen S70 plan/source pins,
+commit/push D164, then and only then permit locked generation.
 
 North Star:
 

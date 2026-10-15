@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-163",
+  "date": "2026-10-15",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "state": "S70 / RUNNING",
+  "status": "S70_IMPLEMENTATION_VALIDATED_COMMITMENT_ONLY_NEXT",
+  "implementation_commit": "8749d51",
+  "implementation": {
+    "generator_adapter": "src/lab002_s70_locked.py",
+    "cli": "scripts/lab002_s70.py",
+    "tests": "tests/synthetic_attention_s70/test_locked_protocol.py",
+    "dev_probe": "experiments/LAB-002-social-news-radar/manifests/d163-s70-implementation/dev_execution_probe.py"
+  },
+  "conformance": {
+    "s70_tests": "5/5 PASS",
+    "dev_byte_compatibility": "PASS",
+    "dummy_locked_generation": "PASS",
+    "dev_execution_probe": "PASS",
+    "d150_verifier": "PASS",
+    "d155_verifier": "PASS",
+    "d160_verifier": "PASS"
+  },
+  "custody": {
+    "real_seed_generated": false,
+    "real_salt_generated": false,
+    "real_commitment_published": false,
+    "locked_batch_generated": false,
+    "locked_execution_started": false
+  },
+  "verdict": "PASS_S70_IMPLEMENTATION_COMMITMENT_ONLY_CHECKPOINT_REQUIRED",
+  "next_action": "Generate real evaluator-only A/B seeds and salts outside Git/shared workspace; publish only commitments plus frozen S70 plan in D164; commit/push D164 before any locked batch generation."
+}

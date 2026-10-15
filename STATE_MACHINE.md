@@ -1579,3 +1579,30 @@ authorized.
 Locked tape/output/result/log hashes must be sealed before seed/salt reveal.
 
 Source: D161 review and D162 owner journal/checkpoint.
+
+
+### D-163 S70 Locked Adapter Implementation / Conformance (2026-10-15)
+
+D-163 adds only versioned S70 generation, locked-execution and sealing helpers
+at implementation commit `8749d51`. Frozen Protocol V1, S20 generator,
+Code/Fly contestants, S60 harness and DEVELOPMENT bytes remain unchanged.
+
+Clean detached-worktree conformance at exact `8749d51` passes S70 5/5:
+literal seed-commitment and PRNG-master derivation vectors, fail-closed secret
+shape validation, a complete dummy-secret 448-episode locked generation,
+frozen pair/leakage quality checks, deterministic regeneration, and public-seal
+secret exclusion. Running the S70 materializer with the frozen DEVELOPMENT
+master reproduces canonical D135 observation and truth byte hashes exactly.
+
+A real AppContainer DEV-only execution probe on ordinals 0, 1, 223 and 447
+retains 256 raw actions/episode and reproduces frozen D150 Code9 and D155 Fly1
+action hashes exactly with zero errors. D150, D155 and D160 committed verifiers
+also pass from the same clean implementation checkpoint.
+
+No real locked seed, salt, commitment, batch, tape or controller output exists
+in D163. State remains **S70 / RUNNING**.
+
+Exact next is D164 commitment-only: generate evaluator secrets outside
+Git/shared workspace without echoing secret bytes, publish only the two frozen
+commitments and exact S70 source/runtime/frozen-result pins, commit/push D164,
+then and only then permit locked batch generation.

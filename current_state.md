@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1
 state_id: S70
 state: RUNNING
-status: d162_owner_opened_s70_locked_execution
+status: d163_s70_adapter_validated_commitments_next
 last_updated: 2026-10-15
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,9 +13,28 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-**LAB-002 S70 / RUNNING / Protocol V1 FROZEN. D162 records the owner's explicit acceptance of D161 and opens S70 for the frozen locked protocol. D162 itself is transition-only: no locked seed/salt, commitment, batch, tape, controller output or S80 analysis has been created yet. Frozen condition A remains Code9/Fly1; condition B remains NOT_MATCHED. A5 remains S99 archived.**
+**LAB-002 S70 / RUNNING / Protocol V1 FROZEN. D163 validates the versioned S70 locked-protocol adapter at implementation commit `8749d51` using dummy-secret full generation, exact DEV byte compatibility and DEV-only raw-action execution probes. No real locked seed/salt, commitment, batch, tape or controller output exists yet. Exact next is D164 commitment-only freeze. A5 remains S99 archived.**
 
-## Active D162 — Owner accepts D161 and opens S70 / RUNNING (2026-10-15)
+## Active D163 — S70 locked adapter validated; real commitments next (2026-10-15)
+
+D163 adds only new S70 generation/execution/sealing source and tests; frozen S20 generator, Code, Fly, S60 harness, Protocol V1 and DEVELOPMENT bytes are unchanged.
+
+Clean detached worktree at exact implementation commit `8749d51` passes S70 conformance **5/5**, including fixed commitment/PRNG-master vectors, fail-closed secret shapes, a complete dummy-secret 448-episode locked generation/quality validation, deterministic regeneration, public-seal secret-exclusion and exact materialization compatibility with D135 observations/truth hashes.
+
+A DEV-only S70 execution probe on ordinals `0,1,223,447` through real AppContainer lanes retains 256 raw actions/episode and reproduces frozen D150 Code9 / D155 Fly1 action hashes exactly with `errors=[]`. D150/D155/D160 verifiers also pass from the same clean implementation checkpoint.
+
+**Custody remains unopened:** real seed generated=false; real salt generated=false; real commitments published=false; locked batches generated=false; locked execution started=false.
+
+**Exact next:** D164 commitment-only checkpoint. Generate two real evaluator-only secrets outside Git/shared workspace without echoing bytes, publish only commitments plus exact S70 source/runtime/frozen-result pins, commit/push D164, and only then permit locked generation.
+
+D163 evidence:
+- `experiments/LAB-002-social-news-radar/S70_IMPLEMENTATION_D163.md`
+- `experiments/LAB-002-social-news-radar/manifests/d163-s70-implementation/checkpoint.json`
+- `experiments/LAB-002-social-news-radar/manifests/d163-s70-implementation/tests.json`
+- `experiments/LAB-002-social-news-radar/manifests/d163-s70-implementation/dev-execution-probe-clean.json`
+- `journal/2026-10-15-d163-s70-implementation.md`
+
+## Historical D162 — Owner opened S70 / RUNNING; fulfilled by D163 implementation
 
 The owner explicitly replied `เอาเลยลุย` after D161 independently accepted the S60 exit gate. This authorizes the canonical transition **S60 / BENCHMARK_READY -> S70 / RUNNING** only.
 
@@ -27,7 +46,7 @@ Fresh transition verification immediately before D162 reran committed D150 Code,
 
 **Still closed in D162:** condition B locked execution; any Code/Fly/hybrid retuning/rematch; batch replacement/top-up; S80 inference/continuation decision; real social raw content; FlyWire; A5.
 
-**Exact next:** commit/push D162 transition-only, then create a separate commitment-only S70 checkpoint. No locked batch may be generated until both commitments and the frozen S70 generation/execution plan are committed and pushed.
+**Historical exact next, partially fulfilled by D163:** S70 implementation is validated. D164 must publish commitments and frozen plan before any locked generation.
 
 D162 evidence:
 - `experiments/LAB-002-social-news-radar/manifests/d162-owner-accept-d161-open-s70/checkpoint.json`

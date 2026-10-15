@@ -1,0 +1,81 @@
+{
+  "decision_id": "D-163",
+  "dev_only": true,
+  "errors": [],
+  "indices": [
+    0,
+    1,
+    223,
+    447
+  ],
+  "isolation": {
+    "appcontainer_sids": [
+      "S-1-15-2-3499773292-1766270667-4221739314-3125062488-2983430450-3786322292-2259933623",
+      "S-1-15-2-1501508013-1581995356-315042957-64855457-1719594139-276868816-3762479070"
+    ],
+    "inherited_handles": [
+      "stdin",
+      "stdout",
+      "stderr"
+    ],
+    "lanes": 2,
+    "mechanism": "Windows AppContainer low-integrity token",
+    "no_capabilities_granted": true,
+    "one_core_affinity_per_child": true,
+    "supervisor_polling": "busy-poll; child semantics and limits unchanged",
+    "tape_or_truth_files_granted": false
+  },
+  "locked_data_used": false,
+  "rows": [
+    {
+      "code_action_sha256": "3d6876a0146de8576eb2395a858de1213d1b92c65b779df3a331cfd5a4584546",
+      "code_cpu": 0.03125,
+      "code_lane": 0,
+      "code_rss": 10997760,
+      "fly_action_sha256": "f3c893c7778cf9e7711b8986911c04ee0946d9f0640c8ec11dbb1a5762342b1e",
+      "fly_cpu": 0.046875,
+      "fly_lane": 1,
+      "fly_rss": 10993664,
+      "ordinal": 0,
+      "tape_sha256": "5b97e9cc1659eae6510134b4a0038ed2446d213f4382e0eeff56cf46a6542695"
+    },
+    {
+      "code_action_sha256": "8d38c1ccdd7330e88476bede956457b73c8c57c9386fa27263907ef6657806db",
+      "code_cpu": 0.0,
+      "code_lane": 1,
+      "code_rss": 11001856,
+      "fly_action_sha256": "1c66d1dcf9f797b6d2129b366aee3c492982b3a39b54cbbca5c89d7119900980",
+      "fly_cpu": 0.03125,
+      "fly_lane": 0,
+      "fly_rss": 10997760,
+      "ordinal": 1,
+      "tape_sha256": "6636055315f1965694d47663958b45d8c3af614dd396af76a99c220737f69e9e"
+    },
+    {
+      "code_action_sha256": "46cf2e0ccbbd21d8948d5b917daa271183d2e6e325c875c2411fd684b74fa472",
+      "code_cpu": 0.03125,
+      "code_lane": 1,
+      "code_rss": 11005952,
+      "fly_action_sha256": "e2edf517795f3baed543331f7b9b701179621edccf9432a28fb76e09062023a5",
+      "fly_cpu": 0.015625,
+      "fly_lane": 0,
+      "fly_rss": 10997760,
+      "ordinal": 223,
+      "tape_sha256": "87ee7f9e84dd17e1666a8bffac238aa703659ea5cbb54d7023f4b6e66231a183"
+    },
+    {
+      "code_action_sha256": "3d6876a0146de8576eb2395a858de1213d1b92c65b779df3a331cfd5a4584546",
+      "code_cpu": 0.015625,
+      "code_lane": 1,
+      "code_rss": 11010048,
+      "fly_action_sha256": "3d6876a0146de8576eb2395a858de1213d1b92c65b779df3a331cfd5a4584546",
+      "fly_cpu": 0.0625,
+      "fly_lane": 0,
+      "fly_rss": 10977280,
+      "ordinal": 447,
+      "tape_sha256": "6b55b90a1756b6bb54fbcf06f0fd1e1d29183c327721527c55a3b3f6ee5948d3"
+    }
+  ],
+  "schema_version": 1,
+  "verdict": "PASS"
+}

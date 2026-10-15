@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-163",
+  "implementation_commit": "8749d51",
+  "clean_worktree": {
+    "s70_tests": "5/5 PASS",
+    "dev_execution_probe": "PASS/errors=[]",
+    "d150_code_verifier": "PASS/errors=[]",
+    "d155_fly_verifier": "PASS/errors=[]",
+    "d160_s60_verifier": "PASS/errors=[]",
+    "tracked_clean": true
+  },
+  "generator_conformance": {
+    "dummy_locked_full_generation": true,
+    "dummy_locked_episodes": 448,
+    "dummy_locked_pair_checks": 112,
+    "dev_observations_compat_sha256": "2f71a15d3aa43d2617ee430f9b60f4e413dd439a22240dba280abb079e18ea7d",
+    "dev_truth_compat_sha256": "09faa9a88f798d45b4a61bfc8b970696d6a2b2aa41d574ac3403262a936a1b32",
+    "public_seal_secret_free": true
+  },
+  "locked_execution_probe": {
+    "dev_only": true,
+    "ordinals": [
+      0,
+      1,
+      223,
+      447
+    ],
+    "frozen_code9_actions_match": true,
+    "frozen_fly1_actions_match": true,
+    "locked_data_used": false
+  },
+  "real_locked_secrets_generated": false,
+  "real_commitments_published": false,
+  "real_locked_data_generated": false,
+  "verdict": "PASS_D163_IMPLEMENTATION_COMMITMENTS_NEXT"
+}

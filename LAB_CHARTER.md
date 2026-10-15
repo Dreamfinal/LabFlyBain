@@ -19,22 +19,20 @@ result is valid.
 
 ## Active scope after D-093
 
-**Current D-162 amendment (2026-10-15):** LAB-002 is now at
-**S70 / RUNNING** after the owner explicitly replied `เอาเลยลุย` to D161's
-independent S60 exit acceptance.
+**Current D-163 amendment (2026-10-15):** LAB-002 remains at
+**S70 / RUNNING** with the versioned locked-protocol adapter now validated at
+implementation commit `8749d51`.
 
-D162 is transition-only. It creates no locked seed/salt, commitment, batch,
-tape, controller output or S80 analysis. Frozen Code/Fly/harness evidence is
-immutable. Condition A remains Code9/Fly1; condition B remains NOT_MATCHED.
+D163 adds only S70 generation/execution/sealing code and tests. Clean-checkout
+conformance passes 5/5, a full dummy locked batch passes frozen quality/leakage
+gates, S70 materialization reproduces canonical D135 DEV observation/truth
+bytes exactly, and DEV-only raw-action AppContainer probes reproduce frozen
+Code9/Fly1 action hashes.
 
-S70 authorizes the frozen locked protocol only after a separate commitment-only
-checkpoint is committed and pushed. Two independent evaluator-only seed masters
-and 32-byte salts must be generated outside Git/shared workspace, both frozen
-domain-separated commitments must be published before any locked generation,
-then exactly two 448-episode locked batches A/B may be generated and executed
-once with no replacement/top-up/outcome selection.
-
-S80 analysis remains closed until locked tape/output/log hashes are sealed.
+No real locked secret, commitment, data or controller output exists yet.
+D164 must generate real evaluator-only secrets outside Git/shared workspace and
+publish only commitments plus frozen source/runtime/execution pins before any
+locked batch generation. S80 remains closed.
 
 The sole active canonical experiment is **LAB-002 — Social News Radar**
 at **S70 — RUNNING**. Protocol V1 remains frozen; no scientific
