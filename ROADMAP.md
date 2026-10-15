@@ -106,18 +106,20 @@ activity than an expensive LLM/editor can inspect continuously.
 
 D-107 establishes the desired PRODUCT: a cheap Code/Fly attention/navigation
 controller for real social browsing, with LLM reasoning only after ROUTE.
-**Current first experiment: D-165 S70 / RUNNING — locked A/B GENERATED + SEALED; execution pending.**
-After D164 was pushed, the two precommitted locked batches were generated exactly
-once from evaluator-only secrets. A/B each contain 448 episodes / 114,688 rows,
-112 target-decoy pair checks and max nuisance balanced accuracy 0.5.
+**Current first experiment: D-166 S70 / RUNNING — locked execution INVALID on hard CPU ceiling; review pending.**
+D165 generated and sealed both precommitted locked batches correctly. After D165
+was pushed, the first and only D164-authorized condition-A execution attempt began
+on locked batch A with frozen Code9/Fly1 and terminated fail-closed when Code9
+measured 0.109375 s process CPU against the frozen 0.100000 s hard ceiling.
 
-Public visible/truth/manifest hashes are sealed for both batches and independent
-verification returns `errors=[]`, including commitment matches, deterministic
-448/448 regeneration, role/pair/prefix counts and distinct A/B byte hashes.
-Raw locked data and secrets remain outside Git; seed/salt/master are unrevealed.
+Protocol V1 classifies a hard resource-ceiling breach as INVALID. This is not the
+same as coarse/unqualified CPU timing. No accepted atomic A run output/seal was
+written, batch B was not started, and no locked quality/continuation/winner metric
+was computed. D164 one-pass authority is consumed; same-plan retry is prohibited.
 
-Controller execution has not started. Exact next is commit/push D165; only after
-remote publication may frozen Code9/Fly1 execute once on A and once on B.
+D165 generation seals remain valid and secret seed/salt/master material remains
+unrevealed. S80 stays closed. Exact next is commit/push D166 and perform a fresh
+independent failure review without rerunning locked controllers.
 
 North Star:
 
@@ -465,20 +467,20 @@ Implement/calibrate/freeze strong Code Radar on development data only.
 ### S50 — FLY_READY
 Implement/map/calibrate/freeze Fly Radar on development data only.
 
-**LAB-002 status: COMPLETE — D156 independently accepted frozen Fly path exit; owner S60 transition pending.**
+**LAB-002 status: COMPLETE — D156 independently accepted frozen Fly path exit; D157 owner transition fulfilled.**
 
 ### S60 — BENCHMARK_READY
 If Code+Fly is retained, freeze its deterministic hybrid rule. Prove every radar
 receives equivalent causal topic signals and that workload/time/cost measurement
 is ready.
 
-**LAB-002 status: COMPLETE — D161 independently accepted S60 readiness exit; owner S70 transition pending.**
+**LAB-002 status: COMPLETE — D161 independently accepted S60 readiness exit; D162 owner transition fulfilled.**
 
 ### S70 — RUNNING
 Run the frozen locked chronological social replay/collection evaluation exactly
 under the frozen protocol.
 
-**LAB-002 status: ACTIVE — D162 owner-opened locked protocol; commitment-only checkpoint required before generation.**
+**LAB-002 status: ACTIVE / INVALID-INCOMPLETE — D166 first locked execution breached the frozen Code9 CPU hard ceiling; independent failure review pending, S80 closed.**
 
 ### S80 — ANALYZING
 Calculate the predeclared Story Recall, LLM Workload/Token Reduction,

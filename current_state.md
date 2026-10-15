@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1
 state_id: S70
 state: RUNNING
-status: d165_s70_locked_generation_sealed_execution_pending
+status: d166_s70_locked_execution_invalid_review_pending
 last_updated: 2026-10-15
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,9 +13,30 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-**LAB-002 S70 / RUNNING / Protocol V1 FROZEN. D165 generated exactly the two precommitted locked batches A/B once and sealed public visible/truth/manifest hashes. Generation verification passes with `errors=[]`; raw locked data and secret material remain evaluator-only outside Git. Controller execution has not started yet. A5 remains S99 archived.**
+**LAB-002 S70 / RUNNING / Protocol V1 FROZEN. D166 records the first and only D164-authorized locked execution attempt as INVALID: frozen Code9 breached the 0.100000 s child CPU hard ceiling at 0.109375 s during batch A. The attempt stopped fail-closed, no accepted atomic A output/seal exists, batch B was not started, no S80 analysis occurred, and D164 one-pass authority is consumed. D165 generation seals remain preserved; secrets remain unrevealed. Independent failure review is required. A5 remains S99 archived.**
 
-## Active D165 — Locked A/B generated and sealed; execution pending (2026-10-15)
+## Active D166 — Locked condition-A execution INVALID; independent failure review pending (2026-10-15)
+
+After D165 generation seals were committed/pushed, the first and only authorized locked condition-A execution attempt began on batch A using frozen Code9/Fly1. The process terminated with `lab002_synthetic_isolation.ChildFailure: EPISODE_CPU_LIMIT_EXCEEDED:0.109375s` against the frozen per-policy/configuration/episode hard ceiling `0.100000s`.
+
+The exception arose from the Code future before the Fly future was accepted, so the failing policy is frozen **Code-9**. Protocol V1 classifies a hard resource-ceiling violation as **INVALID**; this is distinct from an unqualified timer-resolution result, which only forbids comparative speed claims.
+
+**Atomic-output boundary:** accepted batch-A raw run output is absent; A output seal is absent; batch B execution was not started; B output/seal are absent. No partial scientific controller output is accepted for analysis.
+
+**No-rerun boundary:** D164 freezes `one_pass_only=true` and `manual_rerun_prohibited=true`. The D164 execution authority is therefore consumed. D166 performs no retry, does not continue to B, does not change the 100 ms ceiling, and does not retune or replace Code/Fly.
+
+**Custody:** valid D165 generation seals remain preserved. Seed/salt and derived PRNG masters remain unrevealed because the required run-output and analysis-input seals were not completed. No locked recall/route/continuation/dominance/winner metric has been computed and S80 remains closed.
+
+**Exact next:** commit/push D166 failure checkpoint, then perform a fresh independent D166 failure review without rerunning locked controllers. Any future execution attempt requires a new explicit owner decision and new versioned authority; D164 cannot be silently reused.
+
+D166 evidence:
+- `experiments/LAB-002-social-news-radar/S70_LOCKED_EXECUTION_INVALID_D166.md`
+- `experiments/LAB-002-social-news-radar/manifests/d166-s70-locked-execution-invalid/checkpoint.json`
+- `experiments/LAB-002-social-news-radar/manifests/d166-s70-locked-execution-invalid/failure.json`
+- `experiments/LAB-002-social-news-radar/manifests/d166-s70-locked-execution-invalid/tests.json`
+- `journal/2026-10-15-d166-s70-locked-execution-invalid.md`
+
+## Historical D165 — Locked A/B generated and sealed; execution attempt failed at D166
 
 After D164 was committed/pushed, batch A and batch B were generated exactly once from the precommitted evaluator secrets. No retry, replacement, top-up or outcome-based selection occurred.
 
@@ -29,7 +50,7 @@ Independent generation-seal verification reads external custody without emitting
 
 **Boundary:** controller execution started=false; raw action outputs absent; S80 analysis started=false.
 
-**Exact next:** commit/push D165. Only after `origin/main` contains D165 may frozen condition A Code9/Fly1 execute exactly once on locked A and once on locked B. Raw action/resource traces stay external and only output hashes are published before secret reveal.
+**Historical exact next, consumed by D166:** D165 was pushed and the single D164-authorized batch-A execution attempt began. It failed hard on Code9 CPU before an accepted atomic output existed; B was not started.
 
 D165 evidence:
 - `experiments/LAB-002-social-news-radar/S70_LOCKED_GENERATION_D165.md`

@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-166",
+  "phase": "S70 / RUNNING",
+  "failure_evidence": {
+    "run_plan_commit": "e6766cc",
+    "generation_seal_commit": "f516289",
+    "batch_id": "LAB002-D120-LOCKED-A",
+    "attempt_ordinal": 1,
+    "process_exit_code": 1,
+    "failure_class": "lab002_synthetic_isolation.ChildFailure",
+    "failure_reason": "EPISODE_CPU_LIMIT_EXCEEDED",
+    "observed_process_cpu_seconds": 0.109375,
+    "hard_ceiling_seconds": 0.1,
+    "failing_policy": "Code-9"
+  },
+  "frozen_plan": {
+    "one_pass_only": true,
+    "manual_rerun_prohibited": true,
+    "hard_ceiling_violation_disposition": "INVALID"
+  },
+  "atomic_output_boundary": {
+    "accepted_A_output": false,
+    "A_output_seal": false,
+    "B_execution_started": false,
+    "B_output": false,
+    "B_output_seal": false
+  },
+  "custody": {
+    "generation_seals_preserved": true,
+    "secrets_revealed": false,
+    "prng_master_revealed": false
+  },
+  "s80_analysis_started": false,
+  "scientific_outcome_available": false,
+  "verdict": "INVALID_HARD_RESOURCE_CEILING_REVIEW_PENDING"
+}

@@ -3305,3 +3305,36 @@ interpretation before sealed tape/output/log hashes.
 Evidence:
 - `experiments/LAB-002-social-news-radar/manifests/d162-owner-accept-d161-open-s70/checkpoint.json`
 - `journal/2026-10-15-d162-owner-accept-d161-open-s70.md`.
+
+
+## D-166 — Record LAB-002 S70 locked execution INVALID on hard CPU ceiling (2026-10-15)
+
+D165 locked A/B generation seals were already committed/pushed. The first and
+only D164-authorized condition-A execution attempt then began on locked batch A
+using frozen Code9/Fly1.
+
+The run failed closed with
+`lab002_synthetic_isolation.ChildFailure:
+EPISODE_CPU_LIMIT_EXCEEDED:0.109375s`
+against the frozen 0.100000 s child CPU hard ceiling. The exception came from
+the Code future, identifying frozen Code9 as the failing policy.
+
+**Decision:** classify the locked execution as **INVALID** under Protocol V1.
+No accepted atomic A output/seal exists; B was not started; no partial locked
+scientific output is accepted.
+
+D164 one-pass-only/manual-rerun-prohibited authority is consumed. Do not retry
+A, start B, weaken the ceiling, retune contestants or reuse D164 as execution
+authority.
+
+D165 generation seals remain valid. Secrets remain unrevealed and S80 remains
+closed. No locked quality/continuation/dominance/winner metric exists.
+
+Exact next: commit/push D166, then perform a fresh independent failure review
+without rerunning locked controllers. Any recovery requires a new explicit owner
+decision and new versioned authority.
+
+Evidence:
+- `experiments/LAB-002-social-news-radar/S70_LOCKED_EXECUTION_INVALID_D166.md`
+- `experiments/LAB-002-social-news-radar/manifests/d166-s70-locked-execution-invalid/checkpoint.json`
+- `journal/2026-10-15-d166-s70-locked-execution-invalid.md`.

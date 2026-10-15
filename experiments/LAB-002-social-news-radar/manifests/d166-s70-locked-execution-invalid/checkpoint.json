@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-166",
+  "date": "2026-10-15",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "phase": "S70 / RUNNING",
+  "status": "LOCKED_EXECUTION_INVALID_HARD_CPU_CEILING_NO_RERUN",
+  "commitment_plan_commit": "e6766cc",
+  "generation_seal_commit": "f516289",
+  "batch_A": {
+    "generated_and_sealed": true,
+    "visible_sha256": "3902d93ed8102344ef8d97f6d17d3bb76fbbdd2a34abbd08e48d8983725887d9",
+    "truth_sha256": "c4c62df9c997134e6859a868dbae120daa66b523cf0dc1a1c629cc92e7991658",
+    "controller_attempt_started": true,
+    "controller_attempt_completed": false,
+    "hard_failure": {
+      "policy": "Code-9",
+      "reason": "EPISODE_CPU_LIMIT_EXCEEDED",
+      "observed_cpu_seconds": 0.109375,
+      "hard_ceiling_seconds": 0.1
+    },
+    "accepted_output": false,
+    "output_seal": false
+  },
+  "batch_B": {
+    "generated_and_sealed": true,
+    "visible_sha256": "63e04289e4a03c292ffd818ebcb2ae0a162580ceaaf461f73dbab6a204786138",
+    "truth_sha256": "c5c0732ee3f8eece23b424d3dc7c0d87c292dfa64514031670d5569fbc1b8d78",
+    "controller_attempt_started": false,
+    "accepted_output": false,
+    "output_seal": false
+  },
+  "frozen_rules": {
+    "child_cpu_hard_ceiling_seconds": 0.1,
+    "hard_ceiling_violation_disposition": "INVALID",
+    "one_pass_only": true,
+    "manual_rerun_prohibited": true
+  },
+  "custody": {
+    "raw_locked_data_external": true,
+    "seeds_salts_external": true,
+    "secrets_revealed": false,
+    "derived_prng_masters_revealed": false
+  },
+  "s70_execution_complete": false,
+  "s70_exit_candidate": false,
+  "s80_open": false,
+  "scientific_outcome_available": false,
+  "verdict": "INVALID_HARD_RESOURCE_CEILING_S70_INCOMPLETE_NO_AUTOMATIC_RETRY",
+  "next_action": "Fresh independent D166 failure review. Do not retry A, do not start B, do not reveal secrets, do not open S80. After review, owner decision is required for any versioned recovery or termination path."
+}

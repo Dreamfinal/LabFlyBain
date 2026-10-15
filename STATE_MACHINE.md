@@ -1672,3 +1672,41 @@ started.
 State remains **S70 / RUNNING**. Exact next: commit/push D165 generation seals,
 then execute only frozen condition A Code9/Fly1 exactly once on A and B and seal
 raw output hashes before secret reveal.
+
+
+### D-166 LAB-002 S70 Locked Execution — INVALID HARD CPU CEILING (2026-10-15)
+
+After D165 generation seals were committed/pushed, the first and only
+D164-authorized locked condition-A execution attempt began on batch A with
+frozen Code9/Fly1.
+
+The attempt failed closed with
+`EPISODE_CPU_LIMIT_EXCEEDED:0.109375s` against the frozen per-child hard
+ceiling of 0.100000 s. The exception arose from the Code future before an
+accepted batch result existed, so the failing policy is frozen Code9.
+
+Protocol V1 classifies any hard resource-ceiling breach as **INVALID**. This is
+distinct from coarse/unqualified CPU timing, which only blocks comparative speed
+claims.
+
+Atomic-output boundary:
+- accepted batch-A run output absent;
+- A output seal absent;
+- batch B execution not started;
+- B output/seal absent;
+- no partial scientific controller output accepted.
+
+D164 freezes one-pass-only and manual-rerun-prohibited execution authority.
+Therefore that authority is consumed: no same-plan retry, no continuation to B,
+no ceiling change and no contestant retuning/replacement is authorized.
+
+D165 locked generation seals remain valid. Seed/salt/derived master material
+remains unrevealed. No locked quality, continuation, dominance or winner metric
+was computed and S80 remains closed.
+
+State remains **S70 / RUNNING**, incomplete/invalid. Exact next is a fresh
+independent D166 failure review without rerunning locked controllers. Any future
+execution attempt requires a new explicit owner decision and new versioned
+authority; D164 cannot be silently reused.
+
+Source: D166 report, journal and manifest evidence.

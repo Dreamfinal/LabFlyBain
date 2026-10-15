@@ -19,20 +19,20 @@ result is valid.
 
 ## Active scope after D-093
 
-**Current D-165 amendment (2026-10-15):** LAB-002 remains at
-**S70 / RUNNING** with both precommitted locked batches now generated exactly
-once and their public generation hashes sealed.
+**Current D-166 amendment (2026-10-15):** LAB-002 remains at
+**S70 / RUNNING**, but the first and only D164-authorized locked condition-A
+execution is **INVALID** on the frozen child CPU hard ceiling.
 
-A/B each contain 448 episodes / 114,688 rows with 112 pair checks and max
-nuisance BA 0.5. Independent seal verification confirms public commitments,
-visible/truth bytes, manifests, internal generation hashes/quality and
-deterministic 448/448 regeneration with zero errors.
+D165 locked generation remains valid and sealed. During batch-A controller
+execution, frozen Code9 measured `0.109375s` process CPU versus the immutable
+`0.100000s` per-episode ceiling, causing fail-closed termination. No accepted
+atomic A run output/seal exists; batch B was not started. No locked scientific
+quality/continuation/dominance/winner metric is available.
 
-Raw locked data and secret material remain evaluator-only outside Git; seed,
-salt and derived master remain unrevealed. No controller execution or S80
-analysis has occurred.
-
-D165 must be committed/pushed before frozen Code9/Fly1 execution begins.
+D164 freezes one-pass-only/manual-rerun-prohibited authority, so the same plan
+cannot be retried or weakened. Seed/salt/master remain unrevealed; S80 remains
+closed. D166 requires fresh independent failure review before any owner recovery
+or termination decision.
 
 The sole active canonical experiment is **LAB-002 — Social News Radar**
 at **S70 — RUNNING**. Protocol V1 remains frozen; no scientific
