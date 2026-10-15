@@ -106,19 +106,17 @@ activity than an expensive LLM/editor can inspect continuously.
 
 D-107 establishes the desired PRODUCT: a cheap Code/Fly attention/navigation
 controller for real social browsing, with LLM reasoning only after ROUTE.
-**Current first experiment: D-178 S70 / RUNNING — V2 manifest correction INDEPENDENTLY ACCEPTED; replacement plan authorized.**
-D178 independently reviewed committed D177 from a clean checkout. Source scope
-is only V2 adapter + test; manual reconstruction from frozen S20 + historical
-materialization reproduces D177 visible/truth hashes and V2/V2 corrected labels.
-Frozen Code9/Fly1 DEV action hashes and CPU scope 0.1/600/0.1 remain unchanged;
-review verdict PASS with errors=[].
+**Current first experiment: D-179 S70 / RUNNING — replacement V2 one-pass plan FROZEN; generation pending.**
+D179 replaces blocked D175 after D178 accepted corrected source `c4a241b`.
+Scientific/custody/execution/sealing sections compare identical to D175; only
+implementation/provenance pins change. D175 commitments are retained unchanged.
 
-No V2 locked batch exists. D175 commitments remain valid/unrevealed while D175
-plan stays blocked because it pins old source `bd8e607`.
+Pinned execution remains Code9/Fly1, B=NOT_MATCHED, fresh V2 A/B, 448 episodes
+per batch, one-pass/no-manual-rerun, 600 s CPU, 64 MiB RSS, unchanged timer
+qualification and required generation/run/analysis seals. `verify_plan()` PASS.
 
-Exact next is freeze a replacement one-pass plan referencing corrected
-`c4a241b`, preserving all D175 rules/commitments, then commit/push before any
-V2 generation.
+No V2 locked batch exists. Exact next is commit/push D179; only after remote
+publication may fresh V2 A/B generation begin exactly once.
 
 North Star:
 
@@ -479,7 +477,7 @@ is ready.
 Run the frozen locked chronological social replay/collection evaluation exactly
 under the frozen protocol.
 
-**LAB-002 status: ACTIVE / V2-REPLACEMENT-PLAN — D178 accepted D177 correction; replacement plan referencing c4a241b required before V2 generation.**
+**LAB-002 status: ACTIVE / V2-PLAN-FROZEN — D179 corrected one-pass plan frozen; must be committed/pushed before V2 generation.**
 
 ### S80 — ANALYZING
 Calculate the predeclared Story Recall, LLM Workload/Token Reduction,

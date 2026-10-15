@@ -2134,3 +2134,32 @@ Exact next: freeze a replacement V2 one-pass plan referencing corrected
 Commit/push that plan before any V2 locked generation.
 
 Source: D178 report/checkpoint/tests/independent review.
+
+
+### D-179 Replacement Protocol V2 One-Pass Plan Freeze (2026-10-15)
+
+D-179 replaces blocked D175 after D178 independently accepted corrected V2
+source `c4a241b`.
+
+The plan is mechanically derived from D175. All scientific, custody, execution
+and sealing sections compare equal to D175. Only authority/provenance pins
+change:
+- implementation commit `bd8e607` -> `c4a241b`;
+- D176 blocker, D177 correction and D178 review evidence are pinned.
+
+The still-secret D175 commitments are retained unchanged.
+
+Frozen execution remains Code9/Fly1, B=NOT_MATCHED, fresh V2 A/B, 448 episodes
+per batch, one-pass/no-manual-rerun, 600 s CPU, 64 MiB RSS, unchanged timer
+qualification, generation seals before execution and run/analysis-input seals
+before reveal.
+
+Pinned CPython 3.14.4 `verify_plan()` passes. Plan SHA-256:
+`cfdc4ea99c545c8c8fc537e1604e0dbb45e1f4c7566e23915e68ec50ed707df0`.
+
+No V2 locked batch or controller run exists at D179.
+
+Exact next: commit/push D179. Only after remote publication may V2 A/B be
+generated exactly once and sealed before controller execution.
+
+Source: D179 report/run-plan/checkpoint/journal.

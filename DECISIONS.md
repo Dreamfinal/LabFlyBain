@@ -3654,3 +3654,24 @@ Evidence:
 - `experiments/LAB-002-social-news-radar/S70_V2_MANIFEST_CORRECTION_REVIEW_D178.md`
 - `experiments/LAB-002-social-news-radar/manifests/d178-independent-v2-manifest-correction-review/checkpoint.json`
 - `journal/2026-10-15-d178-independent-v2-manifest-correction-review.md`.
+
+
+## D-179 — Freeze corrected replacement V2 one-pass plan (2026-10-15)
+
+D179 replaces blocked D175 after D178 accepts correction `c4a241b`.
+
+The replacement is derived directly from D175. Scientific/execution/custody/
+sealing sections are identical; only implementation/provenance pins change.
+D175 commitments remain unchanged and secret.
+
+Pinned CPython 3.14.4 `verify_plan()` PASS.
+Plan SHA:
+`cfdc4ea99c545c8c8fc537e1604e0dbb45e1f4c7566e23915e68ec50ed707df0`.
+
+**Decision:** freeze D179. No V2 generation until D179 is committed/pushed.
+
+Evidence:
+- `experiments/LAB-002-social-news-radar/S70_V2_REPLACEMENT_PLAN_D179.md`
+- `experiments/LAB-002-social-news-radar/manifests/d179-v2-replacement-plan/run-plan.json`
+- `experiments/LAB-002-social-news-radar/manifests/d179-v2-replacement-plan/checkpoint.json`
+- `journal/2026-10-15-d179-v2-replacement-plan.md`.

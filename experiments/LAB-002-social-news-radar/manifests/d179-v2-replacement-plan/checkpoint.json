@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-179",
+  "date": "2026-10-15",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "phase": "S70 / RUNNING",
+  "protocol_id": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2",
+  "status": "V2_REPLACEMENT_ONE_PASS_PLAN_FROZEN_GENERATION_PENDING",
+  "replaces_plan": "D-175",
+  "d176_blocker_commit": "4dae7ec",
+  "correction_commit": "c4a241b",
+  "d178_review_commit": "63ea6c8",
+  "plan": {
+    "path": "experiments/LAB-002-social-news-radar/manifests/d179-v2-replacement-plan/run-plan.json",
+    "bytes": 12552,
+    "sha256": "cfdc4ea99c545c8c8fc537e1604e0dbb45e1f4c7566e23915e68ec50ed707df0",
+    "verify_plan": "PASS",
+    "scientific_sections_identical_to_d175": true
+  },
+  "d175_commitments_retained": true,
+  "v2_locked_batches_generated": false,
+  "v2_locked_execution_started": false,
+  "secrets_revealed": false,
+  "s80_open": false,
+  "next_action": "Commit/push D179 before any generation. Then generate fresh V2 A/B exactly once and seal generation hashes before controller execution."
+}

@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2
 state_id: S70
 state: RUNNING
-status: d178_v2_manifest_correction_accepted_replacement_plan_authorized
+status: d179_v2_replacement_plan_frozen_generation_pending
 last_updated: 2026-10-15
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,9 +13,29 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-**LAB-002 S70 / RUNNING / Protocol V2 ACTIVE. D178 independently ACCEPTS D177's metadata-only manifest-label correction from clean commit `3ac3dd5`: source scope is only V2 adapter+test, independently regenerated dummy visible/truth hashes match D177, frozen Code9/Fly1 DEV action hashes remain unchanged, CPU scope stays `0.1/600/0.1`, and `errors=[]`. D175 commitments remain valid/unrevealed; D175 plan stays blocked. D178 authorizes a replacement plan referencing corrected source `c4a241b`; no V2 locked batch exists yet. A5 remains S99 archived.**
+**LAB-002 S70 / RUNNING / Protocol V2 ACTIVE. D179 freezes a replacement one-pass V2 locked generation/execution plan after D178 accepted correction `c4a241b`. The plan is derived directly from D175 with scientific/execution sections identical, retains the same still-secret D175 commitments, pins corrected source, and passes `verify_plan()` under pinned CPython 3.14.4. No V2 locked batch or controller run exists yet. A5 remains S99 archived.**
 
-## Active D178 — D177 correction independently accepted; replacement plan authorized (2026-10-15)
+## Active D179 — Replacement V2 one-pass plan frozen; generation pending (2026-10-15)
+
+D179 replaces blocked D175 plan. It changes only implementation/provenance authority: implementation commit `bd8e607 -> c4a241b`, adds D176/D177/D178 evidence pins, and retains all D175 scientific/custody/execution/sealing sections exactly.
+
+D175 commitments remain unchanged and unrevealed: A `2c614e08...aa7007`; B `07815c71...1ab95`.
+
+Pinned rules remain Code9/Fly1, B=NOT_MATCHED, fresh V2 A/B, 448 episodes/batch, one-pass/no-manual-rerun, `600.0s` child CPU, `64 MiB` RSS, 10 s tick watchdog as safety only, generation seals before execution, run/analysis-input seals before reveal and no S80 inference.
+
+Machine comparison confirms D175 scientific/execution sections identical. Plan JSON and `verify_plan()` pass. Plan SHA `cfdc4ea99c545c8c8fc537e1604e0dbb45e1f4c7566e23915e68ec50ed707df0`.
+
+**Boundary:** V2 A/B generated=false; execution=false; secrets unrevealed; S80 closed.
+
+**Exact next:** commit/push D179. Only after `origin/main` contains D179 may V2 A/B be generated exactly once and generation hashes sealed before controller execution.
+
+D179 evidence:
+- `experiments/LAB-002-social-news-radar/S70_V2_REPLACEMENT_PLAN_D179.md`
+- `experiments/LAB-002-social-news-radar/manifests/d179-v2-replacement-plan/run-plan.json`
+- `experiments/LAB-002-social-news-radar/manifests/d179-v2-replacement-plan/checkpoint.json`
+- `journal/2026-10-15-d179-v2-replacement-plan.md`
+
+## Historical D178 — D177 correction independently accepted; fulfilled by D179 replacement plan
 
 D178 reviewed exact committed D177 checkpoint `3ac3dd5` from a clean detached checkout without using the D177 relabel helper as its own proof.
 
@@ -25,7 +45,7 @@ D177 DEV probe entries independently match frozen D150 Code9 / D155 Fly1 action 
 
 D175 commitments remain unchanged/secret. No V2 locked batch exists. D175 plan remains blocked because it pins `bd8e607` rather than corrected `c4a241b`.
 
-**Exact next:** freeze a replacement V2 one-pass generation/execution plan referencing `c4a241b`, retaining the D175 commitments and all D175 scientific/execution rules. Commit/push that replacement plan before any V2 generation.
+**Historical exact next, fulfilled by D179:** replacement plan is frozen. Commit/push D179 before any V2 generation.
 
 D178 evidence:
 - `experiments/LAB-002-social-news-radar/S70_V2_MANIFEST_CORRECTION_REVIEW_D178.md`

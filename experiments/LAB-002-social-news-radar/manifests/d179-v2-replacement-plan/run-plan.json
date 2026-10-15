@@ -1,0 +1,294 @@
+{
+  "batch_ids": [
+    "LAB002-V2-LOCKED-A",
+    "LAB002-V2-LOCKED-B"
+  ],
+  "commitment_contract": {
+    "commitments_before_generation": true,
+    "domain_utf8_nul": "LabFlyBain/LAB-002/V2/locked-seed-commit/v1\\0",
+    "formula": "SHA256(domain || UTF8(batch_id) || NUL || salt32 || seed>=32)",
+    "salt_bytes": 32,
+    "seed_min_bytes": 32
+  },
+  "condition": {
+    "code_index": 9,
+    "condition_B": "NOT_MATCHED",
+    "fly_index": 1,
+    "name": "A"
+  },
+  "d174_review_commit": "0829176",
+  "d175_commitments_retained": true,
+  "d175_plan_executable": false,
+  "d176_blocker_commit": "4dae7ec",
+  "d177_correction_commit": "c4a241b",
+  "d178_review_commit": "63ea6c8",
+  "date": "2026-10-15",
+  "decision_id": "D-179",
+  "execution": {
+    "action_trace_retained_raw_256_bytes_per_policy_episode": true,
+    "appcontainer_identity_required": true,
+    "child_cpu_hard_ceiling_seconds": 600.0,
+    "child_peak_rss_hard_ceiling_bytes": 67108864,
+    "code_index": 9,
+    "cpu_qualification": "at least 20 positive steps and positive-step GCD <1ms",
+    "cpu_unqualified_disposition": "No comparative CPU claim; not itself a hard-ceiling failure.",
+    "episodes_per_batch": 448,
+    "evaluator_truth_not_granted_to_controllers": true,
+    "fly_index": 1,
+    "fresh_children_per_batch": 896,
+    "frozen_pair_only": true,
+    "input_consumed_sha_parity_required": true,
+    "lane_rule": "code_lane = presentation_ordinal % 2; fly_lane = 1 - code_lane",
+    "manual_rerun_prohibited": true,
+    "one_core_required": true,
+    "one_pass_only": true,
+    "tick_watchdog_role": "fail-closed hang/safety watchdog; not a scientific latency budget",
+    "tick_watchdog_seconds": 10.0,
+    "total_fresh_children_two_batches": 1792
+  },
+  "experiment": "LAB-002-social-news-radar",
+  "frozen_files": [
+    {
+      "bytes": 8901,
+      "git_blob_sha1": "f90a6b8a9ab1edce77a96817dfdefb52eb6feeb4",
+      "path": "experiments/LAB-002-social-news-radar/manifests/d171-protocol-v2-pin-correction/protocol-v2.json",
+      "pin_commit": "0829176",
+      "sha256": "2c85e17780e286d8bfd2b102b44863edd2ca3b2cf26f31de23aeedd60bd31608"
+    },
+    {
+      "bytes": 1144,
+      "git_blob_sha1": "5789e08bd065f44f089566c2ce82eaeb6e584efe",
+      "path": "experiments/LAB-002-social-news-radar/manifests/d174-independent-v2-implementation-review/checkpoint.json",
+      "pin_commit": "0829176",
+      "sha256": "f0ec01fc5c8ec552eec8138d8cd596d0f08fda45ce81c1c89c8ed50eaa9d150f"
+    },
+    {
+      "bytes": 1074,
+      "git_blob_sha1": "c2e28935ff640b8ada12e382496272efc80d0fc1",
+      "path": "experiments/LAB-002-social-news-radar/manifests/d174-independent-v2-implementation-review/independent-implementation-review.json",
+      "pin_commit": "0829176",
+      "sha256": "16e2fa677a32978e068eb6b674c79bd0f23582559cccf90a2b9655b14fae4e48"
+    },
+    {
+      "bytes": 33233,
+      "git_blob_sha1": "5548afe31dee1d055f3377d334ed7797e27d6da1",
+      "path": "src/lab002_synthetic_s20.py",
+      "pin_commit": "0829176",
+      "sha256": "1b25fca85f9b0fea4945957af95962352a2c38034c39456713dd297334940dc6"
+    },
+    {
+      "bytes": 38336,
+      "git_blob_sha1": "745fbc4b0bf0a5a65a67f5e6054fa02623d7840d",
+      "path": "src/lab002_synthetic_isolation.py",
+      "pin_commit": "0829176",
+      "sha256": "079cc1d5e6a8efa9bf14cb73d70ee893fabc8716a729e498009424ffc516a2d7"
+    },
+    {
+      "bytes": 19291,
+      "git_blob_sha1": "6bd0e73a5a11bb99c277b94573ea83efc478421c",
+      "path": "src/lab002_code_s40.py",
+      "pin_commit": "0829176",
+      "sha256": "b2328a404ea6924f1ee41cef0fa2405666635866cfe0296241be1c1348199c14"
+    },
+    {
+      "bytes": 10795,
+      "git_blob_sha1": "a589fe19c6afbf9e5c04457379acb755cdb822fb",
+      "path": "src/lab002_fly_s50.py",
+      "pin_commit": "0829176",
+      "sha256": "dbf15afaccabb1ee715ab1cfb5d90dd3635f0feaaf026e7b255cd823a67d41ba"
+    },
+    {
+      "bytes": 11422,
+      "git_blob_sha1": "970988657fdd718c4372dba36dc78a704efc52d0",
+      "path": "src/lab002_s60_shared.py",
+      "pin_commit": "0829176",
+      "sha256": "0b253f0f619b1ee5e9dbc432ddf048514ae8d1d5f157befef166e0f5ac2da4ab"
+    },
+    {
+      "bytes": 20520,
+      "git_blob_sha1": "17c46229299a4988ebee55df38ec221c382eab64",
+      "path": "src/lab002_s70_locked.py",
+      "pin_commit": "0829176",
+      "sha256": "356b3c8d202fae007a2d30b1d0fd7879fd15730b77f97539f188444ec66dbd63"
+    },
+    {
+      "bytes": 1171667,
+      "git_blob_sha1": "30171b7723743ce8abc5847814cec3803e9d2697",
+      "path": "experiments/LAB-002-social-news-radar/manifests/d150-s40-code-baseline/code32-dev-result.json",
+      "pin_commit": "0829176",
+      "sha256": "3b5abe78fa35aa8c2850ca7fe5f947ad475f917f83ad473d25dcae8bd8cf3ad6"
+    },
+    {
+      "bytes": 1181286,
+      "git_blob_sha1": "a92c927c25dd73b4f01beb71b838d31671bdfb94",
+      "path": "experiments/LAB-002-social-news-radar/manifests/d155-s50-fly-baseline/fly32-dev-result.json",
+      "pin_commit": "0829176",
+      "sha256": "985db81944b1b7e42615dc052bf3378154b4a91c985c8ed88ff4a0624bd31993"
+    },
+    {
+      "bytes": 1085978,
+      "git_blob_sha1": "be69fa624f25fccb2ab68d263e36e6871bc18a28",
+      "path": "experiments/LAB-002-social-news-radar/manifests/d160-s60-dev-readiness/shared-dev-readiness.json",
+      "pin_commit": "0829176",
+      "sha256": "8b41c99749fe0ae22fe024f333f5cd452a303e2e7ee85f2c54767ca38bb993b1"
+    },
+    {
+      "bytes": 1619,
+      "git_blob_sha1": "1e6b3652c1db945379b650ac59e2b21e127c637b",
+      "path": "experiments/LAB-002-social-news-radar/manifests/d166-s70-locked-execution-invalid/failure.json",
+      "pin_commit": "0829176",
+      "sha256": "7e6224d5d2531ecb970584be3ffc0b7b426deb1fb7ad6505fce533c3fb3a9c6f"
+    },
+    {
+      "bytes": 1244,
+      "git_blob_sha1": "1bafd8fce0eb852ffd3f9c58cdfabe6d2f03a094",
+      "path": "experiments/LAB-002-social-news-radar/manifests/d167-independent-d166-failure-review/independent-failure-review.json",
+      "pin_commit": "0829176",
+      "sha256": "d5375f6ac11ff228b18edb7b4a8e91d3a41a00c2b6a2426b6e91c2d443ff768f"
+    }
+  ],
+  "frozen_results": {
+    "code_result_sha256": "5cfd2d4d0f52e122c9351684f9f634d43ee7359d0f3337214b6e46657f270bb3",
+    "fly_result_sha256": "96870c12cbcadcc816cfdb47f59428e6417a0e9b9a87b108b01da06a3e46c9b5",
+    "s60_result_sha256": "70fdcd1d848a5e04e15d52e6753af8265811aab4765ca67622d966d1febecbab"
+  },
+  "generation": {
+    "deterministic_regeneration_448_of_448_required": true,
+    "episodes_per_batch": 448,
+    "exactly_two_batches": true,
+    "fresh_v2_batches": true,
+    "generation_retry_prohibited": true,
+    "generator": "frozen lab002_synthetic_s20 addressed generator via V2 adapter",
+    "positive_pairs_per_family": 16,
+    "positives_per_batch": 112,
+    "presentation_order": "frozen presentation_order(master) Fisher-Yates",
+    "replacement_topup_exclusion_prohibited": true,
+    "rows_per_batch": 114688,
+    "split_namespace_equals_batch_id": true,
+    "v1_batches_reused": false,
+    "validate_quality_and_pair_leakage": true
+  },
+  "historical_v1": {
+    "d164_authority_consumed": true,
+    "d166_invalid_preserved": true,
+    "v1_locked_material_reused": false,
+    "v1_secrets_reused_or_revealed": false
+  },
+  "implementation_commit": "c4a241b",
+  "implementation_files": [
+    {
+      "bytes": 17604,
+      "git_blob_sha1": "dcdf47332064ad84b4687882504ee1a2f8e757ab",
+      "path": "src/lab002_s70_v2.py",
+      "sha256": "3c14a6031f8e2a108bb097d17deeae5d37f6554d3980037f1e5624da7677ca92"
+    },
+    {
+      "bytes": 9742,
+      "git_blob_sha1": "deb7e4a89e78d4a0fdb0e7c9e75cebc64322def1",
+      "path": "scripts/lab002_s70_v2.py",
+      "sha256": "3e579d887296c8f83039f2d9f2eed2ff1db123ede32a3607792e6e6996c1cfff"
+    },
+    {
+      "bytes": 5019,
+      "git_blob_sha1": "14c0fd5f572af30ba62b2503b0bc9e76e352269f",
+      "path": "tests/synthetic_attention_s70_v2/test_protocol_v2.py",
+      "sha256": "7b4f8913cb78f67f61a7bd066744f800e4be62743f6400040c6df0201b192285"
+    },
+    {
+      "bytes": 2550,
+      "git_blob_sha1": "0807bbf44ab8343d753a909e5384fda966f9c8b4",
+      "path": "experiments/LAB-002-social-news-radar/manifests/d173-v2-implementation/dev_execution_probe.py",
+      "sha256": "ee5138e939200b5e9fa1a3c6bc3e14640594f97efd642e5223d7a65dc47e78ab"
+    }
+  ],
+  "locked_batches_generated": false,
+  "locked_execution_started": false,
+  "logical_external_outputs": {
+    "analysis_input_manifest": "S70-V2-analysis-input-manifest.json",
+    "generation": [
+      "V2-LOCKED-A/contestant+evaluator",
+      "V2-LOCKED-B/contestant+evaluator"
+    ],
+    "run_outputs": [
+      "V2-LOCKED-A/actions-resources.json",
+      "V2-LOCKED-B/actions-resources.json"
+    ]
+  },
+  "next_action": "Commit/push D179. Only after origin/main contains D179 may the two fresh V2 locked batches be generated exactly once from the still-secret D175 commitments. Seal generation hashes before controller execution.",
+  "phase": "S70 / RUNNING",
+  "prng_master_contract": {
+    "domain_utf8_nul": "LabFlyBain/LAB-002/V2/prng-master/v1\\0",
+    "formula": "little-endian uint64(first 8 bytes SHA256(domain || UTF8(batch_id) || NUL || salt || seed))",
+    "publish_master_before_reveal": false
+  },
+  "protocol_id": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2",
+  "purpose": "V2_LOCKED_A_B_ONE_PASS",
+  "replacement_evidence_files": [
+    {
+      "bytes": 1784,
+      "git_blob_sha1": "70d807c373587636d7ff00f6035d53b7b5ea7516",
+      "path": "experiments/LAB-002-social-news-radar/manifests/d176-v2-pregeneration-blocker/checkpoint.json",
+      "pin_commit": "63ea6c8",
+      "sha256": "0d6b560af7edaa40016d2c2fe452a86bfbcc259ed49e081a4db4ee63075a0bae"
+    },
+    {
+      "bytes": 1246,
+      "git_blob_sha1": "bc14fd8f7ef4c59d335d745f286a34b1cb089063",
+      "path": "experiments/LAB-002-social-news-radar/manifests/d177-v2-manifest-label-correction/checkpoint.json",
+      "pin_commit": "63ea6c8",
+      "sha256": "42b1e151ab3a44aa4fc13fdb73aa0e02d43918a2fbccf032c4890d144b302be4"
+    },
+    {
+      "bytes": 1918,
+      "git_blob_sha1": "4ae96b40f02c180a1f0bf76e54022941500db29e",
+      "path": "experiments/LAB-002-social-news-radar/manifests/d177-v2-manifest-label-correction/metadata-bytes-proof.json",
+      "pin_commit": "63ea6c8",
+      "sha256": "5a3a15bbc24893773b158347df4b98dd368dbf2f973f00b1abc2f27bee3a418f"
+    },
+    {
+      "bytes": 876,
+      "git_blob_sha1": "b75f75cf51997b94a7b14994da110b01ef6ae384",
+      "path": "experiments/LAB-002-social-news-radar/manifests/d178-independent-v2-manifest-correction-review/checkpoint.json",
+      "pin_commit": "63ea6c8",
+      "sha256": "6728c85064a62cfcab17be2183f8b9b07caeefc5118bf3abcdb7cbd31b3dd341"
+    },
+    {
+      "bytes": 1062,
+      "git_blob_sha1": "34a09b4b0e26a3341a6493e22282f3d0beed15d1",
+      "path": "experiments/LAB-002-social-news-radar/manifests/d178-independent-v2-manifest-correction-review/independent-review.json",
+      "pin_commit": "63ea6c8",
+      "sha256": "6ce5412aef80fe31259b535a19dea04823cd932adf1e48e2475c68e1e7ea49af"
+    }
+  ],
+  "replacement_reason": "D176 pre-generation V2 manifest protocol-label blocker corrected and independently accepted by D178.",
+  "replaces_blocked_plan": "D-175",
+  "runtime": {
+    "executable": "C:\\Users\\Topkisser\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+    "implementation": "CPython",
+    "third_party": [],
+    "version": "3.14.4"
+  },
+  "s80_authorized": false,
+  "schema_version": 1,
+  "sealing": {
+    "generation_seal_before_execution": true,
+    "no_s80_inference_in_s70": true,
+    "seal_analysis_input_manifest_hash_before_secret_reveal": true,
+    "seal_run_output_hashes": true,
+    "seal_visible_and_truth_hashes": true
+  },
+  "secret_custody": {
+    "contestant_context_contains_seed_or_salt": false,
+    "custody_path_recorded_in_git": false,
+    "git_contains_seed_or_salt": false,
+    "reveal_only_after_v2_tape_output_analysis_hashes_sealed": true,
+    "storage": "external_local_evaluator_only_outside_repo",
+    "v1_secrets_reused": false
+  },
+  "secret_revealed": false,
+  "seed_commitments": {
+    "LAB002-V2-LOCKED-A": "2c614e08ceab4263ab75b5e8fa270c90e75acd48f48c3fbc35ce811f07aa7007",
+    "LAB002-V2-LOCKED-B": "07815c71758b31dd47e652629f85b379db249db0c3fc5dff5a01ad5419c1ab95"
+  },
+  "timezone": "Asia/Bangkok"
+}
