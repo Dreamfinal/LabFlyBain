@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-159",
+  "date": "2026-10-15",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "phase": "S60 / BENCHMARK_READY",
+  "status": "PRECOMMITTED_FULL_DEV_SHARED_HARNESS_PLAN_READY_FOR_D160",
+  "implementation_commit": "3f24f28",
+  "d158_evidence_commit": "a599fd3",
+  "run_plan": "experiments/LAB-002-social-news-radar/manifests/d159-s60-dev-readiness-plan/run-plan.json",
+  "plan_verified": true,
+  "d160_output_absent_before_freeze": true,
+  "run": {
+    "episodes": 448,
+    "policies": [
+      "Code-9",
+      "Fly-1"
+    ],
+    "fresh_child_runs": 896,
+    "one_pass_only": true,
+    "manual_rerun_prohibited": true,
+    "lane_balance": {
+      "code_lane_0": 224,
+      "code_lane_1": 224,
+      "fly_lane_0": 224,
+      "fly_lane_1": 224
+    },
+    "output_path": "experiments/LAB-002-social-news-radar/manifests/d160-s60-dev-readiness/shared-dev-readiness.json"
+  },
+  "boundaries": {
+    "hybrid_retained": false,
+    "locked_data_authorized": false,
+    "s70_authorized": false,
+    "code_fly_immutable": true
+  },
+  "official_full_dev_run_started": false,
+  "next_action": "After D159 is committed and pushed, execute exactly one D160 full-448 DEVELOPMENT shared-harness readiness run. Preserve failure and do not rerun D159."
+}

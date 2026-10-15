@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1
 state_id: S60
 state: BENCHMARK_READY
-status: d158_s60_shared_harness_validated_full_dev_plan_required
+status: d159_s60_dev_readiness_plan_frozen_ready_for_d160
 last_updated: 2026-10-15
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,9 +13,27 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-**LAB-002 S60 / BENCHMARK_READY / Protocol V1 FROZEN. D158 validates the S60 shared Code9/Fly1 DEV harness and measurement contract from clean commit `3f24f28`: byte parity, lane symmetry, AppContainer/one-core isolation and hard resource ceilings pass; comparative CPU remains UNQUALIFIED by frozen timer rules. Full 448-episode DEV readiness run has not started; a precommitted D159 plan is required. Locked data and S70 remain closed. A5 remains S99 archived.**
+**LAB-002 S60 / BENCHMARK_READY / Protocol V1 FROZEN. D159 freezes the one-pass full-448 DEVELOPMENT shared-harness readiness plan after D158 validation. The plan is verified, D160 output is absent, and no full-run outcome has been observed. Exactly one D160 run is authorized after D159 is committed/pushed. Frozen Code/Fly remain immutable; no hybrid, locked data or S70 work is authorized. A5 remains S99 archived.**
 
-## Active D158 — S60 shared harness implementation/conformance validated; D159 full-DEV plan required (2026-10-15)
+## Active D159 — Full-448 DEV shared-harness plan frozen; D160 ready (2026-10-15)
+
+D159 pins S60 implementation commit `3f24f28`, D158 evidence commit `a599fd3`, all S60/frozen contestant/isolation source blobs, all five DEVELOPMENT artifact hashes, frozen D150/D155 result hashes, CPython 3.14.4, hard resource ceilings and the shared measurement contract.
+
+The D160 certifying readiness run is predeclared as exactly **448 DEV tapes × Code9/Fly1 = 896 fresh AppContainer children**, one pass only, no manual rerun. Lane assignment alternates by presentation ordinal for an exact 224/224 balance per policy/lane. Replay must reproduce every frozen Code9/Fly1 action hash, input/consumed SHA parity, AppContainer identity, one-core affinity and hard CPU/RSS ceilings.
+
+CPU comparison remains subject to the frozen timer-step qualification rule; an unqualified result forbids comparative CPU claims but is not itself a hard failure. No hybrid is retained.
+
+The D159 plan parses and passes `verify_plan()` against current Git/source/data pins; the D160 output path is absent. No full DEV readiness outcome has been observed.
+
+**Exact next:** commit/push D159, then execute exactly one D160 full-448 DEVELOPMENT shared-harness readiness run. On failure preserve evidence and do not rerun D159. Locked data and S70 remain closed.
+
+D159 evidence:
+- `experiments/LAB-002-social-news-radar/S60_DEV_READINESS_PLAN_D159.md`
+- `experiments/LAB-002-social-news-radar/manifests/d159-s60-dev-readiness-plan/run-plan.json`
+- `experiments/LAB-002-social-news-radar/manifests/d159-s60-dev-readiness-plan/checkpoint.json`
+- `journal/2026-10-15-d159-s60-dev-readiness-plan.md`
+
+## Historical D158 — S60 shared harness implementation/conformance validated; fulfilled by D159 plan
 
 D158 adds only S60 shared-harness source/test/runner at implementation commit `3f24f28`; frozen Code/Fly source/results, Protocol V1 and DEVELOPMENT bytes remain unchanged.
 
@@ -25,7 +43,7 @@ Measurement contract is explicit: encoder CPU=`process_time_ns`, encoder wall=`p
 
 Clean commit evidence passes S60 5/5, S40 12/12, S50 10/10, D124 22/22, S30 6/6, D150 Code verifier and D155 Fly verifier; S20 15/15 passed before source freeze. Lane-swap AppContainer smoke passes byte parity, AppContainer identity, one-core affinity, no capabilities and hard CPU/RSS ceilings. CPU comparison is correctly `UNQUALIFIED`.
 
-**Exact next:** freeze and push a precommitted D159 full-448 DEVELOPMENT shared-harness plan referencing `3f24f28`. Only after D159 is committed/pushed may one D160 full DEV readiness run execute. No locked data or S70 work.
+**Historical exact next, fulfilled by D159:** the full-448 DEV shared-harness plan is frozen and verified. Exactly one D160 certifying readiness run is now the active next action.
 
 D158 evidence:
 - `experiments/LAB-002-social-news-radar/S60_SHARED_HARNESS_D158.md`

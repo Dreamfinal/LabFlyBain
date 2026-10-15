@@ -19,23 +19,20 @@ result is valid.
 
 ## Active scope after D-093
 
-**Current D-158 amendment (2026-10-15):** LAB-002 remains at
-**S60 / BENCHMARK_READY** with the shared DEV harness implementation/conformance
-validated at commit `3f24f28`.
+**Current D-159 amendment (2026-10-15):** LAB-002 remains at
+**S60 / BENCHMARK_READY** with a verified precommitted full-448 DEV readiness
+plan ready for D160.
 
-Frozen Code/Fly remain unchanged. The S60 harness uses only frozen condition A
-(Code9/Fly1), contestant-visible DEV tapes, identical causal row bytes, separate
-private policy/quota state and the inherited AppContainer execution boundary.
-Encoder CPU/wall, child CPU/wall/RSS and end-to-end CPU/wall are explicitly
-recorded under the frozen timing-qualification rule.
+D159 freezes implementation/source/data/runtime/result pins, the Code9/Fly1
+operating pair, alternating 224/224 lane balance, one-pass 896-child execution,
+input/action hash parity gates, hard resource ceilings and the frozen timing
+qualification rule. No hybrid and no locked data are authorized.
 
-Clean tests/verifiers and lane-swap smoke pass byte parity, isolation, one-core
-and hard resource ceilings; comparative CPU remains UNQUALIFIED as required.
-No hybrid is retained.
+`verify_plan()` passes and the D160 result path was absent before freeze. No
+full DEV readiness outcome exists yet. Frozen Code/Fly remain immutable.
 
-The certifying full-448 DEV readiness run has not started. A precommitted D159
-plan is required before D160. Locked data, S70 execution, retuning and winner
-claims remain prohibited.
+Exactly one D160 DEV-only shared-harness run is now the next action. S70 and all
+locked execution remain closed.
 
 The sole active canonical experiment is **LAB-002 — Social News Radar**
 at **S60 — BENCHMARK_READY**. Protocol V1 remains frozen; no scientific

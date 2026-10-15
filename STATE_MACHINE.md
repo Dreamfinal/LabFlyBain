@@ -1433,3 +1433,38 @@ full-448 DEVELOPMENT shared-harness plan referencing `3f24f28`; only after
 D159 is committed and pushed may one D160 full DEV readiness run execute.
 
 Source: D158 report, journal, checkpoint, tests and clean smoke evidence.
+
+
+### D-159 Precommitted S60 Full-DEV Readiness Plan (2026-10-15)
+
+D-159 freezes the one-pass certifying S60 DEVELOPMENT shared-harness run before
+any full-run outcome is observed.
+
+The plan pins S60 implementation commit `3f24f28`, D158 evidence commit
+`a599fd3`, S60/frozen contestant/isolation source blobs, all five DEVELOPMENT
+artifact hashes, frozen D150/D155 result hashes, CPython 3.14.4, hard resource
+ceilings and the explicit measurement contract.
+
+The D160 run is fixed at 448 DEVELOPMENT tapes and frozen condition A only:
+Code config 9 and Fly config 1. It creates 896 fresh AppContainer children, one
+pass only, with no manual rerun, no hybrid and no locked data. Lane assignment
+alternates by presentation ordinal for exact 224/224 use of each lane by each
+policy.
+
+Every episode must reproduce frozen Code9/Fly1 action hashes, identical
+input/consumed tape SHA, AppContainer identity, one-core affinity and hard child
+CPU/RSS ceilings. Comparative CPU remains subject to the frozen timer-step
+qualification rule; unqualified timing forbids a comparative CPU claim but is
+not by itself a hard failure.
+
+Before freeze, run-plan JSON parses, `verify_plan()` passes against current
+Git/source/data pins, the D160 result path is absent and no full-run outcome is
+observed.
+
+No D160 run, locked data access, S70 execution or winner claim occurs in D159.
+
+State remains **S60 / BENCHMARK_READY**. Exact next is commit/push D159, then
+execute exactly one D160 full-448 DEVELOPMENT readiness run. On failure preserve
+evidence and do not rerun D159.
+
+Source: D159 report, journal, checkpoint and run plan.

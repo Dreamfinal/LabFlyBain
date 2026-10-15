@@ -106,23 +106,22 @@ activity than an expensive LLM/editor can inspect continuously.
 
 D-107 establishes the desired PRODUCT: a cheap Code/Fly attention/navigation
 controller for real social browsing, with LLM reasoning only after ROUTE.
-**Current first experiment: D-158 S60 / BENCHMARK_READY — shared harness validated; full-DEV plan required.**
-D158 adds only S60 shared-harness source/test/runner at commit `3f24f28` while
-frozen Code/Fly, Protocol V1 and DEVELOPMENT bytes remain unchanged.
+**Current first experiment: D-159 S60 / BENCHMARK_READY — full-448 DEV readiness plan FROZEN; D160 ready.**
+D159 pins implementation commit `3f24f28`, D158 evidence, S60/frozen contestant/
+isolation blobs, all five DEV artifact hashes, frozen D150/D155 result hashes,
+CPython 3.14.4 and the explicit measurement contract.
 
-The harness replays frozen condition A only (Code9/Fly1), reads contestant-visible
-DEV tapes without evaluator truth, validates one canonical tape before both
-children, releases identical raw rows causally, preserves separate private state,
-and alternates AppContainer lanes in the planned full run (224/224 each policy).
+The one certifying D160 run is predeclared as exactly 448 DEV tapes, frozen
+Code9/Fly1, 896 fresh AppContainer children, alternating lanes for exact 224/224
+balance per policy/lane, one pass only, no manual rerun, no hybrid and no locked
+data. Every episode must reproduce frozen action hashes and exact input/consumed
+SHA parity while remaining under hard CPU/RSS ceilings.
 
-The measurement contract records encoder CPU/wall, child CPU/wall/RSS and
-end-to-end CPU/wall with the frozen timer qualification rule. Clean tests,
-frozen Code/Fly verifiers and lane-swap AppContainer smoke pass; comparative CPU
-is correctly UNQUALIFIED rather than treated as a superiority claim.
+The plan parses, passes `verify_plan()`, and the D160 output path was absent
+before freeze. No full-run outcome has been observed.
 
-No full 448-episode S60 readiness run has started. Exact next is a precommitted
-D159 full-DEV plan referencing `3f24f28`; only then may one D160 run execute.
-Locked data and S70 remain closed.
+Exact next: commit/push D159, then execute exactly one D160 full DEV readiness
+run. Locked data and S70 remain closed.
 
 North Star:
 
