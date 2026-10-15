@@ -245,14 +245,28 @@ def validate_locked_episodes(
         "nuisance_scalar_count": len(leakage_columns),
         "max_one_column_nuisance_balanced_accuracy": max_ba,
     }
+def _relabel_material_protocol_v2(material: Mapping[str, object]) -> dict:
+    """Change only manifest protocol labels; preserve corpus/truth bytes exactly."""
+    out = dict(material)
+    visible_manifest = dict(out["visible_manifest"])
+    truth_manifest = dict(out["truth_manifest"])
+    visible_manifest["protocol_id"] = PROTOCOL_ID
+    truth_manifest["protocol_id"] = PROTOCOL_ID
+    out["visible_manifest"] = visible_manifest
+    out["truth_manifest"] = truth_manifest
+    return out
+
+
 def generate_locked_material(
     secret: V2LockedSecret, *, provenance: Mapping[str, object] | None = None
 ) -> dict:
     master = derive_prng_master(secret)
     episodes = s20.generate_dev_split(master, secret.batch_id)
     quality = validate_locked_episodes(episodes, master, secret.batch_id)
-    material = build_material(
-        episodes, master, secret.batch_id, provenance=provenance
+    material = _relabel_material_protocol_v2(
+        build_material(
+            episodes, master, secret.batch_id, provenance=provenance
+        )
     )
     repeats = s20.generate_dev_split(master, secret.batch_id)
     if [e.tape_sha256 for e in episodes] != [e.tape_sha256 for e in repeats]:

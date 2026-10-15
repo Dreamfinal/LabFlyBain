@@ -16,6 +16,7 @@ from lab002_s70_v2 import (
     V2_CPU_LIMIT_SECONDS,
     V2LockedSecret,
     V2SharedRunnerPool,
+    _relabel_material_protocol_v2,
     derive_prng_master,
     generate_locked_material,
     seed_commitment,
@@ -52,7 +53,30 @@ class ProtocolV2Tests(unittest.TestCase):
         self.assertEqual(114688,material["quality"]["schema_rows"])
         self.assertEqual(0.5,material["quality"]["max_one_column_nuisance_balanced_accuracy"])
         self.assertEqual(BATCH_IDS[0],material["visible_manifest"]["split_namespace"])
+        self.assertEqual(PROTOCOL_ID,material["visible_manifest"]["protocol_id"])
+        self.assertEqual(PROTOCOL_ID,material["truth_manifest"]["protocol_id"])
         self.assertEqual(seed_commitment(secret),material["commitment"])
+
+    def test_manifest_relabel_is_metadata_only(self):
+        visible_bytes=b"visible-bytes"
+        truth_bytes=b"truth-bytes"
+        base={
+            "visible_bytes":visible_bytes,
+            "truth_bytes":truth_bytes,
+            "visible_manifest":{"protocol_id":"LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1","x":1},
+            "truth_manifest":{"protocol_id":"LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1","y":2},
+            "other":{"z":3},
+        }
+        out=_relabel_material_protocol_v2(base)
+        self.assertIs(visible_bytes,out["visible_bytes"])
+        self.assertIs(truth_bytes,out["truth_bytes"])
+        self.assertEqual(PROTOCOL_ID,out["visible_manifest"]["protocol_id"])
+        self.assertEqual(PROTOCOL_ID,out["truth_manifest"]["protocol_id"])
+        self.assertEqual({"x":1},{k:v for k,v in out["visible_manifest"].items() if k!="protocol_id"})
+        self.assertEqual({"y":2},{k:v for k,v in out["truth_manifest"].items() if k!="protocol_id"})
+        self.assertEqual(base["other"],out["other"])
+        self.assertEqual("LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1",base["visible_manifest"]["protocol_id"])
+        self.assertEqual("LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1",base["truth_manifest"]["protocol_id"])
 
     def test_public_seal_has_v2_protocol_and_no_master_secret(self):
         fake={
