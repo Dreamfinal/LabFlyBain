@@ -1,0 +1,31 @@
+{
+  "all_code_action_hashes_match": true,
+  "all_fly_action_hashes_match": true,
+  "all_input_consumed_parity": true,
+  "cpu_limit_scope": [
+    0.1,
+    600.0,
+    0.1
+  ],
+  "d173_replay_triplet_sha256": "4af9135ca71f0553bcce1c976887eeff6178244e327cd24c6279c490c365db17",
+  "decision_id": "D-174",
+  "early_v2_custody_artifacts": [],
+  "episodes": 448,
+  "errors": [],
+  "fresh_child_runs": 896,
+  "frozen_v1_file_diff": "",
+  "implementation_added_files": [
+    "experiments/LAB-002-social-news-radar/manifests/d173-v2-implementation/dev_execution_probe.py",
+    "scripts/lab002_s70_v2.py",
+    "src/lab002_s70_v2.py",
+    "tests/synthetic_attention_s70_v2/test_protocol_v2.py"
+  ],
+  "implementation_commit": "bd8e607",
+  "independently_recomputed_triplet_sha256": "4af9135ca71f0553bcce1c976887eeff6178244e327cd24c6279c490c365db17",
+  "protocol_id": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2",
+  "reviewed_commit": "0246498",
+  "rss_hard_ceiling_bytes": 67108864,
+  "schema_version": 1,
+  "v2_cpu_hard_ceiling_seconds": 600,
+  "verdict": "PASS_ACCEPT_V2_IMPLEMENTATION"
+}

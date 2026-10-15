@@ -1972,3 +1972,35 @@ D173 is an implementation/conformance candidate only. Exact next is a fresh
 independent D174 implementation review before any V2 locked custody.
 
 Source: D173 report, tests, full DEV replay and checkpoint.
+
+
+### D-174 Independent Acceptance of LAB-002 Protocol V2 Implementation (2026-10-15)
+
+D-174 independently reviews final committed D173 checkpoint `0246498` from a
+fresh detached clean worktree.
+
+The independent reviewer verifies that implementation commit `bd8e607` adds
+only new V2 files and does not modify frozen historical V1 Code/Fly/S60/S20/S70
+source. Static source audit confirms Protocol V2 CPU validity ceiling 600.0 s,
+RSS 64 MiB, scoped CPU-limit set/restore paths and inherited frozen Code9/Fly1
+source path.
+
+Without importing the V2 adapter, D174 recomputes the full DEVELOPMENT replay
+digest directly from raw contestant DEV tape bytes plus frozen D150 Code9 and
+D155 Fly1 per-episode action hashes. Independent SHA-256
+`4af9135ca71f0553bcce1c976887eeff6178244e327cd24c6279c490c365db17`
+exactly matches D173.
+
+D173 full replay remains 448 tapes / 896 fresh children with exact action/input
+parity and CPU-limit scope 0.1 / 600 / 0.1. Review errors=[].
+
+No V2 secret, commitment, locked batch or locked execution artifact existed at
+review time. Historical V1/D166/D167 remains immutable.
+
+**D174 independent decision: ACCEPT V2 IMPLEMENTATION.**
+
+Fresh V2 evaluator commitment-only custody may now begin. Only commitments and
+an exact frozen generation/execution plan may enter Git; the commitment
+checkpoint must be committed/pushed before any V2 locked generation.
+
+Source: D174 report, reviewer, tests and checkpoint.

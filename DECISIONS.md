@@ -3516,3 +3516,32 @@ Evidence:
 - `experiments/LAB-002-social-news-radar/manifests/d172-independent-v2-freeze-review/checkpoint.json`
 - `experiments/LAB-002-social-news-radar/manifests/d172-independent-v2-freeze-review/independent-protocol-review.json`
 - `journal/2026-10-15-d172-independent-v2-freeze-review.md`.
+
+
+## D-174 — Independently ACCEPT LAB-002 Protocol V2 implementation (2026-10-15)
+
+D174 independently reviewed final committed D173 checkpoint `0246498`.
+
+It confirms V2-only source scope, unchanged frozen V1 source, CPU validity gate
+scope `0.100 -> 600.0 -> 0.100`, unchanged 64 MiB RSS and inherited frozen
+Code9/Fly1 mechanics.
+
+Without importing the V2 adapter, D174 independently recomputed the full DEV
+triplet digest from raw contestant tape bytes plus frozen D150/D155 action
+hashes. Digest matches D173 exactly:
+`4af9135ca71f0553bcce1c976887eeff6178244e327cd24c6279c490c365db17`.
+
+Review verdict: PASS, errors=[].
+
+No V2 custody artifact existed at review time.
+
+**Decision:** ACCEPT V2 IMPLEMENTATION.
+
+Fresh V2 evaluator secrets/commitments may now be created outside Git/shared
+workspace. Only commitments and an exact frozen one-pass plan may be published,
+and that commitment-only checkpoint must be pushed before V2 locked generation.
+
+Evidence:
+- `experiments/LAB-002-social-news-radar/S70_RECOVERY_V2_IMPLEMENTATION_REVIEW_D174.md`
+- `experiments/LAB-002-social-news-radar/manifests/d174-independent-v2-implementation-review/checkpoint.json`
+- `journal/2026-10-15-d174-independent-v2-implementation-review.md`.

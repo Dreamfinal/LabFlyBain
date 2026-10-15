@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-174",
+  "date": "2026-10-15",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "state": "S70 / RUNNING",
+  "protocol_id": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2",
+  "reviewed_commit": "0246498",
+  "reviewed_candidate": "D173 V2 implementation/conformance",
+  "verdict": "ACCEPT_V2_IMPLEMENTATION_COMMITMENT_PHASE_AUTHORIZED",
+  "independent_review": {
+    "errors": [],
+    "implementation_scope_only_new_v2_files": true,
+    "frozen_v1_source_unchanged": true,
+    "independently_recomputed_triplet_sha256": "4af9135ca71f0553bcce1c976887eeff6178244e327cd24c6279c490c365db17",
+    "full_dev_replay_matches": true,
+    "cpu_limit_scope_restores_v1": true
+  },
+  "current_boundary": {
+    "v2_secrets_generated": false,
+    "v2_commitments_published": false,
+    "v2_locked_batches_generated": false,
+    "v2_locked_execution_started": false,
+    "s80_open": false
+  },
+  "next_action": "Create fresh V2 evaluator-only seed/salt secrets and publish only commitments plus exact frozen one-pass V2 plan in a separate committed checkpoint before any V2 locked generation."
+}

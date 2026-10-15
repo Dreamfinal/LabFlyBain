@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2
 state_id: S70
 state: RUNNING
-status: d173_v2_implementation_conformance_pass_review_pending
+status: d174_v2_implementation_accepted_commitment_phase_authorized
 last_updated: 2026-10-15
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,9 +13,28 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-**LAB-002 S70 / RUNNING / Protocol V2 ACTIVE. D173 implements and conformance-tests the versioned V2 recovery adapter at commit `bd8e607`: scoped CPU validity gate `0.1 -> 600 -> 0.1`, frozen Code9/Fly1 action semantics unchanged, full 448-DEV / 896-child replay passes with exact frozen action hashes and input parity, and inherited D150/D155/D160 verifiers pass. Historical V1 files remain unchanged. No V2 secret/commitment/batch/run exists yet. Fresh independent D174 implementation review is required before locked custody. A5 remains S99 archived.**
+**LAB-002 S70 / RUNNING / Protocol V2 ACTIVE. D174 independently ACCEPTED the D173 V2 implementation: source scope is V2-only, frozen V1 files are unchanged, CPU gate scopes `0.1 -> 600 -> 0.1`, and an independently recomputed full-DEV triplet digest exactly matches the 448-tape / 896-child D173 replay. No early V2 custody artifact exists. Fresh V2 evaluator secret/commitment phase is now authorized; no locked batch/run exists yet. A5 remains S99 archived.**
 
-## Active D173 — V2 implementation/conformance PASS; independent review pending (2026-10-15)
+## Active D174 — V2 implementation independently accepted; commitment phase authorized (2026-10-15)
+
+D174 reviewed final committed D173 checkpoint `0246498` from a fresh detached clean worktree. Review verdict: **PASS_ACCEPT_V2_IMPLEMENTATION**, `errors=[]`.
+
+Independent source audit confirms D173 implementation commit `bd8e607` adds only four V2 files, leaves frozen V1 Code/Fly/S60/S20/S70 files unchanged, pins Protocol V2 `600.0s` CPU and `64 MiB` RSS gates, includes scoped CPU set/restore paths, and continues to source frozen Code9/Fly1 through inherited S60 mechanics.
+
+Without importing the V2 adapter, D174 independently recomputed the full-DEV replay triplet digest directly from raw contestant DEV tape bytes plus frozen D150 Code9 and D155 Fly1 per-episode action hashes. Independent SHA-256 `4af9135ca71f0553bcce1c976887eeff6178244e327cd24c6279c490c365db17` exactly matches D173. D173 replay also passes 448/448 Code hashes, 448/448 Fly hashes, input/consumed parity, 896 fresh children and CPU scope `0.1 / 600 / 0.1`.
+
+No V2 commitment, secret, locked-generation or locked-execution artifact existed at review time. Historical V1/D166/D167 remains immutable.
+
+**Exact next:** begin a fresh V2 evaluator-only commitment phase: generate independent V2 seed/salt secrets outside Git/shared workspace, publish only commitments plus an exact one-pass generation/execution plan, and commit/push that commitment-only checkpoint before any V2 locked generation.
+
+D174 evidence:
+- `experiments/LAB-002-social-news-radar/S70_RECOVERY_V2_IMPLEMENTATION_REVIEW_D174.md`
+- `experiments/LAB-002-social-news-radar/manifests/d174-independent-v2-implementation-review/independent-implementation-review.json`
+- `experiments/LAB-002-social-news-radar/manifests/d174-independent-v2-implementation-review/checkpoint.json`
+- `experiments/LAB-002-social-news-radar/manifests/d174-independent-v2-implementation-review/tests.json`
+- `journal/2026-10-15-d174-independent-v2-implementation-review.md`
+
+## Historical D173 — V2 implementation/conformance PASS; accepted by D174
 
 D173 adds only new V2 source/runner/tests and evidence. Frozen V1 Code/Fly/S60/S20 files are unchanged. The V2 runner scopes the inherited isolation CPU validity limit from `0.100s` to `600.0s` while active and restores it to `0.100s` on close/failure; RSS remains `64 MiB`; the existing 10 s per-tick watchdog remains a hang/safety watchdog rather than a scientific latency budget.
 
@@ -25,7 +44,7 @@ Inherited D150 Code, D155 Fly and D160 shared-harness verifiers all pass from th
 
 **Boundary:** V2 implementation exists; V2 secrets/commitments/batches/run remain false; S80 closed. Historical V1/D166/D167 remains immutable.
 
-**Exact next:** commit/push D173, then perform a fresh independent D174 implementation review from clean checkout. Only after D174 acceptance may V2 evaluator secrets/commitments be created.
+**Historical exact next, fulfilled by D174:** independent implementation review accepted D173. Fresh V2 evaluator commitment-only custody may now begin before any locked generation.
 
 D173 evidence:
 - `experiments/LAB-002-social-news-radar/S70_RECOVERY_V2_IMPLEMENTATION_D173.md`
