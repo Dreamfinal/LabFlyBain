@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2
 state_id: S70
 state: RUNNING
-status: d183_v2_reveal_regeneration_pass_review_pending
+status: d184_s70_exit_accepted_owner_transition_pending
 last_updated: 2026-10-15
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,9 +13,28 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-**LAB-002 S70 / RUNNING / Protocol V2 ACTIVE. D183 published the authorized post-seal V2 seed/salt reveal and deterministically regenerated both locked batches to the exact D180 visible/truth hashes with `errors=[]`; commitments and PRNG masters also recompute exactly. No controller rerun or S80 quality/inference metric occurred. D183 reveal/reproducibility evidence now awaits fresh independent D184 review before any S80 transition. A5 remains S99 archived.**
+**LAB-002 S70 / RUNNING / Protocol V2 ACTIVE. D184 independently ACCEPTED D183 reveal/reproducibility and the S70 exit gate from exact committed checkpoint `fe55385`, using a non-importing stdlib + frozen-S20 reconstruction of both commitments, PRNG masters, 448-episode batches, presentation order and visible/truth bytes. All pre-sealed D180 hashes reproduce exactly with `errors=[]`; no controller rerun or S80 quality/inference metric occurred. Owner transition approval is now required; S80 remains closed. A5 remains S99 archived.**
 
-## Active D183 — V2 post-seal reveal + deterministic regeneration PASS; D184 review pending (2026-10-15)
+## Active D184 — Independent V2 reveal review PASS; S70 EXIT ACCEPTED, owner transition pending (2026-10-15)
+
+D184 reviews exact committed D183 checkpoint `fe55385` from a fresh detached clean worktree without importing the D183 verifier or V2 adapter. Using stdlib plus the frozen S20 generator only, it independently parses the public reveal, recomputes both V2 commitments and 64-bit PRNG masters, regenerates all 448 episodes per batch, reconstructs presentation order and serializes contestant-visible bytes plus evaluator truth sidecars.
+
+Independent verdict: **PASS_ACCEPT_D183_REVEAL_REPRODUCIBILITY**, `errors=[]`. A visible/truth hashes reproduce `d0a852b5...8b830` / `e98964ef...4f712`; B reproduces `3d6c6c82...45c9d` / `688db426...c3dff`. Seeds, salts and derived masters are distinct across A/B. Reveal SHA remains `b6d1a5f7...c5f53`.
+
+D182->D183 has no `src/scripts/tests/data` diff; review worktree is clean; no controller rerun, locked quality metric or S80 inference occurs. Historical V1/D166/D167 remains unchanged and V1 secrets remain unrevealed.
+
+**Independent decision: ACCEPT S70 EXIT GATE SATISFIED.** This review does not open S80 automatically.
+
+**Exact next:** owner must explicitly accept D184 and authorize a separate **S70 -> S80 / ANALYZING** transition before any recall/route/bootstrap/continuation/dominance/winner analysis begins.
+
+D184 evidence:
+- `experiments/LAB-002-social-news-radar/S70_V2_REVEAL_REVIEW_D184.md`
+- `experiments/LAB-002-social-news-radar/manifests/d184-independent-v2-reveal-review/checkpoint.json`
+- `experiments/LAB-002-social-news-radar/manifests/d184-independent-v2-reveal-review/tests.json`
+- `experiments/LAB-002-social-news-radar/manifests/d184-independent-v2-reveal-review/independent-review.json`
+- `journal/2026-10-15-d184-independent-v2-reveal-review.md`
+
+## Historical D183 — V2 post-seal reveal + deterministic regeneration PASS; accepted by D184
 
 D183 follows committed D182 reveal authority `89c4769`. The retained D175 V2 seed/salt material is now intentionally published for reproducibility after generation, run-output and analysis-input hashes were already sealed and independently accepted.
 
@@ -25,7 +44,7 @@ Deterministic regeneration from the public reveal reproduces the pre-sealed D180
 
 D183 verifier verdict: **PASS_REVEAL_AND_REGENERATION, errors=[]**. No controller rerun, no locked quality metric and no S80 inference occurred. Historical V1 secrets remain unrevealed and unused.
 
-**Exact next:** commit/push D183, then perform fresh independent D184 review of reveal/reproducibility from the committed checkpoint. S80 remains closed until D184 acceptance and a separate lifecycle decision.
+**Historical exact next, fulfilled by D184:** fresh independent review accepted the V2 reveal/reproducibility and S70 exit gate. A separate owner S70 -> S80 / ANALYZING decision is now required.
 
 D183 evidence:
 - `experiments/LAB-002-social-news-radar/S70_V2_SECRET_REVEAL_D183.md`

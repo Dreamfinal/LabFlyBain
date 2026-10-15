@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-184",
+  "reviewed_commit": "fe55385",
+  "independent_review": {
+    "verdict": "PASS_ACCEPT_D183_REVEAL_REPRODUCIBILITY",
+    "errors": [],
+    "clean_review_worktree": true,
+    "reveal_file_sha256": "b6d1a5f7e23a43dc62439135d065283fa8841a5b07b0f535b4b28d591f2c5f53",
+    "fresh_seeds_distinct": true,
+    "fresh_salts_distinct": true,
+    "derived_masters_distinct": true,
+    "d182_to_d183_src_scripts_tests_data_diff": ""
+  },
+  "controller_rerun": false,
+  "locked_quality_metrics_computed": false,
+  "s80_inference_computed": false,
+  "overall": "ACCEPT_S70_EXIT_GATE"
+}

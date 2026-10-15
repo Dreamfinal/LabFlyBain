@@ -2311,3 +2311,36 @@ D183 reveal/reproducibility. S80 remains CLOSED until that review and a separate
 lifecycle decision.
 
 Source: D183 report, reveal, verification, checkpoint and journal.
+
+
+### D-184 Independent Acceptance of Protocol V2 S70 Exit (2026-10-15)
+
+D-184 independently reviews exact committed D183 checkpoint `fe55385` from a
+fresh detached clean worktree.
+
+Without importing the D183 verifier or V2 adapter, D184 uses stdlib plus the
+frozen S20 generator to recompute the public D183 reveal:
+- both V2 commitments;
+- both 64-bit PRNG masters;
+- all 448 episodes per batch;
+- presentation order;
+- contestant-visible bytes;
+- evaluator truth sidecars;
+- deterministic repeat tape hashes.
+
+All regenerated hashes exactly match D180 pre-sealed A/B visible/truth hashes.
+A/B seeds, salts and derived masters are distinct. Review verdict:
+PASS_ACCEPT_D183_REVEAL_REPRODUCIBILITY, errors=[].
+
+D182->D183 has no canonical src/scripts/tests/data diff. Review worktree is
+clean. No controller rerun, locked quality metric or S80 inference occurs.
+Historical V1/D166/D167 remains unchanged and V1 secrets remain unrevealed.
+
+**D184 independent decision: ACCEPT S70 EXIT GATE SATISFIED.**
+
+D184 is review-only. State remains **S70 / RUNNING** and S80 stays closed.
+A separate explicit owner decision is required before
+**S70 -> S80 / ANALYZING** and before any locked recall/route/bootstrap/
+continuation/dominance/winner analysis.
+
+Source: D184 report, journal and manifest evidence.

@@ -19,19 +19,20 @@ result is valid.
 
 ## Active scope after D-093
 
-**Current D-183 amendment (2026-10-15):** LAB-002 remains at
-**S70 / RUNNING** with the authorized V2 post-seal reveal now published and
-deterministically reproduced.
+**Current D-184 amendment (2026-10-15):** LAB-002 remains at
+**S70 / RUNNING**, and the Protocol V2 S70 exit gate is independently
+**ACCEPTED pending owner transition**.
 
-D183 recomputes both commitments and PRNG masters from the revealed V2 seed/salt
-material and regenerates both locked batches exactly to the already-sealed D180
-visible/truth hashes. Reveal verification passes with zero errors.
+D184 reconstructs the public D183 reveal from a clean committed checkpoint using
+stdlib plus frozen S20 generator only. Both commitments, PRNG masters and all
+448-episode A/B visible/truth hashes reproduce exactly to D180 seals with zero
+errors. Seeds/salts/masters are distinct.
 
-No controller rerun, locked quality metric or S80 inference occurs. Historical V1
-secrets remain unrevealed and are not reused. D181 analysis-input seal remains
-unchanged.
+No controller rerun or locked quality/S80 inference occurs. Historical V1
+evidence remains immutable and V1 secrets remain unrevealed.
 
-Fresh independent D184 review is required before any S80 transition.
+**S80 remains closed until a separate owner decision explicitly accepts D184 and
+authorizes S70 -> S80 / ANALYZING.**
 
 The sole active canonical experiment is **LAB-002 — Social News Radar**
 at **S70 — RUNNING**. Protocol V2 is active for recovery while historical V1 remains frozen; no scientific

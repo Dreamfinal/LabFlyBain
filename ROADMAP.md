@@ -106,20 +106,20 @@ activity than an expensive LLM/editor can inspect continuously.
 
 D-107 establishes the desired PRODUCT: a cheap Code/Fly attention/navigation
 controller for real social browsing, with LLM reasoning only after ROUTE.
-**Current first experiment: D-183 S70 / RUNNING — V2 post-seal reveal + deterministic regeneration PASS; D184 review pending.**
-After committed D182 reveal authority, D183 publishes the retained V2 seed/salt
-material for reproducibility and regenerates both locked batches from the public
-reveal. Commitments and PRNG masters recompute exactly.
+**Current first experiment: D-184 S70 / RUNNING — S70 EXIT ACCEPTED, OWNER S80 TRANSITION PENDING.**
+D184 independently reviews exact committed D183 checkpoint `fe55385` from a
+fresh clean worktree without importing the D183 verifier or V2 adapter.
 
-Regenerated D180 hashes match exactly: A visible `d0a852b5...8b830`, A truth
-`e98964ef...4f712`; B visible `3d6c6c82...45c9d`, B truth
-`688db426...c3dff`. Each batch regenerates 448 episodes, 112 pair checks and
-nuisance BA 0.5. D181 analysis-input SHA `de36a2cb...69c2` remains sealed.
+Using stdlib plus the frozen S20 generator only, it recomputes both V2
+commitments/PRNG masters, regenerates all 448 episodes per batch, reconstructs
+presentation order and serializes visible/truth bytes. All pre-sealed D180 hashes
+match exactly with `errors=[]`; A/B seeds, salts and masters are distinct.
 
-D183 verification verdict is PASS_REVEAL_AND_REGENERATION with zero errors. No
-controller rerun, locked quality metric or S80 inference occurred; historical V1
-secrets remain unrevealed. Exact next is commit/push D183 and fresh independent
-D184 reveal/reproducibility review before any S80 transition.
+D182->D183 has no `src/scripts/tests/data` diff; no controller rerun, locked
+quality metric or S80 inference occurs. Historical V1 evidence remains unchanged.
+
+**D184 independently ACCEPTS the S70 exit gate.** S80 remains closed until a
+separate owner S70 -> S80 / ANALYZING decision.
 
 North Star:
 
@@ -480,7 +480,7 @@ is ready.
 Run the frozen locked chronological social replay/collection evaluation exactly
 under the frozen protocol.
 
-**LAB-002 status: ACTIVE / V2-EXECUTION-REVIEWED — D182 independently accepted D181 seals; post-seal V2 secret reveal/regeneration authorized after D182 commit, S80 closed.**
+**LAB-002 status: COMPLETE — D184 independently accepted Protocol V2 S70 execution/reveal/reproducibility; owner S80 transition pending.**
 
 ### S80 — ANALYZING
 Calculate the predeclared Story Recall, LLM Workload/Token Reduction,

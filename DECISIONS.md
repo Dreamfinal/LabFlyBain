@@ -3782,3 +3782,29 @@ Evidence:
 - `experiments/LAB-002-social-news-radar/manifests/d183-v2-secret-reveal/reveal.json`
 - `experiments/LAB-002-social-news-radar/manifests/d183-v2-secret-reveal/reveal-verification.json`
 - `journal/2026-10-15-d183-v2-secret-reveal.md`.
+
+
+## D-184 — Independently ACCEPT Protocol V2 S70 exit gate (2026-10-15)
+
+D184 independently reviewed exact committed D183 checkpoint `fe55385` without
+using the D183 verifier or V2 adapter as its own proof.
+
+Using stdlib plus frozen S20 generation only, it recomputed both commitments and
+PRNG masters and regenerated both 448-episode locked batches. Visible/truth
+hashes exactly reproduce the pre-sealed D180 hashes; A/B seeds, salts and masters
+are distinct. Review errors=[].
+
+No controller rerun or locked quality/S80 inference metric was computed.
+D182->D183 has no scientific source/data diff and historical V1 evidence remains
+immutable.
+
+**Decision:** ACCEPT S70 EXIT GATE SATISFIED.
+
+This is review-only. LAB-002 remains **S70 / RUNNING** and S80 remains CLOSED.
+The exact next action is an explicit owner decision on whether to accept D184
+and authorize **S70 -> S80 / ANALYZING**.
+
+Evidence:
+- `experiments/LAB-002-social-news-radar/S70_V2_REVEAL_REVIEW_D184.md`
+- `experiments/LAB-002-social-news-radar/manifests/d184-independent-v2-reveal-review/checkpoint.json`
+- `journal/2026-10-15-d184-independent-v2-reveal-review.md`.
