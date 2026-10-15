@@ -2344,3 +2344,31 @@ A separate explicit owner decision is required before
 continuation/dominance/winner analysis.
 
 Source: D184 report, journal and manifest evidence.
+
+### D-185 Owner-Accepted D184 and Opened LAB-002 S80 (2026-10-15)
+
+After D184 independently accepted the Protocol V2 S70 exit gate, the owner
+explicitly replied `โอเคงั้นต่อ s80 เลย`. This accepts D184 and authorizes the
+canonical transition **S70 / RUNNING -> S80 / ANALYZING**.
+
+D185 is transition-only. No controller rerun, batch regeneration, Code/Fly
+change, locked recall/route metric, bootstrap, continuation, dominance or winner
+analysis occurs inside this checkpoint.
+
+After D185 is committed and pushed, S80 may analyze only the already sealed
+Protocol V2 evidence bound by D181/D183/D184. The analysis must preserve frozen
+condition A Code9/Fly1, condition B NOT_MATCHED, the V1 section 5 inference
+contract retained by V2, the fixed addressed bootstrap and all predeclared
+family/continuation gates.
+
+Protocol V2 resource validity remains 600 seconds child CPU and 64 MiB peak RSS.
+Comparative CPU remains unqualified when the frozen timer qualification rule
+fails; that blocks CPU-speed advantage claims but is not itself a validity
+failure.
+
+No controller rerun, batch regeneration/replacement, retuning, reselection,
+rematching, B promotion, post-hoc metric/threshold change or S90 transition is
+authorized. S90 remains closed until the S80 analysis is frozen and independently
+reviewed.
+
+Source: D184 review plus D185 owner journal/checkpoint.

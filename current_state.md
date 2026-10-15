@@ -3,9 +3,9 @@ schema_version: 1
 lab: LabFlyBain
 active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2
-state_id: S70
-state: RUNNING
-status: d184_s70_exit_accepted_owner_transition_pending
+state_id: S80
+state: ANALYZING
+status: d185_owner_opened_s80_analysis
 last_updated: 2026-10-15
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,9 +13,25 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-**LAB-002 S70 / RUNNING / Protocol V2 ACTIVE. D184 independently ACCEPTED D183 reveal/reproducibility and the S70 exit gate from exact committed checkpoint `fe55385`, using a non-importing stdlib + frozen-S20 reconstruction of both commitments, PRNG masters, 448-episode batches, presentation order and visible/truth bytes. All pre-sealed D180 hashes reproduce exactly with `errors=[]`; no controller rerun or S80 quality/inference metric occurred. Owner transition approval is now required; S80 remains closed. A5 remains S99 archived.**
+**LAB-002 S80 / ANALYZING / Protocol V2 ACTIVE. D185 records the owner's explicit acceptance of D184 and opens S80 for the predeclared locked inference only. D185 is transition-only: no controller rerun, batch regeneration, locked quality metric, bootstrap, continuation, dominance or winner analysis occurs inside the transition checkpoint. Frozen condition A remains Code9/Fly1; condition B remains NOT_MATCHED. A5 remains S99 archived.**
 
-## Active D184 — Independent V2 reveal review PASS; S70 EXIT ACCEPTED, owner transition pending (2026-10-15)
+## Active D185 — Owner accepts D184 and opens S80 / ANALYZING (2026-10-15)
+
+The owner explicitly replied `โอเคงั้นต่อ s80 เลย` after D184 independently accepted the Protocol V2 S70 exit gate. This authorizes the canonical transition **S70 / RUNNING -> S80 / ANALYZING** only.
+
+**Transition-only boundary:** D185 performs no controller rerun, batch regeneration, Code/Fly change, locked quality metric, bootstrap, continuation, dominance or winner analysis. Condition A remains frozen Code9/Fly1; condition B remains frozen NOT_MATCHED.
+
+**S80 authority after D185 is committed/pushed:** analyze only the already sealed Protocol V2 evidence pinned by D181/D183/D184; reproduce the V1 section 5 inference contract retained by V2; compute batch and pooled recall/route metrics, the fixed 10,000-draw addressed bootstrap, nearest-rank confidence intervals, family guards and the predeclared continuation disposition. Protocol V2 resource validity remains 600s child CPU / 64 MiB RSS; comparative CPU remains unqualified where the frozen timer rule fails.
+
+**Still prohibited:** controller reruns; batch regeneration/replacement; Code/Fly/hybrid retuning, reselection or rematching; promoting condition B; inventing new metrics/thresholds; S90 before S80 analysis plus independent review are frozen.
+
+**Exact next:** commit/push D185, then perform the sealed Protocol V2 S80 analysis as a separate checkpoint and independently review it before S90.
+
+D185 evidence:
+- `experiments/LAB-002-social-news-radar/manifests/d185-owner-accept-d184-open-s80/checkpoint.json`
+- `journal/2026-10-15-d185-owner-accept-d184-open-s80.md`
+
+## Historical D184 — Independent V2 reveal review PASS; S70 EXIT ACCEPTED, fulfilled by D185 owner transition (2026-10-15)
 
 D184 reviews exact committed D183 checkpoint `fe55385` from a fresh detached clean worktree without importing the D183 verifier or V2 adapter. Using stdlib plus the frozen S20 generator only, it independently parses the public reveal, recomputes both V2 commitments and 64-bit PRNG masters, regenerates all 448 episodes per batch, reconstructs presentation order and serializes contestant-visible bytes plus evaluator truth sidecars.
 
@@ -25,7 +41,7 @@ D182->D183 has no `src/scripts/tests/data` diff; review worktree is clean; no co
 
 **Independent decision: ACCEPT S70 EXIT GATE SATISFIED.** This review does not open S80 automatically.
 
-**Exact next:** owner must explicitly accept D184 and authorize a separate **S70 -> S80 / ANALYZING** transition before any recall/route/bootstrap/continuation/dominance/winner analysis begins.
+**Historical exact next, fulfilled by D185:** owner accepted D184 and opened **S80 / ANALYZING**. D185 must be committed/pushed before any locked inference begins.
 
 D184 evidence:
 - `experiments/LAB-002-social-news-radar/S70_V2_REVEAL_REVIEW_D184.md`

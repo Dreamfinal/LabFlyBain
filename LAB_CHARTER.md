@@ -19,24 +19,22 @@ result is valid.
 
 ## Active scope after D-093
 
-**Current D-184 amendment (2026-10-15):** LAB-002 remains at
-**S70 / RUNNING**, and the Protocol V2 S70 exit gate is independently
-**ACCEPTED pending owner transition**.
+**Current D-185 amendment (2026-10-15):** LAB-002 is now at
+**S80 / ANALYZING** after the owner explicitly replied `โอเคงั้นต่อ s80 เลย`
+to D184's independent Protocol V2 S70 exit acceptance.
 
-D184 reconstructs the public D183 reveal from a clean committed checkpoint using
-stdlib plus frozen S20 generator only. Both commitments, PRNG masters and all
-448-episode A/B visible/truth hashes reproduce exactly to D180 seals with zero
-errors. Seeds/salts/masters are distinct.
+D185 is transition-only. It performs no controller rerun, batch regeneration,
+locked quality metric, bootstrap, continuation, dominance or winner analysis.
+Frozen condition A remains Code9/Fly1; condition B remains NOT_MATCHED.
 
-No controller rerun or locked quality/S80 inference occurs. Historical V1
-evidence remains immutable and V1 secrets remain unrevealed.
-
-**S80 remains closed until a separate owner decision explicitly accepts D184 and
-authorizes S70 -> S80 / ANALYZING.**
+After D185 is committed/pushed, S80 may analyze only the already sealed Protocol
+V2 evidence under the predeclared V1 section 5 inference contract retained by V2.
+No retuning, rematching, batch replacement, post-hoc metric or threshold change
+is authorized.
 
 The sole active canonical experiment is **LAB-002 — Social News Radar**
-at **S70 — RUNNING**. Protocol V2 is active for recovery while historical V1 remains frozen; no scientific
-Code/Fly winner result or real-news performance claim exists.
+at **S80 — ANALYZING**. Protocol V2 is active while historical V1 remains
+immutable; no S80 continuation result or real-news performance claim exists yet.
 
 The business role is pre-reasoning attention allocation for social/community
 activity:

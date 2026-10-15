@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-185",
+  "date": "2026-10-15",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "repository": "Dreamfinal/LabFlyBain",
+  "base_commit": "78d5526",
+  "owner_decision": "APPROVE_D184_AND_OPEN_S80_ANALYZING",
+  "owner_reply": "โอเคงั้นต่อ s80 เลย",
+  "state_before": {
+    "id": "S70",
+    "name": "RUNNING",
+    "status": "d184_s70_exit_accepted_owner_transition_pending"
+  },
+  "state_after": {
+    "id": "S80",
+    "name": "ANALYZING",
+    "status": "d185_owner_opened_s80_analysis"
+  },
+  "active_protocol": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2",
+  "protocol_status": "ACTIVE_FROZEN",
+  "d184_review_commit": "78d5526",
+  "d184_verdict": "ACCEPT_S70_EXIT_GATE_SATISFIED_OWNER_TRANSITION_PENDING",
+  "frozen_inputs": {
+    "condition_A": {
+      "code_index": 9,
+      "fly_index": 1
+    },
+    "condition_B": "NOT_MATCHED",
+    "analysis_input_sha256": "de36a2cb8234fcf422dcdd67d4802061d7a88e1d04799577cb8b7dd97d8969c2",
+    "batch_A_run_output_sha256": "e1c0f73e91599d4779d744698a0451b881122c4f3434d92fe22da925ab76b21b",
+    "batch_B_run_output_sha256": "a60c70a22e3286f1269a0521f610969d4613b4f0df05e2964b485f19dfaff94f",
+    "batch_A_visible_sha256": "d0a852b5a8df14f3977e0716253b3c61817a06d4c64ea823ef430b62c798b830",
+    "batch_A_truth_sha256": "e98964ef9b3bee40b3c4fec099dcbe63b8e0edb46324c71b0b7f79287d34f712",
+    "batch_B_visible_sha256": "3d6c6c82c715d071b5fa1086ee3810d250fb61655e8cd36fa1f2e5b4b0a45c9d",
+    "batch_B_truth_sha256": "688db426c3fc99b9f2798f683365b6c53858ec5d8d9da89c475e23d6853c3dff",
+    "reveal_sha256": "b6d1a5f7e23a43dc62439135d065283fa8841a5b07b0f535b4b28d591f2c5f53"
+  },
+  "transition_verification": {
+    "head_origin_main": "78d5526",
+    "tracked_worktree_clean": true,
+    "d184_errors": [],
+    "controller_rerun": false,
+    "locked_quality_metrics_computed_before_transition": false
+  },
+  "transition_only": true,
+  "controller_rerun": false,
+  "batch_regeneration": false,
+  "code_or_fly_changed": false,
+  "protocol_changed": false,
+  "locked_analysis_started_inside_transition": false,
+  "s80_open": true,
+  "s80_scope": [
+    "Use only sealed Protocol V2 locked evidence pinned by D181/D183/D184.",
+    "Score frozen condition A Code9/Fly1 against locked evaluator truth.",
+    "Report batch A, batch B and pooled macro recall and route fractions.",
+    "Compute pooled Fly-minus-Code paired macro-recall difference.",
+    "Run exactly 10000 addressed bootstrap draws with analysis master 0x00000000D120A11A and nearest-rank 95% endpoints ranks 250/9750.",
+    "Report exact per-family paired differences, descriptive Bonferroni intervals and exact two-sided McNemar values.",
+    "Apply frozen condition A continuation gates, family guard, and Protocol V2 resource validity gates.",
+    "Keep condition B frozen NOT_MATCHED; it cannot be rematched or promoted from locked outcomes.",
+    "Produce only the predeclared continuation disposition; no new metrics or thresholds."
+  ],
+  "resource_contract": {
+    "child_cpu_hard_ceiling_seconds": 600.0,
+    "child_peak_rss_hard_ceiling_bytes": 67108864,
+    "cpu_comparison_qualification": "unqualified when positive-step GCD >=1ms or fewer than 20 positive steps",
+    "cpu_unqualified_disposition": "No comparative CPU advantage claim; not itself a validity failure"
+  },
+  "prohibited": [
+    "No controller rerun.",
+    "No batch regeneration or replacement.",
+    "No Code/Fly/hybrid retuning, reselection or rematching.",
+    "No promotion of condition B from NOT_MATCHED.",
+    "No post-hoc metric, threshold, comparator or acceptance-rule change.",
+    "No S90 decision until S80 analysis and independent review are frozen."
+  ],
+  "next_action": "Commit/push D185 transition-only checkpoint, then perform a separate reproducible S80 analysis checkpoint on sealed Protocol V2 inputs/results and independently review it before S90."
+}

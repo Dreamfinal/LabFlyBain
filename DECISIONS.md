@@ -3808,3 +3808,31 @@ Evidence:
 - `experiments/LAB-002-social-news-radar/S70_V2_REVEAL_REVIEW_D184.md`
 - `experiments/LAB-002-social-news-radar/manifests/d184-independent-v2-reveal-review/checkpoint.json`
 - `journal/2026-10-15-d184-independent-v2-reveal-review.md`.
+
+## D-185 — Owner accepts D184 and opens LAB-002 S80 ANALYZING (2026-10-15)
+
+D184 independently accepted the Protocol V2 S70 exit gate and reserved locked
+inference for a separate owner decision. The owner now replied
+`โอเคงั้นต่อ s80 เลย`.
+
+**Decision:** accept D184 and transition LAB-002
+**S70 / RUNNING -> S80 / ANALYZING**.
+
+D185 is transition-only. It performs no controller rerun, batch regeneration,
+Code/Fly change, locked quality metric, bootstrap, continuation, dominance or
+winner analysis.
+
+After D185 is committed/pushed, S80 may analyze only the sealed Protocol V2
+evidence pinned by D181/D183/D184. Frozen condition A remains Code9/Fly1 and
+condition B remains NOT_MATCHED. The V1 section 5 inference contract retained by
+V2, including the fixed 10,000-draw addressed bootstrap, nearest-rank intervals,
+family guard and continuation rules, remains binding. V2 resource validity uses
+the 600-second child CPU hard ceiling and 64 MiB RSS hard ceiling; unqualified CPU
+timing prohibits a CPU-speed advantage claim but is not by itself invalid.
+
+No rerun/regeneration, retuning/reselection/rematching, B promotion, post-hoc
+metric/threshold change or S90 decision is authorized here.
+
+Evidence:
+- `experiments/LAB-002-social-news-radar/manifests/d185-owner-accept-d184-open-s80/checkpoint.json`
+- `journal/2026-10-15-d185-owner-accept-d184-open-s80.md`.

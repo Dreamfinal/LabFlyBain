@@ -106,20 +106,19 @@ activity than an expensive LLM/editor can inspect continuously.
 
 D-107 establishes the desired PRODUCT: a cheap Code/Fly attention/navigation
 controller for real social browsing, with LLM reasoning only after ROUTE.
-**Current first experiment: D-184 S70 / RUNNING — S70 EXIT ACCEPTED, OWNER S80 TRANSITION PENDING.**
-D184 independently reviews exact committed D183 checkpoint `fe55385` from a
-fresh clean worktree without importing the D183 verifier or V2 adapter.
+**Current first experiment: D-185 S80 / ANALYZING — owner transition OPEN, analysis not yet run.**
+D184 independently accepted the Protocol V2 S70 exit gate. The owner then
+explicitly replied `โอเคงั้นต่อ s80 เลย`, accepting D184 and authorizing
+**S70 / RUNNING -> S80 / ANALYZING**.
 
-Using stdlib plus the frozen S20 generator only, it recomputes both V2
-commitments/PRNG masters, regenerates all 448 episodes per batch, reconstructs
-presentation order and serializes visible/truth bytes. All pre-sealed D180 hashes
-match exactly with `errors=[]`; A/B seeds, salts and masters are distinct.
+D185 is transition-only: no controller rerun, batch regeneration, locked quality
+metric, bootstrap, continuation, dominance or winner analysis occurs in the
+transition checkpoint. Condition A remains Code9/Fly1; condition B remains
+NOT_MATCHED.
 
-D182->D183 has no `src/scripts/tests/data` diff; no controller rerun, locked
-quality metric or S80 inference occurs. Historical V1 evidence remains unchanged.
-
-**D184 independently ACCEPTS the S70 exit gate.** S80 remains closed until a
-separate owner S70 -> S80 / ANALYZING decision.
+After D185 is committed/pushed, S80 analyzes only the already sealed V2
+inputs/results using the predeclared inference contract; no retuning, rematching,
+new metric or post-hoc threshold is allowed.
 
 North Star:
 
@@ -430,7 +429,7 @@ Create repository/lab shell.
 ### S10 — LAB_READY
 Design the experiment before implementation.
 
-**LAB-002 status: ACTIVE.** Protocol is unfrozen.
+**LAB-002 status: COMPLETE.** Protocol V1 was frozen at D125; Protocol V2 is the active recovered protocol.
 
 Before S10 exit, freeze:
 - selected $0 reproducible social/community source surface;
@@ -480,13 +479,13 @@ is ready.
 Run the frozen locked chronological social replay/collection evaluation exactly
 under the frozen protocol.
 
-**LAB-002 status: COMPLETE — D184 independently accepted Protocol V2 S70 execution/reveal/reproducibility; owner S80 transition pending.**
+**LAB-002 status: COMPLETE — D184 independently accepted Protocol V2 S70 execution/reveal/reproducibility; D185 owner transition fulfilled.**
 
 ### S80 — ANALYZING
 Calculate the predeclared Story Recall, LLM Workload/Token Reduction,
 Time-to-Route, waste, clustering and resource results. No retuning.
 
-**LAB-002 status: NOT STARTED.**
+**LAB-002 status: ACTIVE — D185 owner-opened S80; sealed Protocol V2 inference is the exact next work.**
 
 ### S90 — DECISION
 Choose newsroom pilot, new-version redesign, or stop from the frozen evidence.
@@ -510,32 +509,27 @@ Canonical repository:
 - Local: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 
 Current state:
-- **LAB-002 Social News Radar / S10 — LAB_READY / protocol unfrozen**;
-- North Star: **minimize downstream LLM workload while preserving story recall**;
-- experimental source access/reproduction must cost **$0**;
-- primary decision surface: **Story Recall vs LLM Workload**;
-- planned radar contestants: strong Code, Fly, and an optional deterministic
-  Code+Fly hybrid frozen before locked evaluation;
-- Route-All → LLM is the workload/cost reference, not a radar contestant;
-- no source, clustering method, signal schema, reference taxonomy, threshold or
-  numeric win gate is frozen yet;
-- A5 is archived at S99 by D-093 and must not be retuned;
-- A5's useful carry-forward evidence is that PN24 shows habituation/recovery,
-  while transient request burden can matter even when stable false requests are 0;
-- D-063–D-069 angle-generation work and older market-loom protocols remain
-  historical/reusable background, not active execution paths.
+- **LAB-002 Social News Radar / S80 — ANALYZING / Protocol V2 active**;
+- D184 independently accepted the completed S70 V2 locked execution/reveal gate;
+- D185 owner-authorized the S70 -> S80 transition;
+- frozen locked comparison is condition A Code9 vs Fly1;
+- condition B is frozen NOT_MATCHED and cannot be rematched from locked outcomes;
+- S80 must use only the D181/D183/D184 sealed evidence and the predeclared
+  inference/continuation rules;
+- controller reruns, batch regeneration, retuning, reselection, rematching and
+  post-hoc metrics/thresholds are prohibited;
+- A5 remains archived at S99 and historical V1 remains immutable.
 
 Read in this order:
 1. `current_state.md`
-2. `experiments/LAB-002-social-news-radar/S10_PLAN_V0.md`
-3. `journal/2026-10-06-d093-archive-a5-open-lab002-social-news-radar.md`
-4. `experiments/LAB-002-social-news-radar/manifests/d093-s10-open/checkpoint.json`
-5. `ROADMAP.md`, `STATE_MACHINE.md`, `LAB_CHARTER.md`, `DECISIONS.md`
-6. D-092 A5 result only when historical mechanism evidence is needed.
+2. D185 owner-transition journal/checkpoint
+3. D184 S70 exit review
+4. D181 analysis-input/run seals and D183 reveal
+5. Protocol V2 freeze/correction plus V1 section 5 inference contract
+6. `ROADMAP.md`, `STATE_MACHINE.md`, `LAB_CHARTER.md`, `DECISIONS.md`
 
-Exact next work is bounded fresh-2026 social-source feasibility plus cheap
-topic/cluster and signal-schema design in S10. Do not start S20 or benchmark work
-before LAB-002 Protocol V1 is explicitly frozen.
+Exact next work is the reproducible S80 locked analysis checkpoint, followed by a
+fresh independent analysis review before any S90 decision.
 
 ## 12. Rules for future sessions
 
