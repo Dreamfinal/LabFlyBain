@@ -1833,3 +1833,33 @@ D169 is a freeze candidate pending fresh independent D170 review. No V2 source,
 secret, commitment, batch or run exists at D169.
 
 Source: D169 report/spec/checkpoint/journal.
+
+
+### D-170 Independent V2 Freeze Review — BLOCKED ON PIN NORMALIZATION (2026-10-15)
+
+D-170 independently reviews the D169 Protocol V2 recovery freeze candidate.
+
+The review accepts:
+- owner V2 authority;
+- exact allowed change set;
+- child CPU hard ceiling 600.0 s;
+- RSS hard ceiling 64 MiB;
+- frozen Code9/Fly1 pair and B=NOT_MATCHED;
+- fresh V2 batch/custody rules;
+- preserved historical V1 INVALID state;
+- no D168->D169 scientific source/data diff;
+- no V2 locked artifact before review.
+
+Activation is blocked because D169 historical tracked-artifact pins used
+checkout/worktree bytes. Git EOL normalization makes those pins representation-
+dependent and non-portable across clean checkouts.
+
+This is an evidence-normalization blocker only. No scientific V2 rule, policy,
+generator, inference rule, custody rule or one-pass rule is rejected.
+
+Exact next: D171 versioned correction to Git-clean committed-blob byte/hash pin
+semantics for all historical tracked artifacts, then fresh independent review.
+
+V2 remains inactive; no V2 source, secret, commitment, batch or run exists.
+
+Source: D170 report/checkpoint/tests/review/journal.

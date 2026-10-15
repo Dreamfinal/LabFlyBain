@@ -19,21 +19,21 @@ result is valid.
 
 ## Active scope after D-093
 
-**Current D-169 amendment (2026-10-15):** LAB-002 remains at
-**S70 / RUNNING** with a frozen Protocol V2 recovery candidate pending fresh
-independent review.
+**Current D-170 amendment (2026-10-15):** LAB-002 remains at
+**S70 / RUNNING**; the V2 scientific recovery rules remain intact, but activation
+is blocked on historical evidence pin representation.
 
-V2 changes only the child process-CPU validity hard ceiling to **600.0 seconds
-per episode** and introduces fresh V2 locked identities/domains/custody. Frozen
-Code9/Fly1, B=NOT_MATCHED, RSS 64 MiB, generator/schema/causal/isolation/quota
-rules, measurement/qualification semantics, inference gates and one-pass/no-
-manual-rerun discipline remain unchanged.
+D170 independently accepted the owner authority/change set/600 s ceiling/frozen
+Code9-Fly1/fresh V2 custody boundaries, but found tracked historical pins must be
+expressed as Git-clean committed blobs rather than checkout bytes because EOL
+normalization is not portable.
 
-Historical V1/D166/D167 remains immutable. V1 batches/secrets are not reused or
-revealed. No V2 implementation, secret, commitment, batch or run exists yet.
+This correction is evidence-only. No V2 scientific rule, policy, generator,
+inference, custody or one-pass rule changes. No V2 implementation or locked
+custody exists.
 
-D170 independent review must accept the V2 freeze before implementation or new
-locked custody. S80 remains closed.
+D171 Git-clean pin correction and fresh independent review are required before
+V2 activation. S80 remains closed.
 
 The sole active canonical experiment is **LAB-002 — Social News Radar**
 at **S70 — RUNNING**. Protocol V1 remains frozen; no scientific

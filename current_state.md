@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1
 state_id: S70
 state: RUNNING
-status: d169_v2_protocol_frozen_pending_independent_review
+status: d170_v2_freeze_blocked_historical_pin_normalization
 last_updated: 2026-10-15
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,9 +13,28 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-**LAB-002 S70 / RUNNING / historical Protocol V1 preserved. D169 freezes a candidate `LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2` recovery rule set before any new locked custody: 600 s child process-CPU validity ceiling, fresh V2 commitments/batches, and otherwise unchanged frozen Code9/Fly1/scientific rules. V2 is not active until fresh independent D170 review accepts the freeze. No V2 source/secret/commitment/batch/run exists yet. A5 remains S99 archived.**
+**LAB-002 S70 / RUNNING / historical Protocol V1 preserved. D170 independently reviewed the D169 Protocol V2 freeze candidate and BLOCKED activation on historical evidence pin normalization only: V2 scientific rules/600s ceiling/change-set were accepted, but tracked historical artifacts must be pinned as Git-clean committed blobs rather than checkout bytes. No V2 source/secret/commitment/batch/run exists. A5 remains S99 archived.**
 
-## Active D169 — Protocol V2 recovery rules frozen; independent review pending (2026-10-15)
+## Active D170 — V2 freeze review BLOCKED on Git-clean pin normalization (2026-10-15)
+
+D170 confirms owner authority, exact allowed change set, `600.0s` CPU validity ceiling, `64 MiB` RSS, Code9/Fly1, B=NOT_MATCHED, fresh V2 batch identities/custody, preserved V1 INVALID history, empty D168->D169 scientific diff and absence of V2 locked artifacts.
+
+Review failed because D169 historical tracked-artifact pins were expressed as checkout/worktree bytes. Git EOL normalization makes that representation non-portable. Initial mismatches appeared for `synthetic-attention-plan-d124.json` and D166 `failure.json`; follow-up confirmed the robust rule is Git-clean blob bytes/hash for all tracked historical pins.
+
+**This is evidence normalization only.** No V2 scientific rule, CPU ceiling, policy, generator, inference, custody or one-pass rule is rejected or changed.
+
+**Boundary:** V2 active=false; source=false; secrets/commitments/batches/run=false; S80 closed.
+
+**Exact next:** D171 versioned correction copies D169 rules unchanged and replaces historical pins with explicit Git-clean committed-blob semantics, then a fresh independent review is required.
+
+D170 evidence:
+- `experiments/LAB-002-social-news-radar/S70_RECOVERY_PROTOCOL_V2_REVIEW_D170.md`
+- `experiments/LAB-002-social-news-radar/manifests/d170-independent-v2-freeze-review/independent-protocol-review.json`
+- `experiments/LAB-002-social-news-radar/manifests/d170-independent-v2-freeze-review/checkpoint.json`
+- `experiments/LAB-002-social-news-radar/manifests/d170-independent-v2-freeze-review/tests.json`
+- `journal/2026-10-15-d170-v2-freeze-review-blocker.md`
+
+## Historical D169 — V2 freeze candidate blocked by D170 pin-normalization review
 
 D169 converts D168 authority into a machine-readable and human-readable V2 freeze candidate. The **only scientific validity change** is the child process-CPU hard ceiling: `0.100s` in historical V1 -> `600.0s` in V2. This is a safety validity ceiling, not a performance target.
 
@@ -27,7 +46,7 @@ V2 requires fresh identities `LAB002-V2-LOCKED-A/B`, fresh independent evaluator
 
 **Boundary:** V2 protocol candidate frozen=true; V2 active=false pending D170; V2 source=false; secrets/commitments/batches/run=false; S80 closed.
 
-**Exact next:** fresh independent D170 review of D169. Only after acceptance may V2 source/isolation adapter implementation begin; no V2 locked custody before that review.
+**Historical exact next, blocked by D170:** independent review found a historical pin-representation blocker. D171 Git-clean pin correction is required before another review.
 
 D169 evidence:
 - `experiments/LAB-002-social-news-radar/S70_RECOVERY_PROTOCOL_V2_D169.md`

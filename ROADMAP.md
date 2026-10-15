@@ -106,21 +106,19 @@ activity than an expensive LLM/editor can inspect continuously.
 
 D-107 establishes the desired PRODUCT: a cheap Code/Fly attention/navigation
 controller for real social browsing, with LLM reasoning only after ROUTE.
-**Current first experiment: D-169 S70 / RUNNING — Protocol V2 recovery rules FROZEN; independent review pending.**
-D169 freezes `LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2` as a minimal amendment
-before any V2 secret or locked data exists. Historical V1/D166/D167 remains
-immutable and D164 stays consumed.
+**Current first experiment: D-170 S70 / RUNNING — V2 freeze BLOCKED on historical pin normalization.**
+Independent D170 review confirms owner authority, exact allowed V2 change set,
+600 s CPU ceiling, 64 MiB RSS, Code9/Fly1, B=NOT_MATCHED, fresh V2 custody and
+preserved V1 INVALID history. D168->D169 has no scientific source/data diff and
+no V2 locked artifact exists.
 
-The sole scientific validity change is child process-CPU hard ceiling
-**600.0 s/episode**. Frozen Code9/Fly1, B=NOT_MATCHED, 64 MiB RSS ceiling,
-generator/schema/causal/isolation/quota rules, measurement/timer qualification,
-inference/continuation gates and one-pass/no-manual-rerun discipline remain
-unchanged. The 10 s per-tick watchdog remains a safety/hang detector only.
+Activation is blocked because D169 historical tracked-artifact pins used checkout
+bytes, which are not stable across Git EOL normalization. This is evidence-only:
+no V2 scientific rule is rejected.
 
-V2 requires fresh identities `LAB002-V2-LOCKED-A/B`, fresh independent secrets,
-V2-specific commitment/PRNG domains and fresh locked batches; V1 A/B/secrets
-are not reused or revealed. D169 creates no V2 implementation/secret/batch/run.
-Exact next is independent D170 freeze review before implementation or custody.
+Exact next is D171 versioned correction to Git-clean committed-blob byte/hash
+semantics for all historical pins, followed by a fresh independent review. V2
+remains inactive and no V2 source/secret/batch/run exists.
 
 North Star:
 
@@ -481,7 +479,7 @@ is ready.
 Run the frozen locked chronological social replay/collection evaluation exactly
 under the frozen protocol.
 
-**LAB-002 status: ACTIVE / V2-FREEZE-REVIEW — D169 minimal Protocol V2 recovery rules frozen; independent D170 review required before implementation or new locked custody.**
+**LAB-002 status: ACTIVE / V2-PIN-CORRECTION — D170 blocked V2 activation on historical Git pin normalization only; D171 correction + fresh review required before implementation/custody.**
 
 ### S80 — ANALYZING
 Calculate the predeclared Story Recall, LLM Workload/Token Reduction,

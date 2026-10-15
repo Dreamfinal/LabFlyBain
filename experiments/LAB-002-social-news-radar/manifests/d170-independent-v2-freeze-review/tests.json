@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-170",
+  "independent_review": "FAIL_REVIEW",
+  "errors": [
+    "historical pin representation mismatch"
+  ],
+  "owner_authority_valid": true,
+  "allowed_change_set_exact": true,
+  "v2_cpu_hard_ceiling_seconds": 600,
+  "fresh_v2_batch_ids": [
+    "LAB002-V2-LOCKED-A",
+    "LAB002-V2-LOCKED-B"
+  ],
+  "d168_to_d169_scientific_diff": "",
+  "v2_locked_artifacts_before_review": [],
+  "blocker_type": "EVIDENCE_PIN_NORMALIZATION_ONLY",
+  "scientific_rules_rejected": false
+}

@@ -3440,3 +3440,26 @@ Evidence:
 - `experiments/LAB-002-social-news-radar/manifests/d169-protocol-v2-freeze/protocol-v2.json`
 - `experiments/LAB-002-social-news-radar/manifests/d169-protocol-v2-freeze/checkpoint.json`
 - `journal/2026-10-15-d169-protocol-v2-freeze.md`.
+
+
+## D-170 — Block V2 activation on historical pin normalization (2026-10-15)
+
+Independent D170 review accepts the owner authority, V2 600 s CPU ceiling,
+frozen Code9/Fly1 pair, fresh V2 custody, preserved V1 INVALID history and the
+exact allowed scientific change set.
+
+**Decision:** BLOCK V2 activation only because historical tracked-artifact pins
+were expressed as checkout/worktree bytes rather than Git-clean committed blob
+bytes. EOL normalization makes the former non-portable across clean checkouts.
+
+No V2 scientific rule is rejected or changed. No V2 implementation or locked
+custody exists.
+
+Exact next: D171 versioned Git-clean pin correction for all historical tracked
+artifacts, followed by a fresh independent review before V2 activation.
+
+Evidence:
+- `experiments/LAB-002-social-news-radar/S70_RECOVERY_PROTOCOL_V2_REVIEW_D170.md`
+- `experiments/LAB-002-social-news-radar/manifests/d170-independent-v2-freeze-review/checkpoint.json`
+- `experiments/LAB-002-social-news-radar/manifests/d170-independent-v2-freeze-review/independent-protocol-review.json`
+- `journal/2026-10-15-d170-v2-freeze-review-blocker.md`.

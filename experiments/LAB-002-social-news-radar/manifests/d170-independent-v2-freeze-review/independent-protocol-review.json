@@ -1,0 +1,27 @@
+{
+  "allowed_change_set_exact": true,
+  "condition_B": "NOT_MATCHED",
+  "d168_to_d169_src_scripts_tests_data_diff": "",
+  "decision_id": "D-170",
+  "errors": [
+    "PIN_experiments/LAB-002-social-news-radar/synthetic-attention-plan-d124.json",
+    "PIN_experiments/LAB-002-social-news-radar/manifests/d166-s70-locked-execution-invalid/failure.json"
+  ],
+  "fresh_v2_batch_ids": [
+    "LAB002-V2-LOCKED-A",
+    "LAB002-V2-LOCKED-B"
+  ],
+  "frozen_pair": {
+    "code_index": 9,
+    "fly_index": 1
+  },
+  "historical_v1_invalid_preserved": true,
+  "owner_authority_valid": true,
+  "pre_review_v2_locked_artifacts": [],
+  "reviewed_commit": "333273c",
+  "schema_version": 1,
+  "v2_cpu_hard_ceiling_seconds": 600,
+  "v2_protocol_id": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2",
+  "v2_rss_hard_ceiling_bytes": 67108864,
+  "verdict": "FAIL_REVIEW"
+}

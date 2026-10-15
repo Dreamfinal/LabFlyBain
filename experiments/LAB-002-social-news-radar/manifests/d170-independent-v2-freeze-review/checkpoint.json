@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-170",
+  "date": "2026-10-15",
+  "reviewed_commit": "333273c",
+  "state": "S70 / RUNNING",
+  "protocol_candidate": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2",
+  "verdict": "BLOCKED_HISTORICAL_PIN_NORMALIZATION",
+  "scientific_rules_rejected": false,
+  "allowed_change_set_exact": true,
+  "cpu_hard_ceiling_seconds": 600,
+  "rss_hard_ceiling_bytes": 67108864,
+  "frozen_pair": {
+    "code_index": 9,
+    "fly_index": 1
+  },
+  "condition_B": "NOT_MATCHED",
+  "initial_review_errors": [
+    "PIN_experiments/LAB-002-social-news-radar/synthetic-attention-plan-d124.json",
+    "PIN_experiments/LAB-002-social-news-radar/manifests/d166-s70-locked-execution-invalid/failure.json"
+  ],
+  "root_cause": "D169 historical tracked-artifact pins were expressed as checkout/worktree bytes instead of Git-clean committed blob bytes; EOL normalization makes such pins non-portable.",
+  "correction_scope": "Historical evidence pin representation only; no scientific V2 rule change.",
+  "v2_active": false,
+  "v2_source_implemented": false,
+  "v2_secrets_generated": false,
+  "v2_locked_data_generated": false,
+  "next_action": "D171 versioned Git-clean pin correction, then fresh independent review."
+}
