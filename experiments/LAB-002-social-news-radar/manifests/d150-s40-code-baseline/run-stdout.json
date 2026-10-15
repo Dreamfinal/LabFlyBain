@@ -1,0 +1,17 @@
+{
+  "frontier": [
+    9,
+    10,
+    17
+  ],
+  "selection_sha256": "428eaee64b45aafa9dd936e9fff38d82043ffe666bf4e2531fa6be327c05608e",
+  "winner_index": 17,
+  "winner_objective": 0.8505227225167411,
+  "winner_tuple": {
+    "alpha": 250,
+    "kappa": 64,
+    "lambda_milli": 750,
+    "repeat_weight": 16,
+    "theta": 2048
+  }
+}

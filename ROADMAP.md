@@ -106,21 +106,23 @@ activity than an expensive LLM/editor can inspect continuously.
 
 D-107 establishes the desired PRODUCT: a cheap Code/Fly attention/navigation
 controller for real social browsing, with LLM reasoning only after ROUTE.
-**Current first experiment: D-149 S40 / BASELINES_READY — replacement Code-32 one-pass plan FROZEN; D150 ready.**
-D148 closed D147's CPU implementation blocker without changing frozen Code-32
-semantics or the 100 ms hard ceiling. D149 now pins correction commit `2571b31`,
-current source/test/runner blobs, inherited S20 blobs, all five corrected DEV
-artifacts, CPython 3.14.4, AppContainer isolation and the unchanged hard limits.
+**Current first experiment: D-150 S40 / BASELINES_READY — Code-32 BASELINE FROZEN; S40 EXIT CANDIDATE.**
+The single D149-authorized official sweep completed all 32 configs x 448 DEV
+episodes = 14,336 fresh AppContainer children without hard-ceiling failure.
+The frozen winner is config 17 `(250,64,750,16,2048)` with exact objective
+`390179/458752`, macro recall `6/7`, and route fraction `1417/114688`. Config 19
+ties the exact objective; the frozen lower-index rule selects 17.
 
-The D150 attempt is predeclared as exactly 32 configs x 448 DEVELOPMENT episodes
-= 14,336 fresh children, one pass only, with no manual rerun for selection.
-Grid/order, exact objective, lower-index tie rule and Code Pareto rule remain
-frozen. The plan passes `verify_plan()` and the D150 result path was absent before
-freeze. No Code outcome, winner or Pareto frontier has been observed in D149.
+The frozen Code DEV Pareto frontier is `[9,10,17]`. A stdlib-only independent
+artifact audit recomputes tuple order, exact objectives, winner/tie, frontier,
+action-hash aggregates, selection hash, hard resource gates, post-run DEV pins
+and run-log sequence with zero errors. Result SHA-256 is
+`5cfd2d4d0f52e122c9351684f9f634d43ee7359d0f3337214b6e46657f270bb3`.
 
-D143 and D146 remain consumed and must not be rerun. Exact next is commit/push
-D149, then execute exactly one D150 official DEV sweep. Fly, locked data and
-benchmark remain closed.
+Hard resource ceilings pass (max CPU 0.09375 s; max RSS 11,067,392 bytes), but
+CPU timer qualification is insufficient for comparative speed claims; S60
+retains that duty. No Fly or locked data was used. Exact next is fresh independent
+S40 exit review; S50 remains closed.
 
 North Star:
 

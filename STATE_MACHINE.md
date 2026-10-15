@@ -1065,3 +1065,43 @@ do not rerun D149; on success freeze winner/frontier and stop for independent
 S40 exit review. Fly, locked data and benchmark remain closed.
 
 Source: D149 report, journal, checkpoint and run plan.
+
+
+### D-150 Official S40 Code-32 DEVELOPMENT Baseline — EXIT CANDIDATE (2026-10-15)
+
+The single D149-authorized official Code-32 DEVELOPMENT sweep completed exactly
+32 configurations x 448 episodes = 14,336 fresh AppContainer child runs in one
+pass, with no manual selection rerun.
+
+Frozen Code winner is config 17:
+`(alpha=250, kappa=64, lambda_milli=750, repeat_weight=16, theta=2048)`.
+Its exact DEVELOPMENT objective is `390179/458752`, macro recall is `6/7`,
+and route fraction is `1417/114688`. Config 19 has the same exact objective;
+the frozen lower-index tie rule selects config 17.
+
+The frozen Code DEVELOPMENT Pareto frontier is `[9,10,17]`.
+
+A stdlib-only D150 verifier independently recomputes tuple order, all per-config
+action-hash aggregates, metric conservation, exact objectives, winner/tie,
+Pareto frontier, deterministic selection hash, hard resource gates, post-run
+DEVELOPMENT pins and the 0..31 run-log sequence. Audit verdict is PASS with zero
+errors. Result artifact SHA-256 is
+`5cfd2d4d0f52e122c9351684f9f634d43ee7359d0f3337214b6e46657f270bb3`;
+deterministic selection SHA-256 is
+`428eaee64b45aafa9dd936e9fff38d82043ffe666bf4e2531fa6be327c05608e`.
+
+Across all children, max process CPU is 0.09375 s <= the frozen 0.10000 s hard
+ceiling and max peak RSS is 11,067,392 bytes <= 64 MiB. One-core and
+input/consumed hash invariants pass. Comparative CPU timing is not qualified
+(`cpu_qualified_episodes=0`), so D150 makes no speed/resource advantage claim;
+S60 retains measurement-validity duties.
+
+No Fly evaluation, locked LAB-002 data, benchmark or S50 transition occurred.
+Canonical DEVELOPMENT bytes remain unchanged.
+
+**D150 verdict: S40 EXIT CANDIDATE.** State remains
+**S40 / BASELINES_READY**. Exact next is a fresh independent S40 exit review.
+Only after that review accepts the gate may the owner separately authorize
+S40 -> S50 / FLY_READY.
+
+Source: D150 report, journal and manifest evidence.

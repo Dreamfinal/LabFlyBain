@@ -19,19 +19,22 @@ result is valid.
 
 ## Active scope after D-093
 
-**Current D-149 amendment (2026-10-15):** LAB-002 remains at
-**S40 / BASELINES_READY**. After D148 validated the semantics-preserving CPU
-correction, D149 freezes a new one-pass Code-32 DEVELOPMENT run plan.
+**Current D-150 amendment (2026-10-15):** LAB-002 remains at
+**S40 / BASELINES_READY** and now has a frozen Code-32 DEVELOPMENT baseline.
 
-The plan pins correction commit `2571b31`, exact source/data/runtime/isolation
-inputs, the immutable 100 ms/64 MiB hard ceilings, all 32 lexicographic tuples,
-the frozen DEV objective/lower-index tie rule and Code Pareto rule. It declares
-exactly 14,336 fresh child runs and forbids manual selection reruns. `verify_plan()`
-passes and the D150 result path was absent before freeze.
+The single D149-authorized one-pass sweep completed all 14,336 fresh AppContainer
+children. Frozen Code winner is config 17 `(250,64,750,16,2048)`; exact DEV
+objective is `390179/458752`, macro recall `6/7`, route fraction `1417/114688`.
+Config 19 ties the objective and loses by the frozen lower-index rule. Frozen
+Code Pareto frontier is `[9,10,17]`.
 
-No Code outcome/winner/frontier has yet been observed. D143/D146 remain consumed.
-Exactly one D150 official DEV attempt is now the next action after D149 is
-committed/pushed. Fly/locked data/benchmark remain closed.
+Independent artifact audit passes with zero errors; hard CPU/RSS ceilings pass
+(max CPU 0.09375 s, max RSS 11,067,392 bytes). CPU timing is not qualified for
+comparative speed claims, so S60 retains resource-comparison validity duties.
+No Fly/locked data/benchmark occurred.
+
+D150 is **S40 EXIT CANDIDATE only**. Fresh independent S40 exit review and a
+separate owner decision are required before S40 -> S50 / FLY_READY.
 
 The sole active canonical experiment is **LAB-002 — Social News Radar**
 at **S40 — BASELINES_READY**. Protocol V1 remains frozen; no scientific

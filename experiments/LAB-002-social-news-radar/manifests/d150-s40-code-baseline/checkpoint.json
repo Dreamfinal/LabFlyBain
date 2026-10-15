@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-150",
+  "date": "2026-10-15",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "phase": "S40 / BASELINES_READY",
+  "status": "S40_EXIT_CANDIDATE_CODE_BASELINE_FROZEN",
+  "run_plan": "D-149",
+  "run_plan_commit": "a285a5c168baa3839dd7e72b233e18c89c495e0d",
+  "implementation_commit": "2571b31b7410a30cce10964929d7d9b663933f99",
+  "result_artifact": {
+    "path": "experiments/LAB-002-social-news-radar/manifests/d150-s40-code-baseline/code32-dev-result.json",
+    "bytes": 1189662,
+    "sha256": "5cfd2d4d0f52e122c9351684f9f634d43ee7359d0f3337214b6e46657f270bb3",
+    "deterministic_selection_sha256": "428eaee64b45aafa9dd936e9fff38d82043ffe666bf4e2531fa6be327c05608e"
+  },
+  "official_run": {
+    "configurations": 32,
+    "episodes_per_configuration": 448,
+    "fresh_child_runs": 14336,
+    "completed": true,
+    "rerun_for_selection_allowed": false
+  },
+  "frozen_winner": {
+    "index": 17,
+    "tuple": {
+      "alpha": 250,
+      "kappa": 64,
+      "lambda_milli": 750,
+      "repeat_weight": 16,
+      "theta": 2048
+    },
+    "objective_exact": [
+      390179,
+      458752
+    ],
+    "objective": 0.8505227225167411,
+    "macro_recall_exact": [
+      6,
+      7
+    ],
+    "route_fraction_exact": [
+      1417,
+      114688
+    ],
+    "objective_tie_indices": [
+      17,
+      19
+    ],
+    "tie_rule": "lower index => 17"
+  },
+  "frozen_code_pareto_frontier": [
+    9,
+    10,
+    17
+  ],
+  "independent_audit": {
+    "verdict": "PASS",
+    "errors": [],
+    "verifier": "experiments/LAB-002-social-news-radar/manifests/d150-s40-code-baseline/verify_result.py",
+    "evidence": "experiments/LAB-002-social-news-radar/manifests/d150-s40-code-baseline/result-audit.json"
+  },
+  "resource_gates": {
+    "max_process_cpu_seconds": 0.09375,
+    "cpu_hard_ceiling_seconds": 0.1,
+    "max_peak_rss_bytes": 11067392,
+    "rss_hard_ceiling_bytes": 67108864,
+    "hard_ceiling_pass": true,
+    "comparative_cpu_timing_qualified": false,
+    "note": "No comparative CPU/speed claim; S60 retains measurement-validity duties."
+  },
+  "development_data_changed": false,
+  "fly_evaluated": false,
+  "locked_data_generated_or_inspected": false,
+  "benchmark_run": false,
+  "s50_open": false,
+  "verdict": "S40_EXIT_CANDIDATE_PENDING_FRESH_INDEPENDENT_REVIEW",
+  "next_action": "Perform fresh independent S40 exit review of D150 evidence. If accepted, request a separate owner decision before S40->S50 / FLY_READY."
+}

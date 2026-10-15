@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1
 state_id: S40
 state: BASELINES_READY
-status: d149_s40_code_prerun_frozen_ready_for_d150
+status: d150_s40_exit_candidate_code_baseline_frozen
 last_updated: 2026-10-15
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,9 +13,33 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-**LAB-002 S40 / BASELINES_READY / Protocol V1 FROZEN. D149 freezes a new one-pass Code-32 DEVELOPMENT selection plan after D148's validated CPU correction. The plan is verified, D150 output is absent, and no new outcome has been observed. Exactly one D150 official sweep is now authorized after D149 is committed/pushed. Fly and locked data remain closed. A5 remains S99 archived.**
+**LAB-002 S40 / BASELINES_READY / Protocol V1 FROZEN. D150 completed the single D149-authorized Code-32 DEVELOPMENT sweep, froze winner config 17 and Code Pareto frontier [9,10,17], and independently audited the stored result with zero errors. S40 is now EXIT CANDIDATE pending fresh independent review. Fly and locked data remain closed. A5 remains S99 archived.**
 
-## Active D149 — Replacement Code-32 one-pass plan frozen; D150 ready (2026-10-15)
+## Active D150 — Code-32 baseline frozen; S40 EXIT CANDIDATE (2026-10-15)
+
+The single official D150 run completed all **32 configs x 448 DEVELOPMENT episodes = 14,336 fresh AppContainer children** under committed D149 plan `a285a5c`. No manual selection rerun occurred.
+
+Frozen Code winner is **config 17**: `(alpha=250, kappa=64, lambda_milli=750, repeat_weight=16, theta=2048)`. Exact DEV objective is `390179/458752` (`0.8505227225167411`), macro recall `6/7`, route fraction `1417/114688`. Config 19 ties the exact objective; the frozen lower-index rule selects 17. Frozen Code Pareto frontier is **[9,10,17]**.
+
+A stdlib-only result verifier independently recomputes all 32 tuple identities/order, 448 action hashes/config and combined digests, metric conservation, exact objectives, winner/tie handling, full Pareto frontier, deterministic selection SHA, resource hard gates, post-run DEVELOPMENT pins and run-log sequence. Audit verdict: **PASS, errors=[]**. Result SHA-256 is `5cfd2d4d0f52e122c9351684f9f634d43ee7359d0f3337214b6e46657f270bb3`; deterministic selection SHA-256 is `428eaee64b45aafa9dd936e9fff38d82043ffe666bf4e2531fa6be327c05608e`.
+
+Resource hard gates pass across all children: max process CPU `0.09375 s <= 0.10000 s`, max RSS `11,067,392 <= 67,108,864` bytes, one-core and input/consumed hash invariants pass. CPU timer qualification is insufficient for comparative speed claims (`cpu_qualified_episodes=0`); S60 retains comparative resource measurement-validity duties.
+
+No Fly evaluation, locked LAB-002 data, benchmark or S50 transition occurred. Canonical DEVELOPMENT bytes remain unchanged.
+
+**Verdict: S40 EXIT CANDIDATE.**
+
+**Exact next:** fresh independent S40 exit review of D150 evidence. If accepted, request a separate owner decision before S40 -> S50 / FLY_READY. Do not begin Fly work automatically.
+
+D150 evidence:
+- `experiments/LAB-002-social-news-radar/S40_CODE_BASELINE_D150.md`
+- `experiments/LAB-002-social-news-radar/manifests/d150-s40-code-baseline/code32-dev-result.json`
+- `experiments/LAB-002-social-news-radar/manifests/d150-s40-code-baseline/result-audit.json`
+- `experiments/LAB-002-social-news-radar/manifests/d150-s40-code-baseline/checkpoint.json`
+- `experiments/LAB-002-social-news-radar/manifests/d150-s40-code-baseline/tests.json`
+- `journal/2026-10-15-d150-s40-code-baseline.md`
+
+## Historical D149 — Replacement Code-32 one-pass plan frozen; fulfilled by D150 (2026-10-15)
 
 D149 replaces consumed plans D143 and D146 and references D148 correction commit `2571b31b7410a30cce10964929d7d9b663933f99`. It pins the corrected S40 source/test/runner blobs, inherited S20 source blobs, all five corrected DEVELOPMENT artifact hashes, CPython 3.14.4, two AppContainer lanes, delimiter-safe `S`/`R00`..`R15` framing, one-core affinity, and the immutable 100 ms CPU / 64 MiB RSS ceilings.
 
@@ -23,7 +47,7 @@ The official D150 attempt is predeclared as exactly **32 configurations x 448 DE
 
 The D149 plan passes `verify_plan()` against current Git/source/data pins and the predeclared D150 result path is absent. No Code-32 selection result, winner or Pareto frontier has been observed in D149.
 
-**Exact next:** commit/push D149, then execute exactly one D150 official Code-32 DEVELOPMENT sweep to the predeclared D150 output. On any failure preserve evidence and do not rerun D149. If it completes, freeze winner/frontier and stop for fresh independent S40 exit review. Fly and locked data remain closed.
+**Historical exact next, fulfilled by D150:** the single D149-authorized D150 sweep completed, froze Code winner/frontier, and produced audited S40 EXIT CANDIDATE evidence. Fresh independent S40 exit review is now required.
 
 D149 evidence:
 - `experiments/LAB-002-social-news-radar/S40_CODE_PRERUN_D149.md`

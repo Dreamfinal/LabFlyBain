@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-150",
+  "phase": "S40 / BASELINES_READY",
+  "official_run": {
+    "plan": "D-149",
+    "execution_commit": "a285a5c168baa3839dd7e72b233e18c89c495e0d",
+    "implementation_commit": "2571b31b7410a30cce10964929d7d9b663933f99",
+    "configurations": 32,
+    "episodes_per_configuration": 448,
+    "fresh_child_runs": 14336,
+    "one_pass_only": true,
+    "result": "PASS"
+  },
+  "independent_result_audit": {
+    "evidence": "experiments/LAB-002-social-news-radar/manifests/d150-s40-code-baseline/result-audit.json",
+    "verdict": "PASS",
+    "errors": 0,
+    "recomputed_winner_index": 17,
+    "objective_tie_indices": [
+      17,
+      19
+    ],
+    "recomputed_frontier": [
+      9,
+      10,
+      17
+    ],
+    "selection_sha256": "428eaee64b45aafa9dd936e9fff38d82043ffe666bf4e2531fa6be327c05608e"
+  },
+  "frozen_code": {
+    "winner_index": 17,
+    "winner_tuple": {
+      "alpha": 250,
+      "kappa": 64,
+      "lambda_milli": 750,
+      "repeat_weight": 16,
+      "theta": 2048
+    },
+    "objective_exact": [
+      390179,
+      458752
+    ],
+    "macro_recall_exact": [
+      6,
+      7
+    ],
+    "route_fraction_exact": [
+      1417,
+      114688
+    ],
+    "frontier": [
+      9,
+      10,
+      17
+    ]
+  },
+  "resource_gates": {
+    "max_process_cpu_seconds": 0.09375,
+    "cpu_hard_ceiling_seconds": 0.1,
+    "max_peak_rss_bytes": 11067392,
+    "rss_hard_ceiling_bytes": 67108864,
+    "all_one_core": true,
+    "all_input_consumed_hash_match": true,
+    "cpu_comparative_timing_qualified": false,
+    "cpu_qualified_episodes_total": 0
+  },
+  "custody": {
+    "fly_evaluated": false,
+    "locked_data_generated_or_inspected": false,
+    "post_run_development_pins": "PASS",
+    "tracked_worktree_clean_during_audit": true
+  },
+  "overall": "S40 EXIT CANDIDATE"
+}
