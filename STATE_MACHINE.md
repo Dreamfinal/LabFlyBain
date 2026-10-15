@@ -1226,3 +1226,41 @@ inputs and all selection/comparator rules. Only after that plan is committed/
 pushed may the official Fly DEV grid begin.
 
 Source: D153 report, journal and manifest evidence.
+
+
+### D-154 S50 Fly-inspired-32 Pre-Run Freeze (2026-10-15)
+
+D-154 freezes the first official one-pass Fly-inspired-32 DEVELOPMENT selection
+plan after D153 validated the frozen Fly implementation/conformance path.
+
+The plan references implementation commit `4d3c217` and D153 evidence commit
+`a43ca74`. It pins Fly source/test/runner blobs, inherited immutable S40/S20
+dependencies, all five corrected DEVELOPMENT artifact hashes, CPython 3.14.4,
+two-lane AppContainer isolation, delimiter-safe S/R00..R15 framing, one-core
+affinity, and the unchanged 0.100000 s CPU / 64 MiB RSS hard ceilings.
+
+The official D155 attempt is predeclared as exactly 32 Fly configurations x 448
+DEVELOPMENT episodes = 14,336 fresh children, one pass only, with no manual
+rerun for selection. Fly equations/grid/order, exact DEV objective and
+lower-index tie rule are unchanged.
+
+Frozen D150 Code result is immutable: winner 17, Code frontier [9,10,17],
+result SHA-256
+`5cfd2d4d0f52e122c9351684f9f634d43ee7359d0f3337214b6e46657f270bb3`.
+D154 also pins the complete 32-point Code weak-dominance veto and Protocol V1
+A/B comparator matching/tie rules that must be frozen from D155 DEV outcomes.
+
+D153 prerequisite evidence passes S50 10/10, S40 12/12, D124 22/22, S20 15/15,
+S30 6/6, D150 verifier, 32,768-tick exact Fly equivalence, 128-child clean
+resource probe and S50 smoke.
+
+The D154 plan passes `verify_plan()` against current source/data/Code pins and
+the new D155 result path was absent before freeze. No Fly DEV winner or
+comparator disposition is observed in D154.
+
+State remains **S50 / FLY_READY**. Exact next is commit/push D154, then execute
+exactly one D155 official Fly-inspired-32 DEVELOPMENT sweep. On failure preserve
+evidence and do not rerun D154; on success freeze Fly winner and DEV A/B
+comparator dispositions, then stop for independent S50 exit review.
+
+Source: D154 report, journal, checkpoint and run plan.

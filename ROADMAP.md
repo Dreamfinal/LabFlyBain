@@ -106,24 +106,22 @@ activity than an expensive LLM/editor can inspect continuously.
 
 D-107 establishes the desired PRODUCT: a cheap Code/Fly attention/navigation
 controller for real social browsing, with LLM reasoning only after ROUTE.
-**Current first experiment: D-153 S50 / FLY_READY — Fly-inspired-32 implementation VALIDATED; pre-run plan required.**
-D153 implements the frozen Fly h/z/age equations in new S50-only source while
-leaving frozen Code config 17/frontier `[9,10,17]` immutable.
+**Current first experiment: D-154 S50 / FLY_READY — Fly-inspired-32 one-pass plan FROZEN; D155 ready.**
+D153 validated the frozen Fly implementation and clean AppContainer headroom.
+D154 now pins implementation commit `4d3c217`, D153 evidence, immutable D150 Code
+result/frontier, DEV bytes, CPython 3.14.4, isolation and hard resource limits.
 
-Independent reference ↔ optimized child equivalence passes all 32 configs across
-32,768 synthetic ticks with exact action and full h/z/age state equality. A fresh
-clean-worktree AppContainer stress probe covers 128 children across all configs
-and both lanes with max CPU 0.0625 s, max RSS 11,014,144 bytes, one-core affinity
-and input/consumed hash identity. Fresh S50 smoke also passes.
+The D155 attempt is predeclared as exactly 32 Fly configs x 448 DEVELOPMENT
+episodes = 14,336 fresh children, one pass only, no manual selection rerun.
+Fly equations/grid/objective/lower-index tie remain frozen. The complete all-32
+Code weak-dominance veto and A/B comparator matching/tie rules are also pinned;
+Code config 17/frontier `[9,10,17]` cannot be recalibrated or rerun.
 
-Inherited gates pass S50 10/10, S40 12/12, D124 22/22, S20 15/15, S30 6/6, and
-the frozen D150 Code verifier remains PASS/errors=[]. D152->D153 changes only new
-Fly/S50 implementation/test/probe files; S40 Code and DEV bytes are unchanged.
+The D154 plan passes `verify_plan()` and the D155 result path was absent before
+freeze. No Fly DEV winner/comparator disposition has been observed.
 
-No official Fly DEV selection outcome exists yet. Exact next is commit/push D153
-evidence, then freeze a precommitted one-pass 32x448 Fly DEVELOPMENT plan before
-observing any Fly winner/comparator result. Locked data, benchmark and S60 remain
-closed.
+Exact next is commit/push D154, then execute exactly one D155 official Fly DEV
+sweep. Locked data, benchmark and S60 remain closed.
 
 North Star:
 

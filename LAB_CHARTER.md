@@ -19,23 +19,20 @@ result is valid.
 
 ## Active scope after D-093
 
-**Current D-153 amendment (2026-10-15):** LAB-002 remains at
-**S50 / FLY_READY** with the frozen Fly-inspired-32 implementation/conformance
-path now validated before any DEV selection run.
+**Current D-154 amendment (2026-10-15):** LAB-002 remains at
+**S50 / FLY_READY** with a verified precommitted one-pass Fly-inspired-32 DEV
+plan ready for D155.
 
-The implementation matches the frozen h/z/age equations across 32 configs and
-32,768 independent synthetic ticks with exact action/full-state equality.
-Clean-worktree AppContainer stress covers 128 children with max CPU 0.0625 s and
-max RSS 11,014,144 bytes; isolation/hash/one-core invariants pass. S50/S40/
-D124/S20/S30 gates and the D150 frozen-Code verifier all pass.
+D154 pins Fly implementation commit `4d3c217`, D153 conformance evidence, all
+source/data/runtime/isolation inputs, the unchanged 100 ms/64 MiB ceilings, all
+32 Fly tuples, objective/tie rules, immutable D150 Code result/frontier and the
+Protocol V1 all-Code dominance plus A/B comparator rules.
 
-Frozen Code is unchanged and immutable. Canonical DEVELOPMENT bytes are unchanged.
-No Fly DEV winner or A/B comparator disposition has been observed yet.
+The official attempt is exactly 14,336 fresh children, one pass only, with no
+manual rerun for selection. `verify_plan()` passes and the D155 result path was
+absent before freeze. No Fly outcome/winner/comparator disposition exists yet.
 
-Exact next is a precommitted one-pass 32x448 Fly DEVELOPMENT plan pinning D153
-source, frozen D150 Code result and DEV/runtime/isolation/objective/comparator
-rules before any Fly selection outcome. Locked data, benchmark and S60 remain
-closed.
+Code remains immutable. Locked data, benchmark and S60 remain closed.
 
 The sole active canonical experiment is **LAB-002 — Social News Radar**
 at **S50 — FLY_READY**. Protocol V1 remains frozen; no scientific

@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-154",
+  "date": "2026-10-15",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "phase": "S50 / FLY_READY",
+  "status": "PRECOMMITTED_ONE_PASS_FLY32_PLAN_READY_FOR_D155",
+  "implementation_commit": "4d3c217",
+  "d153_evidence_commit": "a43ca74",
+  "run_plan": "experiments/LAB-002-social-news-radar/manifests/d154-s50-fly-prerun/run-plan.json",
+  "plan_verified": true,
+  "d155_output_absent_before_freeze": true,
+  "plan": {
+    "configurations": 32,
+    "episodes_per_configuration": 448,
+    "fresh_child_runs": 14336,
+    "one_pass_only": true,
+    "manual_reruns_for_selection_prohibited": true,
+    "output_path": "experiments/LAB-002-social-news-radar/manifests/d155-s50-fly-baseline/fly32-dev-result.json"
+  },
+  "frozen_code": {
+    "result_sha256": "5cfd2d4d0f52e122c9351684f9f634d43ee7359d0f3337214b6e46657f270bb3",
+    "winner_index": 17,
+    "pareto_frontier": [
+      9,
+      10,
+      17
+    ],
+    "immutable": true
+  },
+  "pre_run_evidence": {
+    "s50": "10/10 PASS",
+    "s40": "12/12 PASS",
+    "d124": "22/22 PASS",
+    "s20": "15/15 PASS",
+    "s30": "6/6 PASS",
+    "d150_verifier": "PASS/errors=[]",
+    "exact_equivalence": "32768 ticks PASS",
+    "clean_resource_probe": "128 children PASS; max CPU 0.0625 s; max RSS 11014144 bytes",
+    "clean_smoke": "2 lanes PASS; max CPU 0.046875 s"
+  },
+  "official_fly_dev_run_started": false,
+  "fly_winner_selected": false,
+  "comparator_dispositions_frozen": false,
+  "code_recalibrated_or_rerun": false,
+  "locked_data_used": false,
+  "benchmark_run": false,
+  "s60_open": false,
+  "next_action": "After D154 is committed and pushed, execute exactly one D155 Fly-inspired-32 DEVELOPMENT sweep and freeze Fly winner plus DEV A/B comparator dispositions. On failure preserve evidence and do not rerun D154."
+}

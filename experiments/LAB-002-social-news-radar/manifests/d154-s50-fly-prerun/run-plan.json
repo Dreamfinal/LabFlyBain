@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-154",
+  "phase": "S50 / FLY_READY",
+  "policy": "Fly-inspired-32",
+  "implementation_commit": "4d3c217",
+  "d153_evidence_commit": "a43ca74",
+  "development_evaluations": 32,
+  "episodes_per_configuration": 448,
+  "fresh_child_runs": 14336,
+  "one_pass_only": true,
+  "manual_reruns_for_selection_prohibited": true,
+  "tuple_order": [
+    "eta",
+    "decay_milli",
+    "beta",
+    "novelty_weight",
+    "theta"
+  ],
+  "grid": [
+    [
+      125,
+      250
+    ],
+    [
+      875,
+      937
+    ],
+    [
+      750,
+      875
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1200,
+      2400
+    ]
+  ],
+  "enumeration": "Cartesian product in tuple order; last component changes fastest; indexes 0..31.",
+  "objective": "macro_recall - 0.25*route_fraction - 0.10*min(false_requests_per_1000/1000,1)",
+  "selection_rule": "Maximum exact DEVELOPMENT objective; ties select lower tuple index.",
+  "equations": "Frozen synthetic-generator-spec-d120.md section G Fly-inspired equations; h/z/age state updates on all 16 groups every tick.",
+  "comparator_freeze": {
+    "code_result_immutable": true,
+    "global_veto": "For every Fly tuple, if any of the complete 32 frozen Code points has recall >= Fly recall and route_fraction <= Fly route_fraction, mark that Fly tuple NOT_COMPETITIVE.",
+    "code_frontier_indices": [
+      9,
+      10,
+      17
+    ],
+    "A": {
+      "eligibility": "abs(Code route_fraction - Fly route_fraction) <= 0.005 using only frozen Code frontier",
+      "per_fly_code_selection": "highest Code macro recall; ties smaller route gap, smaller mean route fraction, lower Code index",
+      "global_fly_selection": "maximize Fly-minus-Code macro recall; ties smaller matched-axis gap, smaller mean route fraction, lower Fly index, lower Code index"
+    },
+    "B": {
+      "eligibility": "abs(Code macro_recall - Fly macro_recall) <= 0.02 using only frozen Code frontier",
+      "per_fly_code_selection": "lowest Code route fraction; ties smaller recall gap, smaller mean route fraction, lower Code index",
+      "global_fly_selection": "maximize Code-minus-Fly route fraction; ties smaller matched-axis gap, smaller mean route fraction, lower Fly index, lower Code index"
+    },
+    "dispositions": [
+      "NOT_COMPETITIVE",
+      "NOT_MATCHED",
+      "MATCHED"
+    ]
+  },
+  "implementation_files": [
+    {
+      "path": "src/lab002_fly_s50.py",
+      "bytes": 10795,
+      "sha256": "dbf15afaccabb1ee715ab1cfb5d90dd3635f0feaaf026e7b255cd823a67d41ba",
+      "git_blob_sha1": "a589fe19c6afbf9e5c04457379acb755cdb822fb"
+    },
+    {
+      "path": "scripts/lab002_s50.py",
+      "bytes": 12977,
+      "sha256": "e1b64c8620112ac0c062a1e75e380affb4d87b6ed941a03e9881bc663e1f80c6",
+      "git_blob_sha1": "402cc86cc32659d0ab61b345bcfed8819275c367"
+    },
+    {
+      "path": "tests/synthetic_attention_s50/test_fly_baseline.py",
+      "bytes": 8065,
+      "sha256": "d8d2db4c273b86535515cf40567ef207cc09d0451a944b29095a7482c5e799ef",
+      "git_blob_sha1": "886443571be3391f242fbc79a04672674262abd8"
+    },
+    {
+      "path": "src/lab002_code_s40.py",
+      "bytes": 19291,
+      "sha256": "b2328a404ea6924f1ee41cef0fa2405666635866cfe0296241be1c1348199c14",
+      "git_blob_sha1": "6bd0e73a5a11bb99c277b94573ea83efc478421c"
+    },
+    {
+      "path": "src/lab002_synthetic_isolation.py",
+      "bytes": 38336,
+      "sha256": "079cc1d5e6a8efa9bf14cb73d70ee893fabc8716a729e498009424ffc516a2d7",
+      "git_blob_sha1": "745fbc4b0bf0a5a65a67f5e6054fa02623d7840d"
+    },
+    {
+      "path": "src/lab002_synthetic_s20.py",
+      "bytes": 33233,
+      "sha256": "1b25fca85f9b0fea4945957af95962352a2c38034c39456713dd297334940dc6",
+      "git_blob_sha1": "5548afe31dee1d055f3377d334ed7797e27d6da1"
+    }
+  ],
+  "development_files": [
+    {
+      "path": "data/processed/lab002_s20_dev/contestant/observations.jsonl",
+      "bytes": 24371640,
+      "sha256": "2f71a15d3aa43d2617ee430f9b60f4e413dd439a22240dba280abb079e18ea7d"
+    },
+    {
+      "path": "data/processed/lab002_s20_dev/contestant/manifest.json",
+      "bytes": 59573,
+      "sha256": "2d70d09752e9689ccfe89a197594870b3e3d7ede756d0904732bc9ae664dc481"
+    },
+    {
+      "path": "data/processed/lab002_s20_dev/evaluator/truth-sidecar.jsonl",
+      "bytes": 898894,
+      "sha256": "09faa9a88f798d45b4a61bfc8b970696d6a2b2aa41d574ac3403262a936a1b32"
+    },
+    {
+      "path": "data/processed/lab002_s20_dev/evaluator/manifest.json",
+      "bytes": 975,
+      "sha256": "ead9be979c137362dab508f6e195c2966753000f2094a087b8a9ed903c874626"
+    },
+    {
+      "path": "data/processed/lab002_s20_dev/evaluator/build-report.json",
+      "bytes": 62501,
+      "sha256": "e2cf58a270ef1155cc8aae196d1bc3f971992788dba787afe3173285eaa5adcf"
+    }
+  ],
+  "frozen_code_result": {
+    "path": "experiments/LAB-002-social-news-radar/manifests/d150-s40-code-baseline/code32-dev-result.json",
+    "bytes": 1189662,
+    "sha256": "5cfd2d4d0f52e122c9351684f9f634d43ee7359d0f3337214b6e46657f270bb3",
+    "winner_index": 17,
+    "pareto_frontier_indices": [
+      9,
+      10,
+      17
+    ],
+    "deterministic_selection_sha256": "428eaee64b45aafa9dd936e9fff38d82043ffe666bf4e2531fa6be327c05608e"
+  },
+  "runtime": {
+    "implementation": "CPython",
+    "version": "3.14.4",
+    "executable": "C:\\Users\\Topkisser\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+    "third_party": []
+  },
+  "execution": {
+    "isolation": "Windows AppContainer low-integrity process",
+    "lanes": 2,
+    "lane_identity": "separate AppContainer SID/private storage per lane",
+    "fresh_process_per_policy_configuration_episode": true,
+    "one_core_affinity_per_child": true,
+    "no_capabilities_granted": true,
+    "inherited_handles": [
+      "stdin",
+      "stdout",
+      "stderr"
+    ],
+    "evaluator_truth_or_tape_files_granted": false,
+    "parent_releases_one_current_row_then_waits_for_action": true,
+    "quota_tokens_per_episode": 8,
+    "action_framing": "Inherited immutable S40 ASCII: S or R00..R15; malformed fails closed",
+    "child_cpu_hard_ceiling_seconds": 0.1,
+    "child_peak_rss_hard_ceiling_bytes": 67108864,
+    "supervisor_polling": "busy-poll; changes parent wait only, not child semantics/limits"
+  },
+  "pre_run_conformance": {
+    "s50_unit_tests": "10/10 PASS",
+    "s40_unit_tests": "12/12 PASS",
+    "d124_contract_tests": "22/22 PASS",
+    "s20_tests": "15/15 PASS",
+    "s30_tests": "6/6 PASS",
+    "d150_frozen_code_verifier": "PASS/errors=[]",
+    "d153_exact_equivalence": "32 configs x 4 independent synthetic tapes = 32768 ticks, actions and full h/z/age state PASS",
+    "d153_clean_resource_probe": "128 AppContainer children PASS; max CPU 0.0625 s; max RSS 11014144 bytes",
+    "d153_clean_smoke": "2 lanes PASS; max CPU 0.046875 s; max RSS 10989568 bytes"
+  },
+  "output_path": "experiments/LAB-002-social-news-radar/manifests/d155-s50-fly-baseline/fly32-dev-result.json",
+  "official_run_status": "NOT_STARTED",
+  "official_run_ordinal": 1,
+  "code_recalibration_authorized": false,
+  "locked_data_authorized": false,
+  "benchmark_authorized": false,
+  "s60_authorized": false,
+  "next_action": "After this D154 run plan is committed and pushed, execute exactly one Fly-inspired-32 DEVELOPMENT grid sweep to D155 output; freeze Fly winner and DEV A/B comparator dispositions from that one-pass result. On any failure preserve evidence and do not rerun D154."
+}

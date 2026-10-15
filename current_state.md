@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1
 state_id: S50
 state: FLY_READY
-status: d153_s50_fly_implementation_validated_plan_required
+status: d154_s50_fly_prerun_frozen_ready_for_d155
 last_updated: 2026-10-15
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,9 +13,29 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-**LAB-002 S50 / FLY_READY / Protocol V1 FROZEN. D153 validates the frozen Fly-inspired-32 implementation/conformance path with exact independent state/action equivalence and clean-worktree AppContainer headroom. No official Fly DEV selection has started; a precommitted one-pass plan is required. Frozen Code remains immutable; locked data and S60 remain closed. A5 remains S99 archived.**
+**LAB-002 S50 / FLY_READY / Protocol V1 FROZEN. D154 freezes the first official one-pass Fly-inspired-32 DEVELOPMENT plan after D153 implementation/conformance validation. The plan is verified, D155 output is absent, and no Fly selection outcome has been observed. Exactly one D155 official sweep is authorized after D154 is committed/pushed. Frozen Code remains immutable; locked data and S60 remain closed. A5 remains S99 archived.**
 
-## Active D153 — Fly-inspired-32 implementation/conformance validated; plan required (2026-10-15)
+## Active D154 — Fly-inspired-32 one-pass plan frozen; D155 ready (2026-10-15)
+
+D154 pins Fly implementation commit `4d3c217`, D153 evidence commit `a43ca74`, Fly source/test/runner blobs, inherited immutable S40/S20 dependencies, all five corrected DEVELOPMENT artifacts, CPython 3.14.4, AppContainer isolation and unchanged 100 ms CPU / 64 MiB RSS hard ceilings.
+
+The official D155 attempt is predeclared as exactly **32 Fly configs x 448 DEVELOPMENT episodes = 14,336 fresh child runs**, one pass only, no manual rerun for selection. Frozen Fly grid/equations/objective/lower-index tie rule remain unchanged.
+
+Frozen D150 Code result is pinned and immutable: winner config 17, Code frontier `[9,10,17]`, result SHA `5cfd2d4d...270bb3`, selection SHA `428eaee6...05608e`. After the Fly grid completes, D155 must apply the all-32-Code weak-dominance veto and frozen A/B comparator matching/tie rules before any locked access.
+
+D153 prerequisite evidence is S50 10/10, S40 12/12, D124 22/22, S20 15/15, S30 6/6, D150 verifier PASS, exact 32,768-tick Fly equivalence, 128-child clean resource PASS (max CPU 0.0625 s), and clean two-lane S50 smoke PASS.
+
+The D154 plan passes `verify_plan()` and the predeclared D155 result path is absent. No Fly DEV winner/comparator disposition has been observed.
+
+**Exact next:** commit/push D154, then execute exactly one D155 official Fly-inspired-32 DEVELOPMENT sweep. On failure preserve evidence and do not rerun D154. On success freeze Fly winner and A/B comparator dispositions, then stop for fresh independent S50 exit review before S60.
+
+D154 evidence:
+- `experiments/LAB-002-social-news-radar/S50_FLY_PRERUN_D154.md`
+- `experiments/LAB-002-social-news-radar/manifests/d154-s50-fly-prerun/run-plan.json`
+- `experiments/LAB-002-social-news-radar/manifests/d154-s50-fly-prerun/checkpoint.json`
+- `journal/2026-10-15-d154-s50-fly-prerun.md`
+
+## Historical D153 — Fly-inspired-32 implementation/conformance validated; fulfilled by D154 plan
 
 D153 implements the frozen Fly-inspired-32 `(eta, decay_milli, beta, novelty_weight, theta)` 32-point grid in new S50-only source while leaving frozen S40 Code source/result unchanged. The child updates all 16 groups every tick using the frozen h/z/age equations and the inherited delimiter-safe causal AppContainer runner.
 
@@ -25,7 +45,7 @@ Inherited gates pass: S50 10/10, S40 12/12, D124 22/22, S20 15/15, S30 6/6, and 
 
 Comparator logic implements the frozen all-32-Code dominance veto, immutable Code frontier `[9,10,17]`, A route-gap band/ties, B recall-gap band/ties, and NOT_COMPETITIVE/NOT_MATCHED/MATCHED dispositions. No comparator is frozen yet because official Fly DEV outcomes have not been observed.
 
-**Exact next:** commit/push D153 evidence, then freeze a precommitted one-pass 32x448 Fly DEVELOPMENT run plan pinning implementation commit `4d3c217`, frozen D150 Code result, DEV bytes/runtime/isolation/grid/objective/tie/comparator rules and a new result path. Only after that plan is committed/pushed may the Fly DEV selection run begin.
+**Historical exact next, fulfilled by D154:** D153 evidence is committed/pushed and a verified one-pass Fly DEV plan is frozen. Exactly one D155 official attempt is now the active next action.
 
 D153 evidence:
 - `experiments/LAB-002-social-news-radar/S50_IMPLEMENTATION_D153.md`
