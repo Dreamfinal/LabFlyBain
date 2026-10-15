@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-151",
+  "reviewed_commit": "ec68910",
+  "clean_committed_checkpoint": {
+    "d150_verifier": "PASS",
+    "errors": [],
+    "tracked_worktree_clean": true
+  },
+  "independent_replay": {
+    "implementation_imported": false,
+    "replayed_indices": [
+      9,
+      10,
+      17,
+      19
+    ],
+    "replayed_ticks": 458752,
+    "replay_errors": [],
+    "action_hashes_match": true,
+    "exact_metrics_match": true,
+    "family_scores_match": true,
+    "recomputed_winner_index": 17,
+    "objective_tie_indices": [
+      17,
+      19
+    ],
+    "recomputed_frontier": [
+      9,
+      10,
+      17
+    ],
+    "verdict": "PASS"
+  },
+  "protocol_crosscheck": {
+    "frozen_grid_order_objective_tie_pareto": "PASS",
+    "d149_to_d150_src_scripts_tests_data_diff": "",
+    "fly_evaluated": false,
+    "locked_data_used": false,
+    "errors": [],
+    "verdict": "PASS"
+  },
+  "resource_review": {
+    "max_process_cpu_seconds": 0.09375,
+    "cpu_hard_ceiling_seconds": 0.1,
+    "max_peak_rss_bytes": 11067392,
+    "rss_hard_ceiling_bytes": 67108864,
+    "hard_gates": "PASS",
+    "comparative_cpu_timing_qualified": false
+  },
+  "overall": "ACCEPT_S40_EXIT_GATE"
+}

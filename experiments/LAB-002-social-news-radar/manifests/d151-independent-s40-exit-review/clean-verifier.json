@@ -1,0 +1,31 @@
+{
+  "configurations": 32,
+  "cpu_hard_ceiling_seconds": 0.1,
+  "decision_id": "D-150",
+  "episodes_per_configuration": 448,
+  "errors": [],
+  "execution_commit": "a285a5c168baa3839dd7e72b233e18c89c495e0d",
+  "fly_evaluated": false,
+  "fresh_child_runs": 14336,
+  "implementation_commit": "2571b31b7410a30cce10964929d7d9b663933f99",
+  "locked_data_generated_or_inspected": false,
+  "max_peak_rss_bytes": 11067392,
+  "max_process_cpu_seconds": 0.09375,
+  "objective_tie_indices": [
+    17,
+    19
+  ],
+  "recomputed_frontier": [
+    9,
+    10,
+    17
+  ],
+  "recomputed_selection_sha256": "428eaee64b45aafa9dd936e9fff38d82043ffe666bf4e2531fa6be327c05608e",
+  "recomputed_winner_index": 17,
+  "result_bytes": 1189662,
+  "result_sha256": "5cfd2d4d0f52e122c9351684f9f634d43ee7359d0f3337214b6e46657f270bb3",
+  "rss_hard_ceiling_bytes": 67108864,
+  "schema_version": 1,
+  "tracked_worktree_clean": true,
+  "verdict": "PASS"
+}

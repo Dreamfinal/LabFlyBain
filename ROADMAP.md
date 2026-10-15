@@ -106,23 +106,22 @@ activity than an expensive LLM/editor can inspect continuously.
 
 D-107 establishes the desired PRODUCT: a cheap Code/Fly attention/navigation
 controller for real social browsing, with LLM reasoning only after ROUTE.
-**Current first experiment: D-150 S40 / BASELINES_READY — Code-32 BASELINE FROZEN; S40 EXIT CANDIDATE.**
-The single D149-authorized official sweep completed all 32 configs x 448 DEV
-episodes = 14,336 fresh AppContainer children without hard-ceiling failure.
-The frozen winner is config 17 `(250,64,750,16,2048)` with exact objective
-`390179/458752`, macro recall `6/7`, and route fraction `1417/114688`. Config 19
-ties the exact objective; the frozen lower-index rule selects 17.
+**Current first experiment: D-151 S40 / BASELINES_READY — S40 EXIT ACCEPTED, OWNER TRANSITION PENDING.**
+D150 froze Code winner config 17 and Pareto frontier `[9,10,17]`. D151 then
+reviewed exact committed D150 checkpoint `ec68910` from a fresh clean worktree.
+The committed verifier passes with zero errors and exact result/selection hashes.
 
-The frozen Code DEV Pareto frontier is `[9,10,17]`. A stdlib-only independent
-artifact audit recomputes tuple order, exact objectives, winner/tie, frontier,
-action-hash aggregates, selection hash, hard resource gates, post-run DEV pins
-and run-log sequence with zero errors. Result SHA-256 is
-`5cfd2d4d0f52e122c9351684f9f634d43ee7359d0f3337214b6e46657f270bb3`.
+A separately authored reviewer that imports neither the S40 policy nor selector
+replayed configs 9/10/17/19 across all 448 DEV episodes (458,752 policy ticks)
+and matched tuple identity, request accounting, family/exact metrics, all
+per-episode action hashes and combined digests with no replay errors. Independent
+recomputation again returns winner 17, exact-objective tie `[17,19]`, and frontier
+`[9,10,17]`. Frozen grid/order/objective/tie/Pareto cross-check also passes and
+D149->D150 has no `src/scripts/tests/data` diff.
 
-Hard resource ceilings pass (max CPU 0.09375 s; max RSS 11,067,392 bytes), but
-CPU timer qualification is insufficient for comparative speed claims; S60
-retains that duty. No Fly or locked data was used. Exact next is fresh independent
-S40 exit review; S50 remains closed.
+**D151 independently ACCEPTS the S40 exit gate.** State remains S40 and S50
+stays closed until a separate owner S40 -> S50 / FLY_READY decision. No Fly or
+locked data has been used.
 
 North Star:
 

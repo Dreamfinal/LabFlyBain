@@ -1,0 +1,115 @@
+{
+  "decision_id": "D-151",
+  "key_config_replay": {
+    "10": {
+      "combined_episode_action_hashes_sha256": "cd6aac15c083f9c932e49397b5d331564979b1f1e8aa5ac98319fa88a5e5cfac",
+      "development_objective_exact": [
+        81559,
+        114688
+      ],
+      "macro_recall_fraction": [
+        5,
+        7
+      ],
+      "route_fraction_exact": [
+        479,
+        57344
+      ],
+      "tuple": {
+        "alpha": 125,
+        "kappa": 128,
+        "lambda_milli": 750,
+        "repeat_weight": 32,
+        "theta": 1024
+      }
+    },
+    "17": {
+      "combined_episode_action_hashes_sha256": "16be3f9bf1d9d9843145260675f3a62c374b790e26081fcadeb7401aa8577a8b",
+      "development_objective_exact": [
+        390179,
+        458752
+      ],
+      "macro_recall_fraction": [
+        6,
+        7
+      ],
+      "route_fraction_exact": [
+        1417,
+        114688
+      ],
+      "tuple": {
+        "alpha": 250,
+        "kappa": 64,
+        "lambda_milli": 750,
+        "repeat_weight": 16,
+        "theta": 2048
+      }
+    },
+    "19": {
+      "combined_episode_action_hashes_sha256": "16be3f9bf1d9d9843145260675f3a62c374b790e26081fcadeb7401aa8577a8b",
+      "development_objective_exact": [
+        390179,
+        458752
+      ],
+      "macro_recall_fraction": [
+        6,
+        7
+      ],
+      "route_fraction_exact": [
+        1417,
+        114688
+      ],
+      "tuple": {
+        "alpha": 250,
+        "kappa": 64,
+        "lambda_milli": 750,
+        "repeat_weight": 32,
+        "theta": 2048
+      }
+    },
+    "9": {
+      "combined_episode_action_hashes_sha256": "075835a5418a0a4d1982ecf8dfb9370ff244e92c5ef60cea5ff9c82791be9419",
+      "development_objective_exact": [
+        174873,
+        327680
+      ],
+      "macro_recall_fraction": [
+        15,
+        28
+      ],
+      "route_fraction_exact": [
+        645,
+        114688
+      ],
+      "tuple": {
+        "alpha": 125,
+        "kappa": 128,
+        "lambda_milli": 750,
+        "repeat_weight": 16,
+        "theta": 2048
+      }
+    }
+  },
+  "objective_tie_indices": [
+    17,
+    19
+  ],
+  "recomputed_frontier": [
+    9,
+    10,
+    17
+  ],
+  "recomputed_winner_index": 17,
+  "replay_errors": [],
+  "replayed_indices": [
+    9,
+    10,
+    17,
+    19
+  ],
+  "replayed_ticks": 458752,
+  "reviewed_result_sha256": "5cfd2d4d0f52e122c9351684f9f634d43ee7359d0f3337214b6e46657f270bb3",
+  "reviewed_root": "C:\\Users\\Topkisser\\AppData\\Local\\Temp\\labfly_d151_review_ec68910",
+  "schema_version": 1,
+  "verdict": "PASS"
+}

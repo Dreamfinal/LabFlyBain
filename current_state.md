@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1
 state_id: S40
 state: BASELINES_READY
-status: d150_s40_exit_candidate_code_baseline_frozen
+status: d151_s40_exit_accepted_owner_transition_pending
 last_updated: 2026-10-15
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,9 +13,31 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-**LAB-002 S40 / BASELINES_READY / Protocol V1 FROZEN. D150 completed the single D149-authorized Code-32 DEVELOPMENT sweep, froze winner config 17 and Code Pareto frontier [9,10,17], and independently audited the stored result with zero errors. S40 is now EXIT CANDIDATE pending fresh independent review. Fly and locked data remain closed. A5 remains S99 archived.**
+**LAB-002 S40 / BASELINES_READY / Protocol V1 FROZEN. D151 independently ACCEPTED the D150 S40 exit gate after clean-checkpoint verification, a non-importing replay of configs 9/10/17/19 over 458,752 policy ticks, and frozen-protocol cross-checks. Owner transition approval is still required; S50 remains closed. A5 remains S99 archived.**
 
-## Active D150 — Code-32 baseline frozen; S40 EXIT CANDIDATE (2026-10-15)
+## Active D151 — Independent S40 exit ACCEPTED; owner transition pending (2026-10-15)
+
+D151 reviewed exact committed D150 checkpoint `ec68910` from a fresh detached clean worktree. The committed D150 verifier passed with `errors=[]`, recomputed winner 17, tie `[17,19]`, frontier `[9,10,17]`, exact result/selection hashes, and clean tracked worktree.
+
+A separately authored stdlib-only reviewer that imports neither `lab002_code_s40` nor the D150 selector replayed configs **9, 10, 17, 19** over all 448 DEVELOPMENT episodes: **458,752 policy ticks**. It reconstructed the frozen Code equations and 8-token route ledger directly from DEV bytes and evaluator truth. Tuple identity, request accounting, exact metrics/family scores, all 448 action hashes/config and combined digests match D150 with `replay_errors=[]`.
+
+Independent global exact-metric recomputation again gives winner **17**, objective tie `[17,19]` and Code Pareto frontier **[9,10,17]**. A separate frozen-protocol cross-check confirms the 32-point grid/order, objective, lower-index tie rule and Pareto rule, and finds no D149->D150 `src/scripts/tests/data` diff. No Fly or locked data was used.
+
+D150 hard resource gates remain valid: max process CPU `0.09375s <= 0.10000s`, max RSS `11,067,392 <= 67,108,864` bytes. CPU comparative timing remains unqualified; D151 makes no speed advantage claim and S60 retains measurement-validity duties.
+
+**Independent verdict: ACCEPT S40 EXIT GATE SATISFIED.** This review does not open S50.
+
+**Exact next:** owner must explicitly accept D151 and authorize a separate S40 -> S50 / FLY_READY transition. No Fly implementation or tuning before that decision.
+
+D151 evidence:
+- `experiments/LAB-002-social-news-radar/S40_REVIEW_D151.md`
+- `experiments/LAB-002-social-news-radar/manifests/d151-independent-s40-exit-review/checkpoint.json`
+- `experiments/LAB-002-social-news-radar/manifests/d151-independent-s40-exit-review/tests.json`
+- `experiments/LAB-002-social-news-radar/manifests/d151-independent-s40-exit-review/independent-replay.json`
+- `experiments/LAB-002-social-news-radar/manifests/d151-independent-s40-exit-review/protocol-crosscheck.json`
+- `journal/2026-10-15-d151-independent-s40-exit-review.md`
+
+## Historical D150 — Code-32 baseline frozen; S40 EXIT CANDIDATE (accepted by D151)
 
 The single official D150 run completed all **32 configs x 448 DEVELOPMENT episodes = 14,336 fresh AppContainer children** under committed D149 plan `a285a5c`. No manual selection rerun occurred.
 
@@ -29,7 +51,7 @@ No Fly evaluation, locked LAB-002 data, benchmark or S50 transition occurred. Ca
 
 **Verdict: S40 EXIT CANDIDATE.**
 
-**Exact next:** fresh independent S40 exit review of D150 evidence. If accepted, request a separate owner decision before S40 -> S50 / FLY_READY. Do not begin Fly work automatically.
+**Historical exact next, fulfilled by D151:** fresh independent S40 exit review accepted the D150 gate. A separate owner S40 -> S50 / FLY_READY decision is now required.
 
 D150 evidence:
 - `experiments/LAB-002-social-news-radar/S40_CODE_BASELINE_D150.md`

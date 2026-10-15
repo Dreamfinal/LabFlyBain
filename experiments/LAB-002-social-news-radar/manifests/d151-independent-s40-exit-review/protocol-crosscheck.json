@@ -1,0 +1,39 @@
+{
+  "d149_to_d150_src_scripts_tests_data_diff": "",
+  "decision_id": "D-151",
+  "errors": [],
+  "grid": [
+    [
+      125,
+      250
+    ],
+    [
+      64,
+      128
+    ],
+    [
+      750,
+      875
+    ],
+    [
+      16,
+      32
+    ],
+    [
+      1024,
+      2048
+    ]
+  ],
+  "objective": "macro_recall - 0.25*route_fraction - 0.10*min(false_requests_per_1000/1000,1)",
+  "pareto_rule": "Code point X dominates Y iff recall_X>=recall_Y and route_fraction_X<=route_fraction_Y with at least one strict; exact metric ties retain lower index.",
+  "schema_version": 1,
+  "selection_rule": "Maximum exact DEVELOPMENT objective; ties select lower tuple index.",
+  "tuple_order": [
+    "alpha",
+    "kappa",
+    "lambda_milli",
+    "repeat_weight",
+    "theta"
+  ],
+  "verdict": "PASS"
+}

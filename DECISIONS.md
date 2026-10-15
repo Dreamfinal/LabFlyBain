@@ -3113,3 +3113,34 @@ separate owner S40 -> S50 decision are required before Fly implementation.
 
 Evidence: `experiments/LAB-002-social-news-radar/manifests/d142-owner-accept-d141-open-s40/checkpoint.json`
 and `journal/2026-10-14-d142-owner-accept-d141-open-s40.md`.
+
+
+## D-151 — Independently ACCEPT LAB-002 S40 exit gate (2026-10-15)
+
+D151 independently reviewed exact committed D150 checkpoint `ec68910` from a
+fresh detached clean worktree. The committed D150 verifier passed with zero
+errors and reproduced winner 17, exact-objective tie [17,19], Code Pareto
+frontier [9,10,17], result hash and deterministic selection hash.
+
+A separate stdlib-only reviewer that imports neither the S40 policy nor selector
+replayed configs 9/10/17/19 over all 448 DEVELOPMENT episodes (458,752 policy
+ticks), independently reconstructing frozen Code equations and route accounting
+from DEV bytes/evaluator truth. Tuple identity, request accounting, exact
+metrics/family scores, every per-episode action hash and combined digest matched
+D150 with zero replay errors.
+
+A separate protocol cross-check confirmed frozen grid/order/objective/tie/Pareto
+constants and found no D149->D150 canonical src/scripts/tests/data change.
+Hard resource ceilings remain satisfied; comparative CPU timing remains
+unqualified and no speed advantage claim is made.
+
+**Decision:** ACCEPT S40 EXIT GATE SATISFIED.
+
+This is review-only. LAB-002 remains **S40 / BASELINES_READY** and S50 remains
+CLOSED. The exact next action is an explicit owner decision on whether to accept
+D151 and authorize a separate **S40 -> S50 / FLY_READY** transition.
+
+Evidence:
+- `experiments/LAB-002-social-news-radar/S40_REVIEW_D151.md`
+- `experiments/LAB-002-social-news-radar/manifests/d151-independent-s40-exit-review/checkpoint.json`
+- `journal/2026-10-15-d151-independent-s40-exit-review.md`.

@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-151",
+  "date": "2026-10-15",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "reviewed_state": "S40 / BASELINES_READY",
+  "reviewed_commit": "ec68910",
+  "reviewed_candidate": "D150 S40 EXIT CANDIDATE",
+  "protocol_id": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1",
+  "protocol_status": "FROZEN",
+  "verdict": "ACCEPT_S40_EXIT_GATE_SATISFIED_OWNER_TRANSITION_PENDING",
+  "clean_checkpoint_verification": {
+    "verifier": "PASS",
+    "errors": [],
+    "result_sha256": "5cfd2d4d0f52e122c9351684f9f634d43ee7359d0f3337214b6e46657f270bb3",
+    "selection_sha256": "428eaee64b45aafa9dd936e9fff38d82043ffe666bf4e2531fa6be327c05608e",
+    "tracked_worktree_clean": true
+  },
+  "independent_replay": {
+    "configs": [
+      9,
+      10,
+      17,
+      19
+    ],
+    "ticks": 458752,
+    "replay_errors": [],
+    "winner": 17,
+    "tie_indices": [
+      17,
+      19
+    ],
+    "frontier": [
+      9,
+      10,
+      17
+    ],
+    "verdict": "PASS"
+  },
+  "frozen_code": {
+    "winner_index": 17,
+    "winner_tuple": {
+      "alpha": 250,
+      "kappa": 64,
+      "lambda_milli": 750,
+      "repeat_weight": 16,
+      "theta": 2048
+    },
+    "objective_exact": [
+      390179,
+      458752
+    ],
+    "macro_recall_exact": [
+      6,
+      7
+    ],
+    "route_fraction_exact": [
+      1417,
+      114688
+    ],
+    "pareto_frontier": [
+      9,
+      10,
+      17
+    ]
+  },
+  "resource_review": {
+    "max_process_cpu_seconds": 0.09375,
+    "cpu_hard_ceiling_seconds": 0.1,
+    "max_peak_rss_bytes": 11067392,
+    "rss_hard_ceiling_bytes": 67108864,
+    "hard_ceiling_pass": true,
+    "comparative_cpu_timing_qualified": false
+  },
+  "scope": {
+    "d149_to_d150_scientific_diff_empty": true,
+    "fly_evaluated": false,
+    "locked_data_used": false,
+    "benchmark_run": false,
+    "s50_open": false
+  },
+  "next_action": "Ask owner for explicit acceptance of D151 and separate authorization for S40->S50 / FLY_READY."
+}

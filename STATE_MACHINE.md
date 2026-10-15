@@ -1105,3 +1105,40 @@ Only after that review accepts the gate may the owner separately authorize
 S40 -> S50 / FLY_READY.
 
 Source: D150 report, journal and manifest evidence.
+
+
+### D-151 Independent Acceptance of LAB-002 S40 Exit (2026-10-15)
+
+D-151 independently reviews exact committed D150 checkpoint `ec68910` from a
+fresh detached clean worktree.
+
+The committed D150 verifier returns PASS with zero errors, clean tracked
+worktree, recomputed winner 17, objective tie [17,19], Code Pareto frontier
+[9,10,17], exact result SHA-256
+`5cfd2d4d0f52e122c9351684f9f634d43ee7359d0f3337214b6e46657f270bb3`
+and deterministic selection SHA-256
+`428eaee64b45aafa9dd936e9fff38d82043ffe666bf4e2531fa6be327c05608e`.
+
+A separately authored stdlib-only reviewer imports neither the S40 Code policy
+implementation nor selector. It reconstructs frozen Code equations and the
+8-token route ledger directly from DEVELOPMENT bytes/evaluator truth and
+replays configs 9, 10, 17 and 19 over all 448 episodes: 458,752 policy ticks.
+Tuple identity, request accounting, exact family/macro/route/objective metrics,
+all 448 per-episode action hashes/config and combined digests match D150 with
+zero replay errors.
+
+Independent exact-metric selection again returns winner 17, tie [17,19] and
+frontier [9,10,17]. A separate frozen-protocol cross-check confirms the
+32-point tuple grid/order, objective, lower-index tie rule and Code Pareto rule,
+and finds no D149->D150 canonical src/scripts/tests/data diff.
+
+D150 hard resource ceilings remain valid: max CPU 0.09375 s <= 0.10000 s and
+max RSS 11,067,392 bytes <= 64 MiB. Comparative CPU timing remains unqualified,
+so D151 makes no speed/resource advantage claim; S60 retains that duty.
+
+**D151 independent decision: ACCEPT S40 EXIT GATE SATISFIED.**
+D151 is review-only. State remains **S40 / BASELINES_READY** and S50 stays
+closed. A separate explicit owner decision is required before
+**S40 -> S50 / FLY_READY** and before any Fly implementation/tuning.
+
+Source: D151 report, journal and manifest evidence.
