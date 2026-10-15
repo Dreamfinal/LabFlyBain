@@ -1547,3 +1547,35 @@ closed. A separate explicit owner decision is required before
 execution.
 
 Source: D161 report, journal and manifest evidence.
+
+
+### D-162 Owner-Accepted D161 and Opened LAB-002 S70 (2026-10-15)
+
+After D161 independently accepted the LAB-002 S60 exit gate, the owner
+explicitly replied `เอาเลยลุย`. This accepts D161 and authorizes the canonical
+transition **S60 / BENCHMARK_READY -> S70 / RUNNING**.
+
+Fresh transition verification reran committed D150 Code, D155 Fly and D160 S60
+verifiers with zero errors. Frozen Code/Fly results, frozen condition A
+Code9/Fly1 pair and the S60 shared-harness evidence remain unchanged.
+
+D162 is transition-only. No locked seed, salt, commitment, batch, tape,
+controller output or S80 analysis is created in this checkpoint.
+
+After D162 is committed and pushed, S70 authorizes the frozen locked protocol:
+generate exactly two independent >=32-byte seed masters and two exactly-32-byte
+salts under evaluator-only custody outside Git/shared workspace; publish the two
+domain-separated commitments for LAB002-D120-LOCKED-A/B before any locked
+generation; commit/push that commitment-only checkpoint and exact frozen
+generation/execution pins; then generate exactly two 448-episode locked batches
+with no replacement/top-up/outcome selection and execute only frozen condition A
+Code9/Fly1 under the frozen S60 harness.
+
+Condition B remains NOT_MATCHED and is not eligible for locked execution.
+No Code/Fly/hybrid retuning, frontier recomputation, rematching, locked batch
+replacement, S80 inference, real social raw content, FlyWire or A5 work is
+authorized.
+
+Locked tape/output/result/log hashes must be sealed before seed/salt reveal.
+
+Source: D161 review and D162 owner journal/checkpoint.

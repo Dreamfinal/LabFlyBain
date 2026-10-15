@@ -106,24 +106,20 @@ activity than an expensive LLM/editor can inspect continuously.
 
 D-107 establishes the desired PRODUCT: a cheap Code/Fly attention/navigation
 controller for real social browsing, with LLM reasoning only after ROUTE.
-**Current first experiment: D-161 S60 / BENCHMARK_READY — S60 EXIT ACCEPTED, OWNER TRANSITION PENDING.**
-D160 completed the full 448-DEV-tape shared Code9/Fly1 readiness run. D161 then
-reviewed exact committed D160 checkpoint `f9f7ead` from a fresh clean worktree.
-The committed verifier passes with zero errors and exact result/harness hashes.
+**Current first experiment: D-162 S70 / RUNNING — locked protocol OPEN, transition-only checkpoint.**
+D161 independently accepted the S60 exit gate. The owner explicitly replied
+`เอาเลยลุย`, accepting D161 and authorizing **S60 -> S70 / RUNNING**.
 
-A separately authored reviewer that imports no S60 harness implementation
-recomputes every DEV tape hash, frozen Code9/Fly1 action hash, lane assignment,
-input/consumed byte parity, AppContainer/one-core/resource gates, encoder/child/
-end-to-end measurement arithmetic, CPU qualification, source/data pins and the
-deterministic harness hash with zero errors.
+D162 itself creates no locked seed/salt, commitment, batch, tape, controller
+output or S80 analysis. Frozen Code/Fly/harness evidence remains immutable.
+Condition A remains Code9/Fly1; condition B remains NOT_MATCHED and is not
+eligible for locked execution.
 
-Frozen Code/Fly source/results remain unchanged; D159->D160 has no
-`src/scripts/tests/data` diff; no LAB-002 locked path exists and no hybrid is
-retained. Hard gates pass. CPU-qualified episodes remain 0/448 for both, so
-comparative CPU remains UNQUALIFIED and no speed claim is made.
-
-**D161 independently ACCEPTS the S60 exit gate.** State remains S60 and S70
-stays closed until a separate owner S60 -> S70 / RUNNING decision.
+Exact next is a separate commitment-only S70 checkpoint: generate evaluator-only
+seed/salt secrets outside Git/shared workspace, publish both domain-separated
+commitments plus frozen generation/execution pins, and commit/push them before
+any locked batch generation. Only then may the two fixed 448-episode locked
+batches A/B be generated and executed exactly once.
 
 North Star:
 
@@ -484,7 +480,7 @@ is ready.
 Run the frozen locked chronological social replay/collection evaluation exactly
 under the frozen protocol.
 
-**LAB-002 status: NOT STARTED.**
+**LAB-002 status: ACTIVE — D162 owner-opened locked protocol; commitment-only checkpoint required before generation.**
 
 ### S80 — ANALYZING
 Calculate the predeclared Story Recall, LLM Workload/Token Reduction,

@@ -3275,3 +3275,33 @@ Evidence:
 - `experiments/LAB-002-social-news-radar/S60_REVIEW_D161.md`
 - `experiments/LAB-002-social-news-radar/manifests/d161-independent-s60-exit-review/checkpoint.json`
 - `journal/2026-10-15-d161-independent-s60-exit-review.md`.
+
+
+## D-162 — Owner accepts D161 and opens LAB-002 S70 RUNNING (2026-10-15)
+
+D161 independently accepted the S60 exit gate and reserved locked execution for
+a separate owner decision. The owner now replied `เอาเลยลุย`.
+
+**Decision:** accept D161 and transition LAB-002
+**S60 / BENCHMARK_READY -> S70 / RUNNING**.
+
+Fresh transition verification reran D150 Code, D155 Fly and D160 S60 verifiers
+with zero errors. Frozen Code/Fly/harness evidence remains immutable.
+
+D162 is transition-only: no locked seed/salt, commitment, batch, tape,
+controller output or S80 analysis is created here.
+
+**Authorized next S70 sequence:** create two independent evaluator-only seed
+masters and salts outside Git/shared workspace; publish both frozen commitments
+and exact generation/execution pins in a separate commitment-only checkpoint;
+commit/push it before any locked generation; then generate and execute exactly
+the two frozen 448-episode locked batches A/B with no replacement/top-up or
+outcome selection. Only condition A Code9/Fly1 is eligible; B is frozen
+NOT_MATCHED.
+
+No retuning/rematching/hybrid rescue, no S80 analysis, and no locked outcome
+interpretation before sealed tape/output/log hashes.
+
+Evidence:
+- `experiments/LAB-002-social-news-radar/manifests/d162-owner-accept-d161-open-s70/checkpoint.json`
+- `journal/2026-10-15-d162-owner-accept-d161-open-s70.md`.

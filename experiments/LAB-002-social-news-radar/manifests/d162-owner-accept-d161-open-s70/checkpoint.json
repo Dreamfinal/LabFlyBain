@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-162",
+  "date": "2026-10-15",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "repository": "Dreamfinal/LabFlyBain",
+  "base_commit": "ad18ed8",
+  "owner_decision": "APPROVE_D161_AND_OPEN_S70_RUNNING",
+  "owner_reply": "เอาเลยลุย",
+  "state_before": {
+    "id": "S60",
+    "name": "BENCHMARK_READY",
+    "status": "d161_s60_exit_accepted_owner_transition_pending"
+  },
+  "state_after": {
+    "id": "S70",
+    "name": "RUNNING",
+    "status": "d162_owner_opened_s70_locked_execution"
+  },
+  "active_protocol": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1",
+  "protocol_status": "FROZEN",
+  "d161_review_commit": "ad18ed8",
+  "d161_verdict": "ACCEPT_S60_EXIT_GATE_SATISFIED_OWNER_TRANSITION_PENDING",
+  "frozen_inputs": {
+    "code_condition_A_index": 9,
+    "fly_condition_A_index": 1,
+    "condition_B": "NOT_MATCHED",
+    "code_winner_index": 17,
+    "fly_winner_index": 18,
+    "code_result_sha256": "5cfd2d4d0f52e122c9351684f9f634d43ee7359d0f3337214b6e46657f270bb3",
+    "fly_result_sha256": "96870c12cbcadcc816cfdb47f59428e6417a0e9b9a87b108b01da06a3e46c9b5",
+    "s60_harness_sha256": "1456a8b20910028417cf481e34ddfe34b7240b61861d176f5cf6293d203ecd58"
+  },
+  "fresh_transition_verification": {
+    "d150_code_verifier": "PASS/errors=[]",
+    "d155_fly_verifier": "PASS/errors=[]",
+    "d160_s60_verifier": "PASS/errors=[]",
+    "tracked_worktree_clean": true,
+    "main_origin_divergence": [
+      0,
+      0
+    ]
+  },
+  "transition_only": true,
+  "source_changed": false,
+  "code_or_fly_changed": false,
+  "protocol_changed": false,
+  "development_data_changed": false,
+  "locked_seeds_generated": false,
+  "locked_salts_generated": false,
+  "locked_commitments_published": false,
+  "locked_batches_generated": false,
+  "locked_data_inspected": false,
+  "locked_execution_started": false,
+  "s80_open": false,
+  "s70_scope": [
+    "Generate exactly two independent locked seed masters (>=32 bytes) and exactly two independent 32-byte salts under evaluator-only secret custody outside Git/shared workspace.",
+    "Publish both SHA-256 seed commitments before any locked batch generation using the frozen domain-separated commitment formula and identities LAB002-D120-LOCKED-A/B.",
+    "After commitments are committed/pushed, generate exactly locked batches A and B, 448 episodes each, with no replacement/top-up/outcome-based batch choice.",
+    "Run only the frozen DEV-selected condition A pair Code9/Fly1 because condition B is frozen NOT_MATCHED and cannot enter locked continuation.",
+    "Use the frozen S60 shared runtime/input/isolation/resource/logging contract; no contestant selection or tuning occurs in S70.",
+    "Seal locked tape/output/result/log hashes before any secret reveal or S80 analysis.",
+    "Reveal seed/salt only after locked tape/output and analysis-input hashes are sealed, as required by Protocol V1."
+  ],
+  "prohibited": [
+    "No Code/Fly/hybrid retuning, reselection, rematch or frontier recomputation.",
+    "No condition B locked execution because B is frozen NOT_MATCHED.",
+    "No reading or selecting locked outcomes before both commitments are published and frozen generation/execution plan is committed.",
+    "No batch replacement, top-up, exclusion or outcome-based rerun.",
+    "No S80 inference/continuation decision inside the transition checkpoint.",
+    "No real social raw-content processing, FlyWire dependency or A5 modification."
+  ],
+  "next_action": "Commit/push D162 transition-only checkpoint. Then create S70 commitment-only checkpoint: generate evaluator secrets outside repo, publish only commitments and exact execution/generation pins, commit/push before generating any locked batch. Then generate/validate/execute A and B exactly once, seal hashes, and stop before S80 analysis."
+}

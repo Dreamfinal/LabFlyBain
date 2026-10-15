@@ -3,9 +3,9 @@ schema_version: 1
 lab: LabFlyBain
 active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1
-state_id: S60
-state: BENCHMARK_READY
-status: d161_s60_exit_accepted_owner_transition_pending
+state_id: S70
+state: RUNNING
+status: d162_owner_opened_s70_locked_execution
 last_updated: 2026-10-15
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,9 +13,27 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-**LAB-002 S60 / BENCHMARK_READY / Protocol V1 FROZEN. D161 independently ACCEPTED the D160 S60 exit gate after clean-checkpoint verification, a non-importing artifact review of all 448 DEV tapes / 896 children, and frozen protocol/locked-boundary cross-checks. Comparative CPU remains UNQUALIFIED by the frozen timer rule. Owner transition approval is still required; S70 and locked execution remain closed. A5 remains S99 archived.**
+**LAB-002 S70 / RUNNING / Protocol V1 FROZEN. D162 records the owner's explicit acceptance of D161 and opens S70 for the frozen locked protocol. D162 itself is transition-only: no locked seed/salt, commitment, batch, tape, controller output or S80 analysis has been created yet. Frozen condition A remains Code9/Fly1; condition B remains NOT_MATCHED. A5 remains S99 archived.**
 
-## Active D161 — Independent S60 exit ACCEPTED; owner transition pending (2026-10-15)
+## Active D162 — Owner accepts D161 and opens S70 / RUNNING (2026-10-15)
+
+The owner explicitly replied `เอาเลยลุย` after D161 independently accepted the S60 exit gate. This authorizes the canonical transition **S60 / BENCHMARK_READY -> S70 / RUNNING** only.
+
+Fresh transition verification immediately before D162 reran committed D150 Code, D155 Fly and D160 S60 verifiers with `errors=[]`; frozen Code/Fly results, frozen condition A Code9/Fly1 pair and S60 harness evidence remain unchanged. Code/Fly/harness are immutable in S70.
+
+**Transition-only boundary:** D162 generates no locked secrets, commitments, data, controller outputs or analysis. `locked_seeds_generated=false`, `locked_commitments_published=false`, `locked_batches_generated=false`, `locked_execution_started=false`.
+
+**S70 authority after D162 is committed/pushed:** generate two independent >=32-byte seed masters and exactly-32-byte salts under evaluator-only custody outside Git/shared workspace; publish both domain-separated commitments for `LAB002-D120-LOCKED-A/B` before any locked generation; commit/push that commitment-only checkpoint and exact generation/execution pins; then generate exactly two 448-episode locked batches with no replacement/top-up/outcome selection; run only frozen condition A Code9/Fly1 under the frozen S60 harness; seal tape/output/result/log hashes before secret reveal.
+
+**Still closed in D162:** condition B locked execution; any Code/Fly/hybrid retuning/rematch; batch replacement/top-up; S80 inference/continuation decision; real social raw content; FlyWire; A5.
+
+**Exact next:** commit/push D162 transition-only, then create a separate commitment-only S70 checkpoint. No locked batch may be generated until both commitments and the frozen S70 generation/execution plan are committed and pushed.
+
+D162 evidence:
+- `experiments/LAB-002-social-news-radar/manifests/d162-owner-accept-d161-open-s70/checkpoint.json`
+- `journal/2026-10-15-d162-owner-accept-d161-open-s70.md`
+
+## Historical D161 — Independent S60 exit ACCEPTED; fulfilled by D162 owner transition
 
 D161 reviewed exact committed D160 checkpoint `f9f7ead` from a fresh detached clean worktree. The committed D160 verifier passed with `errors=[]`, result SHA `70fdcd1d...ecbab`, deterministic harness SHA `1456a8b2...ecd58`, exact 224/224 lane balance, frozen Code9/Fly1 action-hash replay, input/consumed parity, AppContainer identity and hard resource gates.
 
@@ -27,7 +45,7 @@ D160 resource gates remain valid: max encoder CPU `0.015625s`, Code/Fly child CP
 
 **Independent verdict: ACCEPT S60 EXIT GATE SATISFIED.** This review does not open S70.
 
-**Exact next:** owner must explicitly accept D161 and authorize a separate S60 -> S70 / RUNNING transition. No locked seed/batch generation or locked execution before that decision.
+**Historical exact next, fulfilled by D162:** owner accepted D161 and opened S70 / RUNNING. A separate commitment-only checkpoint is now required before any locked generation.
 
 D161 evidence:
 - `experiments/LAB-002-social-news-radar/S60_REVIEW_D161.md`

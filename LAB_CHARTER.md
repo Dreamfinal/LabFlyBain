@@ -19,25 +19,25 @@ result is valid.
 
 ## Active scope after D-093
 
-**Current D-161 amendment (2026-10-15):** LAB-002 remains at
-**S60 / BENCHMARK_READY**, and the S60 exit gate is now independently
-**ACCEPTED pending owner transition**.
+**Current D-162 amendment (2026-10-15):** LAB-002 is now at
+**S70 / RUNNING** after the owner explicitly replied `เอาเลยลุย` to D161's
+independent S60 exit acceptance.
 
-D161 reproduced committed D160 evidence from a fresh clean worktree and added a
-separate non-importing artifact review of all 448 DEV tapes / 896 fresh children.
-Tape/action hashes, lane balance, input/consumed parity, isolation, hard resource
-gates, measurement arithmetic, CPU qualification, source/data pins and harness
-hash all recompute cleanly with zero errors.
+D162 is transition-only. It creates no locked seed/salt, commitment, batch,
+tape, controller output or S80 analysis. Frozen Code/Fly/harness evidence is
+immutable. Condition A remains Code9/Fly1; condition B remains NOT_MATCHED.
 
-Frozen Code/Fly source/results remain immutable, no hybrid is retained, no
-LAB-002 locked data path exists, and comparative CPU remains UNQUALIFIED because
-0/448 episodes qualify for both policies. No speed claim is made.
+S70 authorizes the frozen locked protocol only after a separate commitment-only
+checkpoint is committed and pushed. Two independent evaluator-only seed masters
+and 32-byte salts must be generated outside Git/shared workspace, both frozen
+domain-separated commitments must be published before any locked generation,
+then exactly two 448-episode locked batches A/B may be generated and executed
+once with no replacement/top-up/outcome selection.
 
-D161 is review-only. **S70 remains closed until a separate owner decision
-explicitly accepts D161 and authorizes S60 -> S70 / RUNNING.**
+S80 analysis remains closed until locked tape/output/log hashes are sealed.
 
 The sole active canonical experiment is **LAB-002 — Social News Radar**
-at **S60 — BENCHMARK_READY**. Protocol V1 remains frozen; no scientific
+at **S70 — RUNNING**. Protocol V1 remains frozen; no scientific
 Code/Fly winner result or real-news performance claim exists.
 
 The business role is pre-reasoning attention allocation for social/community
