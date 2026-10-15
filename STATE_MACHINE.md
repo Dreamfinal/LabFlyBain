@@ -1898,3 +1898,37 @@ equivalence and verify every historical pin from Git-clean blobs before V2
 activation.
 
 Source: D171 report/spec/builder/checkpoint/journal.
+
+
+### D-172 Independent Acceptance of LAB-002 Protocol V2 Freeze (2026-10-15)
+
+D-172 independently reviews exact corrected freeze commit `a3833ec`.
+
+Review verdict: **PASS_ACCEPT_V2_FREEZE**, errors=[].
+
+D172 proves:
+- D169 and D171 scientific semantics are identical after removing only
+  correction/pin metadata;
+- all 8 historical pins verify from Git-clean committed blobs;
+- D168 owner authority is valid;
+- V2 CPU hard ceiling is 600.0 s;
+- RSS hard ceiling is 64 MiB;
+- condition A remains Code9/Fly1;
+- B remains NOT_MATCHED;
+- D170->D171 has no src/scripts/tests/data diff;
+- no V2 locked data existed before activation;
+- no V2 secret/seed/salt artifact exists in Git.
+
+**Decision:** activate `LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2` for recovery
+work.
+
+Historical V1/D166/D167 remains immutable and D164 remains consumed.
+
+D172 creates no V2 implementation, secret, commitment, batch or run.
+
+Exact next: implement and conformance-test a versioned V2 execution adapter that
+changes only the child CPU hard gate from 0.100 s to 600.0 s while preserving
+frozen Code/Fly and S60 mechanics. No V2 locked custody before implementation
+review.
+
+Source: D172 report/checkpoint/tests/review/journal.

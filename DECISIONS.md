@@ -3489,3 +3489,30 @@ Evidence:
 - `experiments/LAB-002-social-news-radar/manifests/d171-protocol-v2-pin-correction/protocol-v2.json`
 - `experiments/LAB-002-social-news-radar/manifests/d171-protocol-v2-pin-correction/checkpoint.json`
 - `journal/2026-10-15-d171-v2-pin-correction.md`.
+
+
+## D-172 — Independently ACCEPT LAB-002 Protocol V2 freeze (2026-10-15)
+
+D172 independently reviewed corrected V2 freeze commit `a3833ec`.
+
+The review proves D169↔D171 scientific semantics are identical, all 8
+historical Git-clean pins verify, owner authority is valid, the V2 CPU ceiling
+is 600 s, RSS remains 64 MiB, frozen Code9/Fly1/B=NOT_MATCHED is preserved,
+there is no scientific source/data drift, and no V2 locked custody existed
+before activation.
+
+**Decision:** ACCEPT and activate
+`LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2`.
+
+Historical V1/D166/D167 remains immutable. D164 cannot be reused.
+
+D172 creates no V2 implementation or locked custody.
+
+Exact next: versioned V2 execution-adapter implementation/conformance before
+fresh V2 commitments or locked batches.
+
+Evidence:
+- `experiments/LAB-002-social-news-radar/S70_RECOVERY_PROTOCOL_V2_REVIEW_D172.md`
+- `experiments/LAB-002-social-news-radar/manifests/d172-independent-v2-freeze-review/checkpoint.json`
+- `experiments/LAB-002-social-news-radar/manifests/d172-independent-v2-freeze-review/independent-protocol-review.json`
+- `journal/2026-10-15-d172-independent-v2-freeze-review.md`.

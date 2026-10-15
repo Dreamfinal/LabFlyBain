@@ -106,19 +106,18 @@ activity than an expensive LLM/editor can inspect continuously.
 
 D-107 establishes the desired PRODUCT: a cheap Code/Fly attention/navigation
 controller for real social browsing, with LLM reasoning only after ROUTE.
-**Current first experiment: D-171 S70 / RUNNING — V2 Git-clean pin correction FROZEN; D172 review pending.**
-D171 copies the D169 V2 scientific rules unchanged and corrects only historical
-evidence pin representation. Every tracked historical artifact is now pinned by
-Git-clean committed blob byte length, SHA-256 and blob SHA-1 at fixed commit
-`2d5c39e`; checkout/worktree bytes are explicitly forbidden for verification.
+**Current first experiment: D-172 S70 / RUNNING — Protocol V2 ACTIVE; implementation pending.**
+D172 independently accepted the corrected V2 freeze from clean commit `a3833ec`:
+D169↔D171 scientific semantics match, all 8 Git-clean historical pins verify,
+owner authority is valid, and no V2 locked data/secret existed before activation.
 
-V2 remains 600 s CPU / 64 MiB RSS with frozen Code9/Fly1, B=NOT_MATCHED,
-unchanged generator/isolation/measurement/inference/one-pass rules and fresh V2
-custody. No V2 implementation/secret/batch/run exists.
+Active V2 hard CPU validity ceiling is **600.0 s/episode**; RSS remains 64 MiB,
+condition A remains Code9/Fly1 and B=NOT_MATCHED, with generator/isolation/
+measurement/inference/one-pass rules unchanged. Historical V1/D166/D167 remains
+immutable and D164 remains consumed.
 
-Exact next is D172 independent semantics+pin review. V2 remains inactive until
-that review proves D169↔D171 scientific equivalence and validates every Git-clean
-pin.
+No V2 implementation/secret/batch/run exists yet. Exact next is versioned V2
+execution-adapter implementation and conformance before any locked custody.
 
 North Star:
 
@@ -479,7 +478,7 @@ is ready.
 Run the frozen locked chronological social replay/collection evaluation exactly
 under the frozen protocol.
 
-**LAB-002 status: ACTIVE / V2-REVIEW — D171 Git-clean pin correction frozen; D172 independent equivalence+pin review required before V2 activation.**
+**LAB-002 status: ACTIVE / V2-IMPLEMENTATION — D172 independently accepted Protocol V2 freeze; implementation/conformance required before fresh V2 commitments or locked batches.**
 
 ### S80 — ANALYZING
 Calculate the predeclared Story Recall, LLM Workload/Token Reduction,

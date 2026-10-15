@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-172",
+  "scientific_semantics_equal_d169_d171": true,
+  "git_clean_pins_checked": 8,
+  "git_clean_pin_errors": [],
+  "owner_authority_valid": true,
+  "v2_cpu_hard_ceiling_seconds": 600,
+  "v2_rss_hard_ceiling_bytes": 67108864,
+  "frozen_pair": {
+    "code_index": 9,
+    "fly_index": 1
+  },
+  "condition_B": "NOT_MATCHED",
+  "d170_to_d171_scientific_diff": "",
+  "v2_locked_data_pre_activation": [],
+  "v2_secret_artifacts_in_git": [],
+  "errors": [],
+  "overall": "PASS_ACCEPT_V2_FREEZE"
+}

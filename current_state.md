@@ -2,10 +2,10 @@
 schema_version: 1
 lab: LabFlyBain
 active_experiment: LAB-002-social-news-radar
-active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1
+active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2
 state_id: S70
 state: RUNNING
-status: d171_v2_pin_correction_frozen_pending_d172_review
+status: d172_v2_protocol_freeze_accepted_implementation_pending
 last_updated: 2026-10-15
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,9 +13,28 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-**LAB-002 S70 / RUNNING / historical Protocol V1 preserved. D171 applies the versioned correction required by D170: Protocol V2 scientific rules remain unchanged, while every historical tracked-artifact pin is now defined as Git-clean committed blob bytes/SHA-256/blob-SHA1 at a fixed pin commit. V2 remains inactive pending fresh D172 semantics+pin review. No V2 implementation/secret/commitment/batch/run exists. A5 remains S99 archived.**
+**LAB-002 S70 / RUNNING / Protocol V2 ACTIVE. D172 independently ACCEPTED the corrected Protocol V2 freeze: D169↔D171 scientific semantics match, all 8 Git-clean historical pins verify, owner authority is valid, and no V2 locked data/secret existed before activation. V2 validity CPU ceiling is 600s/episode; frozen Code9/Fly1 and all other scientific rules remain unchanged. Historical V1/D166/D167 stays immutable. No V2 implementation/secret/commitment/batch/run exists yet. A5 remains S99 archived.**
 
-## Active D171 — V2 Git-clean pin correction frozen; D172 review pending (2026-10-15)
+## Active D172 — Protocol V2 freeze independently accepted; implementation pending (2026-10-15)
+
+D172 clean-review verdict: **PASS_ACCEPT_V2_FREEZE**, `errors=[]`. D169 and D171 scientific semantics are identical after removing only correction/pin metadata; all 8 historical pins verify from Git-clean committed blobs; D170->D171 has no `src/scripts/tests/data` diff; owner D168 authority is valid; no V2 locked data or secret artifact existed before activation.
+
+Protocol V2 is now active for recovery work. V2 child process-CPU hard validity ceiling is `600.0s/episode`; RSS remains `64 MiB`; condition A remains Code9/Fly1; B=NOT_MATCHED; frozen policies/generator/schema/causal/isolation/quota/measurement/qualification/inference/one-pass rules remain unchanged.
+
+Historical V1 remains immutable: D166 INVALID at `0.109375s > 0.100000s`, D164 consumed, no V1 reuse/reveal.
+
+**Boundary:** V2 source=false; secrets/commitments/batches/run=false; S80 closed.
+
+**Exact next:** implement and conformance-test a versioned V2 execution adapter that changes only the child CPU gate from `0.100s` to `600.0s`; preserve frozen Code/Fly and S60 mechanics. No V2 locked custody before implementation review.
+
+D172 evidence:
+- `experiments/LAB-002-social-news-radar/S70_RECOVERY_PROTOCOL_V2_REVIEW_D172.md`
+- `experiments/LAB-002-social-news-radar/manifests/d172-independent-v2-freeze-review/independent-protocol-review.json`
+- `experiments/LAB-002-social-news-radar/manifests/d172-independent-v2-freeze-review/checkpoint.json`
+- `experiments/LAB-002-social-news-radar/manifests/d172-independent-v2-freeze-review/tests.json`
+- `journal/2026-10-15-d172-independent-v2-freeze-review.md`
+
+## Historical D171 — V2 Git-clean pin correction frozen; accepted by D172
 
 D171 copies D169 scientific V2 rules unchanged and changes only historical evidence pin representation. All tracked historical artifacts now pin Git-clean committed blob byte length, SHA-256 and Git blob SHA-1 at pin base commit `2d5c39e`; verification must use `git cat-file`/`git rev-parse`, not checkout bytes.
 
@@ -23,7 +42,7 @@ Unchanged from D169: V2 `600.0s` child CPU hard ceiling, `64 MiB` RSS, Code9/Fly
 
 **Boundary:** V2 active=false; source=false; secrets/commitments/batches/run=false; S80 closed.
 
-**Exact next:** fresh D172 independent review must prove D169↔D171 scientific semantics are identical after removing pin/correction metadata and independently verify every Git-clean pin. Only then may V2 activate.
+**Historical exact next, fulfilled by D172:** corrected V2 freeze passed independent review and is now active. Versioned V2 execution adapter implementation/conformance is next.
 
 D171 evidence:
 - `experiments/LAB-002-social-news-radar/S70_RECOVERY_PROTOCOL_V2_PIN_CORRECTION_D171.md`

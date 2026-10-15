@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-172",
+  "date": "2026-10-15",
+  "reviewed_commit": "a3833ec",
+  "state": "S70 / RUNNING",
+  "protocol_id": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2",
+  "verdict": "PASS_ACCEPT_V2_FREEZE",
+  "scientific_semantics_equal_d169_d171": true,
+  "git_clean_pins_checked": 8,
+  "git_clean_pin_errors": [],
+  "owner_authority_valid": true,
+  "cpu_hard_ceiling_seconds": 600,
+  "rss_hard_ceiling_bytes": 67108864,
+  "frozen_pair": {
+    "condition": "A",
+    "code_index": 9,
+    "fly_index": 1,
+    "condition_B": "NOT_MATCHED"
+  },
+  "v2_locked_data_pre_activation": [],
+  "v2_secret_artifacts_in_git": [],
+  "active_protocol_after_review": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2",
+  "v2_source_implemented": false,
+  "v2_secrets_generated": false,
+  "v2_commitments_published": false,
+  "v2_locked_batches_generated": false,
+  "v2_locked_execution_started": false,
+  "s80_open": false,
+  "next_action": "Implement and conformance-test a versioned V2 execution adapter before any V2 locked custody."
+}
