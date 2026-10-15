@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2
 state_id: S80
 state: ANALYZING
-status: d187_s80_review_blocked_analysis_eol_pin
+status: d188_s80_analysis_eol_pin_corrected_review_pending
 last_updated: 2026-10-15
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,9 +13,29 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-**LAB-002 S80 / ANALYZING / Protocol V2 ACTIVE. D187 independently recomputed the D186 scientific analysis and matched all recall/route/bootstrap/family/continuation results with scientific_errors=[] and INCONCLUSIVE disposition, but BLOCKED S80 exit on one artifact reproducibility defect: D186 analysis.json has Git-blob/canonical LF SHA 050c9d...5079c while a fresh Windows checkout produces CRLF SHA 65152c...b64e5. This is an EOL byte-pin defect only, not a scientific mismatch. S90 remains closed pending a narrow versioned pin correction and fresh review. A5 remains S99 archived.**
+**LAB-002 S80 / ANALYZING / Protocol V2 ACTIVE. D188 applies the narrow D187-authorized checkout-byte correction: the exact D186 analysis.json path is now pinned text eol=lf so fresh worktrees should reproduce the original canonical/Git-blob SHA 050c9d...5079c. No scientific source, sealed input, score, bootstrap, family guard or INCONCLUSIVE disposition changed. S80 exit remains pending a fresh independent review of the corrected committed checkpoint; S90 stays closed. A5 remains S99 archived.**
 
-## Active D187 — Independent S80 analysis review BLOCKED on D186 EOL byte pin (2026-10-15)
+## Active D188 — D186 S80 analysis checkout-EOL pin corrected; review pending (2026-10-15)
+
+D188 implements only the narrow correction authorized by D187. The exact D186 analysis path is now governed by:
+
+experiments/LAB-002-social-news-radar/manifests/d186-s80-v2-analysis/analysis.json text eol=lf
+
+The D186 analysis raw/canonical SHA remains 050c9dabd5e0d57dbc8c19f9bd4a64b2e7d3491c1b284e106c59bc5aef75079c. No analysis content or scientific result is changed.
+
+D186 scientific result remains INCONCLUSIVE: pooled Code recall 113/224 vs Fly 81/224; Fly-Code -1/7 with CI [-1/7,-1/7]; F4 guard failure; A fails; B remains NOT_MATCHED; CODE_DOMINATES=false.
+
+**Boundary:** D188 is a reproducibility correction, not S80 exit acceptance. No controller rerun, regeneration, retuning or rematching occurs. S90 remains closed.
+
+**Exact next:** commit/push D188, then run a fresh detached independent review of the corrected checkpoint. Only a passing review can satisfy the S80 exit evidence gate.
+
+D188 evidence:
+- experiments/LAB-002-social-news-radar/S80_ANALYSIS_PIN_CORRECTION_D188.md
+- experiments/LAB-002-social-news-radar/manifests/d188-s80-analysis-eol-pin-correction/checkpoint.json
+- experiments/LAB-002-social-news-radar/manifests/d188-s80-analysis-eol-pin-correction/tests.json
+- journal/2026-10-15-d188-s80-analysis-eol-pin-correction.md
+
+## Historical D187 — Independent S80 analysis review BLOCKED on D186 EOL byte pin; corrected by D188 (2026-10-15)
 
 D187 reviews exact committed D186 checkpoint d96938c1816621630baf78e0cc843735798ec9cd from a fresh detached Git-clean worktree with a separately authored stdlib-only scorer/bootstrap implementation that does not import the D186 analyzer.
 
@@ -27,7 +47,7 @@ Scientific recomputation matches D186 exactly: scientific_errors=[], pooled Fly-
 
 No controller rerun, batch regeneration, retuning, rematching or scientific result change is authorized. S90 remains closed.
 
-**Exact next:** commit/push D187, then make a narrow versioned LF/EOL pin correction without changing D186 scientific analysis, and independently review the corrected checkpoint.
+**Historical exact next, fulfilled by D188:** the narrow LF/EOL checkout-byte pin correction is now applied; fresh independent review remains required.
 
 D187 evidence:
 - experiments/LAB-002-social-news-radar/S80_REVIEW_D187.md

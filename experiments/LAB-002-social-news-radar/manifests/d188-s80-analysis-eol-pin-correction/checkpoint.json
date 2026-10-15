@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-188",
+  "date": "2026-10-15",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "state": "S80 / ANALYZING",
+  "purpose": "CORRECT_D186_ANALYSIS_CHECKOUT_EOL_PIN_ONLY",
+  "d187_blocker": "D186_ANALYSIS_WORKTREE_EOL_PIN",
+  "attribute_path": "experiments/LAB-002-social-news-radar/manifests/d186-s80-v2-analysis/analysis.json",
+  "attribute_contract": "text eol=lf",
+  "analysis_sha256": "050c9dabd5e0d57dbc8c19f9bd4a64b2e7d3491c1b284e106c59bc5aef75079c",
+  "scientific_analysis_changed": false,
+  "controller_rerun": false,
+  "batch_regeneration": false,
+  "retuning_or_rematching": false,
+  "continuation_disposition": "INCONCLUSIVE",
+  "s90_open": false,
+  "next_action": "Commit/push D188 and run a fresh independent review from the exact corrected commit before S90."
+}

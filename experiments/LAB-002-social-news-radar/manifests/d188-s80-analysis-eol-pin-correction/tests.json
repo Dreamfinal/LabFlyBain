@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-188",
+  "git_attribute_text": "set",
+  "git_attribute_eol": "lf",
+  "analysis_worktree_sha256": "050c9dabd5e0d57dbc8c19f9bd4a64b2e7d3491c1b284e106c59bc5aef75079c",
+  "expected_analysis_sha256": "050c9dabd5e0d57dbc8c19f9bd4a64b2e7d3491c1b284e106c59bc5aef75079c",
+  "analysis_sha_match": true,
+  "scientific_analysis_changed": false,
+  "overall": "CORRECTION_CANDIDATE_PASS_FRESH_WORKTREE_REVIEW_REQUIRED"
+}

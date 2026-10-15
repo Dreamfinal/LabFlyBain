@@ -2415,3 +2415,15 @@ rejected or changed. S80 remains active and S90 remains closed.
 
 Exact next: narrow versioned LF/EOL byte-pin correction, then fresh independent
 review. No controller rerun, regeneration, retuning or rematching is authorized.
+
+
+### D-188 D186 S80 Analysis Checkout-EOL Pin Correction (2026-10-15)
+
+D188 fixes only the D187 artifact reproducibility blocker by pinning the exact
+D186 analysis JSON path to text eol=lf in .gitattributes.
+
+Scientific analysis is unchanged: INCONCLUSIVE remains the frozen D186 result.
+No controller rerun, generation, retuning, reselection or rematching occurs.
+
+S80 remains ANALYZING. A fresh independent review of the exact committed D188
+checkpoint is required before S80 exit or any S90 transition.

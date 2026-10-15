@@ -166,3 +166,6 @@ experiments/LAB-002-social-news-radar/S40_*D147* -text
 journal/2026-10-14-d145-s40-action-transport.md -text
 journal/2026-10-14-d146-s40-code-prerun.md -text
 journal/2026-10-14-d147-s40-code-baseline.md -text
+
+# D188 pins D186 S80 analysis JSON to reproducible LF checkout bytes.
+experiments/LAB-002-social-news-radar/manifests/d186-s80-v2-analysis/analysis.json text eol=lf

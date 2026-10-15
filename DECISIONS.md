@@ -3903,3 +3903,17 @@ Evidence:
 - experiments/LAB-002-social-news-radar/manifests/d187-independent-s80-analysis-review/independent-review.json
 - experiments/LAB-002-social-news-radar/manifests/d187-independent-s80-analysis-review/checkpoint.json
 - journal/2026-10-15-d187-independent-s80-analysis-review.md.
+
+
+## D-188 — Correct D186 S80 analysis checkout-EOL pin only (2026-10-15)
+
+D188 addresses only D187's byte-reproducibility blocker. It adds an exact
+.gitattributes rule forcing the D186 analysis JSON to checkout as LF bytes.
+
+The analysis content and SHA remain 050c9d...5079c. No scientific source,
+sealed input, scoring result, bootstrap result, family result or continuation
+disposition changes.
+
+**Decision:** accept the narrow EOL-pin correction candidate. S80 remains active
+and S90 remains closed pending a fresh independent review of the exact committed
+D188 checkpoint.
