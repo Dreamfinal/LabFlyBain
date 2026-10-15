@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2
 state_id: S70
 state: RUNNING
-status: d177_v2_manifest_label_correction_validated_review_pending
+status: d178_v2_manifest_correction_accepted_replacement_plan_authorized
 last_updated: 2026-10-15
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,9 +13,28 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-**LAB-002 S70 / RUNNING / Protocol V2 ACTIVE. D177 validates a V2-local metadata-only correction for D176: both locked manifests now carry Protocol V2 while visible/truth bytes, generator quality and frozen Code9/Fly1 execution semantics remain unchanged. Clean tests 6/6, full dummy byte proof and DEV AppContainer action probe pass with errors=[]. D175 commitments remain valid/secret; D175 plan remains blocked because it pins pre-correction source. Fresh D178 independent review is required before a replacement plan. A5 remains S99 archived.**
+**LAB-002 S70 / RUNNING / Protocol V2 ACTIVE. D178 independently ACCEPTS D177's metadata-only manifest-label correction from clean commit `3ac3dd5`: source scope is only V2 adapter+test, independently regenerated dummy visible/truth hashes match D177, frozen Code9/Fly1 DEV action hashes remain unchanged, CPU scope stays `0.1/600/0.1`, and `errors=[]`. D175 commitments remain valid/unrevealed; D175 plan stays blocked. D178 authorizes a replacement plan referencing corrected source `c4a241b`; no V2 locked batch exists yet. A5 remains S99 archived.**
 
-## Active D177 — V2 manifest-label correction validated; independent review pending (2026-10-15)
+## Active D178 — D177 correction independently accepted; replacement plan authorized (2026-10-15)
+
+D178 reviewed exact committed D177 checkpoint `3ac3dd5` from a clean detached checkout without using the D177 relabel helper as its own proof.
+
+Independent review confirms scientific source scope is exactly `src/lab002_s70_v2.py` plus `tests/synthetic_attention_s70_v2/test_protocol_v2.py`, with no later `src/scripts/tests/data` drift. It regenerates the full deterministic dummy batch via frozen S20 + historical V1 `build_material()`, manually applies the expected V2 label rule, and reproduces D177 visible/truth hashes exactly: `60c9f4ad...a9fab` / `1a83a2db...7386`.
+
+D177 DEV probe entries independently match frozen D150 Code9 / D155 Fly1 action hashes for ordinals 0,1,223,447; CPU scope remains `0.1 -> 600 -> 0.1`. Review verdict: **PASS_ACCEPT_D177_CORRECTION**, `errors=[]`.
+
+D175 commitments remain unchanged/secret. No V2 locked batch exists. D175 plan remains blocked because it pins `bd8e607` rather than corrected `c4a241b`.
+
+**Exact next:** freeze a replacement V2 one-pass generation/execution plan referencing `c4a241b`, retaining the D175 commitments and all D175 scientific/execution rules. Commit/push that replacement plan before any V2 generation.
+
+D178 evidence:
+- `experiments/LAB-002-social-news-radar/S70_V2_MANIFEST_CORRECTION_REVIEW_D178.md`
+- `experiments/LAB-002-social-news-radar/manifests/d178-independent-v2-manifest-correction-review/independent-review.json`
+- `experiments/LAB-002-social-news-radar/manifests/d178-independent-v2-manifest-correction-review/checkpoint.json`
+- `experiments/LAB-002-social-news-radar/manifests/d178-independent-v2-manifest-correction-review/tests.json`
+- `journal/2026-10-15-d178-independent-v2-manifest-correction-review.md`
+
+## Historical D177 — V2 manifest-label correction validated; accepted by D178
 
 D177 correction commit `c4a241b` changes only V2 generation metadata handling: after inherited V1 materialization returns, V2 copies the contestant/evaluator manifests and sets only their `protocol_id` fields to `LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2`.
 
@@ -25,7 +44,7 @@ A real DEV-only AppContainer probe on ordinals 0,1,223,447 reproduces frozen Cod
 
 No V2 locked batch exists. D175 commitments/secrets remain valid and unrevealed. D175 plan stays blocked because it pins `bd8e607` rather than corrected `c4a241b`.
 
-**Exact next:** fresh independent D178 review of D177. If accepted, freeze a replacement V2 one-pass plan referencing `c4a241b` and retaining the D175 commitments before any generation.
+**Historical exact next, fulfilled by D178:** independent review accepted D177. Replacement V2 plan referencing `c4a241b` is now authorized; generation remains closed until that plan is committed/pushed.
 
 D177 evidence:
 - `experiments/LAB-002-social-news-radar/S70_V2_MANIFEST_CORRECTION_D177.md`

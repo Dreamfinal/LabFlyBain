@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-178",
+  "date": "2026-10-15",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "phase": "S70 / RUNNING",
+  "protocol_id": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2",
+  "reviewed_commit": "3ac3dd5",
+  "correction_commit": "c4a241b",
+  "verdict": "PASS_ACCEPT_D177_CORRECTION_REPLACEMENT_PLAN_AUTHORIZED",
+  "independent_review": "experiments/LAB-002-social-news-radar/manifests/d178-independent-v2-manifest-correction-review/independent-review.json",
+  "d175_commitments_preserved": true,
+  "d175_plan_blocked": true,
+  "replacement_plan_authorized": true,
+  "v2_locked_batches_generated": false,
+  "secrets_revealed": false,
+  "s80_open": false,
+  "next_action": "Freeze a replacement V2 one-pass plan referencing c4a241b and retaining D175 commitments. Commit/push it before any V2 locked generation."
+}

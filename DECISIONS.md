@@ -3629,3 +3629,28 @@ Evidence:
 - `experiments/LAB-002-social-news-radar/S70_V2_MANIFEST_CORRECTION_D177.md`
 - `experiments/LAB-002-social-news-radar/manifests/d177-v2-manifest-label-correction/checkpoint.json`
 - `journal/2026-10-15-d177-v2-manifest-label-correction.md`.
+
+
+## D-178 — Independently ACCEPT D177 V2 manifest correction (2026-10-15)
+
+D178 independently reviews committed D177 `3ac3dd5` without trusting the D177
+relabel helper as its own proof.
+
+It regenerates the full dummy material from frozen S20 + historical
+materialization, manually applies the expected V2 label rule and reproduces
+D177 hashes. Source scope is only V2 adapter/test; frozen Code9/Fly1 action
+hashes and 0.1/600/0.1 CPU scoping remain unchanged.
+
+Verdict: **PASS_ACCEPT_D177_CORRECTION**, errors=[].
+
+D175 commitments remain valid/unrevealed and no V2 batch exists. D175 plan stays
+blocked because it pins old source.
+
+**Decision:** authorize a replacement one-pass V2 plan referencing `c4a241b`
+and retaining the D175 commitments/rules. No generation before that plan is
+committed/pushed.
+
+Evidence:
+- `experiments/LAB-002-social-news-radar/S70_V2_MANIFEST_CORRECTION_REVIEW_D178.md`
+- `experiments/LAB-002-social-news-radar/manifests/d178-independent-v2-manifest-correction-review/checkpoint.json`
+- `journal/2026-10-15-d178-independent-v2-manifest-correction-review.md`.

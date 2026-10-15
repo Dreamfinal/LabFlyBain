@@ -1,0 +1,40 @@
+{
+  "correction_commit": "c4a241b",
+  "correction_scope": [
+    "src/lab002_s70_v2.py",
+    "tests/synthetic_attention_s70_v2/test_protocol_v2.py"
+  ],
+  "cpu_scope": [
+    0.1,
+    600.0,
+    0.1
+  ],
+  "d175_commitments_preserved": true,
+  "decision_id": "D-178",
+  "dev_action_hashes_match_frozen": true,
+  "dev_probe_ordinals": [
+    0,
+    1,
+    223,
+    447
+  ],
+  "errors": [],
+  "independent_dummy": {
+    "base_manifest_protocol_ids": [
+      "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1",
+      "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1"
+    ],
+    "episodes": 448,
+    "manual_corrected_protocol_ids": [
+      "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2",
+      "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2"
+    ],
+    "truth_sha256": "1a83a2db63a5789645d06a896158d701928aa221f972b7fb6dcc0a685bb37386",
+    "visible_sha256": "60c9f4adeec72041a602614a187703b0fcb8140de74f64963ca343282e9a9fab"
+  },
+  "reviewed_commit": "3ac3dd5",
+  "schema_version": 1,
+  "secrets_revealed": false,
+  "v2_locked_batches_generated": false,
+  "verdict": "PASS_ACCEPT_D177_CORRECTION"
+}

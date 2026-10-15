@@ -2103,3 +2103,34 @@ replacement V2 one-pass plan reference `c4a241b` and reuse the still-secret
 D175 commitments.
 
 Source: D177 report/checkpoint/tests/proofs/journal.
+
+
+### D-178 Independent Acceptance of D177 V2 Manifest Correction (2026-10-15)
+
+D-178 independently reviews committed D177 checkpoint `3ac3dd5` from a fresh
+detached clean checkout.
+
+The review does not use D177's relabel helper as its source of truth. It
+regenerates the full deterministic dummy batch using frozen S20 plus historical
+V1 materialization, manually applies the expected V2 protocol-label rule and
+reproduces D177 visible/truth hashes exactly.
+
+Independent findings:
+- source scope is only `src/lab002_s70_v2.py` and its V2 test;
+- no post-correction scientific drift through D177 evidence;
+- dummy visible/truth hashes match D177;
+- inherited labels V1/V1 manually become V2/V2;
+- D177 DEV probe hashes match frozen D150 Code9 / D155 Fly1 evidence;
+- CPU limit scope remains 0.1 -> 600 -> 0.1;
+- D175 commitments remain unchanged and secret;
+- no V2 locked batch exists.
+
+Review verdict: **PASS_ACCEPT_D177_CORRECTION**, errors=[].
+
+D175 plan remains blocked because it pins pre-correction source `bd8e607`.
+
+Exact next: freeze a replacement V2 one-pass plan referencing corrected
+`c4a241b`, retaining D175 commitments and all D175 scientific/execution rules.
+Commit/push that plan before any V2 locked generation.
+
+Source: D178 report/checkpoint/tests/independent review.

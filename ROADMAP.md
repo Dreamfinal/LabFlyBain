@@ -106,19 +106,19 @@ activity than an expensive LLM/editor can inspect continuously.
 
 D-107 establishes the desired PRODUCT: a cheap Code/Fly attention/navigation
 controller for real social browsing, with LLM reasoning only after ROUTE.
-**Current first experiment: D-177 S70 / RUNNING — V2 manifest-label correction VALIDATED; independent review pending.**
-D177 correction commit `c4a241b` fixes only V2 contestant/evaluator manifest
-`protocol_id` labels after inherited materialization. Full dummy 448-episode proof
-shows visible/truth bytes identical before/after relabel, deterministic 448/448
-regeneration, unchanged quality and V2/V2 corrected labels.
+**Current first experiment: D-178 S70 / RUNNING — V2 manifest correction INDEPENDENTLY ACCEPTED; replacement plan authorized.**
+D178 independently reviewed committed D177 from a clean checkout. Source scope
+is only V2 adapter + test; manual reconstruction from frozen S20 + historical
+materialization reproduces D177 visible/truth hashes and V2/V2 corrected labels.
+Frozen Code9/Fly1 DEV action hashes and CPU scope 0.1/600/0.1 remain unchanged;
+review verdict PASS with errors=[].
 
-Clean V2 tests pass 6/6. DEV AppContainer probe on 0/1/223/447 reproduces frozen
-Code9/Fly1 action hashes and CPU scope 0.1/600/0.1 with errors=[]. No V2 locked
-batch exists; D175 commitments remain valid/secret. D175 plan stays blocked
-because it pins pre-correction source.
+No V2 locked batch exists. D175 commitments remain valid/unrevealed while D175
+plan stays blocked because it pins old source `bd8e607`.
 
-Exact next is fresh independent D178 review. If accepted, freeze a replacement
-one-pass V2 plan referencing `c4a241b` before generation.
+Exact next is freeze a replacement one-pass plan referencing corrected
+`c4a241b`, preserving all D175 rules/commitments, then commit/push before any
+V2 generation.
 
 North Star:
 
@@ -479,7 +479,7 @@ is ready.
 Run the frozen locked chronological social replay/collection evaluation exactly
 under the frozen protocol.
 
-**LAB-002 status: ACTIVE / V2-CORRECTION-REVIEW — D177 metadata-only manifest-label correction validated; D178 independent review required before replacement generation plan.**
+**LAB-002 status: ACTIVE / V2-REPLACEMENT-PLAN — D178 accepted D177 correction; replacement plan referencing c4a241b required before V2 generation.**
 
 ### S80 — ANALYZING
 Calculate the predeclared Story Recall, LLM Workload/Token Reduction,
