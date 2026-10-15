@@ -2004,3 +2004,39 @@ an exact frozen generation/execution plan may enter Git; the commitment
 checkpoint must be committed/pushed before any V2 locked generation.
 
 Source: D174 report, reviewer, tests and checkpoint.
+
+
+### D-175 Protocol V2 Fresh Commitment Freeze (2026-10-15)
+
+After D174 independently accepted the V2 implementation, D175 creates fresh V2
+evaluator custody and freezes the exact one-pass locked generation/execution
+plan before any V2 locked batch exists.
+
+Two independent 32-byte V2 seed masters and two independent exactly-32-byte
+salts were generated with a CSPRNG outside Git/shared workspace. Secret bytes
+and derived masters were not emitted. ACL custody is restricted to the local
+owner account and SYSTEM.
+
+Published commitments:
+- LAB002-V2-LOCKED-A:
+  `2c614e08ceab4263ab75b5e8fa270c90e75acd48f48c3fbc35ce811f07aa7007`
+- LAB002-V2-LOCKED-B:
+  `07815c71758b31dd47e652629f85b379db249db0c3fc5dff5a01ad5419c1ab95`.
+
+Second-pass library verification returned A_match=true and B_match=true.
+
+The frozen D175 plan pins Protocol V2 implementation/frozen evidence, fresh V2
+batch IDs and domains, Code9/Fly1 only, B=NOT_MATCHED, exactly 448 episodes per
+batch, one-pass/no-manual-rerun, 600 s child CPU, 64 MiB RSS, unchanged timer
+qualification, required generation/run/analysis-input seals and no S80 inference
+in S70. `verify_plan()` passes under pinned CPython 3.14.4.
+
+Historical V1 D166/D167 remains immutable; V1 batches/secrets are not reused or
+revealed.
+
+At D175 no V2 locked batch or controller execution exists.
+
+Exact next: commit/push D175. Only after remote publication may fresh V2 A/B be
+generated exactly once and sealed before controller execution.
+
+Source: D175 report, commitments, run plan and checkpoint.

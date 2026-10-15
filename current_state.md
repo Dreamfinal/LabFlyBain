@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2
 state_id: S70
 state: RUNNING
-status: d174_v2_implementation_accepted_commitment_phase_authorized
+status: d175_v2_commitments_plan_frozen_generation_pending
 last_updated: 2026-10-15
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,9 +13,28 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-**LAB-002 S70 / RUNNING / Protocol V2 ACTIVE. D174 independently ACCEPTED the D173 V2 implementation: source scope is V2-only, frozen V1 files are unchanged, CPU gate scopes `0.1 -> 600 -> 0.1`, and an independently recomputed full-DEV triplet digest exactly matches the 448-tape / 896-child D173 replay. No early V2 custody artifact exists. Fresh V2 evaluator secret/commitment phase is now authorized; no locked batch/run exists yet. A5 remains S99 archived.**
+**LAB-002 S70 / RUNNING / Protocol V2 ACTIVE. D175 freezes fresh V2 commitments and the exact one-pass locked generation/execution plan after D174 implementation acceptance. Two fresh external evaluator secrets exist; only commitments are published. Plan pins Code9/Fly1, fresh V2 A/B, 600s CPU, 64 MiB RSS, no-rerun and sealing rules; `verify_plan()` passes. No V2 locked batch or controller run exists yet. Historical V1 remains preserved. A5 remains S99 archived.**
 
-## Active D174 — V2 implementation independently accepted; commitment phase authorized (2026-10-15)
+## Active D175 — Fresh V2 commitments + one-pass plan frozen; generation pending (2026-10-15)
+
+Two new independent V2 seed masters and exactly-32-byte salts were CSPRNG-generated under evaluator-only external custody after D174 acceptance. Secret bytes/derived masters were not emitted to Git or conversation; ACL custody is restricted. Second-pass library verification returns `A_match=true`, `B_match=true`.
+
+Published commitments: A `2c614e08ceab4263ab75b5e8fa270c90e75acd48f48c3fbc35ce811f07aa7007`; B `07815c71758b31dd47e652629f85b379db249db0c3fc5dff5a01ad5419c1ab95`.
+
+The D175 plan pins V2 implementation commit `bd8e607`, D174 review, frozen generator/Code/Fly/S60/V1 historical artifacts, fresh batch IDs `LAB002-V2-LOCKED-A/B`, V2 commitment/PRNG domains, Code9/Fly1 only, B=NOT_MATCHED, exactly 448 episodes/batch, one-pass/no-manual-rerun, `600.0s` CPU, `64 MiB` RSS, 10 s tick watchdog as safety only, generation seals before execution and run/analysis-input seals before reveal. Plan `verify_plan()` passes.
+
+**Boundary:** fresh V2 secrets exist external=YES; commitments frozen=YES; derived masters revealed=NO; V2 locked batches generated=NO; controller execution=NO; S80=NO. V1 batches/secrets are not reused or revealed.
+
+**Exact next:** commit/push D175. Only after `origin/main` contains D175 may fresh V2 locked A/B be generated exactly once. Seal generation hashes before any controller execution.
+
+D175 evidence:
+- `experiments/LAB-002-social-news-radar/S70_V2_COMMITMENT_FREEZE_D175.md`
+- `experiments/LAB-002-social-news-radar/manifests/d175-v2-commitment-freeze/commitments.json`
+- `experiments/LAB-002-social-news-radar/manifests/d175-v2-commitment-freeze/run-plan.json`
+- `experiments/LAB-002-social-news-radar/manifests/d175-v2-commitment-freeze/checkpoint.json`
+- `journal/2026-10-15-d175-v2-commitment-freeze.md`
+
+## Historical D174 — V2 implementation independently accepted; fulfilled by D175 commitment freeze
 
 D174 reviewed final committed D173 checkpoint `0246498` from a fresh detached clean worktree. Review verdict: **PASS_ACCEPT_V2_IMPLEMENTATION**, `errors=[]`.
 
@@ -25,7 +44,7 @@ Without importing the V2 adapter, D174 independently recomputed the full-DEV rep
 
 No V2 commitment, secret, locked-generation or locked-execution artifact existed at review time. Historical V1/D166/D167 remains immutable.
 
-**Exact next:** begin a fresh V2 evaluator-only commitment phase: generate independent V2 seed/salt secrets outside Git/shared workspace, publish only commitments plus an exact one-pass generation/execution plan, and commit/push that commitment-only checkpoint before any V2 locked generation.
+**Historical exact next, fulfilled by D175:** fresh V2 commitments and exact one-pass plan are frozen. D175 must be committed/pushed before any V2 locked generation.
 
 D174 evidence:
 - `experiments/LAB-002-social-news-radar/S70_RECOVERY_V2_IMPLEMENTATION_REVIEW_D174.md`

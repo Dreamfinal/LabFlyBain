@@ -106,21 +106,19 @@ activity than an expensive LLM/editor can inspect continuously.
 
 D-107 establishes the desired PRODUCT: a cheap Code/Fly attention/navigation
 controller for real social browsing, with LLM reasoning only after ROUTE.
-**Current first experiment: D-174 S70 / RUNNING — V2 implementation ACCEPTED; commitment phase authorized.**
-D174 independently reviewed final committed D173 checkpoint `0246498` and
-accepted the V2 implementation with `errors=[]`. Source scope contains only new
-V2 files; frozen V1 files remain unchanged; CPU validity scope is
-`0.100 -> 600.0 -> 0.100` seconds.
+**Current first experiment: D-175 S70 / RUNNING — fresh V2 commitments + one-pass plan FROZEN; generation pending.**
+After D174 acceptance, two fresh independent V2 seed/salt sets were created
+under external evaluator-only custody. Only commitments are public; second-pass
+library verification returns A_match=true and B_match=true.
 
-Without importing the V2 adapter, D174 independently recomputed the full DEV
-triplet digest from raw contestant tapes plus frozen D150 Code9/D155 Fly1 action
-hashes. SHA-256 `4af9135ca71f0553bcce1c976887eeff6178244e327cd24c6279c490c365db17`
-matches D173 exactly. Full replay remains 448 tapes / 896 children with exact
-action/input parity and hard gates passed.
+D175 freezes the exact fresh V2 A/B plan: Code9/Fly1, B=NOT_MATCHED, 448
+episodes/batch, fresh batch identities/domains, no V1 reuse, one pass only,
+manual rerun prohibited, 600 s child CPU, 64 MiB RSS, unchanged timer
+qualification, generation seals before execution and run/analysis-input seals
+before reveal. `verify_plan()` passes under pinned CPython 3.14.4.
 
-No V2 custody artifact existed at review time. Fresh evaluator-only V2 secrets
-and commitments may now be created, but a commitment-only plan must be
-committed/pushed before any V2 locked generation.
+No V2 locked batch or controller run exists yet. D175 must be committed/pushed
+before fresh V2 A/B generation exactly once.
 
 North Star:
 
@@ -481,7 +479,7 @@ is ready.
 Run the frozen locked chronological social replay/collection evaluation exactly
 under the frozen protocol.
 
-**LAB-002 status: ACTIVE / V2-COMMITMENT-PHASE — D174 independently accepted the V2 implementation; fresh V2 commitments + frozen plan are next, before any V2 locked generation.**
+**LAB-002 status: ACTIVE / V2-COMMITMENTS-FROZEN — D175 fresh commitments and one-pass plan frozen; must be pushed before V2 locked generation.**
 
 ### S80 — ANALYZING
 Calculate the predeclared Story Recall, LLM Workload/Token Reduction,

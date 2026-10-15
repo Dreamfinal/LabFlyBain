@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-175",
+  "date": "2026-10-15",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "phase": "S70 / RUNNING",
+  "protocol_id": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2",
+  "status": "V2_COMMITMENTS_AND_ONE_PASS_PLAN_FROZEN_GENERATION_PENDING",
+  "implementation_commit": "bd8e607",
+  "d174_review_commit": "0829176",
+  "commitments": {
+    "LAB002-V2-LOCKED-A": "2c614e08ceab4263ab75b5e8fa270c90e75acd48f48c3fbc35ce811f07aa7007",
+    "LAB002-V2-LOCKED-B": "07815c71758b31dd47e652629f85b379db249db0c3fc5dff5a01ad5419c1ab95"
+  },
+  "commitment_verification": {
+    "A_match": true,
+    "B_match": true,
+    "secret_bytes_emitted": false,
+    "derived_master_emitted": false
+  },
+  "plan": {
+    "path": "experiments/LAB-002-social-news-radar/manifests/d175-v2-commitment-freeze/run-plan.json",
+    "bytes": 10421,
+    "sha256": "343e1dbbcf14381b10d3f156499eafdda4a00fd8b8f4a646459864d04e076a96",
+    "verify_plan": "PASS",
+    "cpu_hard_ceiling_seconds": 600,
+    "rss_hard_ceiling_bytes": 67108864,
+    "one_pass_only": true,
+    "manual_rerun_prohibited": true
+  },
+  "custody": {
+    "fresh_v2_secrets_exist_external": true,
+    "secrets_in_git": false,
+    "v1_secrets_reused": false,
+    "secrets_revealed": false,
+    "prng_masters_revealed": false,
+    "acl_restricted": true
+  },
+  "v2_locked_batches_generated": false,
+  "v2_locked_execution_started": false,
+  "s80_open": false,
+  "next_action": "Commit/push D175 before any V2 locked generation. Then generate exactly V2 A/B once, validate and seal public generation hashes before controller execution."
+}

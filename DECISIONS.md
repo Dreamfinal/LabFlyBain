@@ -3545,3 +3545,37 @@ Evidence:
 - `experiments/LAB-002-social-news-radar/S70_RECOVERY_V2_IMPLEMENTATION_REVIEW_D174.md`
 - `experiments/LAB-002-social-news-radar/manifests/d174-independent-v2-implementation-review/checkpoint.json`
 - `journal/2026-10-15-d174-independent-v2-implementation-review.md`.
+
+
+## D-175 — Freeze fresh Protocol V2 commitments and one-pass plan (2026-10-15)
+
+D175 follows D174 implementation acceptance.
+
+Fresh V2 evaluator-only seed/salt material was generated outside Git/shared
+workspace and only commitments are published. Second-pass verification matches
+both commitments.
+
+The exact V2 plan freezes:
+- fresh LAB002-V2-LOCKED-A/B identities and V2 domains;
+- frozen Code9/Fly1; B=NOT_MATCHED;
+- 448 episodes/batch;
+- one-pass-only/manual-rerun-prohibited;
+- 600 s child process-CPU validity ceiling;
+- 64 MiB RSS;
+- unchanged measurement/timer qualification/inference rules;
+- generation seals before execution;
+- run-output and analysis-input seals before reveal;
+- no S80 inference in S70.
+
+`verify_plan()` PASS.
+
+Historical V1 remains immutable and is not reused/revealed.
+
+**Decision:** freeze D175 commitments and plan. No V2 locked generation is
+authorized until D175 is committed/pushed.
+
+Evidence:
+- `experiments/LAB-002-social-news-radar/S70_V2_COMMITMENT_FREEZE_D175.md`
+- `experiments/LAB-002-social-news-radar/manifests/d175-v2-commitment-freeze/commitments.json`
+- `experiments/LAB-002-social-news-radar/manifests/d175-v2-commitment-freeze/run-plan.json`
+- `experiments/LAB-002-social-news-radar/manifests/d175-v2-commitment-freeze/checkpoint.json`.
