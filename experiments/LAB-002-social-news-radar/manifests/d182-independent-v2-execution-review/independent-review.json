@@ -1,0 +1,36 @@
+{
+  "B_precontroller_failure_non_scientific": true,
+  "analysis_input_manifest_sha256": "de36a2cb8234fcf422dcdd67d4802061d7a88e1d04799577cb8b7dd97d8969c2",
+  "batches": {
+    "LAB002-V2-LOCKED-A": {
+      "code_cpu_qualified_episodes": 0,
+      "fly_cpu_qualified_episodes": 0,
+      "max_code_child_cpu_seconds": 0.078125,
+      "max_code_peak_rss_bytes": 11051008,
+      "max_fly_child_cpu_seconds": 0.078125,
+      "max_fly_peak_rss_bytes": 11005952,
+      "run_output_sha256": "e1c0f73e91599d4779d744698a0451b881122c4f3434d92fe22da925ab76b21b",
+      "visible_sha256": "d0a852b5a8df14f3977e0716253b3c61817a06d4c64ea823ef430b62c798b830"
+    },
+    "LAB002-V2-LOCKED-B": {
+      "code_cpu_qualified_episodes": 0,
+      "fly_cpu_qualified_episodes": 0,
+      "max_code_child_cpu_seconds": 0.078125,
+      "max_code_peak_rss_bytes": 11014144,
+      "max_fly_child_cpu_seconds": 0.0625,
+      "max_fly_peak_rss_bytes": 11055104,
+      "run_output_sha256": "a60c70a22e3286f1269a0521f610969d4613b4f0df05e2964b485f19dfaff94f",
+      "visible_sha256": "3d6c6c82c715d071b5fa1086ee3810d250fb61655e8cd36fa1f2e5b4b0a45c9d"
+    }
+  },
+  "clean_review_worktree": true,
+  "d180_to_d181_src_scripts_tests_data_diff": "",
+  "decision_id": "D-182",
+  "errors": [],
+  "locked_quality_metrics_computed": false,
+  "reviewed_commit": "21c21de",
+  "schema_version": 1,
+  "secret_reveal_artifacts_tracked": [],
+  "truth_content_read": false,
+  "verdict": "PASS_ACCEPT_D181_SEALED_EXECUTION"
+}

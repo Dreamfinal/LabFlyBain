@@ -3728,3 +3728,31 @@ Evidence:
 - `experiments/LAB-002-social-news-radar/S70_V2_LOCKED_EXECUTION_D181.md`
 - `experiments/LAB-002-social-news-radar/manifests/d181-v2-locked-execution/checkpoint.json`
 - `journal/2026-10-15-d181-v2-locked-execution.md`.
+
+
+## D-182 — Independently ACCEPT D181 sealed V2 execution (2026-10-15)
+
+D182 reviews exact committed D181 checkpoint `21c21de` from a fresh clean
+worktree without rerunning controllers or reading evaluator truth.
+
+Both the committed D181 verifier and an independently authored reviewer pass with
+zero errors. They reproduce A/B raw output hashes, all contestant-visible
+tape/action/resource evidence, lane/input parity, AppContainer/one-core hard gates,
+run-seal summaries and analysis-input SHA
+`de36a2cb8234fcf422dcdd67d4802061d7a88e1d04799577cb8b7dd97d8969c2`.
+
+D182 also accepts the B pre-controller import event as non-scientific. No
+scientific B rerun occurred.
+
+No locked quality metric is computed and no secret-reveal artifact exists yet.
+
+**Decision:** ACCEPT D181 SEALED EXECUTION.
+
+After D182 commit/push, Protocol V2 seed/salt reveal and deterministic locked-batch
+regeneration are authorized. S80 remains CLOSED until a later explicit lifecycle
+transition.
+
+Evidence:
+- `experiments/LAB-002-social-news-radar/S70_V2_EXECUTION_REVIEW_D182.md`
+- `experiments/LAB-002-social-news-radar/manifests/d182-independent-v2-execution-review/checkpoint.json`
+- `journal/2026-10-15-d182-independent-v2-execution-review.md`.

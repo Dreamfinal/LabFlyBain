@@ -2243,3 +2243,40 @@ Exact next: commit/push D181 and perform a fresh independent D182 review. Only
 after D182 accepts the sealed execution may V2 seed/salt reveal occur.
 
 Source: D181 report, journal and manifest evidence.
+
+
+### D-182 Independent Acceptance of D181 Protocol V2 Sealed Execution (2026-10-15)
+
+D-182 independently reviews exact committed D181 checkpoint `21c21de` from a
+fresh detached clean worktree.
+
+The committed D181 verifier rerun returns PASS with zero errors. A separate
+stdlib-only reviewer, without importing the D181 verifier or runner, independently
+recomputes both external raw output hashes, all 448 contestant-visible tape/action/
+resource rows per batch, alternating lane assignment, input/consumed parity,
+AppContainer/one-core execution, 600 s CPU / 64 MiB RSS gates, run-seal resource
+summaries and the analysis-input manifest bytes/hash.
+
+Independent verdict: PASS_ACCEPT_D181_SEALED_EXECUTION, errors=[].
+
+Frozen hashes remain:
+- A raw output e1c0f73e91599d4779d744698a0451b881122c4f3434d92fe22da925ab76b21b
+- B raw output a60c70a22e3286f1269a0521f610969d4613b4f0df05e2964b485f19dfaff94f
+- analysis-input de36a2cb8234fcf422dcdd67d4802061d7a88e1d04799577cb8b7dd97d8969c2
+
+D182 independently accepts the preserved B-side pre-controller ImportError as a
+non-scientific invocation event: no controller/raw output/seal existed for that
+event; the subsequent B controller run is the single scientific B execution.
+
+No evaluator truth content is read, no locked quality metric is computed, no
+D180->D181 canonical src/scripts/tests/data diff exists, and no secret-reveal
+artifact is tracked. CPU comparison remains UNQUALIFIED.
+
+Protocol V2 post-seal reveal prerequisites are therefore independently satisfied.
+
+**D182 decision: ACCEPT D181 sealed execution.**
+
+After D182 is committed/pushed, V2 seed/salt reveal plus deterministic regeneration
+is authorized for reproducibility only. S80 inference remains CLOSED.
+
+Source: D182 report, journal and manifest evidence.

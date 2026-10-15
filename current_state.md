@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2
 state_id: S70
 state: RUNNING
-status: d181_v2_locked_execution_sealed_review_pending
+status: d182_v2_execution_seal_accepted_reveal_authorized
 last_updated: 2026-10-15
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,9 +13,30 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-**LAB-002 S70 / RUNNING / Protocol V2 ACTIVE. D181 completed the frozen D179 condition-A Code9/Fly1 execution exactly once on each fresh V2 locked batch A/B, sealed both raw run-output hashes plus the analysis-input manifest hash, and independently verified contestant-tape/action/resource parity with `errors=[]` without reading evaluator truth. Secrets remain unrevealed and no S80 quality/inference metric has been computed. D181 is pending fresh independent review before reveal. A5 remains S99 archived.**
+**LAB-002 S70 / RUNNING / Protocol V2 ACTIVE. D182 independently ACCEPTED D181's sealed V2 A/B execution from a clean committed checkpoint without rerunning controllers or reading evaluator truth. Raw A/B output hashes, all contestant-visible tape/action/resource evidence, 600s/64MiB gates and analysis-input seal independently recompute with `errors=[]`. The post-seal V2 seed/salt reveal is now authorized after D182 commit; S80 remains closed. A5 remains S99 archived.**
 
-## Active D181 — V2 A/B execution + analysis-input sealed; D182 review pending (2026-10-15)
+## Active D182 — V2 sealed execution independently accepted; post-seal reveal authorized (2026-10-15)
+
+D182 reviewed exact committed D181 checkpoint `21c21de` from a fresh detached clean worktree. The committed D181 verifier rerun passes `errors=[]`; a separate stdlib-only reviewer independently recomputes both external raw output hashes, all 448 contestant-visible tape/action/resource rows per batch, lane/input parity, AppContainer/one-core/hard resource gates, run-seal summaries, D180->D181 scientific diff and analysis-input manifest bytes/hash.
+
+Independent verdict: **PASS_ACCEPT_D181_SEALED_EXECUTION**, `errors=[]`. A raw output SHA remains `e1c0f73e...6b21b`; B remains `a60c70a2...ff94f`; analysis-input manifest SHA remains `de36a2cb...69c2`.
+
+D182 independently accepts the preserved B pre-controller CLI import event as non-scientific: no controller startup/output/seal existed for that event; the subsequent B controller run is the single scientific B execution.
+
+The review reads no evaluator truth, computes no locked quality metric, finds no D180->D181 `src/scripts/tests/data` diff and finds no tracked secret-reveal artifact. CPU comparison remains UNQUALIFIED because 0/448 episodes qualify for both policies in both batches.
+
+**Reveal boundary:** Protocol V2's generation, run-output and analysis-input hashes are now sealed and independently accepted. Post-seal V2 seed/salt reveal is authorized **only after D182 is committed/pushed**. S80 inference remains closed.
+
+**Exact next:** commit/push D182, then D183 may publish the V2 seed/salt reveal, recompute commitments/derived PRNG masters and deterministically regenerate both locked batches to the already-sealed D180 hashes. No S80 inference in D183.
+
+D182 evidence:
+- `experiments/LAB-002-social-news-radar/S70_V2_EXECUTION_REVIEW_D182.md`
+- `experiments/LAB-002-social-news-radar/manifests/d182-independent-v2-execution-review/clean-d181-verifier.json`
+- `experiments/LAB-002-social-news-radar/manifests/d182-independent-v2-execution-review/independent-review.json`
+- `experiments/LAB-002-social-news-radar/manifests/d182-independent-v2-execution-review/checkpoint.json`
+- `journal/2026-10-15-d182-independent-v2-execution-review.md`
+
+## Historical D181 — V2 A/B execution + analysis-input sealed; accepted by D182
 
 Batch A completed one scientific controller execution: 448 episodes / 896 fresh children; raw output SHA `e1c0f73e...6b21b`; max Code/Fly child CPU `0.078125/0.078125s`; hard 600s/64MiB gates pass.
 
@@ -29,7 +50,7 @@ CPU-qualified episodes remain 0/448 for both policies in both batches, so compar
 
 **Boundary:** raw locked observations/truth and raw action/resource traces remain evaluator-only outside Git; seed/salt/derived masters remain unrevealed; locked recall/route/continuation/dominance/winner metrics are not computed; S80 remains closed.
 
-**Exact next:** commit/push D181, then perform fresh independent D182 review from the committed checkpoint. Only after D182 accepts the sealed execution may V2 seed/salt reveal occur for reproducibility.
+**Historical exact next, fulfilled by D182:** independent review accepted the sealed execution. After D182 commit/push, post-seal V2 seed/salt reveal and deterministic regeneration are authorized; S80 remains closed.
 
 D181 evidence:
 - `experiments/LAB-002-social-news-radar/S70_V2_LOCKED_EXECUTION_D181.md`

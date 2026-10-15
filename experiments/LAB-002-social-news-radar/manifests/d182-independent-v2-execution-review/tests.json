@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-182",
+  "reviewed_commit": "21c21de",
+  "clean_committed_verifier": {
+    "verdict": "PASS",
+    "errors": []
+  },
+  "independent_review": {
+    "verdict": "PASS_ACCEPT_D181_SEALED_EXECUTION",
+    "errors": [],
+    "clean_review_worktree": true,
+    "truth_content_read": false,
+    "locked_quality_metrics_computed": false,
+    "d180_to_d181_scientific_diff": "",
+    "secret_reveal_artifacts_tracked": []
+  },
+  "run_A_sha256": "e1c0f73e91599d4779d744698a0451b881122c4f3434d92fe22da925ab76b21b",
+  "run_B_sha256": "a60c70a22e3286f1269a0521f610969d4613b4f0df05e2964b485f19dfaff94f",
+  "analysis_input_manifest_sha256": "de36a2cb8234fcf422dcdd67d4802061d7a88e1d04799577cb8b7dd97d8969c2",
+  "B_precontroller_failure_non_scientific": true,
+  "secret_reveal_authorized_after_commit": true,
+  "s80_open": false,
+  "overall": "ACCEPT_D181_SEALED_EXECUTION_REVEAL_NEXT"
+}

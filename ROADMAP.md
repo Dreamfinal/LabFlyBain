@@ -106,24 +106,23 @@ activity than an expensive LLM/editor can inspect continuously.
 
 D-107 establishes the desired PRODUCT: a cheap Code/Fly attention/navigation
 controller for real social browsing, with LLM reasoning only after ROUTE.
-**Current first experiment: D-181 S70 / RUNNING — V2 A/B controller execution + analysis-input SEALED; D182 review pending.**
-Frozen Code9/Fly1 completed exactly one scientific controller execution on each
-fresh V2 locked batch A/B. Public run seals bind evaluator-only raw action/resource
-outputs: A `e1c0f73e...6b21b`, B `a60c70a2...ff94f`. The sealed analysis-input
-manifest SHA is `de36a2cb...69c2`.
+**Current first experiment: D-182 S70 / RUNNING — D181 sealed execution INDEPENDENTLY ACCEPTED; reveal authorized after commit.**
+D182 reviewed exact committed D181 checkpoint `21c21de` from a fresh clean
+worktree without rerunning controllers or reading evaluator truth. Both the
+committed D181 verifier and an independent stdlib reviewer pass with zero errors.
 
-Independent D181 verification checks all 448 contestant-visible tape hashes per
-batch, raw action bytes/hashes, alternating lane assignment, input/consumed parity,
-AppContainer/one-core isolation, 600s CPU / 64 MiB RSS gates, run-seal summaries
-and analysis-input sealing with `errors=[]`, without reading evaluator truth or
-computing any locked quality metric.
+A/B raw output hashes remain `e1c0f73e...6b21b` and `a60c70a2...ff94f`; all 448
+contestant-visible tape/action/resource rows per batch, lane/input parity,
+AppContainer/one-core execution, 600s CPU / 64 MiB RSS gates and analysis-input
+SHA `de36a2cb...69c2` independently recompute. No D180->D181 scientific diff or
+tracked reveal artifact exists.
 
-A pre-controller B CLI import failure caused by a PYTHONPATH override is preserved
-separately; it occurred before verify_plan/controller startup and did not consume
-scientific B authority. The subsequent one and only B controller execution passed.
+D182 accepts the B pre-controller import event as non-scientific and confirms the
+subsequent B controller execution is the single scientific B run. Comparative CPU
+remains UNQUALIFIED.
 
-Secrets remain unrevealed; S80 remains closed. Exact next is commit/push D181 and
-fresh independent D182 review before V2 seed/salt reveal.
+After D182 is committed/pushed, Protocol V2 post-seal seed/salt reveal and
+deterministic regeneration are authorized. S80 inference remains closed.
 
 North Star:
 
@@ -484,7 +483,7 @@ is ready.
 Run the frozen locked chronological social replay/collection evaluation exactly
 under the frozen protocol.
 
-**LAB-002 status: ACTIVE / V2-EXECUTION-SEALED — D181 Code9/Fly1 A/B executions and analysis-input hash sealed; independent D182 review required before secret reveal.**
+**LAB-002 status: ACTIVE / V2-EXECUTION-REVIEWED — D182 independently accepted D181 seals; post-seal V2 secret reveal/regeneration authorized after D182 commit, S80 closed.**
 
 ### S80 — ANALYZING
 Calculate the predeclared Story Recall, LLM Workload/Token Reduction,
