@@ -169,3 +169,6 @@ journal/2026-10-14-d147-s40-code-baseline.md -text
 
 # D188 pins D186 S80 analysis JSON to reproducible LF checkout bytes.
 experiments/LAB-002-social-news-radar/manifests/d186-s80-v2-analysis/analysis.json text eol=lf
+
+# D189 pins accepted independent-review JSON to reproducible LF checkout bytes.
+experiments/LAB-002-social-news-radar/manifests/d189-independent-s80-correction-review/independent-review.json text eol=lf

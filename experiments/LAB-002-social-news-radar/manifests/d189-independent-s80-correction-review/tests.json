@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-189",
+  "reviewed_commit": "200d4a5f98e0cc55a0ee34fff1aa9dc19bcdb061",
+  "analysis_worktree_sha256": "050c9dabd5e0d57dbc8c19f9bd4a64b2e7d3491c1b284e106c59bc5aef75079c",
+  "analysis_git_blob_sha256": "050c9dabd5e0d57dbc8c19f9bd4a64b2e7d3491c1b284e106c59bc5aef75079c",
+  "analysis_canonical_sha256": "050c9dabd5e0d57dbc8c19f9bd4a64b2e7d3491c1b284e106c59bc5aef75079c",
+  "eol_contract": "text eol=lf",
+  "scientific_errors": [],
+  "reviewer_errors": [],
+  "scientific_values_match_d186": true,
+  "bootstrap_matches_d186": true,
+  "family_guards_match_d186": true,
+  "continuation_disposition_matches_d186": true,
+  "fresh_worktree_clean_before": true,
+  "fresh_worktree_clean_after": true,
+  "overall": "PASS_ACCEPT_D188_CORRECTION_AND_D186_S80_ANALYSIS"
+}

@@ -106,19 +106,21 @@ activity than an expensive LLM/editor can inspect continuously.
 
 D-107 establishes the desired PRODUCT: a cheap Code/Fly attention/navigation
 controller for real social browsing, with LLM reasoning only after ROUTE.
-**Current first experiment: D-186 S80 / ANALYZING — locked analysis complete, independent review pending.**
-D186 analyzes only the sealed Protocol V2 evidence under the D185 owner-opened
-S80 authority.
+**Current first experiment: D-189 S80 / ANALYZING — S80 EXIT ACCEPTED, OWNER S90 TRANSITION PENDING.**
+D189 independently accepts the corrected D188/D186 analysis from a fresh clean
+worktree with scientific_errors=[] and errors=[].
 
-Pooled Code recall is 113/224 (50.4464%); Fly is 81/224 (36.1607%). Fly-minus-
-Code is -1/7 (-14.2857 pp), and the fixed 10,000-draw 95% bootstrap CI is exactly
-[-1/7,-1/7]. Fly delivers 50.4808% fewer ROUTEs pooled, but F4 is Code 32/32
-versus Fly 0/32 and fails the family guard.
+Pooled Code recall is 113/224 (50.4464%); Fly is 81/224 (36.1607%);
+Fly-minus-Code is -1/7 (-14.2857 pp) with exact 95% bootstrap CI [-1/7,-1/7].
+Fly delivers 50.4808% fewer ROUTEs pooled, but F4 is Code 32/32 versus Fly 0/32
+and fails the family guard.
 
-Condition A fails; condition B remains NOT_MATCHED. CODE_DOMINATES does not
-qualify because Code has higher recall but also higher ROUTE fraction and there
-is no second matched B operating point. Frozen continuation disposition is
-**INCONCLUSIVE**, pending independent S80 review.
+Condition A fails; condition B remains NOT_MATCHED; CODE_DOMINATES=false.
+The frozen valid continuation disposition is **INCONCLUSIVE**.
+
+D187's analysis-file EOL blocker is closed by D188 and independently verified by
+D189. S80 exit evidence is satisfied, but S90 remains closed pending a separate
+owner transition.
 
 North Star:
 
@@ -485,7 +487,7 @@ under the frozen protocol.
 Calculate the predeclared Story Recall, LLM Workload/Token Reduction,
 Time-to-Route, waste, clustering and resource results. No retuning.
 
-**LAB-002 status: ACTIVE — D186 locked analysis complete with INCONCLUSIVE disposition; independent review required before S90.**
+**LAB-002 status: COMPLETE — D189 independently accepted the corrected S80 analysis and S80 exit evidence; owner S90 transition pending.**
 
 ### S90 — DECISION
 Choose newsroom pilot, new-version redesign, or stop from the frozen evidence.
@@ -528,8 +530,8 @@ Read in this order:
 5. Protocol V2 freeze/correction plus V1 section 5 inference contract
 6. `ROADMAP.md`, `STATE_MACHINE.md`, `LAB_CHARTER.md`, `DECISIONS.md`
 
-Exact next work is a fresh independent review of committed D186. S90 remains
-closed until that review is frozen.
+Exact next work is a separate owner decision on whether to accept D189 and open
+S90 / DECISION. No S90 work begins before that transition.
 
 ## 12. Rules for future sessions
 

@@ -19,22 +19,24 @@ result is valid.
 
 ## Active scope after D-093
 
-**Current D-186 amendment (2026-10-15):** LAB-002 remains at
-**S80 / ANALYZING**. The predeclared Protocol V2 locked analysis is complete and
-awaits fresh independent review.
+**Current D-189 amendment (2026-10-15):** LAB-002 remains at
+**S80 / ANALYZING**, with S80 exit evidence independently accepted and owner S90
+transition pending.
 
-D186 reproduces the exact D180/D181/D183/D184 sealed inputs. Pooled Code recall
-is 113/224 and Fly recall is 81/224; Fly-minus-Code recall is -1/7 with fixed
-10,000-draw 95% CI [-1/7,-1/7]. Fly uses 50.4808% fewer delivered ROUTEs pooled,
-but F4 is Code 32/32 versus Fly 0/32 and fails the frozen family guard.
+D189 independently reproduces and accepts the corrected D188/D186 analysis from
+a fresh clean worktree. Pooled Code recall is 113/224, Fly recall is 81/224,
+Fly-minus-Code is -1/7 with 95% CI [-1/7,-1/7]. Fly uses 50.4808% fewer delivered
+ROUTEs pooled, but F4 is Code 32/32 versus Fly 0/32 and fails the frozen family
+guard.
 
-Condition A fails. Condition B remains NOT_MATCHED. Code does not satisfy the
-protocol CODE_DOMINATES rule because Code also has the higher route fraction and
-B is not a second matched operating point. The predeclared valid continuation
-disposition is **INCONCLUSIVE**.
+Condition A fails. Condition B remains NOT_MATCHED. CODE_DOMINATES is false.
+The valid predeclared continuation disposition is **INCONCLUSIVE**.
+
+The D187 byte-reproducibility blocker is closed: D186 analysis worktree, Git-blob
+and canonical JSON hashes now match under the D188 LF checkout rule.
 
 No controller rerun, regeneration, retuning or rematching occurred. S90 remains
-closed until D186 receives independent review.
+closed until a separate owner transition.
 
 The sole active canonical experiment is **LAB-002 — Social News Radar**
 at **S80 — ANALYZING**. Protocol V2 is active while historical V1 remains

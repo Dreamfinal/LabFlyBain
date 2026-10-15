@@ -3917,3 +3917,36 @@ disposition changes.
 **Decision:** accept the narrow EOL-pin correction candidate. S80 remains active
 and S90 remains closed pending a fresh independent review of the exact committed
 D188 checkpoint.
+
+
+## D-189 — Independently ACCEPT corrected Protocol V2 S80 analysis (2026-10-15)
+
+D189 reviews exact D188 commit 200d4a5f98e0cc55a0ee34fff1aa9dc19bcdb061
+from a fresh detached Git-clean worktree.
+
+The D187 EOL blocker is closed: D186 analysis worktree, Git-blob and canonical
+JSON SHA all equal 050c9d...5079c under the D188 text eol=lf rule.
+
+A stdlib-only reviewer that does not import D186 independently recomputes all
+locked metrics and inference with scientific_errors=[] and errors=[]:
+- pooled Code recall 113/224;
+- pooled Fly recall 81/224;
+- Fly-Code = -1/7;
+- 95% CI = [-1/7,-1/7];
+- F4 guard failure;
+- A=false;
+- B=NOT_MATCHED;
+- CODE_DOMINATES=false;
+- continuation disposition=INCONCLUSIVE.
+
+**Decision:** ACCEPT S80 EXIT EVIDENCE SATISFIED.
+
+D189 does not open S90 automatically. Owner must separately authorize
+S80 -> S90 / DECISION. No new inference, rerun, regeneration, retuning or
+rematching is authorized.
+
+Evidence:
+- experiments/LAB-002-social-news-radar/S80_REVIEW_D189.md
+- experiments/LAB-002-social-news-radar/manifests/d189-independent-s80-correction-review/independent-review.json
+- experiments/LAB-002-social-news-radar/manifests/d189-independent-s80-correction-review/checkpoint.json
+- journal/2026-10-15-d189-independent-s80-correction-review.md.

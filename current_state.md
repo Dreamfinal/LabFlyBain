@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2
 state_id: S80
 state: ANALYZING
-status: d188_s80_analysis_eol_pin_corrected_review_pending
+status: d189_s80_exit_accepted_owner_s90_transition_pending
 last_updated: 2026-10-15
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,9 +13,42 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-**LAB-002 S80 / ANALYZING / Protocol V2 ACTIVE. D188 applies the narrow D187-authorized checkout-byte correction: the exact D186 analysis.json path is now pinned text eol=lf so fresh worktrees should reproduce the original canonical/Git-blob SHA 050c9d...5079c. No scientific source, sealed input, score, bootstrap, family guard or INCONCLUSIVE disposition changed. S80 exit remains pending a fresh independent review of the corrected committed checkpoint; S90 stays closed. A5 remains S99 archived.**
+**LAB-002 S80 / ANALYZING / Protocol V2 ACTIVE. D189 independently ACCEPTED the corrected D188/D186 S80 analysis from a fresh detached clean worktree. The D187 EOL blocker is closed: worktree/blob/canonical D186 analysis SHA all equal 050c9d...5079c. Independent scientific recomputation has scientific_errors=[] and errors=[] and reproduces pooled Code recall 113/224, Fly 81/224, Fly-minus-Code -1/7 with 95% CI [-1/7,-1/7], F4 guard failure, A=false, B=NOT_MATCHED, CODE_DOMINATES=false, continuation disposition INCONCLUSIVE. S80 exit evidence is satisfied; a separate owner decision is required before S80 -> S90 / DECISION. A5 remains S99 archived.**
 
-## Active D188 — D186 S80 analysis checkout-EOL pin corrected; review pending (2026-10-15)
+## Active D189 — Independent acceptance of corrected S80 analysis; owner S90 transition pending (2026-10-15)
+
+D189 reviews exact committed D188 checkpoint 200d4a5f98e0cc55a0ee34fff1aa9dc19bcdb061 from a new detached Git-clean worktree.
+
+The D187 checkout-byte blocker is closed: D186 analysis worktree SHA, Git-blob SHA and canonical JSON SHA all reproduce 050c9dabd5e0d57dbc8c19f9bd4a64b2e7d3491c1b284e106c59bc5aef75079c under text eol=lf.
+
+A separately materialized stdlib-only reviewer that does not import the D186 analyzer independently recomputes all locked scoring/bootstrap evidence. Verdict: PASS_ACCEPT_D188_CORRECTION_AND_D186_S80_ANALYSIS with scientific_errors=[] and errors=[].
+
+Scientific result remains:
+- Batch A: Code 59/112 vs Fly 43/112.
+- Batch B: Code 54/112 vs Fly 38/112.
+- pooled: Code 113/224 vs Fly 81/224.
+- Fly-minus-Code pooled recall = -1/7.
+- 95% CI = [-1/7,-1/7].
+- pooled Fly ROUTE reduction relative to Code = 105/208 = 50.4808%.
+- F4 = Code 32/32 vs Fly 0/32 and fails the family guard.
+- condition A fails; condition B remains NOT_MATCHED.
+- CODE_DOMINATES=false.
+- continuation disposition = INCONCLUSIVE.
+
+**Independent decision: ACCEPT S80 EXIT EVIDENCE SATISFIED.**
+
+D189 does not open S90 automatically. State remains S80 / ANALYZING until the owner explicitly accepts D189 and authorizes **S80 -> S90 / DECISION**.
+
+No controller rerun, regeneration, retuning, rematching or new inference is authorized.
+
+D189 evidence:
+- experiments/LAB-002-social-news-radar/S80_REVIEW_D189.md
+- experiments/LAB-002-social-news-radar/manifests/d189-independent-s80-correction-review/independent-review.json
+- experiments/LAB-002-social-news-radar/manifests/d189-independent-s80-correction-review/checkpoint.json
+- experiments/LAB-002-social-news-radar/manifests/d189-independent-s80-correction-review/tests.json
+- journal/2026-10-15-d189-independent-s80-correction-review.md
+
+## Historical D188 — D186 S80 analysis checkout-EOL pin corrected; accepted by D189 (2026-10-15)
 
 D188 implements only the narrow correction authorized by D187. The exact D186 analysis path is now governed by:
 
@@ -27,7 +60,7 @@ D186 scientific result remains INCONCLUSIVE: pooled Code recall 113/224 vs Fly 8
 
 **Boundary:** D188 is a reproducibility correction, not S80 exit acceptance. No controller rerun, regeneration, retuning or rematching occurs. S90 remains closed.
 
-**Exact next:** commit/push D188, then run a fresh detached independent review of the corrected checkpoint. Only a passing review can satisfy the S80 exit evidence gate.
+**Historical exact next, fulfilled by D189:** fresh independent review passed and accepted the corrected S80 analysis. Owner S90 transition decision is now pending.
 
 D188 evidence:
 - experiments/LAB-002-social-news-radar/S80_ANALYSIS_PIN_CORRECTION_D188.md
