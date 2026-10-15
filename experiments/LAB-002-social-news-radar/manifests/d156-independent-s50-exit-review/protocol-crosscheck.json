@@ -1,0 +1,58 @@
+{
+  "A": {
+    "code_index": 9,
+    "condition": "A",
+    "disposition": "MATCHED",
+    "fly_index": 1,
+    "fly_minus_code_recall_exact": [
+      -1,
+      7
+    ],
+    "route_gap_exact": [
+      41,
+      14336
+    ]
+  },
+  "B": {
+    "condition": "B",
+    "disposition": "NOT_MATCHED"
+  },
+  "d154_to_d155_src_scripts_tests_data_diff": "",
+  "decision_id": "D-156",
+  "errors": [],
+  "frozen_code_artifact_source_diff_since_d150": "",
+  "grid": [
+    [
+      125,
+      250
+    ],
+    [
+      875,
+      937
+    ],
+    [
+      750,
+      875
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1200,
+      2400
+    ]
+  ],
+  "objective": "macro_recall - 0.25*route_fraction - 0.10*min(false_requests_per_1000/1000,1)",
+  "schema_version": 1,
+  "selection_rule": "Maximum exact DEVELOPMENT objective; ties select lower tuple index.",
+  "tuple_order": [
+    "eta",
+    "decay_milli",
+    "beta",
+    "novelty_weight",
+    "theta"
+  ],
+  "verdict": "PASS",
+  "winner_index": 18
+}

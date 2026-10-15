@@ -106,26 +106,26 @@ activity than an expensive LLM/editor can inspect continuously.
 
 D-107 establishes the desired PRODUCT: a cheap Code/Fly attention/navigation
 controller for real social browsing, with LLM reasoning only after ROUTE.
-**Current first experiment: D-155 S50 / FLY_READY — Fly-inspired-32 FROZEN; S50 EXIT CANDIDATE.**
-The single D154-authorized official sweep completed all 32 Fly configs x 448 DEV
-episodes = 14,336 fresh AppContainer children. Frozen winner is config 18
-`(250,875,750,2,1200)` with exact objective `2029851/2293760`, macro recall
-`25/28`, and route fraction `2551/114688`. Config 26 is an exact objective and
-action-digest tie; the frozen lower-index rule selects 18.
+**Current first experiment: D-156 S50 / FLY_READY — S50 EXIT ACCEPTED, OWNER TRANSITION PENDING.**
+D155 froze Fly winner config 18 and DEV comparator dispositions. D156 then
+reviewed exact committed D155 checkpoint `2581ae2` from a fresh clean worktree.
+The committed verifier passes with zero errors and exact result/selection hashes.
 
-The all-32-Code weak-dominance veto leaves 12 competitive Fly tuples. Frozen
-condition A is MATCHED (Fly 1 vs Code 9) with Fly-minus-Code recall `-1/7` and
-route gap `41/14336`; condition B is NOT_MATCHED. These are DEV-only comparator
-dispositions and do not imply a Fly advantage or locked winner.
+A separately authored reviewer that imports neither the S50 Fly policy nor
+selector replayed Fly configs 1/18/26 across all 448 DEV episodes (344,064
+policy ticks) and matched tuple identity, request accounting, family/exact
+metrics, all per-episode action hashes and combined digests with no replay
+errors. Independent all-32 comparator recomputation again returns winner 18,
+exact-objective tie `[18,26]`, 12 surviving Fly tuples, A=MATCHED Fly1/Code9
+with recall difference `-1/7`, and B=NOT_MATCHED.
 
-An independent artifact verifier recomputes Fly tuple order/objectives/tie,
-action-hash aggregates, the complete Code veto, A/B matching, selection hash,
-frozen Code pins, hard resource gates and post-run DEV pins with zero errors.
-Max CPU is 0.078125 s and max RSS 11,128,832 bytes; comparative CPU timing is
-unqualified. No Code rerun or locked data use occurred.
+Frozen Fly grid/order/objective/tie cross-check passes, D154->D155 has no
+`src/scripts/tests/data` diff, and frozen D150 Code source/result remains
+unchanged. Hard resource gates remain valid; comparative CPU timing is still
+unqualified.
 
-D155 is **S50 EXIT CANDIDATE only**. Exact next is fresh independent S50 exit
-review; S60 remains closed.
+**D156 independently ACCEPTS the S50 exit gate.** State remains S50 and S60
+stays closed until a separate owner S50 -> S60 / BENCHMARK_READY decision.
 
 North Star:
 
@@ -473,7 +473,7 @@ Implement/calibrate/freeze strong Code Radar on development data only.
 ### S50 — FLY_READY
 Implement/map/calibrate/freeze Fly Radar on development data only.
 
-**LAB-002 status: ACTIVE — D152 owner-opened Fly-inspired-32 DEVELOPMENT phase.**
+**LAB-002 status: COMPLETE — D156 independently accepted frozen Fly path exit; owner S60 transition pending.**
 
 ### S60 — BENCHMARK_READY
 If Code+Fly is retained, freeze its deterministic hybrid rule. Prove every radar

@@ -1312,3 +1312,44 @@ accepts the gate may the owner separately authorize S50 -> S60 /
 BENCHMARK_READY.
 
 Source: D155 report, journal and manifest evidence.
+
+
+### D-156 Independent Acceptance of LAB-002 S50 Exit (2026-10-15)
+
+D-156 independently reviews exact committed D155 checkpoint `2581ae2` from a
+fresh detached clean worktree.
+
+The committed D155 verifier returns PASS with zero errors, clean tracked
+worktree, recomputed Fly winner 18, exact-objective tie [18,26], A=MATCHED
+Fly1/Code9, B=NOT_MATCHED, exact result SHA-256
+`96870c12cbcadcc816cfdb47f59428e6417a0e9b9a87b108b01da06a3e46c9b5`
+and deterministic selection SHA-256
+`0e5b6c38fd035cc898105277dc22994319830f046568cedae276f6f97e8f4305`.
+
+A separately authored stdlib-only reviewer imports neither the S50 Fly policy
+implementation nor selector. It reconstructs frozen h/z/age equations and the
+8-token route ledger directly from DEVELOPMENT bytes/evaluator truth and
+replays Fly configs 1, 18 and 26 over all 448 episodes: 344,064 policy ticks.
+Tuple identity, request accounting, exact family/macro/route/objective metrics,
+all 448 per-episode action hashes/config and combined digests match D155 with
+zero replay errors.
+
+Independent all-32 exact-metric/comparator recomputation again returns winner
+18, tie [18,26], 12 Fly survivors after the complete frozen Code weak-dominance
+veto, A=MATCHED Fly1/Code9 with Fly-minus-Code recall -1/7 and route gap
+41/14336, and B=NOT_MATCHED.
+
+A separate frozen-protocol/immutability cross-check confirms the Fly tuple grid,
+objective and tie rule, frozen comparator dispositions, no D154->D155 canonical
+src/scripts/tests/data diff, and no change to frozen D150 Code source/result.
+
+D155 hard resource ceilings remain valid: max CPU 0.078125 s <= 0.10000 s and
+max RSS 11,128,832 bytes <= 64 MiB. Comparative CPU timing remains unqualified,
+so D156 makes no speed/resource advantage claim; S60 retains that duty.
+
+**D156 independent decision: ACCEPT S50 EXIT GATE SATISFIED.**
+D156 is review-only. State remains **S50 / FLY_READY** and S60 stays closed.
+A separate explicit owner decision is required before
+**S50 -> S60 / BENCHMARK_READY** and before any S60 harness/benchmark work.
+
+Source: D156 report, journal and manifest evidence.

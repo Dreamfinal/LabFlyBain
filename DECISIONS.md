@@ -3182,3 +3182,35 @@ exit review and a separate owner S50 -> S60 decision are required afterward.
 Evidence:
 `experiments/LAB-002-social-news-radar/manifests/d152-owner-accept-d151-open-s50/checkpoint.json`
 and `journal/2026-10-15-d152-owner-accept-d151-open-s50.md`.
+
+
+## D-156 — Independently ACCEPT LAB-002 S50 exit gate (2026-10-15)
+
+D156 independently reviewed exact committed D155 checkpoint `2581ae2` from a
+fresh detached clean worktree. The committed D155 verifier passed with zero
+errors and reproduced winner 18, exact-objective tie [18,26], A=MATCHED
+Fly1/Code9, B=NOT_MATCHED, result hash and deterministic selection hash.
+
+A separate stdlib-only reviewer that imports neither the S50 Fly policy nor
+selector replayed Fly configs 1/18/26 over all 448 DEVELOPMENT episodes
+(344,064 policy ticks), independently reconstructing frozen h/z/age equations
+and route accounting from DEV bytes/evaluator truth. Tuple identity, request
+accounting, exact metrics/family scores, every per-episode action hash and
+combined digest matched D155 with zero replay errors.
+
+A separate protocol/immutability cross-check confirmed the frozen Fly
+grid/order/objective/tie, frozen comparator dispositions, no D154->D155
+canonical src/scripts/tests/data change, and no change to frozen D150 Code
+source/result. Hard resource ceilings remain satisfied; comparative CPU timing
+remains unqualified and no speed advantage claim is made.
+
+**Decision:** ACCEPT S50 EXIT GATE SATISFIED.
+
+This is review-only. LAB-002 remains **S50 / FLY_READY** and S60 remains CLOSED.
+The exact next action is an explicit owner decision on whether to accept D156
+and authorize a separate **S50 -> S60 / BENCHMARK_READY** transition.
+
+Evidence:
+- `experiments/LAB-002-social-news-radar/S50_REVIEW_D156.md`
+- `experiments/LAB-002-social-news-radar/manifests/d156-independent-s50-exit-review/checkpoint.json`
+- `journal/2026-10-15-d156-independent-s50-exit-review.md`.

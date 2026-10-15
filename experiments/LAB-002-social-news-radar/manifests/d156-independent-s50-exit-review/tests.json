@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-156",
+  "reviewed_commit": "2581ae2",
+  "clean_committed_checkpoint": {
+    "d155_verifier": "PASS",
+    "errors": [],
+    "tracked_worktree_clean": true
+  },
+  "independent_replay": {
+    "implementation_imported": false,
+    "replayed_indices": [
+      1,
+      18,
+      26
+    ],
+    "replayed_ticks": 344064,
+    "replay_errors": [],
+    "action_hashes_match": true,
+    "exact_metrics_match": true,
+    "family_scores_match": true,
+    "recomputed_winner_index": 18,
+    "objective_tie_indices": [
+      18,
+      26
+    ],
+    "surviving_fly_indices": [
+      1,
+      2,
+      5,
+      9,
+      10,
+      13,
+      17,
+      18,
+      21,
+      25,
+      26,
+      29
+    ],
+    "recomputed_A": {
+      "condition": "A",
+      "disposition": "MATCHED",
+      "fly_index": 1,
+      "code_index": 9,
+      "fly_minus_code_recall_exact": [
+        -1,
+        7
+      ],
+      "route_gap_exact": [
+        41,
+        14336
+      ]
+    },
+    "recomputed_B": {
+      "condition": "B",
+      "disposition": "NOT_MATCHED"
+    },
+    "verdict": "PASS"
+  },
+  "protocol_crosscheck": {
+    "frozen_fly_grid_order_objective_tie": "PASS",
+    "frozen_comparator_dispositions": "PASS",
+    "d154_to_d155_src_scripts_tests_data_diff": "",
+    "frozen_code_source_result_diff_since_d150": "",
+    "code_recalibrated_or_rerun": false,
+    "locked_data_used": false,
+    "errors": [],
+    "verdict": "PASS"
+  },
+  "resource_review": {
+    "max_process_cpu_seconds": 0.078125,
+    "cpu_hard_ceiling_seconds": 0.1,
+    "max_peak_rss_bytes": 11128832,
+    "rss_hard_ceiling_bytes": 67108864,
+    "hard_gates": "PASS",
+    "comparative_cpu_timing_qualified": false
+  },
+  "overall": "ACCEPT_S50_EXIT_GATE"
+}

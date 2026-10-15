@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1
 state_id: S50
 state: FLY_READY
-status: d155_s50_exit_candidate_fly_path_frozen
+status: d156_s50_exit_accepted_owner_transition_pending
 last_updated: 2026-10-15
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,9 +13,33 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-**LAB-002 S50 / FLY_READY / Protocol V1 FROZEN. D155 completed the single D154-authorized Fly-inspired-32 DEVELOPMENT sweep, froze Fly winner config 18 and DEV comparator dispositions, and independently audited the stored result with zero errors. S50 is now EXIT CANDIDATE pending fresh independent review. Frozen Code remains immutable; locked data and S60 remain closed. A5 remains S99 archived.**
+**LAB-002 S50 / FLY_READY / Protocol V1 FROZEN. D156 independently ACCEPTED the D155 S50 exit gate after clean-checkpoint verification, a non-importing raw-DEV replay of Fly configs 1/18/26 over 344,064 policy ticks, and frozen-protocol/Code-immutability cross-checks. Owner transition approval is still required; S60 remains closed. A5 remains S99 archived.**
 
-## Active D155 — Fly-inspired-32 frozen; S50 EXIT CANDIDATE (2026-10-15)
+## Active D156 — Independent S50 exit ACCEPTED; owner transition pending (2026-10-15)
+
+D156 reviewed exact committed D155 checkpoint `2581ae2` from a fresh detached clean worktree. The committed D155 verifier passed with `errors=[]`, recomputed winner 18, tie `[18,26]`, A=MATCHED Fly 1 vs Code 9, B=NOT_MATCHED, exact result/selection hashes, and clean tracked worktree.
+
+A separately authored stdlib-only reviewer that imports neither `lab002_fly_s50` nor the D155 selector replayed **Fly 1, 18 and 26** over all 448 DEVELOPMENT episodes: **344,064 policy ticks**. It reconstructed the frozen h/z/age equations and 8-token route ledger directly from DEV bytes/evaluator truth. Tuple identity, request accounting, exact metrics/family scores, all 448 action hashes/config and combined digests match D155 with `replay_errors=[]`.
+
+Independent all-32 exact-metric/comparator recomputation again gives winner **18**, exact objective tie `[18,26]`, 12 surviving Fly tuples after the complete Code weak-dominance veto, **A=MATCHED Fly 1 ↔ Code 9 with recall difference `-1/7`**, and **B=NOT_MATCHED**.
+
+A separate frozen-protocol cross-check confirms the Fly grid/order/objective/tie rule, the frozen comparator dispositions, no D154->D155 `src/scripts/tests/data` diff, and no change to frozen D150 Code source/result. No Code rerun or locked data was used.
+
+D155 hard resource gates remain valid: max process CPU `0.078125s <= 0.10000s`, max RSS `11,128,832 <= 67,108,864` bytes. CPU comparative timing remains unqualified; D156 makes no speed advantage claim and S60 retains measurement-validity duties.
+
+**Independent verdict: ACCEPT S50 EXIT GATE SATISFIED.** This review does not open S60.
+
+**Exact next:** owner must explicitly accept D156 and authorize a separate S50 -> S60 / BENCHMARK_READY transition. No S60 harness/benchmark work before that decision.
+
+D156 evidence:
+- `experiments/LAB-002-social-news-radar/S50_REVIEW_D156.md`
+- `experiments/LAB-002-social-news-radar/manifests/d156-independent-s50-exit-review/checkpoint.json`
+- `experiments/LAB-002-social-news-radar/manifests/d156-independent-s50-exit-review/tests.json`
+- `experiments/LAB-002-social-news-radar/manifests/d156-independent-s50-exit-review/independent-replay.json`
+- `experiments/LAB-002-social-news-radar/manifests/d156-independent-s50-exit-review/protocol-crosscheck.json`
+- `journal/2026-10-15-d156-independent-s50-exit-review.md`
+
+## Historical D155 — Fly-inspired-32 frozen; S50 EXIT CANDIDATE (accepted by D156)
 
 The single official D155 run completed all **32 Fly configs x 448 DEVELOPMENT episodes = 14,336 fresh AppContainer children** under committed D154 plan `f4289a6`. No manual selection rerun occurred. Frozen Code was read-only and was not recalibrated or rerun.
 
@@ -31,7 +55,7 @@ No Code recalibration/rerun, locked LAB-002 data, benchmark or S60 transition oc
 
 **Verdict: S50 EXIT CANDIDATE.**
 
-**Exact next:** fresh independent S50 exit review of D155 evidence. If accepted, request a separate owner decision before S50 -> S60 / BENCHMARK_READY. Do not begin S60 automatically.
+**Historical exact next, fulfilled by D156:** fresh independent S50 exit review accepted the D155 gate. A separate owner S50 -> S60 / BENCHMARK_READY decision is now required.
 
 D155 evidence:
 - `experiments/LAB-002-social-news-radar/S50_FLY_BASELINE_D155.md`

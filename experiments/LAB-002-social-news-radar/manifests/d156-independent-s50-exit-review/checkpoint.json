@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-156",
+  "date": "2026-10-15",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "reviewed_state": "S50 / FLY_READY",
+  "reviewed_commit": "2581ae2",
+  "reviewed_candidate": "D155 S50 EXIT CANDIDATE",
+  "protocol_id": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1",
+  "protocol_status": "FROZEN",
+  "verdict": "ACCEPT_S50_EXIT_GATE_SATISFIED_OWNER_TRANSITION_PENDING",
+  "clean_checkpoint_verification": {
+    "verifier": "PASS",
+    "errors": [],
+    "result_sha256": "96870c12cbcadcc816cfdb47f59428e6417a0e9b9a87b108b01da06a3e46c9b5",
+    "selection_sha256": "0e5b6c38fd035cc898105277dc22994319830f046568cedae276f6f97e8f4305",
+    "tracked_worktree_clean": true
+  },
+  "independent_replay": {
+    "configs": [
+      1,
+      18,
+      26
+    ],
+    "ticks": 344064,
+    "replay_errors": [],
+    "winner": 18,
+    "tie_indices": [
+      18,
+      26
+    ],
+    "surviving_fly_indices": [
+      1,
+      2,
+      5,
+      9,
+      10,
+      13,
+      17,
+      18,
+      21,
+      25,
+      26,
+      29
+    ],
+    "A": {
+      "disposition": "MATCHED",
+      "fly_index": 1,
+      "code_index": 9,
+      "fly_minus_code_recall_exact": [
+        -1,
+        7
+      ],
+      "route_gap_exact": [
+        41,
+        14336
+      ]
+    },
+    "B": {
+      "disposition": "NOT_MATCHED"
+    },
+    "verdict": "PASS"
+  },
+  "frozen_fly": {
+    "winner_index": 18,
+    "winner_tuple": {
+      "eta": 250,
+      "decay_milli": 875,
+      "beta": 750,
+      "novelty_weight": 2,
+      "theta": 1200
+    },
+    "objective_exact": [
+      2029851,
+      2293760
+    ],
+    "macro_recall_exact": [
+      25,
+      28
+    ],
+    "route_fraction_exact": [
+      2551,
+      114688
+    ]
+  },
+  "resource_review": {
+    "max_process_cpu_seconds": 0.078125,
+    "cpu_hard_ceiling_seconds": 0.1,
+    "max_peak_rss_bytes": 11128832,
+    "rss_hard_ceiling_bytes": 67108864,
+    "hard_ceiling_pass": true,
+    "comparative_cpu_timing_qualified": false
+  },
+  "scope": {
+    "d154_to_d155_scientific_diff_empty": true,
+    "frozen_code_immutable": true,
+    "code_recalibrated_or_rerun": false,
+    "locked_data_used": false,
+    "benchmark_run": false,
+    "s60_open": false
+  },
+  "next_action": "Ask owner for explicit acceptance of D156 and separate authorization for S50->S60 / BENCHMARK_READY."
+}

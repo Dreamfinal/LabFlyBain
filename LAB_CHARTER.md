@@ -19,23 +19,24 @@ result is valid.
 
 ## Active scope after D-093
 
-**Current D-155 amendment (2026-10-15):** LAB-002 remains at
-**S50 / FLY_READY** and now has a frozen Fly-inspired-32 DEVELOPMENT path.
+**Current D-156 amendment (2026-10-15):** LAB-002 remains at
+**S50 / FLY_READY**, and the S50 exit gate is now independently
+**ACCEPTED pending owner transition**.
 
-The single D154-authorized one-pass sweep completed all 14,336 fresh AppContainer
-children. Frozen Fly winner is config 18 `(250,875,750,2,1200)`; exact DEV
-objective is `2029851/2293760`, macro recall `25/28`, route fraction
-`2551/114688`. Config 26 ties exactly and loses by the frozen lower-index rule.
+D156 reproduced committed D155 evidence from a fresh clean worktree and added a
+separate non-importing raw-DEV replay of Fly configs 1/18/26 over 344,064 policy
+ticks. Actions, exact metrics/family scores and all per-episode action hashes
+match D155 with no replay errors. Independent all-32 comparator recomputation
+again returns winner 18, tie `[18,26]`, A=MATCHED Fly1/Code9 with recall
+difference `-1/7`, and B=NOT_MATCHED.
 
-Frozen DEV comparator dispositions are A=MATCHED (Fly 1 vs Code 9, recall
-difference `-1/7`, route gap `41/14336`) and B=NOT_MATCHED after the complete
-all-32-Code dominance veto. These do not constitute a locked Fly advantage.
-Independent result audit passes with zero errors; hard CPU/RSS ceilings pass,
-while comparative CPU timing remains unqualified. Code was not rerun and no
-locked data/benchmark occurred.
+Frozen Fly protocol constants and Code immutability cross-check cleanly. D155
+hard CPU/RSS gates remain valid; comparative CPU timing remains unqualified, so
+no speed advantage claim is made. No Code rerun, locked data or benchmark
+occurred.
 
-D155 is **S50 EXIT CANDIDATE only**. Fresh independent S50 exit review and a
-separate owner decision are required before S50 -> S60 / BENCHMARK_READY.
+D156 is review-only. **S60 remains closed until a separate owner decision
+explicitly accepts D156 and authorizes S50 -> S60 / BENCHMARK_READY.**
 
 The sole active canonical experiment is **LAB-002 — Social News Radar**
 at **S50 — FLY_READY**. Protocol V1 remains frozen; no scientific

@@ -1,0 +1,119 @@
+{
+  "decision_id": "D-156",
+  "key_config_replay": {
+    "1": {
+      "combined_episode_action_hashes_sha256": "b11e2f5e8df5f86214977e5b1b3283f49a728c53f41043f99da057f5364de44a",
+      "development_objective_exact": [
+        128427,
+        327680
+      ],
+      "macro_recall_fraction": [
+        11,
+        28
+      ],
+      "route_fraction_exact": [
+        317,
+        114688
+      ],
+      "tuple": {
+        "beta": 750,
+        "decay_milli": 875,
+        "eta": 125,
+        "novelty_weight": 1,
+        "theta": 2400
+      }
+    },
+    "18": {
+      "combined_episode_action_hashes_sha256": "64a48cd3d27c5a395b4355148867d44cb1823c58e097d425f376e46e342ca403",
+      "development_objective_exact": [
+        2029851,
+        2293760
+      ],
+      "macro_recall_fraction": [
+        25,
+        28
+      ],
+      "route_fraction_exact": [
+        2551,
+        114688
+      ],
+      "tuple": {
+        "beta": 750,
+        "decay_milli": 875,
+        "eta": 250,
+        "novelty_weight": 2,
+        "theta": 1200
+      }
+    },
+    "26": {
+      "combined_episode_action_hashes_sha256": "64a48cd3d27c5a395b4355148867d44cb1823c58e097d425f376e46e342ca403",
+      "development_objective_exact": [
+        2029851,
+        2293760
+      ],
+      "macro_recall_fraction": [
+        25,
+        28
+      ],
+      "route_fraction_exact": [
+        2551,
+        114688
+      ],
+      "tuple": {
+        "beta": 750,
+        "decay_milli": 937,
+        "eta": 250,
+        "novelty_weight": 2,
+        "theta": 1200
+      }
+    }
+  },
+  "objective_tie_indices": [
+    18,
+    26
+  ],
+  "recomputed_A": {
+    "code_index": 9,
+    "condition": "A",
+    "disposition": "MATCHED",
+    "fly_index": 1,
+    "fly_minus_code_recall_exact": [
+      -1,
+      7
+    ],
+    "route_gap_exact": [
+      41,
+      14336
+    ]
+  },
+  "recomputed_B": {
+    "condition": "B",
+    "disposition": "NOT_MATCHED"
+  },
+  "recomputed_winner_index": 18,
+  "replay_errors": [],
+  "replayed_indices": [
+    1,
+    18,
+    26
+  ],
+  "replayed_ticks": 344064,
+  "reviewed_result_sha256": "96870c12cbcadcc816cfdb47f59428e6417a0e9b9a87b108b01da06a3e46c9b5",
+  "reviewed_root": "C:\\Users\\Topkisser\\AppData\\Local\\Temp\\labfly_d156_review_2581ae2",
+  "schema_version": 1,
+  "surviving_fly_indices": [
+    1,
+    2,
+    5,
+    9,
+    10,
+    13,
+    17,
+    18,
+    21,
+    25,
+    26,
+    29
+  ],
+  "verdict": "PASS"
+}
