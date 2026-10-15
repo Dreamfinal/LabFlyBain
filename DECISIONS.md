@@ -3836,3 +3836,46 @@ metric/threshold change or S90 decision is authorized here.
 Evidence:
 - `experiments/LAB-002-social-news-radar/manifests/d185-owner-accept-d184-open-s80/checkpoint.json`
 - `journal/2026-10-15-d185-owner-accept-d184-open-s80.md`.
+
+
+## D-186 \u2014 Protocol V2 S80 locked analysis: INCONCLUSIVE (2026-10-15)
+
+D186 executes the predeclared S80 inference only after D185 opened S80. It uses
+the exact D180 visible/truth bytes and D181 action/resource outputs whose hashes
+were previously sealed and independently accepted. No controller rerun, batch
+regeneration, retuning, reselection or rematching occurs.
+
+Locked recall:
+- A: Code 59/112, Fly 43/112, Fly-Code = -1/7.
+- B: Code 54/112, Fly 38/112, Fly-Code = -1/7.
+- pooled: Code 113/224, Fly 81/224, Fly-Code = -1/7.
+
+Pooled route:
+- Code = 1248/229376;
+- Fly = 618/229376;
+- Fly relative route reduction = 105/208 = 50.4808%.
+
+The frozen 10,000-draw bootstrap returns 95% CI [-1/7,-1/7]. F4 is the only
+nonzero paired family difference: Code 32/32, Fly 0/32, difference -1.0, pooled
+exact McNemar p=1/2147483648. F4 fails the family guard.
+
+Condition A fails. Condition B remains NOT_MATCHED. CODE_DOMINATES is false
+because Code route is higher than Fly on A and B is not matched. Therefore the
+predeclared valid continuation disposition is **INCONCLUSIVE**.
+
+All V2 hard resource gates pass. Comparative CPU remains UNQUALIFIED and no speed
+advantage claim is made.
+
+D186 analysis SHA:
+`050c9dabd5e0d57dbc8c19f9bd4a64b2e7d3491c1b284e106c59bc5aef75079c`.
+Deterministic repeat is byte-identical; D124 contract tests pass 22/22.
+
+D186 is not S90. Independent review of the exact committed analysis is required
+before any S90 transition.
+
+Evidence:
+- `experiments/LAB-002-social-news-radar/S80_V2_LOCKED_ANALYSIS_D186.md`
+- `experiments/LAB-002-social-news-radar/manifests/d186-s80-v2-analysis/analysis.json`
+- `experiments/LAB-002-social-news-radar/manifests/d186-s80-v2-analysis/checkpoint.json`
+- `experiments/LAB-002-social-news-radar/manifests/d186-s80-v2-analysis/tests.json`
+- `journal/2026-10-15-d186-s80-v2-analysis.md`.

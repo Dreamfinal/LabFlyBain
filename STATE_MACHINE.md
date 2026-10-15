@@ -2372,3 +2372,28 @@ authorized. S90 remains closed until the S80 analysis is frozen and independentl
 reviewed.
 
 Source: D184 review plus D185 owner journal/checkpoint.
+
+
+### D-186 Protocol V2 S80 Locked Analysis (2026-10-15)
+
+Under D185 S80 authority, D186 analyzes only the sealed Protocol V2 locked
+evidence. Exact D180 visible/truth and D181 action/resource hashes reproduce.
+No controller rerun, regeneration, retuning, reselection or rematching occurs.
+
+A and B each show Fly-minus-Code recall = -1/7. Pooled Code recall is 113/224,
+Fly recall 81/224, and the fixed 10,000-draw 95% CI is [-1/7,-1/7]. Fly pooled
+route fraction is 618/229376 versus Code 1248/229376, a 105/208 relative
+reduction.
+
+F4 is Code 32/32 versus Fly 0/32 and fails the predeclared family guard.
+Condition A therefore fails. Condition B remains frozen NOT_MATCHED and cannot
+be upgraded. CODE_DOMINATES is not established because Code also routes more on
+A and B is not a matched operating point.
+
+The frozen valid continuation disposition is **INCONCLUSIVE**. Hard V2 resource
+gates pass; CPU comparison remains UNQUALIFIED.
+
+D186 remains **S80 / ANALYZING**. A fresh independent review of the exact
+committed D186 analysis is required before any S90 transition.
+
+Source: D186 report, analysis, tests, checkpoint and journal.

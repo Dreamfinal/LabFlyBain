@@ -19,22 +19,26 @@ result is valid.
 
 ## Active scope after D-093
 
-**Current D-185 amendment (2026-10-15):** LAB-002 is now at
-**S80 / ANALYZING** after the owner explicitly replied `โอเคงั้นต่อ s80 เลย`
-to D184's independent Protocol V2 S70 exit acceptance.
+**Current D-186 amendment (2026-10-15):** LAB-002 remains at
+**S80 / ANALYZING**. The predeclared Protocol V2 locked analysis is complete and
+awaits fresh independent review.
 
-D185 is transition-only. It performs no controller rerun, batch regeneration,
-locked quality metric, bootstrap, continuation, dominance or winner analysis.
-Frozen condition A remains Code9/Fly1; condition B remains NOT_MATCHED.
+D186 reproduces the exact D180/D181/D183/D184 sealed inputs. Pooled Code recall
+is 113/224 and Fly recall is 81/224; Fly-minus-Code recall is -1/7 with fixed
+10,000-draw 95% CI [-1/7,-1/7]. Fly uses 50.4808% fewer delivered ROUTEs pooled,
+but F4 is Code 32/32 versus Fly 0/32 and fails the frozen family guard.
 
-After D185 is committed/pushed, S80 may analyze only the already sealed Protocol
-V2 evidence under the predeclared V1 section 5 inference contract retained by V2.
-No retuning, rematching, batch replacement, post-hoc metric or threshold change
-is authorized.
+Condition A fails. Condition B remains NOT_MATCHED. Code does not satisfy the
+protocol CODE_DOMINATES rule because Code also has the higher route fraction and
+B is not a second matched operating point. The predeclared valid continuation
+disposition is **INCONCLUSIVE**.
+
+No controller rerun, regeneration, retuning or rematching occurred. S90 remains
+closed until D186 receives independent review.
 
 The sole active canonical experiment is **LAB-002 — Social News Radar**
 at **S80 — ANALYZING**. Protocol V2 is active while historical V1 remains
-immutable; no S80 continuation result or real-news performance claim exists yet.
+immutable; this synthetic result does not establish real-world effectiveness.
 
 The business role is pre-reasoning attention allocation for social/community
 activity:

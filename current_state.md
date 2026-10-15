@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2
 state_id: S80
 state: ANALYZING
-status: d185_owner_opened_s80_analysis
+status: d186_s80_analysis_complete_independent_review_pending
 last_updated: 2026-10-15
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,9 +13,39 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-**LAB-002 S80 / ANALYZING / Protocol V2 ACTIVE. D185 records the owner's explicit acceptance of D184 and opens S80 for the predeclared locked inference only. D185 is transition-only: no controller rerun, batch regeneration, locked quality metric, bootstrap, continuation, dominance or winner analysis occurs inside the transition checkpoint. Frozen condition A remains Code9/Fly1; condition B remains NOT_MATCHED. A5 remains S99 archived.**
+**LAB-002 S80 / ANALYZING / Protocol V2 ACTIVE. D186 completed the predeclared locked V2 analysis from the exact D180/D181/D183/D184 sealed inputs without controller rerun, batch regeneration, retuning or rematching. Valid locked result: pooled Code recall 113/224 vs Fly 81/224; Fly-minus-Code = -1/7 with 95% bootstrap CI [-1/7,-1/7]. Fly routes 50.4808% less pooled but F4 is Code 32/32 vs Fly 0/32 and fails the family guard. Condition A fails, condition B remains NOT_MATCHED, CODE_DOMINATES is not established, so the frozen continuation disposition is INCONCLUSIVE. Independent S80 review is now required before S90. A5 remains S99 archived.**
 
-## Active D185 — Owner accepts D184 and opens S80 / ANALYZING (2026-10-15)
+## Active D186 — Protocol V2 S80 locked analysis complete; independent review pending (2026-10-15)
+
+D186 analyzes only the already sealed Protocol V2 evidence under the D185 owner authority. External D180 visible/truth bytes and D181 A/B action/resource outputs reproduce every frozen hash; D183 reveal and D184 exit evidence remain pinned.
+
+Locked quality result:
+- Batch A: Code 59/112 recall vs Fly 43/112; Fly-Code = -1/7.
+- Batch B: Code 54/112 recall vs Fly 38/112; Fly-Code = -1/7.
+- Pooled: Code 113/224 vs Fly 81/224; Fly-Code = -1/7.
+- Pooled Code route = 1248/229376; Fly route = 618/229376.
+- Fly pooled route reduction relative to Code = 105/208 = 50.4808%.
+
+The fixed 10,000-draw addressed bootstrap gives pooled 95% CI `[-1/7,-1/7]`. F4 is Code 32/32 vs Fly 0/32 with pooled exact McNemar `1/2147483648`; it fails the <= -0.10 family guard. Other family paired recall differences are exactly zero.
+
+Condition A fails the recall, CI, batch-direction, 5/7-family and family-guard gates. Condition B remains the DEV-frozen `NOT_MATCHED` and cannot be promoted. `CODE_DOMINATES` is not established because Code also has a higher route fraction on A and B is not a second matched operating point. Frozen continuation disposition: **INCONCLUSIVE**.
+
+All V2 hard resource gates remain valid. CPU comparison remains UNQUALIFIED (0/448 CPU-qualified episodes for both policies in both batches), so no CPU-speed claim is made.
+
+D186 analysis SHA: `050c9dabd5e0d57dbc8c19f9bd4a64b2e7d3491c1b284e106c59bc5aef75079c`. A deterministic repeat is byte-identical and frozen D124 contract tests pass 22/22.
+
+**Boundary:** D186 is analysis, not an S90 decision. No real-world effectiveness claim follows from this synthetic result.
+
+**Exact next:** commit/push D186, then perform a fresh independent review of the exact committed analysis before any S90 transition.
+
+D186 evidence:
+- `experiments/LAB-002-social-news-radar/S80_V2_LOCKED_ANALYSIS_D186.md`
+- `experiments/LAB-002-social-news-radar/manifests/d186-s80-v2-analysis/analysis.json`
+- `experiments/LAB-002-social-news-radar/manifests/d186-s80-v2-analysis/checkpoint.json`
+- `experiments/LAB-002-social-news-radar/manifests/d186-s80-v2-analysis/tests.json`
+- `journal/2026-10-15-d186-s80-v2-analysis.md`
+
+## Historical D185 — Owner accepts D184 and opens S80 / ANALYZING; fulfilled by D186 analysis (2026-10-15)
 
 The owner explicitly replied `โอเคงั้นต่อ s80 เลย` after D184 independently accepted the Protocol V2 S70 exit gate. This authorizes the canonical transition **S70 / RUNNING -> S80 / ANALYZING** only.
 
@@ -25,7 +55,7 @@ The owner explicitly replied `โอเคงั้นต่อ s80 เลย` a
 
 **Still prohibited:** controller reruns; batch regeneration/replacement; Code/Fly/hybrid retuning, reselection or rematching; promoting condition B; inventing new metrics/thresholds; S90 before S80 analysis plus independent review are frozen.
 
-**Exact next:** commit/push D185, then perform the sealed Protocol V2 S80 analysis as a separate checkpoint and independently review it before S90.
+**Historical exact next, fulfilled by D186:** D185 was committed/pushed and the sealed Protocol V2 S80 analysis is complete. Independent review is now required before S90.
 
 D185 evidence:
 - `experiments/LAB-002-social-news-radar/manifests/d185-owner-accept-d184-open-s80/checkpoint.json`

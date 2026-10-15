@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-186",
+  "base_commit": "8330f86",
+  "protocol_id": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2",
+  "analysis_sha256": "050c9dabd5e0d57dbc8c19f9bd4a64b2e7d3491c1b284e106c59bc5aef75079c",
+  "deterministic_repeat_sha256": "050c9dabd5e0d57dbc8c19f9bd4a64b2e7d3491c1b284e106c59bc5aef75079c",
+  "deterministic_repeat_byte_identical": true,
+  "d124_contract_tests": {
+    "passed": 22,
+    "failed": 0,
+    "overall": "PASS"
+  },
+  "bootstrap_golden_vector": {
+    "expected_raw_hex": "0xf6a05d9aab2f1902",
+    "actual_raw_hex": "0xf6a05d9aab2f1902",
+    "expected_sample_index": 2,
+    "actual_sample_index": 2,
+    "pass": true
+  },
+  "input_pin_errors": [],
+  "controller_rerun": false,
+  "batch_regeneration": false,
+  "retuning_or_rematching": false,
+  "overall": "PASS_REPRODUCIBLE_S80_ANALYSIS"
+}

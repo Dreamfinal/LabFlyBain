@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-186",
+  "date": "2026-10-15",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "protocol_id": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2",
+  "state": "S80 / ANALYZING",
+  "base_commit": "8330f86",
+  "frozen_pair": {
+    "condition": "A",
+    "code_index": 9,
+    "fly_index": 1
+  },
+  "condition_B": "NOT_MATCHED",
+  "analysis_sha256": "050c9dabd5e0d57dbc8c19f9bd4a64b2e7d3491c1b284e106c59bc5aef75079c",
+  "input_verification": "PASS",
+  "pooled_code_recall": [113, 224],
+  "pooled_fly_recall": [81, 224],
+  "pooled_fly_minus_code_recall": [-1, 7],
+  "pooled_95_percent_ci": [
+    [-1, 7],
+    [-1, 7]
+  ],
+  "pooled_code_route_fraction": [39, 7168],
+  "pooled_fly_route_fraction": [309, 114688],
+  "pooled_fly_route_reduction_relative_to_code": [105, 208],
+  "family_guard_failures": ["F4"],
+  "condition_A_pass": false,
+  "condition_B_eligible": false,
+  "code_dominates": false,
+  "continuation_disposition": "INCONCLUSIVE",
+  "resource_validity": "PASS",
+  "cpu_comparison": "UNQUALIFIED",
+  "controller_rerun": false,
+  "batch_regeneration": false,
+  "retuning_or_rematching": false,
+  "s90_open": false,
+  "next_action": "Commit/push D186, then perform a fresh independent review of the exact committed S80 analysis before any S90 transition."
+}
