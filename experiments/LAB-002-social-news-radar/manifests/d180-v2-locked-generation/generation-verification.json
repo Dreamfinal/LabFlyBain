@@ -1,0 +1,37 @@
+{
+  "batches": {
+    "LAB002-V2-LOCKED-A": {
+      "commitment_match": true,
+      "contestant_manifest_sha256": "60691ee96c6118f9c0faffe8b549389997320ff8e3fc725de9fda4d6d30452d8",
+      "evaluator_manifest_sha256": "8c6a74fa0bdb1352c60c3b22cf1ce860e8b9eb813a0b41a52122623b4c4868a4",
+      "protocol_id": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2",
+      "quality_max_balanced_accuracy": 0.5,
+      "quality_pair_checks": 112,
+      "truth_bytes": 903552,
+      "truth_sha256": "e98964ef9b3bee40b3c4fec099dcbe63b8e0edb46324c71b0b7f79287d34f712",
+      "visible_bytes": 24371176,
+      "visible_sha256": "d0a852b5a8df14f3977e0716253b3c61817a06d4c64ea823ef430b62c798b830"
+    },
+    "LAB002-V2-LOCKED-B": {
+      "commitment_match": true,
+      "contestant_manifest_sha256": "064c9ffd39c7dd0fd1cc54b3a51a40fee824345fb8b7a16c9fc1508d8b55b964",
+      "evaluator_manifest_sha256": "61dc0919e66274cddc8dcc4721cb64bab17392f4f1e59d362eb77593aaf1092f",
+      "protocol_id": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2",
+      "quality_max_balanced_accuracy": 0.5,
+      "quality_pair_checks": 112,
+      "truth_bytes": 903752,
+      "truth_sha256": "688db426c3fc99b9f2798f683365b6c53858ec5d8d9da89c475e23d6853c3dff",
+      "visible_bytes": 24370026,
+      "visible_sha256": "3d6c6c82c715d071b5fa1086ee3810d250fb61655e8cd36fa1f2e5b4b0a45c9d"
+    }
+  },
+  "controller_execution_started": false,
+  "decision_id": "D-180",
+  "errors": [],
+  "prng_master_emitted": false,
+  "protocol_id": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2",
+  "schema_version": 1,
+  "secret_bytes_emitted": false,
+  "secrets_read_only_for_commitment_check": true,
+  "verdict": "PASS"
+}

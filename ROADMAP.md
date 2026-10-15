@@ -106,17 +106,19 @@ activity than an expensive LLM/editor can inspect continuously.
 
 D-107 establishes the desired PRODUCT: a cheap Code/Fly attention/navigation
 controller for real social browsing, with LLM reasoning only after ROUTE.
-**Current first experiment: D-179 S70 / RUNNING — replacement V2 one-pass plan FROZEN; generation pending.**
-D179 replaces blocked D175 after D178 accepted corrected source `c4a241b`.
-Scientific/custody/execution/sealing sections compare identical to D175; only
-implementation/provenance pins change. D175 commitments are retained unchanged.
+**Current first experiment: D-180 S70 / RUNNING — fresh V2 locked A/B GENERATED + SEALED; execution pending.**
+After D179 was committed/pushed, the two fresh V2 batches were generated exactly
+once from the retained D175 evaluator commitments/secrets. No retry, replacement,
+top-up, exclusion or outcome-based batch choice occurred.
 
-Pinned execution remains Code9/Fly1, B=NOT_MATCHED, fresh V2 A/B, 448 episodes
-per batch, one-pass/no-manual-rerun, 600 s CPU, 64 MiB RSS, unchanged timer
-qualification and required generation/run/analysis seals. `verify_plan()` PASS.
+Both A/B contain 448 episodes / 114,688 rows, 112 pair checks and max nuisance
+BA 0.5; contestant/evaluator manifests report Protocol V2. Independent external-
+custody verification confirms commitments, visible/truth bytes, manifest hashes,
+internal generation hashes/quality and distinct A/B outputs with errors=[].
 
-No V2 locked batch exists. Exact next is commit/push D179; only after remote
-publication may fresh V2 A/B generation begin exactly once.
+Raw V2 data and secrets remain outside Git; secrets/master unrevealed. Controller
+execution has not started. Exact next is commit/push D180; only after remote
+publication may frozen Code9/Fly1 execute once on A and once on B.
 
 North Star:
 
@@ -477,7 +479,7 @@ is ready.
 Run the frozen locked chronological social replay/collection evaluation exactly
 under the frozen protocol.
 
-**LAB-002 status: ACTIVE / V2-PLAN-FROZEN — D179 corrected one-pass plan frozen; must be committed/pushed before V2 generation.**
+**LAB-002 status: ACTIVE / V2-GENERATION-SEALED — D180 fresh A/B generated exactly once and sealed; must be committed/pushed before controller execution.**
 
 ### S80 — ANALYZING
 Calculate the predeclared Story Recall, LLM Workload/Token Reduction,

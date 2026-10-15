@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-180",
+  "generation_verification": "PASS",
+  "errors": [],
+  "commitments_match": true,
+  "protocol_ids_v2": true,
+  "batch_A_B_distinct": true,
+  "pair_checks_each": 112,
+  "max_nuisance_ba_each": 0.5,
+  "secret_bytes_emitted": false,
+  "prng_master_emitted": false,
+  "controller_execution_started": false
+}

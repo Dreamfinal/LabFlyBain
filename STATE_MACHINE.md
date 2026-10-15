@@ -2163,3 +2163,42 @@ Exact next: commit/push D179. Only after remote publication may V2 A/B be
 generated exactly once and sealed before controller execution.
 
 Source: D179 report/run-plan/checkpoint/journal.
+
+
+### D-180 Protocol V2 Locked A/B Generation Seal (2026-10-15)
+
+After D179 replacement plan was committed/pushed, fresh V2 locked batches A and
+B were generated exactly once from the retained D175 evaluator commitments and
+external secret custody. No retry, replacement, top-up, exclusion or
+outcome-based batch choice occurred.
+
+Batch A:
+- 448 episodes / 114,688 rows;
+- contestant/evaluator manifest protocol = V2/V2;
+- visible SHA-256
+  `d0a852b5a8df14f3977e0716253b3c61817a06d4c64ea823ef430b62c798b830`;
+- truth SHA-256
+  `e98964ef9b3bee40b3c4fec099dcbe63b8e0edb46324c71b0b7f79287d34f712`.
+
+Batch B:
+- 448 episodes / 114,688 rows;
+- contestant/evaluator manifest protocol = V2/V2;
+- visible SHA-256
+  `3d6c6c82c715d071b5fa1086ee3810d250fb61655e8cd36fa1f2e5b4b0a45c9d`;
+- truth SHA-256
+  `688db426c3fc99b9f2798f683365b6c53858ec5d8d9da89c475e23d6853c3dff`.
+
+Each batch has 112 pair checks and max nuisance balanced accuracy 0.5.
+Independent external-custody verification confirms commitments, visible/truth
+bytes, manifest hashes, internal generation hashes/quality, deterministic
+generation evidence and distinct A/B outputs with errors=[].
+
+Secret bytes and derived masters were not emitted. Raw locked data remains
+external evaluator-only. Controller execution has not started and S80 remains
+closed.
+
+Exact next: commit/push D180. Only after remote publication may frozen
+Code9/Fly1 execute exactly once on V2 A and once on V2 B under D179. Seal raw
+run-output hashes and analysis-input manifest before reveal.
+
+Source: D180 report, seals, verification, checkpoint and journal.

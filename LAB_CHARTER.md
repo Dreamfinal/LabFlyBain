@@ -19,17 +19,18 @@ result is valid.
 
 ## Active scope after D-093
 
-**Current D-179 amendment (2026-10-15):** LAB-002 remains at
-**S70 / RUNNING** with a corrected replacement V2 one-pass plan frozen after
-D178 accepted source `c4a241b`.
+**Current D-180 amendment (2026-10-15):** LAB-002 remains at
+**S70 / RUNNING** with both D179-authorized fresh V2 locked batches generated
+exactly once and their public generation hashes sealed.
 
-D179 is derived directly from D175; scientific/execution/custody/sealing rules
-are unchanged and D175 commitments are retained. The plan pins corrected source,
-Code9/Fly1, B=NOT_MATCHED, fresh V2 A/B, 600 s CPU, 64 MiB RSS, one-pass/no-
-manual-rerun and all pre-reveal seals. `verify_plan()` passes.
+A/B each contain 448 episodes / 114,688 rows with 112 pair checks, max nuisance
+BA 0.5 and contestant/evaluator Protocol V2 manifests. Independent read-only
+verification confirms commitments, bytes/manifests, internal generation quality
+and A/B distinctness with zero errors.
 
-No V2 locked batch exists. D179 must be committed/pushed before generation.
-S80 remains closed.
+Raw V2 data and secrets remain evaluator-only outside Git; secrets/derived
+masters remain unrevealed. No controller execution or S80 analysis has occurred.
+D180 must be committed/pushed before frozen Code9/Fly1 execution begins.
 
 The sole active canonical experiment is **LAB-002 — Social News Radar**
 at **S70 — RUNNING**. Protocol V2 is active for recovery while historical V1 remains frozen; no scientific

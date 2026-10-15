@@ -3675,3 +3675,25 @@ Evidence:
 - `experiments/LAB-002-social-news-radar/manifests/d179-v2-replacement-plan/run-plan.json`
 - `experiments/LAB-002-social-news-radar/manifests/d179-v2-replacement-plan/checkpoint.json`
 - `journal/2026-10-15-d179-v2-replacement-plan.md`.
+
+
+## D-180 — Seal fresh Protocol V2 locked A/B generation (2026-10-15)
+
+D180 follows committed/pushed D179 and generates the two fresh V2 locked batches
+exactly once from retained D175 evaluator commitments/secrets.
+
+Independent verification confirms both commitments, V2/V2 manifest labels,
+visible/truth/manifest hashes, quality gates, distinct A/B bytes and no secret
+or PRNG-master emission.
+
+**Decision:** accept and seal D180 generation evidence.
+
+No controller execution or S80 analysis has occurred. Secrets remain unrevealed.
+
+No frozen Code9/Fly1 execution may begin until D180 is committed/pushed.
+
+Evidence:
+- `experiments/LAB-002-social-news-radar/S70_V2_LOCKED_GENERATION_D180.md`
+- `experiments/LAB-002-social-news-radar/manifests/d180-v2-locked-generation/checkpoint.json`
+- `experiments/LAB-002-social-news-radar/manifests/d180-v2-locked-generation/generation-verification.json`
+- `journal/2026-10-15-d180-v2-locked-generation.md`.

@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2
 state_id: S70
 state: RUNNING
-status: d179_v2_replacement_plan_frozen_generation_pending
+status: d180_v2_locked_generation_sealed_execution_pending
 last_updated: 2026-10-15
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,9 +13,29 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-**LAB-002 S70 / RUNNING / Protocol V2 ACTIVE. D179 freezes a replacement one-pass V2 locked generation/execution plan after D178 accepted correction `c4a241b`. The plan is derived directly from D175 with scientific/execution sections identical, retains the same still-secret D175 commitments, pins corrected source, and passes `verify_plan()` under pinned CPython 3.14.4. No V2 locked batch or controller run exists yet. A5 remains S99 archived.**
+**LAB-002 S70 / RUNNING / Protocol V2 ACTIVE. D180 generated exactly the two D179-authorized fresh V2 locked batches A/B once and sealed public visible/truth/manifest hashes. Independent external-custody verification passes with errors=[]; both manifests report Protocol V2, A/B hashes differ, secrets remain unrevealed, and controller execution has not started. A5 remains S99 archived.**
 
-## Active D179 — Replacement V2 one-pass plan frozen; generation pending (2026-10-15)
+## Active D180 — V2 locked A/B generated and sealed; execution pending (2026-10-15)
+
+After D179 was committed/pushed, V2 A and B were generated exactly once from the retained D175 evaluator secrets. No retry, replacement, top-up, exclusion or outcome-based batch choice occurred.
+
+Batch A visible SHA `d0a852b5...8b830`; truth SHA `e98964ef...4f712`. Batch B visible SHA `3d6c6c82...45c9d`; truth SHA `688db426...c3dff`. Both batches contain 448 episodes / 114,688 rows, 112 pair checks, max nuisance BA 0.5 and contestant/evaluator manifest protocol IDs = V2.
+
+Independent generation-seal verification confirms commitments, bytes, manifest hashes, internal generation hashes/quality and distinct A/B outputs with `errors=[]`. Secret bytes and derived masters were not emitted.
+
+**Boundary:** raw V2 observations/truth remain external evaluator-only; secrets unrevealed; controller execution=false; S80=false.
+
+**Exact next:** commit/push D180. Only after `origin/main` contains D180 may frozen Code9/Fly1 execute exactly once on V2 A and once on V2 B under D179. Seal raw run-output and analysis-input hashes before reveal.
+
+D180 evidence:
+- `experiments/LAB-002-social-news-radar/S70_V2_LOCKED_GENERATION_D180.md`
+- `experiments/LAB-002-social-news-radar/manifests/d180-v2-locked-generation/generation-A-seal.json`
+- `experiments/LAB-002-social-news-radar/manifests/d180-v2-locked-generation/generation-B-seal.json`
+- `experiments/LAB-002-social-news-radar/manifests/d180-v2-locked-generation/generation-verification.json`
+- `experiments/LAB-002-social-news-radar/manifests/d180-v2-locked-generation/checkpoint.json`
+- `journal/2026-10-15-d180-v2-locked-generation.md`
+
+## Historical D179 — Replacement V2 one-pass plan frozen; fulfilled by D180 generation seal
 
 D179 replaces blocked D175 plan. It changes only implementation/provenance authority: implementation commit `bd8e607 -> c4a241b`, adds D176/D177/D178 evidence pins, and retains all D175 scientific/custody/execution/sealing sections exactly.
 

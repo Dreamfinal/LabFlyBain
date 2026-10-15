@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-180",
+  "date": "2026-10-15",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "phase": "S70 / RUNNING",
+  "protocol_id": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2",
+  "status": "V2_LOCKED_A_B_GENERATED_SEALED_EXECUTION_PENDING",
+  "run_plan_commit": "d5f3f9a",
+  "batches": {
+    "A": {
+      "batch_id": "LAB002-V2-LOCKED-A",
+      "visible_sha256": "d0a852b5a8df14f3977e0716253b3c61817a06d4c64ea823ef430b62c798b830",
+      "truth_sha256": "e98964ef9b3bee40b3c4fec099dcbe63b8e0edb46324c71b0b7f79287d34f712",
+      "protocol_id": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2",
+      "episodes": 448,
+      "rows": 114688,
+      "pair_checks": 112,
+      "max_nuisance_ba": 0.5
+    },
+    "B": {
+      "batch_id": "LAB002-V2-LOCKED-B",
+      "visible_sha256": "3d6c6c82c715d071b5fa1086ee3810d250fb61655e8cd36fa1f2e5b4b0a45c9d",
+      "truth_sha256": "688db426c3fc99b9f2798f683365b6c53858ec5d8d9da89c475e23d6853c3dff",
+      "protocol_id": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2",
+      "episodes": 448,
+      "rows": 114688,
+      "pair_checks": 112,
+      "max_nuisance_ba": 0.5
+    }
+  },
+  "generation_verification": "PASS/errors=[]",
+  "secrets_revealed": false,
+  "prng_masters_revealed": false,
+  "controller_execution_started": false,
+  "s80_open": false,
+  "next_action": "Commit/push D180, then execute frozen Code9/Fly1 exactly once on A and B under D179 and seal run outputs before reveal."
+}
