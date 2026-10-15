@@ -106,20 +106,22 @@ activity than an expensive LLM/editor can inspect continuously.
 
 D-107 establishes the desired PRODUCT: a cheap Code/Fly attention/navigation
 controller for real social browsing, with LLM reasoning only after ROUTE.
-**Current first experiment: D-166 S70 / RUNNING — locked execution INVALID on hard CPU ceiling; review pending.**
-D165 generated and sealed both precommitted locked batches correctly. After D165
-was pushed, the first and only D164-authorized condition-A execution attempt began
-on locked batch A with frozen Code9/Fly1 and terminated fail-closed when Code9
-measured 0.109375 s process CPU against the frozen 0.100000 s hard ceiling.
+**Current first experiment: D-167 S70 / RUNNING — D166 INVALID classification ACCEPTED; OWNER DECISION REQUIRED.**
+D167 independently reviewed exact committed D166 checkpoint `d9345cd` without
+rerunning locked controllers. It accepts the preserved Code9 observation
+`0.109375s > 0.100000s` as the recorded process failure and independently
+verifies that D164/Protocol V1/source rules require **INVALID + no same-plan
+retry** for that observation.
 
-Protocol V1 classifies a hard resource-ceiling breach as INVALID. This is not the
-same as coarse/unqualified CPU timing. No accepted atomic A run output/seal was
-written, batch B was not started, and no locked quality/continuation/winner metric
-was computed. D164 one-pass authority is consumed; same-plan retry is prohibited.
+Review confirms one-pass-only/manual-rerun-prohibited authority, 100 ms frozen
+ceiling, fail-closed source checks, preserved D165 generation seals, no
+D165->D166 scientific diff, no committed accepted A/B run seal/output or reveal
+artifact, and no S80 analysis. Review verdict: PASS, errors=[].
 
-D165 generation seals remain valid and secret seed/salt/master material remains
-unrevealed. S80 stays closed. Exact next is commit/push D166 and perform a fresh
-independent failure review without rerunning locked controllers.
+D164 execution authority is consumed. State remains S70 invalid/incomplete and
+S80 stays closed. Exact next is an owner choice: terminate/archive this INVALID
+run, or explicitly authorize a new versioned recovery design/authority that
+must be reviewed before any further locked execution.
 
 North Star:
 
@@ -480,7 +482,7 @@ is ready.
 Run the frozen locked chronological social replay/collection evaluation exactly
 under the frozen protocol.
 
-**LAB-002 status: ACTIVE / INVALID-INCOMPLETE — D166 first locked execution breached the frozen Code9 CPU hard ceiling; independent failure review pending, S80 closed.**
+**LAB-002 status: ACTIVE / INVALID-INCOMPLETE — D167 independently accepted D166 INVALID classification; owner termination vs versioned-recovery decision required, S80 closed.**
 
 ### S80 — ANALYZING
 Calculate the predeclared Story Recall, LLM Workload/Token Reduction,

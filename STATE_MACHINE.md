@@ -1710,3 +1710,44 @@ execution attempt requires a new explicit owner decision and new versioned
 authority; D164 cannot be silently reused.
 
 Source: D166 report, journal and manifest evidence.
+
+
+### D-167 Independent Acceptance of D166 INVALID Classification (2026-10-15)
+
+D-167 independently reviews exact committed D166 checkpoint `d9345cd`
+without rerunning any locked controller.
+
+D167 accepts the numeric 0.109375 s Code9 CPU failure as the preserved process
+observation recorded by D166. It independently verifies the frozen rules that
+govern that observation:
+- D164 one-pass-only = true;
+- D164 manual-rerun-prohibited = true;
+- frozen child CPU hard ceiling = 0.100 s;
+- Protocol V1 states CPU must be <=100 ms/episode;
+- Protocol V1 states a hard ceiling breach is INVALID;
+- executable isolation pins CPU_LIMIT_SECONDS = 0.100;
+- executable isolation has fail-closed CPU checks during sampling and final exit;
+- S70 awaits the Code future before the Fly future, consistent with the preserved
+  Code9 attribution.
+
+Review verdict is PASS with zero errors.
+
+D165 generation A/B seals remain preserved. D165->D166 has no canonical
+src/scripts/tests/data diff. Committed Git contains no accepted A/B action
+output, run seal, analysis-input manifest or secret-reveal artifact. No S80
+analysis exists.
+
+**D167 independent decision: ACCEPT D166 INVALID CLASSIFICATION.**
+
+D164 execution authority is consumed. Same-plan retry is not authorized, batch B
+may not start under D164, the CPU ceiling may not be weakened, contestants may
+not be retuned/replaced, secrets remain unrevealed, and S80 remains CLOSED.
+
+Canonical state remains **S70 / RUNNING**, invalid/incomplete.
+
+Exact next is an owner decision:
+1. terminate/archive the current S70 run as INVALID; or
+2. explicitly authorize a new versioned recovery design/authority, which must be
+   reviewed before any further locked execution and cannot silently reuse D164.
+
+Source: D167 report, journal and manifest evidence.

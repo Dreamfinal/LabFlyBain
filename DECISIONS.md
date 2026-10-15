@@ -3338,3 +3338,38 @@ Evidence:
 - `experiments/LAB-002-social-news-radar/S70_LOCKED_EXECUTION_INVALID_D166.md`
 - `experiments/LAB-002-social-news-radar/manifests/d166-s70-locked-execution-invalid/checkpoint.json`
 - `journal/2026-10-15-d166-s70-locked-execution-invalid.md`.
+
+
+## D-167 — Independently ACCEPT D166 INVALID classification (2026-10-15)
+
+D167 independently reviewed exact committed D166 checkpoint `d9345cd` without
+rerunning locked controllers.
+
+It accepts the preserved process observation that frozen Code9 measured
+0.109375 s CPU against the frozen 0.100000 s hard ceiling, then independently
+verifies that D164, Protocol V1 and executable isolation source require an
+INVALID disposition and prohibit same-plan retry.
+
+Review confirms:
+- D164 one-pass-only/manual-rerun-prohibited;
+- 100 ms immutable hard ceiling;
+- Protocol hard breach => INVALID;
+- fail-closed CPU checks in source;
+- preserved D165 generation seals;
+- no D165->D166 scientific source/data change;
+- no committed accepted A/B run output/seal or secret-reveal artifact;
+- no S80 analysis.
+
+**Decision:** ACCEPT D166 INVALID CLASSIFICATION.
+
+D164 execution authority is consumed. State remains **S70 / RUNNING**,
+invalid/incomplete; S80 remains CLOSED.
+
+Exact next is an owner decision: terminate/archive the current run as INVALID,
+or explicitly authorize a new versioned recovery design/authority for fresh
+review before any further locked execution.
+
+Evidence:
+- `experiments/LAB-002-social-news-radar/S70_REVIEW_D167.md`
+- `experiments/LAB-002-social-news-radar/manifests/d167-independent-d166-failure-review/checkpoint.json`
+- `journal/2026-10-15-d167-independent-d166-failure-review.md`.

@@ -1,0 +1,29 @@
+{
+  "decision_id": "D-167",
+  "errors": [],
+  "independently_verified": {
+    "committed_accepted_or_reveal_artifacts": [],
+    "d165_to_d166_src_scripts_tests_data_diff": "",
+    "generation_A_seal_preserved": true,
+    "generation_B_seal_preserved": true,
+    "plan_cpu_hard_ceiling_seconds": 0.1,
+    "plan_manual_rerun_prohibited": true,
+    "plan_one_pass_only": true,
+    "protocol_hard_breach_is_invalid": true,
+    "s70_code_future_observed_before_fly_future": true,
+    "source_cpu_limit_0_100": true,
+    "source_fail_closed_paths": 2
+  },
+  "observation_trust_boundary": "The numeric 0.109375s failure is a preserved process observation in D166 evidence; D167 does not rerun locked controllers and instead independently verifies that the frozen plan/source/protocol require INVALID + no same-plan retry for that observation.",
+  "preserved_failure_observation": {
+    "attempt_ordinal": 1,
+    "failing_policy": "Code-9",
+    "failure_class": "lab002_synthetic_isolation.ChildFailure",
+    "failure_reason": "EPISODE_CPU_LIMIT_EXCEEDED",
+    "hard_ceiling_seconds": 0.1,
+    "observed_process_cpu_seconds": 0.109375
+  },
+  "reviewed_commit": "d9345cd",
+  "schema_version": 1,
+  "verdict": "PASS_ACCEPT_D166_INVALID_CLASSIFICATION"
+}

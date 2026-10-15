@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1
 state_id: S70
 state: RUNNING
-status: d166_s70_locked_execution_invalid_review_pending
+status: d167_s70_invalid_classification_accepted_owner_decision_required
 last_updated: 2026-10-15
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,9 +13,28 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-**LAB-002 S70 / RUNNING / Protocol V1 FROZEN. D166 records the first and only D164-authorized locked execution attempt as INVALID: frozen Code9 breached the 0.100000 s child CPU hard ceiling at 0.109375 s during batch A. The attempt stopped fail-closed, no accepted atomic A output/seal exists, batch B was not started, no S80 analysis occurred, and D164 one-pass authority is consumed. D165 generation seals remain preserved; secrets remain unrevealed. Independent failure review is required. A5 remains S99 archived.**
+**LAB-002 S70 / RUNNING / Protocol V1 FROZEN. D167 independently ACCEPTED D166's INVALID classification without rerunning locked controllers. Frozen plan/source/protocol checks confirm the preserved Code9 CPU observation `0.109375s > 0.100000s` requires INVALID disposition and consumes D164 one-pass authority. D165 generation seals remain preserved; no accepted A/B run output, secret reveal or S80 analysis exists. Owner decision is required: terminate/archive this INVALID run or authorize a new versioned recovery authority. A5 remains S99 archived.**
 
-## Active D166 — Locked condition-A execution INVALID; independent failure review pending (2026-10-15)
+## Active D167 — D166 INVALID classification independently accepted; owner decision required (2026-10-15)
+
+D167 reviewed exact committed D166 checkpoint `d9345cd` without rerunning any locked controller. The numeric `0.109375s` failure is treated as a preserved process observation; D167 independently verifies the rules that govern that observation rather than attempting to reproduce it.
+
+Independent review confirms D164 `one_pass_only=true`, `manual_rerun_prohibited=true`, child CPU hard ceiling `0.100s`, Protocol V1 `hard ceiling breach => INVALID`, executable isolation `CPU_LIMIT_SECONDS=0.100` with two fail-closed CPU check paths, and S70 Code-future-first ordering consistent with the preserved Code9 attribution. Review verdict: **PASS, errors=[]**.
+
+D165 generation A/B seals remain pinned and unchanged. D165->D166 has no `src/scripts/tests/data` diff. Committed Git contains no accepted A/B `actions-resources` output, run seal, analysis-input manifest or secret-reveal artifact. Accessible workspace/temp filesystem search also found no accepted action-output artifact, though permission-restricted locations are not used as sole proof.
+
+**Disposition:** accept D166 as **INVALID / incomplete S70**. D164 execution authority is consumed. Same-plan retry is not authorized; batch B may not start under D164; the 100 ms ceiling may not be weakened; Code/Fly may not be retuned/replaced; secrets remain unrevealed; S80 remains closed.
+
+**Exact next:** owner chooses either (1) terminate/archive the current S70 run as INVALID, or (2) explicitly authorize a new versioned recovery design/authority, which must be reviewed before any further locked execution and cannot silently reuse D164.
+
+D167 evidence:
+- `experiments/LAB-002-social-news-radar/S70_REVIEW_D167.md`
+- `experiments/LAB-002-social-news-radar/manifests/d167-independent-d166-failure-review/checkpoint.json`
+- `experiments/LAB-002-social-news-radar/manifests/d167-independent-d166-failure-review/tests.json`
+- `experiments/LAB-002-social-news-radar/manifests/d167-independent-d166-failure-review/independent-failure-review.json`
+- `journal/2026-10-15-d167-independent-d166-failure-review.md`
+
+## Historical D166 — Locked condition-A execution INVALID; classification accepted by D167
 
 After D165 generation seals were committed/pushed, the first and only authorized locked condition-A execution attempt began on batch A using frozen Code9/Fly1. The process terminated with `lab002_synthetic_isolation.ChildFailure: EPISODE_CPU_LIMIT_EXCEEDED:0.109375s` against the frozen per-policy/configuration/episode hard ceiling `0.100000s`.
 
@@ -27,7 +46,7 @@ The exception arose from the Code future before the Fly future was accepted, so 
 
 **Custody:** valid D165 generation seals remain preserved. Seed/salt and derived PRNG masters remain unrevealed because the required run-output and analysis-input seals were not completed. No locked recall/route/continuation/dominance/winner metric has been computed and S80 remains closed.
 
-**Exact next:** commit/push D166 failure checkpoint, then perform a fresh independent D166 failure review without rerunning locked controllers. Any future execution attempt requires a new explicit owner decision and new versioned authority; D164 cannot be silently reused.
+**Historical exact next, fulfilled by D167:** fresh independent failure review accepted D166's INVALID classification. Owner decision is now required for termination/archive or a new versioned recovery authority.
 
 D166 evidence:
 - `experiments/LAB-002-social-news-radar/S70_LOCKED_EXECUTION_INVALID_D166.md`

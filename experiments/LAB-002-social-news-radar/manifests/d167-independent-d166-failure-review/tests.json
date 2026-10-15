@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-167",
+  "reviewed_commit": "d9345cd",
+  "locked_controller_rerun": false,
+  "preserved_observation": {
+    "batch_id": "LAB002-D120-LOCKED-A",
+    "failing_policy": "Code-9",
+    "observed_process_cpu_seconds": 0.109375,
+    "hard_ceiling_seconds": 0.1,
+    "failure_reason": "EPISODE_CPU_LIMIT_EXCEEDED"
+  },
+  "independent_verification": {
+    "d164_one_pass_only": true,
+    "d164_manual_rerun_prohibited": true,
+    "protocol_hard_breach_invalid": true,
+    "source_cpu_limit_seconds": 0.1,
+    "source_fail_closed_cpu_paths": 2,
+    "s70_code_future_first": true,
+    "generation_seals_preserved": true,
+    "accepted_or_reveal_artifacts_committed": [],
+    "d165_to_d166_scientific_diff": "",
+    "errors": [],
+    "verdict": "PASS"
+  },
+  "disposition": {
+    "d166_invalid_classification_accepted": true,
+    "same_plan_retry_allowed": false,
+    "batch_B_start_allowed_under_d164": false,
+    "secret_reveal_allowed": false,
+    "s80_open": false
+  },
+  "overall": "ACCEPT_D166_INVALID_CLASSIFICATION_OWNER_DECISION_REQUIRED"
+}

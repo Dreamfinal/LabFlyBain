@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-167",
+  "date": "2026-10-15",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "reviewed_state": "S70 / RUNNING",
+  "reviewed_commit": "d9345cd",
+  "reviewed_failure": "D166 INVALID hard CPU ceiling",
+  "protocol_id": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1",
+  "protocol_status": "FROZEN",
+  "verdict": "ACCEPT_D166_INVALID_CLASSIFICATION_OWNER_DECISION_REQUIRED",
+  "preserved_failure_observation": {
+    "batch_id": "LAB002-D120-LOCKED-A",
+    "condition": "A",
+    "code_index": 9,
+    "fly_index": 1,
+    "attempt_ordinal": 1,
+    "failure_reason": "EPISODE_CPU_LIMIT_EXCEEDED",
+    "observed_process_cpu_seconds": 0.109375,
+    "hard_ceiling_seconds": 0.1,
+    "failing_policy": "Code-9"
+  },
+  "independently_verified": {
+    "one_pass_only": true,
+    "manual_rerun_prohibited": true,
+    "protocol_disposition": "INVALID",
+    "source_cpu_limit_seconds": 0.1,
+    "source_fail_closed_paths": 2,
+    "generation_seals_preserved": true,
+    "accepted_A_output": false,
+    "A_output_seal": false,
+    "B_execution_started": false,
+    "B_output_seal": false,
+    "committed_secret_reveal_artifact": false,
+    "d165_to_d166_scientific_diff_empty": true
+  },
+  "current_authority": {
+    "d164_consumed": true,
+    "same_plan_retry_authorized": false,
+    "batch_B_execution_authorized": false,
+    "secret_reveal_authorized": false,
+    "s80_authorized": false
+  },
+  "next_action": "Owner decision required: terminate/archive current S70 run as INVALID, or explicitly authorize a new versioned recovery design/authority for fresh review before any further locked execution."
+}

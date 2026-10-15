@@ -19,20 +19,23 @@ result is valid.
 
 ## Active scope after D-093
 
-**Current D-166 amendment (2026-10-15):** LAB-002 remains at
-**S70 / RUNNING**, but the first and only D164-authorized locked condition-A
-execution is **INVALID** on the frozen child CPU hard ceiling.
+**Current D-167 amendment (2026-10-15):** LAB-002 remains at
+**S70 / RUNNING**, invalid/incomplete, after independent review accepted D166's
+hard-CPU-ceiling INVALID classification.
 
-D165 locked generation remains valid and sealed. During batch-A controller
-execution, frozen Code9 measured `0.109375s` process CPU versus the immutable
-`0.100000s` per-episode ceiling, causing fail-closed termination. No accepted
-atomic A run output/seal exists; batch B was not started. No locked scientific
-quality/continuation/dominance/winner metric is available.
+D167 does not rerun locked controllers. It independently verifies the frozen
+D164 one-pass/no-rerun rules, 100 ms hard ceiling, Protocol V1 INVALID
+disposition, executable fail-closed CPU checks, preserved D165 generation
+seals and absence of committed accepted A/B run seals or reveal artifacts.
+Review verdict is PASS with zero errors.
 
-D164 freezes one-pass-only/manual-rerun-prohibited authority, so the same plan
-cannot be retried or weakened. Seed/salt/master remain unrevealed; S80 remains
-closed. D166 requires fresh independent failure review before any owner recovery
-or termination decision.
+D164 execution authority is consumed. Batch B may not start under D164, the
+ceiling may not be weakened, contestants may not be retuned/replaced, secrets
+remain unrevealed and S80 remains closed.
+
+Owner decision is now required: terminate/archive the current run as INVALID,
+or explicitly authorize a new versioned recovery design/authority for review
+before any further locked execution.
 
 The sole active canonical experiment is **LAB-002 — Social News Radar**
 at **S70 — RUNNING**. Protocol V1 remains frozen; no scientific
