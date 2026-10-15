@@ -1606,3 +1606,35 @@ Exact next is D164 commitment-only: generate evaluator secrets outside
 Git/shared workspace without echoing secret bytes, publish only the two frozen
 commitments and exact S70 source/runtime/frozen-result pins, commit/push D164,
 then and only then permit locked batch generation.
+
+
+### D-164 S70 Real Seed Commitment / Run-Plan Freeze (2026-10-15)
+
+D-164 generates two independent real 32-byte seed masters and two independent
+exactly-32-byte salts under evaluator-only external custody. ACL inheritance is
+removed and custody is restricted to the local user and SYSTEM. Secret bytes
+and derived 64-bit PRNG masters are not printed/read into the conversation and
+are absent from Git and contestant context.
+
+Published commitments:
+- LAB002-D120-LOCKED-A:
+  `62c059b7c8c6032498d48e757a3806105dffb277f1c284aed8b959ac675d2538`
+- LAB002-D120-LOCKED-B:
+  `78dbe657ae23eb2b84f3ce8056a2aaa3acedc0f9977264609366ff89368e40b7`
+
+A second implementation-based check reads the external custody files and
+recomputes both commitments with exact matches, without printing seed/salt/master.
+
+The D164 plan pins implementation commit `8749d51`, D163 evidence
+`64f9027`, frozen Protocol/S20/Code/Fly/S60 files/results, CPython 3.14.4,
+exact batch IDs and 448-episode counts, no retry/replacement/top-up, condition A
+Code9/Fly1 only, B=NOT_MATCHED, one-pass raw-action retention, hard resource and
+timer rules, generation seals before execution, and output/analysis-input seals
+before secret reveal. `verify_plan()` passes under the pinned runtime.
+
+No locked batch, tape, controller output or S80 analysis exists in D164.
+State remains **S70 / RUNNING**.
+
+Exact next: commit/push D164. Only after remote publication may locked A and B
+be generated exactly once. Any frozen generation failure is INVALID and must
+not be repaired by another seed.

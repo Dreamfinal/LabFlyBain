@@ -106,21 +106,19 @@ activity than an expensive LLM/editor can inspect continuously.
 
 D-107 establishes the desired PRODUCT: a cheap Code/Fly attention/navigation
 controller for real social browsing, with LLM reasoning only after ROUTE.
-**Current first experiment: D-163 S70 / RUNNING — locked adapter VALIDATED; D164 commitments next.**
-D163 freezes versioned S70-only generation/execution/sealing source at
-implementation commit `8749d51` without changing the frozen S20 generator,
-Code, Fly, S60 harness or DEVELOPMENT bytes.
+**Current first experiment: D-164 S70 / RUNNING — real commitments FROZEN; locked generation pending push.**
+D164 creates the two real evaluator-only seed/salt pairs outside Git/shared
+workspace and publishes only their domain-separated commitments. Secret bytes
+and derived PRNG masters remain unrevealed.
 
-Clean-checkout S70 conformance passes 5/5, including literal commitment/master
-vectors, fail-closed secret shapes, a full dummy-secret 448-episode generation,
-exact D135 DEV byte compatibility and secret-free public seals. A real
-AppContainer DEV probe reproduces frozen Code9/Fly1 action hashes on ordinals
-0/1/223/447 with zero errors. D150/D155/D160 verifiers also pass.
+Public commitments are frozen for LAB002-D120-LOCKED-A/B, and a pinned S70 plan
+locks implementation commit `8749d51`, frozen Protocol/S20/Code/Fly/S60 result
+hashes, CPython 3.14.4, exactly two 448-episode batches, no retry/replacement,
+condition A Code9/Fly1 only, B=NOT_MATCHED, raw-action retention and seal-before-
+reveal rules. Commitment recomputation from external custody matches A/B exactly.
 
-No real locked seed/salt, commitment, batch, tape or controller output exists.
-Exact next is D164 commitment-only: generate real evaluator secrets outside
-Git/shared workspace, publish only commitments and frozen S70 plan/source pins,
-commit/push D164, then and only then permit locked generation.
+No locked batch, tape or controller output has been generated. Exact next is
+commit/push D164; only after remote publication may A/B generation occur once.
 
 North Star:
 

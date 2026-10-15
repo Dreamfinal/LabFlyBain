@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-164",
+  "protocol_id": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1",
+  "batch_ids": [
+    "LAB002-D120-LOCKED-A",
+    "LAB002-D120-LOCKED-B"
+  ],
+  "commitments": {
+    "LAB002-D120-LOCKED-A": "62c059b7c8c6032498d48e757a3806105dffb277f1c284aed8b959ac675d2538",
+    "LAB002-D120-LOCKED-B": "78dbe657ae23eb2b84f3ce8056a2aaa3acedc0f9977264609366ff89368e40b7"
+  },
+  "commitment_formula": "SHA256(UTF8('LabFlyBain/LAB-002/D120/locked-seed-commit/v1\\0') || UTF8(batch_id) || NUL || salt32 || seed>=32)",
+  "prng_master_formula": "little-endian uint64(first 8 bytes SHA256(UTF8('LabFlyBain/LAB-002/D120/prng-master/v1\\0') || UTF8(batch_id) || NUL || salt || seed))",
+  "seed_bytes_per_batch": 32,
+  "salt_bytes_per_batch": 32,
+  "custody": "evaluator-only outside Git/shared workspace",
+  "secrets_in_git": false,
+  "prng_master_revealed": false,
+  "locked_batch_generated": false
+}

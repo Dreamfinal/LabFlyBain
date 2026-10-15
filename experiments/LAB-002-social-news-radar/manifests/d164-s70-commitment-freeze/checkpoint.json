@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-164",
+  "date": "2026-10-15",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "state": "S70 / RUNNING",
+  "status": "LOCKED_COMMITMENTS_FROZEN_GENERATION_PENDING",
+  "implementation_commit": "8749d51",
+  "d163_evidence_commit": "64f9027",
+  "commitments": {
+    "LAB002-D120-LOCKED-A": "62c059b7c8c6032498d48e757a3806105dffb277f1c284aed8b959ac675d2538",
+    "LAB002-D120-LOCKED-B": "78dbe657ae23eb2b84f3ce8056a2aaa3acedc0f9977264609366ff89368e40b7"
+  },
+  "run_plan": "experiments/LAB-002-social-news-radar/manifests/d164-s70-commitment-freeze/run-plan.json",
+  "plan_verification": {
+    "json_parse": true,
+    "pinned_runtime": "CPython 3.14.4",
+    "verify_plan": "PASS",
+    "secret_commitment_A_match": true,
+    "secret_commitment_B_match": true
+  },
+  "custody": {
+    "real_seed_A_generated": true,
+    "real_seed_B_generated": true,
+    "real_salt_A_generated": true,
+    "real_salt_B_generated": true,
+    "secret_bytes_echoed": false,
+    "secret_bytes_in_git": false,
+    "external_evaluator_custody": true,
+    "acl_restricted_to_user_and_system": true,
+    "prng_masters_revealed": false
+  },
+  "locked_generation": {
+    "batch_A_generated": false,
+    "batch_B_generated": false,
+    "locked_tape_inspected": false,
+    "controller_execution_started": false,
+    "no_retry_rule": true
+  },
+  "frozen_condition": {
+    "A": {
+      "code_index": 9,
+      "fly_index": 1,
+      "status": "MATCHED"
+    },
+    "B": {
+      "status": "NOT_MATCHED",
+      "locked_execution": false
+    }
+  },
+  "verdict": "COMMITMENT_ONLY_FREEZE_READY_FOR_LOCKED_GENERATION_AFTER_PUSH",
+  "next_action": "Commit/push D164. After origin/main includes D164, generate locked A and B exactly once from external evaluator secrets; seal visible/truth/manifest hashes before any controller execution."
+}

@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-164",
+  "date": "2026-10-15",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "phase": "S70 / RUNNING",
+  "purpose": "LOCKED_A_B_ONE_PASS",
+  "implementation_commit": "8749d51",
+  "d163_evidence_commit": "64f9027",
+  "batch_ids": [
+    "LAB002-D120-LOCKED-A",
+    "LAB002-D120-LOCKED-B"
+  ],
+  "seed_commitments": {
+    "LAB002-D120-LOCKED-A": "62c059b7c8c6032498d48e757a3806105dffb277f1c284aed8b959ac675d2538",
+    "LAB002-D120-LOCKED-B": "78dbe657ae23eb2b84f3ce8056a2aaa3acedc0f9977264609366ff89368e40b7"
+  },
+  "commitment_contract": {
+    "domain_utf8_nul": "LabFlyBain/LAB-002/D120/locked-seed-commit/v1\\0",
+    "formula": "SHA256(domain || UTF8(batch_id) || NUL || salt32 || seed>=32)",
+    "salt_bytes": 32,
+    "seed_min_bytes": 32,
+    "commitments_before_generation": true
+  },
+  "prng_master_contract": {
+    "domain_utf8_nul": "LabFlyBain/LAB-002/D120/prng-master/v1\\0",
+    "formula": "little-endian uint64(first 8 bytes SHA256(domain || UTF8(batch_id) || NUL || salt || seed))",
+    "publish_master_before_reveal": false
+  },
+  "secret_custody": {
+    "storage": "external_local_evaluator_only_outside_repo",
+    "custody_path_recorded_in_git": false,
+    "git_contains_seed_or_salt": false,
+    "contestant_context_contains_seed_or_salt": false,
+    "reveal_only_after_tape_output_analysis_hashes_sealed": true
+  },
+  "condition": {
+    "name": "A",
+    "code_index": 9,
+    "fly_index": 1,
+    "condition_B": "NOT_MATCHED"
+  },
+  "generation": {
+    "exactly_two_batches": true,
+    "episodes_per_batch": 448,
+    "rows_per_batch": 114688,
+    "positives_per_batch": 112,
+    "positive_pairs_per_family": 16,
+    "replacement_topup_exclusion_prohibited": true,
+    "generation_retry_prohibited": true,
+    "split_namespace_equals_batch_id": true,
+    "generator": "frozen lab002_synthetic_s20 addressed generator via S70 adapter",
+    "presentation_order": "frozen presentation_order(master) Fisher-Yates",
+    "validate_quality_and_pair_leakage": true,
+    "deterministic_regeneration_448_of_448_required": true
+  },
+  "execution": {
+    "frozen_pair_only": true,
+    "code_index": 9,
+    "fly_index": 1,
+    "episodes_per_batch": 448,
+    "fresh_children_per_batch": 896,
+    "total_fresh_children_two_batches": 1792,
+    "lane_rule": "code_lane = presentation_ordinal % 2; fly_lane = 1 - code_lane",
+    "one_pass_only": true,
+    "manual_rerun_prohibited": true,
+    "action_trace_retained_raw_256_bytes_per_policy_episode": true,
+    "evaluator_truth_not_granted_to_controllers": true,
+    "input_consumed_sha_parity_required": true,
+    "appcontainer_identity_required": true,
+    "one_core_required": true,
+    "child_cpu_hard_ceiling_seconds": 0.1,
+    "child_peak_rss_hard_ceiling_bytes": 67108864,
+    "cpu_qualification": "at least 20 positive steps and positive-step GCD <1ms",
+    "cpu_unqualified_disposition": "No comparative CPU claim; not itself a hard-ceiling failure."
+  },
+  "sealing": {
+    "generation_seal_before_execution": true,
+    "seal_visible_and_truth_hashes": true,
+    "seal_run_output_hashes": true,
+    "seal_analysis_input_manifest_hash_before_secret_reveal": true,
+    "no_s80_inference_in_s70": true
+  },
+  "implementation_files": [
+    {
+      "path": "src/lab002_s70_locked.py",
+      "bytes": 20520,
+      "sha256": "356b3c8d202fae007a2d30b1d0fd7879fd15730b77f97539f188444ec66dbd63",
+      "git_blob_sha1": "17c46229299a4988ebee55df38ec221c382eab64"
+    },
+    {
+      "path": "scripts/lab002_s70.py",
+      "bytes": 10976,
+      "sha256": "bc53cddd87c8a1ab79278d0413df0a0c72c5e735e52a07f02de5090756b6d556",
+      "git_blob_sha1": "fe96716482606235257c5f87f5605dd50da54812"
+    },
+    {
+      "path": "tests/synthetic_attention_s70/test_locked_protocol.py",
+      "bytes": 3950,
+      "sha256": "ddad82c50ebce7392c59a996f42b91beb50aa275af178607f707cb185c872f8f",
+      "git_blob_sha1": "b074d320f849965ef0f830141cc3342f893a22b5"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/manifests/d163-s70-implementation/dev_execution_probe.py",
+      "bytes": 2455,
+      "sha256": "5cedcdc5d52fb93b879a5c35f19e83f75fa7101c757f5aff2b8819572acdab1e",
+      "git_blob_sha1": "207d71e0734065f39e0318e883f05fc9a2ff5552"
+    }
+  ],
+  "frozen_files": [
+    {
+      "path": "src/lab002_synthetic_s20.py",
+      "bytes": 33233,
+      "sha256": "1b25fca85f9b0fea4945957af95962352a2c38034c39456713dd297334940dc6"
+    },
+    {
+      "path": "src/lab002_code_s40.py",
+      "bytes": 19291,
+      "sha256": "b2328a404ea6924f1ee41cef0fa2405666635866cfe0296241be1c1348199c14"
+    },
+    {
+      "path": "src/lab002_fly_s50.py",
+      "bytes": 10795,
+      "sha256": "dbf15afaccabb1ee715ab1cfb5d90dd3635f0feaaf026e7b255cd823a67d41ba"
+    },
+    {
+      "path": "src/lab002_s60_shared.py",
+      "bytes": 11422,
+      "sha256": "0b253f0f619b1ee5e9dbc432ddf048514ae8d1d5f157befef166e0f5ac2da4ab"
+    },
+    {
+      "path": "scripts/lab002_s60.py",
+      "bytes": 10023,
+      "sha256": "31d4fcb1e6c86f16e7839ba8b7f0a1c26349ebea533b851e8fb228aa11c864fa"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/manifests/d150-s40-code-baseline/code32-dev-result.json",
+      "bytes": 1189662,
+      "sha256": "5cfd2d4d0f52e122c9351684f9f634d43ee7359d0f3337214b6e46657f270bb3"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/manifests/d155-s50-fly-baseline/fly32-dev-result.json",
+      "bytes": 1199892,
+      "sha256": "96870c12cbcadcc816cfdb47f59428e6417a0e9b9a87b108b01da06a3e46c9b5"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/manifests/d160-s60-dev-readiness/shared-dev-readiness.json",
+      "bytes": 1113401,
+      "sha256": "70fdcd1d848a5e04e15d52e6753af8265811aab4765ca67622d966d1febecbab"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/S10_SYNTHETIC_ATTENTION_PROTOCOL_V0_D124.md",
+      "bytes": 19051,
+      "sha256": "2eae421435f828a31cef03dc44054ef9954ef33f38f740bbfbe80e1956b61af6"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/synthetic-generator-spec-d120.md",
+      "bytes": 18348,
+      "sha256": "6783650feb80872fc321d78370d98d848802e090e5d3b4de235de45d019cc2fd"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/synthetic-attention-plan-d124.json",
+      "bytes": 16886,
+      "sha256": "11171fcf9fa1fb846d18938f511259bfeb8ba05e6e42af0d268150ff84efcd78"
+    }
+  ],
+  "frozen_results": {
+    "code_result_sha256": "5cfd2d4d0f52e122c9351684f9f634d43ee7359d0f3337214b6e46657f270bb3",
+    "fly_result_sha256": "96870c12cbcadcc816cfdb47f59428e6417a0e9b9a87b108b01da06a3e46c9b5",
+    "s60_result_sha256": "70fdcd1d848a5e04e15d52e6753af8265811aab4765ca67622d966d1febecbab"
+  },
+  "runtime": {
+    "implementation": "CPython",
+    "version": "3.14.4",
+    "executable": "C:\\Users\\Topkisser\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+    "third_party": []
+  },
+  "logical_external_outputs": {
+    "generation": [
+      "LOCKED-A/contestant+evaluator",
+      "LOCKED-B/contestant+evaluator"
+    ],
+    "run_outputs": [
+      "LOCKED-A/actions-resources.json",
+      "LOCKED-B/actions-resources.json"
+    ],
+    "analysis_input_manifest": "S70-analysis-input-manifest.json"
+  },
+  "locked_batches_generated": false,
+  "locked_execution_started": false,
+  "secret_revealed": false,
+  "s80_authorized": false,
+  "next_action": "Commit/push D164. Only after remote confirms D164 may the two precommitted locked batches be generated exactly once from evaluator secrets. Seal generation hashes before controller execution."
+}

@@ -19,20 +19,22 @@ result is valid.
 
 ## Active scope after D-093
 
-**Current D-163 amendment (2026-10-15):** LAB-002 remains at
-**S70 / RUNNING** with the versioned locked-protocol adapter now validated at
-implementation commit `8749d51`.
+**Current D-164 amendment (2026-10-15):** LAB-002 remains at
+**S70 / RUNNING** with real A/B seed commitments now frozen and the exact locked
+generation/execution plan pinned.
 
-D163 adds only S70 generation/execution/sealing code and tests. Clean-checkout
-conformance passes 5/5, a full dummy locked batch passes frozen quality/leakage
-gates, S70 materialization reproduces canonical D135 DEV observation/truth
-bytes exactly, and DEV-only raw-action AppContainer probes reproduce frozen
-Code9/Fly1 action hashes.
+Real 32-byte seed masters and independent 32-byte salts exist only under
+evaluator custody outside Git/shared workspace. Git contains only commitments;
+secret bytes and derived PRNG masters remain unrevealed. Both commitments were
+recomputed from custody and match the public values.
 
-No real locked secret, commitment, data or controller output exists yet.
-D164 must generate real evaluator-only secrets outside Git/shared workspace and
-publish only commitments plus frozen source/runtime/execution pins before any
-locked batch generation. S80 remains closed.
+D164 pins S70 implementation `8749d51`, frozen protocol/generator/Code/Fly/S60
+artifacts, CPython 3.14.4, exactly two 448-episode locked batches, no retry or
+replacement, condition A Code9/Fly1 only, B=NOT_MATCHED, raw-action retention,
+and seal-before-reveal rules.
+
+No locked batch/tape/output exists yet. D164 must be committed and pushed before
+any locked generation. S80 remains closed.
 
 The sole active canonical experiment is **LAB-002 — Social News Radar**
 at **S70 — RUNNING**. Protocol V1 remains frozen; no scientific

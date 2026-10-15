@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1
 state_id: S70
 state: RUNNING
-status: d163_s70_adapter_validated_commitments_next
+status: d164_s70_commitments_frozen_generation_pending
 last_updated: 2026-10-15
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,9 +13,32 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-**LAB-002 S70 / RUNNING / Protocol V1 FROZEN. D163 validates the versioned S70 locked-protocol adapter at implementation commit `8749d51` using dummy-secret full generation, exact DEV byte compatibility and DEV-only raw-action execution probes. No real locked seed/salt, commitment, batch, tape or controller output exists yet. Exact next is D164 commitment-only freeze. A5 remains S99 archived.**
+**LAB-002 S70 / RUNNING / Protocol V1 FROZEN. D164 freezes the two real locked seed commitments and exact one-pass A/B generation/execution plan. Real seed/salt material exists only in evaluator custody outside Git/shared workspace; no locked batch, tape or controller output has been generated yet. Locked generation may begin only after D164 is committed/pushed. A5 remains S99 archived.**
 
-## Active D163 — S70 locked adapter validated; real commitments next (2026-10-15)
+## Active D164 — Real locked commitments frozen; generation pending (2026-10-15)
+
+Two independent 32-byte seed masters and two independent exactly-32-byte salts were generated with local CSPRNG under evaluator-only external custody. Secret bytes and derived PRNG masters were not printed/read into the conversation and are absent Git/contestant context. ACL inheritance was removed and custody restricted to local user + SYSTEM.
+
+Published commitments:
+- A `62c059b7c8c6032498d48e757a3806105dffb277f1c284aed8b959ac675d2538`
+- B `78dbe657ae23eb2b84f3ce8056a2aaa3acedc0f9977264609366ff89368e40b7`
+
+A second library-based check recomputed both commitments from external custody and returned `A_match=true`, `B_match=true`. D164 plan JSON parses and `verify_plan()` passes under pinned CPython 3.14.4.
+
+The plan pins exact S70 implementation commit `8749d51`, D163 evidence `64f9027`, frozen S20/Code/Fly/S60/protocol artifacts, batch IDs A/B, no-retry/no-top-up rules, condition A Code9/Fly1 only, B=NOT_MATCHED, one-pass raw-action retention, hard resource/timer rules, generation seals before execution and output/analysis-input seals before secret reveal.
+
+**Boundary:** real secrets exist externally=YES; commitments frozen=YES; derived masters revealed=NO; locked A/B generated=NO; controller execution=NO; S80 analysis=NO.
+
+**Exact next:** commit/push D164. Only after `origin/main` contains D164 may locked A/B be generated exactly once. Any frozen generation failure is INVALID and must not be repaired by another seed.
+
+D164 evidence:
+- `experiments/LAB-002-social-news-radar/S70_COMMITMENT_FREEZE_D164.md`
+- `experiments/LAB-002-social-news-radar/manifests/d164-s70-commitment-freeze/commitments.json`
+- `experiments/LAB-002-social-news-radar/manifests/d164-s70-commitment-freeze/run-plan.json`
+- `experiments/LAB-002-social-news-radar/manifests/d164-s70-commitment-freeze/checkpoint.json`
+- `journal/2026-10-15-d164-s70-commitment-freeze.md`
+
+## Historical D163 — S70 locked adapter validated; fulfilled by D164 commitment freeze
 
 D163 adds only new S70 generation/execution/sealing source and tests; frozen S20 generator, Code, Fly, S60 harness, Protocol V1 and DEVELOPMENT bytes are unchanged.
 
@@ -25,7 +48,7 @@ A DEV-only S70 execution probe on ordinals `0,1,223,447` through real AppContain
 
 **Custody remains unopened:** real seed generated=false; real salt generated=false; real commitments published=false; locked batches generated=false; locked execution started=false.
 
-**Exact next:** D164 commitment-only checkpoint. Generate two real evaluator-only secrets outside Git/shared workspace without echoing bytes, publish only commitments plus exact S70 source/runtime/frozen-result pins, commit/push D164, and only then permit locked generation.
+**Historical exact next, fulfilled by D164:** real evaluator commitments and exact frozen S70 plan are prepared. D164 must be committed/pushed before any locked generation.
 
 D163 evidence:
 - `experiments/LAB-002-social-news-radar/S70_IMPLEMENTATION_D163.md`
