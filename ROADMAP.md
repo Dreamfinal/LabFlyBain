@@ -106,22 +106,26 @@ activity than an expensive LLM/editor can inspect continuously.
 
 D-107 establishes the desired PRODUCT: a cheap Code/Fly attention/navigation
 controller for real social browsing, with LLM reasoning only after ROUTE.
-**Current first experiment: D-154 S50 / FLY_READY — Fly-inspired-32 one-pass plan FROZEN; D155 ready.**
-D153 validated the frozen Fly implementation and clean AppContainer headroom.
-D154 now pins implementation commit `4d3c217`, D153 evidence, immutable D150 Code
-result/frontier, DEV bytes, CPython 3.14.4, isolation and hard resource limits.
+**Current first experiment: D-155 S50 / FLY_READY — Fly-inspired-32 FROZEN; S50 EXIT CANDIDATE.**
+The single D154-authorized official sweep completed all 32 Fly configs x 448 DEV
+episodes = 14,336 fresh AppContainer children. Frozen winner is config 18
+`(250,875,750,2,1200)` with exact objective `2029851/2293760`, macro recall
+`25/28`, and route fraction `2551/114688`. Config 26 is an exact objective and
+action-digest tie; the frozen lower-index rule selects 18.
 
-The D155 attempt is predeclared as exactly 32 Fly configs x 448 DEVELOPMENT
-episodes = 14,336 fresh children, one pass only, no manual selection rerun.
-Fly equations/grid/objective/lower-index tie remain frozen. The complete all-32
-Code weak-dominance veto and A/B comparator matching/tie rules are also pinned;
-Code config 17/frontier `[9,10,17]` cannot be recalibrated or rerun.
+The all-32-Code weak-dominance veto leaves 12 competitive Fly tuples. Frozen
+condition A is MATCHED (Fly 1 vs Code 9) with Fly-minus-Code recall `-1/7` and
+route gap `41/14336`; condition B is NOT_MATCHED. These are DEV-only comparator
+dispositions and do not imply a Fly advantage or locked winner.
 
-The D154 plan passes `verify_plan()` and the D155 result path was absent before
-freeze. No Fly DEV winner/comparator disposition has been observed.
+An independent artifact verifier recomputes Fly tuple order/objectives/tie,
+action-hash aggregates, the complete Code veto, A/B matching, selection hash,
+frozen Code pins, hard resource gates and post-run DEV pins with zero errors.
+Max CPU is 0.078125 s and max RSS 11,128,832 bytes; comparative CPU timing is
+unqualified. No Code rerun or locked data use occurred.
 
-Exact next is commit/push D154, then execute exactly one D155 official Fly DEV
-sweep. Locked data, benchmark and S60 remain closed.
+D155 is **S50 EXIT CANDIDATE only**. Exact next is fresh independent S50 exit
+review; S60 remains closed.
 
 North Star:
 

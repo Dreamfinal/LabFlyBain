@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-155",
+  "date": "2026-10-15",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "phase": "S50 / FLY_READY",
+  "status": "S50_EXIT_CANDIDATE_FLY_PATH_FROZEN",
+  "run_plan": "D-154",
+  "run_plan_commit": "f4289a69dd42d8b7191712e99261d6f516d6088f",
+  "implementation_commit": "4d3c217",
+  "result_artifact": {
+    "path": "experiments/LAB-002-social-news-radar/manifests/d155-s50-fly-baseline/fly32-dev-result.json",
+    "bytes": 1199892,
+    "sha256": "96870c12cbcadcc816cfdb47f59428e6417a0e9b9a87b108b01da06a3e46c9b5",
+    "deterministic_selection_sha256": "0e5b6c38fd035cc898105277dc22994319830f046568cedae276f6f97e8f4305"
+  },
+  "official_run": {
+    "configurations": 32,
+    "episodes_per_configuration": 448,
+    "fresh_child_runs": 14336,
+    "completed": true,
+    "rerun_for_selection_allowed": false
+  },
+  "frozen_fly_winner": {
+    "index": 18,
+    "tuple": {
+      "eta": 250,
+      "decay_milli": 875,
+      "beta": 750,
+      "novelty_weight": 2,
+      "theta": 1200
+    },
+    "objective_exact": [
+      2029851,
+      2293760
+    ],
+    "objective": 0.8849448067801339,
+    "macro_recall_exact": [
+      25,
+      28
+    ],
+    "route_fraction_exact": [
+      2551,
+      114688
+    ],
+    "objective_tie_indices": [
+      18,
+      26
+    ],
+    "tie_rule": "lower index => 18"
+  },
+  "frozen_dev_comparators": {
+    "surviving_fly_indices": [
+      1,
+      2,
+      5,
+      9,
+      10,
+      13,
+      17,
+      18,
+      21,
+      25,
+      26,
+      29
+    ],
+    "A": {
+      "disposition": "MATCHED",
+      "fly_index": 1,
+      "code_index": 9,
+      "fly_minus_code_recall_exact": [
+        -1,
+        7
+      ],
+      "route_gap_exact": [
+        41,
+        14336
+      ]
+    },
+    "B": {
+      "disposition": "NOT_MATCHED"
+    }
+  },
+  "independent_audit": {
+    "verdict": "PASS",
+    "errors": [],
+    "verifier": "experiments/LAB-002-social-news-radar/manifests/d155-s50-fly-baseline/verify_result.py",
+    "evidence": "experiments/LAB-002-social-news-radar/manifests/d155-s50-fly-baseline/result-audit.json"
+  },
+  "resource_gates": {
+    "max_process_cpu_seconds": 0.078125,
+    "cpu_hard_ceiling_seconds": 0.1,
+    "max_peak_rss_bytes": 11128832,
+    "rss_hard_ceiling_bytes": 67108864,
+    "hard_ceiling_pass": true,
+    "comparative_cpu_timing_qualified": false
+  },
+  "code_recalibrated_or_rerun": false,
+  "locked_data_generated_or_inspected": false,
+  "benchmark_run": false,
+  "s60_open": false,
+  "verdict": "S50_EXIT_CANDIDATE_PENDING_FRESH_INDEPENDENT_REVIEW",
+  "next_action": "Perform fresh independent S50 exit review of D155 evidence. If accepted, request a separate owner decision before S50->S60 / BENCHMARK_READY."
+}

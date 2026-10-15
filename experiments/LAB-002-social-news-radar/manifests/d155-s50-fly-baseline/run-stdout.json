@@ -1,0 +1,30 @@
+{
+  "A": {
+    "code_index": 9,
+    "condition": "A",
+    "disposition": "MATCHED",
+    "fly_index": 1,
+    "fly_minus_code_recall_exact": [
+      -1,
+      7
+    ],
+    "route_gap_exact": [
+      41,
+      14336
+    ]
+  },
+  "B": {
+    "condition": "B",
+    "disposition": "NOT_MATCHED"
+  },
+  "selection_sha256": "0e5b6c38fd035cc898105277dc22994319830f046568cedae276f6f97e8f4305",
+  "winner_index": 18,
+  "winner_objective": 0.8849448067801339,
+  "winner_tuple": {
+    "beta": 750,
+    "decay_milli": 875,
+    "eta": 250,
+    "novelty_weight": 2,
+    "theta": 1200
+  }
+}

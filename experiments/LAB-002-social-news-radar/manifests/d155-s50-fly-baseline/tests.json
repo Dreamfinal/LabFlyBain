@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-155",
+  "phase": "S50 / FLY_READY",
+  "official_run": {
+    "plan": "D-154",
+    "execution_commit": "f4289a69dd42d8b7191712e99261d6f516d6088f",
+    "implementation_commit": "4d3c217",
+    "configurations": 32,
+    "episodes_per_configuration": 448,
+    "fresh_child_runs": 14336,
+    "one_pass_only": true,
+    "result": "PASS"
+  },
+  "independent_result_audit": {
+    "evidence": "experiments/LAB-002-social-news-radar/manifests/d155-s50-fly-baseline/result-audit.json",
+    "verdict": "PASS",
+    "errors": 0,
+    "recomputed_winner_index": 18,
+    "objective_tie_indices": [
+      18,
+      26
+    ],
+    "surviving_fly_indices": [
+      1,
+      2,
+      5,
+      9,
+      10,
+      13,
+      17,
+      18,
+      21,
+      25,
+      26,
+      29
+    ],
+    "recomputed_A": {
+      "condition": "A",
+      "disposition": "MATCHED",
+      "fly_index": 1,
+      "code_index": 9,
+      "fly_minus_code_recall_exact": [
+        -1,
+        7
+      ],
+      "route_gap_exact": [
+        41,
+        14336
+      ]
+    },
+    "recomputed_B": {
+      "condition": "B",
+      "disposition": "NOT_MATCHED"
+    },
+    "selection_sha256": "0e5b6c38fd035cc898105277dc22994319830f046568cedae276f6f97e8f4305"
+  },
+  "frozen_fly": {
+    "winner_index": 18,
+    "winner_tuple": {
+      "eta": 250,
+      "decay_milli": 875,
+      "beta": 750,
+      "novelty_weight": 2,
+      "theta": 1200
+    },
+    "objective_exact": [
+      2029851,
+      2293760
+    ],
+    "macro_recall_exact": [
+      25,
+      28
+    ],
+    "route_fraction_exact": [
+      2551,
+      114688
+    ]
+  },
+  "resource_gates": {
+    "max_process_cpu_seconds": 0.078125,
+    "cpu_hard_ceiling_seconds": 0.1,
+    "max_peak_rss_bytes": 11128832,
+    "rss_hard_ceiling_bytes": 67108864,
+    "all_one_core": true,
+    "all_input_consumed_hash_match": true,
+    "comparative_cpu_timing_qualified": false,
+    "cpu_qualified_episodes_total": 0
+  },
+  "custody": {
+    "code_recalibrated_or_rerun": false,
+    "locked_data_generated_or_inspected": false,
+    "post_run_development_pins": "PASS"
+  },
+  "overall": "S50 EXIT CANDIDATE"
+}

@@ -19,20 +19,23 @@ result is valid.
 
 ## Active scope after D-093
 
-**Current D-154 amendment (2026-10-15):** LAB-002 remains at
-**S50 / FLY_READY** with a verified precommitted one-pass Fly-inspired-32 DEV
-plan ready for D155.
+**Current D-155 amendment (2026-10-15):** LAB-002 remains at
+**S50 / FLY_READY** and now has a frozen Fly-inspired-32 DEVELOPMENT path.
 
-D154 pins Fly implementation commit `4d3c217`, D153 conformance evidence, all
-source/data/runtime/isolation inputs, the unchanged 100 ms/64 MiB ceilings, all
-32 Fly tuples, objective/tie rules, immutable D150 Code result/frontier and the
-Protocol V1 all-Code dominance plus A/B comparator rules.
+The single D154-authorized one-pass sweep completed all 14,336 fresh AppContainer
+children. Frozen Fly winner is config 18 `(250,875,750,2,1200)`; exact DEV
+objective is `2029851/2293760`, macro recall `25/28`, route fraction
+`2551/114688`. Config 26 ties exactly and loses by the frozen lower-index rule.
 
-The official attempt is exactly 14,336 fresh children, one pass only, with no
-manual rerun for selection. `verify_plan()` passes and the D155 result path was
-absent before freeze. No Fly outcome/winner/comparator disposition exists yet.
+Frozen DEV comparator dispositions are A=MATCHED (Fly 1 vs Code 9, recall
+difference `-1/7`, route gap `41/14336`) and B=NOT_MATCHED after the complete
+all-32-Code dominance veto. These do not constitute a locked Fly advantage.
+Independent result audit passes with zero errors; hard CPU/RSS ceilings pass,
+while comparative CPU timing remains unqualified. Code was not rerun and no
+locked data/benchmark occurred.
 
-Code remains immutable. Locked data, benchmark and S60 remain closed.
+D155 is **S50 EXIT CANDIDATE only**. Fresh independent S50 exit review and a
+separate owner decision are required before S50 -> S60 / BENCHMARK_READY.
 
 The sole active canonical experiment is **LAB-002 — Social News Radar**
 at **S50 — FLY_READY**. Protocol V1 remains frozen; no scientific

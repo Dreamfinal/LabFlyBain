@@ -1264,3 +1264,51 @@ evidence and do not rerun D154; on success freeze Fly winner and DEV A/B
 comparator dispositions, then stop for independent S50 exit review.
 
 Source: D154 report, journal, checkpoint and run plan.
+
+
+### D-155 Official S50 Fly-inspired-32 DEVELOPMENT Freeze — EXIT CANDIDATE (2026-10-15)
+
+The single D154-authorized Fly-inspired-32 DEVELOPMENT sweep completed exactly
+32 configurations x 448 episodes = 14,336 fresh AppContainer child runs in one
+pass, with no manual selection rerun and without recalibrating or rerunning
+frozen Code.
+
+Frozen Fly winner is config 18:
+`(eta=250, decay_milli=875, beta=750, novelty_weight=2, theta=1200)`.
+Its exact DEVELOPMENT objective is `2029851/2293760`, macro recall is
+`25/28`, and route fraction is `2551/114688`. Config 26 has the same exact
+objective and aggregate action digest; the frozen lower-index tie rule selects
+config 18.
+
+The complete 32-point frozen Code weak-dominance veto leaves 12 competitive Fly
+tuples. Frozen DEV comparator dispositions are:
+- A: MATCHED, Fly 1 vs Code 9, Fly-minus-Code recall `-1/7`, route gap
+  `41/14336`;
+- B: NOT_MATCHED.
+
+These are DEV-only operating-point dispositions and do not establish a Fly
+advantage or any locked Code-vs-Fly winner.
+
+A stdlib-only D155 verifier independently recomputes Fly tuple order, exact
+objectives/winner/tie, per-config action-hash aggregates, the complete all-Code
+veto, A/B matching/tie rules, deterministic selection hash, frozen Code result
+pins, hard resource gates, post-run DEVELOPMENT pins and the 0..31 run-log
+sequence. Audit verdict is PASS with zero errors. Result SHA-256 is
+`96870c12cbcadcc816cfdb47f59428e6417a0e9b9a87b108b01da06a3e46c9b5`;
+selection SHA-256 is
+`0e5b6c38fd035cc898105277dc22994319830f046568cedae276f6f97e8f4305`.
+
+Across all Fly children, max process CPU is 0.078125 s <= 0.10000 s and max
+peak RSS is 11,128,832 bytes <= 64 MiB. Comparative CPU timing remains
+unqualified, so no speed/resource advantage claim is made; S60 retains
+measurement-validity duties.
+
+No Code recalibration/rerun, locked LAB-002 data, benchmark or S60 transition
+occurred. Canonical DEVELOPMENT bytes remain unchanged.
+
+**D155 verdict: S50 EXIT CANDIDATE.** State remains **S50 / FLY_READY**.
+Exact next is a fresh independent S50 exit review. Only after that review
+accepts the gate may the owner separately authorize S50 -> S60 /
+BENCHMARK_READY.
+
+Source: D155 report, journal and manifest evidence.

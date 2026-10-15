@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1
 state_id: S50
 state: FLY_READY
-status: d154_s50_fly_prerun_frozen_ready_for_d155
+status: d155_s50_exit_candidate_fly_path_frozen
 last_updated: 2026-10-15
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,9 +13,35 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-**LAB-002 S50 / FLY_READY / Protocol V1 FROZEN. D154 freezes the first official one-pass Fly-inspired-32 DEVELOPMENT plan after D153 implementation/conformance validation. The plan is verified, D155 output is absent, and no Fly selection outcome has been observed. Exactly one D155 official sweep is authorized after D154 is committed/pushed. Frozen Code remains immutable; locked data and S60 remain closed. A5 remains S99 archived.**
+**LAB-002 S50 / FLY_READY / Protocol V1 FROZEN. D155 completed the single D154-authorized Fly-inspired-32 DEVELOPMENT sweep, froze Fly winner config 18 and DEV comparator dispositions, and independently audited the stored result with zero errors. S50 is now EXIT CANDIDATE pending fresh independent review. Frozen Code remains immutable; locked data and S60 remain closed. A5 remains S99 archived.**
 
-## Active D154 — Fly-inspired-32 one-pass plan frozen; D155 ready (2026-10-15)
+## Active D155 — Fly-inspired-32 frozen; S50 EXIT CANDIDATE (2026-10-15)
+
+The single official D155 run completed all **32 Fly configs x 448 DEVELOPMENT episodes = 14,336 fresh AppContainer children** under committed D154 plan `f4289a6`. No manual selection rerun occurred. Frozen Code was read-only and was not recalibrated or rerun.
+
+Frozen Fly winner is **config 18**: `(eta=250, decay_milli=875, beta=750, novelty_weight=2, theta=1200)`. Exact DEV objective is `2029851/2293760` (`0.8849448067801339`), macro recall `25/28`, route fraction `2551/114688`. Config 26 is an exact objective/action-digest tie; the frozen lower-index rule selects 18.
+
+DEV comparator dispositions are frozen from all 32 Fly points against the complete frozen 32-point Code grid and immutable Code frontier `[9,10,17]`: **A = MATCHED (Fly 1 ↔ Code 9)** with Fly-minus-Code recall `-1/7` and route gap `41/14336`; **B = NOT_MATCHED**. Twelve Fly tuples survive the global weak-dominance veto. These are DEV-only operating-point dispositions, not a locked winner claim.
+
+A stdlib-only result verifier independently recomputes all 32 Fly tuple identities/order, action-hash aggregates, exact metrics/objectives, Fly winner/tie, complete all-Code dominance veto, A/B matching/tie rules, deterministic selection SHA, frozen Code result pins, resource hard gates, post-run DEV pins and run-log sequence. Audit verdict: **PASS, errors=[]**. Result SHA-256 is `96870c12cbcadcc816cfdb47f59428e6417a0e9b9a87b108b01da06a3e46c9b5`; selection SHA-256 is `0e5b6c38fd035cc898105277dc22994319830f046568cedae276f6f97e8f4305`.
+
+Resource hard gates pass across all children: max process CPU `0.078125s <= 0.10000s`, max RSS `11,128,832 <= 67,108,864` bytes. CPU comparative timing remains unqualified (`cpu_qualified_episodes=0`), so no Code-vs-Fly speed claim is made; S60 retains measurement-validity duties.
+
+No Code recalibration/rerun, locked LAB-002 data, benchmark or S60 transition occurred. Canonical DEVELOPMENT bytes remain unchanged.
+
+**Verdict: S50 EXIT CANDIDATE.**
+
+**Exact next:** fresh independent S50 exit review of D155 evidence. If accepted, request a separate owner decision before S50 -> S60 / BENCHMARK_READY. Do not begin S60 automatically.
+
+D155 evidence:
+- `experiments/LAB-002-social-news-radar/S50_FLY_BASELINE_D155.md`
+- `experiments/LAB-002-social-news-radar/manifests/d155-s50-fly-baseline/fly32-dev-result.json`
+- `experiments/LAB-002-social-news-radar/manifests/d155-s50-fly-baseline/result-audit.json`
+- `experiments/LAB-002-social-news-radar/manifests/d155-s50-fly-baseline/checkpoint.json`
+- `experiments/LAB-002-social-news-radar/manifests/d155-s50-fly-baseline/tests.json`
+- `journal/2026-10-15-d155-s50-fly-baseline.md`
+
+## Historical D154 — Fly-inspired-32 one-pass plan frozen; fulfilled by D155 (2026-10-15)
 
 D154 pins Fly implementation commit `4d3c217`, D153 evidence commit `a43ca74`, Fly source/test/runner blobs, inherited immutable S40/S20 dependencies, all five corrected DEVELOPMENT artifacts, CPython 3.14.4, AppContainer isolation and unchanged 100 ms CPU / 64 MiB RSS hard ceilings.
 
@@ -27,7 +53,7 @@ D153 prerequisite evidence is S50 10/10, S40 12/12, D124 22/22, S20 15/15, S30 6
 
 The D154 plan passes `verify_plan()` and the predeclared D155 result path is absent. No Fly DEV winner/comparator disposition has been observed.
 
-**Exact next:** commit/push D154, then execute exactly one D155 official Fly-inspired-32 DEVELOPMENT sweep. On failure preserve evidence and do not rerun D154. On success freeze Fly winner and A/B comparator dispositions, then stop for fresh independent S50 exit review before S60.
+**Historical exact next, fulfilled by D155:** the single D154-authorized D155 sweep completed, froze Fly winner/comparator dispositions, and produced audited S50 EXIT CANDIDATE evidence. Fresh independent S50 exit review is now required.
 
 D154 evidence:
 - `experiments/LAB-002-social-news-radar/S50_FLY_PRERUN_D154.md`

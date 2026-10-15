@@ -1,0 +1,58 @@
+{
+  "code_recalibrated_or_rerun": false,
+  "configurations": 32,
+  "cpu_hard_ceiling_seconds": 0.1,
+  "decision_id": "D-155",
+  "episodes_per_configuration": 448,
+  "errors": [],
+  "execution_commit": "f4289a69dd42d8b7191712e99261d6f516d6088f",
+  "fresh_child_runs": 14336,
+  "implementation_commit": "4d3c217",
+  "locked_data_generated_or_inspected": false,
+  "max_peak_rss_bytes": 11128832,
+  "max_process_cpu_seconds": 0.078125,
+  "objective_tie_indices": [
+    18,
+    26
+  ],
+  "recomputed_A": {
+    "code_index": 9,
+    "condition": "A",
+    "disposition": "MATCHED",
+    "fly_index": 1,
+    "fly_minus_code_recall_exact": [
+      -1,
+      7
+    ],
+    "route_gap_exact": [
+      41,
+      14336
+    ]
+  },
+  "recomputed_B": {
+    "condition": "B",
+    "disposition": "NOT_MATCHED"
+  },
+  "recomputed_selection_sha256": "0e5b6c38fd035cc898105277dc22994319830f046568cedae276f6f97e8f4305",
+  "recomputed_winner_index": 18,
+  "result_bytes": 1199892,
+  "result_sha256": "96870c12cbcadcc816cfdb47f59428e6417a0e9b9a87b108b01da06a3e46c9b5",
+  "rss_hard_ceiling_bytes": 67108864,
+  "schema_version": 1,
+  "surviving_fly_indices": [
+    1,
+    2,
+    5,
+    9,
+    10,
+    13,
+    17,
+    18,
+    21,
+    25,
+    26,
+    29
+  ],
+  "tracked_worktree_clean": true,
+  "verdict": "PASS"
+}
