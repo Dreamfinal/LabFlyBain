@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-148",
+  "date": "2026-10-14",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "phase": "S40 / BASELINES_READY",
+  "status": "SEMANTICS_PRESERVING_CPU_CORRECTION_VALIDATED_NEW_PLAN_REQUIRED",
+  "authority": "D147 hard CPU ceiling blocker",
+  "correction_commit": "2571b31",
+  "d147_failure": {
+    "code": "EPISODE_CPU_LIMIT_EXCEEDED",
+    "observed_seconds": 0.109375,
+    "frozen_ceiling_seconds": 0.1
+  },
+  "correction_scope": {
+    "code_equations_changed": false,
+    "code_grid_changed": false,
+    "action_semantics_changed": false,
+    "scoring_objective_tie_pareto_changed": false,
+    "transport_framing_changed": false,
+    "development_data_changed": false,
+    "frozen_s20_source_changed": false,
+    "optimization": [
+      "Use parent-validated canonical row bytes to extract only group_count and group_intensity_milli without generic json import/decoding in the child.",
+      "Inline fixed bounds/state updates and track best group without allocating a score list.",
+      "Use fixed inherited nonce/tick field widths and precomputed R00..R15 payloads in the S40 bootstrap."
+    ]
+  },
+  "source_pins": {
+    "src/lab002_code_s40.py": {
+      "bytes": 19291,
+      "sha256": "b2328a404ea6924f1ee41cef0fa2405666635866cfe0296241be1c1348199c14",
+      "git_blob_sha1": "6bd0e73a5a11bb99c277b94573ea83efc478421c"
+    },
+    "scripts/lab002_s40.py": {
+      "bytes": 13697,
+      "sha256": "4c4c94ee2c9d85c6b173fc86d7145cec18b79e8c2535dc001af40d82ee0a5114",
+      "git_blob_sha1": "8f1780eb384bae024c7d5fc180dcd19bfaacc364"
+    },
+    "tests/synthetic_attention_s40/test_code_baseline.py": {
+      "bytes": 8964,
+      "sha256": "36950dd238cebf5d065b84abe9431cdd36986eafe8eb360da7a4ae1951e1cb79",
+      "git_blob_sha1": "547fbcb41ad35dbfeca65b95db1d2d736279c7a3"
+    },
+    "equivalence_resource_probe.py": {
+      "bytes": 4336,
+      "sha256": "9f7171f994b469cedb05e13df35e31395b6b1a69e4d8bf1c265b29cc00eb862e",
+      "git_blob_sha1": "dc6ba947af655889d00898a9887e68da1a0c2bee"
+    }
+  },
+  "validation": {
+    "s40": "12/12 PASS",
+    "d124": "22/22 PASS",
+    "s20": "15/15 PASS",
+    "s30": "6/6 PASS",
+    "equivalence": "32 configs x 4 independent synthetic tapes = 32768 ticks, actions and full internal state PASS",
+    "clean_resource_probe": "128 AppContainer children PASS; max CPU 0.0625 s; max RSS 11091968 bytes",
+    "clean_transport_smoke": "groups 0..15 PASS; group 10 PASS both lanes; max CPU 0.015625 s",
+    "clean_worktree": true
+  },
+  "official_dev_selection_attempt_started": false,
+  "d146_rerun_allowed": false,
+  "winner_selected": false,
+  "pareto_frontier_selected": false,
+  "fly_run": false,
+  "locked_data_used": false,
+  "next_action": "Commit D148 evidence, then freeze a new D149 one-pass Code-32 DEVELOPMENT run plan referencing D148. Only after D149 is committed and pushed may another official S40 selection attempt start."
+}

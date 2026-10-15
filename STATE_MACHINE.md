@@ -994,3 +994,39 @@ new precommitted one-pass plan.
 Fly/locked data/benchmark remain closed.
 
 Source: D147 report, journal and manifest evidence.
+
+
+### D-148 S40 Code Performance Correction — VALIDATED, NEW PLAN REQUIRED (2026-10-14)
+
+D-148 addresses only D147's hard CPU-ceiling implementation blocker. The
+frozen 0.100000 s per-child process-CPU ceiling and all Code-32
+equations/grid/action semantics/scoring/objective/tie/Pareto rules remain
+unchanged.
+
+The S40 child implementation is optimized by extracting only the two
+policy-visible vectors from parent-validated canonical bytes, inlining fixed
+state arithmetic/max tracking, and using fixed inherited nonce/tick offsets
+plus precomputed delimiter-safe R00..R15 payloads. D145 transport semantics
+remain unchanged.
+
+Exact action and full internal-state equivalence passes for all 32 Code configs
+on four deterministic independent 256-tick tapes: 32,768 ticks total. A fresh
+detached clean-worktree AppContainer stress probe covers all 32 configs, two
+dense tapes and both lanes (128 fresh children) with max process CPU 0.0625 s,
+max peak RSS 11,091,968 bytes, one-core affinity and input/consumed hash
+identity. A fresh groups-0..15 transport smoke also passes, including group 10.
+
+Fresh inherited gates pass S40 12/12, D124 22/22, S20 15/15 and S30 6/6.
+Correction source is committed at `2571b31`. Canonical DEVELOPMENT bytes and
+frozen S20 source are unchanged.
+
+No official Code-32 DEVELOPMENT selection retry occurs in D148; no winner or
+Pareto frontier exists. D146 remains consumed and must not be rerun. State
+remains **S40 / BASELINES_READY**.
+
+Exact next: commit/push D148 evidence, then freeze a new precommitted D149
+one-pass Code-32 DEVELOPMENT run plan referencing `2571b31`. Only after D149
+is committed and pushed may another official S40 selection attempt begin.
+Fly, locked data and benchmark remain closed.
+
+Source: D148 report, journal and manifest evidence.

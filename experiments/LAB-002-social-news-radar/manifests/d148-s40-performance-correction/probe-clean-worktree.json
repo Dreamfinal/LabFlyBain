@@ -1,0 +1,41 @@
+{
+  "decision_id": "D-148",
+  "equivalence": {
+    "configs": 32,
+    "tapes": 4,
+    "ticks_checked": 32768,
+    "verdict": "PASS"
+  },
+  "resource_probe": {
+    "all_cpu_at_or_below_0_1": true,
+    "all_hash_match": true,
+    "all_one_core": true,
+    "all_rss_at_or_below_64mib": true,
+    "children": 128,
+    "configs": 32,
+    "isolation": {
+      "appcontainer_sids": [
+        "S-1-15-2-2830484894-231142113-4207902512-2378118130-429047058-1507831011-3782569386",
+        "S-1-15-2-4128946922-2912022094-3403258039-2755664730-4247787819-1187426823-3048244379"
+      ],
+      "inherited_handles": [
+        "stdin",
+        "stdout",
+        "stderr"
+      ],
+      "lanes": 2,
+      "mechanism": "Windows AppContainer low-integrity token",
+      "no_capabilities_granted": true,
+      "one_core_affinity_per_child": true,
+      "supervisor_polling": "busy-poll; child semantics and limits unchanged",
+      "tape_or_truth_files_granted": false
+    },
+    "lanes": 2,
+    "max_peak_rss_bytes": 11091968,
+    "max_process_cpu_seconds": 0.0625,
+    "max_wall_seconds": 0.10497059999033809,
+    "stress_tapes": 2,
+    "verdict": "PASS"
+  },
+  "schema_version": 1
+}

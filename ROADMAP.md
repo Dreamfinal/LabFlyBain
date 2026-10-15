@@ -106,22 +106,23 @@ activity than an expensive LLM/editor can inspect continuously.
 
 D-107 establishes the desired PRODUCT: a cheap Code/Fly attention/navigation
 controller for real social browsing, with LLM reasoning only after ROUTE.
-**Current first experiment: D-147 S40 / BASELINES_READY — official Code-32 run BLOCKED on 100 ms CPU ceiling.**
-The committed D146 replacement plan was pushed before launch and attempted
-exactly once. Before config 0 aggregate completion, one isolated child reached
-0.109375 s process CPU and the frozen harness failed closed above the 0.100000 s
-per-episode hard ceiling.
+**Current first experiment: D-148 S40 / BASELINES_READY — CPU correction validated; new plan required.**
+D147 consumed D146 and blocked before config 0 aggregate completion when one
+child reached 0.109375 s process CPU against the frozen 0.100000 s ceiling.
+D148 preserves that ceiling and all frozen Code-32 semantics while reducing
+child execution overhead only.
 
-No config summary, result artifact, winner or Code Pareto frontier was produced.
-D146 is consumed historical run authority and must not be rerun. The 100 ms
-ceiling is immutable.
+Exact action and full internal-state equivalence pass for all 32 configs across
+32,768 independent synthetic ticks. A fresh detached clean-worktree AppContainer
+probe covers 128 children across all configs/two lanes with max CPU 0.0625 s,
+max RSS 11,091,968 bytes, one-core affinity and input/consumed hash parity.
+D145 delimiter-safe groups 0..15 framing remains intact. Fresh inherited gates
+pass S40 12/12, D124 22/22, S20 15/15 and S30 6/6.
 
-State stays S40. Exact next is a versioned S40-local semantics-preserving
-performance correction only: Code equations/grid/actions/scoring/objective/tie/
-Pareto rules must remain exact, D145 framing stays intact, action equivalence
-and real AppContainer headroom must be proven, inherited gates must pass, and a
-new plan must be frozen before another official attempt. Fly, locked data and
-benchmark remain closed.
+No official retry has started; no Code winner or Pareto frontier exists. D146
+must not be rerun. Exact next is commit/push D148 evidence, freeze a new D149
+one-pass plan referencing correction commit `2571b31`, then and only then launch
+a new official Code-32 DEV attempt. Fly, locked data and benchmark remain closed.
 
 North Star:
 

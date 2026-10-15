@@ -5,17 +5,34 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1
 state_id: S40
 state: BASELINES_READY
-status: d147_s40_blocked_hard_cpu_ceiling
-last_updated: 2026-10-14
+status: d148_s40_cpu_correction_validated_new_plan_required
+last_updated: 2026-10-15
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 ---
 
 # Current state
 
-**LAB-002 S40 / BASELINES_READY / Protocol V1 FROZEN. D147 BLOCKED the replacement official Code-32 DEV sweep before config 0 aggregate completion because one isolated child used 0.109375 s process CPU, exceeding the frozen 0.100000 s hard ceiling. No config summary, winner or Pareto frontier was produced. D146 must not be rerun. Fly and locked data remain closed. A5 remains S99 archived.**
+**LAB-002 S40 / BASELINES_READY / Protocol V1 FROZEN. D148 validated a semantics-preserving S40 Code child performance correction for D147's 100 ms CPU blocker: exact 32-config state/action equivalence passes and clean-worktree AppContainer stress max CPU is 0.0625 s. No official retry has started; no winner/frontier exists. A new precommitted D149 run plan is required. Fly and locked data remain closed. A5 remains S99 archived.**
 
-## Active D147 — Replacement Code-32 run BLOCKED on 100 ms CPU ceiling (2026-10-14)
+## Active D148 — Semantics-preserving Code CPU correction validated; new plan required (2026-10-14)
+
+D148 preserves the frozen Code-32 equations, grid, action semantics, scoring, objective, tie rule, Pareto rule and the 100 ms hard ceiling. It optimizes only S40 child execution overhead: canonical-byte extraction replaces generic JSON decoding in the child, fixed arithmetic/max tracking is inlined, and the delimiter-safe D145 bootstrap uses fixed inherited nonce/tick offsets plus precomputed `R00`..`R15` payloads.
+
+Exact equivalence passes across all 32 configs on four independent 256-tick synthetic tapes: 32,768 ticks with identical actions and full `m/c/a/d/prior_nonzero` state at every tick. Clean detached-worktree AppContainer stress covers 128 fresh children across all 32 configs and both lanes with max process CPU 0.0625 s < frozen 0.1000 s, max RSS 11,091,968 bytes < 64 MiB, one-core affinity and input/consumed hash parity. Clean transport smoke still routes groups 0..15 including group 10 correctly.
+
+Fresh inherited gates pass S40 12/12, D124 22/22, S20 15/15 and S30 6/6. Correction source is committed at `2571b31`. No official Code-32 DEV selection retry occurred, so there is still no Code winner or Pareto frontier. D146 remains consumed and must not be rerun.
+
+**Exact next:** commit/push D148 evidence, then freeze a new precommitted D149 one-pass Code-32 DEVELOPMENT plan referencing `2571b31`. Only after D149 is committed and pushed may a new official S40 selection attempt begin. Fly and locked data remain closed.
+
+D148 evidence:
+- `experiments/LAB-002-social-news-radar/S40_PERFORMANCE_CORRECTION_D148.md`
+- `experiments/LAB-002-social-news-radar/manifests/d148-s40-performance-correction/checkpoint.json`
+- `experiments/LAB-002-social-news-radar/manifests/d148-s40-performance-correction/tests.json`
+- `experiments/LAB-002-social-news-radar/manifests/d148-s40-performance-correction/probe-clean-worktree.json`
+- `journal/2026-10-14-d148-s40-performance-correction.md`
+
+## Historical D147 — Replacement Code-32 run BLOCKED on 100 ms CPU ceiling (fulfilled by D148 correction)
 
 The committed D146 plan at `8fb4826` was pushed before launch, the new D147 output path was absent, and the second official one-pass Code-32 DEVELOPMENT attempt then began.
 
@@ -23,7 +40,7 @@ Before configuration 0 aggregate completion, one isolated child failed closed in
 
 This is a hard resource gate, not a comparative timer-qualification warning. The 100 ms ceiling is immutable. D146 is consumed historical run authority and **must not be rerun**.
 
-**Exact next:** preserve D147 and make a versioned S40-local semantics-preserving Code implementation performance correction only. It must leave the frozen equations/grid/actions/scoring/objective/tie/Pareto rules and 100 ms ceiling unchanged, prove exact action equivalence, retain D145 delimiter-safe framing, demonstrate AppContainer resource headroom, pass inherited gates, then freeze another new plan before any official retry.
+**Historical exact next, fulfilled by D148:** a versioned semantics-preserving S40 performance correction now passes exact action/state equivalence, inherited gates and clean-worktree AppContainer resource headroom. A new D149 plan is required before any retry.
 
 D147 evidence:
 - `experiments/LAB-002-social-news-radar/S40_CODE_RUN_BLOCKER_D147.md`

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-148",
+  "phase": "S40 / BASELINES_READY",
+  "correction_commit": "2571b31",
+  "gates": {
+    "s40_unit_tests": "12/12 PASS",
+    "d124_contract_tests": "22/22 PASS",
+    "s20_regression_tests": "15/15 PASS",
+    "s30_validator_unit_tests": "6/6 PASS"
+  },
+  "exact_equivalence": {
+    "source": "experiments/LAB-002-social-news-radar/manifests/d148-s40-performance-correction/equivalence_resource_probe.py",
+    "configs": 32,
+    "independent_synthetic_tapes": 4,
+    "ticks_checked": 32768,
+    "action_and_full_internal_state": "PASS"
+  },
+  "clean_worktree_resource_probe": {
+    "evidence": "experiments/LAB-002-social-news-radar/manifests/d148-s40-performance-correction/probe-clean-worktree.json",
+    "children": 128,
+    "configs": 32,
+    "stress_tapes": 2,
+    "lanes": 2,
+    "max_process_cpu_seconds": 0.0625,
+    "frozen_cpu_ceiling_seconds": 0.1,
+    "max_peak_rss_bytes": 11091968,
+    "frozen_rss_ceiling_bytes": 67108864,
+    "all_one_core": true,
+    "all_input_consumed_hash_match": true,
+    "verdict": "PASS"
+  },
+  "clean_worktree_transport_smoke": {
+    "evidence": "experiments/LAB-002-social-news-radar/manifests/d148-s40-performance-correction/transport-smoke-clean-worktree.json",
+    "group10_lane0": 10,
+    "group10_lane1": 10,
+    "all_groups_0_15": "PASS",
+    "lane_actions_equal": true,
+    "max_process_cpu_seconds": 0.015625,
+    "max_peak_rss_bytes": 10825728,
+    "verdict": "PASS"
+  },
+  "clean_worktree_git_status": "clean",
+  "official_code_grid_run_started": false,
+  "code_winner_selected": false,
+  "code_pareto_frontier_selected": false,
+  "fly_run": false,
+  "locked_data_used": false,
+  "overall": "D147_CPU_BLOCKER_CORRECTED_NEW_PLAN_REQUIRED"
+}
