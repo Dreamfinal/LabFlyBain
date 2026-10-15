@@ -3579,3 +3579,26 @@ Evidence:
 - `experiments/LAB-002-social-news-radar/manifests/d175-v2-commitment-freeze/commitments.json`
 - `experiments/LAB-002-social-news-radar/manifests/d175-v2-commitment-freeze/run-plan.json`
 - `experiments/LAB-002-social-news-radar/manifests/d175-v2-commitment-freeze/checkpoint.json`.
+
+
+## D-176 — Block V2 generation on inherited V1 manifest label (2026-10-15)
+
+Before any D175 V2 locked generation, audit found that the V2 adapter reuses
+historical V1 materialization whose contestant/evaluator manifests hard-code
+Protocol V1 while the V2 public seal would report Protocol V2.
+
+No V2 batch or controller outcome exists.
+
+**Decision:** BLOCK the D175 plan before generation.
+
+D175 commitments remain valid because no data/outcome exists and the correction
+does not change commitment/PRNG derivation. Secrets remain external and
+unrevealed.
+
+Required recovery: V2-local manifest-label correction + tests + independent
+review + replacement plan before generation. D175 pinned plan must not execute.
+
+Evidence:
+- `experiments/LAB-002-social-news-radar/S70_V2_PREGEN_BLOCKER_D176.md`
+- `experiments/LAB-002-social-news-radar/manifests/d176-v2-pregeneration-blocker/checkpoint.json`
+- `journal/2026-10-15-d176-v2-pregeneration-blocker.md`.

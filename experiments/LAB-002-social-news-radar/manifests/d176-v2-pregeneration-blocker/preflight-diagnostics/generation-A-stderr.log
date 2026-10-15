@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain\scripts\lab002_s70_v2.py", line 193, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain\scripts\lab002_s70_v2.py", line 166, in main
+    result=generate_one(plan,args.batch_id,args.secret_file,args.output)
+  File "C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain\scripts\lab002_s70_v2.py", line 81, in generate_one
+    verify_plan(plan)
+    ~~~~~~~~~~~^^^^^^
+  File "C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain\scripts\lab002_s70_v2.py", line 53, in verify_plan
+    raise RuntimeError("TRACKED_WORKTREE_NOT_CLEAN")
+RuntimeError: TRACKED_WORKTREE_NOT_CLEAN

@@ -106,19 +106,17 @@ activity than an expensive LLM/editor can inspect continuously.
 
 D-107 establishes the desired PRODUCT: a cheap Code/Fly attention/navigation
 controller for real social browsing, with LLM reasoning only after ROUTE.
-**Current first experiment: D-175 S70 / RUNNING — fresh V2 commitments + one-pass plan FROZEN; generation pending.**
-After D174 acceptance, two fresh independent V2 seed/salt sets were created
-under external evaluator-only custody. Only commitments are public; second-pass
-library verification returns A_match=true and B_match=true.
+**Current first experiment: D-176 S70 / RUNNING — V2 generation BLOCKED before data creation.**
+D175 commitments are safely frozen, but pre-generation audit found the V2 adapter
+reuses historical V1 materialization whose contestant/evaluator manifests
+hard-code Protocol V1 while the public V2 seal reports Protocol V2.
 
-D175 freezes the exact fresh V2 A/B plan: Code9/Fly1, B=NOT_MATCHED, 448
-episodes/batch, fresh batch identities/domains, no V1 reuse, one pass only,
-manual rerun prohibited, 600 s child CPU, 64 MiB RSS, unchanged timer
-qualification, generation seals before execution and run/analysis-input seals
-before reveal. `verify_plan()` passes under pinned CPython 3.14.4.
+No V2 locked batch or controller run exists. The D175 plan must not execute.
+Commitments/secrets may be retained because no generation or outcome occurred and
+the metadata correction does not alter commitment/PRNG derivation.
 
-No V2 locked batch or controller run exists yet. D175 must be committed/pushed
-before fresh V2 A/B generation exactly once.
+Exact next is a versioned V2-local manifest-label correction, tests, independent
+review and replacement plan before any generation. Secrets remain unrevealed.
 
 North Star:
 
@@ -479,7 +477,7 @@ is ready.
 Run the frozen locked chronological social replay/collection evaluation exactly
 under the frozen protocol.
 
-**LAB-002 status: ACTIVE / V2-COMMITMENTS-FROZEN — D175 fresh commitments and one-pass plan frozen; must be pushed before V2 locked generation.**
+**LAB-002 status: ACTIVE / V2-PREGEN-BLOCKED — D176 caught manifest protocol-label drift before generation; D175 commitments preserved, corrected implementation/review/replacement plan required.**
 
 ### S80 — ANALYZING
 Calculate the predeclared Story Recall, LLM Workload/Token Reduction,

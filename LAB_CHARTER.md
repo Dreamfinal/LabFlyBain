@@ -19,19 +19,18 @@ result is valid.
 
 ## Active scope after D-093
 
-**Current D-175 amendment (2026-10-15):** LAB-002 remains at
-**S70 / RUNNING** with fresh V2 commitments and the exact one-pass locked plan
-frozen, while locked generation remains not started.
+**Current D-176 amendment (2026-10-15):** LAB-002 remains at
+**S70 / RUNNING**, with V2 locked generation blocked before any batch was
+created because inherited V1 materialization would label contestant/evaluator
+manifests as Protocol V1 while V2 public seals label Protocol V2.
 
-Fresh independent V2 seed/salt material exists only under external evaluator
-custody. Git contains commitments only. The plan pins Code9/Fly1, fresh V2 A/B,
-600 s CPU, 64 MiB RSS, one-pass/no-manual-rerun, unchanged measurement and
-inference rules, and required generation/run/analysis seals. `verify_plan()`
-passes.
+D175 commitments remain preserved and secrets remain external/unrevealed. No V2
+locked batch or controller outcome exists, so commitments may be retained without
+selection bias. The D175 execution plan is blocked and cannot be used.
 
-Historical V1/D166/D167 remains immutable and V1 custody is not reused/revealed.
-No V2 locked batch or controller run exists yet. D175 must be committed/pushed
-before generation. S80 remains closed.
+A V2-local manifest-label correction, tests, independent review and replacement
+plan are required before generation. Historical V1 remains immutable; S80 stays
+closed.
 
 The sole active canonical experiment is **LAB-002 — Social News Radar**
 at **S70 — RUNNING**. Protocol V2 is active for recovery while historical V1 remains frozen; no scientific

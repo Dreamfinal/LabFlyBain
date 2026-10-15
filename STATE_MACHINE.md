@@ -2040,3 +2040,32 @@ Exact next: commit/push D175. Only after remote publication may fresh V2 A/B be
 generated exactly once and sealed before controller execution.
 
 Source: D175 report, commitments, run plan and checkpoint.
+
+
+### D-176 Protocol V2 Pre-Generation Manifest-Label Blocker (2026-10-15)
+
+D-176 blocks V2 locked generation before any locked batch is created.
+
+The D175 plan pins V2 implementation `bd8e607`. Pre-generation audit found that
+the V2 adapter reuses historical V1 `build_material()`, whose contestant and
+evaluator manifests hard-code
+`protocol_id=LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1`. The V2 public
+generation seal would identify the same batch as Protocol V2.
+
+This inconsistent metadata is unacceptable for a V2 locked corpus.
+
+No V2 batch or controller run exists. External custody contains only the D175
+secret A/B files. Therefore D175 commitments remain valid and may be retained:
+no generation occurred, no outcome was observed and the required correction does
+not alter seed/salt commitment or PRNG-master derivation.
+
+**D176 decision: BLOCK D175 PLAN BEFORE GENERATION.**
+
+Exact next is a versioned V2-local correction that sets both materialized
+manifest protocol IDs to Protocol V2, adds tests, proves generator/policy bytes
+remain otherwise unchanged, passes independent review and freezes a replacement
+plan using the same still-secret D175 commitments.
+
+Do not reveal or regenerate the secrets.
+
+Source: D176 report/checkpoint/journal.

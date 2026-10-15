@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2
 state_id: S70
 state: RUNNING
-status: d175_v2_commitments_plan_frozen_generation_pending
+status: d176_v2_generation_blocked_manifest_protocol_label
 last_updated: 2026-10-15
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,9 +13,24 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-**LAB-002 S70 / RUNNING / Protocol V2 ACTIVE. D175 freezes fresh V2 commitments and the exact one-pass locked generation/execution plan after D174 implementation acceptance. Two fresh external evaluator secrets exist; only commitments are published. Plan pins Code9/Fly1, fresh V2 A/B, 600s CPU, 64 MiB RSS, no-rerun and sealing rules; `verify_plan()` passes. No V2 locked batch or controller run exists yet. Historical V1 remains preserved. A5 remains S99 archived.**
+**LAB-002 S70 / RUNNING / Protocol V2 ACTIVE. D176 BLOCKS V2 generation before any locked batch exists: the V2 adapter reuses historical V1 materialization whose contestant/evaluator manifests hard-code Protocol V1, while V2 public seals would label Protocol V2. D175 commitments remain valid and secret; D175 plan must not execute. A versioned V2-local manifest-label correction + independent review + replacement plan is required. A5 remains S99 archived.**
 
-## Active D175 — Fresh V2 commitments + one-pass plan frozen; generation pending (2026-10-15)
+## Active D176 — V2 pre-generation manifest-label blocker (2026-10-15)
+
+D175 was committed/pushed, but pre-generation audit found that `src/lab002_s70_v2.py` calls historical V1 `build_material()`, which hard-codes `protocol_id=LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1` in both contestant and evaluator manifests. The V2 public generation seal would report V2, yielding inconsistent locked-corpus metadata.
+
+No V2 locked batch was generated and no controller run/outcome exists. External custody contains only the still-secret D175 A/B secret files. D175 commitments remain valid because commitment/PRNG derivation is unaffected and no data/outcome was observed.
+
+**Disposition:** D175 plan is BLOCKED and must not execute.
+
+**Exact next:** make a V2-local manifest-label correction, add tests, independently review it, then freeze a replacement plan using the same D175 commitments before any generation. Do not reveal or regenerate secrets.
+
+D176 evidence:
+- `experiments/LAB-002-social-news-radar/S70_V2_PREGEN_BLOCKER_D176.md`
+- `experiments/LAB-002-social-news-radar/manifests/d176-v2-pregeneration-blocker/checkpoint.json`
+- `journal/2026-10-15-d176-v2-pregeneration-blocker.md`
+
+## Historical D175 — Fresh V2 commitments + one-pass plan frozen; blocked before generation by D176
 
 Two new independent V2 seed masters and exactly-32-byte salts were CSPRNG-generated under evaluator-only external custody after D174 acceptance. Secret bytes/derived masters were not emitted to Git or conversation; ACL custody is restricted. Second-pass library verification returns `A_match=true`, `B_match=true`.
 
@@ -25,7 +40,7 @@ The D175 plan pins V2 implementation commit `bd8e607`, D174 review, frozen gener
 
 **Boundary:** fresh V2 secrets exist external=YES; commitments frozen=YES; derived masters revealed=NO; V2 locked batches generated=NO; controller execution=NO; S80=NO. V1 batches/secrets are not reused or revealed.
 
-**Exact next:** commit/push D175. Only after `origin/main` contains D175 may fresh V2 locked A/B be generated exactly once. Seal generation hashes before any controller execution.
+**Historical exact next, blocked by D176:** D175 was pushed, but pre-generation metadata audit blocked the pinned implementation before any V2 batch existed. Replacement implementation/review/plan is required.
 
 D175 evidence:
 - `experiments/LAB-002-social-news-radar/S70_V2_COMMITMENT_FREEZE_D175.md`
