@@ -19,21 +19,22 @@ result is valid.
 
 ## Active scope after D-093
 
-**Current D-160 amendment (2026-10-15):** LAB-002 remains at
-**S60 / BENCHMARK_READY** and the full DEV shared-harness readiness run is now an
-**S60 EXIT CANDIDATE**.
+**Current D-161 amendment (2026-10-15):** LAB-002 remains at
+**S60 / BENCHMARK_READY**, and the S60 exit gate is now independently
+**ACCEPTED pending owner transition**.
 
-The single D159-authorized run completed 448 DEV tapes / 896 fresh children with
-frozen Code9/Fly1, exact lane balance, identical input/consumed bytes and frozen
-action-hash replay. Independent audit passes with zero errors and confirms all
-DEV/source/result pins plus hard CPU/RSS and isolation gates.
+D161 reproduced committed D160 evidence from a fresh clean worktree and added a
+separate non-importing artifact review of all 448 DEV tapes / 896 fresh children.
+Tape/action hashes, lane balance, input/consumed parity, isolation, hard resource
+gates, measurement arithmetic, CPU qualification, source/data pins and harness
+hash all recompute cleanly with zero errors.
 
-CPU comparison remains UNQUALIFIED because neither policy has qualified timer
-steps; no speed advantage claim is made. No hybrid, locked data or S70 execution
-occurred and frozen Code/Fly remain immutable.
+Frozen Code/Fly source/results remain immutable, no hybrid is retained, no
+LAB-002 locked data path exists, and comparative CPU remains UNQUALIFIED because
+0/448 episodes qualify for both policies. No speed claim is made.
 
-D160 is **S60 EXIT CANDIDATE only**. Fresh independent S60 exit review and a
-separate owner decision are required before S60 -> S70 / RUNNING.
+D161 is review-only. **S70 remains closed until a separate owner decision
+explicitly accepts D161 and authorizes S60 -> S70 / RUNNING.**
 
 The sole active canonical experiment is **LAB-002 — Social News Radar**
 at **S60 — BENCHMARK_READY**. Protocol V1 remains frozen; no scientific

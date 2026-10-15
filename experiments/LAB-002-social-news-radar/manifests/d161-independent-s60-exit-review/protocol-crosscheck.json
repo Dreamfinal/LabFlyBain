@@ -1,0 +1,27 @@
+{
+  "cpu_qualification_rule": "at least 20 positive clock steps and positive-step GCD <1ms",
+  "cpu_unqualified_disposition": "No comparative CPU claim; not itself a hard-ceiling failure.",
+  "d159_to_d160_src_scripts_tests_data_diff": "",
+  "decision_id": "D-161",
+  "episodes": 448,
+  "errors": [],
+  "fresh_child_runs": 896,
+  "frozen_code_source_result_diff_since_d150": "",
+  "frozen_fly_source_result_diff_since_d155": "",
+  "frozen_pair": {
+    "code_index": 9,
+    "condition": "A",
+    "condition_B": "NOT_MATCHED",
+    "fly_index": 1
+  },
+  "lab002_locked_paths_present": [],
+  "plan_phase": "S60 / BENCHMARK_READY",
+  "policies": [
+    "Code-9",
+    "Fly-1"
+  ],
+  "purpose": "DEV_SHARED_HARNESS_READINESS",
+  "result_cpu_comparison_qualified": false,
+  "schema_version": 1,
+  "verdict": "PASS"
+}

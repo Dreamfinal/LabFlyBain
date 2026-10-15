@@ -106,25 +106,24 @@ activity than an expensive LLM/editor can inspect continuously.
 
 D-107 establishes the desired PRODUCT: a cheap Code/Fly attention/navigation
 controller for real social browsing, with LLM reasoning only after ROUTE.
-**Current first experiment: D-160 S60 / BENCHMARK_READY — full DEV readiness PASS; S60 EXIT CANDIDATE.**
-The single D159-authorized run completed all 448 DEV tapes using frozen Code9/
-Fly1: 896 fresh AppContainer children, exact 224/224 lane balance per policy,
-one pass only, no hybrid and no locked data.
+**Current first experiment: D-161 S60 / BENCHMARK_READY — S60 EXIT ACCEPTED, OWNER TRANSITION PENDING.**
+D160 completed the full 448-DEV-tape shared Code9/Fly1 readiness run. D161 then
+reviewed exact committed D160 checkpoint `f9f7ead` from a fresh clean worktree.
+The committed verifier passes with zero errors and exact result/harness hashes.
 
-Independent audit verifies every DEV tape hash, every frozen Code9/Fly1 action
-hash, input/consumed byte parity, AppContainer/one-core isolation, hard CPU/RSS
-gates, measurement summary, DEV pins, run-log sequence and deterministic harness
-hash with zero errors.
+A separately authored reviewer that imports no S60 harness implementation
+recomputes every DEV tape hash, frozen Code9/Fly1 action hash, lane assignment,
+input/consumed byte parity, AppContainer/one-core/resource gates, encoder/child/
+end-to-end measurement arithmetic, CPU qualification, source/data pins and the
+deterministic harness hash with zero errors.
 
-Max child CPU is 0.078125 s for both policies; max end-to-end CPU is 0.09375 s;
-RSS is ~11 MiB. Hard gates pass. CPU-qualified episodes are 0/448 for both,
-therefore comparative CPU is correctly UNQUALIFIED and no speed claim is made.
+Frozen Code/Fly source/results remain unchanged; D159->D160 has no
+`src/scripts/tests/data` diff; no LAB-002 locked path exists and no hybrid is
+retained. Hard gates pass. CPU-qualified episodes remain 0/448 for both, so
+comparative CPU remains UNQUALIFIED and no speed claim is made.
 
-Result SHA-256 is `70fdcd1d848a5e04e15d52e6753af8265811aab4765ca67622d966d1febecbab`;
-harness SHA is `1456a8b20910028417cf481e34ddfe34b7240b61861d176f5cf6293d203ecd58`.
-
-D160 is **S60 EXIT CANDIDATE only**. Exact next is fresh independent S60 exit
-review. Locked data and S70 remain closed.
+**D161 independently ACCEPTS the S60 exit gate.** State remains S60 and S70
+stays closed until a separate owner S60 -> S70 / RUNNING decision.
 
 North Star:
 
@@ -479,7 +478,7 @@ If Code+Fly is retained, freeze its deterministic hybrid rule. Prove every radar
 receives equivalent causal topic signals and that workload/time/cost measurement
 is ready.
 
-**LAB-002 status: ACTIVE — D157 owner-opened DEV-only shared-harness/parity/resource-readiness phase; no hybrid retained.**
+**LAB-002 status: COMPLETE — D161 independently accepted S60 readiness exit; owner S70 transition pending.**
 
 ### S70 — RUNNING
 Run the frozen locked chronological social replay/collection evaluation exactly

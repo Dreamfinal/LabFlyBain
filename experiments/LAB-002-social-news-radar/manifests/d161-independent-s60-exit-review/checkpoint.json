@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-161",
+  "date": "2026-10-15",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "reviewed_state": "S60 / BENCHMARK_READY",
+  "reviewed_commit": "f9f7ead",
+  "reviewed_candidate": "D160 S60 EXIT CANDIDATE",
+  "protocol_id": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1",
+  "protocol_status": "FROZEN",
+  "verdict": "ACCEPT_S60_EXIT_GATE_SATISFIED_OWNER_TRANSITION_PENDING",
+  "clean_checkpoint_verification": {
+    "verifier": "PASS",
+    "errors": [],
+    "result_sha256": "70fdcd1d848a5e04e15d52e6753af8265811aab4765ca67622d966d1febecbab",
+    "harness_sha256": "1456a8b20910028417cf481e34ddfe34b7240b61861d176f5cf6293d203ecd58",
+    "tracked_worktree_clean": true
+  },
+  "independent_review": {
+    "episodes": 448,
+    "fresh_child_runs": 896,
+    "code_action_hashes_match": true,
+    "fly_action_hashes_match": true,
+    "all_input_consumed_parity": true,
+    "lane_balance": {
+      "code_lane_0": 224,
+      "code_lane_1": 224,
+      "fly_lane_0": 224,
+      "fly_lane_1": 224
+    },
+    "errors": [],
+    "verdict": "PASS"
+  },
+  "measurement": {
+    "hard_resource_gates": true,
+    "code_cpu_qualified_episodes": 0,
+    "fly_cpu_qualified_episodes": 0,
+    "cpu_comparison_qualified": false,
+    "cpu_disposition": "UNQUALIFIED_NO_COMPARATIVE_CPU_CLAIM"
+  },
+  "scope": {
+    "frozen_code_immutable": true,
+    "frozen_fly_immutable": true,
+    "hybrid_retained": false,
+    "locked_data_present": false,
+    "locked_data_generated_or_inspected": false,
+    "s70_open": false
+  },
+  "next_action": "Ask owner for explicit acceptance of D161 and separate authorization for S60->S70 / RUNNING before any locked generation or execution."
+}

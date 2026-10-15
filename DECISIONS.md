@@ -3245,3 +3245,33 @@ exit review and separate owner S60 -> S70 decision before locked execution.
 Evidence:
 `experiments/LAB-002-social-news-radar/manifests/d157-owner-accept-d156-open-s60/checkpoint.json`
 and `journal/2026-10-15-d157-owner-accept-d156-open-s60.md`.
+
+
+## D-161 — Independently ACCEPT LAB-002 S60 exit gate (2026-10-15)
+
+D161 independently reviewed exact committed D160 checkpoint `f9f7ead` from a
+fresh detached clean worktree. The committed D160 verifier passed with zero
+errors and reproduced all 448 DEV tape/action hashes, 224/224 lane balance,
+input/consumed parity, hard resource gates, result hash and deterministic harness
+hash.
+
+A separate stdlib-only reviewer that imports no S60 harness code independently
+recomputed tape identities, frozen Code9/Fly1 action hashes, lane assignment,
+isolation/resource gates, encoder/child/end-to-end measurement arithmetic, CPU
+qualification, source/data pins and harness hash with zero errors.
+
+A separate boundary cross-check confirmed the frozen Code/Fly source/results are
+unchanged, no hybrid is retained, D159->D160 has no scientific diff, and no
+LAB-002 locked data path exists. Comparative CPU remains UNQUALIFIED under the
+frozen timer rule; no speed claim is made.
+
+**Decision:** ACCEPT S60 EXIT GATE SATISFIED.
+
+This is review-only. LAB-002 remains **S60 / BENCHMARK_READY** and S70 remains
+CLOSED. The exact next action is an explicit owner decision on whether to accept
+D161 and authorize a separate **S60 -> S70 / RUNNING** transition.
+
+Evidence:
+- `experiments/LAB-002-social-news-radar/S60_REVIEW_D161.md`
+- `experiments/LAB-002-social-news-radar/manifests/d161-independent-s60-exit-review/checkpoint.json`
+- `journal/2026-10-15-d161-independent-s60-exit-review.md`.

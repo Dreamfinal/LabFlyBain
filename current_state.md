@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1
 state_id: S60
 state: BENCHMARK_READY
-status: d160_s60_exit_candidate_shared_harness_ready
+status: d161_s60_exit_accepted_owner_transition_pending
 last_updated: 2026-10-15
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,9 +13,31 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-**LAB-002 S60 / BENCHMARK_READY / Protocol V1 FROZEN. D160 completed the single D159-authorized full-448 DEVELOPMENT shared-harness readiness run: 896 fresh children, frozen Code9/Fly1 action replay, input/consumed byte parity, lane balance, AppContainer/one-core isolation and hard resource gates all pass. Comparative CPU remains UNQUALIFIED by the frozen timer rule. S60 is now EXIT CANDIDATE pending fresh independent review; locked data and S70 remain closed. A5 remains S99 archived.**
+**LAB-002 S60 / BENCHMARK_READY / Protocol V1 FROZEN. D161 independently ACCEPTED the D160 S60 exit gate after clean-checkpoint verification, a non-importing artifact review of all 448 DEV tapes / 896 children, and frozen protocol/locked-boundary cross-checks. Comparative CPU remains UNQUALIFIED by the frozen timer rule. Owner transition approval is still required; S70 and locked execution remain closed. A5 remains S99 archived.**
 
-## Active D160 — Full DEV shared-harness readiness PASS; S60 EXIT CANDIDATE (2026-10-15)
+## Active D161 — Independent S60 exit ACCEPTED; owner transition pending (2026-10-15)
+
+D161 reviewed exact committed D160 checkpoint `f9f7ead` from a fresh detached clean worktree. The committed D160 verifier passed with `errors=[]`, result SHA `70fdcd1d...ecbab`, deterministic harness SHA `1456a8b2...ecd58`, exact 224/224 lane balance, frozen Code9/Fly1 action-hash replay, input/consumed parity, AppContainer identity and hard resource gates.
+
+A separately authored stdlib-only reviewer that imports no S60 harness implementation independently recomputed all 448 contestant-visible DEV tape hashes, every frozen Code9/Fly1 action hash, lane assignment, per-child input/consumed SHA parity, AppContainer/one-core/resource gates, encoder/child/end-to-end CPU arithmetic, encoder/end-to-end wall ordering, summary maxima, CPU qualification, source/data pins and deterministic harness hash. Review verdict: `PASS`, `errors=[]`.
+
+Independent protocol/boundary cross-check confirms the D159 S60 DEV-only purpose, frozen condition A Code9/Fly1 pair, B=NOT_MATCHED, no hybrid, no D159->D160 `src/scripts/tests/data` diff, no changes to frozen D150 Code or D155 Fly source/results, and no LAB-002 locked path present.
+
+D160 resource gates remain valid: max encoder CPU `0.015625s`, Code/Fly child CPU `0.078125s`, Code/Fly end-to-end CPU `0.09375s`, Code RSS `11,010,048`, Fly RSS `11,014,144` bytes. CPU-qualified episodes remain 0/448 for both, so comparative CPU remains **UNQUALIFIED** and no speed advantage claim is made.
+
+**Independent verdict: ACCEPT S60 EXIT GATE SATISFIED.** This review does not open S70.
+
+**Exact next:** owner must explicitly accept D161 and authorize a separate S60 -> S70 / RUNNING transition. No locked seed/batch generation or locked execution before that decision.
+
+D161 evidence:
+- `experiments/LAB-002-social-news-radar/S60_REVIEW_D161.md`
+- `experiments/LAB-002-social-news-radar/manifests/d161-independent-s60-exit-review/checkpoint.json`
+- `experiments/LAB-002-social-news-radar/manifests/d161-independent-s60-exit-review/tests.json`
+- `experiments/LAB-002-social-news-radar/manifests/d161-independent-s60-exit-review/independent-artifact-review.json`
+- `experiments/LAB-002-social-news-radar/manifests/d161-independent-s60-exit-review/protocol-crosscheck.json`
+- `journal/2026-10-15-d161-independent-s60-exit-review.md`
+
+## Historical D160 — Full DEV shared-harness readiness PASS; S60 EXIT CANDIDATE (accepted by D161)
 
 The one D160 run completed all **448 DEV tapes / 896 fresh AppContainer children** under committed D159 plan `a6a9229`. Frozen condition A only: Code9/Fly1. Lane assignment exactly balanced 224/224 per policy/lane. No manual rerun, hybrid, evaluator-truth replay input or locked data.
 
@@ -29,7 +51,7 @@ Frozen Code/Fly remain unchanged. No hybrid, locked data, benchmark winner claim
 
 **Verdict: S60 EXIT CANDIDATE.**
 
-**Exact next:** fresh independent S60 exit review of D160 evidence. If accepted, request a separate owner decision before S60 -> S70 / RUNNING. Do not begin locked execution automatically.
+**Historical exact next, fulfilled by D161:** fresh independent S60 exit review accepted the D160 gate. A separate owner S60 -> S70 / RUNNING decision is now required.
 
 D160 evidence:
 - `experiments/LAB-002-social-news-radar/S60_DEV_READINESS_D160.md`

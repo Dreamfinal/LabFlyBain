@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-161",
+  "reviewed_commit": "f9f7ead",
+  "clean_committed_checkpoint": {
+    "d160_verifier": "PASS",
+    "errors": [],
+    "tracked_worktree_clean": true
+  },
+  "independent_artifact_review": {
+    "implementation_imported": false,
+    "episodes": 448,
+    "fresh_child_runs": 896,
+    "code_action_hashes_match": true,
+    "fly_action_hashes_match": true,
+    "all_input_consumed_parity": true,
+    "lane_balance": {
+      "code_lane_0": 224,
+      "code_lane_1": 224,
+      "fly_lane_0": 224,
+      "fly_lane_1": 224
+    },
+    "recomputed_harness_sha256": "1456a8b20910028417cf481e34ddfe34b7240b61861d176f5cf6293d203ecd58",
+    "errors": [],
+    "verdict": "PASS"
+  },
+  "measurement_review": {
+    "max_encoder_cpu_seconds": 0.015625,
+    "max_code_child_cpu_seconds": 0.078125,
+    "max_fly_child_cpu_seconds": 0.078125,
+    "max_code_end_to_end_cpu_seconds": 0.09375,
+    "max_fly_end_to_end_cpu_seconds": 0.09375,
+    "max_code_peak_rss_bytes": 11010048,
+    "max_fly_peak_rss_bytes": 11014144,
+    "code_cpu_qualified_episodes": 0,
+    "fly_cpu_qualified_episodes": 0,
+    "cpu_comparison_qualified": false,
+    "cpu_disposition": "UNQUALIFIED_NO_COMPARATIVE_CPU_CLAIM",
+    "hard_gates": "PASS"
+  },
+  "protocol_crosscheck": {
+    "d159_to_d160_src_scripts_tests_data_diff": "",
+    "frozen_code_source_result_diff_since_d150": "",
+    "frozen_fly_source_result_diff_since_d155": "",
+    "lab002_locked_paths_present": [],
+    "hybrid_retained": false,
+    "errors": [],
+    "verdict": "PASS"
+  },
+  "overall": "ACCEPT_S60_EXIT_GATE"
+}

@@ -1,0 +1,32 @@
+{
+  "all_input_consumed_parity": true,
+  "code_action_hashes_match": true,
+  "code_cpu_qualified_episodes": 0,
+  "cpu_comparison_qualified": false,
+  "decision_id": "D-160",
+  "episodes": 448,
+  "errors": [],
+  "execution_commit": "a6a9229c65eca7e02aca7805473bea7a6814fe67",
+  "fly_action_hashes_match": true,
+  "fly_cpu_qualified_episodes": 0,
+  "fresh_child_runs": 896,
+  "hybrid_retained": false,
+  "implementation_commit": "3f24f28",
+  "lane_balance": {
+    "code_lane_0": 224,
+    "code_lane_1": 224,
+    "fly_lane_0": 224,
+    "fly_lane_1": 224
+  },
+  "locked_data_generated_or_inspected": false,
+  "max_code_child_cpu_seconds": 0.078125,
+  "max_code_peak_rss_bytes": 11010048,
+  "max_fly_child_cpu_seconds": 0.078125,
+  "max_fly_peak_rss_bytes": 11014144,
+  "recomputed_harness_sha256": "1456a8b20910028417cf481e34ddfe34b7240b61861d176f5cf6293d203ecd58",
+  "result_bytes": 1113401,
+  "result_sha256": "70fdcd1d848a5e04e15d52e6753af8265811aab4765ca67622d966d1febecbab",
+  "schema_version": 1,
+  "tracked_worktree_clean": true,
+  "verdict": "PASS"
+}

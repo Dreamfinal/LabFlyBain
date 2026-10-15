@@ -1507,3 +1507,43 @@ Only after that review accepts the gate may the owner separately authorize
 S60 -> S70 / RUNNING and locked execution.
 
 Source: D160 report, journal and manifest evidence.
+
+
+### D-161 Independent Acceptance of LAB-002 S60 Exit (2026-10-15)
+
+D-161 independently reviews exact committed D160 checkpoint `f9f7ead` from a
+fresh detached clean worktree.
+
+The committed D160 verifier returns PASS with zero errors, 448 DEV tapes / 896
+fresh AppContainer children, exact 224/224 lane balance per policy, frozen
+Code9/Fly1 action-hash replay, input/consumed byte parity, hard CPU/RSS gates,
+result SHA-256
+`70fdcd1d848a5e04e15d52e6753af8265811aab4765ca67622d966d1febecbab`
+and deterministic harness SHA-256
+`1456a8b20910028417cf481e34ddfe34b7240b61861d176f5cf6293d203ecd58`.
+
+A separately authored stdlib-only reviewer imports no S60 harness
+implementation. It independently recomputes all 448 contestant-visible DEV tape
+hashes, all frozen Code9/Fly1 action hashes, alternating lane assignment,
+input/consumed SHA parity, AppContainer/one-core/resource gates,
+encoder/child/end-to-end CPU arithmetic, encoder/end-to-end wall ordering,
+summary maxima, CPU qualification, source/data pins and deterministic harness
+hash. Review verdict is PASS with zero errors.
+
+A separate protocol/boundary cross-check confirms the D159 DEV-only S60
+purpose, frozen condition A Code9/Fly1 pair, condition B NOT_MATCHED, no hybrid,
+no D159->D160 canonical src/scripts/tests/data diff, no change to frozen D150
+Code or D155 Fly source/results, and no LAB-002 locked data path.
+
+D160 hard gates remain valid: max encoder CPU 0.015625 s, max Code/Fly child CPU
+0.078125 s, max Code/Fly end-to-end CPU 0.09375 s, Code RSS 11,010,048 bytes,
+Fly RSS 11,014,144 bytes. CPU-qualified episodes remain 0/448 for both policies,
+so comparative CPU remains UNQUALIFIED and no speed advantage claim is made.
+
+**D161 independent decision: ACCEPT S60 EXIT GATE SATISFIED.**
+D161 is review-only. State remains **S60 / BENCHMARK_READY** and S70 stays
+closed. A separate explicit owner decision is required before
+**S60 -> S70 / RUNNING** and before any locked seed/batch generation or locked
+execution.
+
+Source: D161 report, journal and manifest evidence.
