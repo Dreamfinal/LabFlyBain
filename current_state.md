@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1
 state_id: S70
 state: RUNNING
-status: d164_s70_commitments_frozen_generation_pending
+status: d165_s70_locked_generation_sealed_execution_pending
 last_updated: 2026-10-15
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,9 +13,33 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-**LAB-002 S70 / RUNNING / Protocol V1 FROZEN. D164 freezes the two real locked seed commitments and exact one-pass A/B generation/execution plan. Real seed/salt material exists only in evaluator custody outside Git/shared workspace; no locked batch, tape or controller output has been generated yet. Locked generation may begin only after D164 is committed/pushed. A5 remains S99 archived.**
+**LAB-002 S70 / RUNNING / Protocol V1 FROZEN. D165 generated exactly the two precommitted locked batches A/B once and sealed public visible/truth/manifest hashes. Generation verification passes with `errors=[]`; raw locked data and secret material remain evaluator-only outside Git. Controller execution has not started yet. A5 remains S99 archived.**
 
-## Active D164 — Real locked commitments frozen; generation pending (2026-10-15)
+## Active D165 — Locked A/B generated and sealed; execution pending (2026-10-15)
+
+After D164 was committed/pushed, batch A and batch B were generated exactly once from the precommitted evaluator secrets. No retry, replacement, top-up or outcome-based selection occurred.
+
+Batch A: 448 episodes / 114,688 rows; visible SHA `3902d93e...87d9`; truth SHA `c4c62df9...1658`; 112 pair checks; max nuisance BA `0.5`.
+
+Batch B: 448 episodes / 114,688 rows; visible SHA `63e04289...6138`; truth SHA `c5c0732e...8d78`; 112 pair checks; max nuisance BA `0.5`.
+
+Independent generation-seal verification reads external custody without emitting seed/salt/master bytes and confirms commitments, visible/truth bytes, contestant/evaluator manifests, internal generation hashes/quality and deterministic 448/448 regeneration. Verdict: **PASS, errors=[]**. A/B visible and truth hashes differ as required.
+
+**Custody:** raw locked observations/truth remain external evaluator-only; seed/salt/master unrevealed; Git contains only commitments and hashes.
+
+**Boundary:** controller execution started=false; raw action outputs absent; S80 analysis started=false.
+
+**Exact next:** commit/push D165. Only after `origin/main` contains D165 may frozen condition A Code9/Fly1 execute exactly once on locked A and once on locked B. Raw action/resource traces stay external and only output hashes are published before secret reveal.
+
+D165 evidence:
+- `experiments/LAB-002-social-news-radar/S70_LOCKED_GENERATION_D165.md`
+- `experiments/LAB-002-social-news-radar/manifests/d165-s70-locked-generation/generation-A-seal.json`
+- `experiments/LAB-002-social-news-radar/manifests/d165-s70-locked-generation/generation-B-seal.json`
+- `experiments/LAB-002-social-news-radar/manifests/d165-s70-locked-generation/generation-verification.json`
+- `experiments/LAB-002-social-news-radar/manifests/d165-s70-locked-generation/checkpoint.json`
+- `journal/2026-10-15-d165-s70-locked-generation.md`
+
+## Historical D164 — Real locked commitments frozen; fulfilled by D165 generation seal
 
 Two independent 32-byte seed masters and two independent exactly-32-byte salts were generated with local CSPRNG under evaluator-only external custody. Secret bytes and derived PRNG masters were not printed/read into the conversation and are absent Git/contestant context. ACL inheritance was removed and custody restricted to local user + SYSTEM.
 
@@ -29,7 +53,7 @@ The plan pins exact S70 implementation commit `8749d51`, D163 evidence `64f9027`
 
 **Boundary:** real secrets exist externally=YES; commitments frozen=YES; derived masters revealed=NO; locked A/B generated=NO; controller execution=NO; S80 analysis=NO.
 
-**Exact next:** commit/push D164. Only after `origin/main` contains D164 may locked A/B be generated exactly once. Any frozen generation failure is INVALID and must not be repaired by another seed.
+**Historical exact next, fulfilled by D165:** D164 was pushed and both precommitted locked batches were generated/sealed exactly once. D165 must be pushed before controller execution.
 
 D164 evidence:
 - `experiments/LAB-002-social-news-radar/S70_COMMITMENT_FREEZE_D164.md`

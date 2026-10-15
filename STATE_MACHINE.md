@@ -1638,3 +1638,37 @@ State remains **S70 / RUNNING**.
 Exact next: commit/push D164. Only after remote publication may locked A and B
 be generated exactly once. Any frozen generation failure is INVALID and must
 not be repaired by another seed.
+
+
+### D-165 S70 Locked A/B Generation Seal (2026-10-15)
+
+After D164 commitments and the frozen S70 plan were committed/pushed, the two
+precommitted locked batches were generated exactly once from evaluator-only
+external secrets. No retry, replacement, top-up, exclusion or outcome-based
+batch selection occurred.
+
+Batch A: 448 episodes / 114,688 rows; visible SHA-256
+`3902d93ed8102344ef8d97f6d17d3bb76fbbdd2a34abbd08e48d8983725887d9`;
+truth SHA-256
+`c4c62df9c997134e6859a868dbae120daa66b523cf0dc1a1c629cc92e7991658`.
+
+Batch B: 448 episodes / 114,688 rows; visible SHA-256
+`63e04289e4a03c292ffd818ebcb2ae0a162580ceaaf461f73dbab6a204786138`;
+truth SHA-256
+`c5c0732ee3f8eece23b424d3dc7c0d87c292dfa64514031670d5569fbc1b8d78`.
+
+Both batches pass 112 pair checks, 112 prefix witnesses, role/family counts and
+max one-column nuisance balanced accuracy 0.5.
+
+Independent generation-seal verification reads external custody without
+emitting seed/salt/master and confirms commitment matches, visible/truth and
+manifest hashes, internal generation hashes/quality, deterministic 448/448
+regeneration and distinct A/B bytes with zero errors.
+
+Raw locked data and secrets remain outside Git under evaluator custody. Seed,
+salt and derived PRNG master remain unrevealed. Controller execution has not
+started.
+
+State remains **S70 / RUNNING**. Exact next: commit/push D165 generation seals,
+then execute only frozen condition A Code9/Fly1 exactly once on A and B and seal
+raw output hashes before secret reveal.

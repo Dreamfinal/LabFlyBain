@@ -1,0 +1,34 @@
+{
+  "batches": {
+    "LAB002-D120-LOCKED-A": {
+      "commitment_match": true,
+      "contestant_manifest_sha256": "6da842ada39816e2e63c2e2b79d6c7aa373068fd94ae082bd7b1264b8a9e9e66",
+      "evaluator_manifest_sha256": "6cdcdaa9ca46baa7b3be9f27c3760692afa5ca2716110509a36aa517dda37450",
+      "quality_max_balanced_accuracy": 0.5,
+      "quality_pair_checks": 112,
+      "truth_bytes": 904936,
+      "truth_sha256": "c4c62df9c997134e6859a868dbae120daa66b523cf0dc1a1c629cc92e7991658",
+      "visible_bytes": 24369794,
+      "visible_sha256": "3902d93ed8102344ef8d97f6d17d3bb76fbbdd2a34abbd08e48d8983725887d9"
+    },
+    "LAB002-D120-LOCKED-B": {
+      "commitment_match": true,
+      "contestant_manifest_sha256": "998286d2cfd88631421864db3346af583ac8864a1ebcd9039c78416f69c86caf",
+      "evaluator_manifest_sha256": "6205c9fe47cf0e85a542e2bd67f453591d95724c857aab6d96442b5c74972274",
+      "quality_max_balanced_accuracy": 0.5,
+      "quality_pair_checks": 112,
+      "truth_bytes": 905033,
+      "truth_sha256": "c5c0732ee3f8eece23b424d3dc7c0d87c292dfa64514031670d5569fbc1b8d78",
+      "visible_bytes": 24372129,
+      "visible_sha256": "63e04289e4a03c292ffd818ebcb2ae0a162580ceaaf461f73dbab6a204786138"
+    }
+  },
+  "controller_execution_started": false,
+  "decision_id": "D-165",
+  "errors": [],
+  "prng_master_emitted": false,
+  "schema_version": 1,
+  "secret_bytes_emitted": false,
+  "secrets_read_only_for_commitment_check": true,
+  "verdict": "PASS"
+}

@@ -106,19 +106,18 @@ activity than an expensive LLM/editor can inspect continuously.
 
 D-107 establishes the desired PRODUCT: a cheap Code/Fly attention/navigation
 controller for real social browsing, with LLM reasoning only after ROUTE.
-**Current first experiment: D-164 S70 / RUNNING — real commitments FROZEN; locked generation pending push.**
-D164 creates the two real evaluator-only seed/salt pairs outside Git/shared
-workspace and publishes only their domain-separated commitments. Secret bytes
-and derived PRNG masters remain unrevealed.
+**Current first experiment: D-165 S70 / RUNNING — locked A/B GENERATED + SEALED; execution pending.**
+After D164 was pushed, the two precommitted locked batches were generated exactly
+once from evaluator-only secrets. A/B each contain 448 episodes / 114,688 rows,
+112 target-decoy pair checks and max nuisance balanced accuracy 0.5.
 
-Public commitments are frozen for LAB002-D120-LOCKED-A/B, and a pinned S70 plan
-locks implementation commit `8749d51`, frozen Protocol/S20/Code/Fly/S60 result
-hashes, CPython 3.14.4, exactly two 448-episode batches, no retry/replacement,
-condition A Code9/Fly1 only, B=NOT_MATCHED, raw-action retention and seal-before-
-reveal rules. Commitment recomputation from external custody matches A/B exactly.
+Public visible/truth/manifest hashes are sealed for both batches and independent
+verification returns `errors=[]`, including commitment matches, deterministic
+448/448 regeneration, role/pair/prefix counts and distinct A/B byte hashes.
+Raw locked data and secrets remain outside Git; seed/salt/master are unrevealed.
 
-No locked batch, tape or controller output has been generated. Exact next is
-commit/push D164; only after remote publication may A/B generation occur once.
+Controller execution has not started. Exact next is commit/push D165; only after
+remote publication may frozen Code9/Fly1 execute once on A and once on B.
 
 North Star:
 
