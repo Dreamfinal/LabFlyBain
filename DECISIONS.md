@@ -3373,3 +3373,41 @@ Evidence:
 - `experiments/LAB-002-social-news-radar/S70_REVIEW_D167.md`
 - `experiments/LAB-002-social-news-radar/manifests/d167-independent-d166-failure-review/checkpoint.json`
 - `journal/2026-10-15-d167-independent-d166-failure-review.md`.
+
+
+## D-168 — Owner authorizes LAB-002 versioned recovery V2 (2026-10-15)
+
+The owner explicitly authorizes a versioned Protocol V2 recovery with a
+10-minute child process-CPU validity ceiling while preserving V1/D166/D167 in
+full and requiring new rules before the next locked run.
+
+**Decision:** authorize a minimal V2 amendment only.
+
+V2 changes:
+- child process-CPU validity hard ceiling becomes **600.0 seconds/episode**.
+
+V2 preserves:
+- frozen condition A Code9/Fly1;
+- B=NOT_MATCHED;
+- 64 MiB RSS hard ceiling;
+- causal input/AppContainer/one-core rules;
+- measurement and CPU-qualification semantics;
+- inference/continuation gates;
+- one-pass/no-manual-rerun discipline;
+- no retuning/reselection/rematching/hybrid.
+
+Historical V1 remains immutable: D166 remains INVALID under its 0.100000 s
+ceiling and D164 authority remains consumed.
+
+V2 must use fresh independent commitments and fresh locked batches. V1 A/B and
+V1 secrets are not reused or revealed.
+
+D168 creates no V2 protocol freeze, source, secret, commitment, locked batch or
+run.
+
+Exact next: freeze and independently review
+`LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2` before any new locked execution.
+
+Evidence:
+- `experiments/LAB-002-social-news-radar/manifests/d168-owner-authorize-v2-recovery/checkpoint.json`
+- `journal/2026-10-15-d168-owner-authorize-v2-recovery.md`.

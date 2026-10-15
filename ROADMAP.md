@@ -106,22 +106,21 @@ activity than an expensive LLM/editor can inspect continuously.
 
 D-107 establishes the desired PRODUCT: a cheap Code/Fly attention/navigation
 controller for real social browsing, with LLM reasoning only after ROUTE.
-**Current first experiment: D-167 S70 / RUNNING — D166 INVALID classification ACCEPTED; OWNER DECISION REQUIRED.**
-D167 independently reviewed exact committed D166 checkpoint `d9345cd` without
-rerunning locked controllers. It accepts the preserved Code9 observation
-`0.109375s > 0.100000s` as the recorded process failure and independently
-verifies that D164/Protocol V1/source rules require **INVALID + no same-plan
-retry** for that observation.
+**Current first experiment: D-168 S70 / RUNNING — V2 RECOVERY AUTHORIZED; PROTOCOL FREEZE PENDING.**
+The owner explicitly authorized a versioned Protocol V2 recovery while preserving
+V1/D166/D167 unchanged. Historical V1 remains authoritative for the failed run:
+Code9 `0.109375s > 0.100000s` is still INVALID and D164 remains consumed.
 
-Review confirms one-pass-only/manual-rerun-prohibited authority, 100 ms frozen
-ceiling, fail-closed source checks, preserved D165 generation seals, no
-D165->D166 scientific diff, no committed accepted A/B run seal/output or reveal
-artifact, and no S80 analysis. Review verdict: PASS, errors=[].
+V2 is authorized as a minimal amendment: child process-CPU validity ceiling
+**600.0 s/episode**, RSS remains 64 MiB, frozen condition A Code9/Fly1 and
+B=NOT_MATCHED remain unchanged, no retuning/reselection/rematching/hybrid,
+measurement/qualification/inference rules remain unchanged, and V2 retains
+one-pass/no-manual-rerun discipline.
 
-D164 execution authority is consumed. State remains S70 invalid/incomplete and
-S80 stays closed. Exact next is an owner choice: terminate/archive this INVALID
-run, or explicitly authorize a new versioned recovery design/authority that
-must be reviewed before any further locked execution.
+V2 must use fresh independent commitments and fresh locked batches; V1 A/B and
+V1 secrets are not reused or revealed. No V2 secret/commitment/batch/run exists
+yet. Exact next is freeze and independently review Protocol V2 before any new
+locked execution.
 
 North Star:
 
@@ -482,7 +481,7 @@ is ready.
 Run the frozen locked chronological social replay/collection evaluation exactly
 under the frozen protocol.
 
-**LAB-002 status: ACTIVE / INVALID-INCOMPLETE — D167 independently accepted D166 INVALID classification; owner termination vs versioned-recovery decision required, S80 closed.**
+**LAB-002 status: ACTIVE / V2-RECOVERY-DESIGN — D168 owner-authorized minimal Protocol V2 recovery; V1 invalid history preserved, V2 freeze/review required before any new locked run.**
 
 ### S80 — ANALYZING
 Calculate the predeclared Story Recall, LLM Workload/Token Reduction,

@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1
 state_id: S70
 state: RUNNING
-status: d167_s70_invalid_classification_accepted_owner_decision_required
+status: d168_v2_recovery_authorized_protocol_freeze_pending
 last_updated: 2026-10-15
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,9 +13,27 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-**LAB-002 S70 / RUNNING / Protocol V1 FROZEN. D167 independently ACCEPTED D166's INVALID classification without rerunning locked controllers. Frozen plan/source/protocol checks confirm the preserved Code9 CPU observation `0.109375s > 0.100000s` requires INVALID disposition and consumes D164 one-pass authority. D165 generation seals remain preserved; no accepted A/B run output, secret reveal or S80 analysis exists. Owner decision is required: terminate/archive this INVALID run or authorize a new versioned recovery authority. A5 remains S99 archived.**
+**LAB-002 S70 / RUNNING / Protocol V1 FROZEN. D168 records the owner's explicit authorization for a versioned Protocol V2 recovery: preserve V1/D166/D167 unchanged, raise the V2 child process-CPU validity ceiling to 600 seconds/episode, keep Code9/Fly1 and all other frozen scientific rules unchanged, and freeze/review V2 before any new locked run. V1 remains the active frozen historical protocol until V2 is formally frozen. No V2 secret/commitment/batch/run exists yet. A5 remains S99 archived.**
 
-## Active D167 — D166 INVALID classification independently accepted; owner decision required (2026-10-15)
+## Active D168 — Owner authorizes Protocol V2 recovery; V2 freeze pending (2026-10-15)
+
+The owner explicitly authorized `versioned recovery V2` with a **10-minute (600 s) child process-CPU hard validity ceiling per episode**, while requiring V1/D166 to remain fully preserved and new rules to be frozen before the next locked run.
+
+**Historical V1 remains immutable:** D166 remains INVALID at `0.109375s > 0.100000s`; D164 one-pass authority remains consumed; no same-plan retry is permitted and D167's review remains authoritative.
+
+**Authorized V2 scope:** change only the CPU validity ceiling to `600.0s`; retain frozen condition A Code9/Fly1, B=NOT_MATCHED, no retuning/reselection/rematching/hybrid, 64 MiB RSS ceiling, causal input/isolation/one-core rules, CPU measurement and qualification semantics, statistical inference/continuation gates, and one-pass/no-manual-rerun discipline.
+
+V2 must use **fresh independent commitments and fresh locked batches**. V1 locked A/B and V1 secrets are not reused or revealed. The per-tick watchdog remains a safety/hang detector and is not a scientific latency budget.
+
+**Boundary:** D168 is authorization-only. V2 protocol frozen=false; V2 source=false; V2 secrets/commitments/batches/run=false; S80 closed.
+
+**Exact next:** freeze `LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2` as a minimal versioned amendment and independently review that freeze before any V2 locked secret/batch/run.
+
+D168 evidence:
+- `experiments/LAB-002-social-news-radar/manifests/d168-owner-authorize-v2-recovery/checkpoint.json`
+- `journal/2026-10-15-d168-owner-authorize-v2-recovery.md`
+
+## Historical D167 — D166 INVALID classification independently accepted; fulfilled by D168 recovery decision
 
 D167 reviewed exact committed D166 checkpoint `d9345cd` without rerunning any locked controller. The numeric `0.109375s` failure is treated as a preserved process observation; D167 independently verifies the rules that govern that observation rather than attempting to reproduce it.
 
@@ -25,7 +43,7 @@ D165 generation A/B seals remain pinned and unchanged. D165->D166 has no `src/sc
 
 **Disposition:** accept D166 as **INVALID / incomplete S70**. D164 execution authority is consumed. Same-plan retry is not authorized; batch B may not start under D164; the 100 ms ceiling may not be weakened; Code/Fly may not be retuned/replaced; secrets remain unrevealed; S80 remains closed.
 
-**Exact next:** owner chooses either (1) terminate/archive the current S70 run as INVALID, or (2) explicitly authorize a new versioned recovery design/authority, which must be reviewed before any further locked execution and cannot silently reuse D164.
+**Historical exact next, fulfilled by D168:** owner chose a new versioned V2 recovery. V2 rules must now be frozen and independently reviewed before any new locked execution.
 
 D167 evidence:
 - `experiments/LAB-002-social-news-radar/S70_REVIEW_D167.md`

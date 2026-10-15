@@ -1751,3 +1751,40 @@ Exact next is an owner decision:
    reviewed before any further locked execution and cannot silently reuse D164.
 
 Source: D167 report, journal and manifest evidence.
+
+
+### D-168 Owner-Authorized LAB-002 Protocol V2 Recovery (2026-10-15)
+
+After D167 independently accepted the historical V1/D166 INVALID
+classification, the owner explicitly authorized a versioned recovery V2 with a
+10-minute hard CPU ceiling while requiring V1/D166/D167 to remain fully
+preserved and new rules to be frozen before the next locked run.
+
+Historical Protocol V1 remains immutable and authoritative for its run:
+Code9 0.109375 s > 0.100000 s remains INVALID, D164 one-pass authority remains
+consumed, and no same-plan retry is permitted.
+
+Authorized V2 minimal amendment:
+- target protocol ID: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2;
+- child process-CPU validity hard ceiling: 600.0 s/episode;
+- peak RSS hard ceiling remains 64 MiB;
+- frozen condition A remains Code9/Fly1;
+- condition B remains NOT_MATCHED;
+- no Code/Fly retuning, reselection, rematching or hybrid;
+- causal input/isolation/one-core rules unchanged;
+- CPU measurement/qualification/reporting rules unchanged;
+- inference/continuation gates unchanged;
+- one-pass/no-manual-rerun discipline unchanged;
+- per-tick watchdog remains a safety/hang detector, not a scientific latency
+  budget.
+
+V2 must use fresh independent commitments and fresh locked A/B batches. V1
+locked A/B and V1 secrets are not reused or revealed.
+
+D168 is authorization-only: no V2 freeze, source, secret, commitment, locked
+data or controller run is created.
+
+Exact next: formally freeze and independently review Protocol V2 before any V2
+locked secret/batch/run.
+
+Source: D168 owner checkpoint and journal.

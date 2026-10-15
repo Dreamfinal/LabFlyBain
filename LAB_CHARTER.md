@@ -19,23 +19,22 @@ result is valid.
 
 ## Active scope after D-093
 
-**Current D-167 amendment (2026-10-15):** LAB-002 remains at
-**S70 / RUNNING**, invalid/incomplete, after independent review accepted D166's
-hard-CPU-ceiling INVALID classification.
+**Current D-168 amendment (2026-10-15):** LAB-002 remains at
+**S70 / RUNNING**, with a versioned Protocol V2 recovery now owner-authorized
+and the historical V1 invalid run preserved unchanged.
 
-D167 does not rerun locked controllers. It independently verifies the frozen
-D164 one-pass/no-rerun rules, 100 ms hard ceiling, Protocol V1 INVALID
-disposition, executable fail-closed CPU checks, preserved D165 generation
-seals and absence of committed accepted A/B run seals or reveal artifacts.
-Review verdict is PASS with zero errors.
+V2 may change only the validity CPU hard ceiling to **600.0 seconds per child
+episode**. Frozen Code9/Fly1, B=NOT_MATCHED, 64 MiB RSS limit, causal input and
+AppContainer isolation, one-core execution, measurement/CPU-qualification rules,
+inference gates and one-pass/no-manual-rerun discipline remain unchanged.
 
-D164 execution authority is consumed. Batch B may not start under D164, the
-ceiling may not be weakened, contestants may not be retuned/replaced, secrets
-remain unrevealed and S80 remains closed.
+V1 D166/D167 remains authoritative historical evidence; D164 cannot be reused.
+V2 must use fresh independent commitments and fresh locked A/B batches; V1
+locked batches/secrets are not reused or revealed. No V2 secret or locked data
+exists yet.
 
-Owner decision is now required: terminate/archive the current run as INVALID,
-or explicitly authorize a new versioned recovery design/authority for review
-before any further locked execution.
+A formal V2 freeze and independent review are required before any V2 locked run.
+S80 remains closed.
 
 The sole active canonical experiment is **LAB-002 — Social News Radar**
 at **S70 — RUNNING**. Protocol V1 remains frozen; no scientific
