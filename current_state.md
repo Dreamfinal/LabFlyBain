@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1
 state_id: S70
 state: RUNNING
-status: d168_v2_recovery_authorized_protocol_freeze_pending
+status: d169_v2_protocol_frozen_pending_independent_review
 last_updated: 2026-10-15
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,9 +13,29 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-**LAB-002 S70 / RUNNING / Protocol V1 FROZEN. D168 records the owner's explicit authorization for a versioned Protocol V2 recovery: preserve V1/D166/D167 unchanged, raise the V2 child process-CPU validity ceiling to 600 seconds/episode, keep Code9/Fly1 and all other frozen scientific rules unchanged, and freeze/review V2 before any new locked run. V1 remains the active frozen historical protocol until V2 is formally frozen. No V2 secret/commitment/batch/run exists yet. A5 remains S99 archived.**
+**LAB-002 S70 / RUNNING / historical Protocol V1 preserved. D169 freezes a candidate `LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2` recovery rule set before any new locked custody: 600 s child process-CPU validity ceiling, fresh V2 commitments/batches, and otherwise unchanged frozen Code9/Fly1/scientific rules. V2 is not active until fresh independent D170 review accepts the freeze. No V2 source/secret/commitment/batch/run exists yet. A5 remains S99 archived.**
 
-## Active D168 — Owner authorizes Protocol V2 recovery; V2 freeze pending (2026-10-15)
+## Active D169 — Protocol V2 recovery rules frozen; independent review pending (2026-10-15)
+
+D169 converts D168 authority into a machine-readable and human-readable V2 freeze candidate. The **only scientific validity change** is the child process-CPU hard ceiling: `0.100s` in historical V1 -> `600.0s` in V2. This is a safety validity ceiling, not a performance target.
+
+Unchanged: Code9/Fly1 condition A, B=NOT_MATCHED, frozen policy source/tuples, no retuning/reselection/rematching/hybrid, generator equations/draw addressing/schema, causal release/private state/8-token quota, fresh one-core AppContainer isolation, 64 MiB RSS hard ceiling, CPU/wall/RSS measurement, timer qualification, inference/continuation gates, hard-breach=>INVALID and one-pass/no-manual-rerun discipline.
+
+The 10 s per-tick watchdog remains a fail-closed hang/safety watchdog and is explicitly **not** a scientific latency budget.
+
+V2 requires fresh identities `LAB002-V2-LOCKED-A/B`, fresh independent evaluator-only secrets, V2-specific commitment/PRNG domains, commitments before generation, fresh A/B batches, no replacement/top-up/outcome selection, exact Code9/Fly1 one-pass execution, run/analysis-input sealing before reveal. Historical V1 A/B/secrets are not reused or revealed.
+
+**Boundary:** V2 protocol candidate frozen=true; V2 active=false pending D170; V2 source=false; secrets/commitments/batches/run=false; S80 closed.
+
+**Exact next:** fresh independent D170 review of D169. Only after acceptance may V2 source/isolation adapter implementation begin; no V2 locked custody before that review.
+
+D169 evidence:
+- `experiments/LAB-002-social-news-radar/S70_RECOVERY_PROTOCOL_V2_D169.md`
+- `experiments/LAB-002-social-news-radar/manifests/d169-protocol-v2-freeze/protocol-v2.json`
+- `experiments/LAB-002-social-news-radar/manifests/d169-protocol-v2-freeze/checkpoint.json`
+- `journal/2026-10-15-d169-protocol-v2-freeze.md`
+
+## Historical D168 — Owner authorized Protocol V2 recovery; fulfilled by D169 freeze candidate
 
 The owner explicitly authorized `versioned recovery V2` with a **10-minute (600 s) child process-CPU hard validity ceiling per episode**, while requiring V1/D166 to remain fully preserved and new rules to be frozen before the next locked run.
 
@@ -27,7 +47,7 @@ V2 must use **fresh independent commitments and fresh locked batches**. V1 locke
 
 **Boundary:** D168 is authorization-only. V2 protocol frozen=false; V2 source=false; V2 secrets/commitments/batches/run=false; S80 closed.
 
-**Exact next:** freeze `LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2` as a minimal versioned amendment and independently review that freeze before any V2 locked secret/batch/run.
+**Historical exact next, fulfilled by D169 freeze candidate:** Protocol V2 recovery rules are frozen for review. Independent D170 acceptance is required before implementation or locked custody.
 
 D168 evidence:
 - `experiments/LAB-002-social-news-radar/manifests/d168-owner-authorize-v2-recovery/checkpoint.json`

@@ -1788,3 +1788,48 @@ Exact next: formally freeze and independently review Protocol V2 before any V2
 locked secret/batch/run.
 
 Source: D168 owner checkpoint and journal.
+
+
+### D-169 LAB-002 Protocol V2 Recovery Freeze Candidate (2026-10-15)
+
+D-169 freezes `LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2` as a minimal recovery
+amendment before any V2 secret, commitment, locked batch or controller run.
+
+Historical V1 remains immutable: D166 stays INVALID under its 0.100000 s CPU
+ceiling and D164 authority remains consumed.
+
+The sole scientific validity change in V2 is:
+- child process-CPU hard ceiling = **600.0 s/episode**.
+
+This is a safety validity ceiling, not a performance target.
+
+Unchanged from V1:
+- condition A Code9/Fly1; B=NOT_MATCHED;
+- frozen policy source/tuples; no retuning/reselection/rematching/hybrid;
+- generator equations/draw addressing/schema/serialization;
+- causal input/private state/eight-token quota;
+- fresh one-core AppContainer process per policy/episode;
+- peak RSS hard ceiling = 64 MiB;
+- CPU/wall/RSS measurement and timer qualification;
+- inference/continuation gates;
+- hard resource breach => INVALID;
+- one-pass-only/manual-rerun-prohibited discipline.
+
+The existing 10 s per-tick watchdog remains a fail-closed hang/safety watchdog
+and is not a scientific latency budget.
+
+V2 locked custody is fresh and independent:
+- batch IDs LAB002-V2-LOCKED-A/B;
+- new independent evaluator-only secrets;
+- V2-specific commitment and PRNG-master domains;
+- commitments before generation;
+- fresh A/B generation with no replacement/top-up/outcome selection;
+- exact one-pass Code9/Fly1 execution;
+- run-output and analysis-input seals before reveal.
+
+V1 A/B and V1 secrets are not reused or revealed.
+
+D169 is a freeze candidate pending fresh independent D170 review. No V2 source,
+secret, commitment, batch or run exists at D169.
+
+Source: D169 report/spec/checkpoint/journal.

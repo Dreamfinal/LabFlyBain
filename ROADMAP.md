@@ -106,21 +106,21 @@ activity than an expensive LLM/editor can inspect continuously.
 
 D-107 establishes the desired PRODUCT: a cheap Code/Fly attention/navigation
 controller for real social browsing, with LLM reasoning only after ROUTE.
-**Current first experiment: D-168 S70 / RUNNING — V2 RECOVERY AUTHORIZED; PROTOCOL FREEZE PENDING.**
-The owner explicitly authorized a versioned Protocol V2 recovery while preserving
-V1/D166/D167 unchanged. Historical V1 remains authoritative for the failed run:
-Code9 `0.109375s > 0.100000s` is still INVALID and D164 remains consumed.
+**Current first experiment: D-169 S70 / RUNNING — Protocol V2 recovery rules FROZEN; independent review pending.**
+D169 freezes `LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2` as a minimal amendment
+before any V2 secret or locked data exists. Historical V1/D166/D167 remains
+immutable and D164 stays consumed.
 
-V2 is authorized as a minimal amendment: child process-CPU validity ceiling
-**600.0 s/episode**, RSS remains 64 MiB, frozen condition A Code9/Fly1 and
-B=NOT_MATCHED remain unchanged, no retuning/reselection/rematching/hybrid,
-measurement/qualification/inference rules remain unchanged, and V2 retains
-one-pass/no-manual-rerun discipline.
+The sole scientific validity change is child process-CPU hard ceiling
+**600.0 s/episode**. Frozen Code9/Fly1, B=NOT_MATCHED, 64 MiB RSS ceiling,
+generator/schema/causal/isolation/quota rules, measurement/timer qualification,
+inference/continuation gates and one-pass/no-manual-rerun discipline remain
+unchanged. The 10 s per-tick watchdog remains a safety/hang detector only.
 
-V2 must use fresh independent commitments and fresh locked batches; V1 A/B and
-V1 secrets are not reused or revealed. No V2 secret/commitment/batch/run exists
-yet. Exact next is freeze and independently review Protocol V2 before any new
-locked execution.
+V2 requires fresh identities `LAB002-V2-LOCKED-A/B`, fresh independent secrets,
+V2-specific commitment/PRNG domains and fresh locked batches; V1 A/B/secrets
+are not reused or revealed. D169 creates no V2 implementation/secret/batch/run.
+Exact next is independent D170 freeze review before implementation or custody.
 
 North Star:
 
@@ -481,7 +481,7 @@ is ready.
 Run the frozen locked chronological social replay/collection evaluation exactly
 under the frozen protocol.
 
-**LAB-002 status: ACTIVE / V2-RECOVERY-DESIGN — D168 owner-authorized minimal Protocol V2 recovery; V1 invalid history preserved, V2 freeze/review required before any new locked run.**
+**LAB-002 status: ACTIVE / V2-FREEZE-REVIEW — D169 minimal Protocol V2 recovery rules frozen; independent D170 review required before implementation or new locked custody.**
 
 ### S80 — ANALYZING
 Calculate the predeclared Story Recall, LLM Workload/Token Reduction,

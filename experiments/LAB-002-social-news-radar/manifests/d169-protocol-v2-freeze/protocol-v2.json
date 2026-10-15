@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-169",
+  "date": "2026-10-15",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "state": "S70 / RUNNING",
+  "protocol_id": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2",
+  "protocol_status": "FROZEN_RECOVERY_RULES",
+  "owner_authority_commit": "42a43b8",
+  "historical_v1": {
+    "protocol_id": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1",
+    "status": "PRESERVED_IMMUTABLE",
+    "d166_failure_commit": "d9345cd",
+    "d167_review_commit": "25b04f3",
+    "observed_code9_cpu_seconds": 0.109375,
+    "cpu_hard_ceiling_seconds": 0.1,
+    "disposition": "INVALID",
+    "d164_authority_consumed": true,
+    "v1_locked_batches_reused": false,
+    "v1_secrets_reused": false,
+    "v1_secrets_revealed": false
+  },
+  "v2_change_set": {
+    "changed_fields": [
+      "protocol_id",
+      "child_process_cpu_hard_ceiling_seconds",
+      "locked_batch_ids",
+      "locked_commitment_domain",
+      "locked_prng_master_domain",
+      "fresh_locked_secret_and_batch_material"
+    ],
+    "child_process_cpu_hard_ceiling_seconds": 600,
+    "child_process_cpu_hard_ceiling_label": "10 minutes process CPU per policy/configuration/episode",
+    "purpose": "safety validity ceiling, not performance target"
+  },
+  "frozen_unchanged_science": {
+    "condition_A": {
+      "code_index": 9,
+      "fly_index": 1
+    },
+    "condition_B": "NOT_MATCHED",
+    "code_policy_source_and_tuple": "immutable from D150/D155 DEV freeze",
+    "fly_policy_source_and_tuple": "immutable from D155 DEV freeze",
+    "no_retuning": true,
+    "no_reselection": true,
+    "no_rematching": true,
+    "no_hybrid": true,
+    "generator_equations_and_draw_addressing": "unchanged from V1/D120 frozen generator",
+    "observation_schema_and_serialization": "unchanged",
+    "causal_release_and_private_state": "unchanged",
+    "quota_tokens_per_policy_episode": 8,
+    "fresh_one_core_child_per_policy_episode": true,
+    "appcontainer_isolation": true,
+    "child_peak_rss_hard_ceiling_bytes": 67108864,
+    "child_peak_rss_hard_ceiling_label": "64 MiB",
+    "cpu_measurement": "GetProcessTimes launch-through-exit",
+    "encoder_cpu_measurement": "process_time_ns",
+    "end_to_end_cpu": "encoder CPU + child process CPU",
+    "wall_measurement": "monotonic/perf_counter according to S60 contract",
+    "cpu_comparison_qualification": "unqualified when positive-step GCD >=1ms or fewer than 20 positive steps",
+    "cpu_unqualified_disposition": "No comparative CPU advantage claim; not itself a validity failure",
+    "tick_watchdog_seconds": 10,
+    "tick_watchdog_role": "fail-closed hang/safety watchdog; not a scientific latency budget",
+    "statistical_inference_and_continuation_gates": "unchanged from V1 Protocol section 5",
+    "hard_ceiling_breach_disposition": "INVALID",
+    "one_pass_only": true,
+    "manual_rerun_prohibited": true
+  },
+  "v2_locked_custody": {
+    "batch_ids": [
+      "LAB002-V2-LOCKED-A",
+      "LAB002-V2-LOCKED-B"
+    ],
+    "each_batch": {
+      "episodes": 448,
+      "positive_pairs_per_family": 16,
+      "targets": 112
+    },
+    "seed_master_min_bytes": 32,
+    "salt_bytes": 32,
+    "secrets_independent_between_batches": true,
+    "commitment_domain_utf8_nul": "LabFlyBain/LAB-002/V2/locked-seed-commit/v1\\0",
+    "commitment_formula": "SHA256(domain || UTF8(batch_id) || NUL || salt32 || seed>=32)",
+    "prng_master_domain_utf8_nul": "LabFlyBain/LAB-002/V2/prng-master/v1\\0",
+    "prng_master_formula": "little-endian uint64(first 8 bytes SHA256(domain || UTF8(batch_id) || NUL || salt || seed))",
+    "secrets_evaluator_only_outside_git_shared_workspace": true,
+    "commitments_before_generation": true,
+    "fresh_v2_batches_required": true,
+    "v1_batches_or_secrets_reused": false,
+    "no_replacement_topup_exclusion_or_outcome_selection": true,
+    "reveal_only_after_v2_tape_output_analysis_hashes_sealed": true
+  },
+  "v2_execution_and_sealing": {
+    "pair": {
+      "condition": "A",
+      "code_index": 9,
+      "fly_index": 1
+    },
+    "condition_B": "NOT_MATCHED",
+    "execute_exactly_once_per_batch": true,
+    "batch_order": [
+      "LAB002-V2-LOCKED-A",
+      "LAB002-V2-LOCKED-B"
+    ],
+    "lane_rule": "code_lane = presentation_ordinal % 2; fly_lane = 1 - code_lane",
+    "raw_action_trace_retained": true,
+    "evaluator_truth_not_granted_to_controllers": true,
+    "input_consumed_hash_parity_required": true,
+    "appcontainer_identity_required": true,
+    "one_core_required": true,
+    "cpu_hard_ceiling_seconds": 600,
+    "rss_hard_ceiling_bytes": 67108864,
+    "generation_seals_before_execution": true,
+    "run_output_hashes_before_reveal": true,
+    "analysis_input_manifest_hash_before_reveal": true,
+    "no_s80_inference_in_s70": true
+  },
+  "pinned_historical_artifacts": [
+    {
+      "path": "experiments/LAB-002-social-news-radar/S10_SYNTHETIC_ATTENTION_PROTOCOL_V0_D124.md",
+      "bytes": 19051,
+      "sha256": "2eae421435f828a31cef03dc44054ef9954ef33f38f740bbfbe80e1956b61af6"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/synthetic-generator-spec-d120.md",
+      "bytes": 18348,
+      "sha256": "6783650feb80872fc321d78370d98d848802e090e5d3b4de235de45d019cc2fd"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/synthetic-attention-plan-d124.json",
+      "bytes": 16886,
+      "sha256": "11171fcf9fa1fb846d18938f511259bfeb8ba05e6e42af0d268150ff84efcd78"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/manifests/d150-s40-code-baseline/code32-dev-result.json",
+      "bytes": 1189662,
+      "sha256": "5cfd2d4d0f52e122c9351684f9f634d43ee7359d0f3337214b6e46657f270bb3"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/manifests/d155-s50-fly-baseline/fly32-dev-result.json",
+      "bytes": 1199892,
+      "sha256": "96870c12cbcadcc816cfdb47f59428e6417a0e9b9a87b108b01da06a3e46c9b5"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/manifests/d160-s60-dev-readiness/shared-dev-readiness.json",
+      "bytes": 1113401,
+      "sha256": "70fdcd1d848a5e04e15d52e6753af8265811aab4765ca67622d966d1febecbab"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/manifests/d166-s70-locked-execution-invalid/failure.json",
+      "bytes": 1619,
+      "sha256": "7e6224d5d2531ecb970584be3ffc0b7b426deb1fb7ad6505fce533c3fb3a9c6f"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/manifests/d167-independent-d166-failure-review/independent-failure-review.json",
+      "bytes": 1273,
+      "sha256": "4d79c1c3e2cddaf4f6f2bc4c944354c845a185a4f100262aa00290507585f230"
+    }
+  ],
+  "forbidden": [
+    "Reuse V1 D164 execution authority",
+    "Reuse V1 locked A/B batches or V1 seed/salt secrets",
+    "Reveal V1 secrets as part of V2",
+    "Retune/reselect/rematch Code/Fly",
+    "Change inference or continuation gates",
+    "Treat 600s as a performance target or claim speed advantage from an unqualified timer",
+    "Generate V2 secrets or locked batches before V2 freeze is independently accepted",
+    "Open S80 before V2 locked outputs and analysis-input hashes are sealed"
+  ],
+  "freeze_boundary": {
+    "v2_protocol_frozen": true,
+    "v2_source_implemented": false,
+    "v2_secrets_generated": false,
+    "v2_commitments_published": false,
+    "v2_locked_batches_generated": false,
+    "v2_locked_execution_started": false,
+    "s80_open": false
+  },
+  "next_action": "Perform an independent D170 review of this V2 freeze. Only after acceptance may a versioned V2 isolation/execution adapter be implemented and conformance-tested; no V2 locked secret/batch/run before that review."
+}

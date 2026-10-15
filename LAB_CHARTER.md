@@ -19,22 +19,21 @@ result is valid.
 
 ## Active scope after D-093
 
-**Current D-168 amendment (2026-10-15):** LAB-002 remains at
-**S70 / RUNNING**, with a versioned Protocol V2 recovery now owner-authorized
-and the historical V1 invalid run preserved unchanged.
+**Current D-169 amendment (2026-10-15):** LAB-002 remains at
+**S70 / RUNNING** with a frozen Protocol V2 recovery candidate pending fresh
+independent review.
 
-V2 may change only the validity CPU hard ceiling to **600.0 seconds per child
-episode**. Frozen Code9/Fly1, B=NOT_MATCHED, 64 MiB RSS limit, causal input and
-AppContainer isolation, one-core execution, measurement/CPU-qualification rules,
-inference gates and one-pass/no-manual-rerun discipline remain unchanged.
+V2 changes only the child process-CPU validity hard ceiling to **600.0 seconds
+per episode** and introduces fresh V2 locked identities/domains/custody. Frozen
+Code9/Fly1, B=NOT_MATCHED, RSS 64 MiB, generator/schema/causal/isolation/quota
+rules, measurement/qualification semantics, inference gates and one-pass/no-
+manual-rerun discipline remain unchanged.
 
-V1 D166/D167 remains authoritative historical evidence; D164 cannot be reused.
-V2 must use fresh independent commitments and fresh locked A/B batches; V1
-locked batches/secrets are not reused or revealed. No V2 secret or locked data
-exists yet.
+Historical V1/D166/D167 remains immutable. V1 batches/secrets are not reused or
+revealed. No V2 implementation, secret, commitment, batch or run exists yet.
 
-A formal V2 freeze and independent review are required before any V2 locked run.
-S80 remains closed.
+D170 independent review must accept the V2 freeze before implementation or new
+locked custody. S80 remains closed.
 
 The sole active canonical experiment is **LAB-002 — Social News Radar**
 at **S70 — RUNNING**. Protocol V1 remains frozen; no scientific

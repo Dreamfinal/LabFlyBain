@@ -3411,3 +3411,32 @@ Exact next: freeze and independently review
 Evidence:
 - `experiments/LAB-002-social-news-radar/manifests/d168-owner-authorize-v2-recovery/checkpoint.json`
 - `journal/2026-10-15-d168-owner-authorize-v2-recovery.md`.
+
+
+## D-169 — Freeze LAB-002 Protocol V2 recovery rules (2026-10-15)
+
+D169 freezes a minimal `LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2` recovery
+candidate before any new locked custody or run.
+
+**Single scientific validity change:** child process-CPU hard ceiling becomes
+**600.0 seconds/episode**.
+
+Preserved: frozen Code9/Fly1, B=NOT_MATCHED, 64 MiB RSS, generator/schema/
+causal/isolation/quota rules, measurement and timer-qualification semantics,
+inference/continuation gates, hard-breach INVALID disposition and one-pass/no-
+manual-rerun discipline.
+
+V2 uses fresh batch IDs, fresh independent evaluator secrets, V2-specific
+commitment/PRNG domains and fresh locked A/B batches. V1 D164/D165 material is
+not reused or revealed; V1 D166/D167 remains immutable historical evidence.
+
+D169 creates no V2 implementation, secret, commitment, batch or run.
+
+**Decision:** freeze V2 rules as a candidate pending fresh independent D170
+review. No V2 implementation or locked custody before D170 accepts the freeze.
+
+Evidence:
+- `experiments/LAB-002-social-news-radar/S70_RECOVERY_PROTOCOL_V2_D169.md`
+- `experiments/LAB-002-social-news-radar/manifests/d169-protocol-v2-freeze/protocol-v2.json`
+- `experiments/LAB-002-social-news-radar/manifests/d169-protocol-v2-freeze/checkpoint.json`
+- `journal/2026-10-15-d169-protocol-v2-freeze.md`.
