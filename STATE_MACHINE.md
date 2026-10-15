@@ -1030,3 +1030,38 @@ is committed and pushed may another official S40 selection attempt begin.
 Fly, locked data and benchmark remain closed.
 
 Source: D148 report, journal and manifest evidence.
+
+
+### D-149 Replacement S40 Code-32 Pre-Run Freeze (2026-10-15)
+
+D-149 freezes a new official one-pass DEVELOPMENT selection plan after D147
+consumed D146 on the hard CPU ceiling and D148 validated a semantics-preserving
+performance correction.
+
+The plan references correction commit
+`2571b31b7410a30cce10964929d7d9b663933f99` and pins current Code source/test/
+runner blobs, inherited S20 source blobs, all five corrected DEVELOPMENT
+artifact hashes, CPython 3.14.4, two-lane Windows AppContainer isolation,
+delimiter-safe S/R00..R15 framing, one-core affinity, and the unchanged
+0.100000 s CPU / 64 MiB RSS hard ceilings.
+
+The official D150 attempt is predeclared as exactly 32 configurations x 448
+DEVELOPMENT episodes = 14,336 fresh children, one pass only, with no manual
+rerun for selection. The frozen Code equations/grid/order, exact DEV objective,
+lower-index tie rule and Code recall/route Pareto rule are unchanged.
+
+D148 prerequisite evidence is S40 12/12, D124 22/22, S20 15/15, S30 6/6,
+32,768-tick exact action/full-state equivalence, 128-child clean-worktree
+resource PASS with max CPU 0.0625 s, and groups-0..15 transport PASS.
+
+The D149 plan passes `verify_plan()` against current Git/source/data pins and
+the new D150 result path was absent before freeze. No Code selection result,
+winner or Pareto frontier is observed in D149.
+
+D143 and D146 remain consumed and must not be rerun. State remains
+**S40 / BASELINES_READY**. Exact next is commit/push D149, then execute exactly
+one D150 official Code-32 DEVELOPMENT sweep. On failure preserve evidence and
+do not rerun D149; on success freeze winner/frontier and stop for independent
+S40 exit review. Fly, locked data and benchmark remain closed.
+
+Source: D149 report, journal, checkpoint and run plan.

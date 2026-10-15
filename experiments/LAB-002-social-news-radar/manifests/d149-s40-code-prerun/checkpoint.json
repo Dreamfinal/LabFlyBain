@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-149",
+  "date": "2026-10-15",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "phase": "S40 / BASELINES_READY",
+  "status": "PRECOMMITTED_ONE_PASS_CODE32_PLAN_READY_FOR_D150",
+  "replaces_failed_run_plans": [
+    "D-143",
+    "D-146"
+  ],
+  "d143_rerun_allowed": false,
+  "d146_rerun_allowed": false,
+  "d148_evidence_commit": "531b42b",
+  "d148_correction_commit": "2571b31b7410a30cce10964929d7d9b663933f99",
+  "run_plan": "experiments/LAB-002-social-news-radar/manifests/d149-s40-code-prerun/run-plan.json",
+  "plan_verified": true,
+  "d150_output_absent_before_freeze": true,
+  "plan": {
+    "configurations": 32,
+    "episodes_per_configuration": 448,
+    "fresh_child_runs": 14336,
+    "one_pass_only": true,
+    "manual_reruns_for_selection_prohibited": true,
+    "output_path": "experiments/LAB-002-social-news-radar/manifests/d150-s40-code-baseline/code32-dev-result.json"
+  },
+  "frozen_rules": {
+    "code_equations_changed": false,
+    "grid_changed": false,
+    "objective_changed": false,
+    "tie_rule_changed": false,
+    "pareto_rule_changed": false,
+    "cpu_hard_ceiling_seconds": 0.1,
+    "rss_hard_ceiling_bytes": 67108864
+  },
+  "pre_run_evidence": {
+    "s40": "12/12 PASS",
+    "d124": "22/22 PASS",
+    "s20": "15/15 PASS",
+    "s30": "6/6 PASS",
+    "exact_equivalence": "32768 ticks PASS",
+    "clean_resource_probe": "128 children PASS; max CPU 0.0625 s; max RSS 11091968 bytes",
+    "delimiter_safe_transport": "groups 0..15 PASS"
+  },
+  "official_dev_selection_started": false,
+  "winner_selected": false,
+  "pareto_frontier_selected": false,
+  "fly_run": false,
+  "locked_data_used": false,
+  "benchmark_run": false,
+  "next_action": "After D149 is committed and pushed, execute exactly one D150 Code-32 DEVELOPMENT sweep to the predeclared D150 output path. On any failure, preserve evidence and do not rerun D149."
+}

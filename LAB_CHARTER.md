@@ -19,21 +19,19 @@ result is valid.
 
 ## Active scope after D-093
 
-**Current D-148 amendment (2026-10-14):** LAB-002 remains at
-**S40 / BASELINES_READY**. D148 validates a semantics-preserving S40 Code child
-performance correction for D147's frozen 100 ms CPU blocker.
+**Current D-149 amendment (2026-10-15):** LAB-002 remains at
+**S40 / BASELINES_READY**. After D148 validated the semantics-preserving CPU
+correction, D149 freezes a new one-pass Code-32 DEVELOPMENT run plan.
 
-The 100 ms ceiling and all Code-32 equations/grid/actions/scoring/objective/tie/
-Pareto rules are unchanged. Exact action/full-state equivalence passes for all
-32 configs across 32,768 ticks. Clean-worktree AppContainer stress covers 128
-fresh children with max CPU 0.0625 s and max RSS 11,091,968 bytes, while D145
-groups-0..15 transport framing still passes. Inherited S40/D124/S20/S30 gates
-all pass.
+The plan pins correction commit `2571b31`, exact source/data/runtime/isolation
+inputs, the immutable 100 ms/64 MiB hard ceilings, all 32 lexicographic tuples,
+the frozen DEV objective/lower-index tie rule and Code Pareto rule. It declares
+exactly 14,336 fresh child runs and forbids manual selection reruns. `verify_plan()`
+passes and the D150 result path was absent before freeze.
 
-No official DEV selection retry occurred and no Code winner/frontier exists.
-D146 remains consumed. A new precommitted D149 one-pass plan referencing
-`2571b31` is required before another official attempt. Fly/locked data/benchmark
-remain closed.
+No Code outcome/winner/frontier has yet been observed. D143/D146 remain consumed.
+Exactly one D150 official DEV attempt is now the next action after D149 is
+committed/pushed. Fly/locked data/benchmark remain closed.
 
 The sole active canonical experiment is **LAB-002 — Social News Radar**
 at **S40 — BASELINES_READY**. Protocol V1 remains frozen; no scientific

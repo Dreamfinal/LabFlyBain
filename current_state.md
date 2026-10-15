@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1
 state_id: S40
 state: BASELINES_READY
-status: d148_s40_cpu_correction_validated_new_plan_required
+status: d149_s40_code_prerun_frozen_ready_for_d150
 last_updated: 2026-10-15
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,9 +13,25 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-**LAB-002 S40 / BASELINES_READY / Protocol V1 FROZEN. D148 validated a semantics-preserving S40 Code child performance correction for D147's 100 ms CPU blocker: exact 32-config state/action equivalence passes and clean-worktree AppContainer stress max CPU is 0.0625 s. No official retry has started; no winner/frontier exists. A new precommitted D149 run plan is required. Fly and locked data remain closed. A5 remains S99 archived.**
+**LAB-002 S40 / BASELINES_READY / Protocol V1 FROZEN. D149 freezes a new one-pass Code-32 DEVELOPMENT selection plan after D148's validated CPU correction. The plan is verified, D150 output is absent, and no new outcome has been observed. Exactly one D150 official sweep is now authorized after D149 is committed/pushed. Fly and locked data remain closed. A5 remains S99 archived.**
 
-## Active D148 — Semantics-preserving Code CPU correction validated; new plan required (2026-10-14)
+## Active D149 — Replacement Code-32 one-pass plan frozen; D150 ready (2026-10-15)
+
+D149 replaces consumed plans D143 and D146 and references D148 correction commit `2571b31b7410a30cce10964929d7d9b663933f99`. It pins the corrected S40 source/test/runner blobs, inherited S20 source blobs, all five corrected DEVELOPMENT artifact hashes, CPython 3.14.4, two AppContainer lanes, delimiter-safe `S`/`R00`..`R15` framing, one-core affinity, and the immutable 100 ms CPU / 64 MiB RSS ceilings.
+
+The official D150 attempt is predeclared as exactly **32 configurations x 448 DEVELOPMENT episodes = 14,336 fresh child runs**, one pass only, no manual rerun for selection. Grid/order, exact objective, lower-index tie rule and Code recall/route Pareto rule remain frozen. D148 prerequisite evidence is S40 12/12, D124 22/22, S20 15/15, S30 6/6, exact 32,768-tick action/full-state equivalence, 128-child clean AppContainer resource PASS with max CPU 0.0625 s, and groups-0..15 transport PASS.
+
+The D149 plan passes `verify_plan()` against current Git/source/data pins and the predeclared D150 result path is absent. No Code-32 selection result, winner or Pareto frontier has been observed in D149.
+
+**Exact next:** commit/push D149, then execute exactly one D150 official Code-32 DEVELOPMENT sweep to the predeclared D150 output. On any failure preserve evidence and do not rerun D149. If it completes, freeze winner/frontier and stop for fresh independent S40 exit review. Fly and locked data remain closed.
+
+D149 evidence:
+- `experiments/LAB-002-social-news-radar/S40_CODE_PRERUN_D149.md`
+- `experiments/LAB-002-social-news-radar/manifests/d149-s40-code-prerun/run-plan.json`
+- `experiments/LAB-002-social-news-radar/manifests/d149-s40-code-prerun/checkpoint.json`
+- `journal/2026-10-15-d149-s40-code-prerun.md`
+
+## Historical D148 — Semantics-preserving Code CPU correction validated; fulfilled by D149 plan
 
 D148 preserves the frozen Code-32 equations, grid, action semantics, scoring, objective, tie rule, Pareto rule and the 100 ms hard ceiling. It optimizes only S40 child execution overhead: canonical-byte extraction replaces generic JSON decoding in the child, fixed arithmetic/max tracking is inlined, and the delimiter-safe D145 bootstrap uses fixed inherited nonce/tick offsets plus precomputed `R00`..`R15` payloads.
 
@@ -23,7 +39,7 @@ Exact equivalence passes across all 32 configs on four independent 256-tick synt
 
 Fresh inherited gates pass S40 12/12, D124 22/22, S20 15/15 and S30 6/6. Correction source is committed at `2571b31`. No official Code-32 DEV selection retry occurred, so there is still no Code winner or Pareto frontier. D146 remains consumed and must not be rerun.
 
-**Exact next:** commit/push D148 evidence, then freeze a new precommitted D149 one-pass Code-32 DEVELOPMENT plan referencing `2571b31`. Only after D149 is committed and pushed may a new official S40 selection attempt begin. Fly and locked data remain closed.
+**Historical exact next, fulfilled by D149:** D148 evidence is committed/pushed and a new verified D149 one-pass plan is frozen. Exactly one D150 official attempt is now the active next action.
 
 D148 evidence:
 - `experiments/LAB-002-social-news-radar/S40_PERFORMANCE_CORRECTION_D148.md`

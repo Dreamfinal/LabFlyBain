@@ -106,23 +106,21 @@ activity than an expensive LLM/editor can inspect continuously.
 
 D-107 establishes the desired PRODUCT: a cheap Code/Fly attention/navigation
 controller for real social browsing, with LLM reasoning only after ROUTE.
-**Current first experiment: D-148 S40 / BASELINES_READY — CPU correction validated; new plan required.**
-D147 consumed D146 and blocked before config 0 aggregate completion when one
-child reached 0.109375 s process CPU against the frozen 0.100000 s ceiling.
-D148 preserves that ceiling and all frozen Code-32 semantics while reducing
-child execution overhead only.
+**Current first experiment: D-149 S40 / BASELINES_READY — replacement Code-32 one-pass plan FROZEN; D150 ready.**
+D148 closed D147's CPU implementation blocker without changing frozen Code-32
+semantics or the 100 ms hard ceiling. D149 now pins correction commit `2571b31`,
+current source/test/runner blobs, inherited S20 blobs, all five corrected DEV
+artifacts, CPython 3.14.4, AppContainer isolation and the unchanged hard limits.
 
-Exact action and full internal-state equivalence pass for all 32 configs across
-32,768 independent synthetic ticks. A fresh detached clean-worktree AppContainer
-probe covers 128 children across all configs/two lanes with max CPU 0.0625 s,
-max RSS 11,091,968 bytes, one-core affinity and input/consumed hash parity.
-D145 delimiter-safe groups 0..15 framing remains intact. Fresh inherited gates
-pass S40 12/12, D124 22/22, S20 15/15 and S30 6/6.
+The D150 attempt is predeclared as exactly 32 configs x 448 DEVELOPMENT episodes
+= 14,336 fresh children, one pass only, with no manual rerun for selection.
+Grid/order, exact objective, lower-index tie rule and Code Pareto rule remain
+frozen. The plan passes `verify_plan()` and the D150 result path was absent before
+freeze. No Code outcome, winner or Pareto frontier has been observed in D149.
 
-No official retry has started; no Code winner or Pareto frontier exists. D146
-must not be rerun. Exact next is commit/push D148 evidence, freeze a new D149
-one-pass plan referencing correction commit `2571b31`, then and only then launch
-a new official Code-32 DEV attempt. Fly, locked data and benchmark remain closed.
+D143 and D146 remain consumed and must not be rerun. Exact next is commit/push
+D149, then execute exactly one D150 official DEV sweep. Fly, locked data and
+benchmark remain closed.
 
 North Star:
 
