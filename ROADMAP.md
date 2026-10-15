@@ -106,22 +106,25 @@ activity than an expensive LLM/editor can inspect continuously.
 
 D-107 establishes the desired PRODUCT: a cheap Code/Fly attention/navigation
 controller for real social browsing, with LLM reasoning only after ROUTE.
-**Current first experiment: D-159 S60 / BENCHMARK_READY — full-448 DEV readiness plan FROZEN; D160 ready.**
-D159 pins implementation commit `3f24f28`, D158 evidence, S60/frozen contestant/
-isolation blobs, all five DEV artifact hashes, frozen D150/D155 result hashes,
-CPython 3.14.4 and the explicit measurement contract.
+**Current first experiment: D-160 S60 / BENCHMARK_READY — full DEV readiness PASS; S60 EXIT CANDIDATE.**
+The single D159-authorized run completed all 448 DEV tapes using frozen Code9/
+Fly1: 896 fresh AppContainer children, exact 224/224 lane balance per policy,
+one pass only, no hybrid and no locked data.
 
-The one certifying D160 run is predeclared as exactly 448 DEV tapes, frozen
-Code9/Fly1, 896 fresh AppContainer children, alternating lanes for exact 224/224
-balance per policy/lane, one pass only, no manual rerun, no hybrid and no locked
-data. Every episode must reproduce frozen action hashes and exact input/consumed
-SHA parity while remaining under hard CPU/RSS ceilings.
+Independent audit verifies every DEV tape hash, every frozen Code9/Fly1 action
+hash, input/consumed byte parity, AppContainer/one-core isolation, hard CPU/RSS
+gates, measurement summary, DEV pins, run-log sequence and deterministic harness
+hash with zero errors.
 
-The plan parses, passes `verify_plan()`, and the D160 output path was absent
-before freeze. No full-run outcome has been observed.
+Max child CPU is 0.078125 s for both policies; max end-to-end CPU is 0.09375 s;
+RSS is ~11 MiB. Hard gates pass. CPU-qualified episodes are 0/448 for both,
+therefore comparative CPU is correctly UNQUALIFIED and no speed claim is made.
 
-Exact next: commit/push D159, then execute exactly one D160 full DEV readiness
-run. Locked data and S70 remain closed.
+Result SHA-256 is `70fdcd1d848a5e04e15d52e6753af8265811aab4765ca67622d966d1febecbab`;
+harness SHA is `1456a8b20910028417cf481e34ddfe34b7240b61861d176f5cf6293d203ecd58`.
+
+D160 is **S60 EXIT CANDIDATE only**. Exact next is fresh independent S60 exit
+review. Locked data and S70 remain closed.
 
 North Star:
 

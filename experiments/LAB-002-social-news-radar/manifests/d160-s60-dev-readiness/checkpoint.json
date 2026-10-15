@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-160",
+  "date": "2026-10-15",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "phase": "S60 / BENCHMARK_READY",
+  "status": "S60_EXIT_CANDIDATE_SHARED_HARNESS_READY",
+  "run_plan": "D-159",
+  "run_plan_commit": "a6a9229c65eca7e02aca7805473bea7a6814fe67",
+  "implementation_commit": "3f24f28",
+  "result_artifact": {
+    "path": "experiments/LAB-002-social-news-radar/manifests/d160-s60-dev-readiness/shared-dev-readiness.json",
+    "bytes": 1113401,
+    "sha256": "70fdcd1d848a5e04e15d52e6753af8265811aab4765ca67622d966d1febecbab",
+    "deterministic_harness_sha256": "1456a8b20910028417cf481e34ddfe34b7240b61861d176f5cf6293d203ecd58"
+  },
+  "run": {
+    "episodes": 448,
+    "fresh_child_runs": 896,
+    "code_index": 9,
+    "fly_index": 1,
+    "condition_B": "NOT_MATCHED",
+    "lane_balance": {
+      "code_lane_0": 224,
+      "code_lane_1": 224,
+      "fly_lane_0": 224,
+      "fly_lane_1": 224
+    },
+    "completed": true,
+    "rerun_allowed": false
+  },
+  "readiness": {
+    "action_hash_parity": true,
+    "input_consumed_parity": true,
+    "appcontainer_identity": true,
+    "one_core": true,
+    "hard_resource_gates": true,
+    "cpu_comparison_qualified": false,
+    "cpu_disposition": "UNQUALIFIED; no comparative CPU claim"
+  },
+  "independent_audit": {
+    "verdict": "PASS",
+    "errors": [],
+    "verifier": "experiments/LAB-002-social-news-radar/manifests/d160-s60-dev-readiness/verify_result.py",
+    "evidence": "experiments/LAB-002-social-news-radar/manifests/d160-s60-dev-readiness/result-audit.json"
+  },
+  "hybrid_retained": false,
+  "locked_data_generated_or_inspected": false,
+  "s70_open": false,
+  "verdict": "S60_EXIT_CANDIDATE_PENDING_FRESH_INDEPENDENT_REVIEW",
+  "next_action": "Perform fresh independent S60 exit review of D160 evidence. If accepted, request separate owner S60->S70 / RUNNING authorization before locked execution."
+}

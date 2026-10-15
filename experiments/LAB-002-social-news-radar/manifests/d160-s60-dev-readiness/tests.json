@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-160",
+  "phase": "S60 / BENCHMARK_READY",
+  "official_run": {
+    "plan": "D-159",
+    "execution_commit": "a6a9229c65eca7e02aca7805473bea7a6814fe67",
+    "implementation_commit": "3f24f28",
+    "episodes": 448,
+    "policies": [
+      "Code-9",
+      "Fly-1"
+    ],
+    "fresh_child_runs": 896,
+    "one_pass_only": true,
+    "result": "PASS"
+  },
+  "independent_result_audit": {
+    "verdict": "PASS",
+    "errors": 0,
+    "result_sha256": "70fdcd1d848a5e04e15d52e6753af8265811aab4765ca67622d966d1febecbab",
+    "harness_sha256": "1456a8b20910028417cf481e34ddfe34b7240b61861d176f5cf6293d203ecd58",
+    "code_action_hashes_match": true,
+    "fly_action_hashes_match": true,
+    "all_input_consumed_parity": true,
+    "lane_balance": {
+      "code_lane_0": 224,
+      "code_lane_1": 224,
+      "fly_lane_0": 224,
+      "fly_lane_1": 224
+    }
+  },
+  "resource_gates": {
+    "max_code_child_cpu_seconds": 0.078125,
+    "max_fly_child_cpu_seconds": 0.078125,
+    "max_code_peak_rss_bytes": 11010048,
+    "max_fly_peak_rss_bytes": 11014144,
+    "max_code_end_to_end_cpu_seconds": 0.09375,
+    "max_fly_end_to_end_cpu_seconds": 0.09375,
+    "cpu_hard_ceiling_seconds": 0.1,
+    "rss_hard_ceiling_bytes": 67108864,
+    "code_cpu_qualified_episodes": 0,
+    "fly_cpu_qualified_episodes": 0,
+    "cpu_comparison_qualified": false,
+    "hard_gates": "PASS"
+  },
+  "custody": {
+    "hybrid_retained": false,
+    "locked_data_generated_or_inspected": false,
+    "frozen_code_fly_unchanged": true
+  },
+  "overall": "S60 EXIT CANDIDATE"
+}

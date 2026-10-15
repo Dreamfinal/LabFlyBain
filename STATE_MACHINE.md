@@ -1468,3 +1468,42 @@ execute exactly one D160 full-448 DEVELOPMENT readiness run. On failure preserve
 evidence and do not rerun D159.
 
 Source: D159 report, journal, checkpoint and run plan.
+
+
+### D-160 Full DEVELOPMENT Shared-Harness Readiness — EXIT CANDIDATE (2026-10-15)
+
+The single D159-authorized certifying S60 run completed all 448 fixed
+DEVELOPMENT tapes using frozen condition A only: Code config 9 and Fly config 1.
+It executed 896 fresh AppContainer children in one pass with exact 224/224 lane
+balance per policy, no manual rerun, no hybrid and no locked data.
+
+Independent D160 verification reconstructs all 448 contestant tape hashes,
+checks every frozen Code9/Fly1 action hash, verifies input/consumed SHA parity,
+lane assignment, AppContainer identity, one-core affinity, hard CPU/RSS gates,
+measurement summary, all five DEVELOPMENT artifact pins, run-log ordering and
+the deterministic harness hash. Audit verdict: PASS with zero errors.
+
+Result artifact SHA-256:
+`70fdcd1d848a5e04e15d52e6753af8265811aab4765ca67622d966d1febecbab`.
+Deterministic harness SHA-256:
+`1456a8b20910028417cf481e34ddfe34b7240b61861d176f5cf6293d203ecd58`.
+
+Observed maxima:
+- Code/Fly child CPU: 0.078125 s;
+- Code/Fly end-to-end CPU: 0.09375 s;
+- Code peak RSS: 11,010,048 bytes;
+- Fly peak RSS: 11,014,144 bytes.
+
+Hard ceilings pass. CPU-qualified episodes are 0/448 for both policies, so
+comparative CPU timing is UNQUALIFIED under the frozen rule and no speed
+advantage claim is made.
+
+Frozen Code/Fly remain unchanged. No hybrid, locked seed/salt/data, S70
+execution or winner/superiority claim occurs.
+
+**D160 verdict: S60 EXIT CANDIDATE.** State remains
+**S60 / BENCHMARK_READY**. Exact next is a fresh independent S60 exit review.
+Only after that review accepts the gate may the owner separately authorize
+S60 -> S70 / RUNNING and locked execution.
+
+Source: D160 report, journal and manifest evidence.

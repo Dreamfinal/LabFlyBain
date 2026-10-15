@@ -1,0 +1,46 @@
+{
+  "deterministic_harness_sha256": "1456a8b20910028417cf481e34ddfe34b7240b61861d176f5cf6293d203ecd58",
+  "episodes": 448,
+  "fresh_child_runs": 896,
+  "lane_balance": {
+    "code_lane_0": 224,
+    "code_lane_1": 224,
+    "fly_lane_0": 224,
+    "fly_lane_1": 224
+  },
+  "summary": {
+    "cpu_comparison_note": "UNQUALIFIED: frozen Protocol V1 forbids comparative CPU claims",
+    "cpu_comparison_qualified": false,
+    "parity": {
+      "all_consumed_sha_equal": true,
+      "all_tape_sha_equal": true
+    },
+    "policies": {
+      "code": {
+        "all_appcontainer": true,
+        "all_input_consumed_hash_match": true,
+        "all_one_core": true,
+        "cpu_qualified_episodes": 0,
+        "episodes": 448,
+        "max_child_cpu_seconds": 0.078125,
+        "max_child_wall_seconds": 0.1826403999948525,
+        "max_end_to_end_cpu_seconds": 0.09375,
+        "max_end_to_end_wall_seconds": 0.1953593,
+        "max_peak_rss_bytes": 11010048
+      },
+      "fly": {
+        "all_appcontainer": true,
+        "all_input_consumed_hash_match": true,
+        "all_one_core": true,
+        "cpu_qualified_episodes": 0,
+        "episodes": 448,
+        "max_child_cpu_seconds": 0.078125,
+        "max_child_wall_seconds": 0.16362189999927068,
+        "max_end_to_end_cpu_seconds": 0.09375,
+        "max_end_to_end_wall_seconds": 0.1770027,
+        "max_peak_rss_bytes": 11014144
+      }
+    },
+    "runs": 448
+  }
+}
