@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-177",
+  "date": "2026-10-15",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "phase": "S70 / RUNNING",
+  "protocol_id": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2",
+  "status": "V2_MANIFEST_LABEL_CORRECTION_VALIDATED_REVIEW_PENDING",
+  "correction_commit": "c4a241b",
+  "d176_blocker_commit": "4dae7ec",
+  "correction_scope": [
+    "V2-copy contestant manifest and set protocol_id to V2",
+    "V2-copy evaluator manifest and set protocol_id to V2",
+    "tests only"
+  ],
+  "scientific_bytes_changed": false,
+  "visible_bytes_changed": false,
+  "truth_bytes_changed": false,
+  "commitment_derivation_changed": false,
+  "prng_master_derivation_changed": false,
+  "code_fly_policy_changed": false,
+  "execution_semantics_changed": false,
+  "clean_tests": "6/6 PASS",
+  "metadata_bytes_proof": "PASS/errors=[]",
+  "dev_execution_probe": "PASS/errors=[]",
+  "d175_commitments_preserved": true,
+  "d175_plan_blocked": true,
+  "v2_locked_batches_generated": false,
+  "secrets_revealed": false,
+  "s80_open": false,
+  "next_action": "Fresh independent D178 review. If accepted, freeze replacement V2 plan referencing c4a241b and retaining D175 commitments before any generation."
+}

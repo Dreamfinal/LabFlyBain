@@ -1,0 +1,11 @@
+test_domains_vectors_and_batch_ids (test_protocol_v2.ProtocolV2Tests.test_domains_vectors_and_batch_ids) ... ok
+test_dummy_v2_generation_full_448 (test_protocol_v2.ProtocolV2Tests.test_dummy_v2_generation_full_448) ... ok
+test_manifest_relabel_is_metadata_only (test_protocol_v2.ProtocolV2Tests.test_manifest_relabel_is_metadata_only) ... ok
+test_public_seal_has_v2_protocol_and_no_master_secret (test_protocol_v2.ProtocolV2Tests.test_public_seal_has_v2_protocol_and_no_master_secret) ... ok
+test_v2_limit_constants_are_minimal_change (test_protocol_v2.ProtocolV2Tests.test_v2_limit_constants_are_minimal_change) ... ok
+test_v2_runner_scopes_and_restores_cpu_limit (test_protocol_v2.ProtocolV2Tests.test_v2_runner_scopes_and_restores_cpu_limit) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 116.199s
+
+OK

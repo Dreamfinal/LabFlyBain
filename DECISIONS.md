@@ -3602,3 +3602,30 @@ Evidence:
 - `experiments/LAB-002-social-news-radar/S70_V2_PREGEN_BLOCKER_D176.md`
 - `experiments/LAB-002-social-news-radar/manifests/d176-v2-pregeneration-blocker/checkpoint.json`
 - `journal/2026-10-15-d176-v2-pregeneration-blocker.md`.
+
+
+## D-177 — Validate V2 manifest-label correction (2026-10-15)
+
+D177 corrects D176 with a metadata-only V2-local change at `c4a241b`.
+
+After inherited V1 materialization, V2 copies the contestant/evaluator
+manifests and changes only both `protocol_id` fields to Protocol V2.
+
+Clean evidence:
+- V2 tests 6/6 PASS;
+- 448-episode dummy visible/truth bytes identical before/after relabel;
+- deterministic 448/448 regeneration;
+- quality unchanged;
+- DEV AppContainer Code9/Fly1 action hashes unchanged;
+- CPU scope 0.1/600/0.1 restored correctly.
+
+No V2 locked data exists. D175 commitments remain valid/unrevealed, but D175
+plan cannot execute because it pins the pre-correction implementation commit.
+
+**Decision:** accept D177 as a correction candidate pending fresh independent
+D178 review. No replacement plan or locked generation before that review.
+
+Evidence:
+- `experiments/LAB-002-social-news-radar/S70_V2_MANIFEST_CORRECTION_D177.md`
+- `experiments/LAB-002-social-news-radar/manifests/d177-v2-manifest-label-correction/checkpoint.json`
+- `journal/2026-10-15-d177-v2-manifest-label-correction.md`.

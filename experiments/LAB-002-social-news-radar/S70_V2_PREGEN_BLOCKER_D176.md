@@ -22,6 +22,10 @@ metadata for the same locked corpus.
 No V2 locked batch has been generated. External evaluator custody contains only
 the two D175 secret files. No controller run or locked outcome exists.
 
+Two preserved preflight diagnostics also terminate before secret/generator use:
+one CLI import-name collision and one tracked-dirty `verify_plan()` guard. Neither
+produced an accepted generation output.
+
 D175 commitments remain valid and may be retained because:
 - no generation occurred;
 - no outcome was observed;

@@ -2069,3 +2069,37 @@ plan using the same still-secret D175 commitments.
 Do not reveal or regenerate the secrets.
 
 Source: D176 report/checkpoint/journal.
+
+
+### D-177 Protocol V2 Manifest-Label Correction — VALIDATED (2026-10-15)
+
+D-177 corrects only the pre-generation metadata blocker recorded by D176.
+
+Correction commit `c4a241b` leaves inherited generator bytes, truth bytes,
+policy behavior, commitment derivation and execution path unchanged. After V1
+materialization returns, V2 copies the contestant/evaluator manifests and
+changes only their `protocol_id` fields to
+`LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2`.
+
+Clean detached validation under pinned CPython 3.14.4:
+- V2 tests 6/6 PASS;
+- full dummy 448-episode byte/metadata proof PASS;
+- visible/truth bytes identical before/after relabel;
+- deterministic regeneration 448/448;
+- 112 pair checks, nuisance BA 0.5;
+- inherited manifest IDs V1/V1, corrected IDs V2/V2;
+- all other manifest fields unchanged.
+
+A real DEV AppContainer probe on ordinals 0,1,223,447 reproduces frozen
+Code9/Fly1 action hashes and verifies CPU limit scoping 0.1 -> 600 -> 0.1,
+one-core/AppContainer/resource parity and errors=[].
+
+No V2 locked batch exists. D175 commitments remain valid and unrevealed.
+D175 plan remains blocked because it pins pre-correction implementation
+`bd8e607`.
+
+Exact next is a fresh independent D178 review. Only after acceptance may a
+replacement V2 one-pass plan reference `c4a241b` and reuse the still-secret
+D175 commitments.
+
+Source: D177 report/checkpoint/tests/proofs/journal.

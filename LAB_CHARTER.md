@@ -19,18 +19,20 @@ result is valid.
 
 ## Active scope after D-093
 
-**Current D-176 amendment (2026-10-15):** LAB-002 remains at
-**S70 / RUNNING**, with V2 locked generation blocked before any batch was
-created because inherited V1 materialization would label contestant/evaluator
-manifests as Protocol V1 while V2 public seals label Protocol V2.
+**Current D-177 amendment (2026-10-15):** LAB-002 remains at
+**S70 / RUNNING** with the D176 manifest-label blocker corrected in a V2-local,
+metadata-only source change at `c4a241b`.
 
-D175 commitments remain preserved and secrets remain external/unrevealed. No V2
-locked batch or controller outcome exists, so commitments may be retained without
-selection bias. The D175 execution plan is blocked and cannot be used.
+Clean tests pass 6/6. Full dummy 448-episode proof shows visible/truth bytes and
+generator quality unchanged while both manifests switch only `protocol_id` from
+V1 to V2. DEV AppContainer action probe confirms frozen Code9/Fly1 semantics and
+0.1/600/0.1 CPU-limit scoping remain unchanged.
 
-A V2-local manifest-label correction, tests, independent review and replacement
-plan are required before generation. Historical V1 remains immutable; S80 stays
-closed.
+No V2 locked batch exists. D175 commitments remain valid/unrevealed, but D175
+plan stays blocked because it pins pre-correction implementation source.
+
+Fresh D178 independent review and a replacement plan are required before V2
+generation. Historical V1 remains immutable; S80 stays closed.
 
 The sole active canonical experiment is **LAB-002 — Social News Radar**
 at **S70 — RUNNING**. Protocol V2 is active for recovery while historical V1 remains frozen; no scientific

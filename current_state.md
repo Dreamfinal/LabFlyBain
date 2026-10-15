@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2
 state_id: S70
 state: RUNNING
-status: d176_v2_generation_blocked_manifest_protocol_label
+status: d177_v2_manifest_label_correction_validated_review_pending
 last_updated: 2026-10-15
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,9 +13,29 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-**LAB-002 S70 / RUNNING / Protocol V2 ACTIVE. D176 BLOCKS V2 generation before any locked batch exists: the V2 adapter reuses historical V1 materialization whose contestant/evaluator manifests hard-code Protocol V1, while V2 public seals would label Protocol V2. D175 commitments remain valid and secret; D175 plan must not execute. A versioned V2-local manifest-label correction + independent review + replacement plan is required. A5 remains S99 archived.**
+**LAB-002 S70 / RUNNING / Protocol V2 ACTIVE. D177 validates a V2-local metadata-only correction for D176: both locked manifests now carry Protocol V2 while visible/truth bytes, generator quality and frozen Code9/Fly1 execution semantics remain unchanged. Clean tests 6/6, full dummy byte proof and DEV AppContainer action probe pass with errors=[]. D175 commitments remain valid/secret; D175 plan remains blocked because it pins pre-correction source. Fresh D178 independent review is required before a replacement plan. A5 remains S99 archived.**
 
-## Active D176 — V2 pre-generation manifest-label blocker (2026-10-15)
+## Active D177 — V2 manifest-label correction validated; independent review pending (2026-10-15)
+
+D177 correction commit `c4a241b` changes only V2 generation metadata handling: after inherited V1 materialization returns, V2 copies the contestant/evaluator manifests and sets only their `protocol_id` fields to `LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2`.
+
+From a clean detached `c4a241b` checkout under pinned CPython 3.14.4, V2 tests pass **6/6**. Full dummy 448-episode proof shows `visible_bytes_identical=true`, `truth_bytes_identical=true`, deterministic regeneration 448/448, 112 pair checks, nuisance BA 0.5, inherited manifest IDs V1/V1 and corrected IDs V2/V2 with every other manifest field unchanged.
+
+A real DEV-only AppContainer probe on ordinals 0,1,223,447 reproduces frozen Code9/Fly1 action hashes, passes parity/isolation/resource gates and restores CPU scope `0.1 -> 600 -> 0.1`; `errors=[]`.
+
+No V2 locked batch exists. D175 commitments/secrets remain valid and unrevealed. D175 plan stays blocked because it pins `bd8e607` rather than corrected `c4a241b`.
+
+**Exact next:** fresh independent D178 review of D177. If accepted, freeze a replacement V2 one-pass plan referencing `c4a241b` and retaining the D175 commitments before any generation.
+
+D177 evidence:
+- `experiments/LAB-002-social-news-radar/S70_V2_MANIFEST_CORRECTION_D177.md`
+- `experiments/LAB-002-social-news-radar/manifests/d177-v2-manifest-label-correction/checkpoint.json`
+- `experiments/LAB-002-social-news-radar/manifests/d177-v2-manifest-label-correction/tests.json`
+- `experiments/LAB-002-social-news-radar/manifests/d177-v2-manifest-label-correction/metadata-bytes-proof.json`
+- `experiments/LAB-002-social-news-radar/manifests/d177-v2-manifest-label-correction/dev-execution-probe-clean.json`
+- `journal/2026-10-15-d177-v2-manifest-label-correction.md`
+
+## Historical D176 — V2 pre-generation manifest-label blocker (fulfilled by D177 correction)
 
 D175 was committed/pushed, but pre-generation audit found that `src/lab002_s70_v2.py` calls historical V1 `build_material()`, which hard-codes `protocol_id=LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1` in both contestant and evaluator manifests. The V2 public generation seal would report V2, yielding inconsistent locked-corpus metadata.
 
@@ -23,7 +43,7 @@ No V2 locked batch was generated and no controller run/outcome exists. External 
 
 **Disposition:** D175 plan is BLOCKED and must not execute.
 
-**Exact next:** make a V2-local manifest-label correction, add tests, independently review it, then freeze a replacement plan using the same D175 commitments before any generation. Do not reveal or regenerate secrets.
+**Historical exact next, fulfilled by D177 correction:** V2-local manifest relabeling and conformance evidence now pass. Fresh D178 independent review is required before a replacement plan.
 
 D176 evidence:
 - `experiments/LAB-002-social-news-radar/S70_V2_PREGEN_BLOCKER_D176.md`

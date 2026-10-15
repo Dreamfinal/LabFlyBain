@@ -23,6 +23,11 @@
     "public_generation_seal_protocol_id_would_be_v2": true,
     "risk": "inconsistent V2 locked corpus metadata"
   },
+  "preflight_diagnostics": {
+    "cli_import_collision_attempt": "failed before plan/secret/generator",
+    "dirty_worktree_guard_attempt": "failed in verify_plan before secret/generator",
+    "accepted_generation_output": false
+  },
   "disposition": "BLOCK_GENERATION_BEFORE_ANY_LOCKED_DATA",
   "commitments_can_be_retained": true,
   "commitments_retention_reason": "No V2 batch generated, no locked outcome observed, secret derivation/commitments unaffected by manifest-label correction.",

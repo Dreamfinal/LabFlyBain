@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-177",
+  "correction_commit": "c4a241b",
+  "blocker_commit": "4dae7ec",
+  "clean_tests": {
+    "passed": 6,
+    "failed": 0,
+    "runtime_seconds": 116.199
+  },
+  "metadata_byte_proof": {
+    "verdict": "PASS",
+    "errors": [],
+    "episodes": 448,
+    "pair_checks": 112,
+    "deterministic_regeneration_448_of_448": true,
+    "visible_bytes_identical": true,
+    "truth_bytes_identical": true,
+    "inherited_protocol_ids": [
+      "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1",
+      "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1"
+    ],
+    "corrected_protocol_ids": [
+      "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2",
+      "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2"
+    ],
+    "visible_sha256": "60c9f4adeec72041a602614a187703b0fcb8140de74f64963ca343282e9a9fab",
+    "truth_sha256": "1a83a2db63a5789645d06a896158d701928aa221f972b7fb6dcc0a685bb37386"
+  },
+  "dev_execution_probe": {
+    "ordinals": [
+      0,
+      1,
+      223,
+      447
+    ],
+    "frozen_action_hashes_match": true,
+    "cpu_limit_before": 0.1,
+    "cpu_limit_inside_v2": 600,
+    "cpu_limit_after": 0.1,
+    "errors": [],
+    "verdict": "PASS"
+  },
+  "custody": {
+    "v2_locked_batches_generated": false,
+    "d175_commitments_preserved": true,
+    "secrets_revealed": false,
+    "d175_plan_executable": false
+  },
+  "overall": "CORRECTION_VALIDATED_PENDING_D178_INDEPENDENT_REVIEW"
+}
