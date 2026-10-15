@@ -2280,3 +2280,34 @@ After D182 is committed/pushed, V2 seed/salt reveal plus deterministic regenerat
 is authorized for reproducibility only. S80 inference remains CLOSED.
 
 Source: D182 report, journal and manifest evidence.
+
+
+### D-183 Protocol V2 Post-Seal Reveal and Deterministic Regeneration (2026-10-15)
+
+D-183 follows committed D182 reveal authority `89c4769`.
+
+The retained D175 V2 seed/salt material is intentionally published only after:
+1. D180 generation hashes were sealed;
+2. D181 A/B run-output hashes were sealed;
+3. D181 analysis-input manifest hash was sealed;
+4. D182 independently accepted the sealed execution.
+
+Public reveal SHA-256:
+`b6d1a5f7e23a43dc62439135d065283fa8841a5b07b0f535b4b28d591f2c5f53`.
+
+Commitments and derived PRNG masters recompute exactly. Deterministic regeneration
+from the public reveal reproduces the already-sealed D180 hashes:
+- A visible d0a852b5a8df14f3977e0716253b3c61817a06d4c64ea823ef430b62c798b830
+- A truth e98964ef9b3bee40b3c4fec099dcbe63b8e0edb46324c71b0b7f79287d34f712
+- B visible 3d6c6c82c715d071b5fa1086ee3810d250fb61655e8cd36fa1f2e5b4b0a45c9d
+- B truth 688db426c3fc99b9f2798f683365b6c53858ec5d8d9da89c475e23d6853c3dff
+
+Reveal verification verdict is PASS_REVEAL_AND_REGENERATION with zero errors.
+No controller rerun, locked quality metric or S80 inference occurs. Historical V1
+secrets remain unrevealed and unused.
+
+State remains **S70 / RUNNING**. Exact next is fresh independent D184 review of
+D183 reveal/reproducibility. S80 remains CLOSED until that review and a separate
+lifecycle decision.
+
+Source: D183 report, reveal, verification, checkpoint and journal.

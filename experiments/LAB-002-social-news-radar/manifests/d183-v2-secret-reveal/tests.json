@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-183",
+  "reveal_verification": "PASS_REVEAL_AND_REGENERATION",
+  "errors": [],
+  "reveal_authority_commit": "89c4769",
+  "commitments_match": true,
+  "prng_masters_derive": true,
+  "deterministic_regeneration_A": true,
+  "deterministic_regeneration_B": true,
+  "d180_visible_truth_hashes_match": true,
+  "d181_analysis_input_seal_match": true,
+  "controller_rerun": false,
+  "locked_quality_metrics_computed": false,
+  "s80_open": false
+}

@@ -19,21 +19,19 @@ result is valid.
 
 ## Active scope after D-093
 
-**Current D-182 amendment (2026-10-15):** LAB-002 remains at
-**S70 / RUNNING** with the sealed V2 locked execution independently accepted.
+**Current D-183 amendment (2026-10-15):** LAB-002 remains at
+**S70 / RUNNING** with the authorized V2 post-seal reveal now published and
+deterministically reproduced.
 
-D182 reviews clean committed D181 evidence without controller reruns or evaluator
-truth access. A/B raw output hashes, all contestant-visible tape/action/resource
-rows, lane/input parity, AppContainer/one-core isolation, hard resource gates and
-analysis-input SHA recompute with zero errors. No scientific source/data drift or
-tracked reveal artifact exists.
+D183 recomputes both commitments and PRNG masters from the revealed V2 seed/salt
+material and regenerates both locked batches exactly to the already-sealed D180
+visible/truth hashes. Reveal verification passes with zero errors.
 
-The B pre-controller import event is accepted as non-scientific; the subsequent B
-controller run is the sole scientific B execution. Comparative CPU remains
-UNQUALIFIED and no speed claim is made.
+No controller rerun, locked quality metric or S80 inference occurs. Historical V1
+secrets remain unrevealed and are not reused. D181 analysis-input seal remains
+unchanged.
 
-After D182 commit/push, post-seal V2 seed/salt reveal and deterministic
-regeneration are allowed. S80 inference remains closed.
+Fresh independent D184 review is required before any S80 transition.
 
 The sole active canonical experiment is **LAB-002 — Social News Radar**
 at **S70 — RUNNING**. Protocol V2 is active for recovery while historical V1 remains frozen; no scientific

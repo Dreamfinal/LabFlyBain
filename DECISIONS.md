@@ -3756,3 +3756,29 @@ Evidence:
 - `experiments/LAB-002-social-news-radar/S70_V2_EXECUTION_REVIEW_D182.md`
 - `experiments/LAB-002-social-news-radar/manifests/d182-independent-v2-execution-review/checkpoint.json`
 - `journal/2026-10-15-d182-independent-v2-execution-review.md`.
+
+
+## D-183 — Publish V2 post-seal reveal and verify deterministic regeneration (2026-10-15)
+
+D183 follows committed D182 reveal authority.
+
+**Decision:** publish the retained V2 seed/salt material only after all frozen
+generation/run/analysis-input seals were committed and independently accepted.
+
+The reveal recomputes both frozen commitments and PRNG masters. Full deterministic
+regeneration reproduces the D180 A/B visible and truth SHA-256 values exactly.
+Verification verdict: PASS_REVEAL_AND_REGENERATION, errors=[].
+
+No controller rerun, locked quality metric, continuation inference or winner
+analysis is performed. Historical V1 secrets remain unrevealed.
+
+State remains S70 / RUNNING and S80 remains CLOSED.
+
+Exact next: commit/push D183, then perform fresh independent D184 review before
+any S80 transition.
+
+Evidence:
+- `experiments/LAB-002-social-news-radar/S70_V2_SECRET_REVEAL_D183.md`
+- `experiments/LAB-002-social-news-radar/manifests/d183-v2-secret-reveal/reveal.json`
+- `experiments/LAB-002-social-news-radar/manifests/d183-v2-secret-reveal/reveal-verification.json`
+- `journal/2026-10-15-d183-v2-secret-reveal.md`.

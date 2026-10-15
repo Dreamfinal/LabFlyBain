@@ -106,23 +106,20 @@ activity than an expensive LLM/editor can inspect continuously.
 
 D-107 establishes the desired PRODUCT: a cheap Code/Fly attention/navigation
 controller for real social browsing, with LLM reasoning only after ROUTE.
-**Current first experiment: D-182 S70 / RUNNING — D181 sealed execution INDEPENDENTLY ACCEPTED; reveal authorized after commit.**
-D182 reviewed exact committed D181 checkpoint `21c21de` from a fresh clean
-worktree without rerunning controllers or reading evaluator truth. Both the
-committed D181 verifier and an independent stdlib reviewer pass with zero errors.
+**Current first experiment: D-183 S70 / RUNNING — V2 post-seal reveal + deterministic regeneration PASS; D184 review pending.**
+After committed D182 reveal authority, D183 publishes the retained V2 seed/salt
+material for reproducibility and regenerates both locked batches from the public
+reveal. Commitments and PRNG masters recompute exactly.
 
-A/B raw output hashes remain `e1c0f73e...6b21b` and `a60c70a2...ff94f`; all 448
-contestant-visible tape/action/resource rows per batch, lane/input parity,
-AppContainer/one-core execution, 600s CPU / 64 MiB RSS gates and analysis-input
-SHA `de36a2cb...69c2` independently recompute. No D180->D181 scientific diff or
-tracked reveal artifact exists.
+Regenerated D180 hashes match exactly: A visible `d0a852b5...8b830`, A truth
+`e98964ef...4f712`; B visible `3d6c6c82...45c9d`, B truth
+`688db426...c3dff`. Each batch regenerates 448 episodes, 112 pair checks and
+nuisance BA 0.5. D181 analysis-input SHA `de36a2cb...69c2` remains sealed.
 
-D182 accepts the B pre-controller import event as non-scientific and confirms the
-subsequent B controller execution is the single scientific B run. Comparative CPU
-remains UNQUALIFIED.
-
-After D182 is committed/pushed, Protocol V2 post-seal seed/salt reveal and
-deterministic regeneration are authorized. S80 inference remains closed.
+D183 verification verdict is PASS_REVEAL_AND_REGENERATION with zero errors. No
+controller rerun, locked quality metric or S80 inference occurred; historical V1
+secrets remain unrevealed. Exact next is commit/push D183 and fresh independent
+D184 reveal/reproducibility review before any S80 transition.
 
 North Star:
 

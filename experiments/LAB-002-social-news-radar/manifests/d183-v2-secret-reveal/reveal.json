@@ -1,0 +1,27 @@
+{
+  "batches": [
+    {
+      "batch_id": "LAB002-V2-LOCKED-A",
+      "commitment_sha256": "2c614e08ceab4263ab75b5e8fa270c90e75acd48f48c3fbc35ce811f07aa7007",
+      "prng_master_hex": "0x726B9702EBD0757F",
+      "salt_bytes": 32,
+      "salt_hex": "fbe424669fcd531e8a5d734aabb358a5d5c274c3d6856bd22b87ff1537b72de2",
+      "seed_bytes": 32,
+      "seed_hex": "d2489973d9d74d88257280fbd1ef7bfeb841fb865210e35eee3f78a8f498754c"
+    },
+    {
+      "batch_id": "LAB002-V2-LOCKED-B",
+      "commitment_sha256": "07815c71758b31dd47e652629f85b379db249db0c3fc5dff5a01ad5419c1ab95",
+      "prng_master_hex": "0x0A46084F38BA9BCE",
+      "salt_bytes": 32,
+      "salt_hex": "28dc8c9427d64620d2c7d6cbff9241378e529a4ac75c0455ea9215a3056a43e6",
+      "seed_bytes": 32,
+      "seed_hex": "3bc340ccd0a4974dae9b8dc4a940051ed37a16d7ef2e3759d7aaffc6e194a9f3"
+    }
+  ],
+  "decision_id": "D-183",
+  "protocol_id": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2",
+  "reveal_authority_commit": "89c4769",
+  "reveal_stage": "POST_GENERATION_RUN_AND_ANALYSIS_INPUT_SEAL",
+  "schema_version": 1
+}

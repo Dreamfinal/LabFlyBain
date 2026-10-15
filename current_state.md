@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2
 state_id: S70
 state: RUNNING
-status: d182_v2_execution_seal_accepted_reveal_authorized
+status: d183_v2_reveal_regeneration_pass_review_pending
 last_updated: 2026-10-15
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,9 +13,28 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-**LAB-002 S70 / RUNNING / Protocol V2 ACTIVE. D182 independently ACCEPTED D181's sealed V2 A/B execution from a clean committed checkpoint without rerunning controllers or reading evaluator truth. Raw A/B output hashes, all contestant-visible tape/action/resource evidence, 600s/64MiB gates and analysis-input seal independently recompute with `errors=[]`. The post-seal V2 seed/salt reveal is now authorized after D182 commit; S80 remains closed. A5 remains S99 archived.**
+**LAB-002 S70 / RUNNING / Protocol V2 ACTIVE. D183 published the authorized post-seal V2 seed/salt reveal and deterministically regenerated both locked batches to the exact D180 visible/truth hashes with `errors=[]`; commitments and PRNG masters also recompute exactly. No controller rerun or S80 quality/inference metric occurred. D183 reveal/reproducibility evidence now awaits fresh independent D184 review before any S80 transition. A5 remains S99 archived.**
 
-## Active D182 — V2 sealed execution independently accepted; post-seal reveal authorized (2026-10-15)
+## Active D183 — V2 post-seal reveal + deterministic regeneration PASS; D184 review pending (2026-10-15)
+
+D183 follows committed D182 reveal authority `89c4769`. The retained D175 V2 seed/salt material is now intentionally published for reproducibility after generation, run-output and analysis-input hashes were already sealed and independently accepted.
+
+Reveal artifact SHA is `b6d1a5f7...c5f53`. Commitment recomputation matches D175/D179 for both batches. Derived PRNG masters are A `0x726B9702EBD0757F` and B `0x0A46084F38BA9BCE`.
+
+Deterministic regeneration from the public reveal reproduces the pre-sealed D180 hashes exactly: A visible `d0a852b5...8b830`, A truth `e98964ef...4f712`; B visible `3d6c6c82...45c9d`, B truth `688db426...c3dff`. Each regenerated batch contains 448 episodes, 112 pair checks and nuisance BA 0.5. D181 analysis-input SHA remains `de36a2cb...69c2`.
+
+D183 verifier verdict: **PASS_REVEAL_AND_REGENERATION, errors=[]**. No controller rerun, no locked quality metric and no S80 inference occurred. Historical V1 secrets remain unrevealed and unused.
+
+**Exact next:** commit/push D183, then perform fresh independent D184 review of reveal/reproducibility from the committed checkpoint. S80 remains closed until D184 acceptance and a separate lifecycle decision.
+
+D183 evidence:
+- `experiments/LAB-002-social-news-radar/S70_V2_SECRET_REVEAL_D183.md`
+- `experiments/LAB-002-social-news-radar/manifests/d183-v2-secret-reveal/reveal.json`
+- `experiments/LAB-002-social-news-radar/manifests/d183-v2-secret-reveal/reveal-verification.json`
+- `experiments/LAB-002-social-news-radar/manifests/d183-v2-secret-reveal/checkpoint.json`
+- `journal/2026-10-15-d183-v2-secret-reveal.md`
+
+## Historical D182 — V2 sealed execution independently accepted; reveal authority fulfilled by D183
 
 D182 reviewed exact committed D181 checkpoint `21c21de` from a fresh detached clean worktree. The committed D181 verifier rerun passes `errors=[]`; a separate stdlib-only reviewer independently recomputes both external raw output hashes, all 448 contestant-visible tape/action/resource rows per batch, lane/input parity, AppContainer/one-core/hard resource gates, run-seal summaries, D180->D181 scientific diff and analysis-input manifest bytes/hash.
 
@@ -27,7 +46,7 @@ The review reads no evaluator truth, computes no locked quality metric, finds no
 
 **Reveal boundary:** Protocol V2's generation, run-output and analysis-input hashes are now sealed and independently accepted. Post-seal V2 seed/salt reveal is authorized **only after D182 is committed/pushed**. S80 inference remains closed.
 
-**Exact next:** commit/push D182, then D183 may publish the V2 seed/salt reveal, recompute commitments/derived PRNG masters and deterministically regenerate both locked batches to the already-sealed D180 hashes. No S80 inference in D183.
+**Historical exact next, fulfilled by D183:** V2 seed/salt reveal was published after D182 commit and both batches regenerate exactly to the pre-sealed D180 hashes. Fresh D184 independent review is now required before S80.
 
 D182 evidence:
 - `experiments/LAB-002-social-news-radar/S70_V2_EXECUTION_REVIEW_D182.md`
