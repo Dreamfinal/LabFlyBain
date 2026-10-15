@@ -3,9 +3,9 @@ schema_version: 1
 lab: LabFlyBain
 active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1
-state_id: S50
-state: FLY_READY
-status: d156_s50_exit_accepted_owner_transition_pending
+state_id: S60
+state: BENCHMARK_READY
+status: d157_owner_opened_s60_dev_harness
 last_updated: 2026-10-15
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,9 +13,27 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-**LAB-002 S50 / FLY_READY / Protocol V1 FROZEN. D156 independently ACCEPTED the D155 S50 exit gate after clean-checkpoint verification, a non-importing raw-DEV replay of Fly configs 1/18/26 over 344,064 policy ticks, and frozen-protocol/Code-immutability cross-checks. Owner transition approval is still required; S60 remains closed. A5 remains S99 archived.**
+**LAB-002 S60 / BENCHMARK_READY / Protocol V1 FROZEN. D157 records the owner's explicit acceptance of D156 and opens S60 for DEVELOPMENT-only shared Code/Fly harness, parity, isolation and measurement-readiness work. Frozen Code/Fly remain immutable; no hybrid is retained; locked LAB-002 data and S70 remain closed. A5 remains S99 archived.**
 
-## Active D156 — Independent S50 exit ACCEPTED; owner transition pending (2026-10-15)
+## Active D157 — Owner accepts D156 and opens S60 / BENCHMARK_READY (2026-10-15)
+
+The owner explicitly replied `ลุยต่อเลย` after D156 independently accepted the S50 exit gate. This authorizes the canonical transition **S50 / FLY_READY -> S60 / BENCHMARK_READY** only.
+
+Fresh transition verification immediately before D157 reran the committed D150 Code and D155 Fly verifiers with `errors=[]`; frozen Code winner/config/frontier/result hashes and frozen Fly winner/comparator dispositions/result hashes remain unchanged. Code and Fly are immutable from S60 onward.
+
+**S60 authority:** DEVELOPMENT-only shared harness/conformance/measurement readiness. Prove identical permitted canonical row bytes and causal order, common runtime/parser/guard/logging/isolation boundaries, separate policy/quota state, fresh-child one-core AppContainer parity, hard CPU/RSS ceilings, wall/CPU/RSS measurement ordering and timing qualification, and pin the S70-ready source/config/runtime/input/output/logging contract.
+
+No LAB-002 Code+Fly hybrid is retained or authorized; none was frozen by Protocol V1 or S40/S50 development evidence. S60 may not invent a new contestant.
+
+**Still closed:** Code/Fly retuning/reselection/source change; hybrid rescue; locked seed/salt generation; locked batch/tape generation or inspection; S70 execution; benchmark winner/superiority claims; protocol/schema/seed/split/DEV corpus changes; real social raw content; FlyWire; A5.
+
+**Exact next:** run a separate S60 DEV-only shared-harness/conformance/measurement-readiness work block and return S60 EXIT CANDIDATE or BLOCK. Fresh independent S60 exit review and a separate owner S60 -> S70 decision are required before any locked execution.
+
+D157 evidence:
+- `experiments/LAB-002-social-news-radar/manifests/d157-owner-accept-d156-open-s60/checkpoint.json`
+- `journal/2026-10-15-d157-owner-accept-d156-open-s60.md`
+
+## Historical D156 — Independent S50 exit ACCEPTED; fulfilled by D157 owner transition
 
 D156 reviewed exact committed D155 checkpoint `2581ae2` from a fresh detached clean worktree. The committed D155 verifier passed with `errors=[]`, recomputed winner 18, tie `[18,26]`, A=MATCHED Fly 1 vs Code 9, B=NOT_MATCHED, exact result/selection hashes, and clean tracked worktree.
 
@@ -29,7 +47,7 @@ D155 hard resource gates remain valid: max process CPU `0.078125s <= 0.10000s`, 
 
 **Independent verdict: ACCEPT S50 EXIT GATE SATISFIED.** This review does not open S60.
 
-**Exact next:** owner must explicitly accept D156 and authorize a separate S50 -> S60 / BENCHMARK_READY transition. No S60 harness/benchmark work before that decision.
+**Historical exact next, fulfilled by D157:** owner accepted D156 and opened S60 / BENCHMARK_READY. DEV-only shared harness/conformance/measurement-readiness is now the active next work; S70 remains closed.
 
 D156 evidence:
 - `experiments/LAB-002-social-news-radar/S50_REVIEW_D156.md`

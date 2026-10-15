@@ -106,26 +106,21 @@ activity than an expensive LLM/editor can inspect continuously.
 
 D-107 establishes the desired PRODUCT: a cheap Code/Fly attention/navigation
 controller for real social browsing, with LLM reasoning only after ROUTE.
-**Current first experiment: D-156 S50 / FLY_READY — S50 EXIT ACCEPTED, OWNER TRANSITION PENDING.**
-D155 froze Fly winner config 18 and DEV comparator dispositions. D156 then
-reviewed exact committed D155 checkpoint `2581ae2` from a fresh clean worktree.
-The committed verifier passes with zero errors and exact result/selection hashes.
+**Current first experiment: D-157 S60 / BENCHMARK_READY — DEV shared-harness and measurement-readiness OPEN.**
+D156 independently accepted the S50 exit gate. The owner then explicitly replied
+`ลุยต่อเลย`, accepting D156 and authorizing **S50 -> S60 / BENCHMARK_READY**.
 
-A separately authored reviewer that imports neither the S50 Fly policy nor
-selector replayed Fly configs 1/18/26 across all 448 DEV episodes (344,064
-policy ticks) and matched tuple identity, request accounting, family/exact
-metrics, all per-episode action hashes and combined digests with no replay
-errors. Independent all-32 comparator recomputation again returns winner 18,
-exact-objective tie `[18,26]`, 12 surviving Fly tuples, A=MATCHED Fly1/Code9
-with recall difference `-1/7`, and B=NOT_MATCHED.
+Frozen Code and Fly are immutable from this point. No LAB-002 hybrid was frozen,
+so S60 may not invent one. Fresh transition verification reran the committed
+D150 Code and D155 Fly verifiers with zero errors and unchanged result hashes.
 
-Frozen Fly grid/order/objective/tie cross-check passes, D154->D155 has no
-`src/scripts/tests/data` diff, and frozen D150 Code source/result remains
-unchanged. Hard resource gates remain valid; comparative CPU timing is still
-unqualified.
+S60 is DEV-only: prove identical permitted canonical inputs/causal order,
+common runtime/parser/guard/logging/isolation boundaries, fresh-child one-core
+execution parity, hard CPU/RSS accounting, wall/CPU/RSS measurement ordering
+and timer qualification, and freeze the S70-ready execution/logging contract.
 
-**D156 independently ACCEPTS the S50 exit gate.** State remains S50 and S60
-stays closed until a separate owner S50 -> S60 / BENCHMARK_READY decision.
+Locked seeds/salts/batches/tapes/outcomes, S70 execution, any Code/Fly retuning,
+hybrid rescue and benchmark winner claims remain closed.
 
 North Star:
 
@@ -480,7 +475,7 @@ If Code+Fly is retained, freeze its deterministic hybrid rule. Prove every radar
 receives equivalent causal topic signals and that workload/time/cost measurement
 is ready.
 
-**LAB-002 status: NOT STARTED.**
+**LAB-002 status: ACTIVE — D157 owner-opened DEV-only shared-harness/parity/resource-readiness phase; no hybrid retained.**
 
 ### S70 — RUNNING
 Run the frozen locked chronological social replay/collection evaluation exactly

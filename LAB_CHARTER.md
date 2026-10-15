@@ -19,27 +19,27 @@ result is valid.
 
 ## Active scope after D-093
 
-**Current D-156 amendment (2026-10-15):** LAB-002 remains at
-**S50 / FLY_READY**, and the S50 exit gate is now independently
-**ACCEPTED pending owner transition**.
+**Current D-157 amendment (2026-10-15):** LAB-002 is now at
+**S60 / BENCHMARK_READY** after the owner explicitly replied `ลุยต่อเลย` to
+D156's independent S50 exit acceptance.
 
-D156 reproduced committed D155 evidence from a fresh clean worktree and added a
-separate non-importing raw-DEV replay of Fly configs 1/18/26 over 344,064 policy
-ticks. Actions, exact metrics/family scores and all per-episode action hashes
-match D155 with no replay errors. Independent all-32 comparator recomputation
-again returns winner 18, tie `[18,26]`, A=MATCHED Fly1/Code9 with recall
-difference `-1/7`, and B=NOT_MATCHED.
+Frozen Code and Fly source/config/result evidence is immutable from this point.
+Fresh transition verification reran the committed D150 Code and D155 Fly
+verifiers with zero errors. No LAB-002 hybrid was frozen by Protocol V1 or the
+S40/S50 DEVELOPMENT evidence, so S60 may not invent a new contestant.
 
-Frozen Fly protocol constants and Code immutability cross-check cleanly. D155
-hard CPU/RSS gates remain valid; comparative CPU timing remains unqualified, so
-no speed advantage claim is made. No Code rerun, locked data or benchmark
-occurred.
+S60 authorizes DEV-only shared input/runtime/isolation/resource/measurement
+conformance: prove identical canonical row bytes and causal order, common
+runtime/parser/guard/logging boundaries, fresh-child one-core parity, hard CPU/
+RSS ceilings, wall/CPU/RSS measurement ordering and timer qualification, and
+freeze the S70-ready execution/logging contract.
 
-D156 is review-only. **S60 remains closed until a separate owner decision
-explicitly accepts D156 and authorizes S50 -> S60 / BENCHMARK_READY.**
+Locked seed/salt/batch generation or inspection, S70 execution, Code/Fly
+retuning/reselection, hybrid rescue, benchmark winner claims, real social raw
+content and FlyWire remain prohibited.
 
 The sole active canonical experiment is **LAB-002 — Social News Radar**
-at **S50 — FLY_READY**. Protocol V1 remains frozen; no scientific
+at **S60 — BENCHMARK_READY**. Protocol V1 remains frozen; no scientific
 Code/Fly winner result or real-news performance claim exists.
 
 The business role is pre-reasoning attention allocation for social/community

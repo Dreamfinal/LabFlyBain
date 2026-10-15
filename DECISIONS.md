@@ -3214,3 +3214,34 @@ Evidence:
 - `experiments/LAB-002-social-news-radar/S50_REVIEW_D156.md`
 - `experiments/LAB-002-social-news-radar/manifests/d156-independent-s50-exit-review/checkpoint.json`
 - `journal/2026-10-15-d156-independent-s50-exit-review.md`.
+
+
+## D-157 — Owner accepts D156 and opens LAB-002 S60 BENCHMARK_READY (2026-10-15)
+
+D156 independently accepted the S50 exit gate and reserved the transition for a
+separate owner decision. The owner now replied `ลุยต่อเลย`.
+
+**Decision:** accept D156 and transition LAB-002
+**S50 / FLY_READY -> S60 / BENCHMARK_READY**.
+
+Fresh transition verification reran committed D150 Code and D155 Fly verifiers
+with zero errors. Frozen Code config/frontier, frozen Fly config, DEV comparator
+dispositions and result/selection hashes remain unchanged. Code and Fly are
+immutable from S60 onward.
+
+**Authorized S60 scope:** DEVELOPMENT-only shared input/runtime/isolation/
+resource/measurement conformance. Prove identical canonical row bytes/causal
+order, common runtime/parser/guard/logging boundaries, separate private policy
+state, fresh-child one-core parity, hard CPU/RSS ceilings, measurement ordering
+and timer qualification, then freeze S70-ready execution/logging pins.
+
+No LAB-002 hybrid was frozen; S60 may not create one. No locked seeds/salts,
+locked data, S70 execution, Code/Fly retuning, benchmark winner claim, real
+social raw content, FlyWire or A5 work is authorized.
+
+Next: separate S60 DEV-only harness/readiness work, then fresh independent S60
+exit review and separate owner S60 -> S70 decision before locked execution.
+
+Evidence:
+`experiments/LAB-002-social-news-radar/manifests/d157-owner-accept-d156-open-s60/checkpoint.json`
+and `journal/2026-10-15-d157-owner-accept-d156-open-s60.md`.

@@ -1353,3 +1353,39 @@ A separate explicit owner decision is required before
 **S50 -> S60 / BENCHMARK_READY** and before any S60 harness/benchmark work.
 
 Source: D156 report, journal and manifest evidence.
+
+
+### D-157 Owner-Accepted D156 and Opened LAB-002 S60 (2026-10-15)
+
+After D156 independently accepted the LAB-002 S50 exit gate, the owner
+explicitly replied `ลุยต่อเลย`. This accepts D156 and authorizes the canonical
+transition **S50 / FLY_READY -> S60 / BENCHMARK_READY**.
+
+Fresh transition verification reran the committed D150 Code and D155 Fly
+verifiers with zero errors. Frozen Code winner config 17/frontier [9,10,17],
+frozen Fly winner config 18, frozen A=MATCHED Fly1/Code9 and B=NOT_MATCHED,
+and all result/selection hashes remain unchanged.
+
+Code and Fly are immutable from S60 onward. No LAB-002 deterministic hybrid was
+frozen by Protocol V1 or the S40/S50 DEVELOPMENT evidence; S60 therefore does
+not authorize inventing a new Code+Fly contestant.
+
+S60 authorizes DEVELOPMENT-only shared-harness and measurement-readiness work:
+prove identical permitted canonical row bytes and causal release order, common
+runtime/interpreter/parser/guard/logging/isolation boundaries, separate private
+policy/quota state, fresh-child one-core execution parity, hard child CPU <=100
+ms and peak RSS <=64 MiB, wall/CPU/RSS measurement ordering, timing
+qualification, and reproducible source/config/runtime/input/output/logging pins
+needed before S70.
+
+Locked seed/salt generation, locked batch/tape generation or inspection, S70
+execution, benchmark winner/superiority claims, Code/Fly retuning/reselection,
+hybrid rescue, protocol/data changes, real social raw content, FlyWire and A5
+work remain prohibited.
+
+Exact next is a separate S60 DEV-only shared-harness/conformance/
+measurement-readiness work block. S60 exit requires reproducible evidence,
+fresh independent S60 exit review and a separate owner S60 -> S70 decision
+before any locked execution.
+
+Source: D156 review and D157 owner journal/checkpoint.

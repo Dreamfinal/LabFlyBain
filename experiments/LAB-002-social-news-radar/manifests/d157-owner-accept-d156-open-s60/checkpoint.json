@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-157",
+  "date": "2026-10-15",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "repository": "Dreamfinal/LabFlyBain",
+  "base_commit": "dffcdf6",
+  "owner_decision": "APPROVE_D156_AND_OPEN_S60_BENCHMARK_READY",
+  "owner_reply": "ลุยต่อเลย",
+  "state_before": {
+    "id": "S50",
+    "name": "FLY_READY",
+    "status": "d156_s50_exit_accepted_owner_transition_pending"
+  },
+  "state_after": {
+    "id": "S60",
+    "name": "BENCHMARK_READY",
+    "status": "d157_owner_opened_s60_dev_harness"
+  },
+  "active_protocol": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1",
+  "protocol_status": "FROZEN",
+  "d156_review_commit": "dffcdf6",
+  "d156_verdict": "ACCEPT_S50_EXIT_GATE_SATISFIED_OWNER_TRANSITION_PENDING",
+  "frozen_code": {
+    "immutable": true,
+    "winner_index": 17,
+    "winner_tuple": {
+      "alpha": 250,
+      "kappa": 64,
+      "lambda_milli": 750,
+      "repeat_weight": 16,
+      "theta": 2048
+    },
+    "pareto_frontier": [
+      9,
+      10,
+      17
+    ],
+    "result_sha256": "5cfd2d4d0f52e122c9351684f9f634d43ee7359d0f3337214b6e46657f270bb3",
+    "selection_sha256": "428eaee64b45aafa9dd936e9fff38d82043ffe666bf4e2531fa6be327c05608e"
+  },
+  "frozen_fly": {
+    "immutable": true,
+    "winner_index": 18,
+    "winner_tuple": {
+      "eta": 250,
+      "decay_milli": 875,
+      "beta": 750,
+      "novelty_weight": 2,
+      "theta": 1200
+    },
+    "result_sha256": "96870c12cbcadcc816cfdb47f59428e6417a0e9b9a87b108b01da06a3e46c9b5",
+    "selection_sha256": "0e5b6c38fd035cc898105277dc22994319830f046568cedae276f6f97e8f4305",
+    "comparator_A": {
+      "disposition": "MATCHED",
+      "fly_index": 1,
+      "code_index": 9,
+      "fly_minus_code_recall_exact": [
+        -1,
+        7
+      ],
+      "route_gap_exact": [
+        41,
+        14336
+      ]
+    },
+    "comparator_B": {
+      "disposition": "NOT_MATCHED"
+    }
+  },
+  "fresh_transition_verification": {
+    "d150_code_verifier": "PASS/errors=[]",
+    "d155_fly_verifier": "PASS/errors=[]",
+    "code_tracked_worktree_clean": true,
+    "fly_tracked_worktree_clean": true
+  },
+  "transition_only": true,
+  "scientific_source_changed": false,
+  "development_data_changed": false,
+  "code_recalibrated_or_rerun": false,
+  "fly_recalibrated_or_rerun": false,
+  "hybrid_retained": false,
+  "hybrid_reason": "No LAB-002 deterministic hybrid was frozen by Protocol V1 or S40/S50 development evidence; S60 must not invent a new contestant.",
+  "locked_lab002_data_generated_or_inspected": false,
+  "s70_open": false,
+  "s60_scope": [
+    "Build and freeze a DEVELOPMENT-only shared Code/Fly conformance and measurement harness.",
+    "Prove both frozen policies consume identical permitted canonical row bytes in the same causal order with separate private policy/quota state.",
+    "Prove common runtime/interpreter/parser/guard/logging/isolation/resource accounting and equivalent one-core/fresh-child execution boundaries.",
+    "Verify hard child CPU <=100 ms/episode and whole-child peak RSS <=64 MiB under the shared harness.",
+    "Assess CPU timer qualification exactly: comparative CPU claims are unqualified if positive-step GCD >=1 ms or fewer than 20 positive clock steps.",
+    "Record wall/CPU/RSS measurement ordering and frozen source/config/runtime/input pins.",
+    "Dry-run on DEVELOPMENT/mechanics fixtures only; do not generate or inspect locked batches.",
+    "Freeze S70-ready execution inputs/order/logging only after S60 conformance passes."
+  ],
+  "prohibited": [
+    "No Code or Fly recalibration, reselection or contestant source change.",
+    "No new Code+Fly hybrid contestant or post-hoc rescue rule.",
+    "No locked LAB-002 seed/salt generation, batch generation, tape inspection or policy outcome.",
+    "No S70 execution.",
+    "No benchmark winner or Code/Fly superiority claim from S60.",
+    "No protocol/schema/seed/split/DEVELOPMENT-corpus change.",
+    "No real social raw-content processing, FlyWire/connectome dependency or A5 modification."
+  ],
+  "next_action": "Run a separate S60 DEV-only shared-harness/conformance/measurement-readiness work block. Return S60 EXIT CANDIDATE or BLOCK; require fresh independent S60 exit review and a separate owner S60->S70 decision before any locked execution."
+}
