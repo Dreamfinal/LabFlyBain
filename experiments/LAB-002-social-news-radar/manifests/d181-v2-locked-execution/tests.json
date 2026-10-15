@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-181",
+  "protocol_id": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2",
+  "plan": "D-179",
+  "generation": "D-180",
+  "condition": {
+    "name": "A",
+    "code_index": 9,
+    "fly_index": 1,
+    "condition_B": "NOT_MATCHED"
+  },
+  "scientific_controller_executions": {
+    "A": 1,
+    "B": 1
+  },
+  "run_A": {
+    "bytes": 1266519,
+    "sha256": "e1c0f73e91599d4779d744698a0451b881122c4f3434d92fe22da925ab76b21b",
+    "max_code_child_cpu_seconds": 0.078125,
+    "max_fly_child_cpu_seconds": 0.078125,
+    "max_code_peak_rss_bytes": 11051008,
+    "max_fly_peak_rss_bytes": 11005952
+  },
+  "run_B": {
+    "bytes": 1266735,
+    "sha256": "a60c70a22e3286f1269a0521f610969d4613b4f0df05e2964b485f19dfaff94f",
+    "max_code_child_cpu_seconds": 0.078125,
+    "max_fly_child_cpu_seconds": 0.0625,
+    "max_code_peak_rss_bytes": 11014144,
+    "max_fly_peak_rss_bytes": 11055104
+  },
+  "hard_limits": {
+    "cpu_seconds": 600,
+    "rss_bytes": 67108864
+  },
+  "cpu_comparison_qualified": false,
+  "analysis_input_manifest_sha256": "de36a2cb8234fcf422dcdd67d4802061d7a88e1d04799577cb8b7dd97d8969c2",
+  "execution_verifier": {
+    "verdict": "PASS",
+    "errors": [],
+    "truth_content_read": false,
+    "locked_quality_metrics_computed": false
+  },
+  "B_precontroller_import_failure": {
+    "preserved": true,
+    "scientific_execution_started": false,
+    "consumed_scientific_authority": false
+  },
+  "custody": {
+    "secrets_revealed": false,
+    "raw_runs_external": true,
+    "truth_external": true
+  },
+  "s80_analysis_started": false,
+  "overall": "S70_V2_EXECUTION_SEALED_PENDING_D182_REVIEW"
+}

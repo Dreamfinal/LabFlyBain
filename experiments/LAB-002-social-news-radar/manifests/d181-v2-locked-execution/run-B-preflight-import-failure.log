@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain\scripts\lab002_s70_v2.py", line 12, in <module>
+    from lab002_s70_v2 import (
+    ...<3 lines>...
+    )
+  File "C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain\scripts\lab002_s70_v2.py", line 12, in <module>
+    from lab002_s70_v2 import (
+    ...<3 lines>...
+    )
+ImportError: cannot import name 'BATCH_IDS' from 'lab002_s70_v2' (consider renaming 'C:\\Users\\Topkisser\\Documents\\AI_Workspace\\Projects\\LabFlyBain\\scripts\\lab002_s70_v2.py' if it has the same name as a library you intended to import)

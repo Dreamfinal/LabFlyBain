@@ -1,0 +1,57 @@
+{
+  "B_precontroller_cli_import_failure_consumed_scientific_authority": false,
+  "B_precontroller_cli_import_failure_preserved": true,
+  "analysis_input_manifest_sha256": "de36a2cb8234fcf422dcdd67d4802061d7a88e1d04799577cb8b7dd97d8969c2",
+  "batches": {
+    "LAB002-V2-LOCKED-A": {
+      "resource_gates": {
+        "code_cpu_qualified_episodes": 0,
+        "cpu_comparison_qualified": false,
+        "cpu_hard_ceiling_seconds": 600.0,
+        "fly_cpu_qualified_episodes": 0,
+        "max_code_child_cpu_seconds": 0.078125,
+        "max_code_peak_rss_bytes": 11051008,
+        "max_fly_child_cpu_seconds": 0.078125,
+        "max_fly_peak_rss_bytes": 11005952,
+        "rss_hard_ceiling_bytes": 67108864
+      },
+      "run_output_bytes": 1266519,
+      "run_output_sha256": "e1c0f73e91599d4779d744698a0451b881122c4f3434d92fe22da925ab76b21b",
+      "truth_sha256_from_presealed_generation_only": "e98964ef9b3bee40b3c4fec099dcbe63b8e0edb46324c71b0b7f79287d34f712",
+      "visible_sha256": "d0a852b5a8df14f3977e0716253b3c61817a06d4c64ea823ef430b62c798b830"
+    },
+    "LAB002-V2-LOCKED-B": {
+      "resource_gates": {
+        "code_cpu_qualified_episodes": 0,
+        "cpu_comparison_qualified": false,
+        "cpu_hard_ceiling_seconds": 600.0,
+        "fly_cpu_qualified_episodes": 0,
+        "max_code_child_cpu_seconds": 0.078125,
+        "max_code_peak_rss_bytes": 11014144,
+        "max_fly_child_cpu_seconds": 0.0625,
+        "max_fly_peak_rss_bytes": 11055104,
+        "rss_hard_ceiling_bytes": 67108864
+      },
+      "run_output_bytes": 1266735,
+      "run_output_sha256": "a60c70a22e3286f1269a0521f610969d4613b4f0df05e2964b485f19dfaff94f",
+      "truth_sha256_from_presealed_generation_only": "688db426c3fc99b9f2798f683365b6c53858ec5d8d9da89c475e23d6853c3dff",
+      "visible_sha256": "3d6c6c82c715d071b5fa1086ee3810d250fb61655e8cd36fa1f2e5b4b0a45c9d"
+    }
+  },
+  "code_index": 9,
+  "condition": "A",
+  "condition_B": "NOT_MATCHED",
+  "decision_id": "D-181",
+  "errors": [],
+  "fly_index": 1,
+  "locked_quality_metrics_computed": false,
+  "protocol_id": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2",
+  "schema_version": 1,
+  "scientific_controller_executions": {
+    "A": 1,
+    "B": 1
+  },
+  "secret_reveal_artifacts_tracked": [],
+  "truth_content_read_by_this_verifier": false,
+  "verdict": "PASS"
+}

@@ -1,0 +1,15 @@
+{
+  "batch_id": "LAB002-V2-LOCKED-A",
+  "run_output_sha256": "e1c0f73e91599d4779d744698a0451b881122c4f3434d92fe22da925ab76b21b",
+  "resource_gates": {
+    "max_code_child_cpu_seconds": 0.078125,
+    "max_fly_child_cpu_seconds": 0.078125,
+    "max_code_peak_rss_bytes": 11051008,
+    "max_fly_peak_rss_bytes": 11005952,
+    "code_cpu_qualified_episodes": 0,
+    "fly_cpu_qualified_episodes": 0,
+    "cpu_comparison_qualified": false,
+    "cpu_hard_ceiling_seconds": 600.0,
+    "rss_hard_ceiling_bytes": 67108864
+  }
+}

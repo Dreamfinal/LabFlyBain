@@ -3697,3 +3697,34 @@ Evidence:
 - `experiments/LAB-002-social-news-radar/manifests/d180-v2-locked-generation/checkpoint.json`
 - `experiments/LAB-002-social-news-radar/manifests/d180-v2-locked-generation/generation-verification.json`
 - `journal/2026-10-15-d180-v2-locked-generation.md`.
+
+
+## D-181 — Seal Protocol V2 locked A/B execution outputs (2026-10-15)
+
+Frozen Code9/Fly1 executed exactly once on each D180 V2 locked batch under D179.
+
+Run-output SHA-256:
+- A: e1c0f73e91599d4779d744698a0451b881122c4f3434d92fe22da925ab76b21b
+- B: a60c70a22e3286f1269a0521f610969d4613b4f0df05e2964b485f19dfaff94f
+
+Analysis-input manifest SHA-256:
+de36a2cb8234fcf422dcdd67d4802061d7a88e1d04799577cb8b7dd97d8969c2
+
+Independent verifier PASS/errors=[] over all contestant-visible tape hashes,
+action traces, lane/input parity, AppContainer/one-core execution, 600s CPU /
+64 MiB RSS gates, public run seals and analysis-input sealing. No evaluator
+truth or locked quality metric is used.
+
+A preserved B CLI import failure occurred before controller startup and does not
+count as a scientific execution. The subsequent B controller run is the only
+scientific B attempt.
+
+Secrets remain unrevealed; S80 remains CLOSED.
+
+**Decision:** accept D181 as sealed S70 V2 execution evidence pending fresh
+independent D182 review before reveal.
+
+Evidence:
+- `experiments/LAB-002-social-news-radar/S70_V2_LOCKED_EXECUTION_D181.md`
+- `experiments/LAB-002-social-news-radar/manifests/d181-v2-locked-execution/checkpoint.json`
+- `journal/2026-10-15-d181-v2-locked-execution.md`.

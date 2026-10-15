@@ -2202,3 +2202,44 @@ Code9/Fly1 execute exactly once on V2 A and once on V2 B under D179. Seal raw
 run-output hashes and analysis-input manifest before reveal.
 
 Source: D180 report, seals, verification, checkpoint and journal.
+
+
+### D-181 Protocol V2 Locked A/B Execution + Analysis-Input Seal (2026-10-15)
+
+Under committed D179 authority and sealed D180 generation, frozen condition A
+Code9/Fly1 completed exactly one scientific controller execution on each fresh
+V2 locked batch A and B.
+
+Public run-output seals:
+- A SHA-256 e1c0f73e91599d4779d744698a0451b881122c4f3434d92fe22da925ab76b21b
+- B SHA-256 a60c70a22e3286f1269a0521f610969d4613b4f0df05e2964b485f19dfaff94f
+
+The S70 analysis-input manifest is sealed at
+de36a2cb8234fcf422dcdd67d4802061d7a88e1d04799577cb8b7dd97d8969c2.
+
+Independent D181 verification checks contestant-visible locked tape hashes,
+448 ordinals/batch, action-trace bytes/hashes, exact lane rule,
+input/consumed SHA parity, AppContainer/one-core isolation, hard 600 s CPU /
+64 MiB RSS limits, run-seal resource summaries and analysis-input sealing.
+Verdict PASS, errors=[].
+
+The verifier reads no evaluator truth content and computes no locked
+recall/route/continuation/dominance/winner metric.
+
+A B-side CLI invocation first failed at Python import because an unnecessary
+PYTHONPATH override caused script/library name shadowing. That failure occurred
+before verify_plan/controller startup and produced no raw output/seal/failure
+artifact. It is preserved as a non-scientific pre-controller invocation event
+and did not consume B scientific one-pass authority. The subsequent one and
+only B controller execution completed successfully.
+
+CPU-qualified episodes remain 0/448 for both policies in both batches, so
+comparative CPU remains UNQUALIFIED and no speed advantage claim is made.
+
+Raw locked data and raw action/resource traces remain evaluator-only outside
+Git. Secrets remain unrevealed. S80 remains closed.
+
+Exact next: commit/push D181 and perform a fresh independent D182 review. Only
+after D182 accepts the sealed execution may V2 seed/salt reveal occur.
+
+Source: D181 report, journal and manifest evidence.

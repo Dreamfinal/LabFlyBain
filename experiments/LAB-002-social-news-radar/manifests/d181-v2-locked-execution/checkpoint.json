@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-181",
+  "date": "2026-10-15",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "state": "S70 / RUNNING",
+  "protocol_id": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2",
+  "status": "V2_LOCKED_EXECUTION_AND_ANALYSIS_INPUT_SEALED_REVIEW_PENDING",
+  "plan_commit": "d5f3f9a",
+  "generation_commit": "1475cf4",
+  "condition": {
+    "name": "A",
+    "code_index": 9,
+    "fly_index": 1,
+    "condition_B": "NOT_MATCHED"
+  },
+  "batches": {
+    "A": {
+      "episodes": 448,
+      "fresh_child_runs": 896,
+      "run_output_sha256": "e1c0f73e91599d4779d744698a0451b881122c4f3434d92fe22da925ab76b21b",
+      "hard_gates": "PASS"
+    },
+    "B": {
+      "episodes": 448,
+      "fresh_child_runs": 896,
+      "run_output_sha256": "a60c70a22e3286f1269a0521f610969d4613b4f0df05e2964b485f19dfaff94f",
+      "hard_gates": "PASS"
+    }
+  },
+  "analysis_input_manifest_sha256": "de36a2cb8234fcf422dcdd67d4802061d7a88e1d04799577cb8b7dd97d8969c2",
+  "verification": {
+    "verdict": "PASS",
+    "errors": []
+  },
+  "B_precontroller_import_failure_non_scientific": true,
+  "B_scientific_controller_execution_count": 1,
+  "secrets_revealed": false,
+  "locked_quality_metrics_computed": false,
+  "s80_open": false,
+  "verdict": "S70_V2_EXECUTION_SEALED_PENDING_INDEPENDENT_D182_REVIEW",
+  "next_action": "Commit/push D181, then perform independent D182 sealed-execution review before any V2 secret reveal."
+}

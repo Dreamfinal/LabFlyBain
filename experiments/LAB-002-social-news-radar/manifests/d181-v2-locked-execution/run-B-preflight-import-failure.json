@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-181",
+  "event": "B_PRECONTROLLER_CLI_IMPORT_FAILURE",
+  "batch_id": "LAB002-V2-LOCKED-B",
+  "scientific_execution_started": false,
+  "plan_verified": false,
+  "controller_process_started": false,
+  "external_raw_output_exists": false,
+  "run_seal_exists": false,
+  "failure_output_exists": false,
+  "cause": "CLI module-name shadowing caused by launching scripts/lab002_s70_v2.py with PYTHONPATH=src; ImportError occurred before verify_plan/main execution.",
+  "disposition": "NON_SCIENTIFIC_PREFLIGHT_INVOCATION_FAILURE; does not consume D179 one-pass locked-controller authority for batch B.",
+  "next_action": "Relaunch the same frozen D179 B execution once with the correct CLI environment and no PYTHONPATH override."
+}

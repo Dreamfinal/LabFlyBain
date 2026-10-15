@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2
 state_id: S70
 state: RUNNING
-status: d180_v2_locked_generation_sealed_execution_pending
+status: d181_v2_locked_execution_sealed_review_pending
 last_updated: 2026-10-15
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,9 +13,34 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-**LAB-002 S70 / RUNNING / Protocol V2 ACTIVE. D180 generated exactly the two D179-authorized fresh V2 locked batches A/B once and sealed public visible/truth/manifest hashes. Independent external-custody verification passes with errors=[]; both manifests report Protocol V2, A/B hashes differ, secrets remain unrevealed, and controller execution has not started. A5 remains S99 archived.**
+**LAB-002 S70 / RUNNING / Protocol V2 ACTIVE. D181 completed the frozen D179 condition-A Code9/Fly1 execution exactly once on each fresh V2 locked batch A/B, sealed both raw run-output hashes plus the analysis-input manifest hash, and independently verified contestant-tape/action/resource parity with `errors=[]` without reading evaluator truth. Secrets remain unrevealed and no S80 quality/inference metric has been computed. D181 is pending fresh independent review before reveal. A5 remains S99 archived.**
 
-## Active D180 — V2 locked A/B generated and sealed; execution pending (2026-10-15)
+## Active D181 — V2 A/B execution + analysis-input sealed; D182 review pending (2026-10-15)
+
+Batch A completed one scientific controller execution: 448 episodes / 896 fresh children; raw output SHA `e1c0f73e...6b21b`; max Code/Fly child CPU `0.078125/0.078125s`; hard 600s/64MiB gates pass.
+
+Batch B completed one scientific controller execution: 448 episodes / 896 fresh children; raw output SHA `a60c70a2...ff94f`; max Code/Fly child CPU `0.078125/0.0625s`; hard gates pass. A prior CLI invocation with an unnecessary `PYTHONPATH=src` failed at import before `verify_plan()` or any controller process; that pre-controller event is preserved separately and did not consume B scientific one-pass authority.
+
+The sealed analysis-input manifest SHA is `de36a2cb8234fcf422dcdd67d4802061d7a88e1d04799577cb8b7dd97d8969c2` and binds D180 visible/truth hashes, D175/D179 commitments and D181 A/B run-output hashes.
+
+Independent D181 execution verification reads no evaluator truth content and recomputes no locked quality metric. It validates all 448 ordinals per batch, contestant-visible tape hashes, lane assignment, raw action bytes/action hashes, input/consumed SHA parity, AppContainer identity, one-core affinity, 600s/64MiB hard gates, run-seal resource summaries and analysis-input seal. Verdict: **PASS, errors=[]**.
+
+CPU-qualified episodes remain 0/448 for both policies in both batches, so comparative CPU remains **UNQUALIFIED** and no speed advantage claim is made.
+
+**Boundary:** raw locked observations/truth and raw action/resource traces remain evaluator-only outside Git; seed/salt/derived masters remain unrevealed; locked recall/route/continuation/dominance/winner metrics are not computed; S80 remains closed.
+
+**Exact next:** commit/push D181, then perform fresh independent D182 review from the committed checkpoint. Only after D182 accepts the sealed execution may V2 seed/salt reveal occur for reproducibility.
+
+D181 evidence:
+- `experiments/LAB-002-social-news-radar/S70_V2_LOCKED_EXECUTION_D181.md`
+- `experiments/LAB-002-social-news-radar/manifests/d181-v2-locked-execution/run-A-seal.json`
+- `experiments/LAB-002-social-news-radar/manifests/d181-v2-locked-execution/run-B-seal.json`
+- `experiments/LAB-002-social-news-radar/manifests/d181-v2-locked-execution/analysis-input-seal.json`
+- `experiments/LAB-002-social-news-radar/manifests/d181-v2-locked-execution/execution-verification.json`
+- `experiments/LAB-002-social-news-radar/manifests/d181-v2-locked-execution/checkpoint.json`
+- `journal/2026-10-15-d181-v2-locked-execution.md`
+
+## Historical D180 — V2 locked A/B generated and sealed; fulfilled by D181 execution
 
 After D179 was committed/pushed, V2 A and B were generated exactly once from the retained D175 evaluator secrets. No retry, replacement, top-up, exclusion or outcome-based batch choice occurred.
 
@@ -25,7 +50,7 @@ Independent generation-seal verification confirms commitments, bytes, manifest h
 
 **Boundary:** raw V2 observations/truth remain external evaluator-only; secrets unrevealed; controller execution=false; S80=false.
 
-**Exact next:** commit/push D180. Only after `origin/main` contains D180 may frozen Code9/Fly1 execute exactly once on V2 A and once on V2 B under D179. Seal raw run-output and analysis-input hashes before reveal.
+**Historical exact next, fulfilled by D181:** D180 was pushed; Code9/Fly1 executed exactly once on V2 A/B, and raw run-output plus analysis-input hashes are sealed. D182 independent review is now required before secret reveal.
 
 D180 evidence:
 - `experiments/LAB-002-social-news-radar/S70_V2_LOCKED_GENERATION_D180.md`

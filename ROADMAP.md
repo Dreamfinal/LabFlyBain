@@ -106,19 +106,24 @@ activity than an expensive LLM/editor can inspect continuously.
 
 D-107 establishes the desired PRODUCT: a cheap Code/Fly attention/navigation
 controller for real social browsing, with LLM reasoning only after ROUTE.
-**Current first experiment: D-180 S70 / RUNNING — fresh V2 locked A/B GENERATED + SEALED; execution pending.**
-After D179 was committed/pushed, the two fresh V2 batches were generated exactly
-once from the retained D175 evaluator commitments/secrets. No retry, replacement,
-top-up, exclusion or outcome-based batch choice occurred.
+**Current first experiment: D-181 S70 / RUNNING — V2 A/B controller execution + analysis-input SEALED; D182 review pending.**
+Frozen Code9/Fly1 completed exactly one scientific controller execution on each
+fresh V2 locked batch A/B. Public run seals bind evaluator-only raw action/resource
+outputs: A `e1c0f73e...6b21b`, B `a60c70a2...ff94f`. The sealed analysis-input
+manifest SHA is `de36a2cb...69c2`.
 
-Both A/B contain 448 episodes / 114,688 rows, 112 pair checks and max nuisance
-BA 0.5; contestant/evaluator manifests report Protocol V2. Independent external-
-custody verification confirms commitments, visible/truth bytes, manifest hashes,
-internal generation hashes/quality and distinct A/B outputs with errors=[].
+Independent D181 verification checks all 448 contestant-visible tape hashes per
+batch, raw action bytes/hashes, alternating lane assignment, input/consumed parity,
+AppContainer/one-core isolation, 600s CPU / 64 MiB RSS gates, run-seal summaries
+and analysis-input sealing with `errors=[]`, without reading evaluator truth or
+computing any locked quality metric.
 
-Raw V2 data and secrets remain outside Git; secrets/master unrevealed. Controller
-execution has not started. Exact next is commit/push D180; only after remote
-publication may frozen Code9/Fly1 execute once on A and once on B.
+A pre-controller B CLI import failure caused by a PYTHONPATH override is preserved
+separately; it occurred before verify_plan/controller startup and did not consume
+scientific B authority. The subsequent one and only B controller execution passed.
+
+Secrets remain unrevealed; S80 remains closed. Exact next is commit/push D181 and
+fresh independent D182 review before V2 seed/salt reveal.
 
 North Star:
 
@@ -479,7 +484,7 @@ is ready.
 Run the frozen locked chronological social replay/collection evaluation exactly
 under the frozen protocol.
 
-**LAB-002 status: ACTIVE / V2-GENERATION-SEALED — D180 fresh A/B generated exactly once and sealed; must be committed/pushed before controller execution.**
+**LAB-002 status: ACTIVE / V2-EXECUTION-SEALED — D181 Code9/Fly1 A/B executions and analysis-input hash sealed; independent D182 review required before secret reveal.**
 
 ### S80 — ANALYZING
 Calculate the predeclared Story Recall, LLM Workload/Token Reduction,
