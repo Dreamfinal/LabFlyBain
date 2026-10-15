@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-158",
+  "date": "2026-10-15",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "phase": "S60 / BENCHMARK_READY",
+  "status": "S60_SHARED_HARNESS_IMPLEMENTATION_VALIDATED_FULL_DEV_PLAN_REQUIRED",
+  "base_commit": "d33ef3c",
+  "implementation_commit": "3f24f28",
+  "implementation_files": [
+    {
+      "path": "src/lab002_s60_shared.py",
+      "bytes": 11422,
+      "sha256": "0b253f0f619b1ee5e9dbc432ddf048514ae8d1d5f157befef166e0f5ac2da4ab",
+      "git_blob_sha1": "970988657fdd718c4372dba36dc78a704efc52d0"
+    },
+    {
+      "path": "scripts/lab002_s60.py",
+      "bytes": 10023,
+      "sha256": "31d4fcb1e6c86f16e7839ba8b7f0a1c26349ebea533b851e8fb228aa11c864fa",
+      "git_blob_sha1": "e5b52588994e447a1dbe622089126a5b6d0eac0b"
+    },
+    {
+      "path": "tests/synthetic_attention_s60/test_shared_harness.py",
+      "bytes": 3271,
+      "sha256": "26aca939d13dab0ede17436ffd26a0933207e9e02a204947e213e547faabc5a4",
+      "git_blob_sha1": "d9e4446a9e3d6a7528dcf3e82705e99680b1f08c"
+    }
+  ],
+  "frozen_operating_point": {
+    "condition": "A",
+    "code_index": 9,
+    "fly_index": 1,
+    "condition_B": "NOT_MATCHED",
+    "code_result_sha256": "5cfd2d4d0f52e122c9351684f9f634d43ee7359d0f3337214b6e46657f270bb3",
+    "fly_result_sha256": "96870c12cbcadcc816cfdb47f59428e6417a0e9b9a87b108b01da06a3e46c9b5"
+  },
+  "harness_contract": {
+    "dev_tapes_loaded_from_contestant_manifest_and_observations_only": true,
+    "evaluator_truth_read": false,
+    "encoder_validation_once_before_both_children": true,
+    "identical_raw_tape_bytes_to_both_policies": true,
+    "causal_one_row_then_action": true,
+    "separate_private_policy_state": true,
+    "separate_policy_quota_state": true,
+    "two_appcontainer_lanes": true,
+    "lane_swap_smoke": true,
+    "full_dev_lane_balance_plan": "alternate by episode ordinal; 224/224 each policy/lane",
+    "encoder_cpu_clock": "time.process_time_ns",
+    "encoder_wall_clock": "time.perf_counter_ns",
+    "child_cpu": "GetProcessTimes launch-through-exit",
+    "child_wall": "monotonic child launch-through-exit",
+    "end_to_end_cpu": "encoder CPU + child process CPU",
+    "end_to_end_wall": "encoder start through each child completion",
+    "peak_rss": "whole-child peak working set",
+    "cpu_qualification": "at least 20 positive steps and positive-step GCD <1ms",
+    "cpu_unqualified_is_not_hard_failure": true
+  },
+  "clean_smoke": {
+    "sha256": "9527c901d68f89fb0bece87031471992a1eb964bb6aabe84b565c4eaf8abf9e2",
+    "parity_pass": true,
+    "hard_resource_pass": true,
+    "cpu_comparison_qualified": false
+  },
+  "source_changes": {
+    "frozen_code": false,
+    "frozen_fly": false,
+    "development_data": false,
+    "protocol": false
+  },
+  "official_full_dev_run_started": false,
+  "locked_data_generated_or_inspected": false,
+  "s70_open": false,
+  "verdict": "S60_IMPLEMENTATION_CONFORMANCE_VALIDATED",
+  "next_action": "Freeze and push a precommitted D159 full-448 DEVELOPMENT shared-harness plan using implementation commit 3f24f28. Only after D159 is committed/pushed execute one D160 full DEV readiness run."
+}

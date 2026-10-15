@@ -1389,3 +1389,47 @@ fresh independent S60 exit review and a separate owner S60 -> S70 decision
 before any locked execution.
 
 Source: D156 review and D157 owner journal/checkpoint.
+
+
+### D-158 S60 Shared Harness Implementation/Conformance — VALIDATED (2026-10-15)
+
+D-158 adds only S60 shared-harness source/test/runner at implementation commit
+`3f24f28`. Frozen Code, frozen Fly, Protocol V1 and DEVELOPMENT bytes remain
+unchanged.
+
+The harness replays only the already-frozen condition A operating point:
+Code config 9 and Fly config 1. Condition B remains NOT_MATCHED. No LAB-002
+hybrid is retained or created.
+
+The harness loads DEVELOPMENT tapes only from contestant manifest/observations,
+does not read evaluator truth for replay, validates each canonical tape once,
+then releases identical raw row bytes to Code/Fly in causal one-row-then-action
+order with separate private policy/quota state. The full planned run alternates
+AppContainer lanes by episode ordinal so each policy uses each lane 224 times.
+
+Measurement accounting is explicit:
+- encoder CPU: process_time_ns;
+- encoder wall: perf_counter_ns;
+- child CPU: inherited GetProcessTimes launch-through-exit;
+- child wall: monotonic launch-through-exit;
+- end-to-end CPU: encoder CPU + child CPU;
+- end-to-end wall: encoder start through policy child completion;
+- peak RSS: whole-child peak working set;
+- CPU comparison qualification: at least 20 positive clock steps and positive-
+  step GCD <1 ms; otherwise comparative CPU is UNQUALIFIED, not a hard failure.
+
+Clean detached-worktree evidence at exact `3f24f28` passes S60 5/5, S40 12/12,
+S50 10/10, D124 22/22, S30 6/6, D150 Code verifier and D155 Fly verifier.
+S20 15/15 passed before source freeze. A two-run AppContainer lane-swap smoke
+passes identical input/consumed SHA, AppContainer identity, one-core affinity,
+no capabilities, hard resource ceilings and lane symmetry. CPU comparison is
+correctly UNQUALIFIED.
+
+No full 448-episode S60 DEV readiness run, locked-data access, S70 execution or
+winner/superiority claim occurs in D158.
+
+State remains **S60 / BENCHMARK_READY**. Exact next is a precommitted D159
+full-448 DEVELOPMENT shared-harness plan referencing `3f24f28`; only after
+D159 is committed and pushed may one D160 full DEV readiness run execute.
+
+Source: D158 report, journal, checkpoint, tests and clean smoke evidence.

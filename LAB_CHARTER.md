@@ -19,24 +19,23 @@ result is valid.
 
 ## Active scope after D-093
 
-**Current D-157 amendment (2026-10-15):** LAB-002 is now at
-**S60 / BENCHMARK_READY** after the owner explicitly replied `ลุยต่อเลย` to
-D156's independent S50 exit acceptance.
+**Current D-158 amendment (2026-10-15):** LAB-002 remains at
+**S60 / BENCHMARK_READY** with the shared DEV harness implementation/conformance
+validated at commit `3f24f28`.
 
-Frozen Code and Fly source/config/result evidence is immutable from this point.
-Fresh transition verification reran the committed D150 Code and D155 Fly
-verifiers with zero errors. No LAB-002 hybrid was frozen by Protocol V1 or the
-S40/S50 DEVELOPMENT evidence, so S60 may not invent a new contestant.
+Frozen Code/Fly remain unchanged. The S60 harness uses only frozen condition A
+(Code9/Fly1), contestant-visible DEV tapes, identical causal row bytes, separate
+private policy/quota state and the inherited AppContainer execution boundary.
+Encoder CPU/wall, child CPU/wall/RSS and end-to-end CPU/wall are explicitly
+recorded under the frozen timing-qualification rule.
 
-S60 authorizes DEV-only shared input/runtime/isolation/resource/measurement
-conformance: prove identical canonical row bytes and causal order, common
-runtime/parser/guard/logging boundaries, fresh-child one-core parity, hard CPU/
-RSS ceilings, wall/CPU/RSS measurement ordering and timer qualification, and
-freeze the S70-ready execution/logging contract.
+Clean tests/verifiers and lane-swap smoke pass byte parity, isolation, one-core
+and hard resource ceilings; comparative CPU remains UNQUALIFIED as required.
+No hybrid is retained.
 
-Locked seed/salt/batch generation or inspection, S70 execution, Code/Fly
-retuning/reselection, hybrid rescue, benchmark winner claims, real social raw
-content and FlyWire remain prohibited.
+The certifying full-448 DEV readiness run has not started. A precommitted D159
+plan is required before D160. Locked data, S70 execution, retuning and winner
+claims remain prohibited.
 
 The sole active canonical experiment is **LAB-002 — Social News Radar**
 at **S60 — BENCHMARK_READY**. Protocol V1 remains frozen; no scientific

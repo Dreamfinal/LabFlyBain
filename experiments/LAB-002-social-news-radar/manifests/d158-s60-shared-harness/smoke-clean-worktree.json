@@ -1,0 +1,176 @@
+{
+  "isolation": {
+    "appcontainer_sids": [
+      "S-1-15-2-3772490297-460685873-1688849348-3339791495-3994151171-3168717157-1610209765",
+      "S-1-15-2-759963357-2240268976-3082604620-2035487891-656354609-4270753445-2548658231"
+    ],
+    "inherited_handles": [
+      "stdin",
+      "stdout",
+      "stderr"
+    ],
+    "lanes": 2,
+    "mechanism": "Windows AppContainer low-integrity token",
+    "no_capabilities_granted": true,
+    "one_core_affinity_per_child": true,
+    "supervisor_polling": "busy-poll; child semantics and limits unchanged",
+    "tape_or_truth_files_granted": false
+  },
+  "lane_swap_runs": [
+    {
+      "code": {
+        "action_sha256": "3d6876a0146de8576eb2395a858de1213d1b92c65b779df3a331cfd5a4584546",
+        "end_to_end_cpu_seconds": 0.015625,
+        "end_to_end_wall_seconds": 0.1097288,
+        "lane": 0,
+        "resource": {
+          "affinity_mask": 1,
+          "consumed_sha256": "974ece04e5aff15e89681ff7b573da2434461acbc235d2d27c537f9bc4a8f0d1",
+          "cpu_positive_step_gcd_100ns": 156250,
+          "cpu_positive_steps": 1,
+          "cpu_qualified": false,
+          "exit_code": 0,
+          "identity": {
+            "is_app_container": true,
+            "package_sid": "S-1-15-2-3772490297-460685873-1688849348-3339791495-3994151171-3168717157-1610209765"
+          },
+          "input_sha256": "974ece04e5aff15e89681ff7b573da2434461acbc235d2d27c537f9bc4a8f0d1",
+          "lane": 0,
+          "monotonic_wall_seconds": 0.09262180000223452,
+          "peak_rss_bytes": 10993664,
+          "pid": 6044,
+          "process_cpu_seconds": 0.015625,
+          "stderr": ""
+        }
+      },
+      "encoder": {
+        "encoder_cpu_seconds": 0.0,
+        "encoder_finished_perf_counter_ns": 44506717744200,
+        "encoder_started_perf_counter_ns": 44506712467100,
+        "encoder_wall_seconds": 0.0052771
+      },
+      "fly": {
+        "action_sha256": "3d6876a0146de8576eb2395a858de1213d1b92c65b779df3a331cfd5a4584546",
+        "end_to_end_cpu_seconds": 0.046875,
+        "end_to_end_wall_seconds": 0.1262794,
+        "lane": 1,
+        "resource": {
+          "affinity_mask": 1,
+          "consumed_sha256": "974ece04e5aff15e89681ff7b573da2434461acbc235d2d27c537f9bc4a8f0d1",
+          "cpu_positive_step_gcd_100ns": 156250,
+          "cpu_positive_steps": 3,
+          "cpu_qualified": false,
+          "exit_code": 0,
+          "identity": {
+            "is_app_container": true,
+            "package_sid": "S-1-15-2-759963357-2240268976-3082604620-2035487891-656354609-4270753445-2548658231"
+          },
+          "input_sha256": "974ece04e5aff15e89681ff7b573da2434461acbc235d2d27c537f9bc4a8f0d1",
+          "lane": 1,
+          "monotonic_wall_seconds": 0.10705389999930048,
+          "peak_rss_bytes": 10989568,
+          "pid": 6528,
+          "process_cpu_seconds": 0.046875,
+          "stderr": ""
+        }
+      },
+      "pair_wall_seconds": 0.1262794,
+      "tape_sha256": "974ece04e5aff15e89681ff7b573da2434461acbc235d2d27c537f9bc4a8f0d1"
+    },
+    {
+      "code": {
+        "action_sha256": "3d6876a0146de8576eb2395a858de1213d1b92c65b779df3a331cfd5a4584546",
+        "end_to_end_cpu_seconds": 0.015625,
+        "end_to_end_wall_seconds": 0.1032312,
+        "lane": 1,
+        "resource": {
+          "affinity_mask": 1,
+          "consumed_sha256": "974ece04e5aff15e89681ff7b573da2434461acbc235d2d27c537f9bc4a8f0d1",
+          "cpu_positive_step_gcd_100ns": 0,
+          "cpu_positive_steps": 0,
+          "cpu_qualified": false,
+          "exit_code": 0,
+          "identity": {
+            "is_app_container": true,
+            "package_sid": "S-1-15-2-759963357-2240268976-3082604620-2035487891-656354609-4270753445-2548658231"
+          },
+          "input_sha256": "974ece04e5aff15e89681ff7b573da2434461acbc235d2d27c537f9bc4a8f0d1",
+          "lane": 1,
+          "monotonic_wall_seconds": 0.09474899999622721,
+          "peak_rss_bytes": 10997760,
+          "pid": 9132,
+          "process_cpu_seconds": 0.015625,
+          "stderr": ""
+        }
+      },
+      "encoder": {
+        "encoder_cpu_seconds": 0.0,
+        "encoder_finished_perf_counter_ns": 44506844277600,
+        "encoder_started_perf_counter_ns": 44506839116200,
+        "encoder_wall_seconds": 0.0051614
+      },
+      "fly": {
+        "action_sha256": "3d6876a0146de8576eb2395a858de1213d1b92c65b779df3a331cfd5a4584546",
+        "end_to_end_cpu_seconds": 0.03125,
+        "end_to_end_wall_seconds": 0.1182278,
+        "lane": 0,
+        "resource": {
+          "affinity_mask": 1,
+          "consumed_sha256": "974ece04e5aff15e89681ff7b573da2434461acbc235d2d27c537f9bc4a8f0d1",
+          "cpu_positive_step_gcd_100ns": 156250,
+          "cpu_positive_steps": 1,
+          "cpu_qualified": false,
+          "exit_code": 0,
+          "identity": {
+            "is_app_container": true,
+            "package_sid": "S-1-15-2-3772490297-460685873-1688849348-3339791495-3994151171-3168717157-1610209765"
+          },
+          "input_sha256": "974ece04e5aff15e89681ff7b573da2434461acbc235d2d27c537f9bc4a8f0d1",
+          "lane": 0,
+          "monotonic_wall_seconds": 0.10875630000373349,
+          "peak_rss_bytes": 10989568,
+          "pid": 3864,
+          "process_cpu_seconds": 0.03125,
+          "stderr": ""
+        }
+      },
+      "pair_wall_seconds": 0.1182278,
+      "tape_sha256": "974ece04e5aff15e89681ff7b573da2434461acbc235d2d27c537f9bc4a8f0d1"
+    }
+  ],
+  "summary": {
+    "cpu_comparison_note": "UNQUALIFIED: frozen Protocol V1 forbids comparative CPU claims",
+    "cpu_comparison_qualified": false,
+    "parity": {
+      "all_consumed_sha_equal": true,
+      "all_tape_sha_equal": true
+    },
+    "policies": {
+      "code": {
+        "all_appcontainer": true,
+        "all_input_consumed_hash_match": true,
+        "all_one_core": true,
+        "cpu_qualified_episodes": 0,
+        "episodes": 2,
+        "max_child_cpu_seconds": 0.015625,
+        "max_child_wall_seconds": 0.09474899999622721,
+        "max_end_to_end_cpu_seconds": 0.015625,
+        "max_end_to_end_wall_seconds": 0.1097288,
+        "max_peak_rss_bytes": 10997760
+      },
+      "fly": {
+        "all_appcontainer": true,
+        "all_input_consumed_hash_match": true,
+        "all_one_core": true,
+        "cpu_qualified_episodes": 0,
+        "episodes": 2,
+        "max_child_cpu_seconds": 0.046875,
+        "max_child_wall_seconds": 0.10875630000373349,
+        "max_end_to_end_cpu_seconds": 0.046875,
+        "max_end_to_end_wall_seconds": 0.1262794,
+        "max_peak_rss_bytes": 10989568
+      }
+    },
+    "runs": 2
+  }
+}

@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1
 state_id: S60
 state: BENCHMARK_READY
-status: d157_owner_opened_s60_dev_harness
+status: d158_s60_shared_harness_validated_full_dev_plan_required
 last_updated: 2026-10-15
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,9 +13,28 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-**LAB-002 S60 / BENCHMARK_READY / Protocol V1 FROZEN. D157 records the owner's explicit acceptance of D156 and opens S60 for DEVELOPMENT-only shared Code/Fly harness, parity, isolation and measurement-readiness work. Frozen Code/Fly remain immutable; no hybrid is retained; locked LAB-002 data and S70 remain closed. A5 remains S99 archived.**
+**LAB-002 S60 / BENCHMARK_READY / Protocol V1 FROZEN. D158 validates the S60 shared Code9/Fly1 DEV harness and measurement contract from clean commit `3f24f28`: byte parity, lane symmetry, AppContainer/one-core isolation and hard resource ceilings pass; comparative CPU remains UNQUALIFIED by frozen timer rules. Full 448-episode DEV readiness run has not started; a precommitted D159 plan is required. Locked data and S70 remain closed. A5 remains S99 archived.**
 
-## Active D157 — Owner accepts D156 and opens S60 / BENCHMARK_READY (2026-10-15)
+## Active D158 — S60 shared harness implementation/conformance validated; D159 full-DEV plan required (2026-10-15)
+
+D158 adds only S60 shared-harness source/test/runner at implementation commit `3f24f28`; frozen Code/Fly source/results, Protocol V1 and DEVELOPMENT bytes remain unchanged.
+
+The shared harness replays only frozen condition A **Code 9 / Fly 1**; condition B remains `NOT_MATCHED`. It loads DEV tapes only from contestant manifest/observations, validates each canonical tape once before both children, releases the same raw row bytes causally, keeps separate private policy/quota state, and alternates lane assignment in the planned full run so each policy uses each AppContainer lane 224 times.
+
+Measurement contract is explicit: encoder CPU=`process_time_ns`, encoder wall=`perf_counter_ns`, child CPU=`GetProcessTimes` launch-through-exit, child wall=monotonic launch-through-exit, end-to-end CPU=encoder+child, end-to-end wall=encoder start through child completion, RSS=whole-child peak. Comparative CPU is qualified only by the frozen timer-step rule; unqualified timing is not a hard-ceiling failure.
+
+Clean commit evidence passes S60 5/5, S40 12/12, S50 10/10, D124 22/22, S30 6/6, D150 Code verifier and D155 Fly verifier; S20 15/15 passed before source freeze. Lane-swap AppContainer smoke passes byte parity, AppContainer identity, one-core affinity, no capabilities and hard CPU/RSS ceilings. CPU comparison is correctly `UNQUALIFIED`.
+
+**Exact next:** freeze and push a precommitted D159 full-448 DEVELOPMENT shared-harness plan referencing `3f24f28`. Only after D159 is committed/pushed may one D160 full DEV readiness run execute. No locked data or S70 work.
+
+D158 evidence:
+- `experiments/LAB-002-social-news-radar/S60_SHARED_HARNESS_D158.md`
+- `experiments/LAB-002-social-news-radar/manifests/d158-s60-shared-harness/checkpoint.json`
+- `experiments/LAB-002-social-news-radar/manifests/d158-s60-shared-harness/tests.json`
+- `experiments/LAB-002-social-news-radar/manifests/d158-s60-shared-harness/smoke-clean-worktree.json`
+- `journal/2026-10-15-d158-s60-shared-harness.md`
+
+## Historical D157 — Owner opened S60 / BENCHMARK_READY (fulfilled by D158 implementation)
 
 The owner explicitly replied `ลุยต่อเลย` after D156 independently accepted the S50 exit gate. This authorizes the canonical transition **S50 / FLY_READY -> S60 / BENCHMARK_READY** only.
 
@@ -27,7 +46,7 @@ No LAB-002 Code+Fly hybrid is retained or authorized; none was frozen by Protoco
 
 **Still closed:** Code/Fly retuning/reselection/source change; hybrid rescue; locked seed/salt generation; locked batch/tape generation or inspection; S70 execution; benchmark winner/superiority claims; protocol/schema/seed/split/DEV corpus changes; real social raw content; FlyWire; A5.
 
-**Exact next:** run a separate S60 DEV-only shared-harness/conformance/measurement-readiness work block and return S60 EXIT CANDIDATE or BLOCK. Fresh independent S60 exit review and a separate owner S60 -> S70 decision are required before any locked execution.
+**Historical exact next, fulfilled by D158 implementation:** the DEV-only shared harness and measurement contract are validated. A precommitted D159 full-DEV plan is now required before the certifying readiness run.
 
 D157 evidence:
 - `experiments/LAB-002-social-news-radar/manifests/d157-owner-accept-d156-open-s60/checkpoint.json`

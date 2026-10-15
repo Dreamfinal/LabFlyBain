@@ -106,21 +106,23 @@ activity than an expensive LLM/editor can inspect continuously.
 
 D-107 establishes the desired PRODUCT: a cheap Code/Fly attention/navigation
 controller for real social browsing, with LLM reasoning only after ROUTE.
-**Current first experiment: D-157 S60 / BENCHMARK_READY — DEV shared-harness and measurement-readiness OPEN.**
-D156 independently accepted the S50 exit gate. The owner then explicitly replied
-`ลุยต่อเลย`, accepting D156 and authorizing **S50 -> S60 / BENCHMARK_READY**.
+**Current first experiment: D-158 S60 / BENCHMARK_READY — shared harness validated; full-DEV plan required.**
+D158 adds only S60 shared-harness source/test/runner at commit `3f24f28` while
+frozen Code/Fly, Protocol V1 and DEVELOPMENT bytes remain unchanged.
 
-Frozen Code and Fly are immutable from this point. No LAB-002 hybrid was frozen,
-so S60 may not invent one. Fresh transition verification reran the committed
-D150 Code and D155 Fly verifiers with zero errors and unchanged result hashes.
+The harness replays frozen condition A only (Code9/Fly1), reads contestant-visible
+DEV tapes without evaluator truth, validates one canonical tape before both
+children, releases identical raw rows causally, preserves separate private state,
+and alternates AppContainer lanes in the planned full run (224/224 each policy).
 
-S60 is DEV-only: prove identical permitted canonical inputs/causal order,
-common runtime/parser/guard/logging/isolation boundaries, fresh-child one-core
-execution parity, hard CPU/RSS accounting, wall/CPU/RSS measurement ordering
-and timer qualification, and freeze the S70-ready execution/logging contract.
+The measurement contract records encoder CPU/wall, child CPU/wall/RSS and
+end-to-end CPU/wall with the frozen timer qualification rule. Clean tests,
+frozen Code/Fly verifiers and lane-swap AppContainer smoke pass; comparative CPU
+is correctly UNQUALIFIED rather than treated as a superiority claim.
 
-Locked seeds/salts/batches/tapes/outcomes, S70 execution, any Code/Fly retuning,
-hybrid rescue and benchmark winner claims remain closed.
+No full 448-episode S60 readiness run has started. Exact next is a precommitted
+D159 full-DEV plan referencing `3f24f28`; only then may one D160 run execute.
+Locked data and S70 remain closed.
 
 North Star:
 

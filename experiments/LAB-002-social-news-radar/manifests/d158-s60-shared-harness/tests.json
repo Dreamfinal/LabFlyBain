@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-158",
+  "phase": "S60 / BENCHMARK_READY",
+  "implementation_commit": "3f24f28",
+  "clean_worktree": {
+    "path_role": "detached exact implementation commit",
+    "s60_unit_tests": "5/5 PASS",
+    "s40_unit_tests": "12/12 PASS",
+    "s50_unit_tests": "10/10 PASS",
+    "d124_contract_tests": "22/22 PASS",
+    "s30_tests": "6/6 PASS",
+    "d150_code_verifier": "PASS/errors=[]",
+    "d155_fly_verifier": "PASS/errors=[]",
+    "git_clean_after": true
+  },
+  "inherited_precommit": {
+    "s20_tests": "15/15 PASS"
+  },
+  "lane_swap_smoke": {
+    "evidence": "experiments/LAB-002-social-news-radar/manifests/d158-s60-shared-harness/smoke-clean-worktree.json",
+    "runs": 2,
+    "tape_and_consumed_parity": true,
+    "appcontainer": true,
+    "one_core": true,
+    "no_capabilities": true,
+    "max_code_child_cpu_seconds": 0.015625,
+    "max_fly_child_cpu_seconds": 0.046875,
+    "max_code_peak_rss_bytes": 10997760,
+    "max_fly_peak_rss_bytes": 10989568,
+    "cpu_comparison_qualified": false,
+    "verdict": "PASS"
+  },
+  "frozen_scope": {
+    "code_source_or_result_changed": false,
+    "fly_source_or_result_changed": false,
+    "hybrid_retained": false,
+    "locked_data_used": false
+  },
+  "overall": "S60_IMPLEMENTATION_CONFORMANCE_VALIDATED"
+}
