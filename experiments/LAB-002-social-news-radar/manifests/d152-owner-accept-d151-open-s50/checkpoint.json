@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-152",
+  "date": "2026-10-15",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "repository": "Dreamfinal/LabFlyBain",
+  "base_commit": "480d5b1",
+  "owner_decision": "APPROVE_D151_AND_OPEN_S50_FLY_READY",
+  "owner_reply": "เอาเลย s50",
+  "state_before": {
+    "id": "S40",
+    "name": "BASELINES_READY",
+    "status": "d151_s40_exit_accepted_owner_transition_pending"
+  },
+  "state_after": {
+    "id": "S50",
+    "name": "FLY_READY",
+    "status": "d152_owner_opened_s50_fly_dev"
+  },
+  "active_protocol": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1",
+  "protocol_status": "FROZEN",
+  "d151_review_commit": "480d5b1",
+  "d151_verdict": "ACCEPT_S40_EXIT_GATE_SATISFIED_OWNER_TRANSITION_PENDING",
+  "frozen_code_baseline": {
+    "immutable_from_s50": true,
+    "winner_index": 17,
+    "winner_tuple": {
+      "alpha": 250,
+      "kappa": 64,
+      "lambda_milli": 750,
+      "repeat_weight": 16,
+      "theta": 2048
+    },
+    "pareto_frontier": [
+      9,
+      10,
+      17
+    ],
+    "result_sha256": "5cfd2d4d0f52e122c9351684f9f634d43ee7359d0f3337214b6e46657f270bb3",
+    "selection_sha256": "428eaee64b45aafa9dd936e9fff38d82043ffe666bf4e2531fa6be327c05608e"
+  },
+  "fresh_transition_verification": {
+    "d150_verifier": "PASS",
+    "d150_verifier_errors": [],
+    "configurations": 32,
+    "fresh_child_runs": 14336,
+    "max_process_cpu_seconds": 0.09375,
+    "max_peak_rss_bytes": 11067392,
+    "development_observations_sha256": "2f71a15d3aa43d2617ee430f9b60f4e413dd439a22240dba280abb079e18ea7d",
+    "development_truth_sha256": "09faa9a88f798d45b4a61bfc8b970696d6a2b2aa41d574ac3403262a936a1b32"
+  },
+  "transition_only": true,
+  "source_changed": false,
+  "development_data_changed": false,
+  "code_recalibrated": false,
+  "fly_run_started": false,
+  "locked_lab002_data_generated_or_inspected": false,
+  "s60_open": false,
+  "s70_open": false,
+  "fly32": {
+    "tuple_order": [
+      "eta",
+      "decay_milli",
+      "beta",
+      "novelty_weight",
+      "theta"
+    ],
+    "grid": [
+      [
+        125,
+        250
+      ],
+      [
+        875,
+        937
+      ],
+      [
+        750,
+        875
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1200,
+        2400
+      ]
+    ],
+    "configurations": 32,
+    "enumeration": "Cartesian product in tuple order; last component changes fastest; indexes 0..31; ties select lowest index",
+    "equations": {
+      "initial_state": "per group h=0, z=0, age=256",
+      "age": "age1=min(256,age+1)",
+      "rectified_residual": "r=max(0,x-h)",
+      "novelty_if_count_positive": "v=clip(250*min(count,4)+16*min(age1,47),0,1000); next age=0",
+      "novelty_if_empty": "v=0; next age=age1",
+      "h": "h=clip(floor(decay_milli*h/1000)+floor(eta*x/1000),0,4000)",
+      "z": "z=clip(floor(beta*z/1000)+r+v,0,8191)",
+      "score": "z+novelty_weight*v",
+      "action": "request lowest-index group with maximum score when max>=theta, else SKIP",
+      "update_scope": "update all 16 groups every tick including missing/empty ticks"
+    }
+  },
+  "s50_scope": [
+    "Implement Fly-inspired-32 exactly to the frozen equations and state bounds.",
+    "Evaluate each of 32 Fly tuples exactly once on the same fixed 448 DEVELOPMENT episodes using the same causal row bytes and policy-local 8-delivery quota.",
+    "Select maximum frozen DEVELOPMENT objective; exact ties select lower Fly tuple index.",
+    "Freeze the Fly development winner, all 32 Fly results, source/config/runtime/input pins and reproducibility evidence.",
+    "Using only once-evaluated DEV results, apply the complete 32-point frozen Code-grid dominance veto and frozen Code frontier [9,10,17] to compute/freeze condition A/B dispositions and comparator pairs before any locked access.",
+    "Preserve frozen Code winner/config/grid/frontier; no Code retuning, reselection or rerun."
+  ],
+  "prohibited": [
+    "No locked LAB-002 batch generation or inspection.",
+    "No S60/S70 transition.",
+    "No Code recalibration/reselection.",
+    "No Code-vs-Fly locked benchmark or winner claim.",
+    "No real social raw-content processing or FlyWire/connectome dependency.",
+    "No A5 modification.",
+    "No protocol/schema/seed/split/DEVELOPMENT-corpus change."
+  ],
+  "next_action": "Run a separate S50 work block to implement/conformance-test Fly-inspired-32, prove isolation/resource headroom and exact frozen semantics, precommit a one-pass 32x448 DEVELOPMENT plan before observing Fly selection outcomes, then execute/freeze Fly winner and DEV comparator dispositions. Stop for independent S50 exit review before S60."
+}

@@ -106,22 +106,23 @@ activity than an expensive LLM/editor can inspect continuously.
 
 D-107 establishes the desired PRODUCT: a cheap Code/Fly attention/navigation
 controller for real social browsing, with LLM reasoning only after ROUTE.
-**Current first experiment: D-151 S40 / BASELINES_READY — S40 EXIT ACCEPTED, OWNER TRANSITION PENDING.**
-D150 froze Code winner config 17 and Pareto frontier `[9,10,17]`. D151 then
-reviewed exact committed D150 checkpoint `ec68910` from a fresh clean worktree.
-The committed verifier passes with zero errors and exact result/selection hashes.
+**Current first experiment: D-152 S50 / FLY_READY — Fly-inspired-32 DEVELOPMENT phase OPEN.**
+D151 independently accepted the S40 exit gate. The owner then explicitly replied
+`เอาเลย s50`, accepting D151 and authorizing **S40 -> S50 / FLY_READY**.
 
-A separately authored reviewer that imports neither the S40 policy nor selector
-replayed configs 9/10/17/19 across all 448 DEV episodes (458,752 policy ticks)
-and matched tuple identity, request accounting, family/exact metrics, all
-per-episode action hashes and combined digests with no replay errors. Independent
-recomputation again returns winner 17, exact-objective tie `[17,19]`, and frontier
-`[9,10,17]`. Frozen grid/order/objective/tie/Pareto cross-check also passes and
-D149->D150 has no `src/scripts/tests/data` diff.
+Frozen Code is immutable from this point: winner config 17 `(250,64,750,16,2048)`,
+Code Pareto frontier `[9,10,17]`, D150 result hash and selection hash are pinned.
+Fresh transition verification reran the committed D150 verifier with zero errors
+and confirmed unchanged DEVELOPMENT observation/truth hashes.
 
-**D151 independently ACCEPTS the S40 exit gate.** State remains S40 and S50
-stays closed until a separate owner S40 -> S50 / FLY_READY decision. No Fly or
-locked data has been used.
+S50 now authorizes Fly-inspired-32 on DEVELOPMENT only: implement the frozen
+fixed-point equations, evaluate all 32 lexicographic tuples exactly once on the
+same 448 episodes/8-delivery quota, select by the frozen DEV objective with
+lower-index tie break, and freeze all Fly results/source/runtime/input evidence.
+After the 32 Fly DEV points exist, compute/freeze the Protocol V1 Code-grid
+dominance veto and A/B comparator dispositions using the immutable Code frontier.
+
+Locked data, benchmark, S60+ transitions and any Code retuning remain closed.
 
 North Star:
 
@@ -464,12 +465,12 @@ dev/locked separation and leakage boundaries.
 ### S40 — BASELINES_READY
 Implement/calibrate/freeze strong Code Radar on development data only.
 
-**LAB-002 status: ACTIVE — D142 owner-opened Code-32 DEVELOPMENT baseline phase.**
+**LAB-002 status: COMPLETE — D151 independently accepted frozen Code-32 baseline exit.**
 
 ### S50 — FLY_READY
 Implement/map/calibrate/freeze Fly Radar on development data only.
 
-**LAB-002 status: NOT STARTED.**
+**LAB-002 status: ACTIVE — D152 owner-opened Fly-inspired-32 DEVELOPMENT phase.**
 
 ### S60 — BENCHMARK_READY
 If Code+Fly is retained, freeze its deterministic hybrid rule. Prove every radar

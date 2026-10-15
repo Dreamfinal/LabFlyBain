@@ -3,9 +3,9 @@ schema_version: 1
 lab: LabFlyBain
 active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1
-state_id: S40
-state: BASELINES_READY
-status: d151_s40_exit_accepted_owner_transition_pending
+state_id: S50
+state: FLY_READY
+status: d152_owner_opened_s50_fly_dev
 last_updated: 2026-10-15
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,9 +13,29 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-**LAB-002 S40 / BASELINES_READY / Protocol V1 FROZEN. D151 independently ACCEPTED the D150 S40 exit gate after clean-checkpoint verification, a non-importing replay of configs 9/10/17/19 over 458,752 policy ticks, and frozen-protocol cross-checks. Owner transition approval is still required; S50 remains closed. A5 remains S99 archived.**
+**LAB-002 S50 / FLY_READY / Protocol V1 FROZEN. D152 records the owner's explicit acceptance of D151 and opens S50 for Fly-inspired-32 implementation/calibration/freeze on DEVELOPMENT only. Frozen Code winner config 17 and Code frontier [9,10,17] are immutable; locked LAB-002 data and S60 remain closed. A5 remains S99 archived.**
 
-## Active D151 — Independent S40 exit ACCEPTED; owner transition pending (2026-10-15)
+## Active D152 — Owner accepts D151 and opens S50 / FLY_READY (2026-10-15)
+
+The owner explicitly replied `เอาเลย s50` after D151 independently accepted the S40 exit gate. This authorizes the canonical transition **S40 / BASELINES_READY -> S50 / FLY_READY** only.
+
+Fresh transition verification immediately before D152 passed the committed D150 verifier with `errors=[]`; Code winner remains config 17 `(250,64,750,16,2048)`, Code Pareto frontier remains `[9,10,17]`, D150 result/selection hashes remain pinned, and canonical DEVELOPMENT observation/truth hashes remain unchanged.
+
+**Code is immutable from S50 onward:** no Code recalibration, reselection or rerun.
+
+**S50 authority:** implement/evaluate/freeze the frozen **Fly-inspired-32** path on DEVELOPMENT only. Fly tuple order is `(eta, decay_milli, beta, novelty_weight, theta)` with grid `{125,250} x {875,937} x {750,875} x {1,2} x {1200,2400}`. Evaluate all 32 tuples exactly once on the same 448 DEV episodes with the same causal row bytes and 8-delivery episode quota; select maximum frozen DEV objective with lower-index tie break; freeze Fly winner/all DEV results/reproducibility pins.
+
+After all Fly DEV points exist, apply the frozen complete 32-point Code-grid dominance veto and frozen Code frontier `[9,10,17]` to compute/freeze A/B DEV condition dispositions/comparator pairs before any locked access.
+
+**Still closed:** locked LAB-002 generation/inspection; S60/S70 transition; locked Code-vs-Fly benchmark/winner claims; real social raw content; FlyWire/connectome dependency; A5 changes; protocol/schema/seed/split/DEV-corpus changes.
+
+**Exact next:** run a separate S50 implementation/conformance work block. Prove exact Fly-32 semantics plus isolation/resource headroom, freeze a precommitted one-pass 32x448 DEV plan before observing Fly outcomes, execute once, freeze Fly winner and A/B comparator dispositions, then stop for fresh independent S50 exit review before S60.
+
+D152 evidence:
+- `experiments/LAB-002-social-news-radar/manifests/d152-owner-accept-d151-open-s50/checkpoint.json`
+- `journal/2026-10-15-d152-owner-accept-d151-open-s50.md`
+
+## Historical D151 — Independent S40 exit ACCEPTED; fulfilled by D152 owner transition
 
 D151 reviewed exact committed D150 checkpoint `ec68910` from a fresh detached clean worktree. The committed D150 verifier passed with `errors=[]`, recomputed winner 17, tie `[17,19]`, frontier `[9,10,17]`, exact result/selection hashes, and clean tracked worktree.
 
@@ -27,7 +47,7 @@ D150 hard resource gates remain valid: max process CPU `0.09375s <= 0.10000s`, m
 
 **Independent verdict: ACCEPT S40 EXIT GATE SATISFIED.** This review does not open S50.
 
-**Exact next:** owner must explicitly accept D151 and authorize a separate S40 -> S50 / FLY_READY transition. No Fly implementation or tuning before that decision.
+**Historical exact next, fulfilled by D152:** owner accepted D151 and opened S50 / FLY_READY. Fly-inspired-32 DEVELOPMENT-only implementation/conformance is now the active next work; S60 remains closed.
 
 D151 evidence:
 - `experiments/LAB-002-social-news-radar/S40_REVIEW_D151.md`

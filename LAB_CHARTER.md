@@ -19,25 +19,27 @@ result is valid.
 
 ## Active scope after D-093
 
-**Current D-151 amendment (2026-10-15):** LAB-002 remains at
-**S40 / BASELINES_READY**, and the S40 exit gate is now independently
-**ACCEPTED pending owner transition**.
+**Current D-152 amendment (2026-10-15):** LAB-002 is now at
+**S50 / FLY_READY** after the owner explicitly replied `เอาเลย s50` to D151's
+independent S40 exit acceptance.
 
-D151 reproduced committed D150 evidence from a fresh clean worktree and added a
-separate non-importing replay of frontier/tie configs 9/10/17/19 over 458,752
-policy ticks. Actions, internal scoring outcomes, exact metrics, all per-episode
-action hashes and combined digests match D150 with no replay errors. Independent
-selection recomputation again returns winner 17, tie `[17,19]`, frontier
-`[9,10,17]`, and frozen protocol constants cross-check cleanly.
+Frozen Code is immutable from this point: config 17 `(250,64,750,16,2048)`,
+Code frontier `[9,10,17]`, D150 result hash and selection hash are pinned. Fresh
+transition verification reran the committed D150 verifier with zero errors and
+confirmed unchanged DEVELOPMENT observation/truth hashes.
 
-D150 hard CPU/RSS gates remain valid; CPU comparative timing remains unqualified,
-so no speed advantage claim is made. No Fly/locked data/benchmark occurred.
+S50 authorizes only the frozen Fly-inspired-32 DEVELOPMENT path: implement the
+fixed-point h/z/age mechanism, evaluate all 32 lexicographic tuples exactly once
+on the same 448 DEV episodes and 8-delivery quota, select/freeze by the same DEV
+objective and lower-index tie rule, and freeze source/runtime/input evidence.
+After Fly DEV evaluation, freeze the Protocol V1 Code-grid dominance veto and A/B
+condition/comparator dispositions using the immutable Code frontier.
 
-D151 is review-only. **S50 remains closed until a separate owner decision
-explicitly accepts D151 and authorizes S40 -> S50 / FLY_READY.**
+Locked data, benchmark, S60+ transition, Code retuning/reselection, real social
+raw content and FlyWire/connectome dependency remain prohibited.
 
 The sole active canonical experiment is **LAB-002 — Social News Radar**
-at **S40 — BASELINES_READY**. Protocol V1 remains frozen; no scientific
+at **S50 — FLY_READY**. Protocol V1 remains frozen; no scientific
 Code/Fly winner result or real-news performance claim exists.
 
 The business role is pre-reasoning attention allocation for social/community

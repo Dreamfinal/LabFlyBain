@@ -1142,3 +1142,47 @@ closed. A separate explicit owner decision is required before
 **S40 -> S50 / FLY_READY** and before any Fly implementation/tuning.
 
 Source: D151 report, journal and manifest evidence.
+
+
+### D-152 Owner-Accepted D151 and Opened LAB-002 S50 (2026-10-15)
+
+After D151 independently accepted the LAB-002 S40 exit gate, the owner
+explicitly replied `เอาเลย s50`. This accepts D151 and authorizes the canonical
+transition **S40 / BASELINES_READY -> S50 / FLY_READY**.
+
+Fresh transition verification reran the committed D150 verifier with zero
+errors and confirmed the frozen Code result remains intact:
+winner config 17 `(250,64,750,16,2048)`, Code Pareto frontier
+`[9,10,17]`, result SHA-256
+`5cfd2d4d0f52e122c9351684f9f634d43ee7359d0f3337214b6e46657f270bb3`
+and selection SHA-256
+`428eaee64b45aafa9dd936e9fff38d82043ffe666bf4e2531fa6be327c05608e`.
+Canonical DEVELOPMENT observation/truth hashes remain unchanged.
+
+Code is immutable from S50 onward: no recalibration, reselection or rerun.
+
+S50 authorizes only the frozen Fly-inspired-32 DEVELOPMENT path. Fly tuple
+order is `(eta,decay_milli,beta,novelty_weight,theta)` with components
+`{125,250} x {875,937} x {750,875} x {1,2} x {1200,2400}`.
+Implement the frozen h/z/age fixed-point equations, evaluate each of the 32
+tuples exactly once on the same 448 DEVELOPMENT episodes with the same causal
+row bytes and separate eight-delivery episode quota, select the maximum frozen
+DEV objective with lower-index tie break, and freeze Fly source/config/runtime/
+input/result evidence.
+
+After all Fly DEV points exist, apply the frozen complete 32-point Code-grid
+weak-dominance veto and immutable Code frontier `[9,10,17]` to compute and
+freeze Protocol V1 A/B DEV condition dispositions/comparator pairs before any
+locked access.
+
+Locked LAB-002 generation/inspection, benchmark/winner claims, S60/S70
+transition, Code retuning, real social raw content, FlyWire/connectome
+dependency and A5 changes remain prohibited.
+
+Exact next is a separate S50 implementation/conformance work block, followed by
+a precommitted one-pass 32x448 Fly DEV plan before observing Fly selection
+outcomes. S50 exit requires reproducible frozen Fly evidence, frozen DEV
+comparator dispositions, a fresh independent S50 exit review, and a separate
+owner S50 -> S60 decision.
+
+Source: D151 review and D152 owner journal/checkpoint.

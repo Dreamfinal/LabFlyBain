@@ -3144,3 +3144,41 @@ Evidence:
 - `experiments/LAB-002-social-news-radar/S40_REVIEW_D151.md`
 - `experiments/LAB-002-social-news-radar/manifests/d151-independent-s40-exit-review/checkpoint.json`
 - `journal/2026-10-15-d151-independent-s40-exit-review.md`.
+
+
+## D-152 — Owner accepts D151 and opens LAB-002 S50 FLY_READY (2026-10-15)
+
+D151 independently accepted the LAB-002 S40 exit gate and reserved the
+transition for a separate owner decision. The owner now replied
+`เอาเลย s50`.
+
+**Decision:** accept D151 and transition the sole active LAB-002 experiment
+**S40 / BASELINES_READY -> S50 / FLY_READY**.
+
+Fresh transition verification reran the committed D150 verifier with zero
+errors, confirmed frozen Code winner config 17, Code Pareto frontier
+`[9,10,17]`, exact result/selection hashes, and unchanged DEVELOPMENT
+observation/truth hashes.
+
+Code is immutable from S50 onward.
+
+**Authorized S50 scope:** implement/evaluate/freeze Fly-inspired-32 on
+DEVELOPMENT only using tuple order
+`(eta,decay_milli,beta,novelty_weight,theta)` and the frozen 32-point grid.
+Evaluate every Fly tuple exactly once on the same 448 DEV episodes and
+eight-delivery episode quota, select with the frozen DEV objective/lower-index
+tie rule, and freeze Fly source/config/runtime/input/result evidence. After all
+Fly DEV points exist, freeze the Protocol V1 Code-grid dominance veto and A/B
+DEV condition/comparator dispositions against the immutable Code frontier.
+
+No locked data, S60/S70 transition, Code retuning/reselection, benchmark/winner
+claim, real social raw content, FlyWire/connectome dependency or A5 change is
+authorized.
+
+Next: separate S50 implementation/conformance work, then a precommitted one-pass
+Fly-32 DEV plan before any selection outcome is observed. Fresh independent S50
+exit review and a separate owner S50 -> S60 decision are required afterward.
+
+Evidence:
+`experiments/LAB-002-social-news-radar/manifests/d152-owner-accept-d151-open-s50/checkpoint.json`
+and `journal/2026-10-15-d152-owner-accept-d151-open-s50.md`.
