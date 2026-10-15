@@ -2397,3 +2397,21 @@ D186 remains **S80 / ANALYZING**. A fresh independent review of the exact
 committed D186 analysis is required before any S90 transition.
 
 Source: D186 report, analysis, tests, checkpoint and journal.
+
+
+### D-187 Independent D186 S80 Review — BLOCKED on EOL Pin (2026-10-15)
+
+Fresh independent stdlib recomputation from exact D186 commit d96938c
+reproduces all scientific metrics, bootstrap evidence, family guards and the
+INCONCLUSIVE continuation disposition with scientific_errors=[].
+
+D187 nevertheless blocks S80 exit because D186's raw analysis.json SHA was
+recorded from LF bytes without pinning checkout EOL. The committed blob/canonical
+JSON SHA is 050c9d...5079c, while a fresh Windows worktree checks out CRLF bytes
+with SHA 65152c...b64e5.
+
+This is an artifact reproducibility defect only. No scientific result is
+rejected or changed. S80 remains active and S90 remains closed.
+
+Exact next: narrow versioned LF/EOL byte-pin correction, then fresh independent
+review. No controller rerun, regeneration, retuning or rematching is authorized.

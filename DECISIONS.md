@@ -3879,3 +3879,27 @@ Evidence:
 - `experiments/LAB-002-social-news-radar/manifests/d186-s80-v2-analysis/checkpoint.json`
 - `experiments/LAB-002-social-news-radar/manifests/d186-s80-v2-analysis/tests.json`
 - `journal/2026-10-15-d186-s80-v2-analysis.md`.
+
+
+## D-187 — Independent D186 S80 review BLOCKED on analysis EOL pin (2026-10-15)
+
+D187 independently reviews exact committed D186 d96938c from a fresh detached
+Git-clean worktree without importing the D186 analyzer. A separately authored
+stdlib scorer/bootstrap reproduces all scientific results with
+scientific_errors=[], including pooled Fly-Code recall -1/7, CI [-1/7,-1/7],
+F4 guard failure and continuation disposition INCONCLUSIVE.
+
+The review blocks only on byte-level artifact reproducibility. D186 recorded
+analysis SHA 050c9d...5079c; that matches the committed Git blob and canonical
+LF JSON, while a fresh Windows checkout uses CRLF and hashes to
+65152c...b64e5.
+
+**Decision:** BLOCK S80 exit on the D186 analysis worktree EOL pin. Preserve the
+D186 scientific result unchanged. Authorize only a narrow versioned EOL/pin
+correction followed by fresh independent review. S90 remains closed.
+
+Evidence:
+- experiments/LAB-002-social-news-radar/S80_REVIEW_D187.md
+- experiments/LAB-002-social-news-radar/manifests/d187-independent-s80-analysis-review/independent-review.json
+- experiments/LAB-002-social-news-radar/manifests/d187-independent-s80-analysis-review/checkpoint.json
+- journal/2026-10-15-d187-independent-s80-analysis-review.md.

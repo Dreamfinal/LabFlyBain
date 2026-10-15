@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-187",
+  "reviewed_commit": "d96938c1816621630baf78e0cc843735798ec9cd",
+  "reviewer_verdict": "FAIL_D186_S80_ANALYSIS_REVIEW",
+  "reviewer_errors": ["D186_ANALYSIS_WORKTREE_EOL_PIN"],
+  "scientific_errors": [],
+  "scientific_values_match_d186": true,
+  "bootstrap_matches_d186": true,
+  "family_guards_match_d186": true,
+  "continuation_disposition_matches_d186": true,
+  "fresh_worktree_clean_before": true,
+  "fresh_worktree_clean_after": true,
+  "overall": "BLOCK_ARTIFACT_BYTE_REPRODUCIBILITY_ONLY"
+}
