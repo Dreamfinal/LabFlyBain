@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2
 state_id: S70
 state: RUNNING
-status: d172_v2_protocol_freeze_accepted_implementation_pending
+status: d173_v2_implementation_conformance_pass_review_pending
 last_updated: 2026-10-15
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,9 +13,28 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-**LAB-002 S70 / RUNNING / Protocol V2 ACTIVE. D172 independently ACCEPTED the corrected Protocol V2 freeze: D169↔D171 scientific semantics match, all 8 Git-clean historical pins verify, owner authority is valid, and no V2 locked data/secret existed before activation. V2 validity CPU ceiling is 600s/episode; frozen Code9/Fly1 and all other scientific rules remain unchanged. Historical V1/D166/D167 stays immutable. No V2 implementation/secret/commitment/batch/run exists yet. A5 remains S99 archived.**
+**LAB-002 S70 / RUNNING / Protocol V2 ACTIVE. D173 implements and conformance-tests the versioned V2 recovery adapter at commit `bd8e607`: scoped CPU validity gate `0.1 -> 600 -> 0.1`, frozen Code9/Fly1 action semantics unchanged, full 448-DEV / 896-child replay passes with exact frozen action hashes and input parity, and inherited D150/D155/D160 verifiers pass. Historical V1 files remain unchanged. No V2 secret/commitment/batch/run exists yet. Fresh independent D174 implementation review is required before locked custody. A5 remains S99 archived.**
 
-## Active D172 — Protocol V2 freeze independently accepted; implementation pending (2026-10-15)
+## Active D173 — V2 implementation/conformance PASS; independent review pending (2026-10-15)
+
+D173 adds only new V2 source/runner/tests and evidence. Frozen V1 Code/Fly/S60/S20 files are unchanged. The V2 runner scopes the inherited isolation CPU validity limit from `0.100s` to `600.0s` while active and restores it to `0.100s` on close/failure; RSS remains `64 MiB`; the existing 10 s per-tick watchdog remains a hang/safety watchdog rather than a scientific latency budget.
+
+From clean detached commit `bd8e607`, V2 unit/conformance tests pass **5/5**. A full DEV-only replay covers all **448 tapes / 896 fresh AppContainer children** with exact 224/224 lane balance: Code9 action hashes match frozen D150 `448/448`, Fly1 action hashes match frozen D155 `448/448`, input/consumed parity passes, AppContainer/one-core gates pass, CPU limit before/inside/after is `0.1 / 600 / 0.1`, max Code CPU `0.078125s`, max Fly CPU `0.0625s`, max RSS about 11 MiB, and `errors=[]`. Replay triplet SHA-256 is `4af9135ca71f0553bcce1c976887eeff6178244e327cd24c6279c490c365db17`.
+
+Inherited D150 Code, D155 Fly and D160 shared-harness verifiers all pass from the same clean V2 implementation checkpoint. CPU-qualified episodes remain zero, so no comparative CPU claim is made.
+
+**Boundary:** V2 implementation exists; V2 secrets/commitments/batches/run remain false; S80 closed. Historical V1/D166/D167 remains immutable.
+
+**Exact next:** commit/push D173, then perform a fresh independent D174 implementation review from clean checkout. Only after D174 acceptance may V2 evaluator secrets/commitments be created.
+
+D173 evidence:
+- `experiments/LAB-002-social-news-radar/S70_RECOVERY_V2_IMPLEMENTATION_D173.md`
+- `experiments/LAB-002-social-news-radar/manifests/d173-v2-implementation/checkpoint.json`
+- `experiments/LAB-002-social-news-radar/manifests/d173-v2-implementation/tests.json`
+- `experiments/LAB-002-social-news-radar/manifests/d173-v2-implementation/full-dev-replay.json`
+- `journal/2026-10-15-d173-v2-implementation.md`
+
+## Historical D172 — Protocol V2 freeze independently accepted; fulfilled by D173 implementation
 
 D172 clean-review verdict: **PASS_ACCEPT_V2_FREEZE**, `errors=[]`. D169 and D171 scientific semantics are identical after removing only correction/pin metadata; all 8 historical pins verify from Git-clean committed blobs; D170->D171 has no `src/scripts/tests/data` diff; owner D168 authority is valid; no V2 locked data or secret artifact existed before activation.
 
@@ -25,7 +44,7 @@ Historical V1 remains immutable: D166 INVALID at `0.109375s > 0.100000s`, D164 c
 
 **Boundary:** V2 source=false; secrets/commitments/batches/run=false; S80 closed.
 
-**Exact next:** implement and conformance-test a versioned V2 execution adapter that changes only the child CPU gate from `0.100s` to `600.0s`; preserve frozen Code/Fly and S60 mechanics. No V2 locked custody before implementation review.
+**Historical exact next, fulfilled by D173:** versioned V2 adapter implementation/conformance passes. Independent D174 implementation review is now required before V2 locked custody.
 
 D172 evidence:
 - `experiments/LAB-002-social-news-radar/S70_RECOVERY_PROTOCOL_V2_REVIEW_D172.md`

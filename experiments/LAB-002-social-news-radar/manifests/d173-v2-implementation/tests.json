@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-173",
+  "implementation_commit": "bd8e607",
+  "unit_tests": {
+    "passed": 5,
+    "failed": 0,
+    "verdict": "PASS"
+  },
+  "full_dev_replay": {
+    "episodes": 448,
+    "fresh_child_runs": 896,
+    "code_action_hashes_match": "448/448",
+    "fly_action_hashes_match": "448/448",
+    "all_input_consumed_parity": true,
+    "lane_balance": {
+      "code_lane_0": 224,
+      "code_lane_1": 224,
+      "fly_lane_0": 224,
+      "fly_lane_1": 224
+    },
+    "cpu_limit_before": 0.1,
+    "cpu_limit_inside_v2": 600,
+    "cpu_limit_after": 0.1,
+    "max_code_child_cpu_seconds": 0.078125,
+    "max_fly_child_cpu_seconds": 0.0625,
+    "max_code_peak_rss_bytes": 11018240,
+    "max_fly_peak_rss_bytes": 11014144,
+    "code_cpu_qualified_episodes": 0,
+    "fly_cpu_qualified_episodes": 0,
+    "replay_triplet_sha256": "4af9135ca71f0553bcce1c976887eeff6178244e327cd24c6279c490c365db17",
+    "errors": [],
+    "verdict": "PASS"
+  },
+  "inherited_verifiers": {
+    "d150": "PASS/errors=[]",
+    "d155": "PASS/errors=[]",
+    "d160": "PASS/errors=[]"
+  },
+  "source_scope": {
+    "frozen_v1_code_fly_s60_s20_changed": false,
+    "only_new_v2_files": true
+  },
+  "locked_custody": {
+    "v2_secrets": false,
+    "v2_commitments": false,
+    "v2_batches": false,
+    "v2_execution": false
+  },
+  "overall": "PASS_PENDING_D174_INDEPENDENT_REVIEW"
+}

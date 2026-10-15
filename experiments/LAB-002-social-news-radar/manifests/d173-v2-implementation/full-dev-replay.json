@@ -1,0 +1,50 @@
+{
+  "all_code_action_hashes_match": true,
+  "all_fly_action_hashes_match": true,
+  "all_input_consumed_parity": true,
+  "code_cpu_qualified_episodes": 0,
+  "code_lane_0": 224,
+  "code_lane_1": 224,
+  "cpu_limit_after": 0.1,
+  "cpu_limit_before": 0.1,
+  "cpu_limit_inside_v2": 600.0,
+  "decision_id": "D-173",
+  "dev_only": true,
+  "episodes": 448,
+  "errors": [],
+  "expected_triplet_sha256": "4af9135ca71f0553bcce1c976887eeff6178244e327cd24c6279c490c365db17",
+  "fly_cpu_qualified_episodes": 0,
+  "fly_lane_0": 224,
+  "fly_lane_1": 224,
+  "fresh_child_runs": 896,
+  "isolation": {
+    "appcontainer_sids": [
+      "S-1-15-2-1538951177-2354086245-1863511430-1160607748-455533063-1562903170-3205486106",
+      "S-1-15-2-1283939590-3617577470-1295437619-1523614134-4086239535-2608448718-849179624"
+    ],
+    "child_cpu_hard_ceiling_seconds": 600.0,
+    "child_peak_rss_hard_ceiling_bytes": 67108864,
+    "inherited_handles": [
+      "stdin",
+      "stdout",
+      "stderr"
+    ],
+    "lanes": 2,
+    "mechanism": "Windows AppContainer low-integrity token",
+    "no_capabilities_granted": true,
+    "one_core_affinity_per_child": true,
+    "protocol_id": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2",
+    "supervisor_polling": "busy-poll; child semantics and limits unchanged",
+    "tape_or_truth_files_granted": false,
+    "tick_watchdog_role": "fail-closed hang/safety watchdog; not a scientific latency budget",
+    "tick_watchdog_seconds": 10.0
+  },
+  "max_code_child_cpu_seconds": 0.078125,
+  "max_code_peak_rss_bytes": 11018240,
+  "max_fly_child_cpu_seconds": 0.0625,
+  "max_fly_peak_rss_bytes": 11014144,
+  "replay_triplet_sha256": "4af9135ca71f0553bcce1c976887eeff6178244e327cd24c6279c490c365db17",
+  "reviewed_commit": "bd8e607",
+  "schema_version": 1,
+  "verdict": "PASS"
+}

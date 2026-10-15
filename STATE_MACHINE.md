@@ -1932,3 +1932,43 @@ frozen Code/Fly and S60 mechanics. No V2 locked custody before implementation
 review.
 
 Source: D172 report/checkpoint/tests/review/journal.
+
+
+### D-173 LAB-002 Protocol V2 Implementation/Conformance PASS (2026-10-15)
+
+D-173 implements the active Protocol V2 recovery adapter at source commit
+`bd8e607` without modifying frozen historical Code/Fly/S60/S20 files.
+
+The V2 runner scopes the inherited process-CPU validity limit from 0.100 s to
+600.0 s only while the V2 runner context is active and restores the historical
+0.100 s value on close/failure. Peak RSS remains 64 MiB. The inherited 10 s
+per-tick watchdog remains a fail-closed hang/safety watchdog and is not a
+scientific latency budget.
+
+Clean detached conformance at `bd8e607` passes 5/5 V2 tests, including fresh
+V2 domain/master vectors, full 448-episode dummy generation, public seal
+secret-exclusion and scoped CPU-limit restoration.
+
+A full DEV-only replay covers all 448 tapes / 896 fresh AppContainer children:
+- Code9 action hashes match frozen D150 448/448;
+- Fly1 action hashes match frozen D155 448/448;
+- input/consumed parity PASS;
+- lane balance 224/224 per policy;
+- AppContainer/one-core/RSS gates PASS;
+- CPU limit before/inside/after = 0.1 / 600 / 0.1 s;
+- max child CPU Code 0.078125 s, Fly 0.0625 s;
+- max RSS about 11 MiB;
+- replay triplet SHA-256
+  `4af9135ca71f0553bcce1c976887eeff6178244e327cd24c6279c490c365db17`;
+- errors=[].
+
+Inherited D150, D155 and D160 verifiers pass from the same clean checkpoint.
+CPU timing remains unqualified for comparative claims.
+
+No V2 secret, commitment, locked batch or locked run exists. Historical
+V1/D166/D167 remains immutable.
+
+D173 is an implementation/conformance candidate only. Exact next is a fresh
+independent D174 implementation review before any V2 locked custody.
+
+Source: D173 report, tests, full DEV replay and checkpoint.

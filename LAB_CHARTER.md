@@ -19,18 +19,22 @@ result is valid.
 
 ## Active scope after D-093
 
-**Current D-172 amendment (2026-10-15):** LAB-002 remains at
-**S70 / RUNNING** with `LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2` now active after
-fresh independent freeze acceptance.
+**Current D-173 amendment (2026-10-15):** LAB-002 remains at
+**S70 / RUNNING** with active Protocol V2 implementation/conformance passing and
+fresh independent implementation review pending.
 
-D172 proves D169↔D171 scientific semantic equivalence and validates all 8
-historical pins from Git-clean committed blobs. V2 uses a 600 s child process-CPU
-validity ceiling, while RSS 64 MiB, frozen Code9/Fly1, B=NOT_MATCHED, generator/
-isolation/measurement/inference/one-pass rules remain unchanged.
+D173 adds only new V2 files. Clean tests pass 5/5 and a full 448-DEV-tape / 896-
+child replay reproduces frozen Code9/Fly1 action hashes exactly, preserves input
+parity/AppContainer/one-core rules and scopes the CPU validity gate
+`0.100 -> 600.0 -> 0.100` seconds. RSS remains 64 MiB and the existing per-tick
+watchdog remains a safety/hang detector.
 
-Historical V1/D166/D167 remains immutable. No V2 implementation, secret,
-commitment, batch or run exists yet. Versioned V2 implementation/conformance is
-required before fresh locked custody. S80 remains closed.
+Frozen V1 Code/Fly/S60/S20 files are unchanged and D150/D155/D160 verifiers pass
+from the clean V2 implementation commit. No V2 secret, commitment, locked batch
+or run exists yet.
+
+D174 independent implementation review must accept D173 before fresh V2 locked
+custody. S80 remains closed.
 
 The sole active canonical experiment is **LAB-002 — Social News Radar**
 at **S70 — RUNNING**. Protocol V2 is active for recovery while historical V1 remains frozen; no scientific

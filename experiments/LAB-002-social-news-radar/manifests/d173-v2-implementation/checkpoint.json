@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-173",
+  "date": "2026-10-15",
+  "timezone": "Asia/Bangkok",
+  "phase": "S70 / RUNNING",
+  "protocol_id": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2",
+  "status": "V2_IMPLEMENTATION_CONFORMANCE_PASS_PENDING_D174_REVIEW",
+  "implementation_commit": "bd8e607",
+  "implementation_files": [
+    {
+      "path": "src/lab002_s70_v2.py",
+      "bytes": 17059,
+      "sha256": "2599bd4f99999cdcb12b14469f7de0e88c1557667a0ab5d6701299b5ff7af5bd",
+      "git_blob_sha1": "4b0e30a4786dcc851c33a8b3fdca95434c183407"
+    },
+    {
+      "path": "scripts/lab002_s70_v2.py",
+      "bytes": 9742,
+      "sha256": "3e579d887296c8f83039f2d9f2eed2ff1db123ede32a3607792e6e6996c1cfff",
+      "git_blob_sha1": "deb7e4a89e78d4a0fdb0e7c9e75cebc64322def1"
+    },
+    {
+      "path": "tests/synthetic_attention_s70_v2/test_protocol_v2.py",
+      "bytes": 3588,
+      "sha256": "d74d0b0dde10a0866b6b78667999b46b8996eb79d6b43ada3c49cf48241cb9f0",
+      "git_blob_sha1": "6f9cbfe47b45940f92b4e1cff003bf8b587fbcff"
+    },
+    {
+      "path": "experiments/LAB-002-social-news-radar/manifests/d173-v2-implementation/dev_execution_probe.py",
+      "bytes": 2550,
+      "sha256": "ee5138e939200b5e9fa1a3c6bc3e14640594f97efd642e5223d7a65dc47e78ab",
+      "git_blob_sha1": "0807bbf44ab8343d753a909e5384fda966f9c8b4"
+    }
+  ],
+  "v2_cpu_hard_ceiling_seconds": 600,
+  "rss_hard_ceiling_bytes": 67108864,
+  "frozen_pair": {
+    "condition": "A",
+    "code_index": 9,
+    "fly_index": 1,
+    "condition_B": "NOT_MATCHED"
+  },
+  "full_dev_replay_verdict": "PASS",
+  "full_dev_replay_sha256": "4af9135ca71f0553bcce1c976887eeff6178244e327cd24c6279c490c365db17",
+  "v1_limit_restored_after_context": true,
+  "frozen_v1_scientific_files_changed": false,
+  "v2_secrets_generated": false,
+  "v2_commitments_published": false,
+  "v2_locked_batches_generated": false,
+  "v2_locked_execution_started": false,
+  "s80_open": false,
+  "verdict": "PASS_PENDING_D174_INDEPENDENT_IMPLEMENTATION_REVIEW",
+  "next_action": "Commit/push D173, then perform independent D174 review from a clean checkout before any V2 secret/commitment/batch/run."
+}

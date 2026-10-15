@@ -106,18 +106,21 @@ activity than an expensive LLM/editor can inspect continuously.
 
 D-107 establishes the desired PRODUCT: a cheap Code/Fly attention/navigation
 controller for real social browsing, with LLM reasoning only after ROUTE.
-**Current first experiment: D-172 S70 / RUNNING — Protocol V2 ACTIVE; implementation pending.**
-D172 independently accepted the corrected V2 freeze from clean commit `a3833ec`:
-D169↔D171 scientific semantics match, all 8 Git-clean historical pins verify,
-owner authority is valid, and no V2 locked data/secret existed before activation.
+**Current first experiment: D-173 S70 / RUNNING — V2 implementation/conformance PASS; independent review pending.**
+V2 adapter source is committed at `bd8e607` and adds only new V2 files. The
+runtime CPU validity gate scopes `0.100 -> 600.0 -> 0.100` seconds and restores
+historical V1 state after use; RSS stays 64 MiB and the 10 s tick watchdog remains
+a hang/safety watchdog only.
 
-Active V2 hard CPU validity ceiling is **600.0 s/episode**; RSS remains 64 MiB,
-condition A remains Code9/Fly1 and B=NOT_MATCHED, with generator/isolation/
-measurement/inference/one-pass rules unchanged. Historical V1/D166/D167 remains
-immutable and D164 remains consumed.
+Clean V2 tests pass 5/5. Full DEV-only replay covers 448 tapes / 896 fresh
+AppContainer children with exact 224/224 lane balance, Code9 and Fly1 frozen
+action hashes matching 448/448, input/consumed parity PASS and errors=[]. Max
+child CPU is 0.078125 s Code / 0.0625 s Fly and RSS about 11 MiB. D150/D155/D160
+verifiers also pass from the same clean implementation checkpoint.
 
-No V2 implementation/secret/batch/run exists yet. Exact next is versioned V2
-execution-adapter implementation and conformance before any locked custody.
+Historical V1 scientific files remain unchanged. No V2 secret/commitment/batch/
+run exists. Exact next is fresh independent D174 implementation review before
+any locked custody.
 
 North Star:
 
@@ -478,7 +481,7 @@ is ready.
 Run the frozen locked chronological social replay/collection evaluation exactly
 under the frozen protocol.
 
-**LAB-002 status: ACTIVE / V2-IMPLEMENTATION — D172 independently accepted Protocol V2 freeze; implementation/conformance required before fresh V2 commitments or locked batches.**
+**LAB-002 status: ACTIVE / V2-IMPLEMENTATION-REVIEW — D173 implementation/conformance passes; D174 independent review required before fresh V2 commitments or locked batches.**
 
 ### S80 — ANALYZING
 Calculate the predeclared Story Recall, LLM Workload/Token Reduction,
