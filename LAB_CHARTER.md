@@ -19,24 +19,23 @@ result is valid.
 
 ## Active scope after D-093
 
-**Current D-152 amendment (2026-10-15):** LAB-002 is now at
-**S50 / FLY_READY** after the owner explicitly replied `เอาเลย s50` to D151's
-independent S40 exit acceptance.
+**Current D-153 amendment (2026-10-15):** LAB-002 remains at
+**S50 / FLY_READY** with the frozen Fly-inspired-32 implementation/conformance
+path now validated before any DEV selection run.
 
-Frozen Code is immutable from this point: config 17 `(250,64,750,16,2048)`,
-Code frontier `[9,10,17]`, D150 result hash and selection hash are pinned. Fresh
-transition verification reran the committed D150 verifier with zero errors and
-confirmed unchanged DEVELOPMENT observation/truth hashes.
+The implementation matches the frozen h/z/age equations across 32 configs and
+32,768 independent synthetic ticks with exact action/full-state equality.
+Clean-worktree AppContainer stress covers 128 children with max CPU 0.0625 s and
+max RSS 11,014,144 bytes; isolation/hash/one-core invariants pass. S50/S40/
+D124/S20/S30 gates and the D150 frozen-Code verifier all pass.
 
-S50 authorizes only the frozen Fly-inspired-32 DEVELOPMENT path: implement the
-fixed-point h/z/age mechanism, evaluate all 32 lexicographic tuples exactly once
-on the same 448 DEV episodes and 8-delivery quota, select/freeze by the same DEV
-objective and lower-index tie rule, and freeze source/runtime/input evidence.
-After Fly DEV evaluation, freeze the Protocol V1 Code-grid dominance veto and A/B
-condition/comparator dispositions using the immutable Code frontier.
+Frozen Code is unchanged and immutable. Canonical DEVELOPMENT bytes are unchanged.
+No Fly DEV winner or A/B comparator disposition has been observed yet.
 
-Locked data, benchmark, S60+ transition, Code retuning/reselection, real social
-raw content and FlyWire/connectome dependency remain prohibited.
+Exact next is a precommitted one-pass 32x448 Fly DEVELOPMENT plan pinning D153
+source, frozen D150 Code result and DEV/runtime/isolation/objective/comparator
+rules before any Fly selection outcome. Locked data, benchmark and S60 remain
+closed.
 
 The sole active canonical experiment is **LAB-002 — Social News Radar**
 at **S50 — FLY_READY**. Protocol V1 remains frozen; no scientific

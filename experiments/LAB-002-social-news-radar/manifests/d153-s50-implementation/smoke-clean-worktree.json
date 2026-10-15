@@ -1,0 +1,69 @@
+{
+  "action_count_per_lane": [
+    256,
+    256
+  ],
+  "all_skip": true,
+  "isolation": {
+    "appcontainer_sids": [
+      "S-1-15-2-3844460619-1003836826-353170919-1735528455-2032104547-4184312943-884000141",
+      "S-1-15-2-428220885-499216272-3982267156-3482471770-3568675894-3225983323-678134812"
+    ],
+    "inherited_handles": [
+      "stdin",
+      "stdout",
+      "stderr"
+    ],
+    "lanes": 2,
+    "mechanism": "Windows AppContainer low-integrity token",
+    "no_capabilities_granted": true,
+    "one_core_affinity_per_child": true,
+    "supervisor_polling": "busy-poll; child semantics and limits unchanged",
+    "tape_or_truth_files_granted": false
+  },
+  "lane_action_sha256": [
+    "3d6876a0146de8576eb2395a858de1213d1b92c65b779df3a331cfd5a4584546",
+    "3d6876a0146de8576eb2395a858de1213d1b92c65b779df3a331cfd5a4584546"
+  ],
+  "lane_actions_equal": true,
+  "resources": [
+    {
+      "affinity_mask": 1,
+      "consumed_sha256": "974ece04e5aff15e89681ff7b573da2434461acbc235d2d27c537f9bc4a8f0d1",
+      "cpu_positive_step_gcd_100ns": 156250,
+      "cpu_positive_steps": 1,
+      "cpu_qualified": false,
+      "exit_code": 0,
+      "identity": {
+        "is_app_container": true,
+        "package_sid": "S-1-15-2-3844460619-1003836826-353170919-1735528455-2032104547-4184312943-884000141"
+      },
+      "input_sha256": "974ece04e5aff15e89681ff7b573da2434461acbc235d2d27c537f9bc4a8f0d1",
+      "lane": 0,
+      "monotonic_wall_seconds": 0.09084699999948498,
+      "peak_rss_bytes": 10989568,
+      "pid": 29756,
+      "process_cpu_seconds": 0.03125,
+      "stderr": ""
+    },
+    {
+      "affinity_mask": 1,
+      "consumed_sha256": "974ece04e5aff15e89681ff7b573da2434461acbc235d2d27c537f9bc4a8f0d1",
+      "cpu_positive_step_gcd_100ns": 156250,
+      "cpu_positive_steps": 2,
+      "cpu_qualified": false,
+      "exit_code": 0,
+      "identity": {
+        "is_app_container": true,
+        "package_sid": "S-1-15-2-428220885-499216272-3982267156-3482471770-3568675894-3225983323-678134812"
+      },
+      "input_sha256": "974ece04e5aff15e89681ff7b573da2434461acbc235d2d27c537f9bc4a8f0d1",
+      "lane": 1,
+      "monotonic_wall_seconds": 0.1050660999972024,
+      "peak_rss_bytes": 10989568,
+      "pid": 25344,
+      "process_cpu_seconds": 0.046875,
+      "stderr": ""
+    }
+  ]
+}

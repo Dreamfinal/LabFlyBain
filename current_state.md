@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V1
 state_id: S50
 state: FLY_READY
-status: d152_owner_opened_s50_fly_dev
+status: d153_s50_fly_implementation_validated_plan_required
 last_updated: 2026-10-15
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,9 +13,28 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-**LAB-002 S50 / FLY_READY / Protocol V1 FROZEN. D152 records the owner's explicit acceptance of D151 and opens S50 for Fly-inspired-32 implementation/calibration/freeze on DEVELOPMENT only. Frozen Code winner config 17 and Code frontier [9,10,17] are immutable; locked LAB-002 data and S60 remain closed. A5 remains S99 archived.**
+**LAB-002 S50 / FLY_READY / Protocol V1 FROZEN. D153 validates the frozen Fly-inspired-32 implementation/conformance path with exact independent state/action equivalence and clean-worktree AppContainer headroom. No official Fly DEV selection has started; a precommitted one-pass plan is required. Frozen Code remains immutable; locked data and S60 remain closed. A5 remains S99 archived.**
 
-## Active D152 — Owner accepts D151 and opens S50 / FLY_READY (2026-10-15)
+## Active D153 — Fly-inspired-32 implementation/conformance validated; plan required (2026-10-15)
+
+D153 implements the frozen Fly-inspired-32 `(eta, decay_milli, beta, novelty_weight, theta)` 32-point grid in new S50-only source while leaving frozen S40 Code source/result unchanged. The child updates all 16 groups every tick using the frozen h/z/age equations and the inherited delimiter-safe causal AppContainer runner.
+
+Exact independent reference ↔ optimized child proof covers **32 configs x 4 tapes = 32,768 policy ticks** with identical actions and full `h/z/age` state. A clean detached worktree at implementation commit `4d3c217` runs 128 fresh AppContainer stress children across all configs/two lanes: max CPU `0.0625s < 0.1000s`, max RSS `11,014,144 < 67,108,864` bytes, one-core/hash/isolation invariants pass. Fresh two-lane S50 smoke also passes with max CPU `0.046875s`.
+
+Inherited gates pass: S50 10/10, S40 12/12, D124 22/22, S20 15/15, S30 6/6, and committed D150 frozen-Code verifier PASS/errors=[]. D152→D153 changes only new Fly/S50 implementation/test/probe files; S40 Code source/script and DEVELOPMENT data remain unchanged.
+
+Comparator logic implements the frozen all-32-Code dominance veto, immutable Code frontier `[9,10,17]`, A route-gap band/ties, B recall-gap band/ties, and NOT_COMPETITIVE/NOT_MATCHED/MATCHED dispositions. No comparator is frozen yet because official Fly DEV outcomes have not been observed.
+
+**Exact next:** commit/push D153 evidence, then freeze a precommitted one-pass 32x448 Fly DEVELOPMENT run plan pinning implementation commit `4d3c217`, frozen D150 Code result, DEV bytes/runtime/isolation/grid/objective/tie/comparator rules and a new result path. Only after that plan is committed/pushed may the Fly DEV selection run begin.
+
+D153 evidence:
+- `experiments/LAB-002-social-news-radar/S50_IMPLEMENTATION_D153.md`
+- `experiments/LAB-002-social-news-radar/manifests/d153-s50-implementation/checkpoint.json`
+- `experiments/LAB-002-social-news-radar/manifests/d153-s50-implementation/tests.json`
+- `experiments/LAB-002-social-news-radar/manifests/d153-s50-implementation/probe-clean-worktree.json`
+- `journal/2026-10-15-d153-s50-implementation.md`
+
+## Historical D152 — Owner opened S50 / FLY_READY (fulfilled by D153 implementation)
 
 The owner explicitly replied `เอาเลย s50` after D151 independently accepted the S40 exit gate. This authorizes the canonical transition **S40 / BASELINES_READY -> S50 / FLY_READY** only.
 
@@ -29,7 +48,7 @@ After all Fly DEV points exist, apply the frozen complete 32-point Code-grid dom
 
 **Still closed:** locked LAB-002 generation/inspection; S60/S70 transition; locked Code-vs-Fly benchmark/winner claims; real social raw content; FlyWire/connectome dependency; A5 changes; protocol/schema/seed/split/DEV-corpus changes.
 
-**Exact next:** run a separate S50 implementation/conformance work block. Prove exact Fly-32 semantics plus isolation/resource headroom, freeze a precommitted one-pass 32x448 DEV plan before observing Fly outcomes, execute once, freeze Fly winner and A/B comparator dispositions, then stop for fresh independent S50 exit review before S60.
+**Historical exact next, partially fulfilled by D153:** Fly implementation/conformance and resource headroom are validated. A precommitted one-pass Fly DEV plan is now required before any Fly selection outcome.
 
 D152 evidence:
 - `experiments/LAB-002-social-news-radar/manifests/d152-owner-accept-d151-open-s50/checkpoint.json`

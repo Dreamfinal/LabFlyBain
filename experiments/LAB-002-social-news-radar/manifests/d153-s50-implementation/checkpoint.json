@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-153",
+  "date": "2026-10-15",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "phase": "S50 / FLY_READY",
+  "status": "FLY32_IMPLEMENTATION_CONFORMANCE_VALIDATED_PRE_RUN_PLAN_REQUIRED",
+  "authority": "D152 owner-opened S50",
+  "implementation_commit": "4d3c217",
+  "fly_grid": {
+    "tuple_order": [
+      "eta",
+      "decay_milli",
+      "beta",
+      "novelty_weight",
+      "theta"
+    ],
+    "grid": [
+      [
+        125,
+        250
+      ],
+      [
+        875,
+        937
+      ],
+      [
+        750,
+        875
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1200,
+        2400
+      ]
+    ],
+    "configurations": 32
+  },
+  "source_pins": {
+    "src/lab002_fly_s50.py": {
+      "bytes": 10795,
+      "sha256": "dbf15afaccabb1ee715ab1cfb5d90dd3635f0feaaf026e7b255cd823a67d41ba",
+      "git_blob_sha1": "a589fe19c6afbf9e5c04457379acb755cdb822fb"
+    },
+    "scripts/lab002_s50.py": {
+      "bytes": 12977,
+      "sha256": "e1b64c8620112ac0c062a1e75e380affb4d87b6ed941a03e9881bc663e1f80c6",
+      "git_blob_sha1": "402cc86cc32659d0ab61b345bcfed8819275c367"
+    },
+    "tests/synthetic_attention_s50/test_fly_baseline.py": {
+      "bytes": 8065,
+      "sha256": "d8d2db4c273b86535515cf40567ef207cc09d0451a944b29095a7482c5e799ef",
+      "git_blob_sha1": "886443571be3391f242fbc79a04672674262abd8"
+    },
+    "equivalence_resource_probe.py": {
+      "bytes": 5532,
+      "sha256": "20e5919b4db1d618890c02c5682cca92190201b5e28c4d147e05c8a3b7af7197",
+      "git_blob_sha1": "7ae2b4085093d3a06a584e6923d9ba8b2d1ccf78"
+    }
+  },
+  "validation": {
+    "s50": "10/10 PASS",
+    "s40": "12/12 PASS",
+    "d124": "22/22 PASS",
+    "s20": "15/15 PASS",
+    "s30": "6/6 PASS",
+    "d150_frozen_code": "PASS/errors=[]",
+    "exact_equivalence": "32768 ticks PASS",
+    "clean_resource_probe": "128 children PASS; max CPU 0.0625 s; max RSS 11014144 bytes",
+    "clean_smoke": "2 lanes PASS; max CPU 0.046875 s; max RSS 10989568 bytes",
+    "clean_worktree": true
+  },
+  "code_immutable": true,
+  "development_data_unchanged": true,
+  "official_fly_dev_run_started": false,
+  "winner_selected": false,
+  "comparator_dispositions_frozen": false,
+  "locked_data_used": false,
+  "s60_open": false,
+  "next_action": "Commit/push D153 evidence, then freeze a new precommitted one-pass 32x448 Fly DEVELOPMENT run plan pinning 4d3c217 and frozen D150 Code result before any Fly selection outcome is observed."
+}

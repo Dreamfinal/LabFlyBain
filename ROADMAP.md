@@ -106,23 +106,24 @@ activity than an expensive LLM/editor can inspect continuously.
 
 D-107 establishes the desired PRODUCT: a cheap Code/Fly attention/navigation
 controller for real social browsing, with LLM reasoning only after ROUTE.
-**Current first experiment: D-152 S50 / FLY_READY — Fly-inspired-32 DEVELOPMENT phase OPEN.**
-D151 independently accepted the S40 exit gate. The owner then explicitly replied
-`เอาเลย s50`, accepting D151 and authorizing **S40 -> S50 / FLY_READY**.
+**Current first experiment: D-153 S50 / FLY_READY — Fly-inspired-32 implementation VALIDATED; pre-run plan required.**
+D153 implements the frozen Fly h/z/age equations in new S50-only source while
+leaving frozen Code config 17/frontier `[9,10,17]` immutable.
 
-Frozen Code is immutable from this point: winner config 17 `(250,64,750,16,2048)`,
-Code Pareto frontier `[9,10,17]`, D150 result hash and selection hash are pinned.
-Fresh transition verification reran the committed D150 verifier with zero errors
-and confirmed unchanged DEVELOPMENT observation/truth hashes.
+Independent reference ↔ optimized child equivalence passes all 32 configs across
+32,768 synthetic ticks with exact action and full h/z/age state equality. A fresh
+clean-worktree AppContainer stress probe covers 128 children across all configs
+and both lanes with max CPU 0.0625 s, max RSS 11,014,144 bytes, one-core affinity
+and input/consumed hash identity. Fresh S50 smoke also passes.
 
-S50 now authorizes Fly-inspired-32 on DEVELOPMENT only: implement the frozen
-fixed-point equations, evaluate all 32 lexicographic tuples exactly once on the
-same 448 episodes/8-delivery quota, select by the frozen DEV objective with
-lower-index tie break, and freeze all Fly results/source/runtime/input evidence.
-After the 32 Fly DEV points exist, compute/freeze the Protocol V1 Code-grid
-dominance veto and A/B comparator dispositions using the immutable Code frontier.
+Inherited gates pass S50 10/10, S40 12/12, D124 22/22, S20 15/15, S30 6/6, and
+the frozen D150 Code verifier remains PASS/errors=[]. D152->D153 changes only new
+Fly/S50 implementation/test/probe files; S40 Code and DEV bytes are unchanged.
 
-Locked data, benchmark, S60+ transitions and any Code retuning remain closed.
+No official Fly DEV selection outcome exists yet. Exact next is commit/push D153
+evidence, then freeze a precommitted one-pass 32x448 Fly DEVELOPMENT plan before
+observing any Fly winner/comparator result. Locked data, benchmark and S60 remain
+closed.
 
 North Star:
 

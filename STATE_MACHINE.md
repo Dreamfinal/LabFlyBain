@@ -1186,3 +1186,43 @@ comparator dispositions, a fresh independent S50 exit review, and a separate
 owner S50 -> S60 decision.
 
 Source: D151 review and D152 owner journal/checkpoint.
+
+
+### D-153 LAB-002 S50 Fly-inspired-32 Implementation/Conformance (2026-10-15)
+
+D-153 implements the frozen S50 Fly-inspired-32 DEVELOPMENT path in new
+S50-only source while leaving frozen S40 Code source/result immutable.
+
+The Fly tuple order/grid remains exactly:
+`(eta,decay_milli,beta,novelty_weight,theta)` with
+`{125,250} x {875,937} x {750,875} x {1,2} x {1200,2400}`.
+The h/z/age fixed-point equations, all-group per-tick updates, lowest-index tie
+behavior, DEV objective and eight-delivery episode quota remain frozen.
+
+Independent reference versus optimized child conformance covers all 32 Fly
+configs on four deterministic 256-tick tapes: 32,768 policy ticks with exact
+actions and complete h/z/age state equality.
+
+A fresh detached clean worktree at implementation commit `4d3c217` runs a
+128-child AppContainer stress probe across all configs/two dense tapes/two
+lanes. Max process CPU is 0.0625 s <= 0.1000 s and max RSS is 11,014,144 bytes
+<= 64 MiB; one-core, input/consumed hash, no-capability and no-file-grant
+invariants pass. Fresh two-lane S50 smoke also passes with max CPU 0.046875 s.
+
+Fresh inherited gates pass S50 10/10, S40 12/12, D124 22/22, S20 15/15 and
+S30 6/6. The committed D150 frozen-Code verifier still passes with zero errors.
+D152->D153 changes only new Fly/S50 source/script/test/probe files; frozen Code
+source/script and DEVELOPMENT corpus bytes are unchanged.
+
+Comparator code implements the Protocol V1 complete-Code-grid weak-dominance
+veto, immutable Code frontier [9,10,17], A/B matching bands/tie rules and
+NOT_COMPETITIVE/NOT_MATCHED/MATCHED dispositions. No comparator/winner is
+frozen yet because no official Fly DEV selection run occurs in D153.
+
+State remains **S50 / FLY_READY**. Exact next is to commit/push D153 evidence,
+then freeze a precommitted one-pass 32x448 Fly DEVELOPMENT plan pinning
+implementation commit `4d3c217`, frozen D150 Code result, DEV/runtime/isolation
+inputs and all selection/comparator rules. Only after that plan is committed/
+pushed may the official Fly DEV grid begin.
+
+Source: D153 report, journal and manifest evidence.

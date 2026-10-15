@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-153",
+  "phase": "S50 / FLY_READY",
+  "implementation_commit": "4d3c217",
+  "gates": {
+    "compile": "PASS",
+    "s50": "10/10 PASS",
+    "s40": "12/12 PASS",
+    "d124": "22/22 PASS",
+    "s20": "15/15 PASS",
+    "s30": "6/6 PASS",
+    "d150_frozen_code_verifier": "PASS / errors=[]"
+  },
+  "exact_equivalence": {
+    "source": "experiments/LAB-002-social-news-radar/manifests/d153-s50-implementation/equivalence_resource_probe.py",
+    "configs": 32,
+    "tapes": 4,
+    "ticks_checked": 32768,
+    "independent_reference_imports_fly_policy": false,
+    "action_and_full_state": "PASS"
+  },
+  "clean_worktree_resource_probe": {
+    "evidence": "experiments/LAB-002-social-news-radar/manifests/d153-s50-implementation/probe-clean-worktree.json",
+    "children": 128,
+    "configs": 32,
+    "stress_tapes": 2,
+    "lanes": 2,
+    "max_process_cpu_seconds": 0.0625,
+    "cpu_hard_ceiling_seconds": 0.1,
+    "max_peak_rss_bytes": 11014144,
+    "rss_hard_ceiling_bytes": 67108864,
+    "all_one_core": true,
+    "all_input_consumed_hash_match": true,
+    "verdict": "PASS"
+  },
+  "clean_worktree_smoke": {
+    "evidence": "experiments/LAB-002-social-news-radar/manifests/d153-s50-implementation/smoke-clean-worktree.json",
+    "max_process_cpu_seconds": 0.046875,
+    "max_peak_rss_bytes": 10989568,
+    "lane_actions_equal": true,
+    "all_skip": true,
+    "verdict": "PASS"
+  },
+  "code_immutable": true,
+  "development_data_unchanged": true,
+  "official_fly_dev_run_started": false,
+  "fly_winner_selected": false,
+  "comparator_dispositions_frozen": false,
+  "locked_data_used": false,
+  "overall": "S50_IMPLEMENTATION_CONFORMANCE_VALIDATED_PRECOMMITTED_PLAN_REQUIRED"
+}
