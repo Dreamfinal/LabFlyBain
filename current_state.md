@@ -15,6 +15,16 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 **LAB-002 S10 / LAB_READY / Protocol V3 DRAFT UNFROZEN. D192 executes the D191 redesign decision by returning LAB-002 from S90 to S10. Historical Protocol V2 remains immutable with INCONCLUSIVE disposition. The V3 hypothesis is a minimal dual-path Fly-inspired radar: retain conservative low-ROUTE primary behavior and add a small causal fast emergency/transient path based on positive surprise relative to internal baseline, with fixed pre-locked arbitration and the same common ROUTE quota. V2 locked A/B is forbidden for V3 tuning. No V3 implementation or benchmark has started. A5 remains S99 archived.**
 
+## Preservation D193 — durable state/winner snapshot before local cleanup (2026-10-16)
+
+A durable preservation snapshot is committed at:
+- `experiments/LAB-002-social-news-radar/PRESERVATION_SNAPSHOT_D193.md`
+- `experiments/LAB-002-social-news-radar/manifests/d193-project-preservation/checkpoint.json`
+
+It pins the current V3 state, historical V2 result, **best DEVELOPMENT Code17**, **best DEVELOPMENT Fly18**, the distinct locked matched pair **Code9/Fly1**, exact source/result paths and hashes, public V2 regeneration material, and local-cleanup safety notes.
+
+Important cleanup boundary: D180 V2 generated observations/truth are regenerable from the public D183 reveal, but the exact original D181 `A-actions-resources.json` and `B-actions-resources.json` remain local-only raw action/resource/timing traces at D193. Their hashes/seals/results are in Git, but their byte-for-byte raw files were not uploaded because local Rex Desktop Bridge access was unavailable during D193. Do not delete those two files if exact raw-trace preservation is required.
+
 ## Active D192 — Protocol V3 S10 dual-path redesign opened (2026-10-16)
 
 D192 executes the D191 S90 decision and transitions **S90 / DECISION -> S10 / LAB_READY** for a new unfrozen protocol.
