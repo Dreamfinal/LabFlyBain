@@ -5,7 +5,7 @@ active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2
 state_id: S90
 state: DECISION
-status: d190_owner_opened_s90_redesign_decision
+status: d191_s90_decision_redesign_new_protocol_s10_transition_pending
 last_updated: 2026-10-15
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,9 +13,34 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-**LAB-002 S90 / DECISION / Protocol V2 ACTIVE. D190 records the owner's explicit acceptance of D189 and opens S90 for the frozen continue/redesign/stop decision. D190 is transition-only: D186/D189 scientific results remain immutable, no retuning/rematching/new benchmark occurs, and S10 is not reopened inside the transition. Owner direction is to evaluate a new-protocol redesign that preserves Fly's low-ROUTE behavior while adding a predeclared emergency/sudden-change path. A5 remains S99 archived.**
+**LAB-002 S90 / DECISION / Protocol V2 ACTIVE. D191 records the S90 decision REDESIGN_AS_NEW_PROTOCOL: do not pilot V2 as-is, do not stop Fly research, preserve V2 INCONCLUSIVE evidence unchanged, and return through a fresh S10 before any new implementation. The redesign hypothesis is a dual-path Fly-inspired radar: conservative low-ROUTE primary behavior plus a separately predeclared fast emergency/sudden-change path with fixed pre-locked arbitration. V2 locked data is motivation/failure analysis only and is forbidden for V3 tuning. A separate S90 -> S10 lifecycle transition is now pending. A5 remains S99 archived.**
 
-## Active D190 — Owner accepts D189 and opens S90 / DECISION (2026-10-16)
+## Active D191 — S90 decision: REDESIGN_AS_NEW_PROTOCOL; S10 transition pending (2026-10-16)
+
+D191 chooses the redesign option from the frozen D189 evidence and D190 owner direction.
+
+**Decision: REDESIGN_AS_NEW_PROTOCOL.** Do not pilot Protocol V2 as-is because condition A fails, F4 fails the family guard, and the frozen continuation disposition is INCONCLUSIVE. Do not stop Fly research because Fly1 still reduces pooled ROUTE by 105/208 = 50.4808% and the paired recall deficit is localized to F4.
+
+The new hypothesis is a dual-path Fly-inspired radar:
+- conservative primary path preserves low-ROUTE/habituating behavior;
+- a separate fast emergency/transient path handles abrupt high-value changes;
+- arbitration is frozen before locked access;
+- fresh DEV and fresh locked material are required;
+- V2 locked A/B is forbidden for tuning or model selection;
+- the new controller may not hardcode the literal V2 F4 evaluator rule.
+
+Exact equations, thresholds, grids and new acceptance gates are intentionally deferred to S10.
+
+Protocol V2 remains immutable. D191 performs no retuning, new benchmark or V3 implementation.
+
+**Exact next:** commit/push D191, then create a separate **S90 / DECISION -> S10 / LAB_READY** transition for unfrozen Protocol V3 design.
+
+D191 evidence:
+- experiments/LAB-002-social-news-radar/S90_DECISION_D191.md
+- experiments/LAB-002-social-news-radar/manifests/d191-s90-redesign-decision/checkpoint.json
+- journal/2026-10-16-d191-s90-redesign-decision.md
+
+## Historical D190 — Owner accepts D189 and opens S90 / DECISION; fulfilled by D191 decision (2026-10-16)
 
 After D189 independently accepted S80 exit evidence, the owner replied เอาสิ in direct response to the proposed next direction: keep Fly's strong workload reduction but redesign a future version with a separately predeclared emergency/sudden-change path.
 
@@ -25,7 +50,7 @@ This authorizes **S80 / ANALYZING -> S90 / DECISION**.
 
 S90 may now choose ship/pilot, redesign as a new protocol, or stop. Any material redesign must return through S10 before implementation, and the V2 locked batches may not be used to tune the new protocol.
 
-**Exact next:** commit/push D190, then record the S90 decision from the frozen evidence and owner direction. If redesign is selected, use a separate lifecycle checkpoint to return to S10.
+**Historical exact next, fulfilled by D191:** S90 selected REDESIGN_AS_NEW_PROTOCOL. A separate S90 -> S10 lifecycle transition is now pending.
 
 D190 evidence:
 - experiments/LAB-002-social-news-radar/manifests/d190-owner-accept-d189-open-s90/checkpoint.json

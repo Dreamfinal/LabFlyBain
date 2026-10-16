@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-191",
+  "date": "2026-10-16",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "state": "S90 / DECISION",
+  "base_commit": "88da0c0",
+  "s90_decision": "REDESIGN_AS_NEW_PROTOCOL",
+  "ship_or_pilot_v2": false,
+  "stop_fly_research": false,
+  "protocol_v2_result": "INCONCLUSIVE",
+  "frozen_evidence": {
+    "pooled_code_recall": [113, 224],
+    "pooled_fly_recall": [81, 224],
+    "pooled_fly_minus_code_recall": [-1, 7],
+    "pooled_95_percent_ci": [[-1, 7], [-1, 7]],
+    "pooled_fly_route_reduction_relative_to_code": [105, 208],
+    "family_guard_failures": ["F4"],
+    "f4_pooled_code_hits": 32,
+    "f4_pooled_fly_hits": 0,
+    "positive_pooled_fly_minus_code_families": 0,
+    "condition_A_pass": false,
+    "condition_B": "NOT_MATCHED"
+  },
+  "redesign_hypothesis": {
+    "primary_path": "Preserve conservative low-ROUTE Fly-inspired habituating behavior.",
+    "emergency_path": "Add a separately predeclared fast transient/sudden-change mechanism.",
+    "arbitration": "Freeze the merge rule before locked access.",
+    "anti_overfit": "Do not encode the literal V2 F4 evaluator rule or tune from V2 locked A/B.",
+    "fresh_data_required": true,
+    "v2_locked_data_role": "MOTIVATION_AND_FAILURE_ANALYSIS_ONLY"
+  },
+  "scientific_result_changed": false,
+  "retuning_v2": false,
+  "v3_implemented": false,
+  "s10_open": false,
+  "next_action": "Commit/push D191, then create a separate S90 -> S10 / LAB_READY transition for unfrozen Protocol V3 design."
+}

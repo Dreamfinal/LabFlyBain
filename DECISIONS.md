@@ -3971,3 +3971,30 @@ used as tuning data.
 Evidence:
 - experiments/LAB-002-social-news-radar/manifests/d190-owner-accept-d189-open-s90/checkpoint.json
 - journal/2026-10-16-d190-owner-accept-d189-open-s90.md.
+
+
+## D-191 — LAB-002 S90 selects REDESIGN_AS_NEW_PROTOCOL (2026-10-16)
+
+Using only the frozen D189-accepted V2 evidence and D190 owner direction, S90
+rejects a V2 pilot and rejects stopping Fly research.
+
+**Decision: REDESIGN_AS_NEW_PROTOCOL.**
+
+Rationale: Fly1 reduces pooled ROUTE by 50.4808% but loses 14.2857 percentage
+points of recall, entirely concentrated in the F4 paired result. This is too
+costly for a V2 pilot, but sufficiently localized and workload-efficient to
+justify one bounded new hypothesis.
+
+The new hypothesis is dual-path: preserve conservative low-ROUTE Fly behavior
+and add a separately predeclared fast emergency/sudden-change mechanism with
+fixed arbitration. Fresh DEV/locked evidence is required. V2 locked A/B is
+forbidden for V3 tuning and the literal F4 evaluator rule may not be hardcoded
+as the controller.
+
+Exact V3 mechanics remain unfrozen. A separate S90 -> S10 lifecycle transition
+is required before design implementation.
+
+Evidence:
+- experiments/LAB-002-social-news-radar/S90_DECISION_D191.md
+- experiments/LAB-002-social-news-radar/manifests/d191-s90-redesign-decision/checkpoint.json
+- journal/2026-10-16-d191-s90-redesign-decision.md.

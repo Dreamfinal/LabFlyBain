@@ -2462,3 +2462,18 @@ controller rerun, new benchmark, pilot or new protocol implementation occurs.
 S90 may decide ship/pilot, redesign as a new protocol, or stop. Material redesign
 requires return to S10 before implementation. V2 locked outcomes may motivate a
 new hypothesis but cannot be tuning data for that new protocol.
+
+
+### D-191 LAB-002 S90 Decision — REDESIGN_AS_NEW_PROTOCOL (2026-10-16)
+
+S90 selects redesign rather than pilot or stop. Protocol V2 remains immutable and
+its INCONCLUSIVE result is preserved.
+
+The next hypothesis is a dual-path Fly-inspired radar: conservative low-ROUTE
+primary behavior plus a separate fast emergency/sudden-change path with fixed
+pre-locked arbitration. V2 locked outcomes may motivate the hypothesis but may
+not tune the new protocol.
+
+D191 itself does not reopen S10 or implement V3. A separate lifecycle transition
+back to S10 is required before any new protocol design can proceed to
+implementation.

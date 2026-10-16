@@ -106,16 +106,17 @@ activity than an expensive LLM/editor can inspect continuously.
 
 D-107 establishes the desired PRODUCT: a cheap Code/Fly attention/navigation
 controller for real social browsing, with LLM reasoning only after ROUTE.
-**Current first experiment: D-190 S90 / DECISION — owner-opened decision phase.**
-D189 independently accepted the corrected S80 analysis. The owner then replied
-เอาสิ, explicitly authorizing **S80 / ANALYZING -> S90 / DECISION** in the
-context of the proposed redesign direction.
+**Current first experiment: D-191 S90 / DECISION — REDESIGN_AS_NEW_PROTOCOL selected.**
+The frozen V2 result remains INCONCLUSIVE and is not approved for a pilot.
+Fly research continues only as a new protocol.
 
-D190 is transition-only. Protocol V2 and the D186/D189 result remain immutable.
-S90 now decides among ship/pilot, redesign as a new protocol, or stop. The owner
-direction is to evaluate redesign that preserves Fly's low ROUTE workload while
-adding a new predeclared emergency/sudden-change mechanism; no post-hoc V2 repair
-is allowed.
+The redesign target is bounded: preserve Fly's observed low-ROUTE behavior while
+testing a separate fast emergency/sudden-change path under fixed pre-locked
+arbitration. Fresh development and locked evidence are mandatory. V2 locked
+outcomes are historical motivation only and cannot be used for V3 tuning.
+
+Exact V3 equations, thresholds and gates are not chosen in S90; they belong to a
+new S10 design/freeze cycle.
 
 North Star:
 
@@ -490,7 +491,7 @@ Choose newsroom pilot, new-version redesign, or stop from the frozen evidence.
 A Fly path continues only if it produces a useful non-dominated point or
 complementarity versus strong Code. If Code is sufficient, prefer Code.
 
-**LAB-002 status: ACTIVE — D190 owner-opened S90 decision; frozen evidence only, no retuning.**
+**LAB-002 status: COMPLETE — D191 selected REDESIGN_AS_NEW_PROTOCOL; separate S90 -> S10 transition pending.**
 
 ### S99 — ARCHIVED
 Preserve final evidence and decisions.
@@ -525,8 +526,8 @@ Read in this order:
 5. Protocol V2 freeze/correction plus V1 section 5 inference contract
 6. `ROADMAP.md`, `STATE_MACHINE.md`, `LAB_CHARTER.md`, `DECISIONS.md`
 
-Exact next work is the S90 frozen-evidence decision. If redesign is selected,
-return to S10 under a new protocol before any implementation or new benchmark.
+Exact next work is a separate lifecycle transition back to S10 for unfrozen
+Protocol V3 design. No V3 implementation or benchmark before that transition.
 
 ## 12. Rules for future sessions
 

@@ -19,22 +19,23 @@ result is valid.
 
 ## Active scope after D-093
 
-**Current D-190 amendment (2026-10-16):** LAB-002 is now at
-**S90 / DECISION** after the owner explicitly accepted D189 and authorized the
-final frozen-evidence decision phase.
+**Current D-191 amendment (2026-10-16):** LAB-002 remains at
+**S90 / DECISION** with the S90 choice now recorded as
+**REDESIGN_AS_NEW_PROTOCOL**.
 
-Protocol V2 remains immutable. D190 performs no retuning, rematching, new
-benchmark or new-protocol implementation. S90 may choose ship/pilot, redesign as
-a new protocol, or stop.
+Protocol V2 remains immutable and is not approved for a pilot. Fly research is
+not stopped: the new bounded hypothesis is a dual-path Fly-inspired radar that
+preserves conservative low-ROUTE behavior while adding a separately predeclared
+fast emergency/sudden-change mechanism.
 
-The owner direction entering S90 is to evaluate the redesign option: retain the
-observed low-ROUTE behavior of Fly while introducing a separately predeclared
-fast emergency/sudden-change path in a future protocol. The V2 locked result may
-motivate that hypothesis but may not be used as tuning data.
+Any such redesign must return through S10 before implementation. Fresh DEV and
+fresh locked material are required; V2 locked A/B may motivate the hypothesis
+and document the F4 failure but may not tune equations, thresholds, grids,
+arbitration or selection.
 
 The sole active canonical experiment is **LAB-002 — Social News Radar**
-at **S90 — DECISION**. Historical Protocol V2 evidence remains frozen and does
-not establish real-world effectiveness.
+at **S90 — DECISION**. A separate S90 -> S10 transition is pending; no V3
+implementation is authorized yet.
 
 The business role is pre-reasoning attention allocation for social/community
 activity:
