@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-193",
+  "date": "2026-10-16",
+  "timezone": "Asia/Bangkok",
+  "purpose": "PRESERVE_PROJECT_STATE_BEFORE_OWNER_LOCAL_EXPERIMENT_CLEANUP",
+  "snapshot_base_commit": "d990c9c2525d7ab25636beff6ed3a7f27c7c4614",
+  "active_experiment": "LAB-002-social-news-radar",
+  "active_state": {
+    "id": "S10",
+    "name": "LAB_READY",
+    "status": "d192_v3_s10_dual_path_redesign_open"
+  },
+  "active_protocol": {
+    "id": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V3_DRAFT",
+    "status": "UNFROZEN"
+  },
+  "historical_v2": {
+    "status": "PRESERVED_IMMUTABLE",
+    "continuation_disposition": "INCONCLUSIVE",
+    "pooled_code_recall": [113, 224],
+    "pooled_fly_recall": [81, 224],
+    "pooled_fly_minus_code_recall": [-1, 7],
+    "pooled_95_percent_ci": [[-1, 7], [-1, 7]],
+    "pooled_fly_route_reduction_relative_to_code": [105, 208],
+    "family_guard_failures": ["F4"],
+    "condition_A_pass": false,
+    "condition_B": "NOT_MATCHED",
+    "code_dominates": false
+  },
+  "best_code_development_winner": {
+    "index": 17,
+    "tuple": {
+      "alpha": 250,
+      "kappa": 64,
+      "lambda_milli": 750,
+      "repeat_weight": 16,
+      "theta": 2048
+    },
+    "development_objective": [390179, 458752],
+    "macro_recall": [6, 7],
+    "route_fraction": [1417, 114688],
+    "family_hits": [16, 0, 16, 16, 16, 16, 16],
+    "source_path": "src/lab002_code_s40.py",
+    "source_git_blob_sha1": "6bd0e73a5a11bb99c277b94573ea83efc478421c",
+    "implementation_commit": "2571b31b7410a30cce10964929d7d9b663933f99",
+    "execution_commit": "a285a5c168baa3839dd7e72b233e18c89c495e0d",
+    "result_path": "experiments/LAB-002-social-news-radar/manifests/d150-s40-code-baseline/code32-dev-result.json"
+  },
+  "best_fly_development_winner": {
+    "index": 18,
+    "tuple": {
+      "eta": 250,
+      "decay_milli": 875,
+      "beta": 750,
+      "novelty_weight": 2,
+      "theta": 1200
+    },
+    "development_objective": [2029851, 2293760],
+    "macro_recall": [25, 28],
+    "route_fraction": [2551, 114688],
+    "family_hits": [16, 10, 11, 15, 16, 16, 16],
+    "source_path": "src/lab002_fly_s50.py",
+    "source_git_blob_sha1": "a589fe19c6afbf9e5c04457379acb755cdb822fb",
+    "implementation_commit": "4d3c217",
+    "execution_commit": "f4289a69dd42d8b7191712e99261d6f516d6088f",
+    "result_path": "experiments/LAB-002-social-news-radar/manifests/d155-s50-fly-baseline/fly32-dev-result.json"
+  },
+  "v2_locked_matched_pair": {
+    "condition": "A",
+    "code": {
+      "index": 9,
+      "tuple": {
+        "alpha": 125,
+        "kappa": 128,
+        "lambda_milli": 750,
+        "repeat_weight": 16,
+        "theta": 2048
+      }
+    },
+    "fly": {
+      "index": 1,
+      "tuple": {
+        "eta": 125,
+        "decay_milli": 875,
+        "beta": 750,
+        "novelty_weight": 1,
+        "theta": 2400
+      }
+    },
+    "development_fly_minus_code_recall": [-1, 7],
+    "development_route_fraction_gap": [41, 14336],
+    "condition_B": "NOT_MATCHED"
+  },
+  "public_v2_regeneration": {
+    "reveal_path": "experiments/LAB-002-social-news-radar/manifests/d183-v2-secret-reveal/reveal.json",
+    "batch_A_visible_sha256": "d0a852b5a8df14f3977e0716253b3c61817a06d4c64ea823ef430b62c798b830",
+    "batch_A_truth_sha256": "e98964ef9b3bee40b3c4fec099dcbe63b8e0edb46324c71b0b7f79287d34f712",
+    "batch_B_visible_sha256": "3d6c6c82c715d071b5fa1086ee3810d250fb61655e8cd36fa1f2e5b4b0a45c9d",
+    "batch_B_truth_sha256": "688db426c3fc99b9f2798f683365b6c53858ec5d8d9da89c475e23d6853c3dff"
+  },
+  "local_only_raw_execution_traces": [
+    {
+      "path": "C:/Users/Topkisser/AppData/Local/LabFlyBainEvaluator/LAB002-V2-D181/A-actions-resources.json",
+      "bytes": 1266519,
+      "sha256": "e1c0f73e91599d4779d744698a0451b881122c4f3434d92fe22da925ab76b21b",
+      "uploaded_to_git_at_d193": false,
+      "byte_for_byte_regenerable_without_rerun": false
+    },
+    {
+      "path": "C:/Users/Topkisser/AppData/Local/LabFlyBainEvaluator/LAB002-V2-D181/B-actions-resources.json",
+      "bytes": 1266735,
+      "sha256": "a60c70a22e3286f1269a0521f610969d4613b4f0df05e2964b485f19dfaff94f",
+      "uploaded_to_git_at_d193": false,
+      "byte_for_byte_regenerable_without_rerun": false
+    }
+  ],
+  "cleanup_warning": "Do not delete the two D181 local-only raw execution traces if byte-for-byte preservation of original action/resource/timing output is required. D180 V2 generated observations/truth are regenerable from the public D183 reveal and frozen generator.",
+  "preservation_document": "experiments/LAB-002-social-news-radar/PRESERVATION_SNAPSHOT_D193.md",
+  "next_scientific_action": "Continue Protocol V3 S10 design only; no V3 implementation or benchmark before freeze and independent review."
+}
