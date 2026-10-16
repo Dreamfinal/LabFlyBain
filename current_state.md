@@ -2,20 +2,45 @@
 schema_version: 1
 lab: LabFlyBain
 active_experiment: LAB-002-social-news-radar
-active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2
-state_id: S90
-state: DECISION
-status: d191_s90_decision_redesign_new_protocol_s10_transition_pending
-last_updated: 2026-10-15
+active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V3_DRAFT
+state_id: S10
+state: LAB_READY
+status: d192_v3_s10_dual_path_redesign_open
+last_updated: 2026-10-16
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 ---
 
 # Current state
 
-**LAB-002 S90 / DECISION / Protocol V2 ACTIVE. D191 records the S90 decision REDESIGN_AS_NEW_PROTOCOL: do not pilot V2 as-is, do not stop Fly research, preserve V2 INCONCLUSIVE evidence unchanged, and return through a fresh S10 before any new implementation. The redesign hypothesis is a dual-path Fly-inspired radar: conservative low-ROUTE primary behavior plus a separately predeclared fast emergency/sudden-change path with fixed pre-locked arbitration. V2 locked data is motivation/failure analysis only and is forbidden for V3 tuning. A separate S90 -> S10 lifecycle transition is now pending. A5 remains S99 archived.**
+**LAB-002 S10 / LAB_READY / Protocol V3 DRAFT UNFROZEN. D192 executes the D191 redesign decision by returning LAB-002 from S90 to S10. Historical Protocol V2 remains immutable with INCONCLUSIVE disposition. The V3 hypothesis is a minimal dual-path Fly-inspired radar: retain conservative low-ROUTE primary behavior and add a small causal fast emergency/transient path based on positive surprise relative to internal baseline, with fixed pre-locked arbitration and the same common ROUTE quota. V2 locked A/B is forbidden for V3 tuning. No V3 implementation or benchmark has started. A5 remains S99 archived.**
 
-## Active D191 — S90 decision: REDESIGN_AS_NEW_PROTOCOL; S10 transition pending (2026-10-16)
+## Active D192 — Protocol V3 S10 dual-path redesign opened (2026-10-16)
+
+D192 executes the D191 S90 decision and transitions **S90 / DECISION -> S10 / LAB_READY** for a new unfrozen protocol.
+
+Active protocol status: **LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V3_DRAFT / UNFROZEN**.
+
+The bounded V3 hypothesis is:
+- preserve conservative low-ROUTE Fly-inspired primary behavior;
+- add one small causal emergency/transient path driven by positive surprise relative to the controller's own baseline;
+- freeze arbitration before locked access;
+- use the same common ROUTE quota with no hidden extra capacity;
+- predeclare cooldown/refractory behavior to bound alert bursts;
+- require fresh V3 development and locked material.
+
+**Anti-overfit boundary:** V2 locked A/B may motivate the research question and document the failure, but cannot tune V3 equations, thresholds, grids, arbitration or selection. The literal V2 F4 evaluator rule may not be hardcoded into the controller.
+
+D192 is design-only. No final V3 equation/grid/gate is frozen and no V3 implementation or benchmark has started.
+
+**Exact next:** refine the V3 S10 contract into a freeze candidate with exact fast-channel equations, a small predeclared DEV-only search grid, fresh varied sudden-change/false-alarm generation, fair Code comparator rules, metrics and numeric continuation/kill gates; then independently review before S20.
+
+D192 evidence:
+- experiments/LAB-002-social-news-radar/S10_V3_REDIRECTION_D192.md
+- experiments/LAB-002-social-news-radar/manifests/d192-v3-s10-redesign-open/checkpoint.json
+- journal/2026-10-16-d192-v3-s10-redesign-open.md
+
+## Historical D191 — S90 decision: REDESIGN_AS_NEW_PROTOCOL; fulfilled by D192 S10 reopen (2026-10-16)
 
 D191 chooses the redesign option from the frozen D189 evidence and D190 owner direction.
 
@@ -33,7 +58,7 @@ Exact equations, thresholds, grids and new acceptance gates are intentionally de
 
 Protocol V2 remains immutable. D191 performs no retuning, new benchmark or V3 implementation.
 
-**Exact next:** commit/push D191, then create a separate **S90 / DECISION -> S10 / LAB_READY** transition for unfrozen Protocol V3 design.
+**Historical exact next, fulfilled by D192:** LAB-002 returned to S10 for unfrozen Protocol V3 design.
 
 D191 evidence:
 - experiments/LAB-002-social-news-radar/S90_DECISION_D191.md

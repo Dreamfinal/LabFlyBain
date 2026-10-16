@@ -106,17 +106,17 @@ activity than an expensive LLM/editor can inspect continuously.
 
 D-107 establishes the desired PRODUCT: a cheap Code/Fly attention/navigation
 controller for real social browsing, with LLM reasoning only after ROUTE.
-**Current first experiment: D-191 S90 / DECISION — REDESIGN_AS_NEW_PROTOCOL selected.**
-The frozen V2 result remains INCONCLUSIVE and is not approved for a pilot.
-Fly research continues only as a new protocol.
+**Current first experiment: D-192 S10 / LAB_READY — Protocol V3 dual-path redesign OPEN and UNFROZEN.**
+D191 selected REDESIGN_AS_NEW_PROTOCOL. D192 executes the required lifecycle
+return **S90 -> S10** before any material redesign implementation.
 
-The redesign target is bounded: preserve Fly's observed low-ROUTE behavior while
-testing a separate fast emergency/sudden-change path under fixed pre-locked
-arbitration. Fresh development and locked evidence are mandatory. V2 locked
-outcomes are historical motivation only and cannot be used for V3 tuning.
+V3's bounded direction is a conservative low-ROUTE Fly primary path plus one
+small causal emergency/transient path for abrupt positive surprise, with fixed
+pre-locked arbitration, common ROUTE quota and burst-control/cooldown semantics.
 
-Exact V3 equations, thresholds and gates are not chosen in S90; they belong to a
-new S10 design/freeze cycle.
+Historical V2 remains immutable. Its locked A/B evidence is motivation only and
+is forbidden for V3 tuning. Exact V3 equations, grids and numeric gates remain
+unfrozen and must be completed in S10 before S20.
 
 North Star:
 
@@ -427,7 +427,7 @@ Create repository/lab shell.
 ### S10 — LAB_READY
 Design the experiment before implementation.
 
-**LAB-002 status: COMPLETE.** Protocol V1 was frozen at D125; Protocol V2 is the active recovered protocol.
+**LAB-002 status: ACTIVE — D192 reopened S10 for LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V3_DRAFT (UNFROZEN). Historical V1/V2 evidence remains preserved.**
 
 Before S10 exit, freeze:
 - selected $0 reproducible social/community source surface;
@@ -491,7 +491,7 @@ Choose newsroom pilot, new-version redesign, or stop from the frozen evidence.
 A Fly path continues only if it produces a useful non-dominated point or
 complementarity versus strong Code. If Code is sufficient, prefer Code.
 
-**LAB-002 status: COMPLETE — D191 selected REDESIGN_AS_NEW_PROTOCOL; separate S90 -> S10 transition pending.**
+**LAB-002 status: COMPLETE — D191 selected REDESIGN_AS_NEW_PROTOCOL; D192 S10 return fulfilled.**
 
 ### S99 — ARCHIVED
 Preserve final evidence and decisions.
@@ -507,27 +507,26 @@ Canonical repository:
 - Local: C:\Users\Topkisser\Documents\AI_Workspace\Projects\LabFlyBain
 
 Current state:
-- **LAB-002 Social News Radar / S80 — ANALYZING / Protocol V2 active**;
-- D184 independently accepted the completed S70 V2 locked execution/reveal gate;
-- D185 owner-authorized the S70 -> S80 transition;
-- frozen locked comparison is condition A Code9 vs Fly1;
-- condition B is frozen NOT_MATCHED and cannot be rematched from locked outcomes;
-- S80 must use only the D181/D183/D184 sealed evidence and the predeclared
-  inference/continuation rules;
-- controller reruns, batch regeneration, retuning, reselection, rematching and
-  post-hoc metrics/thresholds are prohibited;
-- A5 remains archived at S99 and historical V1 remains immutable.
+- **LAB-002 Social News Radar / S10 — LAB_READY / Protocol V3 draft unfrozen**;
+- D191 selected REDESIGN_AS_NEW_PROTOCOL from the frozen V2 INCONCLUSIVE result;
+- D192 returned the experiment to S10 before any material redesign;
+- V3 hypothesis: conservative low-ROUTE Fly primary path plus one small fast
+  emergency/transient path with fixed pre-locked arbitration;
+- V2 locked A/B is historical motivation only and cannot tune V3;
+- literal V2 F4 evaluator logic may not be hardcoded;
+- fresh DEV and fresh locked material are required;
+- no V3 implementation or benchmark has started.
 
 Read in this order:
-1. `current_state.md`
-2. D185 owner-transition journal/checkpoint
-3. D184 S70 exit review
-4. D181 analysis-input/run seals and D183 reveal
-5. Protocol V2 freeze/correction plus V1 section 5 inference contract
-6. `ROADMAP.md`, `STATE_MACHINE.md`, `LAB_CHARTER.md`, `DECISIONS.md`
+1. current_state.md
+2. experiments/LAB-002-social-news-radar/S10_V3_REDIRECTION_D192.md
+3. D191 S90 decision
+4. D189 accepted V2 S80 review only as historical motivation/evidence
+5. ROADMAP.md, STATE_MACHINE.md, LAB_CHARTER.md, DECISIONS.md
 
-Exact next work is a separate lifecycle transition back to S10 for unfrozen
-Protocol V3 design. No V3 implementation or benchmark before that transition.
+Exact next work is to refine the V3 S10 contract into a freeze candidate with
+exact fast-channel mechanics, a small predeclared search grid, fresh generator
+variation, fair comparator rules and numeric continuation/kill gates.
 
 ## 12. Rules for future sessions
 

@@ -2477,3 +2477,20 @@ not tune the new protocol.
 D191 itself does not reopen S10 or implement V3. A separate lifecycle transition
 back to S10 is required before any new protocol design can proceed to
 implementation.
+
+
+### D-192 LAB-002 Returns S90 -> S10 for Protocol V3 Redesign (2026-10-16)
+
+Following D191's REDESIGN_AS_NEW_PROTOCOL decision, LAB-002 returns to
+**S10 / LAB_READY** before any material implementation change.
+
+Active protocol status is
+**LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V3_DRAFT / UNFROZEN**.
+
+The new hypothesis is a conservative low-ROUTE Fly primary path plus a small
+causal emergency/transient path with fixed arbitration and common quota.
+Historical V2 locked evidence is prohibited for V3 tuning; fresh DEV and locked
+material are required.
+
+D192 opens design work only. S20 remains closed until a complete V3 S10 contract
+is frozen and independently accepted.

@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-192",
+  "date": "2026-10-16",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "repository": "Dreamfinal/LabFlyBain",
+  "base_commit": "f99402e",
+  "authority": [
+    "D-190 owner accepts D189 and opens S90",
+    "D-191 S90 REDESIGN_AS_NEW_PROTOCOL"
+  ],
+  "state_before": {
+    "id": "S90",
+    "name": "DECISION",
+    "status": "d191_s90_decision_redesign_new_protocol_s10_transition_pending"
+  },
+  "state_after": {
+    "id": "S10",
+    "name": "LAB_READY",
+    "status": "d192_v3_s10_dual_path_redesign_open"
+  },
+  "active_protocol": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V3_DRAFT",
+  "protocol_status": "UNFROZEN",
+  "historical_protocol_v2": {
+    "status": "PRESERVED_IMMUTABLE",
+    "continuation_disposition": "INCONCLUSIVE",
+    "may_motivate_v3_hypothesis": true,
+    "may_tune_v3": false
+  },
+  "v3_hypothesis": {
+    "primary_path": "Conservative low-ROUTE Fly-inspired habituating path.",
+    "emergency_path": "Small causal fast-transient channel responding to positive surprise relative to internal baseline.",
+    "arbitration": "Predeclare and freeze before locked access; emergency priority candidate followed by primary path.",
+    "quota": "Use the same common per-episode ROUTE quota; no hidden extra capacity.",
+    "burst_control": "Predeclare a cooldown/refractory rule."
+  },
+  "anti_overfit": [
+    "Do not encode the literal V2 F4 evaluator predicate or labels in the controller.",
+    "Do not use V2 locked A/B observations, targets, outcomes or action traces for V3 tuning or model selection.",
+    "Require fresh V3 development and locked material.",
+    "Freeze equations, grid, arbitration, metrics and gates before V3 locked access."
+  ],
+  "implementation_started": false,
+  "protocol_frozen": false,
+  "benchmark_started": false,
+  "next_action": "Refine the V3 S10 contract into a freeze candidate with exact fast-path equations, a small predeclared search grid, fresh varied sudden-change and false-alarm cases, fair Code comparator rules, metrics and numeric continuation/kill gates; then independently review before S20."
+}

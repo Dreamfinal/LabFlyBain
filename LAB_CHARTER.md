@@ -19,23 +19,23 @@ result is valid.
 
 ## Active scope after D-093
 
-**Current D-191 amendment (2026-10-16):** LAB-002 remains at
-**S90 / DECISION** with the S90 choice now recorded as
-**REDESIGN_AS_NEW_PROTOCOL**.
+**Current D-192 amendment (2026-10-16):** LAB-002 is now back at
+**S10 / LAB_READY** for an unfrozen Protocol V3 redesign.
 
-Protocol V2 remains immutable and is not approved for a pilot. Fly research is
-not stopped: the new bounded hypothesis is a dual-path Fly-inspired radar that
-preserves conservative low-ROUTE behavior while adding a separately predeclared
-fast emergency/sudden-change mechanism.
+Historical Protocol V2 remains immutable with INCONCLUSIVE disposition and is not
+approved for a pilot. The new bounded hypothesis is a dual-path Fly-inspired
+radar: conservative low-ROUTE primary behavior plus one small causal fast
+emergency/sudden-change path with fixed pre-locked arbitration.
 
-Any such redesign must return through S10 before implementation. Fresh DEV and
-fresh locked material are required; V2 locked A/B may motivate the hypothesis
-and document the F4 failure but may not tune equations, thresholds, grids,
-arbitration or selection.
+V3 must use fresh DEV and fresh locked material. V2 locked A/B can motivate the
+question and document the F4 failure but cannot tune V3 equations, thresholds,
+grids, arbitration or selection. The literal V2 F4 evaluator rule cannot be
+embedded as the controller.
 
 The sole active canonical experiment is **LAB-002 — Social News Radar**
-at **S90 — DECISION**. A separate S90 -> S10 transition is pending; no V3
-implementation is authorized yet.
+at **S10 — LAB_READY** with
+**LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V3_DRAFT / UNFROZEN**. No V3
+implementation or benchmark has started.
 
 The business role is pre-reasoning attention allocation for social/community
 activity:

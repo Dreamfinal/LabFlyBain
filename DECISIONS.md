@@ -3998,3 +3998,28 @@ Evidence:
 - experiments/LAB-002-social-news-radar/S90_DECISION_D191.md
 - experiments/LAB-002-social-news-radar/manifests/d191-s90-redesign-decision/checkpoint.json
 - journal/2026-10-16-d191-s90-redesign-decision.md.
+
+
+## D-192 — Return LAB-002 S90 -> S10 for Protocol V3 redesign (2026-10-16)
+
+D192 executes D191's REDESIGN_AS_NEW_PROTOCOL decision and returns LAB-002 to
+**S10 / LAB_READY** with
+**LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V3_DRAFT / UNFROZEN**.
+
+The bounded redesign hypothesis is a dual-path Fly-inspired radar:
+- conservative low-ROUTE primary path;
+- one small causal fast emergency/transient path based on positive surprise
+  relative to internal baseline;
+- fixed pre-locked arbitration;
+- common ROUTE quota with no hidden extra capacity;
+- predeclared cooldown/refractory behavior.
+
+Historical V2 remains immutable. V2 locked A/B is forbidden for V3 tuning or
+selection and the literal V2 F4 evaluator rule may not be hardcoded.
+
+D192 is design-only. No V3 implementation, grid freeze or benchmark begins here.
+
+Evidence:
+- experiments/LAB-002-social-news-radar/S10_V3_REDIRECTION_D192.md
+- experiments/LAB-002-social-news-radar/manifests/d192-v3-s10-redesign-open/checkpoint.json
+- journal/2026-10-16-d192-v3-s10-redesign-open.md.
