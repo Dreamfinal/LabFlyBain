@@ -106,21 +106,16 @@ activity than an expensive LLM/editor can inspect continuously.
 
 D-107 establishes the desired PRODUCT: a cheap Code/Fly attention/navigation
 controller for real social browsing, with LLM reasoning only after ROUTE.
-**Current first experiment: D-189 S80 / ANALYZING — S80 EXIT ACCEPTED, OWNER S90 TRANSITION PENDING.**
-D189 independently accepts the corrected D188/D186 analysis from a fresh clean
-worktree with scientific_errors=[] and errors=[].
+**Current first experiment: D-190 S90 / DECISION — owner-opened decision phase.**
+D189 independently accepted the corrected S80 analysis. The owner then replied
+เอาสิ, explicitly authorizing **S80 / ANALYZING -> S90 / DECISION** in the
+context of the proposed redesign direction.
 
-Pooled Code recall is 113/224 (50.4464%); Fly is 81/224 (36.1607%);
-Fly-minus-Code is -1/7 (-14.2857 pp) with exact 95% bootstrap CI [-1/7,-1/7].
-Fly delivers 50.4808% fewer ROUTEs pooled, but F4 is Code 32/32 versus Fly 0/32
-and fails the family guard.
-
-Condition A fails; condition B remains NOT_MATCHED; CODE_DOMINATES=false.
-The frozen valid continuation disposition is **INCONCLUSIVE**.
-
-D187's analysis-file EOL blocker is closed by D188 and independently verified by
-D189. S80 exit evidence is satisfied, but S90 remains closed pending a separate
-owner transition.
+D190 is transition-only. Protocol V2 and the D186/D189 result remain immutable.
+S90 now decides among ship/pilot, redesign as a new protocol, or stop. The owner
+direction is to evaluate redesign that preserves Fly's low ROUTE workload while
+adding a new predeclared emergency/sudden-change mechanism; no post-hoc V2 repair
+is allowed.
 
 North Star:
 
@@ -487,7 +482,7 @@ under the frozen protocol.
 Calculate the predeclared Story Recall, LLM Workload/Token Reduction,
 Time-to-Route, waste, clustering and resource results. No retuning.
 
-**LAB-002 status: COMPLETE — D189 independently accepted the corrected S80 analysis and S80 exit evidence; owner S90 transition pending.**
+**LAB-002 status: COMPLETE — D189 independently accepted S80 exit evidence; D190 owner transition fulfilled.**
 
 ### S90 — DECISION
 Choose newsroom pilot, new-version redesign, or stop from the frozen evidence.
@@ -495,7 +490,7 @@ Choose newsroom pilot, new-version redesign, or stop from the frozen evidence.
 A Fly path continues only if it produces a useful non-dominated point or
 complementarity versus strong Code. If Code is sufficient, prefer Code.
 
-**LAB-002 status: NOT STARTED.**
+**LAB-002 status: ACTIVE — D190 owner-opened S90 decision; frozen evidence only, no retuning.**
 
 ### S99 — ARCHIVED
 Preserve final evidence and decisions.
@@ -530,8 +525,8 @@ Read in this order:
 5. Protocol V2 freeze/correction plus V1 section 5 inference contract
 6. `ROADMAP.md`, `STATE_MACHINE.md`, `LAB_CHARTER.md`, `DECISIONS.md`
 
-Exact next work is a separate owner decision on whether to accept D189 and open
-S90 / DECISION. No S90 work begins before that transition.
+Exact next work is the S90 frozen-evidence decision. If redesign is selected,
+return to S10 under a new protocol before any implementation or new benchmark.
 
 ## 12. Rules for future sessions
 

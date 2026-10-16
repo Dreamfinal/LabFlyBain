@@ -2448,3 +2448,17 @@ A separate explicit owner decision is required before
 
 No controller rerun, regeneration, retuning, rematching or new inference is
 authorized.
+
+
+### D-190 Owner-Accepted D189 and Opened LAB-002 S90 (2026-10-16)
+
+The owner replied เอาสิ after D189 accepted S80 exit evidence and after the
+proposed new-protocol direction was explained. This authorizes the canonical
+transition **S80 / ANALYZING -> S90 / DECISION**.
+
+D190 is transition-only. Protocol V2 remains immutable; no retuning, rematching,
+controller rerun, new benchmark, pilot or new protocol implementation occurs.
+
+S90 may decide ship/pilot, redesign as a new protocol, or stop. Material redesign
+requires return to S10 before implementation. V2 locked outcomes may motivate a
+new hypothesis but cannot be tuning data for that new protocol.

@@ -3,9 +3,9 @@ schema_version: 1
 lab: LabFlyBain
 active_experiment: LAB-002-social-news-radar
 active_protocol: LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2
-state_id: S80
-state: ANALYZING
-status: d189_s80_exit_accepted_owner_s90_transition_pending
+state_id: S90
+state: DECISION
+status: d190_owner_opened_s90_redesign_decision
 last_updated: 2026-10-15
 repo: Dreamfinal/LabFlyBain
 local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
@@ -13,9 +13,25 @@ local_path: C:/Users/Topkisser/Documents/AI_Workspace/Projects/LabFlyBain
 
 # Current state
 
-**LAB-002 S80 / ANALYZING / Protocol V2 ACTIVE. D189 independently ACCEPTED the corrected D188/D186 S80 analysis from a fresh detached clean worktree. The D187 EOL blocker is closed: worktree/blob/canonical D186 analysis SHA all equal 050c9d...5079c. Independent scientific recomputation has scientific_errors=[] and errors=[] and reproduces pooled Code recall 113/224, Fly 81/224, Fly-minus-Code -1/7 with 95% CI [-1/7,-1/7], F4 guard failure, A=false, B=NOT_MATCHED, CODE_DOMINATES=false, continuation disposition INCONCLUSIVE. S80 exit evidence is satisfied; a separate owner decision is required before S80 -> S90 / DECISION. A5 remains S99 archived.**
+**LAB-002 S90 / DECISION / Protocol V2 ACTIVE. D190 records the owner's explicit acceptance of D189 and opens S90 for the frozen continue/redesign/stop decision. D190 is transition-only: D186/D189 scientific results remain immutable, no retuning/rematching/new benchmark occurs, and S10 is not reopened inside the transition. Owner direction is to evaluate a new-protocol redesign that preserves Fly's low-ROUTE behavior while adding a predeclared emergency/sudden-change path. A5 remains S99 archived.**
 
-## Active D189 — Independent acceptance of corrected S80 analysis; owner S90 transition pending (2026-10-15)
+## Active D190 — Owner accepts D189 and opens S90 / DECISION (2026-10-16)
+
+After D189 independently accepted S80 exit evidence, the owner replied เอาสิ in direct response to the proposed next direction: keep Fly's strong workload reduction but redesign a future version with a separately predeclared emergency/sudden-change path.
+
+This authorizes **S80 / ANALYZING -> S90 / DECISION**.
+
+**Transition-only boundary:** D190 changes no D186/D189 scientific result; it performs no controller rerun, retuning, rematching, protocol implementation, new benchmark or pilot. Protocol V2 remains immutable evidence.
+
+S90 may now choose ship/pilot, redesign as a new protocol, or stop. Any material redesign must return through S10 before implementation, and the V2 locked batches may not be used to tune the new protocol.
+
+**Exact next:** commit/push D190, then record the S90 decision from the frozen evidence and owner direction. If redesign is selected, use a separate lifecycle checkpoint to return to S10.
+
+D190 evidence:
+- experiments/LAB-002-social-news-radar/manifests/d190-owner-accept-d189-open-s90/checkpoint.json
+- journal/2026-10-16-d190-owner-accept-d189-open-s90.md
+
+## Historical D189 — Independent acceptance of corrected S80 analysis; fulfilled by D190 owner transition (2026-10-15)
 
 D189 reviews exact committed D188 checkpoint 200d4a5f98e0cc55a0ee34fff1aa9dc19bcdb061 from a new detached Git-clean worktree.
 
@@ -37,7 +53,7 @@ Scientific result remains:
 
 **Independent decision: ACCEPT S80 EXIT EVIDENCE SATISFIED.**
 
-D189 does not open S90 automatically. State remains S80 / ANALYZING until the owner explicitly accepts D189 and authorizes **S80 -> S90 / DECISION**.
+Historical boundary fulfilled by D190: the owner accepted D189 and opened **S90 / DECISION**.
 
 No controller rerun, regeneration, retuning, rematching or new inference is authorized.
 

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-190",
+  "date": "2026-10-16",
+  "timezone": "Asia/Bangkok",
+  "experiment": "LAB-002-social-news-radar",
+  "repository": "Dreamfinal/LabFlyBain",
+  "base_commit": "ef0b0579b3a36cb7723ddf4e85636376100fd0ee",
+  "owner_decision": "ACCEPT_D189_AND_OPEN_S90_DECISION",
+  "owner_reply": "เอาสิ",
+  "owner_context": "Continue from the D189-accepted S80 result and evaluate the proposed redesign direction: retain Fly's low ROUTE behavior while adding a new predeclared emergency/sudden-change path in a future protocol.",
+  "state_before": {
+    "id": "S80",
+    "name": "ANALYZING",
+    "status": "d189_s80_exit_accepted_owner_s90_transition_pending"
+  },
+  "state_after": {
+    "id": "S90",
+    "name": "DECISION",
+    "status": "d190_owner_opened_s90_redesign_decision"
+  },
+  "active_protocol": "LAB002_SYNTHETIC_ATTENTION_PROTOCOL_V2",
+  "d189_verdict": "ACCEPT_S80_EXIT_EVIDENCE_OWNER_S90_TRANSITION_PENDING",
+  "transition_only": true,
+  "scientific_result_changed": false,
+  "controller_rerun": false,
+  "retuning_or_rematching": false,
+  "new_protocol_implemented": false,
+  "s10_reopened": false,
+  "allowed_s90_options": [
+    "SHIP_OR_PILOT_FROZEN_V2",
+    "REDESIGN_AS_NEW_PROTOCOL",
+    "STOP"
+  ],
+  "redesign_boundary": {
+    "requires_new_protocol": true,
+    "requires_return_to_s10_before_implementation": true,
+    "v2_locked_data_for_new_protocol_tuning": false,
+    "v2_result_remains_immutable": true
+  },
+  "next_action": "Commit/push D190, then record the S90 decision. If redesign is selected, preserve Protocol V2 as immutable evidence and create a separate S90 -> S10 transition before any new protocol implementation."
+}

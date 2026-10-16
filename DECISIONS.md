@@ -3950,3 +3950,24 @@ Evidence:
 - experiments/LAB-002-social-news-radar/manifests/d189-independent-s80-correction-review/independent-review.json
 - experiments/LAB-002-social-news-radar/manifests/d189-independent-s80-correction-review/checkpoint.json
 - journal/2026-10-15-d189-independent-s80-correction-review.md.
+
+
+## D-190 — Owner accepts D189 and opens LAB-002 S90 DECISION (2026-10-16)
+
+D189 independently accepted the corrected S80 analysis and S80 exit evidence.
+The owner replied เอาสิ in direct response to the proposed direction of keeping
+Fly's low ROUTE workload while developing a new emergency/sudden-change path.
+
+**Decision:** accept D189 and transition LAB-002
+**S80 / ANALYZING -> S90 / DECISION**.
+
+D190 is transition-only. Protocol V2 results remain immutable; no retuning,
+rematching, new benchmark, pilot or new-protocol implementation occurs here.
+
+S90 may now choose ship/pilot, redesign as a new protocol, or stop. Any redesign
+must return through S10 before implementation, and V2 locked outcomes cannot be
+used as tuning data.
+
+Evidence:
+- experiments/LAB-002-social-news-radar/manifests/d190-owner-accept-d189-open-s90/checkpoint.json
+- journal/2026-10-16-d190-owner-accept-d189-open-s90.md.

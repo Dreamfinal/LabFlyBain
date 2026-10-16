@@ -19,28 +19,22 @@ result is valid.
 
 ## Active scope after D-093
 
-**Current D-189 amendment (2026-10-15):** LAB-002 remains at
-**S80 / ANALYZING**, with S80 exit evidence independently accepted and owner S90
-transition pending.
+**Current D-190 amendment (2026-10-16):** LAB-002 is now at
+**S90 / DECISION** after the owner explicitly accepted D189 and authorized the
+final frozen-evidence decision phase.
 
-D189 independently reproduces and accepts the corrected D188/D186 analysis from
-a fresh clean worktree. Pooled Code recall is 113/224, Fly recall is 81/224,
-Fly-minus-Code is -1/7 with 95% CI [-1/7,-1/7]. Fly uses 50.4808% fewer delivered
-ROUTEs pooled, but F4 is Code 32/32 versus Fly 0/32 and fails the frozen family
-guard.
+Protocol V2 remains immutable. D190 performs no retuning, rematching, new
+benchmark or new-protocol implementation. S90 may choose ship/pilot, redesign as
+a new protocol, or stop.
 
-Condition A fails. Condition B remains NOT_MATCHED. CODE_DOMINATES is false.
-The valid predeclared continuation disposition is **INCONCLUSIVE**.
-
-The D187 byte-reproducibility blocker is closed: D186 analysis worktree, Git-blob
-and canonical JSON hashes now match under the D188 LF checkout rule.
-
-No controller rerun, regeneration, retuning or rematching occurred. S90 remains
-closed until a separate owner transition.
+The owner direction entering S90 is to evaluate the redesign option: retain the
+observed low-ROUTE behavior of Fly while introducing a separately predeclared
+fast emergency/sudden-change path in a future protocol. The V2 locked result may
+motivate that hypothesis but may not be used as tuning data.
 
 The sole active canonical experiment is **LAB-002 — Social News Radar**
-at **S80 — ANALYZING**. Protocol V2 is active while historical V1 remains
-immutable; this synthetic result does not establish real-world effectiveness.
+at **S90 — DECISION**. Historical Protocol V2 evidence remains frozen and does
+not establish real-world effectiveness.
 
 The business role is pre-reasoning attention allocation for social/community
 activity:
